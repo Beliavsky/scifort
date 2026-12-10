@@ -49,6 +49,72 @@ class Descriptive:
     def __init__(self, slices):
         self._slices = slices
 
+    def gstd(self, x, axis=0, ddof=1, nan_policy='propagate', keepdims=False, out=None):
+        """Geometric standard deviation, reducing the selected axes."""
+        return self._reduce('gstd', x, axis, nan_policy, keepdims, out,
+                            ddof=_integer(ddof, 'ddof'))
+
+    def zscore(self, x, axis=0, ddof=0, nan_policy='propagate', out=None):
+        """Standardize each selected-axis slice, preserving the input shape."""
+        return self._standardize('zscore', x, None, axis, ddof, nan_policy, out)
+
+    def gzscore(self, x, axis=0, ddof=0, nan_policy='propagate', out=None):
+        """Standardize logarithms of observations, preserving the input shape."""
+        return self._standardize('gzscore', x, None, axis, ddof, nan_policy, out)
+
+    def zmap(self, scores, compare, axis=0, ddof=0, nan_policy='propagate', out=None):
+        """Standardize scores against independent reference-sample slices."""
+        return self._standardize('zmap', scores, compare, axis, ddof, nan_policy, out)
+
+    def _standardize(self, method, x, compare, axis, ddof, nan_policy, out):
+        originals = (np.asarray(x),) if compare is None else (np.asarray(x), np.asarray(compare))
+        for array in originals:
+            if array.dtype.kind not in 'buif':
+                raise TypeError('observations must be real numeric arrays')
+            if not 1 <= array.ndim <= 15:
+                raise ValueError('observations must have rank one through fifteen')
+        rank = max(a.ndim for a in originals)
+        arrays = [a.reshape((1,)*(rank-a.ndim)+a.shape) for a in originals]
+        axes = tuple(sorted(_axes(axis, rank)))
+        retained = tuple(i for i in range(rank) if i not in axes)
+        retained_shape = np.broadcast_shapes(*(tuple(a.shape[i] for i in retained) for a in arrays))
+        target = list(arrays[0].shape)
+        for i, n in zip(retained, retained_shape):
+            target[i] = n
+        shape = tuple(target)
+        ddof = _integer(ddof, 'ddof')
+        policies = {'propagate': 0, 'omit': 1, 'raise': 2}
+        if not isinstance(nan_policy, str) or nan_policy not in policies:
+            raise ValueError('nan_policy must be propagate, omit or raise')
+        buffers = _buffers(out, shape, {'value': np.float64}, originals)
+        columns = math.prod(retained_shape)
+        counts = [math.prod(a.shape[i] for i in axes) for a in arrays]
+        if max(columns, *counts, *(columns*n for n in counts)) > np.iinfo(np.intc).max:
+            raise ValueError('packed extents and element count must fit a C int')
+        packed = []
+        for a, count in zip(arrays, counts):
+            expanded = list(a.shape)
+            for i, n in zip(retained, retained_shape):
+                expanded[i] = n
+            view = np.broadcast_to(a, expanded)
+            # Separate copies also satisfy the raw ABI's input-alias restrictions.
+            packed.append(np.array(np.transpose(view, axes+retained).reshape(
+                (count, columns), order='F'), dtype=np.float64, order='F', copy=True))
+        options = dict(ddof=ddof, nan_policy=policies[nan_policy])
+        if compare is not None:
+            options['compare'] = packed[1]
+        result = getattr(self._slices, method)(packed[0], **options)
+        if nan_policy == 'raise' and result.status == 2:
+            raise ValueError('observations or comparison samples contain NaN')
+        packed_shape = tuple(shape[i] for i in axes+retained)
+        values = result.outputs['value'].reshape(packed_shape, order='F')
+        values = np.transpose(values, np.argsort(axes+retained))
+        if buffers:
+            if result.status == 0:
+                buffers['value'][...] = values
+            return ArrayResult(result.status, buffers)
+        return ArrayResult(result.status, {'value': values})
+
     def _reduce(self, method, x, axis, nan_policy, keepdims, out, *, weights=None, **options):
         original = np.asarray(x)
         if original.dtype.kind not in 'buif':

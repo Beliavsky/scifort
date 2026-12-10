@@ -54128,6 +54128,40 @@ class Descriptive_slices(ArrayGroup):
                           'x': ['n_obs', 'n_slices']},
                'status': 'status',
                'symbol': 'scifort_descriptive_gmean_slices_f64'},
+     'gstd': {'allocatable_outputs': ['value'],
+              'arguments': ['x', 'ddof', 'nan_policy', 'value', 'status'],
+              'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                              'n_slices': {'argument': 'x', 'axis': 2}},
+              'dimensions': ['n_obs', 'n_slices'],
+              'inputs': ['x', 'ddof', 'nan_policy'],
+              'logical_inputs': {},
+              'metadata': {'ddof': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                           'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                           'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+              'minimums': {'n_obs': 0, 'n_slices': 0},
+              'output_error_status': 3,
+              'outputs': ['value'],
+              'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+              'status': 'status',
+              'symbol': 'scifort_descriptive_gstd_slices_f64'},
+     'gzscore': {'allocatable_outputs': ['value'],
+                 'arguments': ['x', 'ddof', 'nan_policy', 'value', 'status'],
+                 'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                 'n_slices': {'argument': 'x', 'axis': 2}},
+                 'dimensions': ['n_obs', 'n_slices'],
+                 'inputs': ['x', 'ddof', 'nan_policy'],
+                 'logical_inputs': {},
+                 'metadata': {'ddof': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'value': {'category': 'real', 'intent': 'out', 'rank': 2},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                 'minimums': {'n_obs': 0, 'n_slices': 0},
+                 'output_error_status': 3,
+                 'outputs': ['value'],
+                 'shapes': {'value': ['n_obs', 'n_slices'], 'x': ['n_obs', 'n_slices']},
+                 'status': 'status',
+                 'symbol': 'scifort_descriptive_gzscore_slices_f64'},
      'hmean': {'allocatable_outputs': ['value'],
                'arguments': ['x', 'weights', 'has_weights', 'nan_policy', 'value', 'status'],
                'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
@@ -54318,11 +54352,57 @@ class Descriptive_slices(ArrayGroup):
                    'outputs': ['value'],
                    'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
                    'status': 'status',
-                   'symbol': 'scifort_descriptive_variation_slices_f64'}}
+                   'symbol': 'scifort_descriptive_variation_slices_f64'},
+     'zmap': {'allocatable_outputs': ['value'],
+              'arguments': ['x', 'compare', 'ddof', 'nan_policy', 'value', 'status'],
+              'definitions': {'n_compare': {'argument': 'compare', 'axis': 1},
+                              'n_obs': {'argument': 'x', 'axis': 1},
+                              'n_slices': {'argument': 'x', 'axis': 2}},
+              'dimensions': ['n_obs', 'n_slices', 'n_compare'],
+              'inputs': ['x', 'compare', 'ddof', 'nan_policy'],
+              'logical_inputs': {},
+              'metadata': {'compare': {'category': 'real', 'intent': 'in', 'rank': 2},
+                           'ddof': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                           'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                           'value': {'category': 'real', 'intent': 'out', 'rank': 2},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+              'minimums': {'n_compare': 0, 'n_obs': 0, 'n_slices': 0},
+              'output_error_status': 3,
+              'outputs': ['value'],
+              'shapes': {'compare': ['n_compare', 'n_slices'],
+                         'value': ['n_obs', 'n_slices'],
+                         'x': ['n_obs', 'n_slices']},
+              'status': 'status',
+              'symbol': 'scifort_descriptive_zmap_slices_f64'},
+     'zscore': {'allocatable_outputs': ['value'],
+                'arguments': ['x', 'ddof', 'nan_policy', 'value', 'status'],
+                'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                'n_slices': {'argument': 'x', 'axis': 2}},
+                'dimensions': ['n_obs', 'n_slices'],
+                'inputs': ['x', 'ddof', 'nan_policy'],
+                'logical_inputs': {},
+                'metadata': {'ddof': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'value': {'category': 'real', 'intent': 'out', 'rank': 2},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                'minimums': {'n_obs': 0, 'n_slices': 0},
+                'output_error_status': 3,
+                'outputs': ['value'],
+                'shapes': {'value': ['n_obs', 'n_slices'], 'x': ['n_obs', 'n_slices']},
+                'status': 'status',
+                'symbol': 'scifort_descriptive_zscore_slices_f64'}}
 
     def gmean(self, x, weights, has_weights, nan_policy, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('gmean', {'x': x, 'weights': weights, 'has_weights': has_weights, 'nan_policy': nan_policy}, out)
+
+    def gstd(self, x, ddof, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('gstd', {'x': x, 'ddof': ddof, 'nan_policy': nan_policy}, out)
+
+    def gzscore(self, x, ddof, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('gzscore', {'x': x, 'ddof': ddof, 'nan_policy': nan_policy}, out)
 
     def hmean(self, x, weights, has_weights, nan_policy, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
@@ -54359,6 +54439,14 @@ class Descriptive_slices(ArrayGroup):
     def variation(self, x, ddof, nan_policy, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('variation', {'x': x, 'ddof': ddof, 'nan_policy': nan_policy}, out)
+
+    def zmap(self, x, compare, ddof, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('zmap', {'x': x, 'compare': compare, 'ddof': ddof, 'nan_policy': nan_policy}, out)
+
+    def zscore(self, x, ddof, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('zscore', {'x': x, 'ddof': ddof, 'nan_policy': nan_policy}, out)
 
 class Dirichlet(ArrayGroup):
     _specs = {'cov': {'arguments': ['alpha', 'value', 'status'],

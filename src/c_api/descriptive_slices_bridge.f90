@@ -7,6 +7,8 @@ module scifort_descriptive_slices_bridge
     use scifort_descriptive_lowrank, only : sem, variation, iqr, &
         median_abs_deviation, moment, skew, kurtosis, gmean, hmean, pmean
     use scifort_descriptive_named_scale_engine, only : named_iqr_scale, named_mad_scale
+    use scifort_descriptive_standardize_engine, only : zscore_all_assumed_rank, &
+        gzscore_all_assumed_rank, zmap_all_assumed_rank, gstd_vector_core
     implicit none
     private
 
@@ -19,6 +21,8 @@ module scifort_descriptive_slices_bridge
     public :: slices_kurtosis
 
     public :: slices_gmean, slices_hmean, slices_pmean
+
+    public :: slices_zscore, slices_gzscore, slices_zmap, slices_gstd
 
 contains
 
@@ -365,6 +369,149 @@ contains
             end if
         end do
     end subroutine slices_pmean
+
+    pure subroutine slices_zscore(x, ddof, nan_policy, value, status)
+        !! Evaluate native zscore independently for each column.
+        !! n_obs=size(x,1), n_slices=size(x,2); zero extents are permitted.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observations by column
+        integer, intent(in) :: ddof !! nonnegative divisor adjustment
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:, :) !! shape (n_obs,n_slices); native results
+        integer, intent(out) :: status !! 0 valid; 1 invalid option/shape; 2 NaN; 3 result mismatch
+        character(len=9) :: policy
+        integer :: i
+        integer, allocatable :: dims(:)
+        real(dp), allocatable :: column(:)
+        logical :: ok
+
+        status = 1
+        if (ddof < 0) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        allocate(value(size(x,1),size(x,2)))
+        do i=1,size(x,2)
+            call zscore_all_assumed_rank(x(:,i),ddof,policy,column,dims,ok)
+            if (.not. ok) then
+                status = 3
+                return
+            end if
+            if (size(column) /= size(x,1)) then
+                status = 3
+                return
+            end if
+            value(:,i) = column
+        end do
+    end subroutine slices_zscore
+
+    pure subroutine slices_gzscore(x, ddof, nan_policy, value, status)
+        !! Evaluate native gzscore independently for each column.
+        !! n_obs=size(x,1), n_slices=size(x,2); zero extents are permitted.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observations by column
+        integer, intent(in) :: ddof !! nonnegative divisor adjustment
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:, :) !! shape (n_obs,n_slices); native results
+        integer, intent(out) :: status !! 0 valid; 1 invalid option/shape; 2 NaN; 3 result mismatch
+        character(len=9) :: policy
+        integer :: i
+        integer, allocatable :: dims(:)
+        real(dp), allocatable :: column(:)
+        logical :: ok
+
+        status = 1
+        if (ddof < 0) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        allocate(value(size(x,1),size(x,2)))
+        do i=1,size(x,2)
+            call gzscore_all_assumed_rank(x(:,i),ddof,policy,column,dims,ok)
+            if (.not. ok) then
+                status = 3
+                return
+            end if
+            if (size(column) /= size(x,1)) then
+                status = 3
+                return
+            end if
+            value(:,i) = column
+        end do
+    end subroutine slices_gzscore
+
+    pure subroutine slices_zmap(x, compare, ddof, nan_policy, value, status)
+        !! Evaluate native zmap independently for each column.
+        !! n_obs=size(x,1), n_slices=size(x,2); zero extents are permitted.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        !! n_compare=size(compare,1) may differ from n_obs, including zero.
+        !! @dimension n_compare = size(compare,1)
+        !! @require n_compare >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observations by column
+        real(dp), intent(in) :: compare(:, :) !! shape (n_compare,n_slices); reference columns
+        integer, intent(in) :: ddof !! nonnegative divisor adjustment
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:, :) !! shape (n_obs,n_slices); native results
+        integer, intent(out) :: status !! 0 valid; 1 invalid option/shape; 2 NaN; 3 result mismatch
+        character(len=9) :: policy
+        integer :: i
+        integer, allocatable :: dims(:)
+        real(dp), allocatable :: column(:)
+        logical :: ok
+
+        status = 1
+        if (ddof < 0) return
+        if (size(compare,2) /= size(x,2)) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        call prepare_slices(compare,nan_policy,policy,status)
+        if (status /= 0) return
+        allocate(value(size(x,1),size(x,2)))
+        do i=1,size(x,2)
+            call zmap_all_assumed_rank(x(:,i),compare(:,i),ddof,policy,column,dims,ok)
+            if (.not. ok) then
+                status = 3
+                return
+            end if
+            if (size(column) /= size(x,1)) then
+                status = 3
+                return
+            end if
+            value(:,i) = column
+        end do
+    end subroutine slices_zmap
+
+    pure subroutine slices_gstd(x, ddof, nan_policy, value, status)
+        !! Evaluate native gstd independently for each column.
+        !! n_obs=size(x,1), n_slices=size(x,2); zero extents are permitted.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observations by column
+        integer, intent(in) :: ddof !! nonnegative divisor adjustment
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native results
+        integer, intent(out) :: status !! 0 valid; 1 invalid option/shape; 2 NaN; 3 result mismatch
+        character(len=9) :: policy
+        integer :: i
+
+        status = 1
+        if (ddof < 0) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        allocate(value(size(x,2)))
+        do i=1,size(x,2)
+            value(i) = gstd_vector_core(x(:,i),ddof,policy)
+        end do
+    end subroutine slices_gstd
 
     pure subroutine prepare_slices(x,nan_policy,policy,status)
         !! n_obs=size(x,1), n_slices=size(x,2); both may be zero.

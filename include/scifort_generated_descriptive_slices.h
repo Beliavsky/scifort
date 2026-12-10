@@ -26,6 +26,26 @@ extern "C" {
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_descriptive_gmean_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, const double * arg_weights, int arg_has_weights, int arg_nan_policy, double * arg_value, int *arg_status);
 
+/* Evaluate native gstd independently by column.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_gstd_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_ddof, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native gzscore independently by column.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_gzscore_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_ddof, int arg_nan_policy, double * arg_value, int *arg_status);
+
 /* Evaluate native weighted/unweighted hmean for independent columns.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -115,6 +135,26 @@ void scifort_descriptive_skew_slices_f64(int arg_n_obs, int arg_n_slices, const 
  * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_descriptive_variation_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_ddof, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native zmap independently by column.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_zmap_slices_f64(int arg_n_obs, int arg_n_slices, int arg_n_compare, const double * arg_x, const double * arg_compare, int arg_ddof, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native zscore independently by column.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_zscore_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_ddof, int arg_nan_policy, double * arg_value, int *arg_status);
 
 #ifdef __cplusplus
 }

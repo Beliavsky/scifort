@@ -1,7 +1,8 @@
 # Descriptive-statistics C and Python interfaces
 
-Ten column-slice adapters expose existing native SEM, variation, IQR, median
-absolute deviation (MAD), moment, skewness and kurtosis kernels, plus geometric, harmonic and power means. Python's
+Fourteen column-slice adapters expose existing native SEM, variation, IQR, median
+absolute deviation (MAD), moment, skewness and kurtosis kernels, geometric/harmonic/power means, standard scores and geometric standard
+deviation. Python's
 `api.descriptive` facade supports real numeric arrays of ranks one through
 fifteen. This batch adds no numerical formulas and changes no existing C symbols.
 The generator implementation is unchanged; SciFort policies stay in its bridge,
@@ -9,6 +10,10 @@ manifest and Python facade.
 
 | Method | Default axes | Options |
 | --- | --- | --- |
+| `zscore` | `axis=0` | Nonnegative integer `ddof=0`; preserves shape |
+| `gzscore` | `axis=0` | Nonnegative integer `ddof=0`; preserves shape |
+| `zmap` | `axis=0` | Reference samples `compare`, `ddof=0`; retains score reduction extents |
+| `gstd` | `axis=0` | Nonnegative integer `ddof=1` |
 | `gmean` | `axis=0` | Optional broadcast `weights` |
 | `hmean` | `axis=0` | Optional broadcast `weights` |
 | `pmean` | `axis=0` | Required scalar power `p`, optional broadcast `weights` |
@@ -21,7 +26,8 @@ manifest and Python facade.
 | `kurtosis` | `axis=0` | Boolean `fisher=True`, `bias=True` |
 
 Every method accepts `nan_policy="propagate"`, `"omit"` or `"raise"`,
-`keepdims=False` and an optional `out={"value": buffer}`. Results are
+and an optional `out={"value": buffer}`. Reductions also accept
+`keepdims=False`; the three score methods preserve score dimensions. Results are
 `ArrayResult(status, outputs)` objects, with the statistic in `outputs["value"]`.
 Without kept dimensions, whole reductions return an array of scalar shape `()`.
 
@@ -49,7 +55,8 @@ out-of-range axes are rejected. Retained axes stay in their original order;
 Python permutes reduced axes before retained axes, packs them in Fortran order,
 and calls one C adapter with a matrix `(n_obs,n_slices)`. Each column is one
 complete observation vector, evaluated in Fortran by the existing vector kernel.
-Results are reshaped in Fortran order. Python performs no statistical arithmetic.
+Results are reshaped in Fortran order. Python performs no statistical arithmetic. Score methods unpack a matrix of
+standardized values back to the original axis order instead of reducing its rows.
 Packed dimensions and the complete element count must fit a C int. Packing may
 allocate a copy, and NaN omission can allocate per-slice temporaries. Performance
 has not been benchmarked.
@@ -95,7 +102,8 @@ The [generated header](../include/scifort_generated_descriptive_slices.h) declar
 `scifort_descriptive_METHOD_slices_f64` for each method above. Arguments start
 with C ints `n_obs,n_slices` and a contiguous column-major `double *x`, followed
 by method options, `nan_policy`, `double *value` and `int *status`. The generated
-Fortran adapters have explicit shapes `x(n_obs,n_slices)` and `value(n_slices)`.
+Fortran adapters have explicit shapes `x(n_obs,n_slices)` and either `value(n_slices)` for reductions or
+`value(n_obs,n_slices)` for score methods.
 The native bridge retains assumed-shape arguments with reviewed readable and
 structured shape contracts. See the [shape reference](descriptive_slices_shapes.md).
 
@@ -135,6 +143,53 @@ NaN/infinity/zero/negative-divisor behavior. IQR endpoints are scalar percentile
 in [0,100], and their order is immaterial. Native IQR uses type-7 (linear)
 quantiles. The C boundary exposes no compiler-dependent strings or logicals.
 
+## Standard scores and geometric standard deviation
+
+`zscore` and `gzscore` return the input shape; `gzscore` applies the native
+standardization kernel to logarithms. `gstd` reduces the selected axes and
+supports kept dimensions. These methods use nonnegative integer `ddof`, default
+zero for scores and one for geometric standard deviation.
+
+`zmap(scores, compare, axis=0)` allows independent sample lengths along each
+selected axis. The remaining extents must broadcast. Leading singleton axes
+are added to the lower-rank input before axis numbering is interpreted; the
+result retains score extents along selected axes and broadcasts elsewhere.
+`axis=None` compares all scores with all reference values. An empty tuple
+compares each score with its corresponding singleton reference. Output buffers
+must not overlap either original input.
+
+```python
+x = np.arange(12.0).reshape(4, 3) + 1.0
+r = api.descriptive.zscore(x, axis=0)
+r = api.descriptive.gzscore(x, axis=None)
+r = api.descriptive.gstd(x, axis=(0, 1), keepdims=True)
+r = api.descriptive.zmap(x, np.arange(18.0).reshape(6, 3), axis=0)
+assert r.outputs["value"].shape == x.shape
+```
+
+The raw score adapters return a matrix matching their packed score input.
+`zmap` additionally takes `n_compare` and `compare(n_compare,n_slices)`; its
+reference length is independent of `n_obs`. All four methods validate `ddof`
+and NaN-policy enums before computation. Rejection scans original numerical
+inputs, including both score and reference matrices, without calling native
+`"raise"`. Errors preserve caller outputs.
+
+Native semantics are retained: constant/insufficient-divisor score samples
+produce NaNs; constant `zmap` references can produce signed infinities for
+scores away from the constant and NaN at it. Omission excludes NaN reference
+values; a NaN score stays NaN without removing a reference observation.
+Infinities are not omitted. Negative geometric inputs become transformed NaNs
+and are omitted with `"omit"`; zero or infinite geometric inputs produce NaNs.
+`"raise"` rejects input NaNs, while negative geometric inputs remain numerical
+domain errors with status zero. Empty/insufficient-divisor `gstd` slices produce
+NaN; valid constant geometric samples produce one.
+
+Empty-axis score standardization, rank padding for `zmap`, and the uniform
+NaN-policy/keepdims/empty-axis options for `gstd` are **SciFort extensions**
+relative to the tested SciPy 1.15.3 methods. Tests use independent SciPy vector
+calls where that version lacks a matching array option. Native scaled kernels
+can remain finite at extreme magnitudes where NumPy arithmetic overflows.
+
 ## Numerical compatibility limits
 
 The ABI retains the native binary64 contracts. It does not promise bit-for-bit
@@ -163,21 +218,22 @@ group. They compare every family with SciPy over ranks one through fifteen,
 ordinary/tuple/negative/all axes, kept shapes, options, NaN omission/rejection,
 empty/nonfinite/constant samples, memory layouts and caller-owned buffers.
 SciPy references for MAD and empty axes are evaluated per vector where the
-tested SciPy version lacks those array options. C11/C++11 clients call all ten
+tested SciPy version lacks those array options. C11/C++11 clients call all fourteen
 symbols, check ordinary values, invalid extents/options and unchanged buffers.
 A native Fortran caller checks exact native/C agreement. The complete original
 NaN-policy and matrix-keepdims regressions run with their assertions intact.
-Focused tests cover the three changed matrix mean families and the shared
-Python packing path; scalar formulas and unrelated modules are unchanged.
+Focused tests cover the four standardization families, previous matrix mean
+families and the shared Python packing path; scalar formulas and unrelated
+modules are unchanged.
 Full `fpm test` remains required before release or merge.
 
 From CMD:
 
 ```bat
 set SCIFORT_DESCRIPTIVE_CHECKED=1
-python -m unittest discover -s bindings/python/tests -p test_weighted_means_c_api.py -v
+python -m unittest discover -s bindings/python/tests -p test_standardize_c_api.py -v
 set SCIFORT_DESCRIPTIVE_CHECKED=0
-python -m unittest discover -s bindings/python/tests -p test_weighted_means_c_api.py -v
+python -m unittest discover -s bindings/python/tests -p test_standardize_c_api.py -v
 set SCIFORT_DESCRIPTIVE_CHECKED=
 build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check --timing
 ```
@@ -194,26 +250,20 @@ Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3:
 
 | Check | Result |
 | --- | --- |
-| Checked integration | 17 tests passed; added matrix-keepdims regression passed separately |
-| Optimized integration | 17 tests passed; added matrix-keepdims regression passed separately |
+| Checked integration | 23 tests passed |
+| Optimized integration | 23 tests passed |
 | Generated pipeline | 1,195 artifacts consistent |
-| C11/C++11/native Fortran import tables | Each imports all ten C symbols |
-| Native numerical source comparison | Only nine optional-forwarding branches change executable tokens |
+| C11/C++11/native Fortran import tables | Each imports all fourteen C symbols |
+| Native numerical source comparison | All three native standardization files retain identical executable tokens |
 
-The eighteenth test was added after the seventeen-test runs; its commands were:
+Each focused library contains seven source files: kinds, math, native low-rank
+statistics, named-scale constants, the standardization engine, the bridge and
+generated adapters. The original native standardization regression is compiled
+with its two rank-wrapper modules and all assertions intact. The other original
+NaN-policy and keepdims regressions remain enabled. Focused scope covers these
+new adapters and the changed common Python facade; unrelated modules and
+numerical kernels are unchanged.
 
-```bat
-set PYTHONPATH=bindings\python\tests
-set SCIFORT_DESCRIPTIVE_CHECKED=1
-python -m unittest test_weighted_means_c_api.WeightedMeanTests.test_existing_native_matrix_keepdims -v
-set SCIFORT_DESCRIPTIVE_CHECKED=0
-python -m unittest test_weighted_means_c_api.WeightedMeanTests.test_existing_native_matrix_keepdims -v
-set SCIFORT_DESCRIPTIVE_CHECKED=
-set PYTHONPATH=
-```
-
-Each focused library contains six source files: kinds, math, native low-rank
-statistics, named-scale constants, the new bridge and generated adapters.
 Static checks cover Python syntax, JSON, source ASCII, Fortran columns, local
 links and whitespace. The documented calculation examples were exercised
 through the focused facade. A full shared-library construction through all

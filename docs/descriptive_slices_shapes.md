@@ -20,7 +20,43 @@ Evaluate native weighted/unweighted gmean for independent columns.
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
 | `weights` | `(:,:)` | `(n_obs,n_slices)` | observation weights by column; ignored when has_weights=0 |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_gstd
+
+Evaluate native gstd independently by column.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_gzscore
+
+Evaluate native gzscore independently by column.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:,:)` | `(n_obs,n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -39,7 +75,7 @@ Evaluate native weighted/unweighted hmean for independent columns.
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
 | `weights` | `(:,:)` | `(n_obs,n_slices)` | observation weights by column; ignored when has_weights=0 |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -57,7 +93,7 @@ Evaluate native iqr for independent observation columns.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -75,7 +111,7 @@ Evaluate native kurtosis for independent observation columns.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -93,7 +129,7 @@ Evaluate native median_abs_deviation for independent observation columns.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -111,7 +147,7 @@ Evaluate native moment for independent observation columns.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -130,7 +166,7 @@ Evaluate native weighted/unweighted pmean for independent columns.
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
 | `weights` | `(:,:)` | `(n_obs,n_slices)` | observation weights by column; ignored when has_weights=0 |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -148,7 +184,7 @@ Evaluate native sem for independent observation columns.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -166,7 +202,7 @@ Evaluate native skew for independent observation columns.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -184,7 +220,45 @@ Evaluate native variation for independent observation columns.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
-| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_zmap
+
+Evaluate native zmap independently by column.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+| `n_compare` | `size(compare,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `compare` | `(:,:)` | `(n_compare,n_slices)` | column-major reference samples |
+| `value` | `(:,:)` | `(n_obs,n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_zscore
+
+Evaluate native zscore independently by column.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:,:)` | `(n_obs,n_slices)` | native result; see declared dimensions |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.

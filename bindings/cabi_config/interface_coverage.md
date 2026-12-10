@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3900 |
+| exports | 3904 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2609 |
+| array_adapters | 2613 |
 | elementwise | 1192 |
-| python | 3807 |
+| python | 3811 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1317,6 +1317,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_density_batch_bridge | density_wishart_logpdf |  |  | scifort_wishart_logpdf_batch_f64 |  | density_batch.wishart_logpdf |
 | scifort_density_batch_bridge | density_wishart_pdf |  |  | scifort_wishart_pdf_batch_f64 |  | density_batch.wishart_pdf |
 | scifort_descriptive_slices_bridge | slices_gmean |  |  | scifort_descriptive_gmean_slices_f64 |  | descriptive_slices.gmean |
+| scifort_descriptive_slices_bridge | slices_gstd |  |  | scifort_descriptive_gstd_slices_f64 |  | descriptive_slices.gstd |
+| scifort_descriptive_slices_bridge | slices_gzscore |  |  | scifort_descriptive_gzscore_slices_f64 |  | descriptive_slices.gzscore |
 | scifort_descriptive_slices_bridge | slices_hmean |  |  | scifort_descriptive_hmean_slices_f64 |  | descriptive_slices.hmean |
 | scifort_descriptive_slices_bridge | slices_iqr |  |  | scifort_descriptive_iqr_slices_f64 |  | descriptive_slices.iqr |
 | scifort_descriptive_slices_bridge | slices_kurtosis |  |  | scifort_descriptive_kurtosis_slices_f64 |  | descriptive_slices.kurtosis |
@@ -1326,6 +1328,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_descriptive_slices_bridge | slices_sem |  |  | scifort_descriptive_sem_slices_f64 |  | descriptive_slices.sem |
 | scifort_descriptive_slices_bridge | slices_skew |  |  | scifort_descriptive_skew_slices_f64 |  | descriptive_slices.skew |
 | scifort_descriptive_slices_bridge | slices_variation |  |  | scifort_descriptive_variation_slices_f64 |  | descriptive_slices.variation |
+| scifort_descriptive_slices_bridge | slices_zmap |  |  | scifort_descriptive_zmap_slices_f64 |  | descriptive_slices.zmap |
+| scifort_descriptive_slices_bridge | slices_zscore |  |  | scifort_descriptive_zscore_slices_f64 |  | descriptive_slices.zscore |
 | scifort_dgamma_probability_bridge | dgamma_cdf | scifort_dgamma_cdf_f64 | scifort_dgamma_cdf_vec_f64 |  | scifort_dgamma_cdf_elementwise_f64 | dgamma.cdf |
 | scifort_dgamma_probability_bridge | dgamma_isf | scifort_dgamma_isf_f64 | scifort_dgamma_isf_vec_f64 |  | scifort_dgamma_isf_elementwise_f64 | dgamma.isf |
 | scifort_dgamma_probability_bridge | dgamma_logcdf | scifort_dgamma_logcdf_f64 | scifort_dgamma_logcdf_vec_f64 |  | scifort_dgamma_logcdf_elementwise_f64 | dgamma.logcdf |

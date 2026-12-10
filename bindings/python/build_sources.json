@@ -828,6 +828,7 @@
     "src/c_api/descriptive_slices_bridge.f90": [
       "src/descriptive_lowrank.f90",
       "src/descriptive_named_scale_engine.f90",
+      "src/descriptive_standardize_engine.f90",
       "src/kinds.f90"
     ],
     "src/c_api/dgamma_probability_bridge.f90": [
@@ -2505,6 +2506,10 @@
       "src/math.f90"
     ],
     "src/descriptive_named_scale_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_standardize_engine.f90": [
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -4607,6 +4612,7 @@
     "scifort_descriptive_lowrank": "src/descriptive_lowrank.f90",
     "scifort_descriptive_named_scale_engine": "src/descriptive_named_scale_engine.f90",
     "scifort_descriptive_slices_bridge": "src/c_api/descriptive_slices_bridge.f90",
+    "scifort_descriptive_standardize_engine": "src/descriptive_standardize_engine.f90",
     "scifort_dgamma": "src/stats/dgamma.f90",
     "scifort_dgamma_probability_bridge": "src/c_api/dgamma_probability_bridge.f90",
     "scifort_digamma": "src/special/digamma.f90",
@@ -5128,7 +5134,7 @@
     "src/c_api/cosine_probability_bridge.f90": "7c6a1e8ae772727c22ba57a105228b3e2de5f3fcc66ecd2bb316403ba7d4bef3",
     "src/c_api/crystalball_probability_bridge.f90": "1f3437e6be0b23ffe110f693112d9d62e216caca4b739ef3424a5e3315e19fa4",
     "src/c_api/density_batch_bridge.f90": "8fc6a6f38b6a5467e5ee1de3659bb97aa4321f1e5d5e1a0d79816505cff818c8",
-    "src/c_api/descriptive_slices_bridge.f90": "374acde60a609475083e4ff4231cfed3e15fbe85bb53af8a3f31085b008946cc",
+    "src/c_api/descriptive_slices_bridge.f90": "6cb964598217d9b738936645adb1bd2a7688e6af90fb3f36ada797564698b4e3",
     "src/c_api/dgamma_probability_bridge.f90": "915eaf838af7f74d8bd7fce861e6ce9c3ccec97942f4e59b793fc49eef441b89",
     "src/c_api/discrete_likelihood_bridge.f90": "af41a882db7ac1c124496acbdb8d98460ab98af2ef04cd8cba9615c341d58ded",
     "src/c_api/discrete_likelihood_nd_bridge.f90": "68c6989612acbedc40923db02dc8a47a319d7d91d234ec018c198ff4f55f5d80",
@@ -5206,7 +5212,7 @@
     "src/c_api/generated/cosine_generated.f90": "6f7f50e5b8f616ebd1b7115c8f1af40d540faa8fd3b9323a0a186f603c6b0597",
     "src/c_api/generated/crystalball_generated.f90": "b96bb3a221cbbc75f1092c781d4929b93b55cf4f18f72d8ed1e00aee5d55b064",
     "src/c_api/generated/density_batch_generated.f90": "b6f5ad50e3c815f70acbc41c8974a677007ca9553045cf43d835a591d84ce87d",
-    "src/c_api/generated/descriptive_slices_generated.f90": "55bff4fbf075fbabb4313784031356c9809551331d729081c75977a78959fbc0",
+    "src/c_api/generated/descriptive_slices_generated.f90": "41aad9bc6cd85f2f5a3a98e6fed784d3b3b51aee97dcba53d63c6eeb07c256fc",
     "src/c_api/generated/dgamma_generated.f90": "afc8e8a877da63507cd71abde3fefb6db8fe130450a682e2d0c4124d2f207553",
     "src/c_api/generated/dirichlet_generated.f90": "7f3711eb6237c75805823ca9bceb249326c9c16071c5febb2e5ca30f4407e19a",
     "src/c_api/generated/dirichlet_multinomial_generated.f90": "5e46f7a6f2b77e15b9b33b4de10224bbec14323b184dc2e47c325468824d226a",
@@ -5511,6 +5517,7 @@
     "src/constants.f90": "c49598c1f413384af26a4468b2ff442a68d5f015a983c404bd3150e6cdde874e",
     "src/descriptive_lowrank.f90": "6c53bcee1938a9e9f1806e3b38d86e7c8ab8d2c6e9d72a90b430ce26a65da78b",
     "src/descriptive_named_scale_engine.f90": "1c7be7a0c37a774a51124cdcf2a18153a34df098703aecb25e23e6a1dc6bef88",
+    "src/descriptive_standardize_engine.f90": "21e56b4ee3b6e88d42a000e8a7be6890cecb4f5188e752f3dffb10c1b2bbe4c5",
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
     "src/fit.f90": "f379ac6b7416a426f316db4245fe25841d89cc8e10054753e640eacd12d1bd14",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
@@ -6274,6 +6281,7 @@
     "src/c_api/generated/density_batch_generated.f90",
     "src/descriptive_lowrank.f90",
     "src/descriptive_named_scale_engine.f90",
+    "src/descriptive_standardize_engine.f90",
     "src/c_api/descriptive_slices_bridge.f90",
     "src/c_api/generated/descriptive_slices_generated.f90",
     "src/c_api/generated/dgamma_generated.f90",

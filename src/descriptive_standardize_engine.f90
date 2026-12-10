@@ -22,22 +22,28 @@ module scifort_descriptive_standardize_engine
 contains
 
     pure subroutine zscore_all_assumed_rank(x, ddof, nan_policy, values, dims, ok)
-        real(dp), intent(in) :: x(..) !! observations reduced over every dimension
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
-        real(dp), allocatable, intent(out) :: values(:) !! flattened whole-array z-scores
-        integer, allocatable, intent(out) :: dims(:) !! input extents
+        real(dp), allocatable, intent(out) :: values(:) !! shape (product(dims)) on success; flattened whole-array z-scores
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input extents
         logical, intent(out) :: ok !! true when the input rank is supported
 
         call standardize_all_assumed_rank(x, ddof, nan_policy, .false., values, dims, ok)
     end subroutine zscore_all_assumed_rank
 
     pure subroutine gzscore_all_assumed_rank(x, ddof, nan_policy, values, dims, ok)
-        real(dp), intent(in) :: x(..) !! positive observations reduced over every dimension
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); positive observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
-        real(dp), allocatable, intent(out) :: values(:) !! flattened whole-array geometric z-scores
-        integer, allocatable, intent(out) :: dims(:) !! input extents
+        real(dp), allocatable, intent(out) :: values(:) !! shape (product(dims)) on success; observations
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input extents
         logical, intent(out) :: ok !! true when the input rank is supported
 
         call standardize_all_assumed_rank(x, ddof, nan_policy, .true., values, dims, ok)
@@ -45,12 +51,17 @@ contains
 
     pure subroutine zmap_all_assumed_rank(scores, compare, ddof, nan_policy, values, &
             dims, ok)
-        real(dp), intent(in) :: scores(..) !! values standardized against whole compare array
-        real(dp), intent(in) :: compare(..) !! reference values supplying mean and variance
+        !! r=rank(scores), n=shape(scores); supported r is 1..15; zero extents are permitted.
+        !! compare has rank r and m=shape(compare); reduction lengths may differ.
+        !! Output shape matches scores; compare is reduced over all elements.
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: scores(..) !! shape (n(1),...,n(r)); values standardized against whole compare array
+        real(dp), intent(in) :: compare(..) !! shape (m(1),...,m(r)); reference values supplying mean and variance
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
-        real(dp), allocatable, intent(out) :: values(:) !! flattened relative z-scores
-        integer, allocatable, intent(out) :: dims(:) !! score extents
+        real(dp), allocatable, intent(out) :: values(:) !! shape (product(dims)) on success; flattened relative z-scores
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; score extents
         logical, intent(out) :: ok !! true when ranks are supported and compatible
 
         integer :: divisor_adjustment
@@ -103,7 +114,9 @@ contains
     end subroutine zmap_all_assumed_rank
 
     pure subroutine gstd_all_assumed_rank(x, ddof, nan_policy, value, ok)
-        real(dp), intent(in) :: x(..) !! observations reduced over every dimension
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Result is scalar; unsupported ranks return ok=false and a numerical NaN.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), intent(out) :: value !! geometric standard deviation over all elements
@@ -123,24 +136,30 @@ contains
     end subroutine gstd_all_assumed_rank
 
     pure subroutine zscore_assumed_rank(x, axis, ddof, nan_policy, values, dims, ok)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 1 to 15
         integer, intent(in) :: axis !! Fortran axis, 1 to rank(x)
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
-        real(dp), allocatable, intent(out) :: values(:) !! flattened z-scores
-        integer, allocatable, intent(out) :: dims(:) !! input extents
+        real(dp), allocatable, intent(out) :: values(:) !! shape (product(dims)) on success; flattened z-scores
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input extents
         logical, intent(out) :: ok !! true when rank and axis are valid
 
         call standardize_assumed_rank(x, axis, ddof, nan_policy, .false., values, dims, ok)
     end subroutine zscore_assumed_rank
 
     pure subroutine gzscore_assumed_rank(x, axis, ddof, nan_policy, values, dims, ok)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 1 to 15
         integer, intent(in) :: axis !! Fortran axis, 1 to rank(x)
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
-        real(dp), allocatable, intent(out) :: values(:) !! flattened geometric z-scores
-        integer, allocatable, intent(out) :: dims(:) !! input extents
+        real(dp), allocatable, intent(out) :: values(:) !! shape (product(dims)) on success; flattened geometric z-scores
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input extents
         logical, intent(out) :: ok !! true when rank and axis are valid
 
         call standardize_assumed_rank(x, axis, ddof, nan_policy, .true., values, dims, ok)
@@ -148,13 +167,19 @@ contains
 
     pure subroutine zmap_assumed_rank(scores, compare, axis, ddof, nan_policy, &
             values, dims, ok)
-        real(dp), intent(in) :: scores(..) !! values to standardize, rank 1 to 15
-        real(dp), intent(in) :: compare(..) !! reference values supplying mean and variance
+        !! r=rank(scores), n=shape(scores); supported r is 1..15; zero extents are permitted.
+        !! compare has rank r and m=shape(compare); reduction lengths may differ.
+        !! Outside axis, n(d) and m(d) agree or one equals 1; output broadcasts there.
+        !! Output extent along axis is n(axis).
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: scores(..) !! shape (n(1),...,n(r)); values to standardize, rank 1 to 15
+        real(dp), intent(in) :: compare(..) !! shape (m(1),...,m(r)); reference values supplying mean and variance
         integer, intent(in) :: axis !! Fortran axis reduced in compare, 1 to rank(scores)
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
-        real(dp), allocatable, intent(out) :: values(:) !! flattened relative z-scores
-        integer, allocatable, intent(out) :: dims(:) !! broadcast output extents
+        real(dp), allocatable, intent(out) :: values(:) !! shape (product(dims)) on success; flattened relative z-scores
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; broadcast output extents
         logical, intent(out) :: ok !! true when ranks, axis, and shapes are compatible
 
         integer :: compare_base
@@ -301,12 +326,15 @@ contains
 
     pure subroutine standardize_all_assumed_rank(x, ddof, nan_policy, geometric, &
             values, dims, ok)
-        real(dp), intent(in) :: x(..) !! observations reduced over every dimension
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         logical, intent(in) :: geometric !! use logarithms before standardization
-        real(dp), allocatable, intent(out) :: values(:) !! flattened standardized data
-        integer, allocatable, intent(out) :: dims(:) !! input extents
+        real(dp), allocatable, intent(out) :: values(:) !! shape (product(dims)) on success; flattened standardized data
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input extents
         logical, intent(out) :: ok !! true when the input rank is supported
 
         real(dp), allocatable :: flat(:)
@@ -327,13 +355,16 @@ contains
 
     pure subroutine standardize_assumed_rank(x, axis, ddof, nan_policy, geometric, &
             values, dims, ok)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 1 to 15
         integer, intent(in) :: axis !! Fortran axis, 1 to rank(x)
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         logical, intent(in) :: geometric !! use logarithms before standardization
-        real(dp), allocatable, intent(out) :: values(:) !! flattened standardized data
-        integer, allocatable, intent(out) :: dims(:) !! input extents
+        real(dp), allocatable, intent(out) :: values(:) !! shape (product(dims)) on success; flattened standardized data
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input extents
         logical, intent(out) :: ok !! true when rank and axis are valid
 
         integer :: base_index
@@ -412,12 +443,16 @@ contains
 
     pure subroutine gstd_reduce_dims_keepdims_assumed_rank(x, axes, ddof, nan_policy, &
             reduced, out_shape, ok)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
-        integer, intent(in) :: axes(:) !! unique one-based dimensions reduced jointly
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! k=size(axes); 1 <= k <= r; axes are unique and in [1,r].
+        !! out_shape has length r; reduced has product(out_shape) elements on success.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 1 to 15
+        integer, intent(in) :: axes(:) !! shape (k); unique one-based dimensions reduced jointly
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
-        real(dp), allocatable, intent(out) :: reduced(:) !! flattened keepdims results
-        integer, intent(out) :: out_shape(:) !! input extents with reduced axes set to one
+        real(dp), allocatable, intent(out) :: reduced(:) !! shape (product(out_shape)); flattened keepdims results
+        integer, intent(out) :: out_shape(:) !! shape (r); input extents with reduced axes set to one
         logical, intent(out) :: ok !! true when rank, axes, and output rank are valid
 
         integer :: base_index
@@ -513,12 +548,15 @@ contains
 
     pure subroutine gstd_reduce_assumed_rank(x, axis, ddof, nan_policy, reduced, &
             out_shape, ok)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! out_shape has length r-1; reduced has product(out_shape) elements on success.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 1 to 15
         integer, intent(in) :: axis !! Fortran axis, 1 to rank(x)
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
-        real(dp), allocatable, intent(out) :: reduced(:) !! flattened geometric standard deviations
-        integer, intent(out) :: out_shape(:) !! extents after removing the reduced axis
+        real(dp), allocatable, intent(out) :: reduced(:) !! shape (product(out_shape)); flattened geometric standard deviations
+        integer, intent(out) :: out_shape(:) !! shape (r-1); extents after removing the reduced axis
         logical, intent(out) :: ok !! true when rank, axis, and output rank are valid
 
         integer :: base_index
@@ -589,7 +627,8 @@ contains
     end subroutine gstd_reduce_assumed_rank
 
     pure function zscore_vector_core(x, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! observations to standardize
+        !! n=size(x); n=0 is permitted; undefined statistics give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); observations to standardize
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:)
@@ -641,7 +680,8 @@ contains
     end function zscore_vector_core
 
     pure function gzscore_vector_core(x, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! observations transformed by the natural logarithm
+        !! n=size(x); n=0 is permitted; undefined statistics give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); observations transformed by the natural logarithm
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:)
@@ -667,7 +707,8 @@ contains
     end function gzscore_vector_core
 
     pure function gstd_vector_core(x, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! observations for geometric standard deviation
+        !! n=size(x); n=0 is permitted; undefined statistics give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); observations for geometric standard deviation
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -746,7 +787,8 @@ contains
 
     pure subroutine comparison_mean_sd_core(x, ddof, policy, mean_scaled, &
             sd_scaled, scale_value, ok)
-        real(dp), intent(in) :: x(:) !! comparison observations for one reduction slice
+        !! n=size(x); n=0 is permitted; undefined statistics give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); comparison observations for one reduction slice
         integer, intent(in) :: ddof !! divisor adjustment
         character(len=*), intent(in) :: policy !! validated 'propagate', 'omit', or 'raise' policy
         real(dp), intent(out) :: mean_scaled !! mean divided by scale_value
@@ -860,8 +902,9 @@ contains
 
     pure subroutine finite_scaled_mean_sd(x, valid, ddof, mean_scaled, sd_scaled, &
             scale_value, ok)
-        real(dp), intent(in) :: x(:) !! finite observations
-        logical, intent(in) :: valid(:) !! observations included in the calculation
+        !! n=size(x); n=0 is permitted; undefined statistics give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); finite observations
+        logical, intent(in) :: valid(:) !! shape (n); observations included in the calculation
         integer, intent(in) :: ddof !! divisor adjustment
         real(dp), intent(out) :: mean_scaled !! mean divided by scale_value
         real(dp), intent(out) :: sd_scaled !! standard deviation divided by scale_value
@@ -924,9 +967,12 @@ contains
     end subroutine finite_scaled_mean_sd
 
     pure subroutine flatten_assumed_real(x, flat, dims)
-        real(dp), intent(in) :: x(..) !! array to flatten in Fortran element order
-        real(dp), allocatable, intent(out) :: flat(:) !! flattened observations
-        integer, allocatable, intent(out) :: dims(:) !! source extents
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! dims records output extents; flattened results use Fortran element order.
+        !! Invalid rank/axis/shape returns ok=false where present and an empty allocation.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); array to flatten in Fortran element order
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (product(dims)); flattened observations
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; source extents
 
         select rank (a => x)
         rank (1)

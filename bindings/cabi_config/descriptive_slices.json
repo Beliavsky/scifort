@@ -319,6 +319,137 @@
       "output_error_status": 3,
       "shape_contract": true,
       "description": "Evaluate native weighted/unweighted pmean for independent columns."
+    },
+    "slices_zscore": {
+      "symbol": "scifort_descriptive_zscore_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native zscore independently by column."
+    },
+    "slices_gzscore": {
+      "symbol": "scifort_descriptive_gzscore_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native gzscore independently by column."
+    },
+    "slices_zmap": {
+      "symbol": "scifort_descriptive_zmap_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_compare",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_obs",
+          "n_slices"
+        ],
+        "compare": [
+          "n_compare",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native zmap independently by column."
+    },
+    "slices_gstd": {
+      "symbol": "scifort_descriptive_gstd_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native gstd independently by column."
     }
   },
   "excluded": {},
@@ -327,7 +458,7 @@
     "n_slices": "slice count; zero permitted",
     "x": "column-major observations, one slice per column",
     "nan_policy": "0 propagate; 1 omit NaNs; 2 reject NaNs",
-    "value": "one native statistic per slice",
+    "value": "native result; see declared dimensions",
     "status": "0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch",
     "ddof": "divisor adjustment; nonnegative; default 0",
     "lower": "lower percentile endpoint in [0,100]",
@@ -341,7 +472,9 @@
     "fisher": "0 Pearson kurtosis; 1 Fisher excess",
     "weights": "observation weights by column; ignored when has_weights=0",
     "has_weights": "0 omit weights; 1 apply weights",
-    "p": "finite power; zero selects geometric mean"
+    "p": "finite power; zero selects geometric mean",
+    "n_compare": "reference observations per column; zero permitted",
+    "compare": "column-major reference samples"
   },
   "outputs": {
     "fortran": "src/c_api/generated/descriptive_slices_generated.f90",

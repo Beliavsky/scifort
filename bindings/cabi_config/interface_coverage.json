@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2609,
+    "array_adapters": 2613,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3900,
-    "python": 3807,
+    "exports": 3904,
+    "python": 3811,
     "scalar": 1192
   },
   "procedures": [
@@ -8462,6 +8462,18 @@
       "python": "descriptive_slices.gmean"
     },
     {
+      "array_adapter": "scifort_descriptive_gstd_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_gstd",
+      "python": "descriptive_slices.gstd"
+    },
+    {
+      "array_adapter": "scifort_descriptive_gzscore_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_gzscore",
+      "python": "descriptive_slices.gzscore"
+    },
+    {
       "array_adapter": "scifort_descriptive_hmean_slices_f64",
       "module": "scifort_descriptive_slices_bridge",
       "procedure": "slices_hmean",
@@ -8514,6 +8526,18 @@
       "module": "scifort_descriptive_slices_bridge",
       "procedure": "slices_variation",
       "python": "descriptive_slices.variation"
+    },
+    {
+      "array_adapter": "scifort_descriptive_zmap_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_zmap",
+      "python": "descriptive_slices.zmap"
+    },
+    {
+      "array_adapter": "scifort_descriptive_zscore_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_zscore",
+      "python": "descriptive_slices.zscore"
     },
     {
       "bulk": "scifort_dgamma_cdf_vec_f64",

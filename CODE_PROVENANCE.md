@@ -14183,3 +14183,18 @@ checked-build failure; compiler/runtime internals have not been established.
 Scalar formulas, constants and public signatures are unchanged. Readable shape
 contracts cover forty reviewed mean/weight-helper procedures. Tests and the
 corrected earlier crash diagnosis are in `docs/descriptive_c_api.md`.
+
+## Standardization slice interfaces
+
+The zscore, gzscore, zmap and geometric standard deviation adapters, manifests,
+Python packing layer and integration tests are original SciFort MIT integration
+code. They call the existing descriptive standardization engine and introduce
+no numerical formula, approximation, coefficient or dependency. Native notices
+and provenance remain authoritative. No external implementation is imported or
+adapted; installed SciPy 1.15.3 supplies independent public-function references.
+
+Readable shape documentation covers 167 native rank wrappers and engine
+procedures, including private vector/statistics helpers. Native executable
+tokens are unchanged. The reusable generator/runtime is unchanged; SciFort
+shape, status and NaN policies remain in its consuming integration layer.
+Validation and compatibility limits are recorded in `docs/descriptive_c_api.md`.

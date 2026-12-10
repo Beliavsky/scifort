@@ -5,9 +5,15 @@ program test_descriptive_c_api
     use scifort_descriptive_lowrank, only : sem, variation, iqr, &
         median_abs_deviation, moment, skew, kurtosis, gmean, hmean, pmean
     use scifort_c_api_generated_descriptive_slices
+    use scifort_descriptive_standardize_engine, only : zscore_all_assumed_rank, &
+        gzscore_all_assumed_rank, zmap_all_assumed_rank, gstd_vector_core
     implicit none
     real(dp) :: x(4,2), value(2), expected(2), nan, weights(4,2)
     integer :: i, status
+    real(dp) :: standardized(4,2), comparison(3,2)
+    real(dp), allocatable :: column(:)
+    integer, allocatable :: dims(:)
+    logical :: ok
 
     x = reshape([1.0_dp,2.0_dp,4.0_dp,8.0_dp,3.0_dp,6.0_dp,7.0_dp,11.0_dp],[4,2])
     nan = ieee_value(0.0_dp,ieee_quiet_nan)
@@ -41,6 +47,28 @@ program test_descriptive_c_api
     call check(status == 0 .and. all(value == expected))
     expected = [(pmean(x(:,i),2.0_dp,weights=weights(:,i)),i=1,2)]
     call scifort_descriptive_pmean_slices_f64(4,2,x,weights,1,2.0_dp,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    call scifort_descriptive_zscore_slices_f64(4,2,x,0,0,standardized,status)
+    call check(status == 0)
+    do i=1,2
+        call zscore_all_assumed_rank(x(:,i),0,'propagate',column,dims,ok)
+        call check(ok .and. all(standardized(:,i) == column))
+    end do
+    call scifort_descriptive_gzscore_slices_f64(4,2,x,1,0,standardized,status)
+    call check(status == 0)
+    do i=1,2
+        call gzscore_all_assumed_rank(x(:,i),1,'propagate',column,dims,ok)
+        call check(ok .and. all(standardized(:,i) == column))
+    end do
+    comparison = x(1:3,:)
+    call scifort_descriptive_zmap_slices_f64(4,2,3,x,comparison,0,0,standardized,status)
+    call check(status == 0)
+    do i=1,2
+        call zmap_all_assumed_rank(x(:,i),comparison(:,i),0,'propagate',column,dims,ok)
+        call check(ok .and. all(standardized(:,i) == column))
+    end do
+    expected = [(gstd_vector_core(x(:,i),1,'propagate'),i=1,2)]
+    call scifort_descriptive_gstd_slices_f64(4,2,x,1,0,value,status)
     call check(status == 0 .and. all(value == expected))
     x(1,2) = nan
     value = 91.0_dp

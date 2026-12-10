@@ -27,6 +27,27 @@ int main(void) {
     if (status || fabs(y[0]-2.5)>1e-14) return 13;
     scifort_descriptive_pmean_slices_f64(4,2,x,weights,1,2,0,y,&status);
     if (status || fabs(y[0]-sqrt(10.))>1e-14) return 14;
+    {
+        double z[8], refs[6] = {1,2,3,3,4,5};
+        scifort_descriptive_zscore_slices_f64(4,2,x,0,0,z,&status);
+        if (status || fabs(z[0]+1.5/sqrt(1.25))>1e-14) return 15;
+        scifort_descriptive_gzscore_slices_f64(4,2,x,0,0,z,&status);
+        if (status || !(z[0]<0 && z[3]>0)) return 16;
+        scifort_descriptive_zmap_slices_f64(4,2,3,x,refs,0,0,z,&status);
+        if (status || fabs(z[0]+1/sqrt(2./3.))>1e-14) return 17;
+        scifort_descriptive_gstd_slices_f64(4,2,x,1,0,y,&status);
+        if (status || !(y[0]>1 && y[1]>1)) return 18;
+        z[0]=93;
+        scifort_descriptive_zscore_slices_f64(-1,2,x,0,0,z,&status);
+        if (status!=1 || z[0]!=93) return 19;
+        scifort_descriptive_gzscore_slices_f64(4,2,x,-1,0,z,&status);
+        if (status!=1 || z[0]!=93) return 20;
+        scifort_descriptive_zmap_slices_f64(4,2,-1,x,refs,0,0,z,&status);
+        if (status!=1 || z[0]!=93) return 21;
+        y[0]=94;
+        scifort_descriptive_gstd_slices_f64(4,-1,x,1,0,y,&status);
+        if (status!=1 || y[0]!=94) return 22;
+    }
     y[0]=91; y[1]=92;
     scifort_descriptive_sem_slices_f64(-1,2,x,1,0,y,&status);
     if (status!=1 || y[0]!=91 || y[1]!=92) return 8;

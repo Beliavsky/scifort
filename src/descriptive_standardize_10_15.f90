@@ -112,8 +112,12 @@ module scifort_descriptive_standardize_10_15
 contains
 
     pure function zmap_rank10(scores, compare, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :) !! values standardized against compare
-        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :) !! reference values supplying mean and variance
+        !! r=10, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Outside axis, n(d) and m(d) must agree or one must equal 1.
+        !! Result extents broadcast outside axis and retain n(axis).
+        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :) !! shape (m(1),...,m(r)); reference observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 10; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -138,8 +142,12 @@ contains
     end function zmap_rank10
 
     pure function zmap_rank11(scores, compare, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :) !! values standardized against compare
-        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :) !! reference values supplying mean and variance
+        !! r=11, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Outside axis, n(d) and m(d) must agree or one must equal 1.
+        !! Result extents broadcast outside axis and retain n(axis).
+        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :) !! shape (m(1),...,m(r)); reference observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 11; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -164,8 +172,12 @@ contains
     end function zmap_rank11
 
     pure function zmap_rank12(scores, compare, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :, :) !! values standardized against compare
-        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :, :) !! reference values supplying mean and variance
+        !! r=12, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Outside axis, n(d) and m(d) must agree or one must equal 1.
+        !! Result extents broadcast outside axis and retain n(axis).
+        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (m(1),...,m(r)); reference observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 12; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -190,8 +202,12 @@ contains
     end function zmap_rank12
 
     pure function zmap_rank13(scores, compare, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :, :, :) !! values standardized against compare
-        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :, :, :) !! reference values supplying mean and variance
+        !! r=13, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Outside axis, n(d) and m(d) must agree or one must equal 1.
+        !! Result extents broadcast outside axis and retain n(axis).
+        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (m(1),...,m(r)); reference observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 13; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -216,8 +232,12 @@ contains
     end function zmap_rank13
 
     pure function zmap_rank14(scores, compare, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! values standardized against compare
-        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! reference values supplying mean and variance
+        !! r=14, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Outside axis, n(d) and m(d) must agree or one must equal 1.
+        !! Result extents broadcast outside axis and retain n(axis).
+        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (m(1),...,m(r)); reference observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 14; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -242,8 +262,13 @@ contains
     end function zmap_rank14
 
     pure function zmap_rank15(scores, compare, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! values standardized against compare
-        real(dp), intent(in) :: compare(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! reference values supplying mean and variance
+        !! r=15, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Outside axis, n(d) and m(d) must agree or one must equal 1.
+        !! Result extents broadcast outside axis and retain n(axis).
+        real(dp), intent(in) :: scores(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        real(dp), intent(in) :: &
+            compare(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (m(1),...,m(r)); reference observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 15; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -268,7 +293,9 @@ contains
     end function zmap_rank15
 
     pure function zscore_rank10(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=10, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 10; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -290,7 +317,9 @@ contains
     end function zscore_rank10
 
     pure function gzscore_rank10(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=10, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 10; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -312,7 +341,9 @@ contains
     end function gzscore_rank10
 
     pure function gstd_rank10(x, axis, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=10, n=shape(x); all extents may be zero.
+        !! Result omits axis; empty reduction slices give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 10; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -335,7 +366,9 @@ contains
     end function gstd_rank10
 
     pure function gstd_keepdims_rank10(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=10, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 10; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -361,7 +394,9 @@ contains
     end function gstd_keepdims_rank10
 
     pure function zscore_rank11(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=11, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 11; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -383,7 +418,9 @@ contains
     end function zscore_rank11
 
     pure function gzscore_rank11(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=11, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 11; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -405,7 +442,9 @@ contains
     end function gzscore_rank11
 
     pure function gstd_rank11(x, axis, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=11, n=shape(x); all extents may be zero.
+        !! Result omits axis; empty reduction slices give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 11; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -428,7 +467,9 @@ contains
     end function gstd_rank11
 
     pure function gstd_keepdims_rank11(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=11, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 11; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -454,7 +495,9 @@ contains
     end function gstd_keepdims_rank11
 
     pure function zscore_rank12(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=12, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 12; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -476,7 +519,9 @@ contains
     end function zscore_rank12
 
     pure function gzscore_rank12(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=12, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 12; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -498,7 +543,9 @@ contains
     end function gzscore_rank12
 
     pure function gstd_rank12(x, axis, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=12, n=shape(x); all extents may be zero.
+        !! Result omits axis; empty reduction slices give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 12; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -521,7 +568,9 @@ contains
     end function gstd_rank12
 
     pure function gstd_keepdims_rank12(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=12, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 12; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -547,7 +596,9 @@ contains
     end function gstd_keepdims_rank12
 
     pure function zscore_rank13(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=13, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 13; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -569,7 +620,9 @@ contains
     end function zscore_rank13
 
     pure function gzscore_rank13(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=13, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 13; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -591,7 +644,9 @@ contains
     end function gzscore_rank13
 
     pure function gstd_rank13(x, axis, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=13, n=shape(x); all extents may be zero.
+        !! Result omits axis; empty reduction slices give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 13; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -614,7 +669,9 @@ contains
     end function gstd_rank13
 
     pure function gstd_keepdims_rank13(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=13, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 13; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -640,7 +697,9 @@ contains
     end function gstd_keepdims_rank13
 
     pure function zscore_rank14(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=14, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 14; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -662,7 +721,9 @@ contains
     end function zscore_rank14
 
     pure function gzscore_rank14(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=14, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 14; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -684,7 +745,9 @@ contains
     end function gzscore_rank14
 
     pure function gstd_rank14(x, axis, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=14, n=shape(x); all extents may be zero.
+        !! Result omits axis; empty reduction slices give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 14; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -707,7 +770,9 @@ contains
     end function gstd_rank14
 
     pure function gstd_keepdims_rank14(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=14, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 14; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -733,7 +798,9 @@ contains
     end function gstd_keepdims_rank14
 
     pure function zscore_rank15(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=15, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 15; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -755,7 +822,9 @@ contains
     end function zscore_rank15
 
     pure function gzscore_rank15(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=15, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 15; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -777,7 +846,9 @@ contains
     end function gzscore_rank15
 
     pure function gstd_rank15(x, axis, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=15, n=shape(x); all extents may be zero.
+        !! Result omits axis; empty reduction slices give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 15; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -800,7 +871,9 @@ contains
     end function gstd_rank15
 
     pure function gstd_keepdims_rank15(x, axis, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations; standardized along axis
+        !! r=15, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! Fortran axis, 1 to 15; default 1
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -826,6 +899,9 @@ contains
     end function gstd_keepdims_rank15
 
     pure function zmap_all_rank10(scores, compare, ddof, nan_policy) result(values)
+        !! r=10, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Result shape matches scores; compare is reduced over all elements.
         real(dp), intent(in) :: scores(:, :, :, :, :, :, :, &
             :, :, :) !! values standardized against whole compare array
         real(dp), intent(in) :: compare(:, :, :, :, :, :, :, &
@@ -849,7 +925,9 @@ contains
         values = reshape(flat, final_shape)
     end function zmap_all_rank10
     pure function zscore_all_rank10(x, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations reduced over every dimension
+        !! r=10, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :)
@@ -868,7 +946,9 @@ contains
         values = reshape(flat, final_shape)
     end function zscore_all_rank10
     pure function gzscore_all_rank10(x, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations reduced over every dimension
+        !! r=10, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :)
@@ -887,7 +967,9 @@ contains
         values = reshape(flat, final_shape)
     end function gzscore_all_rank10
     pure function gstd_all_rank10(x, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations reduced over every dimension
+        !! r=10, n=shape(x); all extents may be zero.
+        !! Result is scalar; empty samples give a numerical NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -898,6 +980,9 @@ contains
         if (.not. ok) value = quiet_nan(0.0_dp)
     end function gstd_all_rank10
     pure function zmap_all_rank11(scores, compare, ddof, nan_policy) result(values)
+        !! r=11, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Result shape matches scores; compare is reduced over all elements.
         real(dp), intent(in) :: scores(:, :, :, :, :, :, :, &
             :, :, :, :) !! values standardized against whole compare array
         real(dp), intent(in) :: compare(:, :, :, :, :, :, :, &
@@ -921,6 +1006,8 @@ contains
         values = reshape(flat, final_shape)
     end function zmap_all_rank11
     pure function zscore_all_rank11(x, ddof, nan_policy) result(values)
+        !! r=11, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
@@ -941,6 +1028,8 @@ contains
         values = reshape(flat, final_shape)
     end function zscore_all_rank11
     pure function gzscore_all_rank11(x, ddof, nan_policy) result(values)
+        !! r=11, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
@@ -961,6 +1050,8 @@ contains
         values = reshape(flat, final_shape)
     end function gzscore_all_rank11
     pure function gstd_all_rank11(x, ddof, nan_policy) result(value)
+        !! r=11, n=shape(x); all extents may be zero.
+        !! Result is scalar; empty samples give a numerical NaN.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
@@ -973,6 +1064,9 @@ contains
         if (.not. ok) value = quiet_nan(0.0_dp)
     end function gstd_all_rank11
     pure function zmap_all_rank12(scores, compare, ddof, nan_policy) result(values)
+        !! r=12, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Result shape matches scores; compare is reduced over all elements.
         real(dp), intent(in) :: scores(:, :, :, :, :, :, :, &
             :, :, :, :, :) !! values standardized against whole compare array
         real(dp), intent(in) :: compare(:, :, :, :, :, :, :, &
@@ -996,6 +1090,8 @@ contains
         values = reshape(flat, final_shape)
     end function zmap_all_rank12
     pure function zscore_all_rank12(x, ddof, nan_policy) result(values)
+        !! r=12, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
@@ -1016,6 +1112,8 @@ contains
         values = reshape(flat, final_shape)
     end function zscore_all_rank12
     pure function gzscore_all_rank12(x, ddof, nan_policy) result(values)
+        !! r=12, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
@@ -1036,6 +1134,8 @@ contains
         values = reshape(flat, final_shape)
     end function gzscore_all_rank12
     pure function gstd_all_rank12(x, ddof, nan_policy) result(value)
+        !! r=12, n=shape(x); all extents may be zero.
+        !! Result is scalar; empty samples give a numerical NaN.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
@@ -1048,6 +1148,9 @@ contains
         if (.not. ok) value = quiet_nan(0.0_dp)
     end function gstd_all_rank12
     pure function zmap_all_rank13(scores, compare, ddof, nan_policy) result(values)
+        !! r=13, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Result shape matches scores; compare is reduced over all elements.
         real(dp), intent(in) :: scores(:, :, :, :, :, :, :, &
             :, :, :, :, :, :) !! values standardized against whole compare array
         real(dp), intent(in) :: compare(:, :, :, :, :, :, :, &
@@ -1071,6 +1174,8 @@ contains
         values = reshape(flat, final_shape)
     end function zmap_all_rank13
     pure function zscore_all_rank13(x, ddof, nan_policy) result(values)
+        !! r=13, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
@@ -1091,6 +1196,8 @@ contains
         values = reshape(flat, final_shape)
     end function zscore_all_rank13
     pure function gzscore_all_rank13(x, ddof, nan_policy) result(values)
+        !! r=13, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
@@ -1111,6 +1218,8 @@ contains
         values = reshape(flat, final_shape)
     end function gzscore_all_rank13
     pure function gstd_all_rank13(x, ddof, nan_policy) result(value)
+        !! r=13, n=shape(x); all extents may be zero.
+        !! Result is scalar; empty samples give a numerical NaN.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
@@ -1123,6 +1232,9 @@ contains
         if (.not. ok) value = quiet_nan(0.0_dp)
     end function gstd_all_rank13
     pure function zmap_all_rank14(scores, compare, ddof, nan_policy) result(values)
+        !! r=14, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Result shape matches scores; compare is reduced over all elements.
         real(dp), intent(in) :: scores(:, :, :, :, :, :, :, &
             :, :, :, :, :, :, :) !! values standardized against whole compare array
         real(dp), intent(in) :: compare(:, :, :, :, :, :, :, &
@@ -1146,6 +1258,8 @@ contains
         values = reshape(flat, final_shape)
     end function zmap_all_rank14
     pure function zscore_all_rank14(x, ddof, nan_policy) result(values)
+        !! r=14, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
@@ -1166,6 +1280,8 @@ contains
         values = reshape(flat, final_shape)
     end function zscore_all_rank14
     pure function gzscore_all_rank14(x, ddof, nan_policy) result(values)
+        !! r=14, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
@@ -1186,6 +1302,8 @@ contains
         values = reshape(flat, final_shape)
     end function gzscore_all_rank14
     pure function gstd_all_rank14(x, ddof, nan_policy) result(value)
+        !! r=14, n=shape(x); all extents may be zero.
+        !! Result is scalar; empty samples give a numerical NaN.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :, :) !! observations reduced over every dimension
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
@@ -1198,6 +1316,9 @@ contains
         if (.not. ok) value = quiet_nan(0.0_dp)
     end function gstd_all_rank14
     pure function zmap_all_rank15(scores, compare, ddof, nan_policy) result(values)
+        !! r=15, n=shape(scores); all extents may be zero.
+        !! m=shape(compare); reference reduction lengths may differ from scores.
+        !! Result shape matches scores; compare is reduced over all elements.
         real(dp), intent(in) :: scores(:, :, :, :, :, :, :, &
             :, :, :, :, :, :, :, &
             :) !! values standardized against whole compare array
@@ -1223,6 +1344,8 @@ contains
         values = reshape(flat, final_shape)
     end function zmap_all_rank15
     pure function zscore_all_rank15(x, ddof, nan_policy) result(values)
+        !! r=15, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :, :, &
             :) !! observations reduced over every dimension
@@ -1244,6 +1367,8 @@ contains
         values = reshape(flat, final_shape)
     end function zscore_all_rank15
     pure function gzscore_all_rank15(x, ddof, nan_policy) result(values)
+        !! r=15, n=shape(x); all extents may be zero.
+        !! Result shape matches x; invalid axes give zero extents.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :, :, &
             :) !! observations reduced over every dimension
@@ -1265,6 +1390,8 @@ contains
         values = reshape(flat, final_shape)
     end function gzscore_all_rank15
     pure function gstd_all_rank15(x, ddof, nan_policy) result(value)
+        !! r=15, n=shape(x); all extents may be zero.
+        !! Result is scalar; empty samples give a numerical NaN.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, &
             :, :, :, :, :, :, :, &
             :) !! observations reduced over every dimension
@@ -1279,8 +1406,11 @@ contains
     end function gstd_all_rank15
 
     pure function gstd_keepdims_dims_rank10(x, axes, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations reduced jointly
-        integer, intent(in) :: axes(:) !! unique one-based dimensions reduced jointly
+        !! k=size(axes); 1 <= k <= r.
+        !! r=10, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        integer, intent(in) :: axes(:) !! shape (k); unique axes in [1,r]
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :)
@@ -1298,8 +1428,11 @@ contains
         values = reshape(reduced, full_shape)
     end function gstd_keepdims_dims_rank10
     pure function gstd_keepdims_dims_rank11(x, axes, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations reduced jointly
-        integer, intent(in) :: axes(:) !! unique one-based dimensions reduced jointly
+        !! k=size(axes); 1 <= k <= r.
+        !! r=11, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        integer, intent(in) :: axes(:) !! shape (k); unique axes in [1,r]
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :)
@@ -1317,8 +1450,11 @@ contains
         values = reshape(reduced, full_shape)
     end function gstd_keepdims_dims_rank11
     pure function gstd_keepdims_dims_rank12(x, axes, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations reduced jointly
-        integer, intent(in) :: axes(:) !! unique one-based dimensions reduced jointly
+        !! k=size(axes); 1 <= k <= r.
+        !! r=12, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        integer, intent(in) :: axes(:) !! shape (k); unique axes in [1,r]
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :)
@@ -1336,8 +1472,11 @@ contains
         values = reshape(reduced, full_shape)
     end function gstd_keepdims_dims_rank12
     pure function gstd_keepdims_dims_rank13(x, axes, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations reduced jointly
-        integer, intent(in) :: axes(:) !! unique one-based dimensions reduced jointly
+        !! k=size(axes); 1 <= k <= r.
+        !! r=13, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        integer, intent(in) :: axes(:) !! shape (k); unique axes in [1,r]
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :)
@@ -1355,8 +1494,11 @@ contains
         values = reshape(reduced, full_shape)
     end function gstd_keepdims_dims_rank13
     pure function gstd_keepdims_dims_rank14(x, axes, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations reduced jointly
-        integer, intent(in) :: axes(:) !! unique one-based dimensions reduced jointly
+        !! k=size(axes); 1 <= k <= r.
+        !! r=14, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        integer, intent(in) :: axes(:) !! shape (k); unique axes in [1,r]
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :, :)
@@ -1374,8 +1516,11 @@ contains
         values = reshape(reduced, full_shape)
     end function gstd_keepdims_dims_rank14
     pure function gstd_keepdims_dims_rank15(x, axes, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations reduced jointly
-        integer, intent(in) :: axes(:) !! unique one-based dimensions reduced jointly
+        !! k=size(axes); 1 <= k <= r.
+        !! r=15, n=shape(x); all extents may be zero.
+        !! Result retains input rank with reduced extents set to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
+        integer, intent(in) :: axes(:) !! shape (k); unique axes in [1,r]
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :)

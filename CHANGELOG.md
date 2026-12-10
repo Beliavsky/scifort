@@ -1,3 +1,14 @@
+## 2026-12-09 - Standardization C and Python interfaces
+
+- Add zscore, gzscore, zmap and geometric standard deviation slice adapters;
+  expose ranks one through fifteen with independent zmap reference lengths,
+  retained-axis broadcasting, axis tuples and caller-owned results.
+- Keep native numerical statements unchanged; document shape constraints in
+  167 native procedures and reviewed bridge contracts.
+- Extend focused tests with native/C equality, SciPy references, NaN rejection,
+  empty inputs, domain endpoints, buffers and C11/C++11 callers. Run the full
+  original native standardization regression alongside previous descriptive tests.
+
 ## 2026-12-09 - Weighted mean interfaces and optional-weight forwarding
 
 - Add geometric, harmonic and power mean C/Python interfaces with broadcast
