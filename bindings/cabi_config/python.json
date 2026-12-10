@@ -22271,6 +22271,13 @@
       ],
       "prefix": "slices_",
       "defaults": {}
+    },
+    "binned_statistics_slices": {
+      "manifests": [
+        "bindings/cabi_config/binned_statistic.json"
+      ],
+      "prefix": "",
+      "defaults": {}
     }
   },
   "reduction_facades": {

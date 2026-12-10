@@ -1,0 +1,707 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/binned_statistic_bridge.f90",
+  "module": "scifort_binned_statistic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_binned_statistic",
+  "header_guard": "SCIFORT_GENERATED_BINNED_STATISTIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "binned_1d": {
+      "symbol": "scifort_binned_statistic_1d_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_dim",
+          "minimum": 1
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_series",
+          "minimum": 0
+        },
+        {
+          "name": "n_bounds",
+          "minimum": 2
+        },
+        {
+          "name": "n_input_edges",
+          "minimum": 0
+        },
+        {
+          "name": "n_core",
+          "minimum": 1
+        },
+        {
+          "name": "n_output_edges",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "native_status": [
+          "n_series"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native 1d binned statistics with staged results.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      }
+    },
+    "binned_1d_callback": {
+      "symbol": "scifort_binned_statistic_1d_callback_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_dim",
+          "minimum": 1
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_series",
+          "minimum": 0
+        },
+        {
+          "name": "n_bounds",
+          "minimum": 2
+        },
+        {
+          "name": "n_input_edges",
+          "minimum": 0
+        },
+        {
+          "name": "n_core",
+          "minimum": 1
+        },
+        {
+          "name": "n_output_edges",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "native_status": [
+          "n_series"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native 1d binned statistics with staged results.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "callbacks": {
+        "stat_func": {
+          "interface": "binned_callback",
+          "signature": "real_vector_to_real",
+          "context": "callback_context"
+        }
+      }
+    },
+    "binned_2d": {
+      "symbol": "scifort_binned_statistic_2d_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_dim",
+          "minimum": 1
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_series",
+          "minimum": 0
+        },
+        {
+          "name": "n_bounds",
+          "minimum": 2
+        },
+        {
+          "name": "n_input_edges",
+          "minimum": 0
+        },
+        {
+          "name": "n_core",
+          "minimum": 1
+        },
+        {
+          "name": "n_output_edges",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "native_status": [
+          "n_series"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native 2d binned statistics with staged results.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      }
+    },
+    "binned_2d_callback": {
+      "symbol": "scifort_binned_statistic_2d_callback_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_dim",
+          "minimum": 1
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_series",
+          "minimum": 0
+        },
+        {
+          "name": "n_bounds",
+          "minimum": 2
+        },
+        {
+          "name": "n_input_edges",
+          "minimum": 0
+        },
+        {
+          "name": "n_core",
+          "minimum": 1
+        },
+        {
+          "name": "n_output_edges",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "native_status": [
+          "n_series"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native 2d binned statistics with staged results.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "callbacks": {
+        "stat_func": {
+          "interface": "binned_callback",
+          "signature": "real_vector_to_real",
+          "context": "callback_context"
+        }
+      }
+    },
+    "binned_dd": {
+      "symbol": "scifort_binned_statistic_dd_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_dim",
+          "minimum": 1
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_series",
+          "minimum": 0
+        },
+        {
+          "name": "n_bounds",
+          "minimum": 2
+        },
+        {
+          "name": "n_input_edges",
+          "minimum": 0
+        },
+        {
+          "name": "n_core",
+          "minimum": 1
+        },
+        {
+          "name": "n_output_edges",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "native_status": [
+          "n_series"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native dd binned statistics with staged results.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      }
+    },
+    "binned_dd_callback": {
+      "symbol": "scifort_binned_statistic_dd_callback_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_dim",
+          "minimum": 1
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_series",
+          "minimum": 0
+        },
+        {
+          "name": "n_bounds",
+          "minimum": 2
+        },
+        {
+          "name": "n_input_edges",
+          "minimum": 0
+        },
+        {
+          "name": "n_core",
+          "minimum": 1
+        },
+        {
+          "name": "n_output_edges",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "native_status": [
+          "n_series"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native dd binned statistics with staged results.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "callbacks": {
+        "stat_func": {
+          "interface": "binned_callback",
+          "signature": "real_vector_to_real",
+          "context": "callback_context"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/binned_statistic_generated.f90",
+    "header": "include/scifort_generated_binned_statistic.h",
+    "coverage": "bindings/cabi_config/binned_statistic_coverage.json",
+    "shape_documentation": "docs/binned_statistic_shapes.md"
+  },
+  "argument_docs": {
+    "sample": "shape (n_obs,n_dim); coordinate rows",
+    "values": "shape (n_values,n_series); value columns; ignored for count",
+    "bins": "shape (n_dim); automatic bin counts",
+    "ranges": "shape (n_bounds,n_dim); lower/upper limits; n_bounds = 2",
+    "has_range": "0 infer limits; 1 use ranges",
+    "input_edges": "shape (n_input_edges,n_dim); padded explicit edge columns",
+    "input_counts": "shape (n_dim); active explicit edge counts",
+    "edge_flags": "shape (n_dim); 0 automatic; 1 explicit edges",
+    "requested_core": "exact interior-bin product",
+    "requested_edges": "exact maximum active edge count",
+    "statistic": "shape (n_core,n_series); C-order interior bins by value series",
+    "bin_edges": "shape (n_output_edges,n_dim); NaN-padded edge columns",
+    "edge_counts": "shape (n_dim); valid edge counts",
+    "statistic_shape": "shape (n_dim); interior bin counts",
+    "binnumber": "shape (n_obs); C-order bin numbers including outliers",
+    "expanded": "shape (n_dim,n_obs); per-dimension bin numbers",
+    "native_status": "shape (n_series); native status; empty-bin NaNs are valid",
+    "n_obs": "extent, >= 0",
+    "n_dim": "extent, >= 1",
+    "n_values": "extent, >= 0",
+    "n_series": "extent, >= 0",
+    "n_bounds": "extent, >= 2",
+    "n_input_edges": "extent, >= 0",
+    "n_core": "extent, >= 1",
+    "n_output_edges": "extent, >= 2",
+    "statistic_code": "1 mean; 2 std; 3 median; 4 count; 5 sum; 6 min; 7 max",
+    "stat_func": "custom vector statistic",
+    "callback_context": "borrowed callback context, may be null",
+    "status": "0 success; 1 invalid call; 3 result-shape mismatch"
+  }
+}

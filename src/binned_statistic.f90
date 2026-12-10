@@ -14,7 +14,8 @@ module scifort_binned_statistic
     abstract interface
         pure function binned_statistic_callback(values) result(value)
             import dp
-            real(dp), intent(in) :: values(:) !! values assigned to one bin
+            implicit none
+            real(dp), intent(in) :: values(:) !! values assigned to one bin; unrestricted length, including empty
             real(dp) :: value
         end function binned_statistic_callback
     end interface
@@ -52,14 +53,17 @@ module scifort_binned_statistic
 
 contains
 
-    pure function binned_statistic(x, values, statistic, bins, range, bin_edges, stat_func) result(res)
-        real(dp), intent(in) :: x(:) !! coordinates to bin
-        real(dp), intent(in), optional :: values(:) !! values summarized within bins
+    recursive pure function binned_statistic(x, values, statistic, bins, range, bin_edges, stat_func) result(res)
+        !! n = size(x) >= 0. Values require length n except built-in count, which ignores them.
+        !! Explicit edges have length ne >= 2. Otherwise automatic bins default to 10.
+        !! Empty coordinates require explicit edges or a range.
+        real(dp), intent(in) :: x(:) !! shape (n); coordinates to bin
+        real(dp), intent(in), optional :: values(:) !! shape (n); values to summarize; ignored for count
         character(len=*), intent(in), optional :: statistic !! mean/std/median/count/sum/min/max
         integer, intent(in), optional :: bins !! equal-width bin count, default 10
         real(dp), intent(in), optional :: range(2) !! lower and upper limits for equal-width bins
-        real(dp), intent(in), optional :: bin_edges(:) !! explicit strictly increasing bin edges
-        procedure(binned_statistic_callback), optional :: stat_func !! custom statistic callback
+        real(dp), intent(in), optional :: bin_edges(:) !! shape (ne); finite strictly increasing edges
+        procedure(binned_statistic_callback), optional :: stat_func !! custom statistic callback; overrides statistic
         type(binned_statistic_result) :: res
 
         integer :: i
@@ -94,17 +98,21 @@ contains
         end if
     end function binned_statistic
 
-    pure function binned_statistic_2d(x, y, values, statistic, bins, range, x_edges, y_edges, &
+    recursive pure function binned_statistic_2d(x, y, values, statistic, bins, range, x_edges, y_edges, &
         stat_func) result(res)
-        real(dp), intent(in) :: x(:) !! first coordinates to bin
-        real(dp), intent(in) :: y(:) !! second coordinates to bin
-        real(dp), intent(in), optional :: values(:) !! values summarized within bins
+        !! n = size(x) >= 0. Values require length n except built-in count, which ignores them.
+        !! nb = size(bins) is 1 or 2; ne_x = size(x_edges) >= 2; ne_y = size(y_edges) >= 2.
+        !! Each explicit edge vector overrides automatic limits/counts on that axis.
+        !! Empty coordinates require explicit edges or a range on each axis.
+        real(dp), intent(in) :: x(:) !! shape (n); first coordinates to bin
+        real(dp), intent(in) :: y(:) !! shape (n); second coordinates to bin
+        real(dp), intent(in), optional :: values(:) !! shape (n); values to summarize; ignored for count
         character(len=*), intent(in), optional :: statistic !! mean/std/median/count/sum/min/max
-        integer, intent(in), optional :: bins(:) !! one shared or two per-axis equal-width counts
+        integer, intent(in), optional :: bins(:) !! shape (nb); shared or per-axis equal-width counts
         real(dp), intent(in), optional :: range(2, 2) !! lower/upper limits by dimension
-        real(dp), intent(in), optional :: x_edges(:) !! explicit x-axis bin edges
-        real(dp), intent(in), optional :: y_edges(:) !! explicit y-axis bin edges
-        procedure(binned_statistic_callback), optional :: stat_func !! custom statistic callback
+        real(dp), intent(in), optional :: x_edges(:) !! shape (ne_x); finite strictly increasing x-axis edges
+        real(dp), intent(in), optional :: y_edges(:) !! shape (ne_y); finite strictly increasing y-axis edges
+        procedure(binned_statistic_callback), optional :: stat_func !! custom statistic callback; overrides statistic
         type(binned_statistic_2d_result) :: res
 
         integer :: bx
@@ -195,16 +203,20 @@ contains
         end do
     end function binned_statistic_2d
 
-    pure function binned_statistic_dd(sample, values, statistic, bins, range, bin_edges, &
+    recursive pure function binned_statistic_dd(sample, values, statistic, bins, range, bin_edges, &
         edge_counts, stat_func) result(res)
-        real(dp), intent(in) :: sample(:, :) !! observations by dimension, shape (n,d)
-        real(dp), intent(in), optional :: values(:) !! values summarized within bins
+        !! n = size(sample,1) >= 0, d = size(sample,2) >= 1. nb = size(bins) is 1 or d.
+        !! ne = size(bin_edges,1) >= 2; active edge_counts are >= 2 and <= ne.
+        !! Absent edge_counts uses all ne entries per column. Values require length n except count.
+        !! Empty rows require explicit edges or a range. Explicit edges apply to every axis.
+        real(dp), intent(in) :: sample(:, :) !! shape (n,d); observations by dimension
+        real(dp), intent(in), optional :: values(:) !! shape (n); values to summarize; ignored for count
         character(len=*), intent(in), optional :: statistic !! mean/std/median/count/sum/min/max
-        integer, intent(in), optional :: bins(:) !! one shared or d per-axis equal-width counts
+        integer, intent(in), optional :: bins(:) !! shape (nb); positive shared or per-axis counts
         real(dp), intent(in), optional :: range(:, :) !! shape (2,d), lower/upper limits
-        real(dp), intent(in), optional :: bin_edges(:, :) !! padded explicit edge columns
-        integer, intent(in), optional :: edge_counts(:) !! valid edge count per explicit column
-        procedure(binned_statistic_callback), optional :: stat_func !! custom statistic callback
+        real(dp), intent(in), optional :: bin_edges(:, :) !! shape (ne,d); padded explicit edge columns
+        integer, intent(in), optional :: edge_counts(:) !! shape (d); valid edge count per explicit column
+        procedure(binned_statistic_callback), optional :: stat_func !! custom statistic callback; overrides statistic
         type(binned_statistic_dd_result) :: res
 
         integer :: d
@@ -345,11 +357,14 @@ contains
     end function binned_statistic_dd
 
     pure subroutine prepare_edges_1d(x, bins, range, explicit_edges, edges, status)
-        real(dp), intent(in) :: x(:) !! coordinates used to infer automatic limits
-        integer, intent(in), optional :: bins !! equal-width bin count
+        !! n = size(x) >= 0; automatic limits require n >= 1 and finite coordinates.
+        !! ne = size(explicit_edges) >= 2 when present. k = ne or effective bins+1 on success, 0 on failure.
+        !! Explicit edges override bins/range; a range permits empty/nonfinite coordinates.
+        real(dp), intent(in) :: x(:) !! shape (n); coordinates used to infer automatic limits
+        integer, intent(in), optional :: bins !! positive equal-width bin count, default 10
         real(dp), intent(in), optional :: range(2) !! requested lower and upper limits
-        real(dp), intent(in), optional :: explicit_edges(:) !! requested bin edges
-        real(dp), allocatable, intent(out) :: edges(:) !! validated/generated bin edges
+        real(dp), intent(in), optional :: explicit_edges(:) !! shape (ne); finite strictly increasing edges
+        real(dp), allocatable, intent(out) :: edges(:) !! shape (k); validated/generated bin edges
         integer, intent(out) :: status !! zero on success
 
         integer :: i
@@ -424,8 +439,9 @@ contains
     end subroutine prepare_edges_1d
 
     pure integer function locate_bin(value, edges) result(bin)
+        !! ne = size(edges) >= 2. Endpoints are finite and strictly increasing.
         real(dp), intent(in) :: value !! coordinate to locate
-        real(dp), intent(in) :: edges(:) !! strictly increasing bin edges
+        real(dp), intent(in) :: edges(:) !! shape (ne); finite strictly increasing bin edges
 
         integer :: i
         integer :: nbins
@@ -465,13 +481,15 @@ contains
         bin = nbins
     end function locate_bin
 
-    pure subroutine calculate_statistic(bin_ids, n_bins, values, statistic, stat_func, output, status)
-        integer, intent(in) :: bin_ids(:) !! interior flat bin id, or zero for outliers
+    recursive pure subroutine calculate_statistic(bin_ids, n_bins, values, statistic, stat_func, output, status)
+        !! n = size(bin_ids) >= 0; n_bins >= 1. Bin IDs are 0 through n_bins.
+        !! Values require length n unless built-in count ignores them; output length is n_bins.
+        integer, intent(in) :: bin_ids(:) !! shape (n); interior flat bin id, or zero for outliers
         integer, intent(in) :: n_bins !! total number of interior bins
-        real(dp), intent(in), optional :: values(:) !! observation values
+        real(dp), intent(in), optional :: values(:) !! shape (n); observation values; ignored for count
         character(len=*), intent(in), optional :: statistic !! built-in statistic name
-        procedure(binned_statistic_callback), optional :: stat_func !! custom statistic callback
-        real(dp), allocatable, intent(out) :: output(:) !! statistic by flat interior bin
+        procedure(binned_statistic_callback), optional :: stat_func !! custom statistic callback; overrides statistic
+        real(dp), allocatable, intent(out) :: output(:) !! shape (n_bins); flat interior-bin statistics
         integer, intent(out) :: status !! zero on success
 
         character(len=16) :: name
@@ -626,7 +644,7 @@ contains
     end subroutine calculate_statistic
 
     pure subroutine sort_real(values)
-        real(dp), intent(inout) :: values(:) !! values sorted ascending in place
+        real(dp), intent(inout) :: values(:) !! values sorted ascending in place; unrestricted length
 
         integer :: i
         integer :: j

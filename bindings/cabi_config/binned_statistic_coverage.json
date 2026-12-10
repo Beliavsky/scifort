@@ -1,0 +1,1023 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "arguments": [
+        "sample",
+        "values",
+        "bins",
+        "ranges",
+        "has_range",
+        "input_edges",
+        "input_counts",
+        "edge_flags",
+        "requested_core",
+        "requested_edges",
+        "statistic_code",
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status",
+        "status"
+      ],
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_dim",
+        "n_values",
+        "n_series",
+        "n_bounds",
+        "n_input_edges",
+        "n_core",
+        "n_output_edges"
+      ],
+      "dimensions": {
+        "n_bounds": 2,
+        "n_core": 1,
+        "n_dim": 1,
+        "n_input_edges": 0,
+        "n_obs": 0,
+        "n_output_edges": 2,
+        "n_series": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "binned_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bounds": {
+            "argument": "ranges",
+            "axis": 1
+          },
+          "n_core": {
+            "argument": "statistic",
+            "axis": 1
+          },
+          "n_dim": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n_input_edges": {
+            "argument": "input_edges",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "sample",
+            "axis": 1
+          },
+          "n_output_edges": {
+            "argument": "bin_edges",
+            "axis": 1
+          },
+          "n_series": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bounds": 2,
+          "n_core": 1,
+          "n_dim": 1,
+          "n_input_edges": 0,
+          "n_obs": 0,
+          "n_output_edges": 2,
+          "n_series": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "native_status": [
+          "n_series"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binned_statistic_1d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "arguments": [
+        "sample",
+        "values",
+        "bins",
+        "ranges",
+        "has_range",
+        "input_edges",
+        "input_counts",
+        "edge_flags",
+        "requested_core",
+        "requested_edges",
+        "stat_func",
+        "callback_context",
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status",
+        "status"
+      ],
+      "callbacks": {
+        "stat_func": {
+          "context": "callback_context",
+          "interface": "binned_callback",
+          "signature": "real_vector_to_real"
+        }
+      },
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_dim",
+        "n_values",
+        "n_series",
+        "n_bounds",
+        "n_input_edges",
+        "n_core",
+        "n_output_edges"
+      ],
+      "dimensions": {
+        "n_bounds": 2,
+        "n_core": 1,
+        "n_dim": 1,
+        "n_input_edges": 0,
+        "n_obs": 0,
+        "n_output_edges": 2,
+        "n_series": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "binned_1d_callback",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bounds": {
+            "argument": "ranges",
+            "axis": 1
+          },
+          "n_core": {
+            "argument": "statistic",
+            "axis": 1
+          },
+          "n_dim": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n_input_edges": {
+            "argument": "input_edges",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "sample",
+            "axis": 1
+          },
+          "n_output_edges": {
+            "argument": "bin_edges",
+            "axis": 1
+          },
+          "n_series": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bounds": 2,
+          "n_core": 1,
+          "n_dim": 1,
+          "n_input_edges": 0,
+          "n_obs": 0,
+          "n_output_edges": 2,
+          "n_series": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "native_status": [
+          "n_series"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binned_statistic_1d_callback_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "arguments": [
+        "sample",
+        "values",
+        "bins",
+        "ranges",
+        "has_range",
+        "input_edges",
+        "input_counts",
+        "edge_flags",
+        "requested_core",
+        "requested_edges",
+        "statistic_code",
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status",
+        "status"
+      ],
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_dim",
+        "n_values",
+        "n_series",
+        "n_bounds",
+        "n_input_edges",
+        "n_core",
+        "n_output_edges"
+      ],
+      "dimensions": {
+        "n_bounds": 2,
+        "n_core": 1,
+        "n_dim": 1,
+        "n_input_edges": 0,
+        "n_obs": 0,
+        "n_output_edges": 2,
+        "n_series": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "binned_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bounds": {
+            "argument": "ranges",
+            "axis": 1
+          },
+          "n_core": {
+            "argument": "statistic",
+            "axis": 1
+          },
+          "n_dim": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n_input_edges": {
+            "argument": "input_edges",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "sample",
+            "axis": 1
+          },
+          "n_output_edges": {
+            "argument": "bin_edges",
+            "axis": 1
+          },
+          "n_series": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bounds": 2,
+          "n_core": 1,
+          "n_dim": 1,
+          "n_input_edges": 0,
+          "n_obs": 0,
+          "n_output_edges": 2,
+          "n_series": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "native_status": [
+          "n_series"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binned_statistic_2d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "arguments": [
+        "sample",
+        "values",
+        "bins",
+        "ranges",
+        "has_range",
+        "input_edges",
+        "input_counts",
+        "edge_flags",
+        "requested_core",
+        "requested_edges",
+        "stat_func",
+        "callback_context",
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status",
+        "status"
+      ],
+      "callbacks": {
+        "stat_func": {
+          "context": "callback_context",
+          "interface": "binned_callback",
+          "signature": "real_vector_to_real"
+        }
+      },
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_dim",
+        "n_values",
+        "n_series",
+        "n_bounds",
+        "n_input_edges",
+        "n_core",
+        "n_output_edges"
+      ],
+      "dimensions": {
+        "n_bounds": 2,
+        "n_core": 1,
+        "n_dim": 1,
+        "n_input_edges": 0,
+        "n_obs": 0,
+        "n_output_edges": 2,
+        "n_series": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "binned_2d_callback",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bounds": {
+            "argument": "ranges",
+            "axis": 1
+          },
+          "n_core": {
+            "argument": "statistic",
+            "axis": 1
+          },
+          "n_dim": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n_input_edges": {
+            "argument": "input_edges",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "sample",
+            "axis": 1
+          },
+          "n_output_edges": {
+            "argument": "bin_edges",
+            "axis": 1
+          },
+          "n_series": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bounds": 2,
+          "n_core": 1,
+          "n_dim": 1,
+          "n_input_edges": 0,
+          "n_obs": 0,
+          "n_output_edges": 2,
+          "n_series": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "native_status": [
+          "n_series"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binned_statistic_2d_callback_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "arguments": [
+        "sample",
+        "values",
+        "bins",
+        "ranges",
+        "has_range",
+        "input_edges",
+        "input_counts",
+        "edge_flags",
+        "requested_core",
+        "requested_edges",
+        "statistic_code",
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status",
+        "status"
+      ],
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_dim",
+        "n_values",
+        "n_series",
+        "n_bounds",
+        "n_input_edges",
+        "n_core",
+        "n_output_edges"
+      ],
+      "dimensions": {
+        "n_bounds": 2,
+        "n_core": 1,
+        "n_dim": 1,
+        "n_input_edges": 0,
+        "n_obs": 0,
+        "n_output_edges": 2,
+        "n_series": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "binned_dd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bounds": {
+            "argument": "ranges",
+            "axis": 1
+          },
+          "n_core": {
+            "argument": "statistic",
+            "axis": 1
+          },
+          "n_dim": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n_input_edges": {
+            "argument": "input_edges",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "sample",
+            "axis": 1
+          },
+          "n_output_edges": {
+            "argument": "bin_edges",
+            "axis": 1
+          },
+          "n_series": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bounds": 2,
+          "n_core": 1,
+          "n_dim": 1,
+          "n_input_edges": 0,
+          "n_obs": 0,
+          "n_output_edges": 2,
+          "n_series": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "native_status": [
+          "n_series"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binned_statistic_dd_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status"
+      ],
+      "arguments": [
+        "sample",
+        "values",
+        "bins",
+        "ranges",
+        "has_range",
+        "input_edges",
+        "input_counts",
+        "edge_flags",
+        "requested_core",
+        "requested_edges",
+        "stat_func",
+        "callback_context",
+        "statistic",
+        "bin_edges",
+        "edge_counts",
+        "statistic_shape",
+        "binnumber",
+        "expanded",
+        "native_status",
+        "status"
+      ],
+      "callbacks": {
+        "stat_func": {
+          "context": "callback_context",
+          "interface": "binned_callback",
+          "signature": "real_vector_to_real"
+        }
+      },
+      "dimension_inputs": {
+        "n_core": "requested_core",
+        "n_output_edges": "requested_edges"
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_dim",
+        "n_values",
+        "n_series",
+        "n_bounds",
+        "n_input_edges",
+        "n_core",
+        "n_output_edges"
+      ],
+      "dimensions": {
+        "n_bounds": 2,
+        "n_core": 1,
+        "n_dim": 1,
+        "n_input_edges": 0,
+        "n_obs": 0,
+        "n_output_edges": 2,
+        "n_series": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "binned_dd_callback",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bounds": {
+            "argument": "ranges",
+            "axis": 1
+          },
+          "n_core": {
+            "argument": "statistic",
+            "axis": 1
+          },
+          "n_dim": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n_input_edges": {
+            "argument": "input_edges",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "sample",
+            "axis": 1
+          },
+          "n_output_edges": {
+            "argument": "bin_edges",
+            "axis": 1
+          },
+          "n_series": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bounds": 2,
+          "n_core": 1,
+          "n_dim": 1,
+          "n_input_edges": 0,
+          "n_obs": 0,
+          "n_output_edges": 2,
+          "n_series": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bin_edges": [
+          "n_output_edges",
+          "n_dim"
+        ],
+        "binnumber": [
+          "n_obs"
+        ],
+        "bins": [
+          "n_dim"
+        ],
+        "edge_counts": [
+          "n_dim"
+        ],
+        "edge_flags": [
+          "n_dim"
+        ],
+        "expanded": [
+          "n_dim",
+          "n_obs"
+        ],
+        "input_counts": [
+          "n_dim"
+        ],
+        "input_edges": [
+          "n_input_edges",
+          "n_dim"
+        ],
+        "native_status": [
+          "n_series"
+        ],
+        "ranges": [
+          "n_bounds",
+          "n_dim"
+        ],
+        "sample": [
+          "n_obs",
+          "n_dim"
+        ],
+        "statistic": [
+          "n_core",
+          "n_series"
+        ],
+        "statistic_shape": [
+          "n_dim"
+        ],
+        "values": [
+          "n_values",
+          "n_series"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binned_statistic_dd_callback_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/binned_statistic_bridge.f90",
+  "source_sha256": "45808fff285d74f8d76b3ca36c18efe7d0feb61ad7091120abbe276f830a805d"
+}

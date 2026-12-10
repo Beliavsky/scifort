@@ -163,6 +163,10 @@ Alexander-Govern, Tukey/Tukey-Kramer, Games-Howell, Dunnett and Poisson means
 tests through `api.multiple_comparisons`, with simultaneous intervals computed
 from saved summaries.
 
+[Binned-statistic interfaces](docs/binned_statistic_c_api.md) provide native
+1D, 2D and multidimensional binning through `api.binned`, with built-in/custom
+statistics, shared-coordinate value batches and caller-owned bin metadata.
+
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier

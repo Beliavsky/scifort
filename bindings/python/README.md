@@ -1,5 +1,14 @@
 # SciFort Python interface
 
+The [binned-statistic interface](../../docs/binned_statistic_c_api.md) provides
+`api.binned.binned_statistic`, `binned_statistic_2d` and `binned_statistic_dd`.
+Built-ins and Python callable statistics use six generated C entry points.
+Coordinate geometry is shared across value batches; outputs include edge
+counts, padded edges, flat and expanded bin numbers, and native status.
+The result properties expose SciPy-style statistic/edge/bin-number access.
+See the contract for native NaN/right-edge differences, callback exceptions,
+empty bins/batches, value axes and caller-owned output buffers.
+
 The [multiple-comparison interface](../../docs/multiple_comparisons_c_api.md)
 provides Alexander-Govern, Tukey/Games-Howell, Dunnett and Poisson means tests
 through `api.multiple_comparisons`. Tukey/Dunnett results expose an independent

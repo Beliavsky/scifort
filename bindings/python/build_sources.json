@@ -9,6 +9,7 @@
     "bessel_misc_values",
     "bessel_zeros",
     "beta_pairs",
+    "binned_statistics_slices",
     "carlson_elliptic_values",
     "censored_bridge",
     "censored_nd",
@@ -632,6 +633,10 @@
       "src/stats/normal.f90",
       "src/stats/student_t.f90"
     ],
+    "src/binned_statistic.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/c_api/airy_values_bridge.f90": [
       "src/kinds.f90",
       "src/special/airy.f90"
@@ -695,6 +700,11 @@
     "src/c_api/betaprime_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/betaprime.f90"
+    ],
+    "src/c_api/binned_statistic_bridge.f90": [
+      "src/binned_statistic.f90",
+      "src/kinds.f90",
+      "src/math.f90"
     ],
     "src/c_api/binomial_probability_bridge.f90": [
       "src/kinds.f90",
@@ -1056,6 +1066,10 @@
     ],
     "src/c_api/generated/betaprime_generated.f90": [
       "src/c_api/betaprime_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/binned_statistic_generated.f90": [
+      "src/c_api/binned_statistic_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/binomial_generated.f90": [
@@ -4734,6 +4748,8 @@
     "scifort_betanbinom_probability_bridge": "src/c_api/betanbinom_probability_bridge.f90",
     "scifort_betaprime": "src/stats/betaprime.f90",
     "scifort_betaprime_probability_bridge": "src/c_api/betaprime_probability_bridge.f90",
+    "scifort_binned_statistic": "src/binned_statistic.f90",
+    "scifort_binned_statistic_bridge": "src/c_api/binned_statistic_bridge.f90",
     "scifort_binomial": "src/stats/binomial.f90",
     "scifort_binomial_probability_bridge": "src/c_api/binomial_probability_bridge.f90",
     "scifort_boltzmann": "src/stats/boltzmann.f90",
@@ -4762,6 +4778,7 @@
     "scifort_c_api_generated_betabinom": "src/c_api/generated/betabinom_generated.f90",
     "scifort_c_api_generated_betanbinom": "src/c_api/generated/betanbinom_generated.f90",
     "scifort_c_api_generated_betaprime": "src/c_api/generated/betaprime_generated.f90",
+    "scifort_c_api_generated_binned_statistic": "src/c_api/generated/binned_statistic_generated.f90",
     "scifort_c_api_generated_binomial": "src/c_api/generated/binomial_generated.f90",
     "scifort_c_api_generated_boltzmann": "src/c_api/generated/boltzmann_generated.f90",
     "scifort_c_api_generated_bradford": "src/c_api/generated/bradford_generated.f90",
@@ -5560,6 +5577,7 @@
     "bindings/python/native/zipf_compat.f90": "0f451348f5aad4f393002fdaeb3d59718a9a03de8a1233656c24a749c0bbe7ea",
     "bindings/python/native/zipfian_compat.f90": "5b8a32bbc2035817257e56c7cdc821af850bc7bb75b35842f66107511229f7b4",
     "src/association_extended.f90": "27e3bf32e76f5387eae2781def97f9658253d147e0c1b3c37cc0e6614105a924",
+    "src/binned_statistic.f90": "2dfd0e986356ed6cc88fcfd9579a17a8c230043a759e13e8211ce931a7718ffd",
     "src/c_api/airy_values_bridge.f90": "8ebeb28173a4a8bad85ace333e2d8e2aa491471b66d211322f1a1a8cbfe3e396",
     "src/c_api/alpha_probability_bridge.f90": "427df81a6fdf88aeda2be182019b2d47198c4cbafb40f3115ac1362f140493dc",
     "src/c_api/anglit_probability_bridge.f90": "e606ebe699e7d94c1de2b4f8b10537928cc8fc7bf62cb85884fbea91de1f1a92",
@@ -5575,6 +5593,7 @@
     "src/c_api/betabinom_probability_bridge.f90": "67f609611a62a071941e3164e7b0c9beeade421dfad4ed47dad637714d31d210",
     "src/c_api/betanbinom_probability_bridge.f90": "b050f8d7e3dea130132eebe42490ac86ef02bd285062c493151eadc2867c0ad9",
     "src/c_api/betaprime_probability_bridge.f90": "5fc4d285d0f18fac47b59f7357e9c8f16240ee396fd271320a017af048e8e0a6",
+    "src/c_api/binned_statistic_bridge.f90": "45808fff285d74f8d76b3ca36c18efe7d0feb61ad7091120abbe276f830a805d",
     "src/c_api/binomial_probability_bridge.f90": "6d9ec5cdc76e752e55f9e75393954e5cc911d6ffefaa2b630d24c93d4d11ae98",
     "src/c_api/boltzmann_probability_bridge.f90": "c8fd592772b556d618d1bcedd80e8b58b38794f9b72de9a741591cc2102cad32",
     "src/c_api/bradford_probability_bridge.f90": "9eda86ba6075565797e6aa8cfddfd8e61366953b88bf51051d519253ddc53b87",
@@ -5653,6 +5672,7 @@
     "src/c_api/generated/betabinom_generated.f90": "e3239579bac2e100cace977a782156cd221c9b8f40b121a3b1e526efdd8a61c2",
     "src/c_api/generated/betanbinom_generated.f90": "c5d9eda9e2d374e1df11fbbd435f4948053692b6274b2aec2f7e6c0eb5db77be",
     "src/c_api/generated/betaprime_generated.f90": "e46612c8c565d17c7b95f83e03bc3139b727886aa2acb1d09a3d1e3f3ba5ff42",
+    "src/c_api/generated/binned_statistic_generated.f90": "ff1485374851b7e44dd53c9be132116da1506bd1c86a1d3e51008fe76a6886af",
     "src/c_api/generated/binomial_generated.f90": "b187c98fa321a98caebcc9dd5a96b67b7c6e11d0f8027cba6f0e73fdbf160c6d",
     "src/c_api/generated/boltzmann_generated.f90": "88dd1b11b1c3f1a6f65e726ac5d4a612bc873cc238a93de5e1664f163cd92f4c",
     "src/c_api/generated/bradford_generated.f90": "bbc5efa579e63e975f1bf93281c9ac0e3174a8a8a991c1fec54b477d39d17253",
@@ -6761,6 +6781,9 @@
     "src/c_api/generated/betabinom_generated.f90",
     "src/c_api/generated/betanbinom_generated.f90",
     "src/c_api/generated/betaprime_generated.f90",
+    "src/binned_statistic.f90",
+    "src/c_api/binned_statistic_bridge.f90",
+    "src/c_api/generated/binned_statistic_generated.f90",
     "src/c_api/generated/binomial_generated.f90",
     "src/c_api/generated/boltzmann_generated.f90",
     "src/c_api/generated/bradford_generated.f90",

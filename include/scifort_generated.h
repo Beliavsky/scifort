@@ -20,6 +20,7 @@
 #include "scifort_generated_betabinom.h"
 #include "scifort_generated_betanbinom.h"
 #include "scifort_generated_betaprime.h"
+#include "scifort_generated_binned_statistic.h"
 #include "scifort_generated_binomial.h"
 #include "scifort_generated_boltzmann.h"
 #include "scifort_generated_bradford.h"

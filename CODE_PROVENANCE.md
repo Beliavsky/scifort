@@ -14438,3 +14438,26 @@ Original native regression assertions and saved SciPy 1.17.0 reference data
 remain intact. Exact native/C comparisons cover all six symbols and all result
 fields; randomized numerical references use tail-appropriate existing Dunnett
 tolerances. See `docs/multiple_comparisons_c_api.md`.
+
+## Binned-statistic interfaces
+
+The binned-statistic bridge, consuming manifests, Python facade and integration
+tests are original SciFort MIT code. They call the existing
+`scifort_binned_statistic` implementation; its original provenance and notices
+above remain authoritative. No external implementation, numerical coefficient,
+dependency or license text is imported. Native numerical statements, signatures
+and imports are preserved. Public methods and the active statistic helper gain
+an explicit recursive prefix to support callback reentry; all constrained
+assumed-shape dummy arrays receive readable shape/size documentation.
+
+All six C adapters, headers and low-level Python methods are generated from
+reviewed configuration. They use the reusable synchronous-vector callback
+policy added in the preceding generator checkpoint. Project-specific binning
+geometry, capacities, result conversion and Python value-batch layouts remain
+in SciFort's integration layer. Generator implementation/runtime are unchanged
+by this consuming batch. SciPy 1.15.3 public outputs supply independent numerical
+comparisons; original native regression assertions and saved SciPy 1.17.0 data
+are retained. Direct native/C checks cover every symbol/result field. The
+documented native right-edge, NaN-minimum and empty-callback differences are
+preserved rather than hidden by reference tolerances. See
+`docs/binned_statistic_c_api.md` for validation commands and contracts.

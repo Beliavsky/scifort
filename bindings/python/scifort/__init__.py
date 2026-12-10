@@ -31,6 +31,7 @@ from .association import Association
 from .contingency import Contingency
 from .multiple_comparisons import MultipleComparisons, MultipleComparisonResult
 
+from .binned import BinnedStatistics, BinnedStatisticResult
 from ._runtime import ArrayResult
 
 class Scifort(API):
@@ -62,6 +63,7 @@ class Scifort(API):
         self.association = Association(self.association_slices)
         self.contingency = Contingency(self.contingency_slices)
         self.multiple_comparisons = MultipleComparisons(self.multiple_comparisons_slices)
+        self.binned = BinnedStatistics(self.binned_statistics_slices)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""
@@ -99,7 +101,7 @@ class Scifort(API):
 __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchFitResult', 'Likelihoods',
            'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
            'PoissonBinomialBatch', 'NormalInverseGammaBatch',
-           'Scores', 'PowerTransforms', 'ArrayResult', 'MultipleComparisonResult',
+           'Scores', 'PowerTransforms', 'BinnedStatisticResult', 'ArrayResult', 'MultipleComparisonResult',
            'RandomState', 'GaussianKDE', 'QMCEngine',
            'QMCMultinomial', 'QMCNormal', 'PoissonDisk',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

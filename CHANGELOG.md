@@ -1,3 +1,16 @@
+## 2026-12-10 - Binned-statistic interfaces
+
+- Add six generated C adapters and `api.binned` for all three public native
+  binning procedures, including built-in and custom statistics, 2D mixed edges,
+  DD padded edges, value batches, axes and both bin-number representations.
+- Use the reusable callback generator with per-call lifetimes, owned callback
+  inputs, deferred exceptions and staged outputs. Guard exact output capacities
+  and interior/outlier grid arithmetic before native evaluation or publication.
+- Document constrained assumed-shape arrays throughout the native module;
+  explicitly permit recursion in the public methods and active statistic helper.
+  Native numerical statements are unchanged. Add checked/optimized native,
+  C/C++ and Python regressions; see `docs/binned_statistic_c_api.md`.
+
 ## 2026-12-10 - Reusable synchronous callback generation
 
 - Add a reviewed real-vector-to-real callback policy to the reusable generator.
@@ -7,7 +20,7 @@
   deferred exceptions and staged output buffers. Add independent C/C++/Python
   checked and optimized tests, including empty vectors, context pointers,
   recursion, concurrent calls and exception recovery.
-- This adds generator capability; binned-statistic integration remains pending.
+- This checkpoint adds generator capability for subsequent numerical integrations.
 
 ## 2026-12-10 - Multiple-comparison interfaces
 

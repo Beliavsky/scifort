@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3993 |
+| exports | 3999 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2702 |
+| array_adapters | 2708 |
 | elementwise | 1192 |
-| python | 3900 |
+| python | 3906 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -162,6 +162,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_betaprime_probability_bridge | betaprime_pdf | scifort_betaprime_pdf_f64 | scifort_betaprime_pdf_vec_f64 |  | scifort_betaprime_pdf_elementwise_f64 | betaprime.pdf |
 | scifort_betaprime_probability_bridge | betaprime_ppf | scifort_betaprime_ppf_f64 | scifort_betaprime_ppf_vec_f64 |  | scifort_betaprime_ppf_elementwise_f64 | betaprime.ppf |
 | scifort_betaprime_probability_bridge | betaprime_sf | scifort_betaprime_sf_f64 | scifort_betaprime_sf_vec_f64 |  | scifort_betaprime_sf_elementwise_f64 | betaprime.sf |
+| scifort_binned_statistic_bridge | binned_1d |  |  | scifort_binned_statistic_1d_f64 |  | binned_statistics_slices.binned_1d |
+| scifort_binned_statistic_bridge | binned_1d_callback |  |  | scifort_binned_statistic_1d_callback_f64 |  | binned_statistics_slices.binned_1d_callback |
+| scifort_binned_statistic_bridge | binned_2d |  |  | scifort_binned_statistic_2d_f64 |  | binned_statistics_slices.binned_2d |
+| scifort_binned_statistic_bridge | binned_2d_callback |  |  | scifort_binned_statistic_2d_callback_f64 |  | binned_statistics_slices.binned_2d_callback |
+| scifort_binned_statistic_bridge | binned_dd |  |  | scifort_binned_statistic_dd_f64 |  | binned_statistics_slices.binned_dd |
+| scifort_binned_statistic_bridge | binned_dd_callback |  |  | scifort_binned_statistic_dd_callback_f64 |  | binned_statistics_slices.binned_dd_callback |
 | scifort_binomial_probability_bridge | binomial_cdf | scifort_binomial_cdf_f64 | scifort_binomial_cdf_vec_f64 |  | scifort_binomial_cdf_elementwise_f64 | binomial.cdf |
 | scifort_binomial_probability_bridge | binomial_isf | scifort_binomial_isf_f64 | scifort_binomial_isf_vec_f64 |  | scifort_binomial_isf_elementwise_f64 | binomial.isf |
 | scifort_binomial_probability_bridge | binomial_logcdf | scifort_binomial_logcdf_f64 | scifort_binomial_logcdf_vec_f64 |  | scifort_binomial_logcdf_elementwise_f64 | binomial.logcdf |

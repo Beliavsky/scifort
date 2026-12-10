@@ -239,5 +239,6 @@
   "resampling.json",
   "association.json",
   "contingency.json",
-  "multiple_comparisons.json"
+  "multiple_comparisons.json",
+  "binned_statistic.json"
 ]

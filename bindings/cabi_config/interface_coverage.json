@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2702,
+    "array_adapters": 2708,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3993,
-    "python": 3900,
+    "exports": 3999,
+    "python": 3906,
     "scalar": 1192
   },
   "procedures": [
@@ -1210,6 +1210,42 @@
       "python": "betaprime.sf",
       "scalar": "scifort_betaprime_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_binned_statistic_1d_f64",
+      "module": "scifort_binned_statistic_bridge",
+      "procedure": "binned_1d",
+      "python": "binned_statistics_slices.binned_1d"
+    },
+    {
+      "array_adapter": "scifort_binned_statistic_1d_callback_f64",
+      "module": "scifort_binned_statistic_bridge",
+      "procedure": "binned_1d_callback",
+      "python": "binned_statistics_slices.binned_1d_callback"
+    },
+    {
+      "array_adapter": "scifort_binned_statistic_2d_f64",
+      "module": "scifort_binned_statistic_bridge",
+      "procedure": "binned_2d",
+      "python": "binned_statistics_slices.binned_2d"
+    },
+    {
+      "array_adapter": "scifort_binned_statistic_2d_callback_f64",
+      "module": "scifort_binned_statistic_bridge",
+      "procedure": "binned_2d_callback",
+      "python": "binned_statistics_slices.binned_2d_callback"
+    },
+    {
+      "array_adapter": "scifort_binned_statistic_dd_f64",
+      "module": "scifort_binned_statistic_bridge",
+      "procedure": "binned_dd",
+      "python": "binned_statistics_slices.binned_dd"
+    },
+    {
+      "array_adapter": "scifort_binned_statistic_dd_callback_f64",
+      "module": "scifort_binned_statistic_bridge",
+      "procedure": "binned_dd_callback",
+      "python": "binned_statistics_slices.binned_dd_callback"
     },
     {
       "bulk": "scifort_binomial_cdf_vec_f64",
