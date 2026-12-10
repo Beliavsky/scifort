@@ -14251,3 +14251,21 @@ apart from splitting declarations for individual argument documentation.
 Structured contracts apply only to reviewed bridges. Generator/runtime code is
 unchanged. See `docs/descriptive_results_c_api.md` for contracts and validation,
 including the independently reproduced pre-existing rank-15 `-ftrapv` abort.
+
+## Hypothesis-test column interfaces
+
+The hypothesis bridge, consuming manifest, Python facade and integration tests
+are original SciFort MIT code calling the existing native hypothesis module.
+No external implementation, coefficient, approximation or dependency is imported
+or adapted. Existing numerical provenance and notices remain authoritative;
+installed SciPy 1.15.3 public functions supply independent references only.
+The facade handles NumPy axes and broadcasting; the bridge maps enum flags,
+paired/independent NaN omission, integer-overflow guards and native derived-type
+fields into staged caller-owned arrays. It exposes the existing asymptotic
+Mann-Whitney method without silently selecting an exact/resampling method.
+
+Readable shape documentation covers six native sample procedures and the shared
+Pearson helper; the native summary-count limit is also documented. Native
+executable tokens and import statements are unchanged. Structured contracts
+remain confined to seven reviewed bridge procedures. Generator/runtime code is
+unchanged. See `docs/hypothesis_c_api.md` for contracts and focused validation.

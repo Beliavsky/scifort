@@ -40,6 +40,7 @@
     "fit_batch",
     "fit_bridge",
     "hankel_values",
+    "hypothesis_slices",
     "integer_sequences",
     "integrals",
     "invwishart",
@@ -1378,6 +1379,10 @@
       "src/c_api/hypergeom_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/hypothesis_generated.f90": [
+      "src/c_api/hypothesis_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/hypsecant_generated.f90": [
       "src/c_api/hypsecant_probability_bridge.f90",
       "src/kinds.f90"
@@ -2020,6 +2025,10 @@
       "src/kinds.f90",
       "src/stats/hypergeom.f90"
     ],
+    "src/c_api/hypothesis_bridge.f90": [
+      "src/hypothesis.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/hypsecant_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/hypsecant.f90"
@@ -2524,12 +2533,135 @@
     "src/constants.f90": [
       "src/kinds.f90"
     ],
+    "src/descriptive.f90": [
+      "src/descriptive_circular_1_8.f90",
+      "src/descriptive_circular_9_15.f90",
+      "src/descriptive_entropy_1_8.f90",
+      "src/descriptive_entropy_9_15.f90",
+      "src/descriptive_expectile_sigmaclip.f90",
+      "src/descriptive_frequency_1_8.f90",
+      "src/descriptive_frequency_9_15.f90",
+      "src/descriptive_frequency_engine.f90",
+      "src/descriptive_highrank_means.f90",
+      "src/descriptive_highrank_stats_10_15.f90",
+      "src/descriptive_highrank_stats_5_9.f90",
+      "src/descriptive_highrank_weights_10_15.f90",
+      "src/descriptive_highrank_weights_4_9.f90",
+      "src/descriptive_kstat_1_8.f90",
+      "src/descriptive_kstat_9_15.f90",
+      "src/descriptive_lmoment_1_8.f90",
+      "src/descriptive_lmoment_9_15.f90",
+      "src/descriptive_lowrank.f90",
+      "src/descriptive_named_scale_highrank.f90",
+      "src/descriptive_named_scale_lowrank.f90",
+      "src/descriptive_proportion_trim_1_8.f90",
+      "src/descriptive_proportion_trim_9_15.f90",
+      "src/descriptive_rank_1_8.f90",
+      "src/descriptive_rank_9_15.f90",
+      "src/descriptive_standardize_10_15.f90",
+      "src/descriptive_standardize_1_9.f90",
+      "src/descriptive_summary_engine.f90",
+      "src/descriptive_trimmed_1_8.f90",
+      "src/descriptive_trimmed_9_15.f90"
+    ],
+    "src/descriptive_circular_1_8.f90": [
+      "src/descriptive_circular_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_circular_9_15.f90": [
+      "src/descriptive_circular_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/descriptive_circular_engine.f90": [
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/descriptive_entropy_1_8.f90": [
+      "src/descriptive_entropy_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_entropy_9_15.f90": [
+      "src/descriptive_entropy_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_entropy_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90"
+    ],
+    "src/descriptive_expectile_sigmaclip.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_frequency_1_8.f90": [
+      "src/descriptive_frequency_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_frequency_9_15.f90": [
+      "src/descriptive_frequency_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_frequency_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_highrank_means.f90": [
+      "src/descriptive_lowrank.f90",
+      "src/kinds.f90"
+    ],
+    "src/descriptive_highrank_stats_10_15.f90": [
+      "src/descriptive_highrank_stats_engine.f90",
+      "src/kinds.f90"
+    ],
+    "src/descriptive_highrank_stats_5_9.f90": [
+      "src/descriptive_highrank_stats_engine.f90",
+      "src/kinds.f90"
+    ],
+    "src/descriptive_highrank_stats_engine.f90": [
+      "src/descriptive_lowrank.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_highrank_weights_10_15.f90": [
+      "src/descriptive_weighted_engine.f90",
+      "src/kinds.f90"
+    ],
+    "src/descriptive_highrank_weights_4_9.f90": [
+      "src/descriptive_weighted_engine.f90",
+      "src/kinds.f90"
+    ],
+    "src/descriptive_kstat_1_8.f90": [
+      "src/descriptive_kstat_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_kstat_9_15.f90": [
+      "src/descriptive_kstat_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/descriptive_kstat_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_lmoment_1_8.f90": [
+      "src/descriptive_lmoment_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_lmoment_9_15.f90": [
+      "src/descriptive_lmoment_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_lmoment_engine.f90": [
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -2541,11 +2673,52 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/descriptive_named_scale_highrank.f90": [
+      "src/descriptive_highrank_stats_10_15.f90",
+      "src/descriptive_highrank_stats_5_9.f90",
+      "src/descriptive_named_scale_engine.f90",
+      "src/kinds.f90"
+    ],
+    "src/descriptive_named_scale_lowrank.f90": [
+      "src/descriptive_lowrank.f90",
+      "src/descriptive_named_scale_engine.f90",
+      "src/kinds.f90"
+    ],
+    "src/descriptive_proportion_trim_1_8.f90": [
+      "src/descriptive_proportion_trim_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_proportion_trim_9_15.f90": [
+      "src/descriptive_proportion_trim_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/descriptive_proportion_trim_engine.f90": [
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/descriptive_rank_1_8.f90": [
+      "src/descriptive_rank_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_rank_9_15.f90": [
+      "src/descriptive_rank_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/descriptive_rank_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_standardize_10_15.f90": [
+      "src/descriptive_standardize_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_standardize_1_9.f90": [
+      "src/descriptive_standardize_engine.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -2558,7 +2731,22 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/descriptive_trimmed_1_8.f90": [
+      "src/descriptive_trimmed_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_trimmed_9_15.f90": [
+      "src/descriptive_trimmed_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/descriptive_trimmed_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_weighted_engine.f90": [
+      "src/descriptive_lowrank.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -2575,6 +2763,14 @@
       "src/kinds.f90",
       "src/likelihood.f90",
       "src/math.f90"
+    ],
+    "src/hypothesis.f90": [
+      "src/descriptive.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/beta.f90",
+      "src/stats/normal.f90",
+      "src/stats/student_t.f90"
     ],
     "src/kinds.f90": [],
     "src/likelihood.f90": [
@@ -4489,6 +4685,7 @@
     "scifort_c_api_generated_halfnorm": "src/c_api/generated/halfnorm_generated.f90",
     "scifort_c_api_generated_hankel_values": "src/c_api/generated/hankel_values_generated.f90",
     "scifort_c_api_generated_hypergeom": "src/c_api/generated/hypergeom_generated.f90",
+    "scifort_c_api_generated_hypothesis": "src/c_api/generated/hypothesis_generated.f90",
     "scifort_c_api_generated_hypsecant": "src/c_api/generated/hypsecant_generated.f90",
     "scifort_c_api_generated_integer_sequences": "src/c_api/generated/integer_sequences_generated.f90",
     "scifort_c_api_generated_integrals": "src/c_api/generated/integrals_generated.f90",
@@ -4660,17 +4857,49 @@
     "scifort_crystalball": "src/stats/crystalball.f90",
     "scifort_crystalball_probability_bridge": "src/c_api/crystalball_probability_bridge.f90",
     "scifort_density_batch_bridge": "src/c_api/density_batch_bridge.f90",
+    "scifort_descriptive": "src/descriptive.f90",
+    "scifort_descriptive_circular_1_8": "src/descriptive_circular_1_8.f90",
+    "scifort_descriptive_circular_9_15": "src/descriptive_circular_9_15.f90",
     "scifort_descriptive_circular_engine": "src/descriptive_circular_engine.f90",
+    "scifort_descriptive_entropy_1_8": "src/descriptive_entropy_1_8.f90",
+    "scifort_descriptive_entropy_9_15": "src/descriptive_entropy_9_15.f90",
+    "scifort_descriptive_entropy_engine": "src/descriptive_entropy_engine.f90",
+    "scifort_descriptive_expectile_sigmaclip": "src/descriptive_expectile_sigmaclip.f90",
+    "scifort_descriptive_frequency_1_8": "src/descriptive_frequency_1_8.f90",
+    "scifort_descriptive_frequency_9_15": "src/descriptive_frequency_9_15.f90",
+    "scifort_descriptive_frequency_engine": "src/descriptive_frequency_engine.f90",
+    "scifort_descriptive_highrank_means": "src/descriptive_highrank_means.f90",
+    "scifort_descriptive_highrank_stats_10_15": "src/descriptive_highrank_stats_10_15.f90",
+    "scifort_descriptive_highrank_stats_5_9": "src/descriptive_highrank_stats_5_9.f90",
+    "scifort_descriptive_highrank_stats_engine": "src/descriptive_highrank_stats_engine.f90",
+    "scifort_descriptive_highrank_weights_10_15": "src/descriptive_highrank_weights_10_15.f90",
+    "scifort_descriptive_highrank_weights_4_9": "src/descriptive_highrank_weights_4_9.f90",
+    "scifort_descriptive_kstat_1_8": "src/descriptive_kstat_1_8.f90",
+    "scifort_descriptive_kstat_9_15": "src/descriptive_kstat_9_15.f90",
     "scifort_descriptive_kstat_engine": "src/descriptive_kstat_engine.f90",
+    "scifort_descriptive_lmoment_1_8": "src/descriptive_lmoment_1_8.f90",
+    "scifort_descriptive_lmoment_9_15": "src/descriptive_lmoment_9_15.f90",
+    "scifort_descriptive_lmoment_engine": "src/descriptive_lmoment_engine.f90",
     "scifort_descriptive_lowrank": "src/descriptive_lowrank.f90",
     "scifort_descriptive_named_scale_engine": "src/descriptive_named_scale_engine.f90",
+    "scifort_descriptive_named_scale_highrank": "src/descriptive_named_scale_highrank.f90",
+    "scifort_descriptive_named_scale_lowrank": "src/descriptive_named_scale_lowrank.f90",
+    "scifort_descriptive_proportion_trim_1_8": "src/descriptive_proportion_trim_1_8.f90",
+    "scifort_descriptive_proportion_trim_9_15": "src/descriptive_proportion_trim_9_15.f90",
     "scifort_descriptive_proportion_trim_engine": "src/descriptive_proportion_trim_engine.f90",
+    "scifort_descriptive_rank_1_8": "src/descriptive_rank_1_8.f90",
+    "scifort_descriptive_rank_9_15": "src/descriptive_rank_9_15.f90",
     "scifort_descriptive_rank_engine": "src/descriptive_rank_engine.f90",
     "scifort_descriptive_results_bridge": "src/c_api/descriptive_results_bridge.f90",
     "scifort_descriptive_slices_bridge": "src/c_api/descriptive_slices_bridge.f90",
+    "scifort_descriptive_standardize_10_15": "src/descriptive_standardize_10_15.f90",
+    "scifort_descriptive_standardize_1_9": "src/descriptive_standardize_1_9.f90",
     "scifort_descriptive_standardize_engine": "src/descriptive_standardize_engine.f90",
     "scifort_descriptive_summary_engine": "src/descriptive_summary_engine.f90",
+    "scifort_descriptive_trimmed_1_8": "src/descriptive_trimmed_1_8.f90",
+    "scifort_descriptive_trimmed_9_15": "src/descriptive_trimmed_9_15.f90",
     "scifort_descriptive_trimmed_engine": "src/descriptive_trimmed_engine.f90",
+    "scifort_descriptive_weighted_engine": "src/descriptive_weighted_engine.f90",
     "scifort_dgamma": "src/stats/dgamma.f90",
     "scifort_dgamma_probability_bridge": "src/c_api/dgamma_probability_bridge.f90",
     "scifort_digamma": "src/special/digamma.f90",
@@ -4767,6 +4996,8 @@
     "scifort_hypergeom": "src/stats/hypergeom.f90",
     "scifort_hypergeom_probability_bridge": "src/c_api/hypergeom_probability_bridge.f90",
     "scifort_hypergeometric": "src/special/hypergeometric.f90",
+    "scifort_hypothesis": "src/hypothesis.f90",
+    "scifort_hypothesis_bridge": "src/c_api/hypothesis_bridge.f90",
     "scifort_hypsecant": "src/stats/hypsecant.f90",
     "scifort_hypsecant_probability_bridge": "src/c_api/hypsecant_probability_bridge.f90",
     "scifort_incomplete_beta": "src/special/incomplete_beta.f90",
@@ -5322,6 +5553,7 @@
     "src/c_api/generated/halfnorm_generated.f90": "6f3502afc872b74e744ad2bc8d96bfaed9c41b656e85e7a02339956545d07fdf",
     "src/c_api/generated/hankel_values_generated.f90": "724bb22a14e865d3a3ef6a8e587fdeb253f300c16822b31542458d261e742d87",
     "src/c_api/generated/hypergeom_generated.f90": "b78806d449d49b0a7ea186d21bcb84a9a3ecfdd287a10598ce3cf1aca065c2af",
+    "src/c_api/generated/hypothesis_generated.f90": "77beb4057be58048e67824caceab6515c50b78163db34057a5a459040e7cf7a7",
     "src/c_api/generated/hypsecant_generated.f90": "b761d446b577a240a994bb598db9357747825baecd49f4d32a4dbd4bbedd3d86",
     "src/c_api/generated/integer_sequences_generated.f90": "218bb9e745fa87ce32d1ee04667ac2e1a6803440ef064ec8cb3e55849264d401",
     "src/c_api/generated/integrals_generated.f90": "76542f76833633d8d73438296061c5d9b6c187c736fac77f644aa6595a75c8d4",
@@ -5471,6 +5703,7 @@
     "src/c_api/halfnorm_probability_bridge.f90": "d6767d3b4bb30f6b0a85aa6930e8d419d0d64bb03e21e41001eafbfad64bfc3f",
     "src/c_api/hankel_values_bridge.f90": "ae504e28957200e1b336275f38d7db3a0a5d67116c53edd69a2cecd2979a85d3",
     "src/c_api/hypergeom_probability_bridge.f90": "27b3c3b7b08f265c669a0cd01362af271e8eecd83e87487caa31a661a7ccf266",
+    "src/c_api/hypothesis_bridge.f90": "79f9f4262dc8cb453a5806b8ddcdc709d5332e15785efe55546f2f3b5eed3f34",
     "src/c_api/hypsecant_probability_bridge.f90": "d41719928eb61ce3395bb5f07d0671a0980b868a50afbdeeee3c71355c1db34b",
     "src/c_api/integer_sequences_bridge.f90": "0c93e08892a98c0781ee543e2b0b2b6b0a022a9810c4fef73461d407bc5b50e5",
     "src/c_api/integrals_bridge.f90": "0891d82fa70b93ea3277927204e6f8482c1f6929af61cd592d814f04518e1e10",
@@ -5578,17 +5811,50 @@
     "src/censored.f90": "73f07f50af0ec16815b9eb71951b993cefa90c271eb743d2ca8dff9c3527ee15",
     "src/confidence_interval.f90": "35da7dfcdb59005317593108def91081c23e875ed35cd3e8f6a145bc8d2fa0f2",
     "src/constants.f90": "c49598c1f413384af26a4468b2ff442a68d5f015a983c404bd3150e6cdde874e",
+    "src/descriptive.f90": "b43d6234cd330c0af76ced900e4f9e92a93761df033b11f4e7b6aa0b3d6df5b4",
+    "src/descriptive_circular_1_8.f90": "9c5ba2381a1ecf83c18122a5f2423126bc9894993e4906b28785446e64044e4c",
+    "src/descriptive_circular_9_15.f90": "154a47e25c8792d1b9bdad4e4b4e349c2bca6285696e7b64b9847f4e4af5182a",
     "src/descriptive_circular_engine.f90": "cfe6ef58def20c588882ebcc60a17862199f5f639c12b985d9add1d1c2833f3c",
+    "src/descriptive_entropy_1_8.f90": "71dcf5056d713f8f7424563a762baf56f408b11ddd597b0d8bae5e774281abac",
+    "src/descriptive_entropy_9_15.f90": "a8a22b827b612e512e5082e4f55fb18b82feee44de4bb5fe27f57e6fe36a73e3",
+    "src/descriptive_entropy_engine.f90": "ff00c300c1afe60f9c991814f4c948647a4e0c12a7c7f738d2af0230cb5086cc",
+    "src/descriptive_expectile_sigmaclip.f90": "66725015752a66de820b66131147ddde6fc591f401bc04fc0aac9bf7697f7e5a",
+    "src/descriptive_frequency_1_8.f90": "f2594d6ecd91b020d35ea2ac3a0b113b55936dfa859055d34cf8f16da586195c",
+    "src/descriptive_frequency_9_15.f90": "973542a72638b8038c5abcbd7656a63907fd1315465e797336adf5d4d2346d0c",
+    "src/descriptive_frequency_engine.f90": "416443f3f81e30585d84a69071ba2823356bc713b2a53220f9a05db1d3c413cd",
+    "src/descriptive_highrank_means.f90": "6f9555ab4c07cd187789c2047920723f225eed6ac5acc1e6b9c541ff8770e963",
+    "src/descriptive_highrank_stats_10_15.f90": "66240baa255e8a61bf349692c1b51f9b2d6eb32a79d317c8519486303363dd91",
+    "src/descriptive_highrank_stats_5_9.f90": "cd5f30176411c19ddf0144a80653f6e199cfc47169cfdb78522e604772012df4",
+    "src/descriptive_highrank_stats_engine.f90": "5c2b8ff1a1178e6403061d35edfa336845c05b536995f6b630293e95b1e54c8a",
+    "src/descriptive_highrank_weights_10_15.f90": "b52c478d3018fce6a632af23efaabb09aafd68e582ec58d8a019f015d7d2c60e",
+    "src/descriptive_highrank_weights_4_9.f90": "8357d67b291fde2423987357d1a6ffbe941bfc8ec8bc113cf17c093c254b8cbf",
+    "src/descriptive_kstat_1_8.f90": "fb2fed927cd89e4a24386d57540b2be730fab3f70a6d3a7a1ba5d0086bd10959",
+    "src/descriptive_kstat_9_15.f90": "ef066c9ce7d55ff5d6fe494782f6a6a7f871be9b31dd02c820b5c7ca2875db7c",
     "src/descriptive_kstat_engine.f90": "c8d0028c5f7717e3c7cf09e2cbbd5bcbc7441175da8072b433c9cad85309eeea",
-    "src/descriptive_lowrank.f90": "6c53bcee1938a9e9f1806e3b38d86e7c8ab8d2c6e9d72a90b430ce26a65da78b",
+    "src/descriptive_lmoment_1_8.f90": "cb9a52b9ff10f1d78d7d8849e55767816f4b1181498f36410f67ef073f18a13c",
+    "src/descriptive_lmoment_9_15.f90": "0589335ddd59ec8c682026ac6393b29d48d84065333cc40231f53985b304a33f",
+    "src/descriptive_lmoment_engine.f90": "16552f12dd54aa6fe408055c44c4afd0b14ee2bae58e3e587d11c2402f94f5ea",
+    "src/descriptive_lowrank.f90": "bef7f58d818f5dc8c69e64984c19b3671c1b84982e70a2dae76947163921b224",
     "src/descriptive_named_scale_engine.f90": "1c7be7a0c37a774a51124cdcf2a18153a34df098703aecb25e23e6a1dc6bef88",
+    "src/descriptive_named_scale_highrank.f90": "2810255e39dc32cdb0b8b3510d1c5e7abf7c31d67b58109cefbb947aa73cb850",
+    "src/descriptive_named_scale_lowrank.f90": "ac6706843b0ab84e23473dcb9d2823b5be6504b7a7c0a63f58eeed10edb30089",
+    "src/descriptive_proportion_trim_1_8.f90": "d3c1c3a4ea68e9154c177bb92c9ae7583ec54c0ba4017ddbd988ecbff3f17e63",
+    "src/descriptive_proportion_trim_9_15.f90": "21d90ff020fe526e283b7f1664adf2dfee854f3e7f6655260d2ecbd701346625",
     "src/descriptive_proportion_trim_engine.f90": "2611e310dbdba3c7d64b5eb7ca3f41ab538c7ff7bedfe44e76c1c79725f6bb66",
+    "src/descriptive_rank_1_8.f90": "72d1f4ac47e281b992a65ba6fb246145dad9d94765d54088794457aa1d0648af",
+    "src/descriptive_rank_9_15.f90": "153a62437ff9eaf0b25ea002296c39ac3592df33ae4442c535449bda08a3b0af",
     "src/descriptive_rank_engine.f90": "dcbebfa13d4f6661e497a77105ca0726a5ab80dfd6daec46dd7f6884fe98b907",
+    "src/descriptive_standardize_10_15.f90": "597ec8b6ab80a5e0cf5b2785dfe83c439153c73f4778fb0cb7791e36f2cd9a32",
+    "src/descriptive_standardize_1_9.f90": "bb108d66f9f5fb3598f3de5b815c7885866dd8b55f90ac80c22ea255c8f336e4",
     "src/descriptive_standardize_engine.f90": "21e56b4ee3b6e88d42a000e8a7be6890cecb4f5188e752f3dffb10c1b2bbe4c5",
     "src/descriptive_summary_engine.f90": "d91466b8d2a36a7fb67c33571bd629781652085844b9f25ca300bc2357d015e4",
+    "src/descriptive_trimmed_1_8.f90": "34db4b500c64ed786e9d1c75540e3876f68ba57a17aaadf72eaaee2d9d9ea465",
+    "src/descriptive_trimmed_9_15.f90": "89a814f94b890c4d562de18a599e277ee5104f7f0318ec5e04abf0e0030dc9ba",
     "src/descriptive_trimmed_engine.f90": "8f1f6b9526b8589eb125daf46c3eec899f911632fbf92c68ce9536b301824186",
+    "src/descriptive_weighted_engine.f90": "a366cc5ea3ad550c692ef40fc9a05fdded138d16a3da68fbc03d4552c047857c",
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
     "src/fit.f90": "f379ac6b7416a426f316db4245fe25841d89cc8e10054753e640eacd12d1bd14",
+    "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
     "src/linalg.f90": "b149cf757f3620cce4fcb2e8ecdbd705184534d0d81ed5ab908d464cd09d6788",
@@ -6426,6 +6692,44 @@
     "src/c_api/hankel_values_bridge.f90",
     "src/c_api/generated/hankel_values_generated.f90",
     "src/c_api/generated/hypergeom_generated.f90",
+    "src/descriptive_circular_engine.f90",
+    "src/descriptive_circular_1_8.f90",
+    "src/descriptive_circular_9_15.f90",
+    "src/descriptive_entropy_engine.f90",
+    "src/descriptive_entropy_1_8.f90",
+    "src/descriptive_entropy_9_15.f90",
+    "src/descriptive_expectile_sigmaclip.f90",
+    "src/descriptive_frequency_engine.f90",
+    "src/descriptive_frequency_1_8.f90",
+    "src/descriptive_frequency_9_15.f90",
+    "src/descriptive_highrank_means.f90",
+    "src/descriptive_highrank_stats_engine.f90",
+    "src/descriptive_highrank_stats_10_15.f90",
+    "src/descriptive_highrank_stats_5_9.f90",
+    "src/descriptive_weighted_engine.f90",
+    "src/descriptive_highrank_weights_10_15.f90",
+    "src/descriptive_highrank_weights_4_9.f90",
+    "src/descriptive_kstat_engine.f90",
+    "src/descriptive_kstat_1_8.f90",
+    "src/descriptive_kstat_9_15.f90",
+    "src/descriptive_lmoment_engine.f90",
+    "src/descriptive_lmoment_1_8.f90",
+    "src/descriptive_lmoment_9_15.f90",
+    "src/descriptive_named_scale_highrank.f90",
+    "src/descriptive_named_scale_lowrank.f90",
+    "src/descriptive_proportion_trim_1_8.f90",
+    "src/descriptive_proportion_trim_9_15.f90",
+    "src/descriptive_rank_engine.f90",
+    "src/descriptive_rank_1_8.f90",
+    "src/descriptive_rank_9_15.f90",
+    "src/descriptive_standardize_10_15.f90",
+    "src/descriptive_standardize_1_9.f90",
+    "src/descriptive_trimmed_1_8.f90",
+    "src/descriptive_trimmed_9_15.f90",
+    "src/descriptive.f90",
+    "src/hypothesis.f90",
+    "src/c_api/hypothesis_bridge.f90",
+    "src/c_api/generated/hypothesis_generated.f90",
     "src/c_api/generated/hypsecant_generated.f90",
     "src/special/integer_sequences.f90",
     "src/c_api/integer_sequences_bridge.f90",
@@ -6551,9 +6855,6 @@
     "src/stats/random_correlation.f90",
     "src/c_api/generated/random_correlation_generated.f90",
     "src/c_api/generated/random_table_generated.f90",
-    "src/descriptive_circular_engine.f90",
-    "src/descriptive_kstat_engine.f90",
-    "src/descriptive_rank_engine.f90",
     "src/c_api/rank_circular_kstat_bridge.f90",
     "src/c_api/generated/rank_circular_kstat_generated.f90",
     "src/c_api/generated/rayleigh_generated.f90",

@@ -230,5 +230,6 @@
   "beta_pairs.json",
   "descriptive_slices.json",
   "rank_circular_kstat.json",
-  "descriptive_results.json"
+  "descriptive_results.json",
+  "hypothesis.json"
 ]

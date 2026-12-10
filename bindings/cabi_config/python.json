@@ -22222,6 +22222,13 @@
           "n_keep": 0
         }
       }
+    },
+    "hypothesis_slices": {
+      "manifests": [
+        "bindings/cabi_config/hypothesis.json"
+      ],
+      "prefix": "slices_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

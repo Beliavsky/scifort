@@ -6174,8 +6174,10 @@ contains
     end function covariance
 
     pure function pearson_correlation(x, y) result(value)
-        real(dp), intent(in) :: x(:) !! first observations; all values must be finite
-        real(dp), intent(in) :: y(:) !! second observations, same size as x
+        !! n=size(x); size(y)=n and n>=2 are required for a valid correlation.
+        !! Empty, unequal-length, constant or nonfinite samples return numerical NaN.
+        real(dp), intent(in) :: x(:) !! shape (n); first observations; all values must be finite
+        real(dp), intent(in) :: y(:) !! shape (n); paired second observations; all values must be finite
         real(dp) :: value
 
         integer :: i

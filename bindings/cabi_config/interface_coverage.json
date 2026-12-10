@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2631,
+    "array_adapters": 2638,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3922,
-    "python": 3829,
+    "exports": 3929,
+    "python": 3836,
     "scalar": 1192
   },
   "procedures": [
@@ -17446,6 +17446,48 @@
       "python": "hypergeom.sf",
       "scalar": "scifort_hypergeom_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_mannwhitneyu_slices_f64",
+      "module": "scifort_hypothesis_bridge",
+      "procedure": "slices_mannwhitneyu",
+      "python": "hypothesis_slices.mannwhitneyu"
+    },
+    {
+      "array_adapter": "scifort_pearsonr_slices_f64",
+      "module": "scifort_hypothesis_bridge",
+      "procedure": "slices_pearsonr",
+      "python": "hypothesis_slices.pearsonr"
+    },
+    {
+      "array_adapter": "scifort_spearmanr_slices_f64",
+      "module": "scifort_hypothesis_bridge",
+      "procedure": "slices_spearmanr",
+      "python": "hypothesis_slices.spearmanr"
+    },
+    {
+      "array_adapter": "scifort_ttest_1samp_slices_f64",
+      "module": "scifort_hypothesis_bridge",
+      "procedure": "slices_ttest_1samp",
+      "python": "hypothesis_slices.ttest_1samp"
+    },
+    {
+      "array_adapter": "scifort_ttest_ind_slices_f64",
+      "module": "scifort_hypothesis_bridge",
+      "procedure": "slices_ttest_ind",
+      "python": "hypothesis_slices.ttest_ind"
+    },
+    {
+      "array_adapter": "scifort_ttest_ind_from_stats_slices_f64",
+      "module": "scifort_hypothesis_bridge",
+      "procedure": "slices_ttest_ind_from_stats",
+      "python": "hypothesis_slices.ttest_ind_from_stats"
+    },
+    {
+      "array_adapter": "scifort_ttest_rel_slices_f64",
+      "module": "scifort_hypothesis_bridge",
+      "procedure": "slices_ttest_rel",
+      "python": "hypothesis_slices.ttest_rel"
     },
     {
       "bulk": "scifort_hypsecant_cdf_vec_f64",

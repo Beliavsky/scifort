@@ -1,3 +1,16 @@
+## 2026-12-09 - Hypothesis-test C and Python interfaces
+
+- Add seven column-batch interfaces for one-sample, independent, summary and
+  paired t-tests, Pearson/Spearman correlations and asymptotic Mann-Whitney U.
+- Expose axes, retained-shape broadcasting, paired/independent NaN omission,
+  alternatives, multiple caller-owned results and checked integer counts.
+- Preserve native numerical behavior; document length constraints in six native
+  sample tests and the shared Pearson helper, plus summary-count limits.
+- Keep generator/runtime implementation unchanged. Add SciPy/native/C/C++ tests
+  and document native compatibility limits and focused validation commands.
+  All ten focused tests pass in checked and optimized Windows builds, including
+  the original native regression. All 1,207 generated artifacts are consistent.
+
 ## 2026-12-09 - Mode, descriptive summaries and retained trimming arrays
 
 - Add mode, describe, trimboth and trim1 C/Python interfaces; the descriptive

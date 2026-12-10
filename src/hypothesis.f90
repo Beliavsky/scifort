@@ -39,7 +39,9 @@ module scifort_hypothesis
 contains
 
     pure function ttest_1samp(x, popmean, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! sample observations; at least two finite values
+        !! nx=size(x); valid samples require nx>=2.
+        !! Empty/undersized samples return native numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (nx); sample observations; at least two finite values
         real(dp), intent(in) :: popmean !! null-hypothesis population mean, finite
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(ttest_result) :: result_value
@@ -73,8 +75,11 @@ contains
     end function ttest_1samp
 
     pure function ttest_ind(x, y, equal_var, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! first independent sample, at least two finite values
-        real(dp), intent(in) :: y(:) !! second independent sample, at least two finite values
+        !! nx=size(x), ny=size(y); lengths are independent.
+        !! Empty/undersized samples return native numerical NaNs.
+        !! Valid input requires nx>=2 and ny>=2.
+        real(dp), intent(in) :: x(:) !! shape (nx); first independent sample, at least two finite values
+        real(dp), intent(in) :: y(:) !! shape (ny); second independent sample, at least two finite values
         logical, intent(in), optional :: equal_var !! use pooled variance when true, default true
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(ttest_result) :: result_value
@@ -139,6 +144,7 @@ contains
 
     pure elemental function ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, &
             nobs2, equal_var, alternative) result(result_value)
+        !! Positive nobs1+nobs2 must fit a default integer; counts below one return NaNs.
         real(dp), intent(in) :: mean1 !! sample mean of first independent sample
         real(dp), intent(in) :: std1 !! corrected sample standard deviation of first sample
         integer, intent(in) :: nobs1 !! number of observations in first sample
@@ -218,8 +224,11 @@ contains
     end function ttest_ind_from_stats
 
     pure function ttest_rel(x, y, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! first paired observations
-        real(dp), intent(in) :: y(:) !! second paired observations, same size as x
+        !! nx=size(x), ny=size(y); nx=ny is required.
+        !! Valid input requires nx>=2.
+        !! Empty/undersized samples return native numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (nx); first paired observations
+        real(dp), intent(in) :: y(:) !! shape (nx); second paired observations, same size as x
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(ttest_result) :: result_value
 
@@ -239,8 +248,11 @@ contains
     end function ttest_rel
 
     pure function mannwhitneyu(x, y, alternative, use_continuity) result(result_value)
-        real(dp), intent(in) :: x(:) !! first independent sample, nonempty and without NaN
-        real(dp), intent(in) :: y(:) !! second independent sample, nonempty and without NaN
+        !! nx=size(x), ny=size(y); lengths are independent.
+        !! Empty/undersized samples return native numerical NaNs.
+        !! Valid input requires nx>=1, ny>=1; the p-value is asymptotic.
+        real(dp), intent(in) :: x(:) !! shape (nx); first independent sample, nonempty and without NaN
+        real(dp), intent(in) :: y(:) !! shape (ny); second independent sample, nonempty and without NaN
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         logical, intent(in), optional :: use_continuity !! apply 0.5 correction, default true
         type(mannwhitneyu_result) :: result_value
@@ -334,8 +346,11 @@ contains
     end function mannwhitneyu
 
     pure function pearsonr(x, y, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! first observations; at least two finite values
-        real(dp), intent(in) :: y(:) !! second observations, same size as x
+        !! nx=size(x), ny=size(y); nx=ny is required.
+        !! Empty/undersized samples return native numerical NaNs.
+        !! Valid input requires nx>=2.
+        real(dp), intent(in) :: x(:) !! shape (nx); first observations; at least two finite values
+        real(dp), intent(in) :: y(:) !! shape (nx); second observations, same size as x
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(correlation_test_result) :: result_value
 
@@ -377,8 +392,11 @@ contains
     end function pearsonr
 
     pure function spearmanr(x, y, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! first observations; at least three finite values
-        real(dp), intent(in) :: y(:) !! second observations, same size as x
+        !! nx=size(x), ny=size(y); nx=ny is required.
+        !! Empty/undersized samples return native numerical NaNs.
+        !! Valid input requires nx>=3.
+        real(dp), intent(in) :: x(:) !! shape (nx); first rank observations; NaNs propagate
+        real(dp), intent(in) :: y(:) !! shape (nx); second observations, same size as x
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(correlation_test_result) :: result_value
 

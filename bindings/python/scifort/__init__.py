@@ -25,6 +25,7 @@ from .spheroidal_sequences import SpheroidalSequences
 from .lambda_sequences import LambdaSequences
 from .reductions import Reductions
 from .descriptive import Descriptive
+from .hypothesis import Hypothesis
 
 from ._runtime import ArrayResult
 
@@ -52,6 +53,7 @@ class Scifort(API):
         self.lambda_sequences = LambdaSequences(self.bessel_misc_values)
         self.reductions = Reductions(self.real_reductions, self.complex_reductions)
         self.descriptive = Descriptive(self.descriptive_slices)
+        self.hypothesis = Hypothesis(self.hypothesis_slices)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

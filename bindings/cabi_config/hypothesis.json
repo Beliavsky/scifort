@@ -1,0 +1,340 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/hypothesis_bridge.f90",
+  "module": "scifort_hypothesis_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_hypothesis",
+  "header_guard": "SCIFORT_GENERATED_HYPOTHESIS_H",
+  "functions": {},
+  "subroutines": {
+    "slices_ttest_1samp": {
+      "symbol": "scifort_ttest_1samp_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "popmean": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "df": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "df"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native ttest_1samp over observation columns with staged outputs."
+    },
+    "slices_ttest_ind": {
+      "symbol": "scifort_ttest_ind_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "df": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "df"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native ttest_ind over observation columns with staged outputs."
+    },
+    "slices_ttest_ind_from_stats": {
+      "symbol": "scifort_ttest_ind_from_stats_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mean1": [
+          "n_slices"
+        ],
+        "std1": [
+          "n_slices"
+        ],
+        "nobs1": [
+          "n_slices"
+        ],
+        "mean2": [
+          "n_slices"
+        ],
+        "std2": [
+          "n_slices"
+        ],
+        "nobs2": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "df": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "df"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native ttest_ind_from_stats over observation columns with staged outputs."
+    },
+    "slices_ttest_rel": {
+      "symbol": "scifort_ttest_rel_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "df": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "df"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native ttest_rel over observation columns with staged outputs."
+    },
+    "slices_pearsonr": {
+      "symbol": "scifort_pearsonr_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native pearsonr over observation columns with staged outputs."
+    },
+    "slices_spearmanr": {
+      "symbol": "scifort_spearmanr_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native spearmanr over observation columns with staged outputs."
+    },
+    "slices_mannwhitneyu": {
+      "symbol": "scifort_mannwhitneyu_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native mannwhitneyu over observation columns with staged outputs."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "n_obs": "observations per paired/one-sample column; zero allowed",
+    "n_x": "first sample observations per column; zero allowed",
+    "n_y": "second sample observations per column; zero allowed",
+    "n_slices": "independent test columns; zero allowed",
+    "x": "first observation columns",
+    "popmean": "null population means",
+    "statistic": "native test statistic",
+    "pvalue": "native alternative p-value",
+    "df": "native degrees of freedom",
+    "y": "second observation columns",
+    "mean1": "first sample means",
+    "std1": "first corrected standard deviations",
+    "nobs1": "first observation counts; native invalid counts produce NaN",
+    "mean2": "second sample means",
+    "std2": "second corrected standard deviations",
+    "nobs2": "second observation counts; native invalid counts produce NaN",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "nan_policy": "0 propagate; 1 omit; 2 reject observation NaNs",
+    "status": "0 success; 1 invalid call; 2 NaN rejected; 3 staged result mismatch",
+    "equal_var": "0 Welch; 1 pooled variance",
+    "use_continuity": "0 no correction; 1 continuity correction",
+    "operation": "1 independent t; 2 paired t; 3 Pearson; 4 Spearman; 5 U",
+    "flag": "pooled-variance or continuity flag, 0 or 1",
+    "code": "validated alternative code, 0..2"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/hypothesis_generated.f90",
+    "header": "include/scifort_generated_hypothesis.h",
+    "coverage": "bindings/cabi_config/hypothesis_coverage.json",
+    "shape_documentation": "docs/hypothesis_shapes.md"
+  }
+}

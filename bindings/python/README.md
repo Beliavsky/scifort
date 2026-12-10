@@ -5577,6 +5577,22 @@ for method names, shapes, weights, signs/phases, axis mapping and validation.
 Rank-seven through rank-fifteen reductions, including weighted sums and kept
 dimensions, are described in the [high-rank interface contract](../../docs/reduction_high_rank_c_api.md).
 
+## Hypothesis tests over array axes
+
+`api.hypothesis` provides `ttest_1samp`, `ttest_ind`, `ttest_ind_from_stats`,
+`ttest_rel`, `pearsonr`, `spearmanr` and `mannwhitneyu`. Sample methods accept
+ranks one through fifteen, NumPy-style axes, kept dimensions, broadcast retained
+coordinates and explicit NaN policies. Independent sample lengths can differ;
+paired omission removes both observations. T-tests return statistic, p-value
+and degrees of freedom; correlations and U-tests return statistic and p-value.
+Summary-statistics inputs broadcast jointly and observation counts are checked
+before conversion to C integers. `api.hypothesis_slices` is the raw column API.
+
+Mann-Whitney supports the native asymptotic method only and defaults to it.
+Spearman produces pairwise slice results rather than a correlation matrix.
+See the [hypothesis-test contract](../../docs/hypothesis_c_api.md) for examples,
+buffer rules, native numerical differences, shape contracts and validation.
+
 ## Descriptive statistics over array axes
 
 `api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,
