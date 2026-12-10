@@ -103,7 +103,8 @@ contains
         result_value%alternative = alt
         result_value%statistic = quiet_nan(0.0_dp)
         result_value%pvalue = quiet_nan(0.0_dp)
-        if (n < 1 .or. k < 0 .or. k > n .or. p0 < 0.0_dp .or. p0 > 1.0_dp .or. &
+        if (n < 1 .or. k < 0 .or. k > n .or. .not. ieee_is_finite(p0) .or. &
+                p0 < 0.0_dp .or. p0 > 1.0_dp .or. &
                 .not. valid_alternative(alt)) return
 
         result_value%statistic = real(k, dp) / real(n, dp)
@@ -142,7 +143,9 @@ contains
         if (present(confidence_level)) level = confidence_level
         selected_method = 'exact'
         if (present(method)) selected_method = adjustl(method)
-        if (level < 0.0_dp .or. level > 1.0_dp) then
+        if (.not. ieee_is_finite(level) .or. level < 0.0_dp .or. level > 1.0_dp .or. &
+                self%n < 1 .or. self%k < 0 .or. self%k > self%n .or. &
+                .not. valid_alternative(self%alternative)) then
             ci%low = quiet_nan(level)
             ci%high = quiet_nan(level)
             return
@@ -223,6 +226,16 @@ contains
             z = normal_ppf(0.5_dp + 0.5_dp * level)
         else
             z = normal_ppf(level)
+        end if
+        if (.not. ieee_is_finite(z)) then
+            ! Endpoint normal quantiles make the Wilson formula indeterminate.
+            ! Preserve fixed support bounds and return explicit NaNs elsewhere;
+            ! min/max with NaN operands can change behavior under optimization.
+            ci%low = quiet_nan(0.0_dp)
+            ci%high = quiet_nan(0.0_dp)
+            if (trim(alternative) == 'less' .or. k == 0) ci%low = 0.0_dp
+            if (trim(alternative) == 'greater' .or. k == n) ci%high = 1.0_dp
+            return
         end if
         denom = 2.0_dp * (real(n, dp) + z * z)
         center = (2.0_dp * real(n, dp) * p + z * z) / denom
@@ -404,8 +417,11 @@ contains
     end function wald_statistic
 
     function maximize_nuisance_probability(selected, log_weight, c1, c2, n) result(maximum)
-        logical, intent(in) :: selected(0:, 0:) !! selected extreme tables
-        real(dp), intent(in) :: log_weight(0:, 0:) !! log binomial coefficients for each table
+        !! Evaluate/refine the native unconditional-test nuisance probability.
+        !! sr=size(selected,1), sc=size(selected,2); wr=size(log_weight,1), wc=size(log_weight,2).
+        !! sr,wr>=c1+1 and sc,wc>=c2+1; dummy lower bounds are zero; c1,c2>=0.
+        logical, intent(in) :: selected(0:, 0:) !! shape (sr,sc); selected extreme tables
+        real(dp), intent(in) :: log_weight(0:, 0:) !! shape (wr,wc); log binomial coefficients for each table
         integer, intent(in) :: c1 !! first column total
         integer, intent(in) :: c2 !! second column total
         integer, intent(in) :: n !! requested sampling control
@@ -441,10 +457,13 @@ contains
     end function maximize_nuisance_probability
 
     function golden_maximum(a, b, selected, log_weight, c1, c2) result(maximum)
+        !! Evaluate/refine the native unconditional-test nuisance probability.
+        !! sr=size(selected,1), sc=size(selected,2); wr=size(log_weight,1), wc=size(log_weight,2).
+        !! sr,wr>=c1+1 and sc,wc>=c2+1; dummy lower bounds are zero; c1,c2>=0.
         real(dp), intent(in) :: a !! lower refinement bound
         real(dp), intent(in) :: b !! upper refinement bound
-        logical, intent(in) :: selected(0:, 0:) !! selected extreme tables
-        real(dp), intent(in) :: log_weight(0:, 0:) !! log binomial coefficients
+        logical, intent(in) :: selected(0:, 0:) !! shape (sr,sc); selected extreme tables
+        real(dp), intent(in) :: log_weight(0:, 0:) !! shape (wr,wc); log binomial coefficients
         integer, intent(in) :: c1 !! first column total
         integer, intent(in) :: c2 !! second column total
         real(dp) :: maximum
@@ -484,9 +503,12 @@ contains
     end function golden_maximum
 
     function nuisance_probability(p, selected, log_weight, c1, c2) result(probability)
+        !! Evaluate/refine the native unconditional-test nuisance probability.
+        !! sr=size(selected,1), sc=size(selected,2); wr=size(log_weight,1), wc=size(log_weight,2).
+        !! sr,wr>=c1+1 and sc,wc>=c2+1; dummy lower bounds are zero; c1,c2>=0.
         real(dp), intent(in) :: p !! nuisance Bernoulli probability in [0,1]
-        logical, intent(in) :: selected(0:, 0:) !! selected extreme tables
-        real(dp), intent(in) :: log_weight(0:, 0:) !! log binomial coefficients
+        logical, intent(in) :: selected(0:, 0:) !! shape (sr,sc); selected extreme tables
+        real(dp), intent(in) :: log_weight(0:, 0:) !! shape (wr,wc); log binomial coefficients
         integer, intent(in) :: c1 !! first column total
         integer, intent(in) :: c2 !! second column total
         real(dp) :: probability
@@ -554,7 +576,8 @@ contains
         level = 0.95_dp
         if (present(confidence_level)) level = confidence_level
         alt = choose_alternative(alternative)
-        if (level < 0.0_dp .or. level > 1.0_dp .or. .not. valid_alternative(alt)) then
+        if (.not. ieee_is_finite(level) .or. level < 0.0_dp .or. level > 1.0_dp .or. &
+                .not. valid_alternative(alt)) then
             ci%low = quiet_nan(level)
             ci%high = quiet_nan(level)
             return
@@ -917,7 +940,7 @@ contains
 
         level = 0.95_dp
         if (present(confidence_level)) level = confidence_level
-        if (level < 0.0_dp .or. level > 1.0_dp) then
+        if (.not. ieee_is_finite(level) .or. level < 0.0_dp .or. level > 1.0_dp) then
             ci%low = quiet_nan(level)
             ci%high = quiet_nan(level)
             return
@@ -943,7 +966,10 @@ contains
     end function relative_risk_confidence_interval
 
     function association(observed, method, correction, lambda_) result(value)
-        integer, intent(in) :: observed(:, :) !! nonnegative integer contingency table
+        !! Compute a contingency association measure using native chi-square inference.
+        !! nr=size(observed,1), nc=size(observed,2); valid inference needs nr,nc>=2.
+        !! Smaller matrices and invalid counts yield NaN.
+        integer, intent(in) :: observed(:, :) !! shape (nr,nc); nonnegative integer contingency table
         character(len=*), intent(in), optional :: method !! cramer, tschuprow, or pearson
         logical, intent(in), optional :: correction !! Yates correction passed to chi2_contingency
         real(dp), intent(in), optional :: lambda_ !! Cressie-Read lambda passed to chi2_contingency
@@ -981,9 +1007,12 @@ contains
     end function association
 
     subroutine contingency_margins_2d(a, margin0, margin1)
-        real(dp), intent(in) :: a(:, :) !! two-dimensional array
-        real(dp), allocatable, intent(out) :: margin0(:, :) !! row sums as shape (rows,1)
-        real(dp), allocatable, intent(out) :: margin1(:, :) !! column sums as shape (1,columns)
+        !! Sum rows and columns while retaining the native singleton dimensions.
+        !! nr=size(a,1)>=0, nc=size(a,2)>=0; zero extents are permitted.
+        !! margin0 has shape (nr,1); margin1 has shape (1,nc).
+        real(dp), intent(in) :: a(:, :) !! shape (nr,nc); two-dimensional array
+        real(dp), allocatable, intent(out) :: margin0(:, :) !! shape (nr,1); row sums
+        real(dp), allocatable, intent(out) :: margin1(:, :) !! shape (1,nc); column sums
 
         integer :: i
         integer :: j
@@ -999,9 +1028,12 @@ contains
 
 
     subroutine contingency_margins_2d_int(a, margin0, margin1)
-        integer, intent(in) :: a(:, :) !! two-dimensional integer array
-        integer, allocatable, intent(out) :: margin0(:, :) !! row sums as shape (rows,1)
-        integer, allocatable, intent(out) :: margin1(:, :) !! column sums as shape (1,columns)
+        !! Sum rows and columns while retaining the native singleton dimensions.
+        !! nr=size(a,1)>=0, nc=size(a,2)>=0; zero extents are permitted.
+        !! margin0 has shape (nr,1); margin1 has shape (1,nc).
+        integer, intent(in) :: a(:, :) !! shape (nr,nc); two-dimensional integer array
+        integer, allocatable, intent(out) :: margin0(:, :) !! shape (nr,1); row sums
+        integer, allocatable, intent(out) :: margin1(:, :) !! shape (1,nc); column sums
 
         integer :: i
         integer :: j
@@ -1016,9 +1048,12 @@ contains
     end subroutine contingency_margins_2d_int
 
     function combine_pvalues(pvalues, method, weights) result(result_value)
-        real(dp), intent(in) :: pvalues(:) !! independent p-values in [0,1]
+        !! Combine independent p-values using the selected native calibration.
+        !! n=size(pvalues)>=1 for valid inference; empty input returns NaNs.
+        !! For method='stouffer', size(weights)=n when present; other methods ignore weights.
+        real(dp), intent(in) :: pvalues(:) !! shape (n); independent p-values in [0,1]
         character(len=*), intent(in), optional :: method !! fisher, pearson, mudholkar_george, tippett, or stouffer
-        real(dp), intent(in), optional :: weights(:) !! Stouffer weights, same length as pvalues
+        real(dp), intent(in), optional :: weights(:) !! shape (n) for Stouffer; optional weights; ignored for other methods
         type(combined_pvalue_result) :: result_value
 
         character(len=18) :: selected_method
@@ -1112,11 +1147,15 @@ contains
         case default
             return
         end select
-        result_value%pvalue = min(1.0_dp, max(0.0_dp, result_value%pvalue))
+        if (.not. ieee_is_nan(result_value%pvalue)) then
+            result_value%pvalue = min(1.0_dp, max(0.0_dp, result_value%pvalue))
+        end if
     end function combine_pvalues
 
     function false_discovery_control(ps, method) result(adjusted)
-        real(dp), intent(in) :: ps(:) !! p-values in [0,1]
+        !! Apply Benjamini-Hochberg or Benjamini-Yekutieli adjustment in input order.
+        !! n=size(ps)>=0; adjusted has n elements; empty input returns an empty result.
+        real(dp), intent(in) :: ps(:) !! shape (n); p-values in [0,1]
         character(len=*), intent(in), optional :: method !! bh or by
         real(dp), allocatable :: adjusted(:)
 

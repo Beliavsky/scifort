@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2683,
+    "array_adapters": 2696,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3974,
-    "python": 3881,
+    "exports": 3987,
+    "python": 3894,
     "scalar": 1192
   },
   "procedures": [
@@ -5690,6 +5690,84 @@
       "module": "scifort_complex_zeta_values_bridge",
       "procedure": "values_zeta_array",
       "python": "complex_zeta_values.zeta_array"
+    },
+    {
+      "array_adapter": "scifort_association_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_association",
+      "python": "contingency_slices.association"
+    },
+    {
+      "array_adapter": "scifort_barnard_exact_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_barnard_exact",
+      "python": "contingency_slices.barnard_exact"
+    },
+    {
+      "array_adapter": "scifort_binomtest_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_binomtest",
+      "python": "contingency_slices.binomtest"
+    },
+    {
+      "array_adapter": "scifort_binomtest_proportion_ci_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_binomtest_proportion_ci",
+      "python": "contingency_slices.binomtest_proportion_ci"
+    },
+    {
+      "array_adapter": "scifort_boschloo_exact_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_boschloo_exact",
+      "python": "contingency_slices.boschloo_exact"
+    },
+    {
+      "array_adapter": "scifort_combine_pvalues_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_combine_pvalues",
+      "python": "contingency_slices.combine_pvalues"
+    },
+    {
+      "array_adapter": "scifort_false_discovery_control_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_false_discovery_control",
+      "python": "contingency_slices.false_discovery_control"
+    },
+    {
+      "array_adapter": "scifort_margins_integer_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_margins_integer",
+      "python": "contingency_slices.margins_integer"
+    },
+    {
+      "array_adapter": "scifort_margins_real_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_margins_real",
+      "python": "contingency_slices.margins_real"
+    },
+    {
+      "array_adapter": "scifort_odds_ratio_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_odds_ratio",
+      "python": "contingency_slices.odds_ratio"
+    },
+    {
+      "array_adapter": "scifort_odds_ratio_confidence_interval_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_odds_ratio_confidence_interval",
+      "python": "contingency_slices.odds_ratio_confidence_interval"
+    },
+    {
+      "array_adapter": "scifort_relative_risk_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_relative_risk",
+      "python": "contingency_slices.relative_risk"
+    },
+    {
+      "array_adapter": "scifort_relative_risk_confidence_interval_slices_f64",
+      "module": "scifort_contingency_bridge",
+      "procedure": "slices_relative_risk_confidence_interval",
+      "python": "contingency_slices.relative_risk_confidence_interval"
     },
     {
       "array_adapter": "scifort_alpha_loglikelihood_f64",

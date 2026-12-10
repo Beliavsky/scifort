@@ -51,6 +51,7 @@
 #include "scifort_generated_complex_spherical_bessel_values.h"
 #include "scifort_generated_complex_zeros.h"
 #include "scifort_generated_complex_zeta_values.h"
+#include "scifort_generated_contingency.h"
 #include "scifort_generated_continuous_likelihood.h"
 #include "scifort_generated_continuous_likelihood_nd.h"
 #include "scifort_generated_cosine.h"

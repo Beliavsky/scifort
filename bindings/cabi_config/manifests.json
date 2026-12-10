@@ -237,5 +237,6 @@
   "hypothesis_normality.json",
   "hypothesis_edf.json",
   "resampling.json",
-  "association.json"
+  "association.json",
+  "contingency.json"
 ]

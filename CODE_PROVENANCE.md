@@ -14399,3 +14399,21 @@ documented rather than hidden by loose tolerances. Built-in weigher selection,
 integer guards, missing-data policies and Python layouts are project-owned;
 the reusable generator/runtime implementation is unchanged. See
 `docs/association_c_api.md` for the ABI contract and validation scope.
+
+## Contingency and meta-analysis interfaces
+
+The contingency bridge, consuming configuration, Python facade and integration
+tests are original SciFort MIT code. They call the existing
+`scifort_contingency_meta` implementation; its provenance above remains
+authoritative. No external implementation, coefficient, dependency or license
+text is imported. Eight native procedures gain readable shape constraints.
+
+Bounded native corrections validate invalid binomial probability/metadata and
+nonfinite confidence levels, explicitly preserve undefined Wilson endpoint
+formulas, and preserve NaN combined p-values before clamping finite values.
+These changes follow the existing formulas and NaN contract, without adapting
+upstream implementation code. SciPy 1.15.3 public outputs provide comparison
+values; all original native reference assertions are retained alongside new
+regressions. Existing optimizer, conditional-odds bracket, degenerate sample-odds
+interval and tiny Tippett limitations are documented explicitly. See
+`docs/contingency_c_api.md`. The reusable generator/runtime are unchanged.

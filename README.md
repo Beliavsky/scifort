@@ -153,6 +153,11 @@ explicit RNG state, array axes and caller-owned results.
 ordinal correlations, Somers' D, ordinary/robust line fits, Brunner-Munzel
 and Page tests through `api.association`, including explicit-state inference.
 
+[Contingency and meta-analysis interfaces](docs/contingency_c_api.md) provide
+exact binomial/Barnard/Boschloo tests, odds ratios, relative risks, independent
+confidence intervals, association, margins, p-value combination and FDR
+adjustment through `api.contingency`.
+
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier

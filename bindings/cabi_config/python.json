@@ -22257,6 +22257,13 @@
       ],
       "prefix": "slices_",
       "defaults": {}
+    },
+    "contingency_slices": {
+      "manifests": [
+        "bindings/cabi_config/contingency.json"
+      ],
+      "prefix": "slices_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

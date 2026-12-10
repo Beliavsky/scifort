@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [contingency and meta-analysis interface](../../docs/contingency_c_api.md)
+provides `api.contingency` exact tests, effect estimates and confidence intervals,
+association, margins, combined p-values and FDR adjustment, with array batches.
+
 The [association and regression interface](../../docs/association_c_api.md)
 provides `api.association` methods for Kendall/weighted tau, Spearman rho,
 Chatterjee xi, Somers' D, point-biserial correlation, ordinary/robust line fits,

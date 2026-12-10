@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3974 |
+| exports | 3987 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2683 |
+| array_adapters | 2696 |
 | elementwise | 1192 |
-| python | 3881 |
+| python | 3894 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -866,6 +866,19 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_zeros_bridge | values_fresnels_zeros |  |  | scifort_fresnels_zeros_f64 |  | complex_zeros.fresnels_zeros |
 | scifort_complex_zeta_values_bridge | values_zeta |  |  | scifort_complex_zeta_f64 |  | complex_zeta_values.zeta |
 | scifort_complex_zeta_values_bridge | values_zeta_array |  |  | scifort_complex_zeta_array_f64 |  | complex_zeta_values.zeta_array |
+| scifort_contingency_bridge | slices_association |  |  | scifort_association_slices_f64 |  | contingency_slices.association |
+| scifort_contingency_bridge | slices_barnard_exact |  |  | scifort_barnard_exact_slices_f64 |  | contingency_slices.barnard_exact |
+| scifort_contingency_bridge | slices_binomtest |  |  | scifort_binomtest_slices_f64 |  | contingency_slices.binomtest |
+| scifort_contingency_bridge | slices_binomtest_proportion_ci |  |  | scifort_binomtest_proportion_ci_slices_f64 |  | contingency_slices.binomtest_proportion_ci |
+| scifort_contingency_bridge | slices_boschloo_exact |  |  | scifort_boschloo_exact_slices_f64 |  | contingency_slices.boschloo_exact |
+| scifort_contingency_bridge | slices_combine_pvalues |  |  | scifort_combine_pvalues_slices_f64 |  | contingency_slices.combine_pvalues |
+| scifort_contingency_bridge | slices_false_discovery_control |  |  | scifort_false_discovery_control_slices_f64 |  | contingency_slices.false_discovery_control |
+| scifort_contingency_bridge | slices_margins_integer |  |  | scifort_margins_integer_slices_f64 |  | contingency_slices.margins_integer |
+| scifort_contingency_bridge | slices_margins_real |  |  | scifort_margins_real_slices_f64 |  | contingency_slices.margins_real |
+| scifort_contingency_bridge | slices_odds_ratio |  |  | scifort_odds_ratio_slices_f64 |  | contingency_slices.odds_ratio |
+| scifort_contingency_bridge | slices_odds_ratio_confidence_interval |  |  | scifort_odds_ratio_confidence_interval_slices_f64 |  | contingency_slices.odds_ratio_confidence_interval |
+| scifort_contingency_bridge | slices_relative_risk |  |  | scifort_relative_risk_slices_f64 |  | contingency_slices.relative_risk |
+| scifort_contingency_bridge | slices_relative_risk_confidence_interval |  |  | scifort_relative_risk_confidence_interval_slices_f64 |  | contingency_slices.relative_risk_confidence_interval |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_loglikelihood |  |  | scifort_alpha_loglikelihood_f64 |  | likelihood_bridge.alpha_loglikelihood |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_nnlf |  |  | scifort_alpha_nnlf_f64 |  | likelihood_bridge.alpha_nnlf |
 | scifort_continuous_likelihood_bridge | likelihood_anglit_loglikelihood |  |  | scifort_anglit_loglikelihood_f64 |  | likelihood_bridge.anglit_loglikelihood |

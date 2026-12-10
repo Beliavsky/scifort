@@ -1,5 +1,5 @@
 program test_contingency_meta
-    use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
+    use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan, ieee_quiet_nan, ieee_value
     use contingency_meta_reference
     use scifort_kinds, only : dp
     use scifort_stats, only : association, barnard_exact, binomtest, binomtest_result, &
@@ -131,6 +131,8 @@ program test_contingency_meta
     cp = combine_pvalues([0.0_dp, 1.0_dp], 'mudholkar_george')
     call check_true('mudholkar endpoint nan', ieee_is_nan(cp%statistic) .and. ieee_is_nan(cp%pvalue), failures)
 
+    call check_interval_endpoints_and_invalids(failures)
+
     if (failures /= 0) then
         print *, 'contingency/meta failures:', failures
         error stop 1
@@ -138,6 +140,67 @@ program test_contingency_meta
     print *, 'contingency/meta tests passed'
 
 contains
+
+    subroutine check_interval_endpoints_and_invalids(count)
+        integer, intent(inout) :: count !! accumulated failure count
+        type(binomtest_result) :: binomial
+        type(odds_ratio_result) :: odds
+        type(relative_risk_result) :: risk
+        type(confidence_interval) :: interval
+        type(combined_pvalue_result) :: combined
+        real(dp) :: nan_value
+        integer :: successes, method, alternative
+        character(len=8) :: method_name
+        character(len=9) :: alt
+
+        nan_value = ieee_value(0.0_dp,ieee_quiet_nan)
+        combined = combine_pvalues([0.0_dp,1.0_dp],method='stouffer')
+        call check_true('Stouffer opposing infinite scores', &
+            ieee_is_nan(combined%statistic) .and. ieee_is_nan(combined%pvalue),count)
+        binomial = binomtest(3,10,nan_value)
+        call check_true('binomial NaN probability', &
+            ieee_is_nan(binomial%statistic) .and. ieee_is_nan(binomial%pvalue),count)
+        binomial = binomtest(-1,0)
+        interval = binomial%proportion_ci()
+        call check_true('invalid binomial metadata interval', &
+            ieee_is_nan(interval%low) .and. ieee_is_nan(interval%high),count)
+        binomial = binomtest(3,10)
+        interval = binomial%proportion_ci(nan_value)
+        call check_true('binomial NaN level', &
+            ieee_is_nan(interval%low) .and. ieee_is_nan(interval%high),count)
+        odds = odds_ratio(reshape([1,3,2,4],[2,2]))
+        interval = odds%confidence_interval(nan_value)
+        call check_true('odds NaN level', &
+            ieee_is_nan(interval%low) .and. ieee_is_nan(interval%high),count)
+        risk = relative_risk(3,10,2,12)
+        interval = risk%confidence_interval(nan_value)
+        call check_true('risk NaN level', &
+            ieee_is_nan(interval%low) .and. ieee_is_nan(interval%high),count)
+
+        do method=0,1
+            method_name = 'wilson'
+            if (method == 1) method_name = 'wilsoncc'
+            do successes=0,10,5
+                do alternative=0,2
+                    alt = 'two-sided'
+                    if (alternative == 1) alt = 'less'
+                    if (alternative == 2) alt = 'greater'
+                    binomial = binomtest(successes,10,alternative=trim(alt))
+                    interval = binomial%proportion_ci(1.0_dp,trim(method_name))
+                    if (alternative == 1 .or. successes == 0) then
+                        call check_close('Wilson endpoint fixed lower',interval%low,0.0_dp,0.0_dp,count)
+                    else
+                        call check_true('Wilson endpoint undefined lower',ieee_is_nan(interval%low),count)
+                    end if
+                    if (alternative == 2 .or. successes == 10) then
+                        call check_close('Wilson endpoint fixed upper',interval%high,1.0_dp,0.0_dp,count)
+                    else
+                        call check_true('Wilson endpoint undefined upper',ieee_is_nan(interval%high),count)
+                    end if
+                end do
+            end do
+        end do
+    end subroutine check_interval_endpoints_and_invalids
 
     subroutine check_binom(name, alternative, expected_value, count)
         character(len=*), intent(in) :: name !! check label

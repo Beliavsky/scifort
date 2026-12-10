@@ -159,7 +159,7 @@ Never trade away correctness or provenance merely to add more functions.
   kept-dimension and explicit-axis-list methods.
   Reviewed paired incomplete-beta value/inverse bridges also opt into the prototype.
   Reviewed descriptive-statistics slice bridges also opt into the prototype.
-  Reviewed hypothesis-test, built-in resampling and association/regression slice bridges
+  Reviewed hypothesis-test, built-in resampling, association/regression and contingency/meta-analysis bridges
   also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat

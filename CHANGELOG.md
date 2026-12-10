@@ -1,3 +1,18 @@
+## 2026-12-10 - Contingency and meta-analysis interfaces
+
+- Add thirteen generated C entry points and twelve Python methods, including
+  both margins overloads and three independent type-bound confidence intervals.
+- Add reviewed array contracts, parameter grids, axes, missing-value policies,
+  staged buffers and guards for native integer arithmetic and table capacities.
+  Document constrained shapes in eight native procedures. See
+  `docs/contingency_c_api.md` for contracts and existing numerical limitations.
+- Reject invalid native binomial probabilities/metadata and nonfinite confidence
+  levels explicitly. Preserve indeterminate Wilson bounds and Stouffer p-values
+  as NaN instead of passing them through min/max clamping.
+- Pass fourteen focused tests in each checked/optimized profile, including all
+  native/C/C++ paths and original native assertions plus endpoint regressions.
+  Refresh the 1,235-artifact pipeline; reusable generator/runtime are unchanged.
+
 ## 2026-12-10 - Association and regression interfaces
 
 - Add fourteen generated C entry points and eleven Python association/regression

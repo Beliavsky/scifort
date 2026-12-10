@@ -1,0 +1,577 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/contingency_bridge.f90",
+  "module": "scifort_contingency_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_contingency",
+  "header_guard": "SCIFORT_GENERATED_CONTINGENCY_H",
+  "functions": {},
+  "subroutines": {
+    "slices_binomtest": {
+      "symbol": "scifort_binomtest_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k": [
+          "n_slices"
+        ],
+        "n": [
+          "n_slices"
+        ],
+        "p": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native binomtest with staged caller-owned results."
+    },
+    "slices_binomtest_proportion_ci": {
+      "symbol": "scifort_binomtest_proportion_ci_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k": [
+          "n_slices"
+        ],
+        "n": [
+          "n_slices"
+        ],
+        "low": [
+          "n_slices"
+        ],
+        "high": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "low",
+        "high",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native binomtest_proportion_ci with staged caller-owned results."
+    },
+    "slices_barnard_exact": {
+      "symbol": "scifort_barnard_exact_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "table": [
+          "n_rows",
+          "n_cols",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native barnard_exact with staged caller-owned results."
+    },
+    "slices_boschloo_exact": {
+      "symbol": "scifort_boschloo_exact_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "table": [
+          "n_rows",
+          "n_cols",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native boschloo_exact with staged caller-owned results."
+    },
+    "slices_odds_ratio": {
+      "symbol": "scifort_odds_ratio_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "table": [
+          "n_rows",
+          "n_cols",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native odds_ratio with staged caller-owned results."
+    },
+    "slices_odds_ratio_confidence_interval": {
+      "symbol": "scifort_odds_ratio_confidence_interval_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "table": [
+          "n_rows",
+          "n_cols",
+          "n_slices"
+        ],
+        "low": [
+          "n_slices"
+        ],
+        "high": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "low",
+        "high",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native odds_ratio_confidence_interval with staged caller-owned results."
+    },
+    "slices_relative_risk": {
+      "symbol": "scifort_relative_risk_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "exposed_cases": [
+          "n_slices"
+        ],
+        "exposed_total": [
+          "n_slices"
+        ],
+        "control_cases": [
+          "n_slices"
+        ],
+        "control_total": [
+          "n_slices"
+        ],
+        "relative_risk": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "relative_risk",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native relative_risk with staged caller-owned results."
+    },
+    "slices_relative_risk_confidence_interval": {
+      "symbol": "scifort_relative_risk_confidence_interval_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "exposed_cases": [
+          "n_slices"
+        ],
+        "exposed_total": [
+          "n_slices"
+        ],
+        "control_cases": [
+          "n_slices"
+        ],
+        "control_total": [
+          "n_slices"
+        ],
+        "low": [
+          "n_slices"
+        ],
+        "high": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "low",
+        "high",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native relative_risk_confidence_interval with staged caller-owned results."
+    },
+    "slices_association": {
+      "symbol": "scifort_association_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "table": [
+          "n_rows",
+          "n_cols",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native association with staged caller-owned results."
+    },
+    "slices_margins_real": {
+      "symbol": "scifort_margins_real_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_rows",
+          "n_cols",
+          "n_slices"
+        ],
+        "row_sums": [
+          "n_rows",
+          "n_slices"
+        ],
+        "column_sums": [
+          "n_cols",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "row_sums",
+        "column_sums"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native margins_real with staged caller-owned results."
+    },
+    "slices_margins_integer": {
+      "symbol": "scifort_margins_integer_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "table": [
+          "n_rows",
+          "n_cols",
+          "n_slices"
+        ],
+        "row_sums": [
+          "n_rows",
+          "n_slices"
+        ],
+        "column_sums": [
+          "n_cols",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "row_sums",
+        "column_sums"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native margins_integer with staged caller-owned results."
+    },
+    "slices_combine_pvalues": {
+      "symbol": "scifort_combine_pvalues_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "ps": [
+          "n_obs",
+          "n_slices"
+        ],
+        "weights": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native combine_pvalues with staged caller-owned results."
+    },
+    "slices_false_discovery_control": {
+      "symbol": "scifort_false_discovery_control_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "ps": [
+          "n_obs",
+          "n_slices"
+        ],
+        "adjusted": [
+          "n_obs",
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "adjusted",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native false_discovery_control with staged caller-owned results."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "k": "observed successes",
+    "n": "Bernoulli trial count; at least one",
+    "p": "null success probability in [0,1]",
+    "exposed_cases": "cases in the exposed group",
+    "exposed_total": "exposed group size; at least one",
+    "control_cases": "cases in the control group",
+    "control_total": "control group size; at least one",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "confidence_level": "finite confidence level in [0,1]",
+    "method_code": "method enumeration; see the per-method contract",
+    "kind_code": "0 conditional; 1 sample odds ratio",
+    "pooled": "0 separate Wald variances; 1 pooled variance",
+    "sampling_points": "optimizer sampling control, 1 through 2**24",
+    "correction": "0 no Yates correction; 1 apply correction",
+    "lambda_": "finite Cressie-Read power parameter",
+    "weights": "Stouffer weights; ignored unless selected",
+    "has_weights": "0 unit weights; 1 use supplied Stouffer weights",
+    "nan_policy": "0 propagate; 1 omit; 2 reject NaNs",
+    "statistic": "native test or effect statistic",
+    "pvalue": "native test p-value",
+    "low": "lower confidence endpoint",
+    "high": "upper confidence endpoint",
+    "relative_risk": "exposed risk divided by control risk",
+    "row_sums": "row totals in native margin0 order",
+    "column_sums": "column totals in native margin1 order",
+    "native_status": "0 available; 1 undefined/invalid numerical result",
+    "adjusted": "adjusted p-values; omitted positions NaN",
+    "table": "contingency counts by batch column",
+    "values": "real matrices by batch column",
+    "ps": "p-values by observation column",
+    "n_rows": "matrix row count; zero permitted",
+    "n_cols": "matrix column count; zero permitted",
+    "n_slices": "independent batch count; zero permitted",
+    "n_obs": "p-value count per column; zero permitted",
+    "status": "0 success; 1 invalid call; 2 rejected NaN; 3 staged mismatch"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/contingency_generated.f90",
+    "header": "include/scifort_generated_contingency.h",
+    "coverage": "bindings/cabi_config/contingency_coverage.json",
+    "shape_documentation": "docs/contingency_shapes.md"
+  }
+}
