@@ -512,9 +512,71 @@ infer this from handle ownership or add it to the consuming implementation.
 
 This policy supports subroutines without owning handles or non-codec native
 `intent(inout)` arguments. It does not yet support asynchronous callbacks,
-retained callbacks, callback presence flags, callback subroutines, gradients or
+retained callbacks, callback presence flags, gradients or
 arbitrary callback signatures. The independent compiled regression is
 `tests/test_callbacks.py`; SciFort's numerical bridge integrations are separate.
+
+#### Explicit-state vector-output callbacks
+
+The additional reviewed `state_to_real_vector` signature supports synchronous
+sample generators. It references a state codec already configured for the main
+procedure; codec type, serialization, validation and numerical meaning belong to
+the consuming project:
+
+```json
+"callbacks": {
+  "rvs": {
+    "interface": "sample_generator",
+    "signature": "state_to_real_vector",
+    "context": "generator_context",
+    "state_codec": "state",
+    "error_status": 5
+  }
+}
+```
+
+The local abstract interface must be a subroutine with exactly two arguments:
+a scalar `type(codec_type), intent(inout)` state and an assumed-shape
+`real(kind), intent(out)` vector. This reviewed declaration has no prefix,
+additional attributes or binding. `state_codec` names the main procedure's
+`state_codecs` entry, not a new codec definition. `error_status` must be a
+positive C `int`; choose a documented value distinguishable from other errors.
+
+```c
+int (*rvs)(int count, int64_t *state, double *values, void *context),
+void *generator_context
+```
+
+The callback fills `count` values, updates the codec's serialized state and
+returns zero. These borrowed buffers may be mutated only during the callback;
+do not retain their pointers. Count may be zero and must fit a C `int`.
+The adapter validates returned state through the configured codec before
+updating its local native state. A nonzero callback return, oversized count or
+invalid returned state sets `error_status`. Later generator and scalar-statistic
+callbacks in that call skip user code. Native code may continue internally,
+receiving NaNs from the failed adapter. On return, caller state and every result
+buffer are preserved; the status output reports the failure. This applies to
+ordinary scalar/array outputs as well as native allocatable results. Existing
+native-error semantics remain in effect when callbacks succeed.
+
+Generated Python callbacks use `rvs(serialized_state, values) -> None`, with
+independent owned, writable `int64` and `float64` arrays. Values initially contain
+NaNs. The callback must preserve array shapes and dtypes; buffer contents are
+copied back only after it returns successfully. Exceptions are deferred and
+re-raised after native execution, preserving caller state and output buffers.
+Invalid state rejected by the native codec produces the configured status
+without inventing a Python exception. A project-specific facade may present its
+own state class or sample-returning convention above this transport.
+
+`tests/test_fill_callbacks.py` is an independent, non-SciFort integration. It
+compiles C11/C++11 clients and exercises generated Python bindings in checked
+and optimized builds, including late callback failure, ordinary/allocated output
+rollback, invalid serialized state, empty vectors and concurrent independent
+state owners. Its focused CMD command is:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_fill_callbacks.py -v
+```
 
 The callback fixture compiles with `-std=f2018 -fimplicit-none
 -Werror=implicit-interface`, using both `-O0 -g -fcheck=all -fbacktrace` and

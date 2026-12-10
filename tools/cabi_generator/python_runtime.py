@@ -209,14 +209,18 @@ class CallbackFrame:
     _signature = C.CFUNCTYPE(C.c_double, C.c_int, C.POINTER(C.c_double), C.c_void_p)
     _two_signature = C.CFUNCTYPE(C.c_double, C.c_int, C.POINTER(C.c_double),
                                 C.c_int, C.POINTER(C.c_double), C.c_void_p)
+    _fill_signature = C.CFUNCTYPE(C.c_int, C.c_int, C.POINTER(C.c_int64),
+                                 C.POINTER(C.c_double), C.c_void_p)
 
     def __init__(self):
         self.functions = []
         self.error = None
 
-    def wrap(self, function, name, signature='real_vector_to_real'):
+    def wrap(self, function, name, signature='real_vector_to_real', state_length=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature == 'state_to_real_vector':
+            return self._wrap_fill(function, name, state_length)
 
         vector_count = 1 if signature == 'real_vector_to_real' else 2
 
@@ -243,6 +247,38 @@ class CallbackFrame:
                 return float('nan')
 
         callback = (self._signature if vector_count == 1 else self._two_signature)(invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_fill(self, function, name, length):
+        if type(length) is not int or length < 1:
+            raise ValueError('state callback requires its reviewed codec length')
+
+        def invoke(count, state_pointer, output_pointer, context):
+            if self.error is not None:
+                return 1
+            try:
+                if count < 0 or not state_pointer or count and not output_pointer:
+                    raise ValueError('native generator callback supplied invalid buffers')
+                native_state = np.ctypeslib.as_array(state_pointer, shape=(length,))
+                state = native_state.copy()
+                output = np.full(count, np.nan, dtype=np.float64)
+                result = function(state, output)
+                if result is not None:
+                    raise TypeError(f'{name} must fill its state/output arrays and return None')
+                if state.shape != (length,) or state.dtype != np.dtype(np.int64):
+                    raise ValueError(f'{name} changed its serialized-state shape or dtype')
+                if output.shape != (count,) or output.dtype != np.dtype(np.float64):
+                    raise ValueError(f'{name} changed its output shape or dtype')
+                np.copyto(native_state, state)
+                if count:
+                    np.copyto(np.ctypeslib.as_array(output_pointer, shape=(count,)), output)
+                return 0
+            except BaseException as error:
+                self.error = error
+                return 1
+
+        callback = self._fill_signature(invoke)
         self.functions.append(callback)
         return callback
 
@@ -328,8 +364,10 @@ class ArrayGroup:
         for arg in spec['inputs']:
             info, value = spec['metadata'][arg], inputs[arg]
             if info['category'] == 'callback':
-                values[arg] = callback_frame.wrap(value, arg, spec['callbacks'][arg]['signature'])
-                values[spec['callbacks'][arg]['context']] = None
+                rule = spec['callbacks'][arg]
+                length = spec['state_codecs'][rule['state_codec']]['length'] if rule['signature'] == 'state_to_real_vector' else None
+                values[arg] = callback_frame.wrap(value, arg, rule['signature'], length)
+                values[rule['context']] = None
                 continue
             if info['category'] == 'handle':
                 if not isinstance(value, OwnedHandle):

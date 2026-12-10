@@ -539,7 +539,8 @@ def emit(entry, index, config):
             value = ", value" if info["rank"] == 0 and intent == "in" else ""
             if info['category'] == 'callback':
                 declaration = 'type(c_funptr), value, intent(in)'
-                cargs.append(f"double (*arg_{arg})({callback_support.c_parameters(entry['callbacks'][arg])})")
+                return_type = 'int' if callback_support.fill_callbacks.is_fill(entry['callbacks'][arg]) else 'double'
+                cargs.append(f"{return_type} (*arg_{arg})({callback_support.c_parameters(entry['callbacks'][arg])})")
                 ctype = None
             elif info['category'] == 'callback_context':
                 declaration = 'type(c_ptr), value, intent(in)'
@@ -580,8 +581,25 @@ def emit(entry, index, config):
             lines += [f"        {declaration} :: &", f"            {arg}{shape} !! {doc}"]
         else:
             lines.append(line)
+    has_fill = any(callback_support.fill_callbacks.is_fill(r) for r in entry.get('callbacks', {}).values())
     lines += callback_support.declarations(entry.get('callbacks', {}))
+    if has_fill:
+        lines.append('        integer(c_int) :: cg_callback_failure')
     allocated_outputs = entry.get('allocatable_outputs', [])
+    staged_outputs = [a for a in args if has_fill and a != status
+                      and metadata.get(a, {}).get('intent') == 'out'
+                      and a not in allocated_outputs
+                      and metadata[a]['category'] in ('real', 'integer')]
+    for arg in staged_outputs:
+        info = metadata[arg]
+        bits = info.get('integer_bits')
+        declaration = ('real(cg_kind)' if info['category'] == 'real' else
+                       f'integer(c_int{bits}_t)' if bits else 'integer')
+        if info['rank']:
+            shape = ','.join([':']*info['rank'])
+            lines.append(f'        {declaration}, allocatable :: cg_staged_{arg}({shape})')
+        else:
+            lines.append(f'        {declaration} :: cg_staged_{arg}')
     for arg in allocated_outputs:
         info = metadata[arg]
         if info['category'] == 'integer':
@@ -618,6 +636,8 @@ def emit(entry, index, config):
         marker = lines.index('        ! Reject invalid extents before calling the native procedure.')
         lines[marker:marker] = [f'        integer, parameter :: cg_fixed_kind_{number}= &',
                                f'            1/merge(1,0,{alias} == c_int{bits}_t)']
+    if has_fill:
+        lines.append('        cg_callback_failure=0_c_int')
     for arg in entry.get('callbacks', {}):
         function = callback_support.local_name(entry['callbacks'], arg, 'function')
         lines += [f'        if (.not. c_associated({arg})) then',
@@ -702,6 +722,9 @@ def emit(entry, index, config):
         lines += [f'        if ({flag} == 1_c_int) then',
                   f'            allocate(cg_optional_{arg}, source={arg})', '        end if']
     native_args = entry.get('native_args', args)
+    for arg in staged_outputs:
+        if metadata[arg]['rank']:
+            lines.append(f"        allocate(cg_staged_{arg}({','.join(shapes[arg])}))")
     call = (f"{entry['result_argument']}=cg_native_{index}" if 'result_argument' in entry
             else f'call cg_native_{index}')
     lines += [("        ! Call the native procedure through its module interface."
@@ -718,9 +741,16 @@ def emit(entry, index, config):
             actual = f'cg_complex_{arg}'
         if arg in allocated_outputs:
             actual = f'cg_allocated_{arg}'
+        if arg in staged_outputs:
+            actual = f'cg_staged_{arg}'
         if arg in entry.get('callbacks', {}):
             actual = callback_support.local_name(entry['callbacks'], arg, 'callback')
         lines.append(f"            {arg}={actual}" + (", &" if i < len(native_args)-1 else ")"))
+    if has_fill:
+        lines += ['        if (cg_callback_failure /= 0_c_int) then',
+                  f'            {status}=cg_callback_failure', '            return', '        end if']
+    for arg in staged_outputs:
+        lines.append(f'        {arg}=cg_staged_{arg}')
     for arg in entry.get('state_codecs', {}):
         lines.append(f"        call {state_aliases[arg]['store']}(cg_state_{arg},{arg})")
     if 'result_argument' in entry or entry.get('synthetic_status'):
@@ -763,7 +793,7 @@ def emit(entry, index, config):
                 lines += [f'            {arg}(1,{section})=real(cg_complex_{arg},c_double)',
                           f'            {arg}(2,{section})=aimag(cg_complex_{arg})']
         lines.append('        end if')
-    lines += callback_support.adapters(entry.get('callbacks', {}))
+    lines += callback_support.adapters(entry.get('callbacks', {}), entry)
     lines += [f"    end subroutine {symbol}", ""]
     header = [f"/* {policy['description']}",
               " * Explicit-shape arrays: contiguous column-major storage; no overlap.",
@@ -807,10 +837,17 @@ def emit(entry, index, config):
             ' * Values are borrowed/read-only for count entries (count may be zero); never retain the pointer.',
             ' * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.',
             ' * Pure callback contract: no mutation of inputs, context, or external/global state.']
-        if any(callback_support.vector_count(r) == 2 for r in entry['callbacks'].values()):
+        if any(callback_support.vector_count(r) != 1 for r in entry['callbacks'].values()):
             header = [h for h in header if 'Callback ABI:' not in h]
-            header[-3:-3] = [f" * {a} ABI: double callback({callback_support.c_parameters(r)})."
+            header[-3:-3] = [f" * {a} ABI: {'int' if callback_support.fill_callbacks.is_fill(r) else 'double'} callback({callback_support.c_parameters(r)})."
                              for a, r in entry['callbacks'].items()]
+    if has_fill:
+        header = [h.replace('Pure callback contract:', 'Pure scalar callback contract:') for h in header]
+        header = [h.replace('Values are borrowed/read-only', 'Scalar-statistic inputs are borrowed/read-only')
+                  for h in header]
+        header[-3:-3] = [
+            ' * State/output callbacks may update serialized state and generated values; return 0 on success.',
+            ' * Nonzero callback status or invalid returned state preserves caller state and all outputs.']
     if complex_args:
         record['complex_arrays'] = record_complex
     if entry.get('opaque_handles'):

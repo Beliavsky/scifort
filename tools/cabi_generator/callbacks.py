@@ -2,6 +2,7 @@
 """Reviewed synchronous callback signatures; no project-specific numerical policy."""
 from fparser.two import Fortran2003 as F
 from fparser.two.utils import walk
+import fill_callbacks
 
 
 def prepare(policy, node, native_args, identifier, kind):
@@ -15,8 +16,11 @@ def prepare(policy, node, native_args, identifier, kind):
                 'logical_inputs', 'optional_arrays', 'required_optional_scalars',
                 'opaque_handles', 'state_codecs', 'integer_kinds', 'allocatable_outputs')):
             raise ValueError(f'{arg}: callback cannot also have another argument policy')
-        if (not isinstance(rule, dict) or set(rule) != {'interface', 'signature', 'context'}
-                or rule['signature'] not in ('real_vector_to_real', 'two_real_vectors_to_real')):
+        if not isinstance(rule, dict):
+            raise ValueError('callback rules must be objects')
+        extra = {'state_codec', 'error_status'} if rule.get('signature') == 'state_to_real_vector' else set()
+        if (set(rule) != {'interface', 'signature', 'context'} | extra
+                or rule['signature'] not in ('real_vector_to_real', 'two_real_vectors_to_real', 'state_to_real_vector')):
             raise ValueError('callbacks require interface, context and a reviewed real-vector signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
@@ -36,6 +40,9 @@ def prepare(policy, node, native_args, identifier, kind):
         module = node
         while module is not None and not isinstance(module, F.Module):
             module = module.parent
+        if fill_callbacks.is_fill(rule):
+            fill_callbacks.validate(rule, module, kind, policy)
+            continue
         bodies = [body for block in walk(module, F.Interface_Block)
                   if str(block.content[0]).lower() == 'abstract interface'
                   for body in block.content if isinstance(body, F.Function_Body)
@@ -72,10 +79,14 @@ def prepare(policy, node, native_args, identifier, kind):
 
 
 def vector_count(rule):
+    if fill_callbacks.is_fill(rule):
+        return 0
     return 1 if rule['signature'] == 'real_vector_to_real' else 2
 
 
 def c_parameters(rule):
+    if fill_callbacks.is_fill(rule):
+        return 'int, int64_t *, double *, void *'
     return ', '.join(['int', 'const double *']*vector_count(rule)+['void *'])
 
 
@@ -89,6 +100,9 @@ def declarations(callbacks):
     for arg in callbacks:
         signature = local_name(callbacks, arg, 'signature')
         function = local_name(callbacks, arg, 'function')
+        if fill_callbacks.is_fill(callbacks[arg]):
+            lines += fill_callbacks.declaration(signature, function)
+            continue
         if vector_count(callbacks[arg]) == 2:
             lines += ['        abstract interface',
                       f'            pure function {signature}(nx, x, ny, y, context) result(value) bind(c)',
@@ -117,11 +131,16 @@ def declarations(callbacks):
     return lines
 
 
-def adapters(callbacks):
+def adapters(callbacks, entry=None):
     lines = ['    contains'] if callbacks else []
     for arg, rule in callbacks.items():
         adapter = local_name(callbacks, arg, 'callback')
         function = local_name(callbacks, arg, 'function')
+        if fill_callbacks.is_fill(rule):
+            reference = rule['state_codec']
+            lines += fill_callbacks.adapter(adapter, function, rule, entry['state_codecs'][reference],
+                                            entry['state_import_aliases'][reference])
+            continue
         if vector_count(rule) == 2:
             lines += [f'        recursive pure function {adapter}(cg_x, cg_y) result(cg_value)',
                       '            !! Vectors are independent, may be empty, and are borrowed only for this call.',
@@ -139,4 +158,11 @@ def adapters(callbacks):
                   f'            cg_value={function}(size(cg_values,kind=c_int), cg_values, &',
                   f"                {rule['context']})",
                   f'        end function {adapter}']
+    if any(fill_callbacks.is_fill(r) for r in callbacks.values()):
+        # Pure statistic adapters may read the containing call's failure flag.
+        for index in range(len(lines)-1, -1, -1):
+            if lines[index].startswith('            cg_value='):
+                lines[index:index] = ['            if (cg_callback_failure /= 0_c_int) then',
+                                      '                cg_value=ieee_value(0.0_cg_kind,ieee_quiet_nan)',
+                                      '                return', '            end if']
     return lines

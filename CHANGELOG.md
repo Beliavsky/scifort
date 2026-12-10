@@ -1,3 +1,14 @@
+## 2026-12-10 - Generated explicit-state sample callbacks
+
+- Extend the reusable generator with reviewed state/vector-output subroutine
+  callbacks, reusing each consuming project's explicit state codec.
+- Generate C function/context transport and owned writable Python callback
+  arrays. Validate returned state and preserve caller state plus scalar,
+  ordinary-array and allocated-result buffers on callback failure.
+- Add independent checked/optimized C11, C++11 and Python regressions. This
+  generator checkpoint prepares custom Monte Carlo and power integrations;
+  it does not yet expose those SciFort methods with custom generators.
+
 ## 2026-12-10 - Stateful statistic callbacks and custom resampling
 
 - Extend the project-independent generator with two independently sized real
