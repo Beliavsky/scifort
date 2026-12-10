@@ -1,3 +1,16 @@
+## 2026-12-10 - Custom PPF plots and PPCC interfaces
+
+- Extend reusable callback generation with scalar inputs and read-only real
+  parameter vectors, including empty vectors, owned Python copies and deferred errors.
+- Add three generated C/Python interfaces for custom-PPF probability plots,
+  PPCC maximum searches and PPCC grids. Preserve the named plotting methods
+  through a project-specific Python facade.
+- Validate all native terminating input paths before entry; retain native
+  numerical behavior and search limitations. Document shapes and parameter rules.
+- Add checked/optimized native/C agreement, C/C++ clients, SciPy references,
+  named-method regressions, exception rollback and reentry checks. See
+  `docs/probability_plot_callbacks_c_api.md` for commands and scope.
+
 ## 2026-12-10 - Generated scalar CDF callbacks
 
 - Add a project-independent scalar-real callback signature with native-interface

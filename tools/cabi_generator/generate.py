@@ -257,6 +257,7 @@ def _generate(config, root):
     if any(entry.get('callbacks') for entry in array_entries):
         lines.append('    use, intrinsic :: iso_c_binding, only : c_funptr, c_ptr, c_associated, c_f_procpointer')
     if any(explicit_arrays.callback_support.fill_callbacks.is_fill(r)
+           or explicit_arrays.callback_support.scalar_callbacks.has_vector(r)
            for entry in array_entries for r in entry.get('callbacks', {}).values()):
         lines.append('    use, intrinsic :: ieee_arithmetic, only : ieee_value, ieee_quiet_nan')
     for index, (name, _, _, _) in enumerate(entries):

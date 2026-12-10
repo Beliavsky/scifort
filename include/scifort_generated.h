@@ -192,6 +192,7 @@
 #include "scifort_generated_powerlognorm.h"
 #include "scifort_generated_powernorm.h"
 #include "scifort_generated_probability_plot.h"
+#include "scifort_generated_probability_plot_callbacks.h"
 #include "scifort_generated_qmc.h"
 #include "scifort_generated_qmc_engine.h"
 #include "scifort_generated_qmc_sampler.h"

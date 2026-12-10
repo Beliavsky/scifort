@@ -212,6 +212,8 @@ class CallbackFrame:
     _fill_signature = C.CFUNCTYPE(C.c_int, C.c_int, C.POINTER(C.c_int64),
                                  C.POINTER(C.c_double), C.c_void_p)
     _scalar_signature = C.CFUNCTYPE(C.c_double, C.c_double, C.c_void_p)
+    _scalar_vector_signature = C.CFUNCTYPE(C.c_double, C.c_double, C.c_int,
+                                         C.POINTER(C.c_double), C.c_void_p)
 
     def __init__(self):
         self.functions = []
@@ -224,6 +226,8 @@ class CallbackFrame:
             return self._wrap_fill(function, name, state_length)
         if signature == 'real_to_real':
             return self._wrap_scalar(function, name)
+        if signature == 'real_and_vector_to_real':
+            return self._wrap_scalar(function, name, with_vector=True)
 
         vector_count = 1 if signature == 'real_vector_to_real' else 2
 
@@ -253,19 +257,28 @@ class CallbackFrame:
         self.functions.append(callback)
         return callback
 
-    def _wrap_scalar(self, function, name):
-        def invoke(value, context):
+    def _wrap_scalar(self, function, name, with_vector=False):
+        def invoke(value, *arguments):
             if self.error is not None:
                 return float('nan')
             try:
-                result = np.asarray(function(float(value)))
+                if with_vector:
+                    count, pointer, context = arguments
+                    if count < 0 or count and not pointer:
+                        raise ValueError('native callback supplied an invalid parameter vector')
+                    params = (np.ctypeslib.as_array(pointer,shape=(count,)).copy()
+                              if count else np.empty(0,dtype=np.float64))
+                    params.flags.writeable = False
+                    result = np.asarray(function(float(value),params))
+                else:
+                    result = np.asarray(function(float(value)))
                 if result.ndim or result.dtype.kind not in 'biuf':
                     raise TypeError(f'{name} must return one real scalar')
                 return float(result)
             except BaseException as error:
                 self.error = error
                 return float('nan')
-        callback = self._scalar_signature(invoke)
+        callback = (self._scalar_vector_signature if with_vector else self._scalar_signature)(invoke)
         self.functions.append(callback)
         return callback
 

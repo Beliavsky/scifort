@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4014 |
+| exports | 4017 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2716 |
+| array_adapters | 2719 |
 | elementwise | 1192 |
-| python | 3921 |
+| python | 3924 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3269,6 +3269,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_probability_plot_bridge | plot_ppcc_plot |  |  | scifort_ppcc_plot_f64 |  | plots.ppcc_plot |
 | scifort_probability_plot_bridge | plot_probplot |  |  | scifort_probplot_f64 |  | plots.probplot |
 | scifort_probability_plot_bridge | plot_yeojohnson_normplot |  |  | scifort_yeojohnson_normplot_f64 |  | plots.yeojohnson_normplot |
+| scifort_probability_plot_callbacks_bridge | callbacks_ppcc_max |  |  | scifort_ppcc_max_callback_f64 |  | plot_callbacks.ppcc_max |
+| scifort_probability_plot_callbacks_bridge | callbacks_ppcc_plot |  |  | scifort_ppcc_plot_callback_f64 |  | plot_callbacks.ppcc_plot |
+| scifort_probability_plot_callbacks_bridge | callbacks_probplot |  |  | scifort_probplot_callback_f64 |  | plot_callbacks.probplot |
 | scifort_qmc_bridge | qmc_discrepancy |  |  | scifort_qmc_discrepancy_f64 |  | qmc.discrepancy |
 | scifort_qmc_bridge | qmc_geometric_discrepancy |  |  | scifort_qmc_geometric_discrepancy_f64 |  | qmc.geometric_discrepancy |
 | scifort_qmc_bridge | qmc_lloyd |  |  | scifort_qmc_lloyd_f64 |  | qmc.lloyd |

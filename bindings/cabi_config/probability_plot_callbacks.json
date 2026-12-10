@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "argument_docs": {
+    "n": "sample length, nonnegative",
+    "p": "parameter-vector length, nonnegative",
+    "b": "bracket length: 0, 2 or 3",
+    "g": "output grid capacity, nonnegative",
+    "x": "sample observations; see method contract",
+    "distribution": "stable named-distribution ID; see API table",
+    "params": "callback-defined parameters, possibly empty",
+    "fit": "0 disables fitting; 1 enables fitting",
+    "quantiles": "theoretical quantiles",
+    "ordered": "sorted observations",
+    "slope": "least-squares slope, possibly NaN",
+    "intercept": "least-squares intercept, possibly NaN",
+    "r": "Pearson correlation; zero for empty probplot",
+    "bracket": "empty default or finite increasing bracket",
+    "shape": "native PPCC maximizing shape",
+    "lower": "finite lower grid bound when evaluated",
+    "upper": "finite upper grid bound, greater than lower when evaluated",
+    "grid": "grid buffer; only first n_used entries meaningful",
+    "correlations": "correlation buffer; only first n_used entries meaningful",
+    "n_used": "initialized prefix length on success",
+    "status": "0 success; 1 invalid extent; 2 invalid options/data",
+    "ppf_func": "caller inverse CDF of a scalar probability and parameter vector",
+    "ppf_context": "borrowed caller context; may be null"
+  },
+  "source": "src/c_api/probability_plot_callbacks_bridge.f90",
+  "module": "scifort_probability_plot_callbacks_bridge",
+  "wrapper_module": "scifort_c_api_generated_probability_plot_callbacks",
+  "header_guard": "SCIFORT_GENERATED_PROBABILITY_PLOT_CALLBACKS_H",
+  "functions": {},
+  "subroutines": {
+    "callbacks_probplot": {
+      "symbol": "scifort_probplot_callback_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "params": [
+          "p"
+        ],
+        "quantiles": [
+          "n"
+        ],
+        "ordered": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native probplot using a caller PPF.",
+      "shape_contract": true,
+      "callbacks": {
+        "ppf_func": {
+          "interface": "parameter_ppf",
+          "signature": "real_and_vector_to_real",
+          "context": "ppf_context"
+        }
+      }
+    },
+    "callbacks_ppcc_max": {
+      "symbol": "scifort_ppcc_max_callback_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "b",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "bracket": [
+          "b"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native ppcc_max using a caller PPF.",
+      "shape_contract": true,
+      "callbacks": {
+        "ppf_func": {
+          "interface": "parameter_ppf",
+          "signature": "real_and_vector_to_real",
+          "context": "ppf_context"
+        }
+      }
+    },
+    "callbacks_ppcc_plot": {
+      "symbol": "scifort_ppcc_plot_callback_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "g",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "grid": [
+          "g"
+        ],
+        "correlations": [
+          "g"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native ppcc_plot using a caller PPF.",
+      "shape_contract": true,
+      "callbacks": {
+        "ppf_func": {
+          "interface": "parameter_ppf",
+          "signature": "real_and_vector_to_real",
+          "context": "ppf_context"
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/probability_plot_callbacks_generated.f90",
+    "header": "include/scifort_generated_probability_plot_callbacks.h",
+    "coverage": "bindings/cabi_config/probability_plot_callbacks_coverage.json",
+    "shape_documentation": "docs/probability_plot_callbacks_shapes.md"
+  }
+}

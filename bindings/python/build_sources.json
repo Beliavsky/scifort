@@ -70,6 +70,7 @@
     "normal_inverse_gamma",
     "ortho_group",
     "parabolic_cylinder_values",
+    "plot_callbacks",
     "plots",
     "poisson_binom",
     "polynomial_coefficients",
@@ -1786,6 +1787,10 @@
       "src/c_api/powernorm_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/probability_plot_callbacks_generated.f90": [
+      "src/c_api/probability_plot_callbacks_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/probability_plot_generated.f90": [
       "src/c_api/probability_plot_bridge.f90",
       "src/kinds.f90"
@@ -2429,6 +2434,10 @@
     "src/c_api/probability_plot_bridge.f90": [
       "src/kinds.f90",
       "src/math.f90",
+      "src/stats/probability_plot.f90"
+    ],
+    "src/c_api/probability_plot_callbacks_bridge.f90": [
+      "src/kinds.f90",
       "src/stats/probability_plot.f90"
     ],
     "src/c_api/qmc_bridge.f90": [
@@ -4993,6 +5002,7 @@
     "scifort_c_api_generated_powerlognorm": "src/c_api/generated/powerlognorm_generated.f90",
     "scifort_c_api_generated_powernorm": "src/c_api/generated/powernorm_generated.f90",
     "scifort_c_api_generated_probability_plot": "src/c_api/generated/probability_plot_generated.f90",
+    "scifort_c_api_generated_probability_plot_callbacks": "src/c_api/generated/probability_plot_callbacks_generated.f90",
     "scifort_c_api_generated_qmc": "src/c_api/generated/qmc_generated.f90",
     "scifort_c_api_generated_qmc_engine": "src/c_api/generated/qmc_engine_generated.f90",
     "scifort_c_api_generated_qmc_sampler": "src/c_api/generated/qmc_sampler_generated.f90",
@@ -5385,6 +5395,7 @@
     "scifort_powernorm_probability_bridge": "src/c_api/powernorm_probability_bridge.f90",
     "scifort_probability_plot": "src/stats/probability_plot.f90",
     "scifort_probability_plot_bridge": "src/c_api/probability_plot_bridge.f90",
+    "scifort_probability_plot_callbacks_bridge": "src/c_api/probability_plot_callbacks_bridge.f90",
     "scifort_qmc": "src/stats/qmc.f90",
     "scifort_qmc_bridge": "src/c_api/qmc_bridge.f90",
     "scifort_qmc_engine_bridge": "src/c_api/qmc_engine_bridge.f90",
@@ -5893,6 +5904,7 @@
     "src/c_api/generated/powerlaw_generated.f90": "664ab55bf7e21adbfbd9f60d0d39d58e5a8a7ce7514dfec6c3571308625129e5",
     "src/c_api/generated/powerlognorm_generated.f90": "5d9b4c34eaaed9f42b312b2dfe8a4febd7c8a031225caca6b0dc8fbd46ea6a53",
     "src/c_api/generated/powernorm_generated.f90": "96de04167e35693d6febb7ff7c878a9cd4b4dfa83471869593a86bcbcba1218b",
+    "src/c_api/generated/probability_plot_callbacks_generated.f90": "8882bdaab7ffadc08eb2934ea5e186ef0296644d993597d09bc08865c801283f",
     "src/c_api/generated/probability_plot_generated.f90": "dba184d866466c23382049426b499c66547bdd2ed6c42beaab7d5d038135f255",
     "src/c_api/generated/qmc_engine_generated.f90": "514cd8788851672c85bce324f4fe693fcf1553d99dbb20df1d9e0368e8074883",
     "src/c_api/generated/qmc_generated.f90": "46370f75a6035a964bfbfc1ebd8db8cc29cd8d824afa997aaea8df09458a1b68",
@@ -6038,6 +6050,7 @@
     "src/c_api/powerlognorm_probability_bridge.f90": "77832c89f5f0d9a5b773795fc509eb478c17f96213e0c842f6bd4e4953f60829",
     "src/c_api/powernorm_probability_bridge.f90": "052975ecb1834c413a1b857599b1870091684bc18c77bd9ba1838f9d137eb15f",
     "src/c_api/probability_plot_bridge.f90": "422f1c915aa3243af5e4061dbc5d91b9ec2e2ce5915dbe9ebed6ef301423c2c2",
+    "src/c_api/probability_plot_callbacks_bridge.f90": "a87bab20c662c9d16de019c6cf159af38de3964d4c5bb1e752c47dc09697c2a6",
     "src/c_api/qmc_bridge.f90": "f00774c57e77ea09a70683651982b792b4bb6641806fda29abb6ef7a8d9d84a4",
     "src/c_api/qmc_engine_bridge.f90": "5f4d47d5274b64cc10b2d4f39034c18d5fc2f402b385e6251471700c374cbc17",
     "src/c_api/qmc_sampler_bridge.f90": "36575b06c63289e96688e67bb4b7031f7fcd7651aeaac00c5455ea978b442140",
@@ -6321,7 +6334,7 @@
     "src/stats/powerlaw.f90": "da6f409a73e4568c83ff82a800e5a7e32b3462d40ae16ffb791e770b933e25ec",
     "src/stats/powerlognorm.f90": "b10c078562bcaa4cee0d4f5054a092fd34cf1f696fb6ba32e694dfb0294dd333",
     "src/stats/powernorm.f90": "8b050f81cafaa40a0046335a34fa35abe57e5221d6f2cac618c82c810c84118c",
-    "src/stats/probability_plot.f90": "585c1f2827850420f88add032f9ecd4c62cb12b14cbab9afa4c2f85f818e7ee4",
+    "src/stats/probability_plot.f90": "1ac6aed5e597de7312977776e1b6d5a32124faa34aeafa4d6ec27cffc5275613",
     "src/stats/qmc.f90": "668085d352b306fb1f38459367d4d740b92743f2068f93842c9c8a5fae04ed58",
     "src/stats/qmc_lloyd.f90": "6ac4e884686c271dcf638a74f7d5ff731727906831b1dc99a135404e013dd8f4",
     "src/stats/qmc_sobol_data.f90": "6109dadf992bab9623fed689cc24f1845f03a23ff55ff453b4739c48fee4d97f",
@@ -7144,6 +7157,8 @@
     "src/stats/power_transform_9_15.f90",
     "src/stats/power_transform.f90",
     "src/stats/probability_plot.f90",
+    "src/c_api/probability_plot_callbacks_bridge.f90",
+    "src/c_api/generated/probability_plot_callbacks_generated.f90",
     "src/c_api/probability_plot_bridge.f90",
     "src/c_api/generated/probability_plot_generated.f90",
     "src/random_variates.f90",

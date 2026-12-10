@@ -1,3 +1,23 @@
+## Parameter-vector callback transport and custom probability plots
+
+The generic scalar/vector callback extension, independent fixture, project
+bridge, manifests, Python facade and tests are original MIT SciFort code. No
+third-party numerical implementation, coefficients, dependency or license text
+is imported. The bridge calls existing native probability-plot and PPCC methods;
+their provenance and source notices remain authoritative. Existing numerical
+bodies are preserved. Six active callback procedures gain explicit recursion,
+the abstract interface gains `implicit none`, and probability-plot documentation
+defines the optional parameter-vector size explicitly.
+
+All C adapters, headers and low-level Python transport are generated. The
+generator has no SciFort quantile, Filliben, fitting or search algorithm embedded
+in it. Native input-termination guards, callback parameter conventions and the
+named/custom Python dispatch remain in the consuming layer. Direct native/C
+comparisons cover every new symbol and result. Installed SciPy provides power-law
+probability-plot/grid references; optimizer comparisons check correlation quality
+because the native and SciPy searches differ. Existing named/native/error-path
+assertions are reused. See `docs/probability_plot_callbacks_c_api.md`.
+
 ## Scalar CDF callback generation and EDF transport
 
 The scalar callback generator/runtime, independent arithmetic fixture, consuming

@@ -22,7 +22,8 @@ def prepare(policy, node, native_args, identifier, kind):
         extra = {'state_codec', 'error_status'} if rule.get('signature') == 'state_to_real_vector' else set()
         if (set(rule) != {'interface', 'signature', 'context'} | extra
                 or rule['signature'] not in ('real_vector_to_real', 'two_real_vectors_to_real',
-                                             'state_to_real_vector', 'real_to_real')):
+                                             'state_to_real_vector', 'real_to_real',
+                                             'real_and_vector_to_real')):
             raise ValueError('callbacks require interface, context and a reviewed signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
@@ -91,7 +92,7 @@ def vector_count(rule):
 
 def c_parameters(rule):
     if scalar_callbacks.is_scalar(rule):
-        return 'double, void *'
+        return 'double, int, const double *, void *' if scalar_callbacks.has_vector(rule) else 'double, void *'
     if fill_callbacks.is_fill(rule):
         return 'int, int64_t *, double *, void *'
     return ', '.join(['int', 'const double *']*vector_count(rule)+['void *'])
@@ -102,7 +103,8 @@ def local_name(callbacks, arg, role):
     # Some compilers compare C-binding procedure-pointer names across host scopes.
     # Distinguish C signatures even when callback ordinals coincide in a module.
     tag = {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
-           'state_to_real_vector': 'fill', 'real_to_real': 'scalar'}[callbacks[arg]['signature']]
+           'state_to_real_vector': 'fill', 'real_to_real': 'scalar',
+           'real_and_vector_to_real': 'scalar_vector'}[callbacks[arg]['signature']]
     return f'cg_{role}_{tag}_{list(callbacks).index(arg)}'
 
 
@@ -115,7 +117,7 @@ def declarations(callbacks):
             lines += fill_callbacks.declaration(signature, function)
             continue
         if scalar_callbacks.is_scalar(callbacks[arg]):
-            lines += scalar_callbacks.declaration(signature, function)
+            lines += scalar_callbacks.declaration(signature, function, callbacks[arg])
             continue
         if vector_count(callbacks[arg]) == 2:
             lines += ['        abstract interface',

@@ -1,5 +1,8 @@
 # Probability plots through C and Python
 
+The named interfaces below are also available alongside
+[custom PPF callbacks](probability_plot_callbacks_c_api.md) on `api.plots`.
+
 Five named-distribution adapters expose the existing probability-plot algorithms
 through caller-owned buffers and integer status returns. The generated Python
 group is `api.plots`; see the [C header](../include/scifort_generated_probability_plot.h)

@@ -22311,6 +22311,22 @@
       ],
       "prefix": "callbacks_",
       "defaults": {}
+    },
+    "plot_callbacks": {
+      "manifests": [
+        "bindings/cabi_config/probability_plot_callbacks.json"
+      ],
+      "prefix": "callbacks_",
+      "defaults": {
+        "callbacks_probplot": {
+          "fit": 1
+        }
+      },
+      "output_dimensions": {
+        "callbacks_ppcc_plot": {
+          "g": 80
+        }
+      }
     }
   },
   "reduction_facades": {

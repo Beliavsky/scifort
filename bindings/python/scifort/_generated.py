@@ -132394,6 +132394,110 @@ class Parabolic_cylinder_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('pbwa_array', {'a': a, 'x': x}, out)
 
+class Plot_callbacks(ArrayGroup):
+    _specs = {'ppcc_max': {'arguments': ['x', 'bracket', 'ppf_func', 'ppf_context', 'shape', 'status'],
+                  'callbacks': {'ppf_func': {'context': 'ppf_context',
+                                             'interface': 'parameter_ppf',
+                                             'signature': 'real_and_vector_to_real'}},
+                  'definitions': {'b': {'argument': 'bracket', 'axis': None},
+                                  'n': {'argument': 'x', 'axis': None}},
+                  'dimensions': ['n', 'b'],
+                  'inputs': ['x', 'bracket', 'ppf_func'],
+                  'logical_inputs': {},
+                  'metadata': {'bracket': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'ppf_context': {'category': 'callback_context',
+                                               'intent': 'in',
+                                               'rank': 0},
+                               'ppf_func': {'category': 'callback', 'intent': 'in', 'rank': 0},
+                               'shape': {'category': 'real', 'intent': 'out', 'rank': 0},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'b': 0, 'n': 0},
+                  'outputs': ['shape'],
+                  'shapes': {'bracket': ['b'], 'x': ['n']},
+                  'status': 'status',
+                  'symbol': 'scifort_ppcc_max_callback_f64'},
+     'ppcc_plot': {'arguments': ['x',
+                                 'lower',
+                                 'upper',
+                                 'ppf_func',
+                                 'ppf_context',
+                                 'grid',
+                                 'correlations',
+                                 'n_used',
+                                 'status'],
+                   'callbacks': {'ppf_func': {'context': 'ppf_context',
+                                              'interface': 'parameter_ppf',
+                                              'signature': 'real_and_vector_to_real'}},
+                   'definitions': {'g': {'argument': 'grid', 'axis': None},
+                                   'n': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['n', 'g'],
+                   'inputs': ['x', 'lower', 'upper', 'ppf_func'],
+                   'logical_inputs': {},
+                   'metadata': {'correlations': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'grid': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'lower': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'n_used': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                                'ppf_context': {'category': 'callback_context',
+                                                'intent': 'in',
+                                                'rank': 0},
+                                'ppf_func': {'category': 'callback', 'intent': 'in', 'rank': 0},
+                                'upper': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'g': 0, 'n': 0},
+                   'output_dimensions': {'g': 80},
+                   'outputs': ['grid', 'correlations', 'n_used'],
+                   'shapes': {'correlations': ['g'], 'grid': ['g'], 'x': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_ppcc_plot_callback_f64'},
+     'probplot': {'arguments': ['x',
+                                'params',
+                                'ppf_func',
+                                'ppf_context',
+                                'fit',
+                                'quantiles',
+                                'ordered',
+                                'slope',
+                                'intercept',
+                                'r',
+                                'status'],
+                  'callbacks': {'ppf_func': {'context': 'ppf_context',
+                                             'interface': 'parameter_ppf',
+                                             'signature': 'real_and_vector_to_real'}},
+                  'definitions': {'n': {'argument': 'x', 'axis': None},
+                                  'p': {'argument': 'params', 'axis': None}},
+                  'dimensions': ['n', 'p'],
+                  'inputs': ['x', 'params', 'ppf_func', 'fit'],
+                  'logical_inputs': {},
+                  'metadata': {'fit': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'intercept': {'category': 'real', 'intent': 'out', 'rank': 0},
+                               'ordered': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'params': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'ppf_context': {'category': 'callback_context',
+                                               'intent': 'in',
+                                               'rank': 0},
+                               'ppf_func': {'category': 'callback', 'intent': 'in', 'rank': 0},
+                               'quantiles': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'r': {'category': 'real', 'intent': 'out', 'rank': 0},
+                               'slope': {'category': 'real', 'intent': 'out', 'rank': 0},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'n': 0, 'p': 0},
+                  'outputs': ['quantiles', 'ordered', 'slope', 'intercept', 'r'],
+                  'shapes': {'ordered': ['n'], 'params': ['p'], 'quantiles': ['n'], 'x': ['n']},
+                  'status': 'status',
+                  'symbol': 'scifort_probplot_callback_f64'}}
+
+    def ppcc_max(self, x, bracket, ppf_func, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ppcc_max', {'x': x, 'bracket': bracket, 'ppf_func': ppf_func}, out)
+
+    def ppcc_plot(self, x, lower, upper, ppf_func, *, g=80, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ppcc_plot', {'x': x, 'lower': lower, 'upper': upper, 'ppf_func': ppf_func, 'g': g}, out)
+
+    def probplot(self, x, params, ppf_func, fit=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('probplot', {'x': x, 'params': params, 'ppf_func': ppf_func, 'fit': fit}, out)
+
 class Plots(ArrayGroup):
     _specs = {'boxcox_normplot': {'arguments': ['x',
                                        'lower',
@@ -152754,6 +152858,7 @@ class API(Library):
         self.normal_inverse_gamma = Normal_inverse_gamma(self._library)
         self.ortho_group = Ortho_group(self._library)
         self.parabolic_cylinder_values = Parabolic_cylinder_values(self._library)
+        self.plot_callbacks = Plot_callbacks(self._library)
         self.plots = Plots(self._library)
         self.poisson_binom = Poisson_binom(self._library)
         self.polynomial_coefficients = Polynomial_coefficients(self._library)

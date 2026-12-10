@@ -5,7 +5,11 @@ from fparser.two.utils import walk
 
 
 def is_scalar(rule):
-    return rule['signature'] == 'real_to_real'
+    return rule['signature'] in ('real_to_real', 'real_and_vector_to_real')
+
+
+def has_vector(rule):
+    return rule['signature'] == 'real_and_vector_to_real'
 
 
 def validate(rule, module, kind):
@@ -17,27 +21,45 @@ def validate(rule, module, kind):
         raise ValueError('scalar callbacks need a local abstract function interface')
     body = bodies[0]
     prefix, _, arguments, suffix = body.content[0].items
-    if (prefix is not None or arguments is None or len(arguments.items) != 1
+    count = 2 if has_vector(rule) else 1
+    if (prefix is not None or arguments is None or len(arguments.items) != count
             or suffix is None or suffix.items[0] is None or suffix.items[1] is not None):
-        raise ValueError('real_to_real requires a non-pure scalar function with result(...)')
-    argument, result = str(arguments.items[0]).lower(), str(suffix.items[0]).lower()
+        raise ValueError('scalar callbacks require the reviewed inputs and non-pure result(...)')
+    inputs = [str(a).lower() for a in arguments.items]
+    result = str(suffix.items[0]).lower()
+    vector = inputs[1] if has_vector(rule) else None
     declared = {}
     for declaration in walk(body, F.Type_Declaration_Stmt):
         dtype, attributes, entities = declaration.items
         attrs = {str(a).lower() for a in attributes.items} if attributes else set()
         for entity in entities.items:
             declared[str(entity.items[0]).lower()] = (dtype, attrs, entity)
-    for name in (argument, result):
+    for name in (*inputs, result):
         if name not in declared:
             raise ValueError('scalar callback input/result need explicit declarations')
         dtype, attrs, entity = declared[name]
         if (str(dtype).lower().replace(' ', '') not in (f'real({kind})', f'real(kind={kind})')
-                or attrs != ({'intent(in)'} if name == argument else set())
-                or any(entity.items[1:])):
-            raise ValueError('scalar callback declarations disagree with real_to_real')
+                or attrs != ({'intent(in)'} if name in inputs else set())
+                or any(entity.items[2:])
+                or (name != vector and entity.items[1] is not None)
+                or (name == vector and (not isinstance(entity.items[1], F.Assumed_Shape_Spec_List)
+                    or len(entity.items[1].items) != 1 or str(entity.items[1].items[0]) != ':'))):
+            raise ValueError('scalar callback declarations disagree with the reviewed signature')
 
 
-def declaration(signature, function):
+def declaration(signature, function, rule):
+    if has_vector(rule):
+        return ['        abstract interface',
+                f'            function {signature}(x, count, params, context) result(value) bind(c)',
+                '                import c_double, c_int, c_ptr',
+                '                implicit none',
+                '                real(c_double), value, intent(in) :: x !! scalar input',
+                '                integer(c_int), value, intent(in) :: count !! parameter count, >= 0',
+                '                real(c_double), intent(in) :: params(*) !! borrowed parameters; first count entries',
+                '                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null',
+                '                real(c_double) :: value',
+                '            end function', '        end interface',
+                f'        procedure({signature}), pointer :: {function}']
     return ['        abstract interface',
             f'            function {signature}(x, context) result(value) bind(c)',
             '                import c_double, c_ptr',
@@ -50,6 +72,16 @@ def declaration(signature, function):
 
 
 def adapter(name, function, rule):
+    if has_vector(rule):
+        return [f'        recursive function {name}(cg_x, cg_params) result(cg_value)',
+                '            real(cg_kind), intent(in) :: cg_x !! scalar input',
+                '            real(cg_kind), intent(in) :: cg_params(:) !! parameters; unrestricted length',
+                '            real(cg_kind) :: cg_value',
+                '            if (size(cg_params,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then',
+                '                cg_value=ieee_value(0.0_cg_kind,ieee_quiet_nan)',
+                '                return', '            end if',
+                f'            cg_value={function}(cg_x,size(cg_params,kind=c_int),cg_params, &',
+                f"                {rule['context']})", f'        end function {name}']
     return [f'        recursive function {name}(cg_x) result(cg_value)',
             '            real(cg_kind), intent(in) :: cg_x !! scalar callback input',
             '            real(cg_kind) :: cg_value',

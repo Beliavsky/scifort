@@ -565,6 +565,45 @@ build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_
 build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p "test*callbacks.py" -v
 ```
 
+#### Scalar input plus parameter-vector callbacks
+
+`real_and_vector_to_real` extends the non-pure scalar-result transport with a
+required, read-only real parameter vector. Its local abstract interface has two
+inputs: scalar `real(kind), intent(in)` and `real(kind), intent(in) :: params(:)`,
+followed by an explicitly declared scalar real result. Parameter length/content
+are unrestricted; numerical meaning belongs to the consuming project.
+
+```json
+"callbacks": {
+  "func": {
+    "interface": "parameter_callback",
+    "signature": "real_and_vector_to_real",
+    "context": "callback_context"
+  }
+}
+```
+
+The C callback is `double callback(double x, int count, const double *params,
+void *context)`. The scalar/count are passed by value; parameters are borrowed
+for `count` entries and must not be modified or retained. Count may be zero;
+do not dereference the pointer then. Context follows the native non-pure
+contract. A native vector length exceeding C `int` returns NaN without calling
+foreign code, before narrowing the length. This is a transport limit, not a
+project-specific numerical error policy.
+
+Python receives `func(float_point, params)`, where `params` is an independent,
+owned, read-only float64 vector, including for empty vectors. It may be retained;
+mutation cannot affect native scratch arrays. Return validation, deferred
+exceptions, output staging, reentry and lifetime rules match the scalar case.
+No automatic parameter expansion or broadcasting occurs in this transport.
+
+`tests/test_scalar_vector_callbacks.py` compiles independent checked/optimized
+C11/C++11/Python clients with scalar, scalar/vector and pure vector signatures
+in one module. Cases cover full/empty parameter vectors, explicit contexts,
+owned copies, mutation rejection, exception identity, output canaries, reentry
+and independent concurrency. Use the focused `test*callbacks.py` command above
+to check every supported callback signature together.
+
 #### Explicit-state vector-output callbacks
 
 The additional reviewed `state_to_real_vector` signature supports synchronous

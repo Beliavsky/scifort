@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+`api.plots` supports [custom PPF callbacks](../../docs/probability_plot_callbacks_c_api.md)
+for probability plots and PPCC searches/grids. Pass `ppf(probability, params)`;
+the parameter vector is an owned read-only copy, with one candidate shape during
+PPCC evaluation. Existing named plotting methods retain their interface/results.
+
 The [binned-statistic interface](../../docs/binned_statistic_c_api.md) provides
 `api.binned.binned_statistic`, `binned_statistic_2d` and `binned_statistic_dd`.
 Built-ins and Python callable statistics use six generated C entry points.

@@ -31,6 +31,7 @@ module scifort_probability_plot
             !! Quantile callback; parameter length/content are defined by the callback.
             !! probplot forwards sparams or an empty vector; PPCC passes one shape entry.
             import :: dp
+            implicit none
             real(dp), intent(in) :: p !! probability in [0,1]
             real(dp), intent(in) :: params(:) !! callback-defined parameters; no universal length constraint
             real(dp) :: x
@@ -39,11 +40,12 @@ module scifort_probability_plot
 
 contains
 
-    subroutine probplot(x, osm, osr, slope, intercept, r, dist, sparams, fit, ppf)
+    recursive subroutine probplot(x, osm, osr, slope, intercept, r, dist, sparams, fit, ppf)
         !! Build theoretical quantiles and sorted responses, with an optional linear fit.
         !! m = size(x) >= 0; allocated osm and osr each have shape (m).
         !! An empty sample gives empty outputs, NaN slope/intercept and correlation zero.
         !! Named sparams has p entries: nshapes <= p <= nshapes+2, nshapes=0 or 1.
+        !! p=size(sparams) when present, otherwise p=0.
         !! A custom callback defines its own parameter contract; absent sparams passes length zero.
         real(dp), intent(in) :: x(:) !! shape (m); sample observations
         real(dp), allocatable, intent(out) :: osm(:) !! shape (m); allocated theoretical quantiles
@@ -101,7 +103,7 @@ contains
         call assign_fit_outputs(slope, intercept, r, slope_value, intercept_value, r_value)
     end subroutine probplot
 
-    function ppcc_max(x, brack, dist, ppf) result(shape_value)
+    recursive function ppcc_max(x, brack, dist, ppf) result(shape_value)
         !! Maximize a one-shape probability-plot correlation for m = size(x) >= 1.
         !! Optional brack has shape (b), b=2 or 3, with strictly increasing entries.
         !! Two entries seed an expanding search; three entries fix the outer interval.
@@ -141,7 +143,7 @@ contains
         shape_value = maximize_ppcc(x, interval, dist, ppf, fixed_bracket)
     end function ppcc_max
 
-    subroutine ppcc_plot(x, a, b, svals, ppcc, dist, n, ppf)
+    recursive subroutine ppcc_plot(x, a, b, svals, ppcc, dist, n, ppf)
         !! Evaluate probability-plot correlation on an allocated shape grid.
         !! m = size(x) >= 0; g is optional n (default 80), g >= 0.
         !! Allocated svals and ppcc both have shape (g); g=0 gives empty arrays.
@@ -243,7 +245,7 @@ contains
         end do
     end subroutine normplot_impl
 
-    function shape_correlation(x, shape, dist, ppf) result(value)
+    recursive function shape_correlation(x, shape, dist, ppf) result(value)
         !! Correlate sample order statistics with one-shape distribution quantiles.
         !! The sample length is unrestricted; lengths below two give NaN.
         !! Custom PPF calls receive a parameter vector of shape (1), containing shape.
@@ -303,7 +305,7 @@ contains
         value = correlation(expected, ordered)
     end function normal_probability_correlation
 
-    function maximize_ppcc(x, initial, dist, ppf, fixed_bracket) result(best_x)
+    recursive function maximize_ppcc(x, initial, dist, ppf, fixed_bracket) result(best_x)
         !! Bracket and refine a shape maximizing probability-plot correlation.
         !! Validated callers pass a nonempty sample and an increasing initial interval.
         !! The sample length is independent of the fixed two-entry interval.
@@ -393,7 +395,7 @@ contains
         end if
     end function maximize_ppcc
 
-    function safe_shape_correlation(x, shape, dist, ppf) result(value)
+    recursive function safe_shape_correlation(x, shape, dist, ppf) result(value)
         !! Map nonfinite probability-plot correlations to a finite search sentinel.
         !! The sample length is unrestricted; fewer than two observations use the sentinel.
         real(dp), intent(in) :: x(:) !! sample observations; length independent of other arguments

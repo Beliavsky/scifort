@@ -139,6 +139,9 @@ paired scalar/array `sici` and `shichi` results through `api.integrals`.
 
 [Named probability plots, PPCC searches/grids and normality plots](docs/probability_plot_c_api.md)
 are available through `api.plots` with integer status returns.
+Probability plots and PPCC searches/grids also accept
+[custom inverse-CDF callbacks](docs/probability_plot_callbacks_c_api.md), through
+generated C/Python interfaces with explicit read-only parameter vectors.
 
 [Custom-reference KS and Cramer-von Mises tests](docs/hypothesis_cdf_c_api.md)
 accept scalar Python CDFs through `api.hypothesis`, including native `kstest`

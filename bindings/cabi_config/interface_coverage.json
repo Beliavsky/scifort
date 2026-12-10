@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2716,
+    "array_adapters": 2719,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4014,
-    "python": 3921,
+    "exports": 4017,
+    "python": 3924,
     "scalar": 1192
   },
   "procedures": [
@@ -23436,6 +23436,24 @@
       "module": "scifort_probability_plot_bridge",
       "procedure": "plot_yeojohnson_normplot",
       "python": "plots.yeojohnson_normplot"
+    },
+    {
+      "array_adapter": "scifort_ppcc_max_callback_f64",
+      "module": "scifort_probability_plot_callbacks_bridge",
+      "procedure": "callbacks_ppcc_max",
+      "python": "plot_callbacks.ppcc_max"
+    },
+    {
+      "array_adapter": "scifort_ppcc_plot_callback_f64",
+      "module": "scifort_probability_plot_callbacks_bridge",
+      "procedure": "callbacks_ppcc_plot",
+      "python": "plot_callbacks.ppcc_plot"
+    },
+    {
+      "array_adapter": "scifort_probplot_callback_f64",
+      "module": "scifort_probability_plot_callbacks_bridge",
+      "procedure": "callbacks_probplot",
+      "python": "plot_callbacks.probplot"
     },
     {
       "array_adapter": "scifort_qmc_discrepancy_f64",

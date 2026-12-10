@@ -857,6 +857,10 @@ def emit(entry, index, config):
         header[-3:-3] = [
             ' * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.',
             ' * Callback side effects outside result buffers are not rolled back.']
+        if any(callback_support.scalar_callbacks.has_vector(r) for r in entry['callbacks'].values()):
+            header[-3:-3] = [
+                ' * Scalar/vector callbacks borrow read-only parameter arrays; count may be zero.',
+                ' * Native parameter counts exceeding C int range return NaN without invoking the callback.']
     if complex_args:
         record['complex_arrays'] = record_complex
     if entry.get('opaque_handles'):

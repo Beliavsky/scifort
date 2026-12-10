@@ -244,5 +244,6 @@
   "resampling_callbacks.json",
   "resampling_simulation.json",
   "resampling_helpers.json",
-  "hypothesis_cdf.json"
+  "hypothesis_cdf.json",
+  "probability_plot_callbacks.json"
 ]
