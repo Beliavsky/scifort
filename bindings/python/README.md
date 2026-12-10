@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [association and regression interface](../../docs/association_c_api.md)
+provides `api.association` methods for Kendall/weighted tau, Spearman rho,
+Chatterjee xi, Somers' D, point-biserial correlation, ordinary/robust line fits,
+Brunner-Munzel and Page tests, with reviewed array shapes and result fields.
+
 The [resampling interface](../../docs/resampling_c_api.md) provides
 `api.resampling.bootstrap`, `permutation_test`, `monte_carlo_test` and `power`.
 These use built-in statistics, fixed normal/exponential/uniform generators and

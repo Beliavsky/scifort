@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3960 |
+| exports | 3974 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2669 |
+| array_adapters | 2683 |
 | elementwise | 1192 |
-| python | 3867 |
+| python | 3881 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -73,6 +73,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_associated_legendre_values_bridge | values_sph_legendre_p |  |  | scifort_sph_legendre_p_f64 |  | associated_legendre_values.sph_legendre_p |
 | scifort_associated_legendre_values_bridge | values_sph_legendre_p_all |  |  | scifort_sph_legendre_p_all_f64 |  | associated_legendre_values.sph_legendre_p_all |
 | scifort_associated_legendre_values_bridge | values_sph_legendre_p_derivatives |  |  | scifort_sph_legendre_p_derivatives_f64 |  | associated_legendre_values.sph_legendre_p_derivatives |
+| scifort_association_bridge | slices_brunnermunzel |  |  | scifort_brunnermunzel_slices_f64 |  | association_slices.brunnermunzel |
+| scifort_association_bridge | slices_chatterjeexi |  |  | scifort_chatterjeexi_slices_f64 |  | association_slices.chatterjeexi |
+| scifort_association_bridge | slices_chatterjeexi_random |  |  | scifort_chatterjeexi_random_slices_f64 |  | association_slices.chatterjeexi_random |
+| scifort_association_bridge | slices_kendalltau |  |  | scifort_kendalltau_slices_f64 |  | association_slices.kendalltau |
+| scifort_association_bridge | slices_linregress |  |  | scifort_linregress_slices_f64 |  | association_slices.linregress |
+| scifort_association_bridge | slices_page_trend_test |  |  | scifort_page_trend_test_slices_f64 |  | association_slices.page_trend_test |
+| scifort_association_bridge | slices_pointbiserialr |  |  | scifort_pointbiserialr_slices_f64 |  | association_slices.pointbiserialr |
+| scifort_association_bridge | slices_siegelslopes |  |  | scifort_siegelslopes_slices_f64 |  | association_slices.siegelslopes |
+| scifort_association_bridge | slices_somersd |  |  | scifort_somersd_slices_f64 |  | association_slices.somersd |
+| scifort_association_bridge | slices_somersd_table |  |  | scifort_somersd_table_slices_f64 |  | association_slices.somersd_table |
+| scifort_association_bridge | slices_spearmanrho |  |  | scifort_spearmanrho_slices_f64 |  | association_slices.spearmanrho |
+| scifort_association_bridge | slices_spearmanrho_random |  |  | scifort_spearmanrho_random_slices_f64 |  | association_slices.spearmanrho_random |
+| scifort_association_bridge | slices_theilslopes |  |  | scifort_theilslopes_slices_f64 |  | association_slices.theilslopes |
+| scifort_association_bridge | slices_weightedtau |  |  | scifort_weightedtau_slices_f64 |  | association_slices.weightedtau |
 | scifort_bernoulli_probability_bridge | bernoulli_cdf | scifort_bernoulli_cdf_f64 | scifort_bernoulli_cdf_vec_f64 |  | scifort_bernoulli_cdf_elementwise_f64 | bernoulli.cdf |
 | scifort_bernoulli_probability_bridge | bernoulli_isf | scifort_bernoulli_isf_f64 | scifort_bernoulli_isf_vec_f64 |  | scifort_bernoulli_isf_elementwise_f64 | bernoulli.isf |
 | scifort_bernoulli_probability_bridge | bernoulli_logcdf | scifort_bernoulli_logcdf_f64 | scifort_bernoulli_logcdf_vec_f64 |  | scifort_bernoulli_logcdf_elementwise_f64 | bernoulli.logcdf |

@@ -1,3 +1,18 @@
+## 2026-12-10 - Association and regression interfaces
+
+- Add fourteen generated C entry points and eleven Python association/regression
+  methods, including explicit-state Spearman/Chatterjee inference, built-in
+  weighted-tau weighers, Somers summaries and Page matrix batches.
+- Preserve native numerical behavior and existing APIs; document known exact-tail,
+  degenerate-sample and method limits. Guard native integer arithmetic before
+  allocation and RNG advancement. Support axes, NaN policies and staged buffers.
+- Document constrained shapes/capacities in 32 native public/private procedures.
+  Reuse the project-independent generator/runtime without implementation changes.
+  See `docs/association_c_api.md` for contracts and focused validation.
+- Cover fourteen focused tests per checked/optimized profile, including all
+  native/C/C++ paths, original native assertions and explicit RNG replay.
+  Refresh and verify the 1,231-artifact pipeline.
+
 ## 2026-12-10 - Explicit-state resampling interfaces
 
 - Add seven generated C entry points and Python bootstrap, permutation-test,

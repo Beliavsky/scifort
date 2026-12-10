@@ -22250,6 +22250,13 @@
       ],
       "prefix": "slices_",
       "defaults": {}
+    },
+    "association_slices": {
+      "manifests": [
+        "bindings/cabi_config/association.json"
+      ],
+      "prefix": "slices_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

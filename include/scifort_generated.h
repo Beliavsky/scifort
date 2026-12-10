@@ -9,6 +9,7 @@
 #include "scifort_generated_arcsine.h"
 #include "scifort_generated_argus.h"
 #include "scifort_generated_associated_legendre_values.h"
+#include "scifort_generated_association.h"
 #include "scifort_generated_bernoulli.h"
 #include "scifort_generated_bessel_derivatives.h"
 #include "scifort_generated_bessel_integrals.h"

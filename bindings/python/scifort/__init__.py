@@ -27,6 +27,7 @@ from .reductions import Reductions
 from .descriptive import Descriptive
 from .hypothesis import Hypothesis
 from .resampling import Resampling
+from .association import Association
 
 from ._runtime import ArrayResult
 
@@ -56,6 +57,7 @@ class Scifort(API):
         self.descriptive = Descriptive(self.descriptive_slices)
         self.hypothesis = Hypothesis(self.hypothesis_slices)
         self.resampling = Resampling(self.resampling_slices)
+        self.association = Association(self.association_slices)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

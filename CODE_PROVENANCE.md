@@ -14376,3 +14376,26 @@ callbacks are selected inside each invocation, with no hidden global RNG or
 callback state. The existing project-owned RNG codec and scalar-defined output
 dimensions are reused; reusable generator/runtime implementation is unchanged.
 Built-in limitations and validation scope are in `docs/resampling_c_api.md`.
+
+## Association and regression interfaces
+
+The association bridge, consuming manifest, Python facade and integration tests
+are original SciFort MIT code calling the existing association/robust-regression
+module. Native numerical implementation tokens, imports and retained MIT/BSD
+notices are unchanged; readable shape/capacity documentation is added to 32
+public/private procedures. Existing attribution for Kendall, weighted tau,
+Somers D and the other native methods above remains authoritative. No external
+implementation, coefficients, dependency or license text is imported for this batch.
+
+SciPy 1.15.3 public numerical outputs supply ordinary association, regression,
+exact permutation and Page references. Weighted external scores are dense-ranked
+for the SciPy oracle to preserve SciFort's documented normalization. Chatterjee
+checks evaluate the rank definition and continuous null variance already cited
+in the native module's Chatterjee (2021) provenance. Randomized inference tests
+replay explicit uniform-stream permutations and independently count tail events;
+the original native reference assertions remain intact in a focused build copy.
+Native early exact-tail underflow and degenerate-inference differences are
+documented rather than hidden by loose tolerances. Built-in weigher selection,
+integer guards, missing-data policies and Python layouts are project-owned;
+the reusable generator/runtime implementation is unchanged. See
+`docs/association_c_api.md` for the ABI contract and validation scope.

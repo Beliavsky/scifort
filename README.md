@@ -149,6 +149,10 @@ with Python axes, keepdims and all-elements options.
 are available through `api.resampling`, with built-in statistics/generators,
 explicit RNG state, array axes and caller-owned results.
 
+[Association and regression interfaces](docs/association_c_api.md) provide
+ordinal correlations, Somers' D, ordinary/robust line fits, Brunner-Munzel
+and Page tests through `api.association`, including explicit-state inference.
+
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier

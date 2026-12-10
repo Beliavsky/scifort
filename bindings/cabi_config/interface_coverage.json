@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2669,
+    "array_adapters": 2683,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3960,
-    "python": 3867,
+    "exports": 3974,
+    "python": 3881,
     "scalar": 1192
   },
   "procedures": [
@@ -501,6 +501,90 @@
       "module": "scifort_associated_legendre_values_bridge",
       "procedure": "values_sph_legendre_p_derivatives",
       "python": "associated_legendre_values.sph_legendre_p_derivatives"
+    },
+    {
+      "array_adapter": "scifort_brunnermunzel_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_brunnermunzel",
+      "python": "association_slices.brunnermunzel"
+    },
+    {
+      "array_adapter": "scifort_chatterjeexi_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_chatterjeexi",
+      "python": "association_slices.chatterjeexi"
+    },
+    {
+      "array_adapter": "scifort_chatterjeexi_random_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_chatterjeexi_random",
+      "python": "association_slices.chatterjeexi_random"
+    },
+    {
+      "array_adapter": "scifort_kendalltau_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_kendalltau",
+      "python": "association_slices.kendalltau"
+    },
+    {
+      "array_adapter": "scifort_linregress_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_linregress",
+      "python": "association_slices.linregress"
+    },
+    {
+      "array_adapter": "scifort_page_trend_test_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_page_trend_test",
+      "python": "association_slices.page_trend_test"
+    },
+    {
+      "array_adapter": "scifort_pointbiserialr_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_pointbiserialr",
+      "python": "association_slices.pointbiserialr"
+    },
+    {
+      "array_adapter": "scifort_siegelslopes_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_siegelslopes",
+      "python": "association_slices.siegelslopes"
+    },
+    {
+      "array_adapter": "scifort_somersd_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_somersd",
+      "python": "association_slices.somersd"
+    },
+    {
+      "array_adapter": "scifort_somersd_table_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_somersd_table",
+      "python": "association_slices.somersd_table"
+    },
+    {
+      "array_adapter": "scifort_spearmanrho_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_spearmanrho",
+      "python": "association_slices.spearmanrho"
+    },
+    {
+      "array_adapter": "scifort_spearmanrho_random_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_spearmanrho_random",
+      "python": "association_slices.spearmanrho_random"
+    },
+    {
+      "array_adapter": "scifort_theilslopes_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_theilslopes",
+      "python": "association_slices.theilslopes"
+    },
+    {
+      "array_adapter": "scifort_weightedtau_slices_f64",
+      "module": "scifort_association_bridge",
+      "procedure": "slices_weightedtau",
+      "python": "association_slices.weightedtau"
     },
     {
       "bulk": "scifort_bernoulli_cdf_vec_f64",

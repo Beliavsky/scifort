@@ -100,8 +100,10 @@ module scifort_association_extended
 contains
 
     function somersd_samples(x, y, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! independent row-variable rankings
-        real(dp), intent(in) :: y(:) !! dependent column-variable rankings
+        !! Build an ordinal contingency table and evaluate Somers D(Y|X).
+        !! n=size(x)=size(y)>=0; fewer than two categories per variable give NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); independent row-variable rankings
+        real(dp), intent(in) :: y(:) !! shape (n); dependent column-variable rankings
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(somersd_result) :: result_value
 
@@ -122,7 +124,9 @@ contains
     end function somersd_samples
 
     function somersd_table_real(table, alternative) result(result_value)
-        real(dp), intent(in) :: table(:, :) !! nonnegative integer-valued contingency table
+        !! Evaluate Somers D from contingency counts.
+        !! nr=size(table,1)>=0, nc=size(table,2)>=0; finite inference needs nr,nc>=2.
+        real(dp), intent(in) :: table(:, :) !! shape (nr,nc); nonnegative integer-valued contingency table
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(somersd_result) :: result_value
 
@@ -146,7 +150,9 @@ contains
     end function somersd_table_real
 
     function somersd_table_integer(table, alternative) result(result_value)
-        integer, intent(in) :: table(:, :) !! nonnegative integer contingency table
+        !! Evaluate Somers D from contingency counts.
+        !! nr=size(table,1)>=0, nc=size(table,2)>=0; finite inference needs nr,nc>=2.
+        integer, intent(in) :: table(:, :) !! shape (nr,nc); nonnegative integer contingency table
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(somersd_result) :: result_value
 
@@ -168,9 +174,12 @@ contains
     end function somersd_table_integer
 
     subroutine build_somersd_table(x, y, table)
-        real(dp), intent(in) :: x(:) !! row-variable rankings
-        real(dp), intent(in) :: y(:) !! column-variable rankings
-        real(dp), allocatable, intent(out) :: table(:, :) !! sorted-category contingency table
+        !! Count sorted distinct category pairs into a contingency table.
+        !! n=size(x)=size(y)>=0; nr=size(table,1)<=n and nc=size(table,2)<=n.
+        !! Output dimensions are the distinct category counts; either may be zero.
+        real(dp), intent(in) :: x(:) !! shape (n); row-variable rankings
+        real(dp), intent(in) :: y(:) !! shape (n); column-variable rankings
+        real(dp), allocatable, intent(out) :: table(:, :) !! shape (nr,nc); sorted-category contingency table
 
         integer :: i
         integer :: ix
@@ -190,8 +199,10 @@ contains
     end subroutine build_somersd_table
 
     subroutine unique_sorted_values(values, unique_values)
+        !! Sort and deduplicate a vector without changing its input.
+        !! n=size(values)>=0; k=size(unique_values) satisfies 0<=k<=n.
         real(dp), intent(in) :: values(:) !! finite values to sort and deduplicate
-        real(dp), allocatable, intent(out) :: unique_values(:) !! sorted distinct values
+        real(dp), allocatable, intent(out) :: unique_values(:) !! shape (k); sorted distinct values
 
         integer :: count_unique
         integer :: i
@@ -246,7 +257,9 @@ contains
     end function sorted_value_index
 
     subroutine somersd_from_table(table, alternative, statistic, pvalue)
-        real(dp), intent(in) :: table(:, :) !! nonnegative contingency table
+        !! Evaluate Somers D from contingency counts.
+        !! nr=size(table,1)>=0, nc=size(table,2)>=0; finite inference needs nr,nc>=2.
+        real(dp), intent(in) :: table(:, :) !! shape (nr,nc); nonnegative contingency table
         character(len=*), intent(in) :: alternative !! valid alternative
         real(dp), intent(out) :: statistic !! Somers D(Y|X)
         real(dp), intent(out) :: pvalue !! asymptotic p-value
@@ -336,8 +349,10 @@ contains
     end subroutine somersd_from_table
 
     function spearmanrho(x, y, alternative, method, state, n_resamples) result(result_value)
-        real(dp), intent(in) :: x(:) !! first observations; at least two non-NaN values
-        real(dp), intent(in) :: y(:) !! second observations, same size as x
+        !! Evaluate the named association or line-fitting statistic.
+        !! n=size(x)=size(y); valid inference requires n>=2; smaller samples give NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); first observations; at least two non-NaN values
+        real(dp), intent(in) :: y(:) !! shape (n); second observations, same size as x
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         character(len=*), intent(in), optional :: method !! asymptotic, permutation, or monte_carlo
         type(rng_state), intent(inout), optional :: state !! RNG state for randomized inference
@@ -426,8 +441,10 @@ contains
 
     function spearmanrho_permutation_pvalue(ranks_x, ranks_y, observed, alternative, draws, state) &
             result(pvalue)
-        real(dp), intent(in) :: ranks_x(:) !! fixed ranks of the first sample
-        real(dp), intent(in) :: ranks_y(:) !! ranks of the second sample to re-pair
+        !! Calibrate Spearman rho by exact or explicit-state random pairings.
+        !! n=size(ranks_x)=size(ranks_y)>=2; the observed statistic uses these same ranks.
+        real(dp), intent(in) :: ranks_x(:) !! shape (n); fixed ranks of the first sample
+        real(dp), intent(in) :: ranks_y(:) !! shape (n); ranks of the second sample to re-pair
         real(dp), intent(in) :: observed !! observed Spearman correlation
         character(len=*), intent(in) :: alternative !! valid alternative hypothesis
         integer, intent(in) :: draws !! requested maximum number of permutations
@@ -560,8 +577,10 @@ contains
     end function association_tail_pvalue
 
     function chatterjeexi(x, y, y_continuous, method, state, n_resamples) result(result_value)
-        real(dp), intent(in) :: x(:) !! independent-variable observations
-        real(dp), intent(in) :: y(:) !! dependent-variable observations, same size as x
+        !! Evaluate the named association or line-fitting statistic.
+        !! n=size(x)=size(y); valid inference requires n>=2; smaller samples give NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); independent-variable observations
+        real(dp), intent(in) :: y(:) !! shape (n); dependent-variable observations, same size as x
         logical, intent(in), optional :: y_continuous !! assume the distribution of y is continuous
         character(len=*), intent(in), optional :: method !! asymptotic or permutation
         type(rng_state), intent(inout), optional :: state !! RNG state required for permutation inference
@@ -606,12 +625,15 @@ contains
     end function chatterjeexi
 
     subroutine chatterjee_statistic(x, y, y_continuous, statistic, r, l)
-        real(dp), intent(in) :: x(:) !! independent observations, same length as y
-        real(dp), intent(in) :: y(:) !! dependent observations
+        !! Compute xi and the ranks needed for its asymptotic variance.
+        !! n=size(x)=size(y)>=2; output r and l both have n elements.
+        !! Undersized input gives NaN outputs; output capacity follows size(x).
+        real(dp), intent(in) :: x(:) !! shape (n); independent observations, same length as y
+        real(dp), intent(in) :: y(:) !! shape (n); dependent observations
         logical, intent(in) :: y_continuous !! use the continuous-y normalization
         real(dp), intent(out) :: statistic !! Chatterjee xi statistic
-        real(dp), allocatable, intent(out) :: r(:) !! max ranks of y after sorting by x
-        real(dp), allocatable, intent(out) :: l(:) !! max ranks of -y after sorting by x
+        real(dp), allocatable, intent(out) :: r(:) !! shape (n); max ranks of y after sorting by x
+        real(dp), allocatable, intent(out) :: l(:) !! shape (n); max ranks of -y after sorting by x
 
         real(dp) :: denominator
         integer :: i
@@ -655,8 +677,10 @@ contains
     end subroutine chatterjee_statistic
 
     function chatterjee_standard_error(r, l, y_continuous) result(standard_error)
-        real(dp), intent(in) :: r(:) !! max ranks of y after sorting by x
-        real(dp), intent(in) :: l(:) !! max ranks of -y after sorting by x
+        !! Compute the native asymptotic null standard error for xi.
+        !! n=size(r)=size(l)>=2; smaller or mismatched inputs give NaN.
+        real(dp), intent(in) :: r(:) !! shape (n); max ranks of y after sorting by x
+        real(dp), intent(in) :: l(:) !! shape (n); max ranks of -y after sorting by x
         logical, intent(in) :: y_continuous !! use the continuous-y null variance
         real(dp) :: standard_error
 
@@ -704,8 +728,10 @@ contains
 
     function chatterjee_permutation_pvalue(x, y, y_continuous, observed, state, draws) &
             result(pvalue)
-        real(dp), intent(in) :: x(:) !! fixed independent observations
-        real(dp), intent(in) :: y(:) !! dependent observations to re-pair
+        !! Calibrate xi by exact or explicit-state random re-pairings.
+        !! n=size(x)=size(y)>=2; the observed statistic uses these same samples.
+        real(dp), intent(in) :: x(:) !! shape (n); fixed independent observations
+        real(dp), intent(in) :: y(:) !! shape (n); dependent observations to re-pair
         logical, intent(in) :: y_continuous !! statistic normalization
         real(dp), intent(in) :: observed !! observed xi statistic
         type(rng_state), intent(inout) :: state !! explicit RNG state for randomized pairings
@@ -763,8 +789,10 @@ contains
     end function chatterjee_permutation_pvalue
 
     function weightedtau_default(x, y, weigher, additive, rank_mode) result(result_value)
-        real(dp), intent(in) :: x(:) !! first score array
-        real(dp), intent(in) :: y(:) !! second score array, same size as x
+        !! Evaluate weighted Kendall association with a built-in rank convention.
+        !! n=size(x)=size(y)>=1; singleton/constant samples have undefined association.
+        real(dp), intent(in) :: x(:) !! shape (n); first score array
+        real(dp), intent(in) :: y(:) !! shape (n); second score array, same size as x
         procedure(weightedtau_weigher), optional :: weigher !! rank-to-weight callback
         logical, intent(in), optional :: additive !! add rather than multiply pair weights
         character(len=*), intent(in), optional :: rank_mode !! average, lexicographic, or index
@@ -809,9 +837,11 @@ contains
     end function weightedtau_default
 
     function weightedtau_rank_integer(x, y, rank, weigher, additive) result(result_value)
-        real(dp), intent(in) :: x(:) !! first score array
-        real(dp), intent(in) :: y(:) !! second score array, same size as x
-        integer, intent(in) :: rank(:) !! external importance scores, smaller values more important
+        !! Evaluate weighted Kendall association with explicit importance scores/ranks.
+        !! n=size(x)=size(y)=size(rank)>=1; the core requires nonnegative ranks.
+        real(dp), intent(in) :: x(:) !! shape (n); first score array
+        real(dp), intent(in) :: y(:) !! shape (n); second score array, same size as x
+        integer, intent(in) :: rank(:) !! shape (n); external importance scores, smaller values more important
         procedure(weightedtau_weigher), optional :: weigher !! rank-to-weight callback
         logical, intent(in), optional :: additive !! add rather than multiply pair weights
         type(association_result) :: result_value
@@ -831,9 +861,11 @@ contains
     end function weightedtau_rank_integer
 
     function weightedtau_rank_real(x, y, rank, weigher, additive) result(result_value)
-        real(dp), intent(in) :: x(:) !! first score array
-        real(dp), intent(in) :: y(:) !! second score array, same size as x
-        real(dp), intent(in) :: rank(:) !! external importance scores, smaller values more important
+        !! Evaluate weighted Kendall association with explicit importance scores/ranks.
+        !! n=size(x)=size(y)=size(rank)>=1; the core requires nonnegative ranks.
+        real(dp), intent(in) :: x(:) !! shape (n); first score array
+        real(dp), intent(in) :: y(:) !! shape (n); second score array, same size as x
+        real(dp), intent(in) :: rank(:) !! shape (n); external importance scores, smaller values more important
         procedure(weightedtau_weigher), optional :: weigher !! rank-to-weight callback
         logical, intent(in), optional :: additive !! add rather than multiply pair weights
         type(association_result) :: result_value
@@ -853,9 +885,11 @@ contains
     end function weightedtau_rank_real
 
     function weighted_tau_core(x, y, rank, additive, weigher) result(tau)
-        real(dp), intent(in) :: x(:) !! first score array
-        real(dp), intent(in) :: y(:) !! second score array
-        integer, intent(in) :: rank(:) !! zero-based nonnegative importance ranks
+        !! Evaluate weighted Kendall association with explicit importance scores/ranks.
+        !! n=size(x)=size(y)=size(rank)>=1; the core requires nonnegative ranks.
+        real(dp), intent(in) :: x(:) !! shape (n); first score array
+        real(dp), intent(in) :: y(:) !! shape (n); second score array
+        integer, intent(in) :: rank(:) !! shape (n); zero-based nonnegative importance ranks
         logical, intent(in) :: additive !! additive or multiplicative exchange weights
         procedure(weightedtau_weigher), optional :: weigher !! rank-to-weight callback
         real(dp) :: tau
@@ -931,9 +965,11 @@ contains
     end function weighted_tau_core
 
     subroutine decreasing_lexicographic_rank(x, y, rank)
-        real(dp), intent(in) :: x(:) !! primary score, sorted ascending internally
-        real(dp), intent(in) :: y(:) !! tie-breaking score, sorted ascending internally
-        integer, allocatable, intent(out) :: rank(:) !! zero-based decreasing lexicographic ranks
+        !! Assign decreasing lexicographic importance ranks.
+        !! n=size(x)=size(y)>=0; output rank has n elements.
+        real(dp), intent(in) :: x(:) !! shape (n); primary score, sorted ascending internally
+        real(dp), intent(in) :: y(:) !! shape (n); tie-breaking score, sorted ascending internally
+        integer, allocatable, intent(out) :: rank(:) !! shape (n); zero-based decreasing lexicographic ranks
 
         integer :: i
         integer, allocatable :: order(:)
@@ -947,8 +983,10 @@ contains
     end subroutine decreasing_lexicographic_rank
 
     subroutine dense_rank_integer(values, rank)
+        !! Map ordered distinct importance scores to zero-based dense ranks.
+        !! n=size(values)>=0; output rank has n elements.
         integer, intent(in) :: values(:) !! arbitrary integer importance scores
-        integer, allocatable, intent(out) :: rank(:) !! zero-based dense ranks
+        integer, allocatable, intent(out) :: rank(:) !! shape (n); zero-based dense ranks
 
         integer :: i
         integer :: j
@@ -976,8 +1014,10 @@ contains
     end subroutine dense_rank_integer
 
     subroutine dense_rank_real(values, rank)
+        !! Map ordered distinct importance scores to zero-based dense ranks.
+        !! n=size(values)>=0; output rank has n elements.
         real(dp), intent(in) :: values(:) !! arbitrary real importance scores; NaN is smallest
-        integer, allocatable, intent(out) :: rank(:) !! zero-based dense ranks
+        integer, allocatable, intent(out) :: rank(:) !! shape (n); zero-based dense ranks
 
         integer :: i
         integer :: j
@@ -1007,9 +1047,11 @@ contains
     end subroutine dense_rank_real
 
     subroutine stable_lexicographic_index_sort(x, y, order)
-        real(dp), intent(in) :: x(:) !! primary sort keys
-        real(dp), intent(in) :: y(:) !! secondary sort keys
-        integer, intent(inout) :: order(:) !! indices sorted stably in ascending lexicographic order
+        !! Stably order indices using primary and secondary keys.
+        !! n=size(x)=size(y)>=0; k=size(order)>=0; every order entry is in 1..n.
+        real(dp), intent(in) :: x(:) !! shape (n); primary sort keys
+        real(dp), intent(in) :: y(:) !! shape (n); secondary sort keys
+        integer, intent(inout) :: order(:) !! shape (k); indices sorted stably in ascending lexicographic order
 
         integer :: i
         integer :: j
@@ -1028,10 +1070,12 @@ contains
     end subroutine stable_lexicographic_index_sort
 
     pure logical function lexicographic_less(i, j, x, y) result(less)
+        !! Compare two indexed pairs of primary and secondary keys.
+        !! n=size(x)=size(y); 1<=i,j<=n.
         integer, intent(in) :: i !! first element index
         integer, intent(in) :: j !! second element index
-        real(dp), intent(in) :: x(:) !! primary keys
-        real(dp), intent(in) :: y(:) !! secondary keys
+        real(dp), intent(in) :: x(:) !! shape (n); primary keys
+        real(dp), intent(in) :: y(:) !! shape (n); secondary keys
 
         if (score_less(x(i), x(j))) then
             less = .true.
@@ -1069,8 +1113,10 @@ contains
     end function score_less
 
     function pointbiserialr(x, y) result(result_value)
-        real(dp), intent(in) :: x(:) !! binary-coded observations; SciPy treats these as numeric
-        real(dp), intent(in) :: y(:) !! continuous observations, same size as x
+        !! Evaluate the named association or line-fitting statistic.
+        !! n=size(x)=size(y); valid inference requires n>=2; smaller samples give NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); binary-coded observations; SciPy treats these as numeric
+        real(dp), intent(in) :: y(:) !! shape (n); continuous observations, same size as x
         type(association_result) :: result_value
 
         real(dp) :: r
@@ -1103,8 +1149,10 @@ contains
     end function pointbiserialr
 
     function kendalltau(x, y, method, variant, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! first ordinal observations
-        real(dp), intent(in) :: y(:) !! second ordinal observations, same size as x
+        !! Evaluate the named association or line-fitting statistic.
+        !! n=size(x)=size(y); valid inference requires n>=2; smaller samples give NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); first ordinal observations
+        real(dp), intent(in) :: y(:) !! shape (n); second ordinal observations, same size as x
         character(len=*), intent(in), optional :: method !! auto, exact, or asymptotic
         character(len=*), intent(in), optional :: variant !! b or c
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
@@ -1214,8 +1262,10 @@ contains
     end function kendalltau
 
     function linregress(x, y, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! independent variable
-        real(dp), intent(in) :: y(:) !! dependent variable, same size as x
+        !! Evaluate the named association or line-fitting statistic.
+        !! n=size(x)=size(y); valid inference requires n>=2; smaller samples give NaNs.
+        real(dp), intent(in) :: x(:) !! shape (n); independent variable
+        real(dp), intent(in) :: y(:) !! shape (n); dependent variable, same size as x
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(linregress_result) :: result_value
 
@@ -1287,8 +1337,10 @@ contains
     end function linregress
 
     function theilslopes(y, x, alpha, method) result(result_value)
-        real(dp), intent(in) :: y(:) !! dependent variable
-        real(dp), intent(in), optional :: x(:) !! independent variable; default 0,1,...
+        !! Fit a robust line, using observation indices when x is absent.
+        !! n=size(y)>=2; when present, size(x)=n; smaller/mismatched samples give NaNs.
+        real(dp), intent(in) :: y(:) !! shape (n); dependent variable
+        real(dp), intent(in), optional :: x(:) !! shape (n); independent variable; default 0,1,...
         real(dp), intent(in), optional :: alpha !! confidence degree, default 0.95
         character(len=*), intent(in), optional :: method !! separate or joint
         type(theilslopes_result) :: result_value
@@ -1373,8 +1425,10 @@ contains
     end function theilslopes
 
     function siegelslopes(y, x, method) result(result_value)
-        real(dp), intent(in) :: y(:) !! dependent variable
-        real(dp), intent(in), optional :: x(:) !! independent variable; default 0,1,...
+        !! Fit a robust line, using observation indices when x is absent.
+        !! n=size(y)>=2; when present, size(x)=n; smaller/mismatched samples give NaNs.
+        real(dp), intent(in) :: y(:) !! shape (n); dependent variable
+        real(dp), intent(in), optional :: x(:) !! shape (n); independent variable; default 0,1,...
         character(len=*), intent(in), optional :: method !! hierarchical or separate
         type(siegelslopes_result) :: result_value
 
@@ -1445,8 +1499,10 @@ contains
     end function siegelslopes
 
     function brunnermunzel(x, y, alternative, distribution) result(result_value)
-        real(dp), intent(in) :: x(:) !! first independent sample
-        real(dp), intent(in) :: y(:) !! second independent sample
+        !! Test stochastic equality for independent samples.
+        !! nx=size(x)>=2, ny=size(y)>=2; the two sample lengths are independent.
+        real(dp), intent(in) :: x(:) !! shape (nx); first independent sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second independent sample
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         character(len=*), intent(in), optional :: distribution !! t or normal
         type(association_result) :: result_value
@@ -1515,9 +1571,12 @@ contains
     end function brunnermunzel
 
     function page_trend_test(data, ranked, predicted_ranks, method) result(result_value)
-        real(dp), intent(in) :: data(:, :) !! subjects by treatments
+        !! Test an ordered treatment alternative using subject-wise ranks.
+        !! m=size(data,1)>=2, k=size(data,2)>=3; size(predicted_ranks)=k when present.
+        !! Undersized matrices give NaNs; predicted ranks must permute 1..k.
+        real(dp), intent(in) :: data(:, :) !! shape (m,k); subjects by treatments
         logical, intent(in), optional :: ranked !! data already contain row ranks
-        integer, intent(in), optional :: predicted_ranks(:) !! permutation of 1..n treatments
+        integer, intent(in), optional :: predicted_ranks(:) !! shape (k); permutation of 1..n treatments
         character(len=*), intent(in), optional :: method !! auto, exact, or asymptotic
         type(page_trend_result) :: result_value
 
@@ -1818,12 +1877,15 @@ contains
     end subroutine page_single_row_pmf
 
     recursive subroutine enumerate_page_permutations(position, k, a, perm, used, pmf)
+        !! Accumulate single-subject Page scores over all treatment permutations.
+        !! q=size(pmf)>=b-a+1, b=k*(k+1)*(2*k+1)/6; a is the minimum Page score.
+        !! k>=1, 1<=position<=k+1; perm and used have explicit length k.
         integer, intent(in) :: position !! current permutation position
         integer, intent(in) :: k !! permutation length
         integer, intent(in) :: a !! minimum one-row L used as PMF offset
         integer, intent(inout) :: perm(k) !! current permutation
         logical, intent(inout) :: used(k) !! value-used flags
-        real(dp), intent(inout) :: pmf(:) !! offset-indexed by declared lower bound
+        real(dp), intent(inout) :: pmf(:) !! shape (q); offset-indexed by declared lower bound
 
         integer :: j
         integer :: lvalue
@@ -1858,8 +1920,10 @@ contains
     end function factorial_real
 
     subroutine stable_sort_indices(values, order)
+        !! Stably sort valid source indices by their values.
+        !! n=size(values)>=0; k=size(order)>=0; every order entry lies in 1..n.
         real(dp), intent(in) :: values(:) !! source values used as sort keys
-        integer, intent(inout) :: order(:) !! indices sorted by value, preserving tie order
+        integer, intent(inout) :: order(:) !! shape (k); indices sorted by value, preserving tie order
 
         integer, allocatable :: workspace(:)
 
@@ -1869,9 +1933,12 @@ contains
     end subroutine stable_sort_indices
 
     recursive subroutine merge_sort_indices(values, order, workspace, left, right)
+        !! Merge-sort a range of valid source indices with caller-provided workspace.
+        !! n=size(values)>=0, k=size(order)>=0, w=size(workspace)>=0.
+        !! For a nontrivial range, 1<=left<right<=min(k,w); order entries lie in 1..n.
         real(dp), intent(in) :: values(:) !! source values used as sort keys
-        integer, intent(inout) :: order(:) !! indices being sorted
-        integer, intent(inout) :: workspace(:) !! merge workspace
+        integer, intent(inout) :: order(:) !! shape (k); indices being sorted
+        integer, intent(inout) :: workspace(:) !! shape (w); merge workspace
         integer, intent(in) :: left !! first index of inclusive range
         integer, intent(in) :: right !! last index of inclusive range
 
@@ -2007,8 +2074,11 @@ contains
     end subroutine sort_real
 
     recursive subroutine merge_sort_real(values, workspace, left, right)
-        real(dp), intent(inout) :: values(:) !! values being sorted
-        real(dp), intent(inout) :: workspace(:) !! merge workspace
+        !! Merge-sort an inclusive range using caller-provided workspace.
+        !! n=size(values)>=0, w=size(workspace)>=0.
+        !! For a nontrivial range, 1<=left<right<=min(n,w).
+        real(dp), intent(inout) :: values(:) !! shape (n); values being sorted
+        real(dp), intent(inout) :: workspace(:) !! shape (w); merge workspace
         integer, intent(in) :: left !! first index
         integer, intent(in) :: right !! last index
 

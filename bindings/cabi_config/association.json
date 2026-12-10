@@ -1,0 +1,720 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/association_bridge.f90",
+  "module": "scifort_association_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_association",
+  "header_guard": "SCIFORT_GENERATED_ASSOCIATION_H",
+  "functions": {},
+  "subroutines": {
+    "slices_kendalltau": {
+      "symbol": "scifort_kendalltau_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native kendalltau with staged caller-owned results."
+    },
+    "slices_weightedtau": {
+      "symbol": "scifort_weightedtau_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "importance": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native weightedtau with staged caller-owned results."
+    },
+    "slices_pointbiserialr": {
+      "symbol": "scifort_pointbiserialr_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native pointbiserialr with staged caller-owned results."
+    },
+    "slices_linregress": {
+      "symbol": "scifort_linregress_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "slope": [
+          "n_slices"
+        ],
+        "intercept": [
+          "n_slices"
+        ],
+        "rvalue": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "stderr": [
+          "n_slices"
+        ],
+        "intercept_stderr": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "slope",
+        "intercept",
+        "rvalue",
+        "pvalue",
+        "stderr",
+        "intercept_stderr",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native linregress with staged caller-owned results."
+    },
+    "slices_theilslopes": {
+      "symbol": "scifort_theilslopes_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "slope": [
+          "n_slices"
+        ],
+        "intercept": [
+          "n_slices"
+        ],
+        "low_slope": [
+          "n_slices"
+        ],
+        "high_slope": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "slope",
+        "intercept",
+        "low_slope",
+        "high_slope",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native theilslopes with staged caller-owned results."
+    },
+    "slices_siegelslopes": {
+      "symbol": "scifort_siegelslopes_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "slope": [
+          "n_slices"
+        ],
+        "intercept": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "slope",
+        "intercept",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native siegelslopes with staged caller-owned results."
+    },
+    "slices_brunnermunzel": {
+      "symbol": "scifort_brunnermunzel_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native brunnermunzel with staged caller-owned results."
+    },
+    "slices_somersd": {
+      "symbol": "scifort_somersd_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "correlation": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "correlation",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native somersd with staged caller-owned results."
+    },
+    "slices_somersd_table": {
+      "symbol": "scifort_somersd_table_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "table": [
+          "n_rows",
+          "n_cols",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "correlation": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "correlation",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native somersd_table with staged caller-owned results."
+    },
+    "slices_spearmanrho": {
+      "symbol": "scifort_spearmanrho_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native spearmanrho with staged caller-owned results."
+    },
+    "slices_spearmanrho_random": {
+      "symbol": "scifort_spearmanrho_random_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native spearmanrho_random with staged caller-owned results.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "slices_chatterjeexi": {
+      "symbol": "scifort_chatterjeexi_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native chatterjeexi with staged caller-owned results."
+    },
+    "slices_chatterjeexi_random": {
+      "symbol": "scifort_chatterjeexi_random_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native chatterjeexi_random with staged caller-owned results.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "slices_page_trend_test": {
+      "symbol": "scifort_page_trend_test_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_subjects",
+          "minimum": 0
+        },
+        {
+          "name": "n_treatments",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n_subjects",
+          "n_treatments",
+          "n_slices"
+        ],
+        "predicted_ranks": [
+          "n_treatments"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "used_method": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "used_method",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native page_trend_test with staged caller-owned results."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "x": "first observations by column",
+    "y": "second observations by column",
+    "importance": "external importance scores; used only with rank_code=3",
+    "rank_code": "0 average; 1 decreasing lexicographic; 2 index; 3 external scores",
+    "weigher_code": "0 hyperbolic; 1 uniform; 2 inverse-square",
+    "additive": "0 multiply; 1 add exchange weights",
+    "method_code": "method enumeration; see per-method contract",
+    "variant_code": "0 Kendall b; 1 Kendall c",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "alpha": "confidence degree strictly between zero and one",
+    "distribution_code": "0 Student t; 1 normal",
+    "y_continuous": "0 general-y variance; 1 continuous-y variance",
+    "n_resamples": "random/exact draw budget, 1 through INT_MAX-1",
+    "state": "caller-owned int64 RNG components",
+    "nan_policy": "0 propagate; 1 omit; 2 reject; 3 native ordering, weighted tau only",
+    "statistic": "native association/test statistic",
+    "pvalue": "native p-value; weighted tau always NaN",
+    "slope": "estimated line slope",
+    "intercept": "estimated line intercept",
+    "rvalue": "Pearson correlation coefficient",
+    "stderr": "slope standard error",
+    "intercept_stderr": "intercept standard error",
+    "low_slope": "lower slope confidence limit",
+    "high_slope": "upper slope confidence limit",
+    "correlation": "alias of the native Somers D statistic",
+    "native_status": "0 primary estimate available; 1 primary NaN",
+    "status": "0 success; 1 invalid call; 2 rejected NaN; 3 staged mismatch; 4 invalid RNG",
+    "table": "nonnegative integer-valued counts",
+    "data": "subject by treatment matrices",
+    "predicted_ranks": "shared permutation of 1 through n_treatments",
+    "ranked": "0 rank rows; 1 data already ranked",
+    "used_method": "0 invalid; 1 exact; 2 asymptotic",
+    "n_obs": "paired observation count; zero permitted",
+    "n_x": "first independent sample length; zero permitted",
+    "n_y": "second independent sample length; zero permitted",
+    "n_rows": "contingency row count; zero permitted",
+    "n_cols": "contingency column count; zero permitted",
+    "n_subjects": "subject count; zero permitted",
+    "n_treatments": "treatment count; zero permitted",
+    "n_slices": "independent batch column count; zero permitted"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/association_generated.f90",
+    "header": "include/scifort_generated_association.h",
+    "coverage": "bindings/cabi_config/association_coverage.json",
+    "shape_documentation": "docs/association_shapes.md"
+  }
+}
