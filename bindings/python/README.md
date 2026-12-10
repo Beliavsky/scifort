@@ -36,6 +36,10 @@ The lower-level `api.resampling_simulation_callbacks` group exposes custom
 Monte Carlo generators/statistics and power generators/tests through
 [four generated methods](../../docs/resampling_simulation_c_api.md).
 Generators fill owned serialized-state and output arrays; no hidden RNG is used.
+The higher-level `api.resampling.monte_carlo_test` and `power` also accept custom
+generators as `rvs(state, size)` (plus `*args` for Monte Carlo), scalar statistics
+and p-value tests. Built-ins and callables may be mixed. Power broadcasts sample
+sizes with generator parameters and rolls back the entire grid on callback errors.
 
 Additional reviewed groups expose elementary functions and historical statistical
 helpers (`api.elementary`, `api.statistical_legacy`) and paired incomplete-beta

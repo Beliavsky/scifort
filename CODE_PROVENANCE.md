@@ -1,3 +1,21 @@
+## Mixed simulation facade and native helper transport
+
+The Python facade, four helper bridges, generation manifest and integration
+tests are original MIT SciFort code. No third-party implementation, coefficients,
+dependency or license text is imported. The helpers call SciFort's existing
+inverse-transform sample generator, descriptive statistics and one-/two-sample
+t-tests. Their underlying provenance and notices remain authoritative. Existing
+numerical bodies are preserved; two private helpers explicitly permit recursion.
+
+All C adapters, headers and low-level Python bindings are generated. The reusable
+generator is unchanged. SciFort-specific generator signatures, explicit temporary
+RNG owners, location/scale transforms, parameter/sample-size grids and publication
+transactions remain in the consuming Python layer. The facade does not copy a
+resampling or t-test algorithm into Python. Comparisons replay the same native
+streams through existing built-in interfaces; C/C++ helper clients also check
+uniform samples, ordinary statistics, centered t-tests and error contracts. See
+`docs/resampling_simulation_c_api.md` for validation and numerical limitations.
+
 ## Explicit-state simulation callback transport
 
 The reusable vector-output callback generator, independent counter fixture,

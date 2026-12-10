@@ -154,6 +154,9 @@ with exception rollback for RNG state and outputs.
 Four additional [generated simulation interfaces](docs/resampling_simulation_c_api.md)
 expose custom sample generators and statistic/test callbacks for Monte Carlo
 tests and power, through C and `api.resampling_simulation_callbacks`.
+The same [callable simulations](docs/resampling_simulation_c_api.md) are available
+through `api.resampling.monte_carlo_test` and `power`, with mixed built-in/custom
+callbacks, explicit-state generators and broadcast sample-size grids.
 
 [Association and regression interfaces](docs/association_c_api.md) provide
 ordinal correlations, Somers' D, ordinary/robust line fits, Brunner-Munzel

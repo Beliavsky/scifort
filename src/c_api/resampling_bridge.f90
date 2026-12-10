@@ -22,7 +22,87 @@ module scifort_resampling_bridge
     public :: slices_monte_carlo_two
     public :: slices_power_one
     public :: slices_power_two
+    public :: helpers_generate, helpers_statistic, helpers_pvalue_one, helpers_pvalue_two
 contains
+
+    recursive subroutine helpers_generate(state, generator_code, loc, scale, samples, status)
+        !! Fill requested observations using the same inverse-transform path as built-in resampling.
+        !! @dimension n_samples = size(samples)
+        !! @require n_samples >= 0
+        type(rng_state), intent(inout) :: state !! explicit stream advanced only for valid parameters
+        integer, intent(in) :: generator_code !! 0 norm; 1 expon; 2 uniform
+        real(dp), intent(in) :: loc !! finite generator location
+        real(dp), intent(in) :: scale !! finite positive generator scale
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); requested observations; empty permitted
+        integer, intent(out) :: status !! 0 success; 1 invalid parameters; output undefined on failure
+        status = 1
+        if (generator_code < 0 .or. generator_code > 2) return
+        if (.not. valid_generator(loc,scale)) return
+        call generate_sample(state,samples,generator_code,loc,scale)
+        status = 0
+    end subroutine
+
+    recursive pure subroutine helpers_statistic(x, statistic_code, value, status)
+        !! Evaluate a built-in statistic without filtering the caller's observations.
+        !! @dimension n_x = size(x)
+        !! @require n_x >= 0
+        real(dp), intent(in) :: x(:) !! shape (n_x); observations; empty input gives native NaN
+        integer, intent(in) :: statistic_code !! 0 mean; 1 median; 2 sample SD; 3 sample variance
+        real(dp), intent(out) :: value !! native statistic, including numerical NaN or infinity
+        integer, intent(out) :: status !! 0 valid selector; 1 invalid selector
+        status = 1
+        value = quiet_nan(0.0_dp)
+        if (statistic_code < 0 .or. statistic_code > 3) return
+        value = evaluate_statistic(x,statistic_code)
+        status = 0
+    end subroutine
+
+    recursive pure subroutine helpers_pvalue_one(x, popmean, alternative_code, value, status)
+        !! Evaluate the native one-sample t-test p-value for a generated sample.
+        !! @dimension n_x = size(x)
+        !! @require n_x >= 0
+        real(dp), intent(in) :: x(:) !! shape (n_x); observations; fewer than two give native NaN
+        real(dp), intent(in) :: popmean !! finite null population mean
+        integer, intent(in) :: alternative_code !! 0 two-sided; 1 less; 2 greater
+        real(dp), intent(out) :: value !! native p-value, including numerical NaN
+        integer, intent(out) :: status !! 0 valid options; 1 invalid options
+        type(ttest_result) :: r
+        status = 1
+        value = quiet_nan(0.0_dp)
+        if (alternative_code < 0 .or. alternative_code > 2) return
+        if (.not. ieee_is_finite(popmean)) return
+        r = ttest_1samp(x,popmean,alternative_name(alternative_code))
+        value = r%pvalue
+        status = 0
+    end subroutine
+
+    recursive pure subroutine helpers_pvalue_two(x, y, test_code, alternative_code, value, status)
+        !! Evaluate native pooled, Welch or paired t-test p-values.
+        !! Sample lengths are independent except that paired tests require n_x=n_y.
+        !! @dimension n_x = size(x)
+        !! @require n_x >= 0
+        !! @dimension n_y = size(y)
+        !! @require n_y >= 0
+        real(dp), intent(in) :: x(:) !! shape (n_x); first observations; empty gives native NaN
+        real(dp), intent(in) :: y(:) !! shape (n_y); second observations; empty gives native NaN
+        integer, intent(in) :: test_code !! 0 pooled t; 1 Welch t; 2 paired t
+        integer, intent(in) :: alternative_code !! 0 two-sided; 1 less; 2 greater
+        real(dp), intent(out) :: value !! native p-value, including numerical NaN
+        integer, intent(out) :: status !! 0 valid options; 1 invalid options or paired lengths
+        type(ttest_result) :: r
+        status = 1
+        value = quiet_nan(0.0_dp)
+        if (alternative_code < 0 .or. alternative_code > 2) return
+        if (test_code < 0 .or. test_code > 2) return
+        if (test_code == 2) then
+            if (size(x) /= size(y)) return
+            r = ttest_rel(x,y,alternative_name(alternative_code))
+        else
+            r = ttest_ind(x,y,test_code == 0,alternative_name(alternative_code))
+        end if
+        value = r%pvalue
+        status = 0
+    end subroutine
 
     subroutine slices_bootstrap_one( &
         x, state, statistic_code, n_resamples, alternative_code, confidence_level, &
@@ -758,7 +838,7 @@ contains
         end function two_pvalue
     end subroutine slices_power_two
 
-    pure function evaluate_statistic(sample,code) result(value)
+    recursive pure function evaluate_statistic(sample,code) result(value)
         real(dp), intent(in) :: sample(:) !! unrestricted observation length; empty gives NaN
         integer, intent(in) :: code !! 0 mean; 1 median; 2 sample SD; 3 sample variance
         real(dp) :: value
@@ -803,7 +883,7 @@ contains
         end if
     end subroutine clean_pair
 
-    subroutine generate_sample(state,sample,code,loc,scale)
+    recursive subroutine generate_sample(state,sample,code,loc,scale)
         type(rng_state), intent(inout) :: state !! explicit stream; one uniform draw per output
         real(dp), intent(out) :: sample(:) !! requested generator output; unrestricted length
         integer, intent(in) :: code !! 0 norm; 1 expon; 2 uniform

@@ -1,3 +1,15 @@
+## 2026-12-10 - Mixed simulation callbacks and sample-size grids
+
+- Extend `api.resampling.monte_carlo_test` and `power` with explicit-state Python
+  generators, scalar statistics/p-value tests and mixed built-in/custom callbacks.
+- Add four generated native helper interfaces so mixed calls retain SciFort's
+  inverse-transform sampling, descriptive statistics and t-test behavior.
+- Broadcast power sample sizes with generator parameters; stage the whole grid
+  for callback exceptions, preserve native numerical-error advancement and reject
+  overlapping state owners. Keep native numerical bodies and existing C symbols.
+- Document callable/shape/error contracts and add checked/optimized C/C++/Python
+  regressions. See `docs/resampling_simulation_c_api.md` for commands and scope.
+
 ## 2026-12-10 - Custom Monte Carlo and power interfaces
 
 - Add four generated C and low-level Python interfaces for one-/two-sample

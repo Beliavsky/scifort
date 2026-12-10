@@ -16,9 +16,86 @@ adapters, headers and Python transport come from the reusable generator.
 | `power_two` | `scifort_power_two_callbacks_f64` |
 
 These methods are available under `api.resampling_simulation_callbacks` on a
-`scifort.Scifort` instance. The existing higher-level `api.resampling` Monte Carlo
-and power methods retain their built-in generators/tests for this checkpoint.
-High-level custom-generator conveniences are a subsequent integration task.
+`scifort.Scifort` instance. The higher-level `api.resampling.monte_carlo_test` and
+`power` methods also accept these callbacks and can mix them with built-in
+generators, statistics and tests. Their conventions are described below.
+
+## Higher-level Python API
+
+For an initialized `api = Scifort(...)` instance:
+
+```python
+def shifted_uniform(state, size, shift):
+    return state.uniform(size) + shift
+
+result = api.resampling.monte_carlo_test(
+    [0.2, 0.5, 0.7], rvs=shifted_uniform, args=(0.1,),
+    statistic="mean", state=api.rng(77), n_resamples=99,
+)
+
+def uniform(state, size):
+    return state.uniform(size)
+
+power = api.resampling.power(
+    (uniform, "norm"), n_observations=([5, 10], [8, 12]),
+    test="welch", state=api.rng(77), n_resamples=99,
+)
+```
+
+Both methods accept one generator or a pair. Built-in generator names remain
+`norm`, `expon`, `uniform` and their existing aliases. A custom generator receives
+an explicit temporary `RandomState` initialized from the current native stream,
+plus a requested integer vector length. It returns a real numeric array of exactly
+that length. Advance the supplied state through its existing methods or use it
+with other SciFort sampling APIs. Retained temporary states are independent of
+the caller's live state after the callback. No global RNG is supplied.
+
+For Monte Carlo, `args` is a tuple/list passed as positional arguments after
+`state, size`. Two generators take two argument tuples. Named generators retain
+their existing `loc, scale` interpretation. `statistic` can be mean, median,
+sample SD (`std`), sample variance (`var`) or a scalar callable receiving one or
+two independently sized sample vectors. Axes, broadcasting of retained sample
+coordinates, NaN selection, keepdims and caller-owned results follow the existing
+resampling facade. NaN omission applies to observed samples before requesting
+generated lengths. Custom callbacks follow the native generic implementation's
+infinity behavior; the old fully built-in path keeps its existing finite-input
+selection. No blanket finite-value filter is added to user statistics.
+
+For power, custom generators take `state, size` without extra arguments; closures
+can supply other parameters. `loc + scale * base_variates` is applied to custom
+generator results, while named generators use the existing native inverse-CDF
+path. The default zero/one transform preserves returned bits, including signed
+zero. Sample-size grids broadcast with location/scale grids, up to rank 15.
+For two samples, provide a pair of counts/grids. Each coordinate consumes all
+of its native experiments in Fortran order before the next coordinate.
+
+`test` can be a callable or the existing one-sample, pooled, Welch and paired
+t-test choices. Custom tests receive only the sample vectors and own their
+null/tail conventions; `popmean` and `alternative` configure named tests.
+Custom tests may accept singleton samples. Named tests require at least two
+observations and paired tests require equal lengths. Significance remains one
+scalar in `[0,1]`, with strict rejection `p < significance`. Numerical failures
+retain native state advancement, zero count and NaN summaries for that cell.
+Even if a cell stops early, following cells use their own parameters and lengths.
+
+The high-level methods stage caller outputs. Power additionally stages state
+across the whole grid, so a callback error in a later cell preserves the original
+state and every supplied result buffer. Active owner reuse is rejected; nested
+calls on independent owners and concurrent independent streams are supported.
+External user callback side effects cannot be rolled back. Call-level errors,
+including invalid returned serialized state, raise an exception in this facade;
+the low-level generated group retains its integer-status API.
+Supplied output arrays must be aligned, writable and Fortran-contiguous with the
+documented shapes/dtypes, disjoint from inputs, direct array-valued generator
+arguments, the RNG state and each other. Use `order="F"` when allocating them.
+
+Mixed built-ins use four additional generated
+[native helper interfaces](../include/scifort_generated_resampling_helpers.h),
+configured in [resampling_helpers.json](../bindings/cabi_config/resampling_helpers.json).
+They call the same native sampler/statistic/t-test paths as the existing built-in
+resampling bridge. Python does not reimplement those numerical algorithms.
+Their reviewed [shape documentation](resampling_helpers_shapes.md) includes
+empty vectors and paired-length requirements.
 
 ## Python example
 
@@ -112,6 +189,52 @@ batch. The four native entry points only gain the `recursive` attribute. Platfor
 results are local Windows evidence, not claims of macOS/Linux validation.
 
 ## Validation
+
+### Mixed facade and helper interfaces
+
+`bindings/python/tests/test_resampling_simulation_facade.py` checks every built-in
+statistic, all three generator families, one-/two-sample mixtures, all native
+t-test choices and tails, complete native RNG replay, rank-15 and multiple-axis
+layouts, NaN omission, sample-size/parameter grids, singleton custom tests and
+probability endpoints. It also checks errors in later grid cells, wrong callback
+shapes/types, output aliasing, invalid empty-call state, retained temporary states,
+nested calls and independent concurrent owners. C11/C++11 clients cover all four
+helper symbols, ordinary values, invalid options, paired lengths and RNG errors.
+The existing native numerical bodies and seven built-in C adapters are unchanged.
+
+Focused CMD commands, also run with `SCIFORT_HYPOTHESIS_CHECKED=0` for `-O3`:
+
+```text
+set PYTHONPATH=bindings/python;bindings/python/tests
+set SCIFORT_HYPOTHESIS_CHECKED=1
+python -m unittest discover -s bindings/python/tests -p test_resampling_simulation_facade.py -v
+python -m unittest discover -s bindings/python/tests -p test_resampling_simulation_c_api.py -v
+python -m unittest discover -s bindings/python/tests -p test_resampling_callbacks_c_api.py -v
+python -c "import unittest; from test_resampling_c_api import ResamplingTests as T; suite=unittest.TestSuite(T(n) for n in vars(T) if n.startswith('test_')); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check --timing
+```
+
+The last unittest command selects the ten resampling tests declared by the
+original class, including its original native program assertions, without rerunning
+inherited tests from unrelated hypothesis modules. Checked native builds use
+`-O0 -g -fcheck=all -fbacktrace -ftrapv`; both profiles include
+`-std=f2018 -fimplicit-none -Werror=implicit-interface`. C11/C++11 clients use
+`-Wall -Wextra -Werror`. The generator implementation is unchanged, so this batch
+uses focused integrations and the complete generated-artifact check; it does not
+repeat the previous full generator regression or numerical `fpm test`.
+
+Local Windows results: all 33 focused tests passed in each profile (8 facade,
+6 low-level simulation, 9 custom bootstrap/permutation and 10 original
+resampling tests). The facade fixture uses an 88-source dependency closure.
+The compiler was Equation GNU Fortran/GCC/G++ 17.0.0 20261129 (experimental),
+with Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3. Generated artifacts total 1,255;
+the build plan contains 866 sources. These counts describe the configured
+pipeline, not complete project-wide API coverage.
+The final read-only pipeline check passed all 1,255 artifacts in 10.227 seconds
+with zero parses/cache misses. Changed sources passed ASCII, Python syntax,
+local-link and diff checks. No cross-platform validation is claimed by this run.
+
+### Original transport checkpoint
 
 The independent generator fixture is `tools/cabi_generator/tests/test_fill_callbacks.py`.
 SciFort integration checks are in

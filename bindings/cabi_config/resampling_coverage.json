@@ -3,6 +3,26 @@
   "generator_version": "0.3.0",
   "procedures": [
     {
+      "procedure": "helpers_generate",
+      "reason": "Covered by resampling_helpers.json.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "helpers_pvalue_one",
+      "reason": "Covered by resampling_helpers.json.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "helpers_pvalue_two",
+      "reason": "Covered by resampling_helpers.json.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "helpers_statistic",
+      "reason": "Covered by resampling_helpers.json.",
+      "state": "excluded"
+    },
+    {
       "allocatable_outputs": [
         "statistic",
         "standard_error",
@@ -789,7 +809,7 @@
       ]
     }
   ],
-  "public_api_count": 7,
+  "public_api_count": 11,
   "source": "src/c_api/resampling_bridge.f90",
-  "source_sha256": "b9d07f0552d9e0badadb29d13a9da314e7da4fc758fa0760a4a159347c3a12d8"
+  "source_sha256": "e54e5a30f95b3210841348112e99e11a1d8f6973b3f061df1fba9614b8ec4bb0"
 }

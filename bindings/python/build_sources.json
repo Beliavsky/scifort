@@ -82,6 +82,7 @@
     "random_table",
     "real_reductions",
     "resampling_callbacks",
+    "resampling_helpers",
     "resampling_simulation_callbacks",
     "resampling_slices",
     "riccati_bessel",
@@ -1849,6 +1850,12 @@
       "src/random.f90"
     ],
     "src/c_api/generated/resampling_generated.f90": [
+      "src/c_api/resampling_bridge.f90",
+      "src/c_api/rng_bridge.f90",
+      "src/kinds.f90",
+      "src/random.f90"
+    ],
+    "src/c_api/generated/resampling_helpers_generated.f90": [
       "src/c_api/resampling_bridge.f90",
       "src/c_api/rng_bridge.f90",
       "src/kinds.f90",
@@ -4989,6 +4996,7 @@
     "scifort_c_api_generated_rel_breitwigner": "src/c_api/generated/rel_breitwigner_generated.f90",
     "scifort_c_api_generated_resampling": "src/c_api/generated/resampling_generated.f90",
     "scifort_c_api_generated_resampling_callbacks": "src/c_api/generated/resampling_callbacks_generated.f90",
+    "scifort_c_api_generated_resampling_helpers": "src/c_api/generated/resampling_helpers_generated.f90",
     "scifort_c_api_generated_resampling_simulation": "src/c_api/generated/resampling_simulation_generated.f90",
     "scifort_c_api_generated_riccati_bessel": "src/c_api/generated/riccati_bessel_generated.f90",
     "scifort_c_api_generated_rice": "src/c_api/generated/rice_generated.f90",
@@ -5887,6 +5895,7 @@
     "src/c_api/generated/rel_breitwigner_generated.f90": "fd0dff49e74d1d8bad8423995d1f26e9202620b99e71af6c4073ac82d685530e",
     "src/c_api/generated/resampling_callbacks_generated.f90": "45394e6126c568c60136e88600c07649782681c77b031c40c35157262213a5d0",
     "src/c_api/generated/resampling_generated.f90": "1c9b5bd955d7f18330c515badc6d522303f67074c17d8cbbec30927f71f9c8ef",
+    "src/c_api/generated/resampling_helpers_generated.f90": "71945942f8dc74c03c1e612927db3a5d0bc5fcd14243d5c960e1e665df9555b0",
     "src/c_api/generated/resampling_simulation_generated.f90": "204d03bdd27b409a7491de2abe00150ec96256163832413d9ce2e24968e92d16",
     "src/c_api/generated/riccati_bessel_generated.f90": "dc819f74b64a78cb5b29fe40f20d5bfd3a5a05f911f6aa6a30870f24eb192acb",
     "src/c_api/generated/rice_generated.f90": "40aa5c6159d17fb35b397b90329eb968f8d8aa4fb0992e2156b6a59c443c9a8e",
@@ -6025,7 +6034,7 @@
     "src/c_api/real_reductions_bridge.f90": "a2ac370cfadf5c9193c684994b392f3bf87de9293e8902ee41b458cac429e765",
     "src/c_api/recipinvgauss_probability_bridge.f90": "dec4802403ea2072b34294b23a6cf805b56f19d7aa4cf6e4d38d59a99f15b2c2",
     "src/c_api/rel_breitwigner_probability_bridge.f90": "7882830c576ac2ea1ec7c1d4c6e6b1d625de179d9286aea32d6d455425231271",
-    "src/c_api/resampling_bridge.f90": "b9d07f0552d9e0badadb29d13a9da314e7da4fc758fa0760a4a159347c3a12d8",
+    "src/c_api/resampling_bridge.f90": "e54e5a30f95b3210841348112e99e11a1d8f6973b3f061df1fba9614b8ec4bb0",
     "src/c_api/resampling_callbacks_bridge.f90": "dc4d06ebe468b2670c3a257544fb39723a4d303e7d6b0ad5947136f02b568ef6",
     "src/c_api/resampling_simulation_bridge.f90": "a48ffdeb43c0c9cf15d3ccb38bafcaf04bfb7673554c3c0447bbfefacbdd7bf5",
     "src/c_api/rice_probability_bridge.f90": "6b639e1d931869532efac3729520bb77e46cd0ed19c14d44b0b1f97d8f1163a9",
@@ -7148,6 +7157,7 @@
     "src/c_api/generated/resampling_callbacks_generated.f90",
     "src/c_api/resampling_bridge.f90",
     "src/c_api/generated/resampling_generated.f90",
+    "src/c_api/generated/resampling_helpers_generated.f90",
     "src/c_api/resampling_simulation_bridge.f90",
     "src/c_api/generated/resampling_simulation_generated.f90",
     "src/c_api/generated/riccati_bessel_generated.f90",

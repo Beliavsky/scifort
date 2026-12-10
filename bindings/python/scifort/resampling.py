@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: MIT
-"""Project-owned built-in callbacks for native explicit-state resampling."""
+"""Built-in and custom callbacks for native explicit-state resampling."""
 import math
 import operator
 
 import numpy as np
 
 from ._runtime import StateBuffer
+from .resampling_simulation import SimulationMethods
 from .descriptive import _scalar
 from .hypothesis_edf import (_choice, _family, _pack, _publish, _real,
                              _result_buffers, _target)
@@ -34,18 +35,21 @@ def _alternative(value):
     return _choice(value, {'two-sided': 0, 'less': 1, 'greater': 2}, 'alternative')
 
 
-class Resampling:
+class Resampling(SimulationMethods):
     """Bootstrap, permutation/Monte Carlo tests and simulated t-test power.
 
     Statistics are mean, median, sample standard deviation (std) and sample
     variance (var). Two-sample statistics subtract the second from the first.
     Generators are norm, expon and uniform with explicit library-bound state.
     Bootstrap/permutation methods also accept scalar Python statistics through generated callbacks.
-    Monte Carlo generators and power tests retain the built-in interface.
+    Monte Carlo and power methods also accept explicit-state Python generators
+    and scalar statistics/tests; built-in and custom callbacks may be mixed.
     """
-    def __init__(self, slices, callbacks=None):
+    def __init__(self, slices, callbacks=None, simulation=None, helpers=None):
         self._slices = slices
         self._callbacks = callbacks
+        self._simulation = simulation
+        self._helpers = helpers
 
     def _state(self, state):
         if not isinstance(state, StateBuffer) or state._library is not self._slices._library:
@@ -109,10 +113,18 @@ class Resampling:
     def monte_carlo_test(self, data, rvs='norm', statistic='mean', *, state, args=(),
                          n_resamples=9999, alternative='two-sided', axis=0,
                          nan_policy='propagate', keepdims=False, out=None):
-        """Simulate a fixed null family; pass a pair of family names for two samples.
+        """Simulate null samples with built-in families or explicit-state callables.
 
-        For two samples data contains two arrays and args contains two loc/scale tuples.
+        A callable rvs(state, size, *args) returns one vector of the requested size.
+        For two samples, data/rvs/args each contain two entries. Named generators
+        interpret args as loc/scale; custom generators receive args unchanged.
+        statistic may be a built-in name or a scalar callable on one/two samples.
         """
+        if (callable(statistic) or callable(rvs)
+                or (isinstance(rvs, (tuple, list)) and any(map(callable,rvs)))):
+            return self._monte_carlo_custom(data, rvs, statistic, state=state, args=args,
+                n_resamples=n_resamples, alternative=alternative, axis=axis,
+                nan_policy=nan_policy, keepdims=keepdims, out=out)
         two = isinstance(rvs, (tuple, list))
         if two:
             if len(rvs) != 2 or not isinstance(data, (tuple, list)) or len(data) != 2:
@@ -182,12 +194,23 @@ class Resampling:
     def power(self, rvs='norm', *, n_observations, state, loc=0., scale=1., loc_y=0.,
               scale_y=1., test=None, popmean=0., significance=.01, n_resamples=10000,
               alternative='two-sided', out=None):
-        """Simulated t-test power on broadcast generator-parameter grids.
+        """Simulated rejection probabilities on broadcast parameter/sample-size grids.
 
         A single family uses ttest_1samp. Two families use pooled ttest_ind,
         Welch ttest_ind (test='welch'), or paired ttest_rel. Parameters are
         broadcast; each coordinate consumes its own experiments in Fortran order.
+        Custom rvs(state, size) returns base variates transformed by loc/scale.
+        Custom test(sample[, sample_y]) returns one p-value; it owns its tail/null
+        conventions. It may use singleton samples. Named tests require at least
+        two observations. Exceptions preserve the whole grid's state and outputs.
         """
+        two = isinstance(rvs, (tuple, list))
+        counts = n_observations if two and isinstance(n_observations, (tuple, list)) else (n_observations,)
+        if (callable(test) or callable(rvs) or (two and any(map(callable,rvs)))
+                or any(np.ndim(n) for n in counts)):
+            return self._power_custom(rvs, n_observations=n_observations, state=state,
+                loc=loc, scale=scale, loc_y=loc_y, scale_y=scale_y, test=test, popmean=popmean,
+                significance=significance, n_resamples=n_resamples, alternative=alternative, out=out)
         self._state(state)
         scalar_inputs = (np.asarray(popmean), np.asarray(significance))
         two = isinstance(rvs, (tuple, list))

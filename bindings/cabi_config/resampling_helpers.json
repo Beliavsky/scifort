@@ -1,0 +1,159 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/resampling_bridge.f90",
+  "module": "scifort_resampling_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_resampling_helpers",
+  "header_guard": "SCIFORT_GENERATED_RESAMPLING_HELPERS_H",
+  "functions": {},
+  "argument_docs": {
+    "state": "caller-owned int64 RNG components",
+    "x": "first observation columns",
+    "y": "second observation columns",
+    "statistic_code": "0 mean; 1 median; 2 sample SD; 3 sample variance; two-sample differences",
+    "n_resamples": "requested replicates, 1 through INT_MAX/2; bootstrap requires at least 2",
+    "confidence_level": "confidence level strictly between 0 and 1",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "method_code": "0 BCa; 1 percentile; 2 basic",
+    "paired": "0 independent; 1 paired observations",
+    "permutation_code": "0 independent; 1 samples; 2 pairings",
+    "nan_policy": "0 propagate; 1 omit; 2 reject NaNs",
+    "generator_code": "0 norm; 1 expon; 2 uniform",
+    "generator_y_code": "second family: 0 norm; 1 expon; 2 uniform",
+    "loc": "finite generator location",
+    "scale": "finite positive generator scale",
+    "loc_y": "finite second generator location",
+    "scale_y": "finite positive second generator scale",
+    "n_observations": "first simulated sample size, at least 2",
+    "n_observations_y": "second simulated sample size, at least 2",
+    "significance": "rejection threshold in [0,1]; native test uses strict p < significance",
+    "popmean": "finite null population mean for the one-sample t test",
+    "test_code": "0 pooled t; 1 Welch t; 2 paired t",
+    "statistic": "observed native statistic",
+    "standard_error": "sample SD of bootstrap replicates",
+    "confidence_low": "lower confidence endpoint",
+    "confidence_high": "upper confidence endpoint",
+    "pvalue": "native permutation or plus-one Monte Carlo p-value",
+    "power": "fraction with p < significance",
+    "count": "actual replicate count; zero for numerical failure",
+    "exact": "1 exact enumeration; 0 randomized or invalid",
+    "native_status": "0 valid; 1 undefined numerical result",
+    "distribution": "replicates; unused capacity is NaN",
+    "status": "0 success; 1 invalid options; 4 invalid serialized RNG",
+    "n_x": "first observation count; zero permitted",
+    "n_y": "second observation count; zero permitted",
+    "n_slices": "independent column count; zero permitted",
+    "n_draws": "replicate capacity; equals n_resamples",
+    "n_samples": "requested sample count, >= 0",
+    "samples": "generated observations",
+    "value": "native statistic or p-value"
+  },
+  "subroutines": {
+    "helpers_generate": {
+      "symbol": "scifort_resampling_generate_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native resampling generate helper.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "helpers_statistic": {
+      "symbol": "scifort_resampling_statistic_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native resampling statistic helper."
+    },
+    "helpers_pvalue_one": {
+      "symbol": "scifort_resampling_pvalue_one_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native resampling pvalue_one helper."
+    },
+    "helpers_pvalue_two": {
+      "symbol": "scifort_resampling_pvalue_two_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native resampling pvalue_two helper."
+    }
+  },
+  "excluded": {
+    "slices_bootstrap_one": "Covered by resampling.json.",
+    "slices_bootstrap_two": "Covered by resampling.json.",
+    "slices_permutation_test": "Covered by resampling.json.",
+    "slices_monte_carlo_one": "Covered by resampling.json.",
+    "slices_monte_carlo_two": "Covered by resampling.json.",
+    "slices_power_one": "Covered by resampling.json.",
+    "slices_power_two": "Covered by resampling.json."
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/resampling_helpers_generated.f90",
+    "header": "include/scifort_generated_resampling_helpers.h",
+    "coverage": "bindings/cabi_config/resampling_helpers_coverage.json",
+    "shape_documentation": "docs/resampling_helpers_shapes.md"
+  }
+}

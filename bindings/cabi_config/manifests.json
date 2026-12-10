@@ -242,5 +242,6 @@
   "multiple_comparisons.json",
   "binned_statistic.json",
   "resampling_callbacks.json",
-  "resampling_simulation.json"
+  "resampling_simulation.json",
+  "resampling_helpers.json"
 ]

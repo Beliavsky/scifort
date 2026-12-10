@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2716,
+    "array_adapters": 2713,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4007,
-    "python": 3914,
+    "exports": 4011,
+    "python": 3918,
     "scalar": 1192
   },
   "procedures": [
@@ -24494,46 +24494,84 @@
       "scalar_generated": true
     },
     {
-      "array_adapter": "scifort_bootstrap_one_slices_f64",
+      "array_adapter": "scifort_resampling_generate_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "helpers_generate",
+      "python": "resampling_helpers.generate"
+    },
+    {
+      "array_adapter": "scifort_resampling_pvalue_one_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "helpers_pvalue_one",
+      "python": "resampling_helpers.pvalue_one"
+    },
+    {
+      "array_adapter": "scifort_resampling_pvalue_two_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "helpers_pvalue_two",
+      "python": "resampling_helpers.pvalue_two"
+    },
+    {
+      "array_adapter": "scifort_resampling_statistic_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "helpers_statistic",
+      "python": "resampling_helpers.statistic"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by resampling.json.",
       "module": "scifort_resampling_bridge",
       "procedure": "slices_bootstrap_one",
-      "python": "resampling_slices.bootstrap_one"
+      "python": "resampling_slices.bootstrap_one",
+      "scalar_generated": false
     },
     {
-      "array_adapter": "scifort_bootstrap_two_slices_f64",
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by resampling.json.",
       "module": "scifort_resampling_bridge",
       "procedure": "slices_bootstrap_two",
-      "python": "resampling_slices.bootstrap_two"
+      "python": "resampling_slices.bootstrap_two",
+      "scalar_generated": false
     },
     {
-      "array_adapter": "scifort_monte_carlo_one_slices_f64",
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by resampling.json.",
       "module": "scifort_resampling_bridge",
       "procedure": "slices_monte_carlo_one",
-      "python": "resampling_slices.monte_carlo_one"
+      "python": "resampling_slices.monte_carlo_one",
+      "scalar_generated": false
     },
     {
-      "array_adapter": "scifort_monte_carlo_two_slices_f64",
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by resampling.json.",
       "module": "scifort_resampling_bridge",
       "procedure": "slices_monte_carlo_two",
-      "python": "resampling_slices.monte_carlo_two"
+      "python": "resampling_slices.monte_carlo_two",
+      "scalar_generated": false
     },
     {
-      "array_adapter": "scifort_permutation_test_slices_f64",
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by resampling.json.",
       "module": "scifort_resampling_bridge",
       "procedure": "slices_permutation_test",
-      "python": "resampling_slices.permutation_test"
+      "python": "resampling_slices.permutation_test",
+      "scalar_generated": false
     },
     {
-      "array_adapter": "scifort_power_one_slices_f64",
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by resampling.json.",
       "module": "scifort_resampling_bridge",
       "procedure": "slices_power_one",
-      "python": "resampling_slices.power_one"
+      "python": "resampling_slices.power_one",
+      "scalar_generated": false
     },
     {
-      "array_adapter": "scifort_power_two_slices_f64",
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by resampling.json.",
       "module": "scifort_resampling_bridge",
       "procedure": "slices_power_two",
-      "python": "resampling_slices.power_two"
+      "python": "resampling_slices.power_two",
+      "scalar_generated": false
     },
     {
       "array_adapter": "scifort_bootstrap_one_callback_slices_f64",

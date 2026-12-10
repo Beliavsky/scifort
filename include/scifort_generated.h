@@ -205,6 +205,7 @@
 #include "scifort_generated_rel_breitwigner.h"
 #include "scifort_generated_resampling.h"
 #include "scifort_generated_resampling_callbacks.h"
+#include "scifort_generated_resampling_helpers.h"
 #include "scifort_generated_resampling_simulation.h"
 #include "scifort_generated_riccati_bessel.h"
 #include "scifort_generated_rice.h"

@@ -22292,6 +22292,18 @@
       ],
       "prefix": "simulation_",
       "defaults": {}
+    },
+    "resampling_helpers": {
+      "manifests": [
+        "bindings/cabi_config/resampling_helpers.json"
+      ],
+      "prefix": "helpers_",
+      "defaults": {},
+      "output_dimensions": {
+        "helpers_generate": {
+          "n_samples": 0
+        }
+      }
     }
   },
   "reduction_facades": {

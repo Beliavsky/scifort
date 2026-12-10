@@ -140577,6 +140577,96 @@ class Resampling_callbacks(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('permutation_test', {'state': state, 'x': x, 'y': y, 'stat_func': stat_func, 'n_resamples': n_resamples, 'alternative_code': alternative_code, 'permutation_code': permutation_code, 'nan_policy': nan_policy}, out)
 
+class Resampling_helpers(ArrayGroup):
+    _specs = {'generate': {'arguments': ['state', 'generator_code', 'loc', 'scale', 'samples', 'status'],
+                  'definitions': {'n_samples': {'argument': 'samples', 'axis': None}},
+                  'dimensions': ['n_samples'],
+                  'inputs': ['state', 'generator_code', 'loc', 'scale'],
+                  'logical_inputs': {},
+                  'metadata': {'generator_code': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'loc': {'category': 'real', 'intent': 'in', 'rank': 0},
+                               'samples': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'scale': {'category': 'real', 'intent': 'in', 'rank': 0},
+                               'state': {'category': 'state', 'intent': 'inout', 'rank': 0}},
+                  'minimums': {'n_samples': 0},
+                  'output_dimensions': {'n_samples': 0},
+                  'outputs': ['samples'],
+                  'shapes': {'samples': ['n_samples']},
+                  'state_codecs': {'state': {'invalid_status': 4,
+                                             'length': 6,
+                                             'load': 'rng_load_c_state',
+                                             'module': 'scifort_rng_c_bridge',
+                                             'store': 'rng_store_c_state',
+                                             'type': 'rng_state',
+                                             'type_module': 'scifort_random'}},
+                  'status': 'status',
+                  'symbol': 'scifort_resampling_generate_f64'},
+     'pvalue_one': {'arguments': ['x', 'popmean', 'alternative_code', 'value', 'status'],
+                    'definitions': {'n_x': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['n_x'],
+                    'inputs': ['x', 'popmean', 'alternative_code'],
+                    'logical_inputs': {},
+                    'metadata': {'alternative_code': {'category': 'integer',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                 'popmean': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                 'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'n_x': 0},
+                    'outputs': ['value'],
+                    'shapes': {'x': ['n_x']},
+                    'status': 'status',
+                    'symbol': 'scifort_resampling_pvalue_one_f64'},
+     'pvalue_two': {'arguments': ['x', 'y', 'test_code', 'alternative_code', 'value', 'status'],
+                    'definitions': {'n_x': {'argument': 'x', 'axis': None},
+                                    'n_y': {'argument': 'y', 'axis': None}},
+                    'dimensions': ['n_x', 'n_y'],
+                    'inputs': ['x', 'y', 'test_code', 'alternative_code'],
+                    'logical_inputs': {},
+                    'metadata': {'alternative_code': {'category': 'integer',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                 'test_code': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'y': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'n_x': 0, 'n_y': 0},
+                    'outputs': ['value'],
+                    'shapes': {'x': ['n_x'], 'y': ['n_y']},
+                    'status': 'status',
+                    'symbol': 'scifort_resampling_pvalue_two_f64'},
+     'statistic': {'arguments': ['x', 'statistic_code', 'value', 'status'],
+                   'definitions': {'n_x': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['n_x'],
+                   'inputs': ['x', 'statistic_code'],
+                   'logical_inputs': {},
+                   'metadata': {'statistic_code': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'n_x': 0},
+                   'outputs': ['value'],
+                   'shapes': {'x': ['n_x']},
+                   'status': 'status',
+                   'symbol': 'scifort_resampling_statistic_f64'}}
+
+    def generate(self, state, generator_code, loc, scale, *, n_samples=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('generate', {'state': state, 'generator_code': generator_code, 'loc': loc, 'scale': scale, 'n_samples': n_samples}, out)
+
+    def pvalue_one(self, x, popmean, alternative_code, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pvalue_one', {'x': x, 'popmean': popmean, 'alternative_code': alternative_code}, out)
+
+    def pvalue_two(self, x, y, test_code, alternative_code, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pvalue_two', {'x': x, 'y': y, 'test_code': test_code, 'alternative_code': alternative_code}, out)
+
+    def statistic(self, x, statistic_code, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('statistic', {'x': x, 'statistic_code': statistic_code}, out)
+
 class Resampling_simulation_callbacks(ArrayGroup):
     _specs = {'monte_carlo_one': {'allocatable_outputs': ['statistic',
                                                  'pvalue',
@@ -152530,6 +152620,7 @@ class API(Library):
         self.random_table = Random_table(self._library)
         self.real_reductions = Real_reductions(self._library)
         self.resampling_callbacks = Resampling_callbacks(self._library)
+        self.resampling_helpers = Resampling_helpers(self._library)
         self.resampling_simulation_callbacks = Resampling_simulation_callbacks(self._library)
         self.resampling_slices = Resampling_slices(self._library)
         self.riccati_bessel = Riccati_bessel(self._library)

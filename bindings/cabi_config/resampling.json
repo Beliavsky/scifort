@@ -502,7 +502,12 @@
       "description": "Evaluate native power with built-in callbacks and explicit RNG state."
     }
   },
-  "excluded": {},
+  "excluded": {
+    "helpers_generate": "Covered by resampling_helpers.json.",
+    "helpers_statistic": "Covered by resampling_helpers.json.",
+    "helpers_pvalue_one": "Covered by resampling_helpers.json.",
+    "helpers_pvalue_two": "Covered by resampling_helpers.json."
+  },
   "argument_docs": {
     "state": "caller-owned int64 RNG components",
     "x": "first observation columns",
