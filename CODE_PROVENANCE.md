@@ -1,3 +1,11 @@
+## QR deletion integer bounds
+
+The subtraction-based deletion-range checks and boundary tests are original MIT
+code. After validating positive start/count values, they check the start against
+the axis extent and the count against `extent-start+1`. This avoids overflowing
+`start+count-1` for invalid C/default-integer inputs. No numerical algorithm,
+coefficient, third-party implementation or dependency is imported or changed.
+
 ## Columnwise product and tagged block language interfaces
 
 The borrowed-handle-array validator/emitter/runtime, independent counter fixture,

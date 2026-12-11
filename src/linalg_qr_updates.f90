@@ -339,11 +339,13 @@ contains
         if (count < 1 .or. k < 1) return
         select case(direction)
         case('row')
-            if (k+count-1 > m) return
+            if (k > m) return
+            if (count > m-k+1) return
             mnew = m-count
             nnew = n
         case('col')
-            if (k+count-1 > n) return
+            if (k > n) return
+            if (count > n-k+1) return
             mnew = m
             nnew = n-count
         case default
@@ -683,11 +685,13 @@ contains
         if (count < 1 .or. k < 1) return
         select case(direction)
         case('row')
-            if (k+count-1 > m) return
+            if (k > m) return
+            if (count > m-k+1) return
             mnew = m-count
             nnew = n
         case('col')
-            if (k+count-1 > n) return
+            if (k > n) return
+            if (count > n-k+1) return
             mnew = m
             nnew = n-count
         case default

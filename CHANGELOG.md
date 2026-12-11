@@ -1,3 +1,11 @@
+## 2026-12-11 - Safe QR deletion bounds
+
+- Reject large deletion starts/counts without overflowing their sum, for real
+  and complex row/column deletion. Preserve valid deletion behavior and zero
+  failed output buffers.
+- Add checked/optimized boundary tests for maximum integers and valid last-row
+  deletion.
+
 ## 2026-12-11 - Generated columnwise products and block assembly
 
 - Generate 78 methods from 65 reviewed manifests, covering all Khatri-Rao type
