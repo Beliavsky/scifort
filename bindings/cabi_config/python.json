@@ -23482,6 +23482,176 @@
           "method": "auto"
         }
       }
+    },
+    "schur_real": {
+      "manifests": [
+        "bindings/cabi_config/schur_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "schur": {
+          "sort": "none"
+        }
+      }
+    },
+    "schur_real_complex": {
+      "manifests": [
+        "bindings/cabi_config/schur_real_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "schur": {
+          "sort": "none"
+        }
+      }
+    },
+    "schur_complex": {
+      "manifests": [
+        "bindings/cabi_config/schur_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "schur": {
+          "sort": "none"
+        }
+      }
+    },
+    "qz_rr": {
+      "manifests": [
+        "bindings/cabi_config/qz_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "qz": {
+          "method": "auto"
+        }
+      }
+    },
+    "qz_rc": {
+      "manifests": [
+        "bindings/cabi_config/qz_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "qz": {
+          "method": "auto"
+        }
+      }
+    },
+    "qz_cr": {
+      "manifests": [
+        "bindings/cabi_config/qz_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "qz": {
+          "method": "auto"
+        }
+      }
+    },
+    "qz_cc": {
+      "manifests": [
+        "bindings/cabi_config/qz_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "qz": {
+          "method": "auto"
+        }
+      }
+    },
+    "ordqz_rr": {
+      "manifests": [
+        "bindings/cabi_config/ordqz_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "ordqz": {
+          "method": "auto",
+          "sort": "lhp"
+        }
+      }
+    },
+    "ordqz_rc": {
+      "manifests": [
+        "bindings/cabi_config/ordqz_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "ordqz": {
+          "method": "auto",
+          "sort": "lhp"
+        }
+      }
+    },
+    "ordqz_cr": {
+      "manifests": [
+        "bindings/cabi_config/ordqz_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "ordqz": {
+          "method": "auto",
+          "sort": "lhp"
+        }
+      }
+    },
+    "ordqz_cc": {
+      "manifests": [
+        "bindings/cabi_config/ordqz_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "ordqz": {
+          "method": "auto",
+          "sort": "lhp"
+        }
+      }
+    },
+    "qz_real": {
+      "manifests": [
+        "bindings/cabi_config/qz_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "real_qz": {
+          "method": "auto"
+        }
+      }
+    },
+    "ordqz_real": {
+      "manifests": [
+        "bindings/cabi_config/ordqz_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "ordqz": {
+          "method": "auto",
+          "sort": "lhp"
+        }
+      }
+    },
+    "schur_factors_real": {
+      "manifests": [
+        "bindings/cabi_config/schur_factors_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "reorder_real": {
+          "sort": "lhp"
+        }
+      }
+    },
+    "schur_factors_complex": {
+      "manifests": [
+        "bindings/cabi_config/schur_factors_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "reorder_complex": {
+          "sort": "lhp"
+        }
+      }
     }
   },
   "reduction_facades": {

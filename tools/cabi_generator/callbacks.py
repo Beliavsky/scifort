@@ -7,6 +7,7 @@ import scalar_callbacks
 import array_output_callbacks
 import owned_output_callbacks
 import multi_array_callbacks
+import predicate_callbacks
 
 
 def prepare(policy, node, native_args, identifier, kind):
@@ -23,7 +24,8 @@ def prepare(policy, node, native_args, identifier, kind):
             raise ValueError(f'{arg}: callback cannot also have another argument policy')
         if not isinstance(rule, dict):
             raise ValueError('callback rules must be objects')
-        extra = ({'arguments','error_status'} if multi_array_callbacks.is_output(rule) else
+        extra = ({'error_status'} if predicate_callbacks.is_predicate(rule) else
+                 {'arguments','error_status'} if multi_array_callbacks.is_output(rule) else
                  {'input_rank','error_status','result_handle'} if owned_output_callbacks.is_output(rule) else
                  {'input_rank','output_rank','error_status'} if array_output_callbacks.is_output(rule) else
                  {'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else
@@ -36,7 +38,8 @@ def prepare(policy, node, native_args, identifier, kind):
                                              'real_vector_to_real_impure','real_vector_to_real_vector',
                                              'reals_to_real','integer_and_vector_to_real_pair',
                                              multi_array_callbacks.SIGNATURE,
-                                             *array_output_callbacks.SIGNATURES,*owned_output_callbacks.SIGNATURES)):
+                                             *array_output_callbacks.SIGNATURES,*owned_output_callbacks.SIGNATURES,
+                                             *predicate_callbacks.SIGNATURES)):
             raise ValueError('callbacks require interface, context and a reviewed signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
@@ -96,6 +99,13 @@ def prepare(policy, node, native_args, identifier, kind):
                                             or len(shape.items) != 1 or str(shape.items[0]) != ':'))
                     or (name == result and shape is not None)):
                 raise ValueError(f"{arg}: callback signature disagrees with {rule['signature']}")
+    nullable = policy.get('nullable_callbacks', [])
+    if (not isinstance(nullable,list) or any(not isinstance(a,str) for a in nullable)
+            or len(set(nullable)) != len(nullable) or set(nullable)-optional
+            or 'nullable_callbacks' in policy and not nullable):
+        raise ValueError('nullable_callbacks must select distinct native optional callbacks')
+    if any(not predicate_callbacks.is_predicate(callbacks[a]) for a in nullable):
+        raise ValueError('nullable_callbacks currently supports reviewed complex predicates')
     return callbacks, optional
 
 
@@ -106,6 +116,8 @@ def vector_count(rule):
 
 
 def c_parameters(rule):
+    if predicate_callbacks.is_predicate(rule):
+        return ', '.join(['double']*(2*predicate_callbacks.SIGNATURES[rule['signature']])+['void *'])
     if multi_array_callbacks.is_output(rule):
         return multi_array_callbacks.c_parameters(rule)
     if owned_output_callbacks.is_output(rule):
@@ -130,6 +142,8 @@ def local_name(callbacks, arg, role):
     """Reserve short internal names independently of native identifier lengths."""
     # Some compilers compare C-binding procedure-pointer names across host scopes.
     # Distinguish C signatures even when callback ordinals coincide in a module.
+    if predicate_callbacks.is_predicate(callbacks[arg]):
+        return f"cg_{role}_predicate{predicate_callbacks.SIGNATURES[callbacks[arg]['signature']]}_{list(callbacks).index(arg)}"
     if multi_array_callbacks.is_output(callbacks[arg]):
         return f'cg_{role}_{multi_array_callbacks.tag(callbacks[arg])}_{list(callbacks).index(arg)}'
     if owned_output_callbacks.is_output(callbacks[arg]):
@@ -190,9 +204,15 @@ def declarations(callbacks):
 
 def adapters(callbacks, entry=None):
     lines = ['    contains'] if callbacks else []
+    predicate_lines = set()
     for arg, rule in callbacks.items():
         adapter = local_name(callbacks, arg, 'callback')
         function = local_name(callbacks, arg, 'function')
+        if predicate_callbacks.is_predicate(rule):
+            block = predicate_callbacks.adapter(adapter,function,rule)
+            predicate_lines.update(range(len(lines),len(lines)+len(block)))
+            lines += block
+            continue
         if multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair'):
             lines += fill_callbacks.adapter(adapter,function,rule)
             continue
@@ -229,7 +249,7 @@ def adapters(callbacks, entry=None):
     if any(fill_callbacks.is_fill(r) for r in callbacks.values()):
         # Pure statistic adapters may read the containing call's failure flag.
         for index in range(len(lines)-1, -1, -1):
-            if lines[index].startswith('            cg_value='):
+            if index not in predicate_lines and lines[index].startswith('            cg_value='):
                 lines[index:index] = ['            if (cg_callback_failure /= 0_c_int) then',
                                       '                cg_value=ieee_value(0.0_cg_kind,ieee_quiet_nan)',
                                       '                return', '            end if']

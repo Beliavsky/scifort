@@ -140,7 +140,7 @@ def prepare(policy, root, py_name):
                         raise ValueError(f'{name}: defaults must match scalar input types')
                 parameters, seen_default = [], False
                 for arg in inputs:
-                    if arg in optional_arrays or arg in optional_scalars:
+                    if arg in optional_arrays or arg in optional_scalars or metadata[arg].get('nullable'):
                         parameters.append(f'{arg}=None')
                         seen_default = True
                     elif arg in values:

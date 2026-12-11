@@ -32,6 +32,7 @@ def prepare(config, api, identifier, source_lines):
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
                            'optional_outputs', 'character_inputs', 'optional_scalars', 'recursive_adapter',
+                           'nullable_callbacks',
                            'explicit_input_shapes', 'required_optional_outputs'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
@@ -213,6 +214,8 @@ def prepare(config, api, identifier, source_lines):
             metadata[arg] = dict(intent='in', rank=0, category='callback')
             if arg in optional_callbacks:
                 metadata[arg]['optional'] = True
+            if arg in policy.get('nullable_callbacks',[]):
+                metadata[arg]['nullable'] = True
         for context in contexts:
             metadata[context] = dict(intent='in', rank=0, category='callback_context')
         for flag in flags:
@@ -657,6 +660,11 @@ def emit(entry, index, config):
             lines.append(line)
     has_fill = any(callback_support.fill_callbacks.is_fill(r) for r in entry.get('callbacks', {}).values())
     lines += callback_support.declarations(entry.get('callbacks', {}))
+    for arg in policy.get('nullable_callbacks',[]):
+        signature = callback_support.local_name(entry['callbacks'],arg,'native_signature')
+        pointer = callback_support.local_name(entry['callbacks'],arg,'nullable')
+        lines += callback_support.predicate_callbacks.nullable_declaration(
+            signature,pointer,entry['callbacks'][arg])
     if has_fill:
         lines.append('        integer(c_int) :: cg_callback_failure')
     lines += callback_handles.declarations(entry,has_fill)
@@ -722,6 +730,13 @@ def emit(entry, index, config):
     lines += callback_handles.initialize(entry)
     for arg in entry.get('callbacks', {}):
         function = callback_support.local_name(entry['callbacks'], arg, 'function')
+        if arg in policy.get('nullable_callbacks',[]):
+            pointer = callback_support.local_name(entry['callbacks'],arg,'nullable')
+            adapter = callback_support.local_name(entry['callbacks'],arg,'callback')
+            lines += [f'        nullify({pointer})',f'        if (c_associated({arg})) then',
+                      f'            call c_f_procpointer({arg},{function})',
+                      f'            {pointer} => {adapter}','        end if']
+            continue
         lines += [f'        if (.not. c_associated({arg})) then',
                   f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if',
                   f'        call c_f_procpointer({arg},{function})']
@@ -852,7 +867,8 @@ def emit(entry, index, config):
         if arg in entry.get('optional_scalars',{}):
             actual = optional_scalar_support.local(entry,arg)
         if arg in entry.get('callbacks', {}):
-            actual = callback_support.local_name(entry['callbacks'], arg, 'callback')
+            actual = callback_support.local_name(entry['callbacks'], arg,
+                'nullable' if arg in policy.get('nullable_callbacks',[]) else 'callback')
         lines.append(f"            {arg}={actual}" + (", &" if i < len(native_args)-1 else ")"))
     if has_fill:
         lines += ['        if (cg_callback_failure /= 0_c_int) then']
@@ -945,6 +961,7 @@ def emit(entry, index, config):
                   optional_promoted_to_required=[a for a in args if metadata.get(a, {}).get('optional')
                                                 and a not in entry.get('optional_arrays', {})
                                                 and a not in entry.get('optional_outputs', {})
+                                                and a not in policy.get('nullable_callbacks', [])
                                                 and a not in entry.get('optional_scalars', {})],
                   arguments=args,
                   native_shape_documentation_review=entry["documentation_review"])
@@ -960,6 +977,21 @@ def emit(entry, index, config):
             header = [h for h in header if 'Callback ABI:' not in h]
             header[-3:-3] = [f" * {a} ABI: {'int' if callback_support.fill_callbacks.is_fill(r) else 'double'} callback({callback_support.c_parameters(r)})."
                              for a, r in entry['callbacks'].items()]
+        if policy.get('nullable_callbacks'):
+            header = [h.replace('Callbacks are required, synchronous, and never retained; NULL returns invalid status.',
+                                'Callbacks are synchronous and never retained; required callbacks reject NULL.')
+                      for h in header]
+            header[-3:-3] = [' * Nullable callbacks: '+', '.join(policy['nullable_callbacks'])+'.',
+                            ' * NULL preserves native optional absence; Python None selects absence.']
+    if any(callback_support.predicate_callbacks.is_predicate(r) for r in entry.get('callbacks',{}).values()):
+        if all(callback_support.predicate_callbacks.is_predicate(r) for r in entry['callbacks'].values()):
+            header = [h for h in header if 'Pure callback contract:' not in h
+                      and 'Values are borrowed/read-only' not in h]
+        header[-3:-3] = [
+            ' * Complex predicates receive real/imaginary components by value, in native argument order.',
+            ' * Return C int 0 for false or 1 for true; other decisions return the configured error status.',
+            ' * Invalid decisions preserve all outputs and suppress subsequent callback invocations.',
+            ' * Predicate callbacks are non-pure; context changes are permitted.']
     if has_fill:
         header = [h.replace('Pure callback contract:', 'Pure scalar callback contract:') for h in header]
         header = [h.replace('Values are borrowed/read-only', 'Scalar-statistic inputs are borrowed/read-only')
@@ -1077,7 +1109,8 @@ def emit(entry, index, config):
         header[-3:-3] = [f" * Required: {dim} in ({shape_contracts.choice_text(rule)}); invalid status preserves output."
                          for dim, rule in entry['length_choices'].items()]
     for key in ('integer_limits', 'integer_sums', 'integer_kinds', 'allocatable_outputs',
-                'output_error_status', 'dimension_inputs', 'explicit_input_shapes', 'required_optional_outputs'):
+                'output_error_status', 'dimension_inputs', 'explicit_input_shapes', 'required_optional_outputs',
+                'nullable_callbacks'):
         if policy.get(key):
             record[key] = policy[key]
     if entry.get('fixed_dimensions'):

@@ -66,6 +66,26 @@ class RiccatiResult(NamedTuple):
     residual: float
 
 
+class GeneralizedSchurResult(NamedTuple):
+    """SciFort extension: factors, homogeneous eigenvalues and optional selected count."""
+    aa: np.ndarray
+    bb: np.ndarray
+    q: np.ndarray
+    z: np.ndarray
+    alpha: np.ndarray
+    beta: np.ndarray
+    sdim: object
+
+
+class OrderedFactors(NamedTuple):
+    """SciFort extension: independently owned reordered factors and selected count."""
+    aa: np.ndarray
+    bb: np.ndarray
+    q: np.ndarray
+    z: np.ndarray
+    sdim: int
+
+
 class MatrixSignResult(NamedTuple):
     """SciFort extension: matrix sign and native Newton diagnostics."""
     x: np.ndarray
@@ -603,6 +623,74 @@ class LinearAlgebra:
 
     def _matrix_analysis_group(self,a):
         return self._decompositions['matrix_analysis_complex' if np.iscomplexobj(a) else 'matrix_analysis_real']
+
+    @staticmethod
+    def _schur_selection(sort,default):
+        if callable(sort):return 'none',sort
+        return default if sort is None else sort,None
+
+    def schur(self,a,output=None,sort=None):
+        """Return real/complex Schur factors; custom selectors take one complex scalar."""
+        a=_numeric(a,'a',2)
+        if output is None:output='complex' if np.iscomplexobj(a) else 'real'
+        if output not in ('real','complex'):raise ValueError('output must be real or complex')
+        name='schur_complex' if np.iscomplexobj(a) else 'schur_real_complex' if output=='complex' else 'schur_real'
+        region,selector=self._schur_selection(sort,'none')
+        out=self._checked(self._decompositions[name].schur(a,sort=region,selector=selector))
+        return (out['t'],out['z'],out['sdim']) if sort is not None else (out['t'],out['z'])
+
+    def rsf2csf(self,t,z):
+        """Convert real Schur factors without recomputing the decomposition."""
+        arrays=self._equation_inputs(tr=self._real_matrix(t),zr=self._real_matrix(z))
+        out=self._checked(self._decompositions['schur_real'].rsf2csf(**arrays))
+        return out['tc'],out['zc']
+
+    def _qz_inputs(self,a,b,output):
+        arrays=self._equation_inputs(a=a,b=b)
+        if output not in ('real','complex'):raise ValueError('output must be real or complex')
+        pair=''.join('c' if np.iscomplexobj(arrays[k]) else 'r' for k in ('a','b'))
+        return arrays,'real' if pair=='rr' and output=='real' else pair
+
+    def qz(self,a,b,output='real',*,method='auto',return_info=False):
+        """Return generalized Schur factors; native method/diagnostics are SciFort extensions."""
+        arrays,category=self._qz_inputs(a,b,output)
+        group=self._decompositions['qz_'+category]
+        out=self._checked((group.real_qz if category=='real' else group.qz)(**arrays,method=method))
+        if return_info:
+            return GeneralizedSchurResult(out['aa'],out['bb'],out['q'],out['z'],out['alpha'],out['beta'],None)
+        return out['aa'],out['bb'],out['q'],out['z']
+
+    def ordqz(self,a,b,sort='lhp',output='real',*,method='auto',return_info=False):
+        """Return ordered generalized Schur factors; selectors take complex (alpha,beta)."""
+        arrays,category=self._qz_inputs(a,b,output)
+        region,selector=self._schur_selection(sort,'lhp')
+        out=self._checked(self._decompositions['ordqz_'+category].ordqz(
+            **arrays,sort=region,selector=selector,method=method))
+        if return_info:
+            return GeneralizedSchurResult(out['aa'],out['bb'],out['q'],out['z'],out['alpha'],out['beta'],out['sdim'])
+        return out['aa'],out['bb'],out['alpha'],out['beta'],out['q'],out['z']
+
+    def ordqz_factors(self,aa,bb,q,z,sort='lhp',*,return_info=False):
+        """SciFort extension: order copies of existing real/complex generalized Schur factors."""
+        arrays=self._equation_inputs(a_in=aa,b_in=bb,q_in=q,z_in=z)
+        category='complex' if any(np.iscomplexobj(a) for a in arrays.values()) else 'real'
+        group=self._decompositions['schur_factors_'+category]
+        region,selector=self._schur_selection(sort,'lhp')
+        out=self._checked(getattr(group,'reorder_'+category)(**arrays,sort=region,selector=selector))
+        if return_info:return OrderedFactors(out['aa'],out['bb'],out['q'],out['z'],out['sdim'])
+        return out['aa'],out['bb'],out['q'],out['z']
+
+    def real_qz_eigenvalues(self,aa,bb):
+        """SciFort extension: extract homogeneous values from real Schur pencil factors."""
+        arrays=self._equation_inputs(aa=self._real_matrix(aa),bb=self._real_matrix(bb))
+        out=self._checked(self._decompositions['qz_real'].real_qz_eigenvalues(**arrays))
+        return out['alpha'],out['beta']
+
+    def real_qz_check(self,a,b,aa,bb,q,z):
+        """SciFort extension: raise on invalid real generalized Schur reconstruction."""
+        arrays=self._equation_inputs(**{k:self._real_matrix(v) for k,v in
+                                      dict(a=a,b=b,aa=aa,bb=bb,q=q,z=z).items()})
+        self._checked(self._decompositions['qz_real'].real_qz_check(**arrays))
 
     def _matrix_trig(self,name,a):
         a=_numeric(a,'a',2)

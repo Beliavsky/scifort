@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_schur.f90",
+  "module": "scifort_linalg_schur",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_schur_real_complex",
+  "header_guard": "SCIFORT_GENERATED_SCHUR_REAL_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "rsf2csf": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+    "schur_selector": "Callback interface or selected by another reviewed Schur/QZ manifest."
+  },
+  "argument_docs": {
+    "n": "candidate square matrix order"
+  },
+  "subroutines": {
+    "schur": {
+      "symbol": "scifort_schur_real_complex_schur_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "t": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute and optionally order a native Schur decomposition.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square real input, order 0..40",
+        "t": "complex upper-triangular Schur factor",
+        "z": "complex unitary Schur basis",
+        "status": "success, invalid shape, or nonconvergence",
+        "sort": "'none', 'lhp', 'rhp', 'iuc', or 'ouc'",
+        "sdim": "number of reordered eigenvalues at the top left",
+        "selector": "optional custom complex eigenvalue predicate",
+        "selector_context": "borrowed caller context; may be null"
+      },
+      "character_inputs": {
+        "sort": {
+          "none": 0,
+          "lhp": 1,
+          "rhp": 2,
+          "iuc": 3,
+          "ouc": 4
+        }
+      },
+      "callbacks": {
+        "selector": {
+          "interface": "schur_selector",
+          "signature": "complex_to_logical",
+          "context": "selector_context",
+          "error_status": 9
+        }
+      },
+      "nullable_callbacks": [
+        "selector"
+      ],
+      "required_optional_outputs": [
+        "sdim"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/schur_real_complex_generated.f90",
+    "header": "include/scifort_generated_schur_real_complex.h",
+    "coverage": "bindings/cabi_config/schur_real_complex_coverage.json",
+    "shape_documentation": "docs/schur_real_complex_shapes.md"
+  },
+  "generic_specifics": {
+    "schur": "schur_real_input"
+  }
+}

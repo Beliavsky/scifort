@@ -1,3 +1,23 @@
+## 2026-12-11 - Schur and generalized Schur interfaces
+
+- Generate 18 real/complex Schur/QZ, ordered-QZ, factor-conversion/checking and
+  copied-factor reordering methods, including mixed real/complex matrix pairs.
+- Expose native homogeneous eigenvalues, backend controls, selected counts and
+  built-in/custom ordering without implementing numerical methods in Python.
+- Document constrained public/private arrays while preserving native algorithms.
+- Add focused reference, reconstruction, ownership, native/C, strict C/C++ and
+  original native-program checks in checked and optimized profiles.
+
+## 2026-12-11 - Generated complex predicate callbacks
+
+- Transport native logical predicates of one/two complex scalars through real
+  and imaginary doubles and explicit C integer decisions.
+- Preserve native optional absence with reviewed nullable predicates; Python
+  defaults them to None without substituting a callback.
+- Validate decisions and preserve outputs on callback failures, with original
+  Python exception identity, mixed signatures and independent reentry tests.
+- Reject malformed callback-signature types consistently with `ValueError`.
+
 ## 2026-12-11 - Matrix trigonometric and equation-solver interfaces
 
 - Generate 22 real/complex matrix trigonometric, Sylvester/Lyapunov and

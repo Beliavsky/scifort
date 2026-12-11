@@ -14,16 +14,20 @@ module scifort_linalg_real_qz
     public :: real_qz,real_qz_eigenvalues,real_qz_check
 contains
     subroutine real_qz(a,b,aa,bb,q,z,status,alpha,beta,method)
+        !! Compute native real generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
         implicit none
-        real(dp), intent(in) :: a(:,:) !! Finite first square matrix, order 0..40.
-        real(dp), intent(in) :: b(:,:) !! Finite second square matrix, possibly singular.
-        real(dp), intent(out) :: aa(:,:) !! Real quasi-upper-triangular first Schur factor.
-        real(dp), intent(out) :: bb(:,:) !! Real upper-triangular second factor, nonnegative diagonal.
-        real(dp), intent(out) :: q(:,:) !! Left real orthogonal Schur vectors.
-        real(dp), intent(out) :: z(:,:) !! Right real orthogonal Schur vectors.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); Finite first square matrix, order 0..40.
+        real(dp), intent(in) :: b(:,:) !! shape (n,n); Finite second square matrix, possibly singular.
+        real(dp), intent(out) :: aa(:,:) !! shape (n,n); Real quasi-upper-triangular first Schur factor.
+        real(dp), intent(out) :: bb(:,:) !! shape (n,n); Real upper-triangular second factor, nonnegative diagonal.
+        real(dp), intent(out) :: q(:,:) !! shape (n,n); Left real orthogonal Schur vectors.
+        real(dp), intent(out) :: z(:,:) !! shape (n,n); Right real orthogonal Schur vectors.
         integer, intent(out) :: status !! Existing linalg status code; zero means verified success.
-        complex(dp), intent(out), optional :: alpha(:) !! Homogeneous numerators, size n.
-        real(dp), intent(out), optional :: beta(:) !! Nonnegative homogeneous denominators, size n.
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); Homogeneous numerators, size n.
+        real(dp), intent(out), optional :: beta(:) !! shape (n); Nonnegative homogeneous denominators, size n.
         character(*), intent(in), optional :: method !! auto (default) or iterative; both real QZ.
         real(dp), allocatable :: h(:,:),t(:,:),left(:,:),right(:,:),r(:,:),ar(:),ai(:),be(:),work(:)
         real(dp) :: sa,sb
@@ -108,11 +112,15 @@ contains
     end subroutine real_qz
 
     subroutine real_qz_eigenvalues(aa,bb,alpha,beta,status)
+        !! Extract homogeneous eigenvalues from real generalized Schur factors.
+        !! @dimension n = size(aa,1)
+        !! @require n >= 0
+        !! n>=0; this helper has no native order-40 guard.
         implicit none
-        real(dp), intent(in) :: aa(:,:) !! Finite real quasi-triangular first Schur factor.
-        real(dp), intent(in) :: bb(:,:) !! Finite real triangular second factor.
-        complex(dp), intent(out) :: alpha(:) !! Homogeneous numerators in block order.
-        real(dp), intent(out) :: beta(:) !! Real homogeneous denominators in block order.
+        real(dp), intent(in) :: aa(:,:) !! shape (n,n); Finite real quasi-triangular first Schur factor.
+        real(dp), intent(in) :: bb(:,:) !! shape (n,n); Finite real triangular second factor.
+        complex(dp), intent(out) :: alpha(:) !! shape (n); Homogeneous numerators in block order.
+        real(dp), intent(out) :: beta(:) !! shape (n); Real homogeneous denominators in block order.
         integer, intent(out) :: status !! Zero success; four range/structure failure; five indeterminate.
         real(dp) :: sa,sb,a2(2,2),b2(2,2),s1,s2,wr1,wr2,wi
         integer :: i,n
@@ -154,13 +162,17 @@ contains
     end subroutine real_qz_eigenvalues
 
     subroutine real_qz_check(a,b,aa,bb,q,z,status)
+        !! Verify native real generalized Schur reconstruction and structure.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; this helper has no native order-40 guard.
         implicit none
-        real(dp), intent(in) :: a(:,:) !! Normalized first original matrix.
-        real(dp), intent(in) :: b(:,:) !! Normalized second original matrix.
-        real(dp), intent(in) :: aa(:,:) !! First candidate Schur factor in matching units.
-        real(dp), intent(in) :: bb(:,:) !! Second candidate Schur factor in matching units.
-        real(dp), intent(in) :: q(:,:) !! Candidate left orthogonal basis.
-        real(dp), intent(in) :: z(:,:) !! Candidate right orthogonal basis.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); Normalized first original matrix.
+        real(dp), intent(in) :: b(:,:) !! shape (n,n); Normalized second original matrix.
+        real(dp), intent(in) :: aa(:,:) !! shape (n,n); First candidate Schur factor in matching units.
+        real(dp), intent(in) :: bb(:,:) !! shape (n,n); Second candidate Schur factor in matching units.
+        real(dp), intent(in) :: q(:,:) !! shape (n,n); Candidate left orthogonal basis.
+        real(dp), intent(in) :: z(:,:) !! shape (n,n); Candidate right orthogonal basis.
         integer, intent(out) :: status !! Zero verified; four nonfinite or failed reconstruction.
         real(dp), allocatable :: identity(:,:),error(:,:)
         real(dp) :: tol

@@ -42,15 +42,19 @@ module scifort_linalg_ordqz
 contains
 
     subroutine ordqz_rr(a, b, aa, bb, q, z, status, alpha, beta, sort, sdim, selector, method)
-        real(dp), intent(in) :: a(:, :) !! first square matrix, order 0..40
-        real(dp), intent(in) :: b(:, :) !! second square matrix, same order
-        complex(dp), intent(out) :: aa(:, :) !! reordered upper-triangular factor of A
-        complex(dp), intent(out) :: bb(:, :) !! reordered upper-triangular factor of B
-        complex(dp), intent(out) :: q(:, :) !! left unitary Schur vectors
-        complex(dp), intent(out) :: z(:, :) !! right unitary Schur vectors
+        !! Compute and order native generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix, order 0..40
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix, same order
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); reordered upper-triangular factor of A
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); reordered upper-triangular factor of B
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary Schur vectors
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary Schur vectors
         integer, intent(out) :: status !! linalg_status_* completion code
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerators, size n
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominators, size n
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerators, size n
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominators, size n
         character(len=*), intent(in), optional :: sort !! lhp(default), rhp, iuc, ouc, none
         integer, intent(out), optional :: sdim !! number of selected eigenvalues
         procedure(ordqz_selector), optional :: selector !! custom selector of (alpha,beta)
@@ -61,15 +65,19 @@ contains
     end subroutine ordqz_rr
 
     subroutine ordqz_rc(a, b, aa, bb, q, z, status, alpha, beta, sort, sdim, selector, method)
-        real(dp), intent(in) :: a(:, :) !! first real square matrix, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second complex square matrix, same order
-        complex(dp), intent(out) :: aa(:, :) !! reordered upper-triangular factor of A
-        complex(dp), intent(out) :: bb(:, :) !! reordered upper-triangular factor of B
-        complex(dp), intent(out) :: q(:, :) !! left unitary Schur vectors
-        complex(dp), intent(out) :: z(:, :) !! right unitary Schur vectors
+        !! Compute and order native generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); first real square matrix, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second complex square matrix, same order
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); reordered upper-triangular factor of A
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); reordered upper-triangular factor of B
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary Schur vectors
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary Schur vectors
         integer, intent(out) :: status !! linalg_status_* completion code
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerators, size n
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominators, size n
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerators, size n
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominators, size n
         character(len=*), intent(in), optional :: sort !! lhp(default), rhp, iuc, ouc, none
         integer, intent(out), optional :: sdim !! number of selected eigenvalues
         procedure(ordqz_selector), optional :: selector !! custom selector of (alpha,beta)
@@ -80,15 +88,19 @@ contains
     end subroutine ordqz_rc
 
     subroutine ordqz_cr(a, b, aa, bb, q, z, status, alpha, beta, sort, sdim, selector, method)
-        complex(dp), intent(in) :: a(:, :) !! first complex square matrix, order 0..40
-        real(dp), intent(in) :: b(:, :) !! second real square matrix, same order
-        complex(dp), intent(out) :: aa(:, :) !! reordered upper-triangular factor of A
-        complex(dp), intent(out) :: bb(:, :) !! reordered upper-triangular factor of B
-        complex(dp), intent(out) :: q(:, :) !! left unitary Schur vectors
-        complex(dp), intent(out) :: z(:, :) !! right unitary Schur vectors
+        !! Compute and order native generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first complex square matrix, order 0..40
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); second real square matrix, same order
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); reordered upper-triangular factor of A
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); reordered upper-triangular factor of B
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary Schur vectors
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary Schur vectors
         integer, intent(out) :: status !! linalg_status_* completion code
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerators, size n
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominators, size n
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerators, size n
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominators, size n
         character(len=*), intent(in), optional :: sort !! lhp(default), rhp, iuc, ouc, none
         integer, intent(out), optional :: sdim !! number of selected eigenvalues
         procedure(ordqz_selector), optional :: selector !! custom selector of (alpha,beta)
@@ -99,15 +111,19 @@ contains
     end subroutine ordqz_cr
 
     subroutine ordqz_cc(a, b, aa, bb, q, z, status, alpha, beta, sort, sdim, selector, method)
-        complex(dp), intent(in) :: a(:, :) !! first complex square matrix, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second complex square matrix, same order
-        complex(dp), intent(out) :: aa(:, :) !! reordered upper-triangular factor of A
-        complex(dp), intent(out) :: bb(:, :) !! reordered upper-triangular factor of B
-        complex(dp), intent(out) :: q(:, :) !! left unitary Schur vectors
-        complex(dp), intent(out) :: z(:, :) !! right unitary Schur vectors
+        !! Compute and order native generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first complex square matrix, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second complex square matrix, same order
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); reordered upper-triangular factor of A
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); reordered upper-triangular factor of B
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary Schur vectors
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary Schur vectors
         integer, intent(out) :: status !! linalg_status_* completion code
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerators, size n
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominators, size n
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerators, size n
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominators, size n
         character(len=*), intent(in), optional :: sort !! lhp(default), rhp, iuc, ouc, none
         integer, intent(out), optional :: sdim !! number of selected eigenvalues
         procedure(ordqz_selector), optional :: selector !! custom selector of (alpha,beta)
@@ -117,15 +133,17 @@ contains
     end subroutine ordqz_cc
 
     subroutine ordqz_core(a, b, aa, bb, q, z, status, alpha, beta, sort, sdim, selector, method)
-        complex(dp), intent(in) :: a(:, :) !! square coefficient A
-        complex(dp), intent(in) :: b(:, :) !! square coefficient B
-        complex(dp), intent(out) :: aa(:, :) !! ordered triangular A factor
-        complex(dp), intent(out) :: bb(:, :) !! ordered triangular B factor
-        complex(dp), intent(out) :: q(:, :) !! left unitary matrix
-        complex(dp), intent(out) :: z(:, :) !! right unitary matrix
+        !! Compute generalized Schur factors and apply homogeneous eigenvalue ordering.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square coefficient A
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); square coefficient B
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); ordered triangular A factor
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); ordered triangular B factor
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary matrix
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary matrix
         integer, intent(out) :: status !! status of factorization and reordering
-        complex(dp), intent(out), optional :: alpha(:) !! ordered numerator diagonal
-        complex(dp), intent(out), optional :: beta(:) !! ordered denominator diagonal
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); ordered numerator diagonal
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); ordered denominator diagonal
         character(len=*), intent(in), optional :: sort !! selection region, default lhp
         integer, intent(out), optional :: sdim !! number of selected eigenvalues
         procedure(ordqz_selector), optional :: selector !! custom homogeneous selector
@@ -217,10 +235,12 @@ contains
     ! generalized eigenvector of the second block. Left unitary alignment
     ! then makes both transformed (2,1) entries zero.
     subroutine adjacent_swap(a, b, q, z, k, status)
-        complex(dp), intent(inout) :: a(:, :) !! normalized first triangular Schur factor
-        complex(dp), intent(inout) :: b(:, :) !! normalized second triangular Schur factor
-        complex(dp), intent(inout) :: q(:, :) !! accumulated left unitary matrix
-        complex(dp), intent(inout) :: z(:, :) !! accumulated right unitary matrix
+        !! Exchange adjacent triangular pencil blocks; 1<=k<n.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(inout) :: a(:, :) !! shape (n,n); normalized first triangular Schur factor
+        complex(dp), intent(inout) :: b(:, :) !! shape (n,n); normalized second triangular Schur factor
+        complex(dp), intent(inout) :: q(:, :) !! shape (n,n); accumulated left unitary matrix
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); accumulated right unitary matrix
         integer, intent(in) :: k !! first block index; exchange k and k+1
         integer, intent(out) :: status !! success or numerical failure
         complex(dp) :: x(2), y(2), ya(2), yb(2), r(2,2), l(2,2)
@@ -282,10 +302,12 @@ contains
     ! order >40 supplied by another implementation. On failure, inputs are
     ! unchanged. Reordering a full eigensystem never forms B**(-1)A.
     subroutine ordqz_factors(aa, bb, q, z, status, sort, sdim, selector)
-        complex(dp), intent(inout) :: aa(:, :) !! first complex triangular Schur factor
-        complex(dp), intent(inout) :: bb(:, :) !! second complex triangular Schur factor
-        complex(dp), intent(inout) :: q(:, :) !! left unitary Schur matrix
-        complex(dp), intent(inout) :: z(:, :) !! right unitary Schur matrix
+        !! Order complex triangular pencil factors without recomputing QZ.
+        !! n=size(aa,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(inout) :: aa(:, :) !! shape (n,n); first complex triangular Schur factor
+        complex(dp), intent(inout) :: bb(:, :) !! shape (n,n); second complex triangular Schur factor
+        complex(dp), intent(inout) :: q(:, :) !! shape (n,n); left unitary Schur matrix
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); right unitary Schur matrix
         integer, intent(out) :: status !! success or error; original data unchanged on error
         character(len=*), intent(in), optional :: sort !! lhp(default), rhp, iuc, ouc, none
         integer, intent(out), optional :: sdim !! number of selected eigenvalues
@@ -367,16 +389,20 @@ contains
 
 
     subroutine ordqz_real(a,b,aa,bb,q,z,status,alpha,beta,sort,sdim,selector,method)
+        !! Compute and order native generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
         implicit none
-        real(dp), intent(in) :: a(:,:) !! First finite real matrix, order 0..40.
-        real(dp), intent(in) :: b(:,:) !! Second finite real matrix, same order.
-        real(dp), intent(out) :: aa(:,:) !! Ordered real quasi-triangular first factor.
-        real(dp), intent(out) :: bb(:,:) !! Ordered real triangular second factor.
-        real(dp), intent(out) :: q(:,:) !! Left real orthogonal Schur vectors.
-        real(dp), intent(out) :: z(:,:) !! Right real orthogonal Schur vectors.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); First finite real matrix, order 0..40.
+        real(dp), intent(in) :: b(:,:) !! shape (n,n); Second finite real matrix, same order.
+        real(dp), intent(out) :: aa(:,:) !! shape (n,n); Ordered real quasi-triangular first factor.
+        real(dp), intent(out) :: bb(:,:) !! shape (n,n); Ordered real triangular second factor.
+        real(dp), intent(out) :: q(:,:) !! shape (n,n); Left real orthogonal Schur vectors.
+        real(dp), intent(out) :: z(:,:) !! shape (n,n); Right real orthogonal Schur vectors.
         integer, intent(out) :: status !! Existing linalg status code.
-        complex(dp), intent(out), optional :: alpha(:) !! Homogeneous numerators, size n.
-        real(dp), intent(out), optional :: beta(:) !! Nonnegative denominators, size n.
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); Homogeneous numerators, size n.
+        real(dp), intent(out), optional :: beta(:) !! shape (n); Nonnegative denominators, size n.
         character(*), intent(in), optional :: sort !! lhp default; rhp, iuc, ouc, none.
         integer, intent(out), optional :: sdim !! Selected eigenvalue count, including whole pairs.
         procedure(ordqz_selector), optional :: selector !! Selecting either conjugate selects both.
@@ -412,11 +438,13 @@ contains
     end subroutine ordqz_real
 
     subroutine ordqz_factors_real(aa,bb,q,z,status,sort,sdim,selector)
+        !! Order whole real Schur blocks using the attributed backend.
+        !! n=size(aa,1)>=0; all square matrix shapes must match.
         implicit none
-        real(dp), intent(inout) :: aa(:,:) !! Real quasi-triangular factor; unchanged on failure.
-        real(dp), intent(inout) :: bb(:,:) !! Real triangular factor; unchanged on failure.
-        real(dp), intent(inout) :: q(:,:) !! Real left orthogonal basis; unchanged on failure.
-        real(dp), intent(inout) :: z(:,:) !! Real right orthogonal basis; unchanged on failure.
+        real(dp), intent(inout) :: aa(:,:) !! shape (n,n); Real quasi-triangular factor; unchanged on failure.
+        real(dp), intent(inout) :: bb(:,:) !! shape (n,n); Real triangular factor; unchanged on failure.
+        real(dp), intent(inout) :: q(:,:) !! shape (n,n); Real left orthogonal basis; unchanged on failure.
+        real(dp), intent(inout) :: z(:,:) !! shape (n,n); Real right orthogonal basis; unchanged on failure.
         integer, intent(out) :: status !! Zero success; shape or numerical failure otherwise.
         character(*), intent(in), optional :: sort !! lhp default; rhp, iuc, ouc, none.
         integer, intent(out), optional :: sdim !! Number of selected eigenvalues in whole blocks.

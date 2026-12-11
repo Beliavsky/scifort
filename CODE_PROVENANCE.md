@@ -1,3 +1,27 @@
+## Schur and generalized Schur language interfaces
+
+The fifteen consuming manifests, generated adapters/headers, Python layout
+facade, copied-factor native integration bridge and agreement fixtures are
+original MIT code. They call existing native Schur/QZ and reordering APIs,
+including already attributed private LAPACK kernels. No third-party numerical
+source, coefficient, dependency or license text is imported. Existing native
+mathematical references and backend provenance remain authoritative.
+
+Native edits document purposes and constrained public/private array shapes.
+AST comparison preserves executable statements, imports, signatures and expanded
+declarations across four native modules. The new integration bridge only copies
+inputs before calling an existing INOUT API. All explicit-shape/C adapters and
+low-level Python methods are generated. See `docs/schur_qz_c_api.md` for result
+conventions, callback signatures, buffer contracts and validation scope.
+
+## Complex predicate callback transport
+
+The reusable predicate validator, C/Fortran/Python transport, opt-in nullable
+procedure forwarding and independent fixtures are original MIT code. They
+implement language transport without importing numerical algorithms or changing
+native mathematical behavior. Their compiled fixtures are independent of SciFort
+and do not establish another project's integration.
+
 ## Matrix trigonometric and equation-solver language interfaces
 
 The eight consuming manifests, generated adapters and headers, Python layout

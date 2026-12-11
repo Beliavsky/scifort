@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_ordqz.f90",
+  "module": "scifort_linalg_ordqz",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ordqz_rr",
+  "header_guard": "SCIFORT_GENERATED_ORDQZ_RR_H",
+  "functions": {},
+  "excluded": {
+    "ordqz_factors": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+    "ordqz_selector": "Callback interface or selected by another reviewed Schur/QZ manifest."
+  },
+  "argument_docs": {
+    "n": "candidate square matrix order"
+  },
+  "subroutines": {
+    "ordqz": {
+      "symbol": "scifort_ordqz_rr_ordqz_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "aa": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ],
+        "alpha": [
+          "n"
+        ],
+        "beta": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute and order native generalized Schur factors of a matrix pair.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "first square matrix, order 0..40",
+        "b": "second square matrix, same order",
+        "aa": "reordered upper-triangular factor of A",
+        "bb": "reordered upper-triangular factor of B",
+        "q": "left unitary Schur vectors",
+        "z": "right unitary Schur vectors",
+        "status": "linalg_status_* completion code",
+        "alpha": "homogeneous numerators, size n",
+        "beta": "homogeneous denominators, size n",
+        "sort": "lhp(default), rhp, iuc, ouc, none",
+        "sdim": "number of selected eigenvalues",
+        "selector": "custom selector of (alpha,beta)",
+        "method": "QZ method: auto, iterative, inverse",
+        "selector_context": "borrowed caller context; may be null"
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "iterative": 1,
+          "inverse": 2
+        },
+        "sort": {
+          "none": 0,
+          "lhp": 1,
+          "rhp": 2,
+          "iuc": 3,
+          "ouc": 4
+        }
+      },
+      "callbacks": {
+        "selector": {
+          "interface": "ordqz_selector",
+          "signature": "two_complex_to_logical",
+          "context": "selector_context",
+          "error_status": 9
+        }
+      },
+      "nullable_callbacks": [
+        "selector"
+      ],
+      "required_optional_outputs": [
+        "alpha",
+        "beta",
+        "sdim"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ordqz_rr_generated.f90",
+    "header": "include/scifort_generated_ordqz_rr.h",
+    "coverage": "bindings/cabi_config/ordqz_rr_coverage.json",
+    "shape_documentation": "docs/ordqz_rr_shapes.md"
+  },
+  "generic_specifics": {
+    "ordqz": "ordqz_rr"
+  }
+}

@@ -37,10 +37,14 @@ contains
     ! This costs O(n**2) per two-by-two block and does not rerun Schur QR.
     ! The real input T and Z are never modified.
     subroutine rsf2csf(tr, zr, tc, zc, status)
-        real(dp), intent(in) :: tr(:, :) !! real quasi-upper-triangular Schur form (n,n)
-        real(dp), intent(in) :: zr(:, :) !! real orthogonal Schur vectors (n,n)
-        complex(dp), intent(out) :: tc(:, :) !! complex upper-triangular Schur form (n,n)
-        complex(dp), intent(out) :: zc(:, :) !! complex unitary Schur vectors (n,n)
+        !! Convert real quasi-triangular Schur factors to complex triangular factors.
+        !! @dimension n = size(tr,1)
+        !! @require n >= 0
+        !! n>=0; this helper has no native order-40 guard.
+        real(dp), intent(in) :: tr(:, :) !! shape (n,n); real quasi-upper-triangular Schur form
+        real(dp), intent(in) :: zr(:, :) !! shape (n,n); real orthogonal Schur vectors
+        complex(dp), intent(out) :: tc(:, :) !! shape (n,n); complex upper-triangular Schur form
+        complex(dp), intent(out) :: zc(:, :) !! shape (n,n); complex unitary Schur vectors
         integer, intent(out) :: status !! success, invalid shape, or numerical failure
 
         real(dp) :: magnitude, local_tol, delta, discriminant, lower, upper
@@ -154,9 +158,13 @@ contains
 
 
     subroutine schur_real_input(a, t, z, status, sort, sdim, selector)
-        real(dp), intent(in) :: a(:, :) !! square real input, order 0..40
-        complex(dp), intent(out) :: t(:, :) !! complex upper-triangular Schur factor (n,n)
-        complex(dp), intent(out) :: z(:, :) !! complex unitary Schur basis (n,n)
+        !! Compute and optionally order a native Schur decomposition.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real input, order 0..40
+        complex(dp), intent(out) :: t(:, :) !! shape (n,n); complex upper-triangular Schur factor
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); complex unitary Schur basis
         integer, intent(out) :: status !! success, invalid shape, or nonconvergence
         character(len=*), intent(in), optional :: sort !! 'none', 'lhp', 'rhp', 'iuc', or 'ouc'
         integer, intent(out), optional :: sdim !! number of reordered eigenvalues at the top left
@@ -173,9 +181,13 @@ contains
     end subroutine schur_real_input
 
     subroutine schur_complex_input(a, t, z, status, sort, sdim, selector)
-        complex(dp), intent(in) :: a(:, :) !! square complex input, order 0..40
-        complex(dp), intent(out) :: t(:, :) !! complex upper-triangular Schur factor (n,n)
-        complex(dp), intent(out) :: z(:, :) !! complex unitary Schur basis (n,n)
+        !! Compute and optionally order a native Schur decomposition.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square complex input, order 0..40
+        complex(dp), intent(out) :: t(:, :) !! shape (n,n); complex upper-triangular Schur factor
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); complex unitary Schur basis
         integer, intent(out) :: status !! success, invalid shape, or nonconvergence
         character(len=*), intent(in), optional :: sort !! 'none', 'lhp', 'rhp', 'iuc', or 'ouc'
         integer, intent(out), optional :: sdim !! number of reordered eigenvalues at the top left
@@ -196,9 +208,13 @@ contains
     ! reorder conjugates to adjacent positions, and construct nested real
     ! invariant subspaces.  The final similarity is wholly real.
     subroutine schur_real_output(a, t, z, status, sort, sdim, selector)
-        real(dp), intent(in) :: a(:, :) !! square real matrix, order 0..40
-        real(dp), intent(out) :: t(:, :) !! real quasi-upper-triangular Schur form (n,n)
-        real(dp), intent(out) :: z(:, :) !! real orthogonal Schur vectors (n,n)
+        !! Compute and optionally order a native Schur decomposition.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real matrix, order 0..40
+        real(dp), intent(out) :: t(:, :) !! shape (n,n); real quasi-upper-triangular Schur form
+        real(dp), intent(out) :: z(:, :) !! shape (n,n); real orthogonal Schur vectors
         integer, intent(out) :: status !! success, invalid shape, or nonconvergence
         character(len=*), intent(in), optional :: sort !! 'none', 'lhp', 'rhp', 'iuc', 'ouc'
         integer, intent(out), optional :: sdim !! number of leading selected eigenvalues
@@ -279,9 +295,11 @@ contains
     ! Form a stable block partition: 1x1 for numerically real eigenvalues,
     ! 2x2 for conjugate pairs.  Complex Schur swaps preserve unitarity.
     subroutine pair_conjugate_eigenvalues(t, z, block_size, block_count, status)
-        complex(dp), intent(inout) :: t(:, :) !! normalized complex Schur factor
-        complex(dp), intent(inout) :: z(:, :) !! complex Schur vectors
-        integer, intent(out) :: block_size(:) !! sizes of successive real Schur blocks (1 or 2)
+        !! Pair conjugate eigenvalues into adjacent real Schur blocks; k=size(block_size)>=n.
+        !! n=size(t,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(inout) :: t(:, :) !! shape (n,n); normalized complex Schur factor
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); complex Schur vectors
+        integer, intent(out) :: block_size(:) !! shape (k); sizes of successive real Schur blocks (1 or 2)
         integer, intent(out) :: block_count !! number of blocks
         integer, intent(out) :: status !! success or nonconvergence
 
@@ -330,10 +348,12 @@ contains
     ! Sorting operates on whole real blocks: a predicate selecting one of
     ! a conjugate pair selects both eigenvalues (as in real-output SciPy).
     subroutine sort_real_schur_blocks(t, z, block_size, block_count, magnitude, &
+        !! Order whole real Schur blocks; k=size(block_size)>=block_count; block sizes sum to n.
+        !! n=size(t,1)>=0; all square matrix shapes must match.
         rule, selected, status, selector)
-        complex(dp), intent(inout) :: t(:, :) !! normalized complex Schur factor
-        complex(dp), intent(inout) :: z(:, :) !! complex Schur vectors
-        integer, intent(inout) :: block_size(:) !! contiguous 1x1 / 2x2 block sizes
+        complex(dp), intent(inout) :: t(:, :) !! shape (n,n); normalized complex Schur factor
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); complex Schur vectors
+        integer, intent(inout) :: block_size(:) !! shape (k); contiguous 1x1 / 2x2 block sizes
         integer, intent(in) :: block_count !! number of real blocks
         real(dp), intent(in) :: magnitude !! input normalization factor
         character(len=*), intent(in) :: rule !! supported selection rule
@@ -410,10 +430,12 @@ contains
     end subroutine sort_real_schur_blocks
 
     subroutine real_schur_basis(zc, block_size, block_count, q, status)
-        complex(dp), intent(in) :: zc(:, :) !! ordered complex Schur vectors
-        integer, intent(in) :: block_size(:) !! ordered real-block sizes
+        !! Construct a real Schur basis; k=size(block_size)>=block_count; block sizes sum to n.
+        !! n=size(zc,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(in) :: zc(:, :) !! shape (n,n); ordered complex Schur vectors
+        integer, intent(in) :: block_size(:) !! shape (k); ordered real-block sizes
         integer, intent(in) :: block_count !! number of blocks
-        real(dp), intent(out) :: q(:, :) !! constructed real orthogonal basis
+        real(dp), intent(out) :: q(:, :) !! shape (n,n); constructed real orthogonal basis
         integer, intent(out) :: status !! success or nonconvergence
 
         real(dp) :: trial(size(zc,1)), best(size(zc,1)), candidate(size(zc,1))
@@ -480,9 +502,11 @@ contains
     end function valid_shape
 
     subroutine schur_core(a, t, z, status, sort, sdim, selector)
-        complex(dp), intent(in) :: a(:, :) !! finite square input matrix
-        complex(dp), intent(out) :: t(:, :) !! complex upper-triangular Schur factor
-        complex(dp), intent(out) :: z(:, :) !! unitary Schur basis
+        !! Compute and order a scaled complex Schur decomposition.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); finite square input matrix
+        complex(dp), intent(out) :: t(:, :) !! shape (n,n); complex upper-triangular Schur factor
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); unitary Schur basis
         integer, intent(out) :: status !! success, invalid selection, or nonconvergence
         character(len=*), intent(in), optional :: sort !! supported sorting rule
         integer, intent(out), optional :: sdim !! selected dimension
@@ -608,8 +632,10 @@ contains
     ! Adjacent Schur swap from a unitary eigenvector of the lower eigenvalue.
     ! Unlike a permutation similarity, this preserves upper-triangular form.
     subroutine swap_adjacent_schur(t, z, p, status)
-        complex(dp), intent(inout) :: t(:, :) !! scaled upper-triangular Schur factor
-        complex(dp), intent(inout) :: z(:, :) !! unitary Schur vectors
+        !! Swap adjacent Schur eigenvalues; 1<=p<n.
+        !! n=size(t,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(inout) :: t(:, :) !! shape (n,n); scaled upper-triangular Schur factor
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); unitary Schur vectors
         integer, intent(in) :: p !! swap positions p and p+1
         integer, intent(out) :: status !! success or nonconvergence
 

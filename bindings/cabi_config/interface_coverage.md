@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4149 |
+| exports | 4161 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2864 |
+| array_adapters | 2873 |
 | elementwise | 1192 |
-| python | 4056 |
+| python | 4065 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2892,6 +2892,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_matrix_functions | signm |  |  | scifort_matrix_functions_complex_signm_f64 |  | matrix_analysis_complex.signm |
 | scifort_linalg_matrix_functions | sqrtm |  |  | scifort_matrix_functions_complex_sqrtm_f64 |  | matrix_analysis_complex.sqrtm |
 | scifort_linalg_matrix_functions | sqrtm_real |  |  | scifort_matrix_functions_real_sqrtm_real_f64 |  | matrix_analysis_real.sqrtm_real |
+| scifort_linalg_ordqz | ordqz |  |  | scifort_ordqz_real_ordqz_f64 |  | ordqz_real.ordqz |
+| scifort_linalg_ordqz | ordqz_factors |  |  |  |  |  |
+| scifort_linalg_ordqz | ordqz_selector |  |  |  |  |  |
 | scifort_linalg_pinvh | pinvh |  |  | scifort_pinvh_complex_batch_f64 |  | matrix_methods_complex_batch.pinvh |
 | scifort_linalg_polar | polar |  |  | scifort_polar_complex_f64 |  | matrix_methods_complex.polar |
 | scifort_linalg_polar | polar_max_max_dimension |  |  | scifort_polar_max_max_dimension_i32 |  | matrix_limits.polar_max_max_dimension |
@@ -2901,9 +2904,16 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_qr | qr_factor |  |  | scifort_complex_qr_factor_f64 |  | qr_complex.qr_factor |
 | scifort_linalg_qr | qr_solve |  |  | scifort_complex_qr_solve_matrix_f64 |  | qr_complex_matrix.qr_solve |
 | scifort_linalg_qr | qr_unpack |  |  | scifort_complex_qr_unpack_f64 |  | qr_complex.qr_unpack |
+| scifort_linalg_qz | qz |  |  | scifort_qz_cc_qz_f64 |  | qz_cc.qz |
+| scifort_linalg_real_qz | real_qz |  |  | scifort_qz_real_real_qz_f64 |  | qz_real.real_qz |
+| scifort_linalg_real_qz | real_qz_check |  |  | scifort_qz_real_real_qz_check_f64 |  | qz_real.real_qz_check |
+| scifort_linalg_real_qz | real_qz_eigenvalues |  |  | scifort_qz_real_real_qz_eigenvalues_f64 |  | qz_real.real_qz_eigenvalues |
 | scifort_linalg_riccati | riccati_max_states |  |  | scifort_riccati_max_states_i32 |  | matrix_limits.riccati_max_states |
 | scifort_linalg_riccati | solve_continuous_are |  |  | scifort_riccati_complex_solve_continuous_are_f64 |  | matrix_solvers_complex.solve_continuous_are |
 | scifort_linalg_riccati | solve_discrete_are |  |  | scifort_riccati_complex_solve_discrete_are_f64 |  | matrix_solvers_complex.solve_discrete_are |
+| scifort_linalg_schur | rsf2csf |  |  | scifort_schur_real_rsf2csf_f64 |  | schur_real.rsf2csf |
+| scifort_linalg_schur | schur |  |  | scifort_schur_complex_schur_f64 |  | schur_complex.schur |
+| scifort_linalg_schur | schur_selector |  |  |  |  |  |
 | scifort_linalg_svd | cond2 |  |  | scifort_complex_cond2_f64 |  | svd_complex.cond2 |
 | scifort_linalg_svd | diagsvd |  |  | scifort_diagsvd_f64 |  | svd_real.diagsvd |
 | scifort_linalg_svd | matrix_rank |  |  | scifort_complex_matrix_rank_f64 |  | svd_complex.matrix_rank |
@@ -3842,6 +3852,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sampling_nd_bridge | sample_yulesimon_nd |  |  | scifort_yulesimon_rvs_nd_f64 |  | sampling_nd.yulesimon_nd |
 | scifort_sampling_nd_bridge | sample_zipf_nd |  |  | scifort_zipf_rvs_nd_f64 |  | sampling_nd.zipf_nd |
 | scifort_sampling_nd_bridge | sample_zipfian_nd |  |  | scifort_zipfian_rvs_nd_f64 |  | sampling_nd.zipfian_nd |
+| scifort_schur_qz_bridge | reorder_complex |  |  | scifort_schur_factors_complex_reorder_complex_f64 |  | schur_factors_complex.reorder_complex |
+| scifort_schur_qz_bridge | reorder_real |  |  | scifort_schur_factors_real_reorder_real_f64 |  | schur_factors_real.reorder_real |
 | scifort_score_batch_bridge | gausshyper_logpdf_derivatives |  |  | scifort_gausshyper_logpdf_derivatives_batch_f64 |  | score_batch.gausshyper_logpdf_derivatives |
 | scifort_score_batch_bridge | genhyperbolic_logpdf_derivatives |  |  | scifort_genhyperbolic_logpdf_derivatives_batch_f64 |  | score_batch.genhyperbolic_logpdf_derivatives |
 | scifort_score_batch_bridge | geninvgauss_logpdf_derivatives |  |  | scifort_geninvgauss_logpdf_derivatives_batch_f64 |  | score_batch.geninvgauss_logpdf_derivatives |

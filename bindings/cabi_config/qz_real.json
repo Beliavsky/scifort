@@ -1,0 +1,173 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_real_qz.f90",
+  "module": "scifort_linalg_real_qz",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qz_real",
+  "header_guard": "SCIFORT_GENERATED_QZ_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "candidate square matrix order"
+  },
+  "subroutines": {
+    "real_qz": {
+      "symbol": "scifort_qz_real_real_qz_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "aa": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ],
+        "alpha": [
+          "n"
+        ],
+        "beta": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute native real generalized Schur factors of a matrix pair.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "Finite first square matrix, order 0..40.",
+        "b": "Finite second square matrix, possibly singular.",
+        "aa": "Real quasi-upper-triangular first Schur factor.",
+        "bb": "Real upper-triangular second factor, nonnegative diagonal.",
+        "q": "Left real orthogonal Schur vectors.",
+        "z": "Right real orthogonal Schur vectors.",
+        "status": "Existing linalg status code; zero means verified success.",
+        "alpha": "Homogeneous numerators, size n.",
+        "beta": "Nonnegative homogeneous denominators, size n.",
+        "method": "auto (default) or iterative; both real QZ."
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "iterative": 1
+        }
+      },
+      "required_optional_outputs": [
+        "alpha",
+        "beta"
+      ]
+    },
+    "real_qz_eigenvalues": {
+      "symbol": "scifort_qz_real_real_qz_eigenvalues_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "aa": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "alpha": [
+          "n"
+        ],
+        "beta": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Extract homogeneous eigenvalues from real generalized Schur factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "aa": "Finite real quasi-triangular first Schur factor.",
+        "bb": "Finite real triangular second factor.",
+        "alpha": "Homogeneous numerators in block order.",
+        "beta": "Real homogeneous denominators in block order.",
+        "status": "Zero success; four range/structure failure; five indeterminate."
+      }
+    },
+    "real_qz_check": {
+      "symbol": "scifort_qz_real_real_qz_check_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "aa": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Verify native real generalized Schur reconstruction and structure.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "Normalized first original matrix.",
+        "b": "Normalized second original matrix.",
+        "aa": "First candidate Schur factor in matching units.",
+        "bb": "Second candidate Schur factor in matching units.",
+        "q": "Candidate left orthogonal basis.",
+        "z": "Candidate right orthogonal basis.",
+        "status": "Zero verified; four nonfinite or failed reconstruction."
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qz_real_generated.f90",
+    "header": "include/scifort_generated_qz_real.h",
+    "coverage": "bindings/cabi_config/qz_real_coverage.json",
+    "shape_documentation": "docs/qz_real_shapes.md"
+  }
+}

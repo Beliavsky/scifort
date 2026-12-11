@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2864,
+    "array_adapters": 2873,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4149,
-    "python": 4056,
+    "exports": 4161,
+    "python": 4065,
     "scalar": 1192
   },
   "procedures": [
@@ -20268,6 +20268,26 @@
       "python": "matrix_analysis_real.sqrtm_real"
     },
     {
+      "array_adapter": "scifort_ordqz_real_ordqz_f64",
+      "module": "scifort_linalg_ordqz",
+      "procedure": "ordqz",
+      "python": "ordqz_real.ordqz"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+      "module": "scifort_linalg_ordqz",
+      "procedure": "ordqz_factors",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+      "module": "scifort_linalg_ordqz",
+      "procedure": "ordqz_selector",
+      "scalar_generated": false
+    },
+    {
       "array_adapter": "scifort_pinvh_complex_batch_f64",
       "module": "scifort_linalg_pinvh",
       "procedure": "pinvh",
@@ -20324,6 +20344,30 @@
       "python": "qr_complex.qr_unpack"
     },
     {
+      "array_adapter": "scifort_qz_cc_qz_f64",
+      "module": "scifort_linalg_qz",
+      "procedure": "qz",
+      "python": "qz_cc.qz"
+    },
+    {
+      "array_adapter": "scifort_qz_real_real_qz_f64",
+      "module": "scifort_linalg_real_qz",
+      "procedure": "real_qz",
+      "python": "qz_real.real_qz"
+    },
+    {
+      "array_adapter": "scifort_qz_real_real_qz_check_f64",
+      "module": "scifort_linalg_real_qz",
+      "procedure": "real_qz_check",
+      "python": "qz_real.real_qz_check"
+    },
+    {
+      "array_adapter": "scifort_qz_real_real_qz_eigenvalues_f64",
+      "module": "scifort_linalg_real_qz",
+      "procedure": "real_qz_eigenvalues",
+      "python": "qz_real.real_qz_eigenvalues"
+    },
+    {
       "array_adapter": "scifort_riccati_max_states_i32",
       "module": "scifort_linalg_riccati",
       "native_constant": true,
@@ -20341,6 +20385,25 @@
       "module": "scifort_linalg_riccati",
       "procedure": "solve_discrete_are",
       "python": "matrix_solvers_complex.solve_discrete_are"
+    },
+    {
+      "array_adapter": "scifort_schur_real_rsf2csf_f64",
+      "module": "scifort_linalg_schur",
+      "procedure": "rsf2csf",
+      "python": "schur_real.rsf2csf"
+    },
+    {
+      "array_adapter": "scifort_schur_complex_schur_f64",
+      "module": "scifort_linalg_schur",
+      "procedure": "schur",
+      "python": "schur_complex.schur"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+      "module": "scifort_linalg_schur",
+      "procedure": "schur_selector",
+      "scalar_generated": false
     },
     {
       "array_adapter": "scifort_complex_cond2_f64",
@@ -27070,6 +27133,18 @@
       "module": "scifort_sampling_nd_bridge",
       "procedure": "sample_zipfian_nd",
       "python": "sampling_nd.zipfian_nd"
+    },
+    {
+      "array_adapter": "scifort_schur_factors_complex_reorder_complex_f64",
+      "module": "scifort_schur_qz_bridge",
+      "procedure": "reorder_complex",
+      "python": "schur_factors_complex.reorder_complex"
+    },
+    {
+      "array_adapter": "scifort_schur_factors_real_reorder_real_f64",
+      "module": "scifort_schur_qz_bridge",
+      "procedure": "reorder_real",
+      "python": "schur_factors_real.reorder_real"
     },
     {
       "array_adapter": "scifort_gausshyper_logpdf_derivatives_batch_f64",

@@ -1,0 +1,109 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "aa",
+        "bb",
+        "q",
+        "z",
+        "status",
+        "alpha",
+        "beta",
+        "method"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "inverse": 2,
+          "iterative": 1
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "aa": "interleaved_f64",
+        "alpha": "interleaved_f64",
+        "b": "interleaved_f64",
+        "bb": "interleaved_f64",
+        "beta": "interleaved_f64",
+        "q": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qz_cc",
+      "optional_promoted_to_required": [
+        "alpha",
+        "beta",
+        "method"
+      ],
+      "procedure": "qz",
+      "required_optional_outputs": [
+        "alpha",
+        "beta"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "aa": [
+          "n",
+          "n"
+        ],
+        "alpha": [
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "beta": [
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qz_cc_qz_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_qz.f90",
+  "source_sha256": "9ba75f34218b6b6aac9a801ca142f7321b3815bd33dba1f140965f92aafd80a2"
+}

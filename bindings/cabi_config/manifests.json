@@ -322,5 +322,20 @@
   "matrix_equations_complex.json",
   "riccati_complex.json",
   "matrix_equation_limits.json",
-  "riccati_limits.json"
+  "riccati_limits.json",
+  "schur_real.json",
+  "schur_real_complex.json",
+  "schur_complex.json",
+  "qz_rr.json",
+  "qz_rc.json",
+  "qz_cr.json",
+  "qz_cc.json",
+  "ordqz_rr.json",
+  "ordqz_rc.json",
+  "ordqz_cr.json",
+  "ordqz_cc.json",
+  "qz_real.json",
+  "ordqz_real.json",
+  "schur_factors_real.json",
+  "schur_factors_complex.json"
 ]

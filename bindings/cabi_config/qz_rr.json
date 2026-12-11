@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_qz.f90",
+  "module": "scifort_linalg_qz",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qz_rr",
+  "header_guard": "SCIFORT_GENERATED_QZ_RR_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "candidate square matrix order"
+  },
+  "subroutines": {
+    "qz": {
+      "symbol": "scifort_qz_rr_qz_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "aa": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ],
+        "alpha": [
+          "n"
+        ],
+        "beta": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute native complex generalized Schur factors of a matrix pair.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "first real square coefficient matrix, order 0..40",
+        "b": "second real square coefficient matrix, may be singular",
+        "aa": "complex upper triangular factor of A",
+        "bb": "complex upper triangular factor of B",
+        "q": "left unitary Schur basis",
+        "z": "right unitary Schur basis",
+        "status": "linalg_status_* outcome",
+        "alpha": "generalized numerator eigenvalues",
+        "beta": "generalized denominator values",
+        "method": "auto, iterative, inverse"
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "iterative": 1,
+          "inverse": 2
+        }
+      },
+      "required_optional_outputs": [
+        "alpha",
+        "beta"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qz_rr_generated.f90",
+    "header": "include/scifort_generated_qz_rr.h",
+    "coverage": "bindings/cabi_config/qz_rr_coverage.json",
+    "shape_documentation": "docs/qz_rr_shapes.md"
+  },
+  "generic_specifics": {
+    "qz": "qz_rr"
+  }
+}

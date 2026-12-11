@@ -87,7 +87,11 @@ class Scifort(API):
                     'matrix_methods_real_batch','matrix_methods_complex_batch',
                     'matrix_analysis_real','matrix_analysis_complex',
                     'matrix_trig_real','matrix_trig_complex',
-                    'matrix_solvers_real','matrix_solvers_complex')})
+                    'matrix_solvers_real','matrix_solvers_complex',
+                    'schur_real','schur_real_complex','schur_complex',
+                    'qz_rr','qz_rc','qz_cr','qz_cc','qz_real',
+                    'ordqz_rr','ordqz_rc','ordqz_cr','ordqz_cc','ordqz_real',
+                    'schur_factors_real','schur_factors_complex')})
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

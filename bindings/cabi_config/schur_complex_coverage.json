@@ -1,0 +1,105 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "rsf2csf",
+      "reason": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "a",
+        "t",
+        "z",
+        "status",
+        "sort",
+        "sdim",
+        "selector",
+        "selector_context"
+      ],
+      "callbacks": {
+        "selector": {
+          "context": "selector_context",
+          "error_status": 9,
+          "interface": "schur_selector",
+          "signature": "complex_to_logical"
+        }
+      },
+      "character_inputs": {
+        "sort": {
+          "iuc": 3,
+          "lhp": 1,
+          "none": 0,
+          "ouc": 4,
+          "rhp": 2
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "t": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "schur_complex_input",
+      "nullable_callbacks": [
+        "selector"
+      ],
+      "optional_promoted_to_required": [
+        "sort",
+        "sdim"
+      ],
+      "procedure": "schur",
+      "required_optional_outputs": [
+        "sdim"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "t": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_schur_complex_schur_f64"
+      ]
+    },
+    {
+      "procedure": "schur_selector",
+      "reason": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_schur.f90",
+  "source_sha256": "f39934d8413195bc69026e642844512fc4e4933b22f02138e7deed5be5ff4f0c"
+}

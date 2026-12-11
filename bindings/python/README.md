@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [Schur/QZ interfaces](../../docs/schur_qz_c_api.md) provide real/complex
+decompositions, homogeneous eigenvalues, built-in/custom ordering and independent
+copies for reordering existing factors. Predicate callbacks preserve native
+optional absence and transport portable complex components and C integer decisions.
+
 The [matrix trigonometric and equation-solver interfaces](../../docs/matrix_solvers_c_api.md)
 add sine/cosine/tangent and hyperbolic matrix functions, Sylvester/Lyapunov solves,
 and generalized algebraic Riccati solves with native options and diagnostics.

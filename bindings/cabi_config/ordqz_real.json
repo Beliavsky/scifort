@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_ordqz.f90",
+  "module": "scifort_linalg_ordqz",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ordqz_real",
+  "header_guard": "SCIFORT_GENERATED_ORDQZ_REAL_H",
+  "functions": {},
+  "excluded": {
+    "ordqz_factors": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+    "ordqz_selector": "Callback interface or selected by another reviewed Schur/QZ manifest."
+  },
+  "argument_docs": {
+    "n": "candidate square matrix order"
+  },
+  "subroutines": {
+    "ordqz": {
+      "symbol": "scifort_ordqz_real_ordqz_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "aa": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ],
+        "alpha": [
+          "n"
+        ],
+        "beta": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute and order native generalized Schur factors of a matrix pair.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "First finite real matrix, order 0..40.",
+        "b": "Second finite real matrix, same order.",
+        "aa": "Ordered real quasi-triangular first factor.",
+        "bb": "Ordered real triangular second factor.",
+        "q": "Left real orthogonal Schur vectors.",
+        "z": "Right real orthogonal Schur vectors.",
+        "status": "Existing linalg status code.",
+        "alpha": "Homogeneous numerators, size n.",
+        "beta": "Nonnegative denominators, size n.",
+        "sort": "lhp default; rhp, iuc, ouc, none.",
+        "sdim": "Selected eigenvalue count, including whole pairs.",
+        "selector": "Selecting either conjugate selects both.",
+        "method": "auto or iterative for the real backend.",
+        "selector_context": "borrowed caller context; may be null"
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "iterative": 1
+        },
+        "sort": {
+          "none": 0,
+          "lhp": 1,
+          "rhp": 2,
+          "iuc": 3,
+          "ouc": 4
+        }
+      },
+      "callbacks": {
+        "selector": {
+          "interface": "ordqz_selector",
+          "signature": "two_complex_to_logical",
+          "context": "selector_context",
+          "error_status": 9
+        }
+      },
+      "nullable_callbacks": [
+        "selector"
+      ],
+      "required_optional_outputs": [
+        "alpha",
+        "beta",
+        "sdim"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ordqz_real_generated.f90",
+    "header": "include/scifort_generated_ordqz_real.h",
+    "coverage": "bindings/cabi_config/ordqz_real_coverage.json",
+    "shape_documentation": "docs/ordqz_real_shapes.md"
+  },
+  "generic_specifics": {
+    "ordqz": "ordqz_real"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_schur.f90",
+  "module": "scifort_linalg_schur",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_schur_real",
+  "header_guard": "SCIFORT_GENERATED_SCHUR_REAL_H",
+  "functions": {},
+  "excluded": {
+    "schur_selector": "Callback interface or selected by another reviewed Schur/QZ manifest."
+  },
+  "argument_docs": {
+    "n": "candidate square matrix order"
+  },
+  "subroutines": {
+    "schur": {
+      "symbol": "scifort_schur_real_schur_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "t": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute and optionally order a native Schur decomposition.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square real matrix, order 0..40",
+        "t": "real quasi-upper-triangular Schur form",
+        "z": "real orthogonal Schur vectors",
+        "status": "success, invalid shape, or nonconvergence",
+        "sort": "'none', 'lhp', 'rhp', 'iuc', 'ouc'",
+        "sdim": "number of leading selected eigenvalues",
+        "selector": "complex-eigenvalue predicate; pairs stay together",
+        "selector_context": "borrowed caller context; may be null"
+      },
+      "character_inputs": {
+        "sort": {
+          "none": 0,
+          "lhp": 1,
+          "rhp": 2,
+          "iuc": 3,
+          "ouc": 4
+        }
+      },
+      "callbacks": {
+        "selector": {
+          "interface": "schur_selector",
+          "signature": "complex_to_logical",
+          "context": "selector_context",
+          "error_status": 9
+        }
+      },
+      "nullable_callbacks": [
+        "selector"
+      ],
+      "required_optional_outputs": [
+        "sdim"
+      ]
+    },
+    "rsf2csf": {
+      "symbol": "scifort_schur_real_rsf2csf_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "tr": [
+          "n",
+          "n"
+        ],
+        "zr": [
+          "n",
+          "n"
+        ],
+        "tc": [
+          "n",
+          "n"
+        ],
+        "zc": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Convert real quasi-triangular Schur factors to complex triangular factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "tr": "real quasi-upper-triangular Schur form",
+        "zr": "real orthogonal Schur vectors",
+        "tc": "complex upper-triangular Schur form",
+        "zc": "complex unitary Schur vectors",
+        "status": "success, invalid shape, or numerical failure"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/schur_real_generated.f90",
+    "header": "include/scifort_generated_schur_real.h",
+    "coverage": "bindings/cabi_config/schur_real_coverage.json",
+    "shape_documentation": "docs/schur_real_shapes.md"
+  },
+  "generic_specifics": {
+    "schur": "schur_real_output"
+  }
+}

@@ -1,5 +1,57 @@
 # C ABI generator prototype
 
+## Complex predicate callbacks
+
+The reviewed signatures `complex_to_logical` and `two_complex_to_logical`
+transport non-pure native functions of one or two complex scalars returning
+default logical. Native interfaces may use `logical function f(...)` or an
+explicit logical `result(...)`. Complex inputs must use the configured kind.
+Other result kinds, array inputs, pointer attributes and pure interfaces are
+rejected. No compiler complex or logical representation crosses C.
+
+```json
+"callbacks": {
+  "select": {
+    "interface": "eigenvalue_selector",
+    "signature": "complex_to_logical",
+    "context": "select_context",
+    "error_status": 17
+  }
+},
+"nullable_callbacks": ["select"]
+```
+
+The C callbacks return `int` and receive `(double real, double imag, void *context)`
+or two real/imaginary pairs followed by context. Return exactly 0 for false or 1
+for true. Other values produce the positive configured call status, preserve all
+outputs and suppress subsequent callbacks in that call. Calls are synchronous;
+contexts may be null and may be mutated by these non-pure callbacks. The callback
+and context must remain valid until return. Never unwind a foreign exception
+through Fortran.
+
+Python receives Python complex scalars and must return bool or NumPy bool_.
+Invalid result types raise TypeError. Callback exceptions, including BaseException,
+are deferred and re-raised with original identity before publishing caller
+outputs. The independent fixtures cover mixed real/predicate callbacks, nested
+calls and concurrent calls; consuming native algorithms still require their own
+reentry review.
+
+The opt-in `nullable_callbacks` list currently supports these reviewed predicates
+only. Every selected dummy must be native OPTIONAL. Its C null function pointer
+or Python None means actual native absence, preserving PRESENT/default behavior.
+Generated Python methods default it to None. The adapter uses a per-call native
+procedure pointer, without saved or global state. Other callbacks retain their
+existing required C/Python behavior, even when their native dummy is optional.
+The independent tests exercise both absence and supplied callbacks in checked
+and optimized C11/C++11/Python builds.
+
+The subsequent 241-test regression run passed 240 tests and found one malformed
+callback-signature rejection raising TypeError instead of ValueError. The fix,
+additional malformed-signature cases and final predicate result declarations
+passed five affected callback test methods, including checked/optimized compiled
+clients. The full run is not recorded as an all-pass final-state checkpoint;
+repeat the complete suite before merging/releasing a final generator version.
+
 ## Public scalar constants
 
 The optional `constants` object selects public, locally declared scalar
@@ -57,7 +109,7 @@ The independent `test_logical_outputs.py` fixtures cover nonstandard mappings,
 required/promoted/optional outputs, native failure metadata, empty arrays,
 invalid flags/extents, strict C11/C++11 clients, Python booleans, callback exception
 identity and concurrent calls in checked/optimized builds.
-The complete generator suite passed 239 tests on December 11, 2026, using
+The earlier complete generator suite passed 239 tests on December 11, 2026, using
 GNU Fortran/GCC/G++ 17.0.0 20261129 (experimental) on Windows with Python 3.13.3
 and fparser 0.2.5. This does not establish another project's compiled integration.
 

@@ -32,15 +32,19 @@ module scifort_linalg_qz
 contains
 
     subroutine qz_rr(a, b, aa, bb, q, z, status, alpha, beta, method)
-        real(dp), intent(in) :: a(:, :) !! first real square coefficient matrix, order 0..40
-        real(dp), intent(in) :: b(:, :) !! second real square coefficient matrix, may be singular
-        complex(dp), intent(out) :: aa(:, :) !! complex upper triangular factor of A
-        complex(dp), intent(out) :: bb(:, :) !! complex upper triangular factor of B
-        complex(dp), intent(out) :: q(:, :) !! left unitary Schur basis
-        complex(dp), intent(out) :: z(:, :) !! right unitary Schur basis
+        !! Compute native complex generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); first real square coefficient matrix, order 0..40
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); second real square coefficient matrix, may be singular
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); complex upper triangular factor of A
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); complex upper triangular factor of B
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary Schur basis
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary Schur basis
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: alpha(:) !! generalized numerator eigenvalues
-        complex(dp), intent(out), optional :: beta(:) !! generalized denominator values
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); generalized numerator eigenvalues
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); generalized denominator values
 
         character(len=*), intent(in), optional :: method !! auto, iterative, inverse
 
@@ -48,15 +52,19 @@ contains
     end subroutine qz_rr
 
     subroutine qz_rc(a, b, aa, bb, q, z, status, alpha, beta, method)
-        real(dp), intent(in) :: a(:, :) !! first real square coefficient matrix, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second complex square matrix, may be singular
-        complex(dp), intent(out) :: aa(:, :) !! complex upper triangular factor of A
-        complex(dp), intent(out) :: bb(:, :) !! complex upper triangular factor of B
-        complex(dp), intent(out) :: q(:, :) !! left unitary Schur basis
-        complex(dp), intent(out) :: z(:, :) !! right unitary Schur basis
+        !! Compute native complex generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); first real square coefficient matrix, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second complex square matrix, may be singular
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); complex upper triangular factor of A
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); complex upper triangular factor of B
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary Schur basis
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary Schur basis
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: alpha(:) !! generalized numerator eigenvalues
-        complex(dp), intent(out), optional :: beta(:) !! generalized denominator values
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); generalized numerator eigenvalues
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); generalized denominator values
 
         character(len=*), intent(in), optional :: method !! auto, iterative, inverse
 
@@ -64,15 +72,19 @@ contains
     end subroutine qz_rc
 
     subroutine qz_cr(a, b, aa, bb, q, z, status, alpha, beta, method)
-        complex(dp), intent(in) :: a(:, :) !! first complex square coefficient matrix, order 0..40
-        real(dp), intent(in) :: b(:, :) !! second real square matrix, may be singular
-        complex(dp), intent(out) :: aa(:, :) !! complex upper triangular factor of A
-        complex(dp), intent(out) :: bb(:, :) !! complex upper triangular factor of B
-        complex(dp), intent(out) :: q(:, :) !! left unitary Schur basis
-        complex(dp), intent(out) :: z(:, :) !! right unitary Schur basis
+        !! Compute native complex generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first complex square coefficient matrix, order 0..40
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); second real square matrix, may be singular
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); complex upper triangular factor of A
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); complex upper triangular factor of B
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary Schur basis
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary Schur basis
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: alpha(:) !! generalized numerator eigenvalues
-        complex(dp), intent(out), optional :: beta(:) !! generalized denominator values
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); generalized numerator eigenvalues
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); generalized denominator values
 
         character(len=*), intent(in), optional :: method !! auto, iterative, inverse
 
@@ -80,15 +92,19 @@ contains
     end subroutine qz_cr
 
     subroutine qz_cc(a, b, aa, bb, q, z, status, alpha, beta, method)
-        complex(dp), intent(in) :: a(:, :) !! first complex square coefficient matrix, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second complex square coefficient matrix, may be singular
-        complex(dp), intent(out) :: aa(:, :) !! complex upper triangular factor of A
-        complex(dp), intent(out) :: bb(:, :) !! complex upper triangular factor of B
-        complex(dp), intent(out) :: q(:, :) !! left unitary Schur basis
-        complex(dp), intent(out) :: z(:, :) !! right unitary Schur basis
+        !! Compute native complex generalized Schur factors of a matrix pair.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native decomposition orders are 0..40; zero order is permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first complex square coefficient matrix, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second complex square coefficient matrix, may be singular
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); complex upper triangular factor of A
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); complex upper triangular factor of B
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary Schur basis
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary Schur basis
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: alpha(:) !! generalized numerator eigenvalues
-        complex(dp), intent(out), optional :: beta(:) !! generalized denominator values
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); generalized numerator eigenvalues
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); generalized denominator values
 
         character(len=*), intent(in), optional :: method !! auto, iterative, inverse
 
@@ -105,15 +121,17 @@ contains
     ! auto uses the two-sided QZ iteration, with the established inverse
     ! construction as fallback on numerical nonconvergence.
     subroutine qz_core(a, b, aa, bb, q, z, status, alpha, beta, method)
-        complex(dp), intent(in) :: a(:, :) !! original first matrix
-        complex(dp), intent(in) :: b(:, :) !! original second matrix
-        complex(dp), intent(out) :: aa(:, :) !! first upper triangular factor
-        complex(dp), intent(out) :: bb(:, :) !! second upper triangular factor
-        complex(dp), intent(out) :: q(:, :) !! left unitary factor
-        complex(dp), intent(out) :: z(:, :) !! right unitary factor
+        !! Select and verify a generalized Schur backend.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); original first matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); original second matrix
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); first upper triangular factor
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); second upper triangular factor
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary factor
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary factor
         integer, intent(out) :: status !! linalg status code
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerator
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominator
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerator
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominator
         character(len=*), intent(in), optional :: method !! auto, iterative, inverse
         character(len=:), allocatable :: selected
         integer :: n
@@ -170,9 +188,11 @@ contains
 
     ! Left-apply G and accumulate Q <- Q G^H.
     subroutine qz_left(a, b, q, k, c, s)
-        complex(dp), intent(inout) :: a(:, :) !! first transformed matrix
-        complex(dp), intent(inout) :: b(:, :) !! second transformed matrix
-        complex(dp), intent(inout) :: q(:, :) !! accumulated left unitary
+        !! Apply and accumulate a left rotation; 1<=k<n.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(inout) :: a(:, :) !! shape (n,n); first transformed matrix
+        complex(dp), intent(inout) :: b(:, :) !! shape (n,n); second transformed matrix
+        complex(dp), intent(inout) :: q(:, :) !! shape (n,n); accumulated left unitary
         integer, intent(in) :: k !! first affected row, k+1 is second
         real(dp), intent(in) :: c !! real cosine
         complex(dp), intent(in) :: s !! complex sine
@@ -200,9 +220,11 @@ contains
     ! Right-apply V=[c,-conjg(t);t,c] to annihilate B(k+1,k).
     ! Compute the right transformation from [B(k+1,k+1); B(k+1,k)].
     subroutine qz_right(a, b, z, k)
-        complex(dp), intent(inout) :: a(:, :) !! first transformed matrix
-        complex(dp), intent(inout) :: b(:, :) !! second transformed matrix
-        complex(dp), intent(inout) :: z(:, :) !! accumulated right unitary
+        !! Apply and accumulate a right rotation; 1<=k<n.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(inout) :: a(:, :) !! shape (n,n); first transformed matrix
+        complex(dp), intent(inout) :: b(:, :) !! shape (n,n); second transformed matrix
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); accumulated right unitary
         integer, intent(in) :: k !! first affected column
         real(dp) :: c
         complex(dp) :: s, t, x, y
@@ -229,10 +251,12 @@ contains
 
     ! A two-sided Hessenberg--triangular reduction, without either inverse.
     subroutine qz_reduce_ht(a, b, q, z, status)
-        complex(dp), intent(inout) :: a(:, :) !! first matrix, reduced to Hessenberg
-        complex(dp), intent(inout) :: b(:, :) !! second matrix, reduced to triangular
-        complex(dp), intent(out) :: q(:, :) !! left unitary
-        complex(dp), intent(out) :: z(:, :) !! right unitary
+        !! Reduce a square matrix pair to Hessenberg-triangular form.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(inout) :: a(:, :) !! shape (n,n); first matrix, reduced to Hessenberg
+        complex(dp), intent(inout) :: b(:, :) !! shape (n,n); second matrix, reduced to triangular
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); left unitary
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); right unitary
         integer, intent(out) :: status !! linalg status
         complex(dp), allocatable :: r(:, :), old_a(:, :)
         complex(dp) :: s
@@ -262,10 +286,12 @@ contains
     ! One implicit single-shift step on active Hessenberg-triangular block
     ! lo:hi. Homogeneous (alpha,beta) avoids dividing by small B diagonals.
     subroutine qz_step(a, b, q, z, lo, hi, alpha, beta)
-        complex(dp), intent(inout) :: a(:, :) !! Hessenberg first matrix
-        complex(dp), intent(inout) :: b(:, :) !! triangular second matrix
-        complex(dp), intent(inout) :: q(:, :) !! accumulated left unitary
-        complex(dp), intent(inout) :: z(:, :) !! accumulated right unitary
+        !! Perform an implicit QZ step; 1<=lo<hi<=n.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(inout) :: a(:, :) !! shape (n,n); Hessenberg first matrix
+        complex(dp), intent(inout) :: b(:, :) !! shape (n,n); triangular second matrix
+        complex(dp), intent(inout) :: q(:, :) !! shape (n,n); accumulated left unitary
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); accumulated right unitary
         integer, intent(in) :: lo !! first active index
         integer, intent(in) :: hi !! last active index
         complex(dp), intent(in) :: alpha !! homogeneous shift numerator
@@ -345,15 +371,17 @@ contains
     end subroutine qz_choose_shift
 
     subroutine qz_iterative_core(a,b,aa,bb,q,z,status,alpha,beta)
-        complex(dp), intent(in) :: a(:, :) !! first coefficient matrix
-        complex(dp), intent(in) :: b(:, :) !! second coefficient matrix
-        complex(dp), intent(out) :: aa(:, :) !! upper triangular first factor
-        complex(dp), intent(out) :: bb(:, :) !! upper triangular second factor
-        complex(dp), intent(out) :: q(:, :) !! accumulated left unitary
-        complex(dp), intent(out) :: z(:, :) !! accumulated right unitary
+        !! Iterate on a generalized Schur pencil without forming inverses.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first coefficient matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second coefficient matrix
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); upper triangular first factor
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); upper triangular second factor
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); accumulated left unitary
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); accumulated right unitary
         integer, intent(out) :: status !! success, invalid shape, no convergence
-        complex(dp), intent(out), optional :: alpha(:) !! generalized numerators
-        complex(dp), intent(out), optional :: beta(:) !! generalized denominators
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); generalized numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); generalized denominators
         complex(dp), allocatable :: a0(:, :), b0(:, :), work(:, :)
         complex(dp) :: phase, shift_a, shift_b
         integer :: n, i, j, lo, hi, sweep, sweeps_limit
@@ -488,15 +516,17 @@ contains
     end subroutine qz_iterative_core
 
     subroutine qz_inverse_core(a, b, aa, bb, q, z, status, alpha, beta)
-        complex(dp), intent(in) :: a(:, :) !! first square matrix, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second square matrix; may be singular
-        complex(dp), intent(out) :: aa(:, :) !! Schur factor satisfying A = Q AA Z**H
-        complex(dp), intent(out) :: bb(:, :) !! Schur factor satisfying B = Q BB Z**H
-        complex(dp), intent(out) :: q(:, :) !! unitary left matrix, order n
-        complex(dp), intent(out) :: z(:, :) !! unitary right matrix, order n
+        !! Use the retained inverse-based generalized Schur fallback.
+        !! n=size(a,1)>=0; all square matrix shapes must match.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix; may be singular
+        complex(dp), intent(out) :: aa(:, :) !! shape (n,n); Schur factor satisfying A = Q AA Z**H
+        complex(dp), intent(out) :: bb(:, :) !! shape (n,n); Schur factor satisfying B = Q BB Z**H
+        complex(dp), intent(out) :: q(:, :) !! shape (n,n); unitary left matrix, order n
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); unitary right matrix, order n
         integer, intent(out) :: status !! success, invalid shape, singular B, or no convergence
-        complex(dp), intent(out), optional :: alpha(:) !! diagonal of AA, size n
-        complex(dp), intent(out), optional :: beta(:) !! diagonal of BB, size n
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); diagonal of AA, size n
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); diagonal of BB, size n
 
         complex(dp), allocatable :: a0(:, :), b0(:, :), lu(:, :), c(:, :)
         complex(dp), allocatable :: u(:, :), r(:, :), product(:, :), work(:, :)

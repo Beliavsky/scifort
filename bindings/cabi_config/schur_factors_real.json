@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/schur_qz_bridge.f90",
+  "module": "scifort_schur_qz_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_schur_factors_real",
+  "header_guard": "SCIFORT_GENERATED_SCHUR_FACTORS_REAL_H",
+  "functions": {},
+  "excluded": {
+    "reorder_complex": "Callback interface or selected by another reviewed Schur/QZ manifest."
+  },
+  "argument_docs": {
+    "n": "candidate square matrix order"
+  },
+  "subroutines": {
+    "reorder_real": {
+      "symbol": "scifort_schur_factors_real_reorder_real_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a_in": [
+          "n",
+          "n"
+        ],
+        "b_in": [
+          "n",
+          "n"
+        ],
+        "q_in": [
+          "n",
+          "n"
+        ],
+        "z_in": [
+          "n",
+          "n"
+        ],
+        "aa": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Reorder copied real generalized Schur factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a_in": "original first Schur factor",
+        "b_in": "original second Schur factor",
+        "q_in": "original left Schur basis",
+        "z_in": "original right Schur basis",
+        "aa": "reordered first Schur factor",
+        "bb": "reordered second Schur factor",
+        "q": "reordered left Schur basis",
+        "z": "reordered right Schur basis",
+        "status": "native status; nonzero invalidates outputs",
+        "sort": "lhp default; rhp, iuc, ouc or none",
+        "sdim": "selected eigenvalue count; zero on shape rejection",
+        "selector": "absent uses built-in region selection",
+        "selector_context": "borrowed caller context; may be null"
+      },
+      "character_inputs": {
+        "sort": {
+          "none": 0,
+          "lhp": 1,
+          "rhp": 2,
+          "iuc": 3,
+          "ouc": 4
+        }
+      },
+      "callbacks": {
+        "selector": {
+          "interface": "factor_selector",
+          "signature": "two_complex_to_logical",
+          "context": "selector_context",
+          "error_status": 9
+        }
+      },
+      "nullable_callbacks": [
+        "selector"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/schur_factors_real_generated.f90",
+    "header": "include/scifort_generated_schur_factors_real.h",
+    "coverage": "bindings/cabi_config/schur_factors_real_coverage.json",
+    "shape_documentation": "docs/schur_factors_real_shapes.md"
+  }
+}

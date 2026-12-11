@@ -217,6 +217,8 @@ class CallbackFrame:
 
     _multi_scalar_signatures = {
         n:C.CFUNCTYPE(C.c_double,*([C.c_double]*n),C.c_void_p) for n in (2,3)}
+    _predicate_signatures = {
+        n:C.CFUNCTYPE(C.c_int,*([C.c_double]*(2*n)),C.c_void_p) for n in (1,2)}
     _pair_output_signature = C.CFUNCTYPE(C.c_int,C.c_int,C.c_int,C.POINTER(C.c_double),
                                        C.POINTER(C.c_double),C.POINTER(C.c_double),C.c_void_p)
     _vector_vector_signature = C.CFUNCTYPE(C.c_int, C.c_int, C.POINTER(C.c_double),
@@ -240,6 +242,8 @@ class CallbackFrame:
              input_rank=None, output_rank=None, result_handle=None, arguments=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature in ('complex_to_logical','two_complex_to_logical'):
+            return self._wrap_predicate(function,name,1 if signature=='complex_to_logical' else 2)
         if signature=='arrays_to_arrays':
             return self._wrap_multi_array(function,name,arguments)
         if signature in ('real_and_array_to_owned_handle','real_and_complex_array_to_owned_handle'):
@@ -335,6 +339,23 @@ class CallbackFrame:
                 self.error=error
                 return float('nan')
         callback=self._multi_scalar_signatures[arity](invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_predicate(self,function,name,arity):
+        def invoke(*arguments):
+            if self.error is not None:
+                return -1
+            try:
+                values=[complex(arguments[2*i],arguments[2*i+1]) for i in range(arity)]
+                result=function(*values)
+                if not isinstance(result,(bool,np.bool_)):
+                    raise TypeError(f'{name} must return a boolean scalar')
+                return int(result)
+            except BaseException as error:
+                self.error=error
+                return -1
+        callback=self._predicate_signatures[arity](invoke)
         self.functions.append(callback)
         return callback
 
@@ -661,6 +682,10 @@ class ArrayGroup:
                     raise ValueError(f'{arg} must be a reviewed character choice or integer enum')
             if info['category'] == 'callback':
                 rule = spec['callbacks'][arg]
+                if value is None and info.get('nullable'):
+                    values[arg]=None
+                    values[rule['context']]=None
+                    continue
                 length = spec['state_codecs'][rule['state_codec']]['length'] if rule['signature'] == 'state_to_real_vector' else None
                 values[arg] = callback_frame.wrap(value, arg, rule['signature'], length, rule.get('arity'),
                     rule.get('input_rank'),rule.get('output_rank'),rule.get('result_handle'),rule.get('arguments'))

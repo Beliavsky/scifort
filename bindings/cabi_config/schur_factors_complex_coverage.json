@@ -1,0 +1,125 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a_in",
+        "b_in",
+        "q_in",
+        "z_in",
+        "aa",
+        "bb",
+        "q",
+        "z",
+        "status",
+        "sort",
+        "sdim",
+        "selector",
+        "selector_context"
+      ],
+      "callbacks": {
+        "selector": {
+          "context": "selector_context",
+          "error_status": 9,
+          "interface": "factor_selector",
+          "signature": "two_complex_to_logical"
+        }
+      },
+      "character_inputs": {
+        "sort": {
+          "iuc": 3,
+          "lhp": 1,
+          "none": 0,
+          "ouc": 4,
+          "rhp": 2
+        }
+      },
+      "complex_arrays": {
+        "a_in": "interleaved_f64",
+        "aa": "interleaved_f64",
+        "b_in": "interleaved_f64",
+        "bb": "interleaved_f64",
+        "q": "interleaved_f64",
+        "q_in": "interleaved_f64",
+        "z": "interleaved_f64",
+        "z_in": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "selector"
+      ],
+      "optional_promoted_to_required": [
+        "sort"
+      ],
+      "procedure": "reorder_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a_in",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a_in": [
+          "n",
+          "n"
+        ],
+        "aa": [
+          "n",
+          "n"
+        ],
+        "b_in": [
+          "n",
+          "n"
+        ],
+        "bb": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "q_in": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ],
+        "z_in": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_schur_factors_complex_reorder_complex_f64"
+      ]
+    },
+    {
+      "procedure": "reorder_real",
+      "reason": "Callback interface or selected by another reviewed Schur/QZ manifest.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/schur_qz_bridge.f90",
+  "source_sha256": "bf29aacc731707778941ca9b1d707880a7b3100763f160579e33d6a8b32cd655"
+}

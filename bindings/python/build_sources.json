@@ -108,6 +108,11 @@
     "nested_integration",
     "normal_inverse_gamma",
     "ode",
+    "ordqz_cc",
+    "ordqz_cr",
+    "ordqz_rc",
+    "ordqz_real",
+    "ordqz_rr",
     "ortho_group",
     "parabolic_cylinder_values",
     "plot_callbacks",
@@ -125,6 +130,11 @@
     "qr_real",
     "qr_real_matrix",
     "quadrature",
+    "qz_cc",
+    "qz_cr",
+    "qz_rc",
+    "qz_real",
+    "qz_rr",
     "random_correlation",
     "random_table",
     "real_reductions",
@@ -135,6 +145,11 @@
     "riccati_bessel",
     "sampling_bridge",
     "sampling_nd",
+    "schur_complex",
+    "schur_factors_complex",
+    "schur_factors_real",
+    "schur_real",
+    "schur_real_complex",
     "score_batch",
     "special_ortho_group",
     "spence_values",
@@ -2007,6 +2022,26 @@
       "src/c_api/ode_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/ordqz_cc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_ordqz.f90"
+    ],
+    "src/c_api/generated/ordqz_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_ordqz.f90"
+    ],
+    "src/c_api/generated/ordqz_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_ordqz.f90"
+    ],
+    "src/c_api/generated/ordqz_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_ordqz.f90"
+    ],
+    "src/c_api/generated/ordqz_rr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_ordqz.f90"
+    ],
     "src/c_api/generated/ortho_group_generated.f90": [
       "src/c_api/rng_bridge.f90",
       "src/kinds.f90",
@@ -2143,6 +2178,26 @@
       "src/c_api/quadrature_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/qz_cc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qz.f90"
+    ],
+    "src/c_api/generated/qz_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qz.f90"
+    ],
+    "src/c_api/generated/qz_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qz.f90"
+    ],
+    "src/c_api/generated/qz_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_real_qz.f90"
+    ],
+    "src/c_api/generated/qz_rr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qz.f90"
+    ],
     "src/c_api/generated/randint_generated.f90": [
       "src/c_api/randint_probability_bridge.f90",
       "src/kinds.f90"
@@ -2238,6 +2293,26 @@
       "src/c_api/sampling_nd_bridge.f90",
       "src/kinds.f90",
       "src/random.f90"
+    ],
+    "src/c_api/generated/schur_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_schur.f90"
+    ],
+    "src/c_api/generated/schur_factors_complex_generated.f90": [
+      "src/c_api/schur_qz_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/schur_factors_real_generated.f90": [
+      "src/c_api/schur_qz_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/schur_real_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_schur.f90"
+    ],
+    "src/c_api/generated/schur_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_schur.f90"
     ],
     "src/c_api/generated/score_batch_generated.f90": [
       "src/c_api/score_batch_bridge.f90",
@@ -2952,6 +3027,11 @@
       "src/c_api/sampling_bridge.f90",
       "src/kinds.f90",
       "src/random.f90"
+    ],
+    "src/c_api/schur_qz_bridge.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_ordqz.f90"
     ],
     "src/c_api/score_batch_bridge.f90": [
       "src/kinds.f90",
@@ -3720,6 +3800,14 @@
     "src/linalg_matrix_functions.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
+    ],
+    "src/linalg_ordqz.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_matrix_functions.f90",
+      "src/linalg_qz.f90",
+      "src/linalg_qz_lapack.f90",
+      "src/linalg_real_qz.f90"
     ],
     "src/linalg_pinvh.f90": [
       "src/kinds.f90",
@@ -5788,6 +5876,11 @@
     "scifort_c_api_generated_normal_inverse_gamma": "src/c_api/generated/normal_inverse_gamma_generated.f90",
     "scifort_c_api_generated_norminvgauss": "src/c_api/generated/norminvgauss_generated.f90",
     "scifort_c_api_generated_ode": "src/c_api/generated/ode_generated.f90",
+    "scifort_c_api_generated_ordqz_cc": "src/c_api/generated/ordqz_cc_generated.f90",
+    "scifort_c_api_generated_ordqz_cr": "src/c_api/generated/ordqz_cr_generated.f90",
+    "scifort_c_api_generated_ordqz_rc": "src/c_api/generated/ordqz_rc_generated.f90",
+    "scifort_c_api_generated_ordqz_real": "src/c_api/generated/ordqz_real_generated.f90",
+    "scifort_c_api_generated_ordqz_rr": "src/c_api/generated/ordqz_rr_generated.f90",
     "scifort_c_api_generated_ortho_group": "src/c_api/generated/ortho_group_generated.f90",
     "scifort_c_api_generated_parabolic_cylinder_values": "src/c_api/generated/parabolic_cylinder_values_generated.f90",
     "scifort_c_api_generated_pareto": "src/c_api/generated/pareto_generated.f90",
@@ -5820,6 +5913,11 @@
     "scifort_c_api_generated_qr_real": "src/c_api/generated/qr_real_generated.f90",
     "scifort_c_api_generated_qr_real_matrix": "src/c_api/generated/qr_real_matrix_generated.f90",
     "scifort_c_api_generated_quadrature": "src/c_api/generated/quadrature_generated.f90",
+    "scifort_c_api_generated_qz_cc": "src/c_api/generated/qz_cc_generated.f90",
+    "scifort_c_api_generated_qz_cr": "src/c_api/generated/qz_cr_generated.f90",
+    "scifort_c_api_generated_qz_rc": "src/c_api/generated/qz_rc_generated.f90",
+    "scifort_c_api_generated_qz_real": "src/c_api/generated/qz_real_generated.f90",
+    "scifort_c_api_generated_qz_rr": "src/c_api/generated/qz_rr_generated.f90",
     "scifort_c_api_generated_randint": "src/c_api/generated/randint_generated.f90",
     "scifort_c_api_generated_random_correlation": "src/c_api/generated/random_correlation_generated.f90",
     "scifort_c_api_generated_random_table": "src/c_api/generated/random_table_generated.f90",
@@ -5840,6 +5938,11 @@
     "scifort_c_api_generated_rice": "src/c_api/generated/rice_generated.f90",
     "scifort_c_api_generated_sampling": "src/c_api/generated/sampling_generated.f90",
     "scifort_c_api_generated_sampling_nd": "src/c_api/generated/sampling_nd_generated.f90",
+    "scifort_c_api_generated_schur_complex": "src/c_api/generated/schur_complex_generated.f90",
+    "scifort_c_api_generated_schur_factors_complex": "src/c_api/generated/schur_factors_complex_generated.f90",
+    "scifort_c_api_generated_schur_factors_real": "src/c_api/generated/schur_factors_real_generated.f90",
+    "scifort_c_api_generated_schur_real": "src/c_api/generated/schur_real_generated.f90",
+    "scifort_c_api_generated_schur_real_complex": "src/c_api/generated/schur_real_complex_generated.f90",
     "scifort_c_api_generated_score_batch": "src/c_api/generated/score_batch_generated.f90",
     "scifort_c_api_generated_semicircular": "src/c_api/generated/semicircular_generated.f90",
     "scifort_c_api_generated_skellam": "src/c_api/generated/skellam_generated.f90",
@@ -6174,6 +6277,7 @@
     "scifort_linalg_lu": "src/linalg_lu.f90",
     "scifort_linalg_matrix_equations": "src/linalg_matrix_equations.f90",
     "scifort_linalg_matrix_functions": "src/linalg_matrix_functions.f90",
+    "scifort_linalg_ordqz": "src/linalg_ordqz.f90",
     "scifort_linalg_pinvh": "src/linalg_pinvh.f90",
     "scifort_linalg_polar": "src/linalg_polar.f90",
     "scifort_linalg_qr": "src/linalg_qr.f90",
@@ -6312,6 +6416,7 @@
     "scifort_rng_c_bridge": "src/c_api/rng_bridge.f90",
     "scifort_sampling_bridge": "src/c_api/sampling_bridge.f90",
     "scifort_sampling_nd_bridge": "src/c_api/sampling_nd_bridge.f90",
+    "scifort_schur_qz_bridge": "src/c_api/schur_qz_bridge.f90",
     "scifort_score_batch_bridge": "src/c_api/score_batch_bridge.f90",
     "scifort_semicircular": "src/stats/semicircular.f90",
     "scifort_semicircular_probability_bridge": "src/c_api/semicircular_probability_bridge.f90",
@@ -6848,6 +6953,11 @@
     "src/c_api/generated/normal_inverse_gamma_generated.f90": "ecf75f8c2d17994e62213e306ffc5a33b37710a87a0cf5035fde65fb2829544e",
     "src/c_api/generated/norminvgauss_generated.f90": "b0e8ce1ade339380438df62d8bfba17aa3a8e10145107297606fb71dbc702d94",
     "src/c_api/generated/ode_generated.f90": "44f1243ac62213c83a308836ff641196ab7ec01d23ea4f2af3e5ddfa0d70dc55",
+    "src/c_api/generated/ordqz_cc_generated.f90": "5275656c8a6afe73c939a59b4ff803c0b85fa5be6f048f952d6a51f55b79523c",
+    "src/c_api/generated/ordqz_cr_generated.f90": "0102612162a4d38b28cd94abf7f20874b9fcb2ae5420fc97af64a2f712ae7545",
+    "src/c_api/generated/ordqz_rc_generated.f90": "56890fce70e1b931a802db8c95f712c9c9766493714a0670d5fe86bd3688f9b3",
+    "src/c_api/generated/ordqz_real_generated.f90": "7ffdf48e94b54ccd59267fe96562f9923a94d07739833fed0c037ea06419e515",
+    "src/c_api/generated/ordqz_rr_generated.f90": "0848b1535fa4c397c678b3691dfc97488eb95976391410d815fd6fbf5e04696d",
     "src/c_api/generated/ortho_group_generated.f90": "9a1493c180b65db22142a4aae711973cbe23941f17aa0005b1af8c37adc6637c",
     "src/c_api/generated/parabolic_cylinder_values_generated.f90": "0842a55570f140f1f850dec237cdd3deb1958d8335819c253a8ab7a1f7577d42",
     "src/c_api/generated/pareto_generated.f90": "779e3d7771c8bea236f1b9d4e33d14f40c7597deb96848385a71a4f6234177a9",
@@ -6880,6 +6990,11 @@
     "src/c_api/generated/qr_real_generated.f90": "d8db2a38fc374c4a27b00f2881849d80bf9a9d86fc1b02c738a26562fbc0bc64",
     "src/c_api/generated/qr_real_matrix_generated.f90": "eb441b00d222ad477f4f1458ec9764b686e30320775f6bb87d30a5c47261f123",
     "src/c_api/generated/quadrature_generated.f90": "d184478bd531c331c3c342775c1831f2a102feb6d959cffa9fd0a94aa0301933",
+    "src/c_api/generated/qz_cc_generated.f90": "b522e10d30ec313cc0a1aa132a43a08390e6c0c16c9ce7b3d645c84abeaf098a",
+    "src/c_api/generated/qz_cr_generated.f90": "2118bfd3bee2dc59b3c43d3074d97a3d00e6c3d490e12505300b182e633238d2",
+    "src/c_api/generated/qz_rc_generated.f90": "994b1868de32e9ec143ba4355ecfb12e7a2b6f0349809ff8dd86f7e46c3ab6a2",
+    "src/c_api/generated/qz_real_generated.f90": "dd6b3f5a0742c5c7573e5efece992bb9cfd090b3abab65ce6f6da23760f1a355",
+    "src/c_api/generated/qz_rr_generated.f90": "5140258bac4d21a016114037cfb6f6692f6a5530acbc0f0bb1493a84dabacb2b",
     "src/c_api/generated/randint_generated.f90": "8f6898dcabd883bfd1531e6b5c1961c7735997265d3af35059c3e405c8d2ae71",
     "src/c_api/generated/random_correlation_generated.f90": "3d10bd133c36b38889e12d86a043425b93b2afc36a2968ffe9e968ca67333cc0",
     "src/c_api/generated/random_table_generated.f90": "3ab77e13925e16ac12a9893e6859112e6945b404c34ce7ebe3c2fcfdfd0851cf",
@@ -6900,6 +7015,11 @@
     "src/c_api/generated/rice_generated.f90": "40aa5c6159d17fb35b397b90329eb968f8d8aa4fb0992e2156b6a59c443c9a8e",
     "src/c_api/generated/sampling_generated.f90": "91236bc734ce318d95382f987453a8fd2d1188377b2f5c31b926ab5e5e1cc604",
     "src/c_api/generated/sampling_nd_generated.f90": "06dccbdc5e655f0d3da882e00416ef2b2308cb932961c508aba45c13444fc97c",
+    "src/c_api/generated/schur_complex_generated.f90": "6c4a7c5bb747138fdcec9df0341d3e496923da90ce4cd64c0767221c390a0cae",
+    "src/c_api/generated/schur_factors_complex_generated.f90": "c7b9fdeda8245ee5eef9400dbc55ab05fac9542f83dfdddbd7bc4fb511bc343b",
+    "src/c_api/generated/schur_factors_real_generated.f90": "0a7997d96cc3aab4215ac851186cfd83efdd1b95c4e7143fee0681d9a7059717",
+    "src/c_api/generated/schur_real_complex_generated.f90": "69fc04af843f392223ca75d402448470dffd84b2ee066d8fa9953fb6ef9cd2c9",
+    "src/c_api/generated/schur_real_generated.f90": "f42c0b7863e8aa27f065933861b7363da2d23a456cef67bf14803beb7a8b5b91",
     "src/c_api/generated/score_batch_generated.f90": "58b2960126bb9df14851919c82fb0c0c48c3af307792a818e617af0fcf00c936",
     "src/c_api/generated/semicircular_generated.f90": "0d6761fc85cbc6e789cda6af0ec154a742044214f33a025774ba3aca2b96ad19",
     "src/c_api/generated/skellam_generated.f90": "3d8c58c80b502ab9ed1baebf52c5b4a0b1db0f5a3396d4d9b661f8b3c4c975b8",
@@ -7059,6 +7179,7 @@
     "src/c_api/rng_bridge.f90": "f3b534530fc2614df25a62120d2b11cd1fd5be8da7067955b070665b1b5a0e57",
     "src/c_api/sampling_bridge.f90": "f6aae65be51a6188f29fb66efb770c2e966a6d43247e9226d1005eed5c0447ec",
     "src/c_api/sampling_nd_bridge.f90": "59f42bd5c4870c0c8eef85646468f4640fd3bd5f8a4cc14dc3e2a3d81ea7472c",
+    "src/c_api/schur_qz_bridge.f90": "bf29aacc731707778941ca9b1d707880a7b3100763f160579e33d6a8b32cd655",
     "src/c_api/score_batch_bridge.f90": "46367cb0a83da7412d3fdc4326ed5d008a4fed262ff452ff745dfc7aecda699d",
     "src/c_api/semicircular_probability_bridge.f90": "18f1a8f202a7ebe3fc5ef2b45dccfebc6fab33db3a60fc89002127af3e59e317",
     "src/c_api/skellam_probability_bridge.f90": "05fcf2c642143f7e4ee7161359191c05e34323922d5398be9b6c533e567f9061",
@@ -7178,14 +7299,15 @@
     "src/linalg_lu.f90": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6",
     "src/linalg_matrix_equations.f90": "0720983ff1dda9388a35549fcbd0b2b956fa0da0850c076b09fe1997a15ce3d1",
     "src/linalg_matrix_functions.f90": "abcc507d32407245998d9d769c4d04fc1be0a4443d9a60af5af9ea8b8e8a1bbe",
+    "src/linalg_ordqz.f90": "a775a8b8024d3c19437a25a701c5e488a230e02b14ba766255e2030d0b85212d",
     "src/linalg_pinvh.f90": "354b734c3d7558ba058bfaded4f5639f3f5179f260f39086159a7f0b2b294243",
     "src/linalg_polar.f90": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c",
     "src/linalg_qr.f90": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6",
-    "src/linalg_qz.f90": "4d5910524d69665e8218c18842296e1f830ddd6923dd4c94af8daa3c47481d05",
+    "src/linalg_qz.f90": "9ba75f34218b6b6aac9a801ca142f7321b3815bd33dba1f140965f92aafd80a2",
     "src/linalg_qz_lapack.f90": "2639088eb90059e442d2315eb02090b1f215cad7dfdee77d62c3c5a1d6dba2fd",
-    "src/linalg_real_qz.f90": "d32d15a051548e33f70d803119f9e86a7a948afb43f225e61ed66873add8e2ea",
+    "src/linalg_real_qz.f90": "9cfe625a0247f9142b47ae0f3f0caaf0526c2aeee206aca6965b02a576b5eb77",
     "src/linalg_riccati.f90": "b3f1a7530678562767a7bfb8064ab0e3b95d2beafa7f94f8fdbff2ad2f9779fa",
-    "src/linalg_schur.f90": "026a47d555caa7f725b646aa81f75e0d20243973098d209d3759aaae2d0918e6",
+    "src/linalg_schur.f90": "f39934d8413195bc69026e642844512fc4e4933b22f02138e7deed5be5ff4f0c",
     "src/linalg_svd.f90": "bc44fa7886c930c233ac2c7580b9d92a96d3afaaf73e20370494451da611fb95",
     "src/linalg_toeplitz.f90": "2dbfbbdfd6e61d2625f4f9a6e45e35eee8377bb62c8527a41c232cafe61f71f1",
     "src/linalg_trigonometric.f90": "0ecd083cdbd371d3f8e48d7e37ac39d7626ea43bd6615e0120641f208625fb49",
@@ -8273,6 +8395,12 @@
     "src/integrate/odeint.f90",
     "src/c_api/ode_bridge.f90",
     "src/c_api/generated/ode_generated.f90",
+    "src/linalg_ordqz.f90",
+    "src/c_api/generated/ordqz_cc_generated.f90",
+    "src/c_api/generated/ordqz_cr_generated.f90",
+    "src/c_api/generated/ordqz_rc_generated.f90",
+    "src/c_api/generated/ordqz_real_generated.f90",
+    "src/c_api/generated/ordqz_rr_generated.f90",
     "src/stats/random_matrix_helpers.f90",
     "src/stats/ortho_group.f90",
     "src/c_api/generated/ortho_group_generated.f90",
@@ -8328,6 +8456,11 @@
     "src/c_api/generated/qr_real_matrix_generated.f90",
     "src/c_api/quadrature_bridge.f90",
     "src/c_api/generated/quadrature_generated.f90",
+    "src/c_api/generated/qz_cc_generated.f90",
+    "src/c_api/generated/qz_cr_generated.f90",
+    "src/c_api/generated/qz_rc_generated.f90",
+    "src/c_api/generated/qz_real_generated.f90",
+    "src/c_api/generated/qz_rr_generated.f90",
     "src/c_api/generated/randint_generated.f90",
     "src/stats/random_correlation.f90",
     "src/c_api/generated/random_correlation_generated.f90",
@@ -8358,6 +8491,12 @@
     "src/c_api/generated/sampling_generated.f90",
     "src/c_api/sampling_nd_bridge.f90",
     "src/c_api/generated/sampling_nd_generated.f90",
+    "src/c_api/generated/schur_complex_generated.f90",
+    "src/c_api/schur_qz_bridge.f90",
+    "src/c_api/generated/schur_factors_complex_generated.f90",
+    "src/c_api/generated/schur_factors_real_generated.f90",
+    "src/c_api/generated/schur_real_complex_generated.f90",
+    "src/c_api/generated/schur_real_generated.f90",
     "src/c_api/score_batch_bridge.f90",
     "src/c_api/generated/score_batch_generated.f90",
     "src/c_api/generated/semicircular_generated.f90",
