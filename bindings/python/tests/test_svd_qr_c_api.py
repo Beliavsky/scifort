@@ -4,6 +4,7 @@ import os
 import shutil
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 import numpy as np
 from scipy import linalg
 from scifort import _generated
@@ -171,10 +172,12 @@ class SVDQRTests(unittest.TestCase):
         self.assertIn('solve_lower',dir(self.api))
 
     def test_concurrent_optional_modes_and_independent_results(self):
+        barrier=Barrier(4)
         def work(index):
-            a=self.matrix(6,3,index%2==0);b=np.arange(6.)
+            a=self.matrix(60,12,index%2==0);b=np.arange(60.)
+            barrier.wait(timeout=30)
             u,s,vh=self.api.svd(a,full_matrices=index%3==0)
-            np.testing.assert_allclose((u[:,:3]*s)@vh[:3],a,atol=3e-12,rtol=3e-12)
+            np.testing.assert_allclose((u[:,:12]*s)@vh[:12],a,atol=3e-12,rtol=3e-12)
             factor=self.api.qr_factor(a,pivoting=index%3==1)
             value=self.api.qr_solve(*factor,b)
             np.testing.assert_allclose(value,np.linalg.lstsq(a,b,rcond=None)[0],atol=3e-11,rtol=3e-11)

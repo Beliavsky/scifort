@@ -90,7 +90,8 @@
       "optional_outputs": {
         "rank": "want_rank"
       },
-      "output_error_status": 6
+      "output_error_status": 6,
+      "recursive_adapter": true
     },
     "lstsq": {
       "symbol": "scifort_complex_lstsq_matrix_f64",
@@ -148,7 +149,8 @@
           "qr": 1,
           "svd": 2
         }
-      }
+      },
+      "recursive_adapter": true
     }
   },
   "outputs": {

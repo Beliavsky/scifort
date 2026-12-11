@@ -73,7 +73,8 @@
       "optional_outputs": {
         "pivots": "want_pivots"
       },
-      "output_error_status": 6
+      "output_error_status": 6,
+      "recursive_adapter": true
     },
     "qr_factor": {
       "symbol": "scifort_complex_qr_factor_f64",
@@ -121,7 +122,8 @@
       "optional_outputs": {
         "pivots": "want_pivots"
       },
-      "output_error_status": 6
+      "output_error_status": 6,
+      "recursive_adapter": true
     },
     "qr_unpack": {
       "symbol": "scifort_complex_qr_unpack_f64",
@@ -170,7 +172,8 @@
         "q": "m-by-min(m,n) or m-by-m orthogonal/unitary Q",
         "r": "upper trapezoidal R, same row count as q columns",
         "status": "linalg_status_* outcome"
-      }
+      },
+      "recursive_adapter": true
     },
     "qr_solve": {
       "symbol": "scifort_complex_qr_solve_vector_f64",
@@ -230,7 +233,8 @@
       "optional_outputs": {
         "rank": "want_rank"
       },
-      "output_error_status": 6
+      "output_error_status": 6,
+      "recursive_adapter": true
     },
     "lstsq": {
       "symbol": "scifort_complex_lstsq_vector_f64",
@@ -282,7 +286,8 @@
           "qr": 1,
           "svd": 2
         }
-      }
+      },
+      "recursive_adapter": true
     }
   },
   "outputs": {

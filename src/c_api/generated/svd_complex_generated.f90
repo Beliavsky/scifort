@@ -20,7 +20,7 @@ module scifort_c_api_generated_svd_complex
     public :: scifort_complex_svdvals_f64
 contains
 
-    subroutine scifort_complex_cond2_f64( &
+    recursive subroutine scifort_complex_cond2_f64( &
         m, n, a, condition, status, has_max_sweeps, max_sweeps) &
         bind(c, name="scifort_complex_cond2_f64")
         !! Compute the spectral condition number from singular values.
@@ -64,7 +64,7 @@ contains
             max_sweeps=cg_optional_scalar_0)
     end subroutine scifort_complex_cond2_f64
 
-    subroutine scifort_complex_matrix_rank_f64( &
+    recursive subroutine scifort_complex_matrix_rank_f64( &
         m, n, a, rank, status, has_tol, tol, has_max_sweeps, max_sweeps) &
         bind(c, name="scifort_complex_matrix_rank_f64")
         !! Estimate numerical matrix rank using the native cutoff.
@@ -120,7 +120,7 @@ contains
             max_sweeps=cg_optional_scalar_1)
     end subroutine scifort_complex_matrix_rank_f64
 
-    subroutine scifort_complex_pinv_f64( &
+    recursive subroutine scifort_complex_pinv_f64( &
         m, n, a, ap, status, want_rank, rank, has_rcond, rcond) &
         bind(c, name="scifort_complex_pinv_f64")
         !! Compute a Moore-Penrose pseudoinverse and optional numerical rank.
@@ -189,7 +189,7 @@ contains
         end if
     end subroutine scifort_complex_pinv_f64
 
-    subroutine scifort_complex_svd_f64( &
+    recursive subroutine scifort_complex_svd_f64( &
         m, n, nu, k, nv, a, u, s, vh, status, has_max_sweeps, max_sweeps, full_matrices) &
         bind(c, name="scifort_complex_svd_f64")
         !! Compute a singular-value decomposition with full or economy factors.
@@ -271,7 +271,7 @@ contains
         end if
     end subroutine scifort_complex_svd_f64
 
-    subroutine scifort_complex_svd_lstsq_f64( &
+    recursive subroutine scifort_complex_svd_lstsq_f64( &
         m, n, h, a, b, x, status, want_rank, rank, has_rcond, rcond) &
         bind(c, name="scifort_complex_svd_lstsq_f64")
         !! Solve least-squares systems with an SVD minimum-norm solution.
@@ -350,7 +350,7 @@ contains
         end if
     end subroutine scifort_complex_svd_lstsq_f64
 
-    subroutine scifort_complex_svdvals_f64( &
+    recursive subroutine scifort_complex_svdvals_f64( &
         m, n, k, a, s, status, has_max_sweeps, max_sweeps) &
         bind(c, name="scifort_complex_svdvals_f64")
         !! Compute singular values without constructing singular vectors.

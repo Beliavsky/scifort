@@ -12,7 +12,7 @@ module scifort_c_api_generated_qr_real_matrix
     public :: scifort_qr_solve_matrix_f64
 contains
 
-    subroutine scifort_lstsq_matrix_f64( &
+    recursive subroutine scifort_lstsq_matrix_f64( &
         m, n, h, a, b, x, status, want_rank, rank, has_rcond, rcond, method) &
         bind(c, name="scifort_lstsq_matrix_f64")
         !! Solve least-squares or minimum-norm systems using the native method selector.
@@ -96,7 +96,7 @@ contains
         end if
     end subroutine scifort_lstsq_matrix_f64
 
-    subroutine scifort_qr_solve_matrix_f64( &
+    recursive subroutine scifort_qr_solve_matrix_f64( &
         m, n, k, p, h, af, tau, pivots, b, x, status, want_rank, rank, has_rcond, rcond) &
         bind(c, name="scifort_qr_solve_matrix_f64")
         !! Solve tall or square systems from compact pivoted QR factors.

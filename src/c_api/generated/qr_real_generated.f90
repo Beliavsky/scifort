@@ -18,7 +18,7 @@ module scifort_c_api_generated_qr_real
     public :: scifort_qr_unpack_f64
 contains
 
-    subroutine scifort_lstsq_vector_f64( &
+    recursive subroutine scifort_lstsq_vector_f64( &
         m, n, a, b, x, status, want_rank, rank, has_rcond, rcond, method) &
         bind(c, name="scifort_lstsq_vector_f64")
         !! Solve least-squares or minimum-norm systems using the native method selector.
@@ -97,7 +97,7 @@ contains
         end if
     end subroutine scifort_lstsq_vector_f64
 
-    subroutine scifort_qr_f64( &
+    recursive subroutine scifort_qr_f64( &
         m, n, qcols, a, q, r, status, want_pivots, pivots) &
         bind(c, name="scifort_qr_f64")
         !! Compute full or economy QR with optional column pivoting.
@@ -152,7 +152,7 @@ contains
         end if
     end subroutine scifort_qr_f64
 
-    subroutine scifort_qr_factor_f64( &
+    recursive subroutine scifort_qr_factor_f64( &
         m, n, k, a, af, tau, status, want_pivots, pivots) &
         bind(c, name="scifort_qr_factor_f64")
         !! Compute compact Householder QR and an optional column permutation.
@@ -207,7 +207,7 @@ contains
         end if
     end subroutine scifort_qr_factor_f64
 
-    subroutine scifort_qr_solve_vector_f64( &
+    recursive subroutine scifort_qr_solve_vector_f64( &
         m, n, k, p, af, tau, pivots, b, x, status, want_rank, rank, has_rcond, rcond) &
         bind(c, name="scifort_qr_solve_vector_f64")
         !! Solve tall or square systems from compact pivoted QR factors.
@@ -283,7 +283,7 @@ contains
         end if
     end subroutine scifort_qr_solve_vector_f64
 
-    subroutine scifort_qr_unpack_f64( &
+    recursive subroutine scifort_qr_unpack_f64( &
         m, n, k, qcols, af, tau, q, r, status) &
         bind(c, name="scifort_qr_unpack_f64")
         !! Expand compact Householder QR factors into Q and R.

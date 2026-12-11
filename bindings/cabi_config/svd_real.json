@@ -93,7 +93,8 @@
           "false": 0,
           "true": 1
         }
-      }
+      },
+      "recursive_adapter": true
     },
     "svdvals": {
       "symbol": "scifort_svdvals_f64",
@@ -132,7 +133,8 @@
       },
       "optional_scalars": {
         "max_sweeps": "has_max_sweeps"
-      }
+      },
+      "recursive_adapter": true
     },
     "cond2": {
       "symbol": "scifort_cond2_f64",
@@ -164,7 +166,8 @@
       },
       "optional_scalars": {
         "max_sweeps": "has_max_sweeps"
-      }
+      },
+      "recursive_adapter": true
     },
     "matrix_rank": {
       "symbol": "scifort_matrix_rank_f64",
@@ -198,7 +201,8 @@
       "optional_scalars": {
         "tol": "has_tol",
         "max_sweeps": "has_max_sweeps"
-      }
+      },
+      "recursive_adapter": true
     },
     "pinv": {
       "symbol": "scifort_pinv_f64",
@@ -239,7 +243,8 @@
       "optional_outputs": {
         "rank": "want_rank"
       },
-      "output_error_status": 6
+      "output_error_status": 6,
+      "recursive_adapter": true
     },
     "svd_lstsq": {
       "symbol": "scifort_svd_lstsq_f64",
@@ -289,7 +294,8 @@
       "optional_outputs": {
         "rank": "want_rank"
       },
-      "output_error_status": 6
+      "output_error_status": 6,
+      "recursive_adapter": true
     },
     "diagsvd": {
       "symbol": "scifort_diagsvd_f64",
@@ -330,7 +336,8 @@
       "dimension_inputs": {
         "r": "m",
         "c": "n"
-      }
+      },
+      "recursive_adapter": true
     }
   },
   "outputs": {
