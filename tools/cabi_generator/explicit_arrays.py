@@ -27,9 +27,11 @@ def prepare(config, api, identifier, source_lines):
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
-                           'optional_outputs', 'character_inputs', 'optional_scalars'}
+                           'optional_outputs', 'character_inputs', 'optional_scalars', 'recursive_adapter'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
+        if 'recursive_adapter' in policy and type(policy['recursive_adapter']) is not bool:
+            raise ValueError(f'{name}: recursive_adapter must be a boolean')
         allocated_outputs = policy.get('allocatable_outputs', [])
         if (not isinstance(allocated_outputs, list) or any(not isinstance(a, str) for a in allocated_outputs)
                 or len(set(allocated_outputs)) != len(allocated_outputs)
@@ -548,7 +550,8 @@ def emit(entry, index, config):
                 line = "        "
             line += term
         formal_lines.append(line)
-    prefix = "recursive " if entry.get("callbacks") or entry.get("opaque_handles") else ""
+    prefix = "recursive " if (entry.get("callbacks") or entry.get("opaque_handles")
+                             or policy.get('recursive_adapter')) else ""
     lines = [f"    {prefix}subroutine {symbol}( &", *formal_lines,
              f'        bind(c, name="{symbol}")', f"        !! {policy['description']}"]
     state_aliases = entry.get('state_import_aliases', {})

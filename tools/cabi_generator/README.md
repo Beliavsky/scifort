@@ -1,5 +1,22 @@
 # C ABI generator prototype
 
+## Explicit adapter reentry
+
+An explicit-array entry can opt into `"recursive_adapter": true`. This emits a
+`recursive subroutine` adapter even when the entry has no callback or opaque
+handle policy. The option must be a JSON boolean. Omitting it or setting false
+preserves the previous declaration; callback/handle adapters remain recursive
+under their existing rules. C signatures and buffer contracts are unchanged.
+
+Use this only after reviewing the consuming native call chain for reentry and
+independent local storage. It does not make nonrecursive native dependencies
+safe, add synchronization, or establish numerical thread safety. Consuming
+SVD/QR entries opt in after a checked concurrent regression exposed the adapter's
+own compiler recursion guard. The independent `test_recursive_adapter.py`
+fixture deterministically reenters the same callback-free adapter through a
+native C interface, with both checked and optimized builds, strict C/C++ callers
+and concurrent Python calls. It contains no consuming-project names or policies.
+
 ## Native optional outputs, scalar inputs and character choices
 
 Reviewed subroutine policies can combine the following independent mappings:
