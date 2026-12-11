@@ -60,8 +60,11 @@ contains
 
     pure integer(int64) function seed_state(seed) result(state)
         integer(int64), intent(in), optional :: seed !! reproducible local seed
-        state = modulo(default_seed, rng_modulus-1_int64) + 1_int64
-        if (present(seed)) state = modulo(seed, rng_modulus-1_int64) + 1_int64
+        ! Normalize a negative remainder without negating the seed.
+        state = mod(default_seed, rng_modulus - 1_int64)
+        if (present(seed)) state = mod(seed, rng_modulus - 1_int64)
+        if (state < 0_int64) state = state + (rng_modulus - 1_int64)
+        state = state + 1_int64
     end function seed_state
 
     real(dp) function normal_draw(state) result(value)

@@ -1,3 +1,22 @@
+## Interpolative RNG seed bounds
+
+The seed-normalization correction and native regression program are original MIT
+SciFort code. Three existing RNG helpers replace signed MODULO evaluation with
+MOD followed by a conditional positive correction and the existing one-based
+state offset. This preserves the positive-modulus mathematical result while
+avoiding the checked GNU Fortran 17 abort observed for the most-negative int64
+seed. RNG constants, update algorithms and default seed values are unchanged.
+The correction follows the mathematical remainder contracts documented by GNU
+Fortran, with no upstream implementation code imported:
+https://gcc.gnu.org/onlinedocs/gfortran/MOD.html and
+https://gcc.gnu.org/onlinedocs/gfortran/MODULO.html .
+
+The nine canonical residues in `test/test_linalg_interpolative_seed_bounds.f90`
+were computed independently using Python arbitrary-precision integer arithmetic.
+The test compares real/complex dense ID/SVD and operator ID/SVD results with the
+corresponding canonical-seed streams, including minimum/maximum int64 inputs.
+No third-party coefficient, numerical implementation or dependency is added.
+
 ## Structural inspection, band reduction and indefinite-solve interfaces
 
 The 14 configurations, generated Fortran/C/Python adapters, project convenience

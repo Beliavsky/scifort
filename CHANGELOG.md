@@ -1,3 +1,11 @@
+## 2026-12-11 - Safe interpolative RNG seed normalization
+
+- Normalize all signed int64 seeds without negating the most-negative value in
+  dense and operator randomized interpolative decomposition/SVD call chains.
+- Preserve the mathematical residue, default seed and ordinary random streams.
+- Add native real/complex boundary tests against independent canonical residues,
+  including both int64 extrema and modulus boundaries, in checked/O3 builds.
+
 ## 2026-12-11 - Generated structural inspection and solve interfaces
 
 - Generate all 34 typed structural inspection, packed band reduction and
