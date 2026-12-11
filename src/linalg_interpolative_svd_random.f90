@@ -39,14 +39,15 @@ module scifort_linalg_interpolative_svd_random
         module procedure random_svd_complex_tol
     end interface randomized_interpolative_svd
 
+! Recursive declarations permit independent callers with checked recursion guards.
 contains
 
-    pure logical function complex_finite(a) result(ok)
+    recursive pure logical function complex_finite(a) result(ok)
         complex(dp), intent(in) :: a(:, :) !! candidate input matrix
         ok = all(ieee_is_finite(real(a, dp))) .and. all(ieee_is_finite(aimag(a)))
     end function complex_finite
 
-    pure integer(int64) function initial_state(seed) result(state)
+    recursive pure integer(int64) function initial_state(seed) result(state)
         integer(int64), intent(in), optional :: seed !! reproducible local seed
         ! Normalize a negative remainder without negating the seed.
         state = mod(default_seed, rng_modulus - 1_int64)
@@ -55,13 +56,13 @@ contains
         state = state + 1_int64
     end function initial_state
 
-    real(dp) function draw_uniform(state) result(x)
+    recursive real(dp) function draw_uniform(state) result(x)
         integer(int64), intent(inout) :: state !! Park-Miller RNG state
         state = modulo(state * rng_multiplier, rng_modulus)
         x = real(state, dp) / real(rng_modulus, dp)
     end function draw_uniform
 
-    real(dp) function draw_normal(state) result(x)
+    recursive real(dp) function draw_normal(state) result(x)
         integer(int64), intent(inout) :: state !! Park-Miller RNG state
         real(dp) :: u1, u2
         u1 = draw_uniform(state)
@@ -69,11 +70,13 @@ contains
         x = sqrt(-2.0_dp * log(u1)) * cos(2.0_dp * pi * u2)
     end function draw_normal
 
-    subroutine real_sketch(a, l, state, y)
-        real(dp), intent(in) :: a(:, :) !! scaled input m-by-n
+    recursive subroutine real_sketch(a, l, state, y)
+        !! Draw a local Gaussian sketch and apply it to the input matrix.
+        !! m=size(a,1); n=size(a,2); 1<=l<=min(m,n); output Y is allocated.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); scaled input m-by-n
         integer, intent(in) :: l !! sketch row count, 1..min(m,n)
         integer(int64), intent(inout) :: state !! local random state
-        real(dp), allocatable, intent(out) :: y(:, :) !! l-by-n row sketch
+        real(dp), allocatable, intent(out) :: y(:, :) !! shape (l,n); l-by-n row sketch
         real(dp), allocatable :: g(:, :)
         integer :: i, j
         allocate(g(l, size(a,1)))
@@ -85,11 +88,13 @@ contains
         y = matmul(g, a)
     end subroutine real_sketch
 
-    subroutine complex_sketch(a, l, state, y)
-        complex(dp), intent(in) :: a(:, :) !! scaled complex input
+    recursive subroutine complex_sketch(a, l, state, y)
+        !! Draw a local Gaussian sketch and apply it to the input matrix.
+        !! m=size(a,1); n=size(a,2); 1<=l<=min(m,n); output Y is allocated.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); scaled complex input
         integer, intent(in) :: l !! sketch row count
         integer(int64), intent(inout) :: state !! local random state
-        complex(dp), allocatable, intent(out) :: y(:, :) !! l-by-n sketch
+        complex(dp), allocatable, intent(out) :: y(:, :) !! shape (l,n); l-by-n sketch
         complex(dp), allocatable :: g(:, :)
         real(dp) :: scale
         integer :: i, j
@@ -105,11 +110,13 @@ contains
 
     ! Compute a true least-squares interpolative fit, using the original
     ! matrix and the pivot order proposed by the small random sketch.
-    subroutine original_id_real(a, k, idx, proj, status)
-        real(dp), intent(in) :: a(:, :) !! original scaled matrix
+    recursive subroutine original_id_real(a, k, idx, proj, status)
+        !! Fit selected-column weights on the original scaled matrix.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based n-column permutation.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); original scaled matrix
         integer, intent(in) :: k !! skeleton size
-        integer, intent(in) :: idx(:) !! one-based column permutation
-        real(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) fit
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
+        real(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) fit
         integer, intent(out) :: status !! success or failure
         integer :: n
         n = size(a,2)
@@ -120,11 +127,13 @@ contains
         call svd_lstsq(a(:,idx(1:k)), a(:,idx(k+1:n)), proj, status)
     end subroutine original_id_real
 
-    subroutine original_id_complex(a, k, idx, proj, status)
-        complex(dp), intent(in) :: a(:, :) !! original scaled matrix
+    recursive subroutine original_id_complex(a, k, idx, proj, status)
+        !! Fit selected-column weights on the original scaled matrix.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based n-column permutation.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); original scaled matrix
         integer, intent(in) :: k !! skeleton size
-        integer, intent(in) :: idx(:) !! one-based column permutation
-        complex(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) fit
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
+        complex(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) fit
         integer, intent(out) :: status !! success or failure
         integer :: n
         n = size(a,2)
@@ -135,11 +144,13 @@ contains
         call svd_lstsq(a(:,idx(1:k)), a(:,idx(k+1:n)), proj, status)
     end subroutine original_id_complex
 
-    pure real(dp) function id_error_real(a, k, idx, proj) result(err)
-        real(dp), intent(in) :: a(:, :) !! scaled original matrix
+    recursive pure real(dp) function id_error_real(a, k, idx, proj) result(err)
+        !! Measure the relative Frobenius residual of a fitted interpolative approximation.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based n-column permutation.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); scaled original matrix
         integer, intent(in) :: k !! selected rank
-        integer, intent(in) :: idx(:) !! pivot ordering
-        real(dp), intent(in) :: proj(:, :) !! original-matrix coefficients
+        integer, intent(in) :: idx(:) !! shape (n); pivot ordering
+        real(dp), intent(in) :: proj(:, :) !! shape (k,n-k); original-matrix coefficients
         real(dp) :: denom
         denom = sqrt(sum(a*a))
         err = 0.0_dp
@@ -151,11 +162,13 @@ contains
         end if
     end function id_error_real
 
-    pure real(dp) function id_error_complex(a, k, idx, proj) result(err)
-        complex(dp), intent(in) :: a(:, :) !! scaled original matrix
+    recursive pure real(dp) function id_error_complex(a, k, idx, proj) result(err)
+        !! Measure the relative Frobenius residual of a fitted interpolative approximation.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based n-column permutation.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); scaled original matrix
         integer, intent(in) :: k !! selected rank
-        integer, intent(in) :: idx(:) !! pivot ordering
-        complex(dp), intent(in) :: proj(:, :) !! original-matrix coefficients
+        integer, intent(in) :: idx(:) !! shape (n); pivot ordering
+        complex(dp), intent(in) :: proj(:, :) !! shape (k,n-k); original-matrix coefficients
         real(dp) :: denom
         denom = sqrt(sum(abs(a)**2))
         err = 0.0_dp
@@ -169,11 +182,13 @@ contains
 
     ! QR of the row sketch ONLY, not QR of all m rows of A.  For a fixed
     ! rank k, the sketch has at most k+oversampling rows.
-    subroutine choose_real(a, l, state, idx, status)
-        real(dp), intent(in) :: a(:, :) !! scaled matrix
+    recursive subroutine choose_real(a, l, state, idx, status)
+        !! Choose a pivot permutation from a local random sketch.
+        !! m=size(a,1); n=size(a,2); 1<=l<=min(m,n); idx is allocated on success.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); scaled matrix
         integer, intent(in) :: l !! row sketch size
         integer(int64), intent(inout) :: state !! seeded state
-        integer, allocatable, intent(out) :: idx(:) !! pivot ordering
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); pivot ordering
         integer, intent(out) :: status !! QR status
         real(dp), allocatable :: y(:, :), af(:, :), tau(:)
         call real_sketch(a, l, state, y)
@@ -181,11 +196,13 @@ contains
         call qr_factor(y,af,tau,status,idx)
     end subroutine choose_real
 
-    subroutine choose_complex(a, l, state, idx, status)
-        complex(dp), intent(in) :: a(:, :) !! scaled matrix
+    recursive subroutine choose_complex(a, l, state, idx, status)
+        !! Choose a pivot permutation from a local random sketch.
+        !! m=size(a,1); n=size(a,2); 1<=l<=min(m,n); idx is allocated on success.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); scaled matrix
         integer, intent(in) :: l !! row sketch size
         integer(int64), intent(inout) :: state !! seeded state
-        integer, allocatable, intent(out) :: idx(:) !! pivot ordering
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); pivot ordering
         integer, intent(out) :: status !! QR status
         complex(dp), allocatable :: y(:, :), af(:, :), tau(:)
         call complex_sketch(a, l, state, y)
@@ -193,36 +210,51 @@ contains
         call qr_factor(y,af,tau,status,idx)
     end subroutine choose_complex
 
-    subroutine real_factors(a, k, idx, proj, u, s, v, status)
-        real(dp), intent(in) :: a(:, :) !! scaled matrix
+    recursive subroutine real_factors(a, k, idx, proj, u, s, v, status)
+        !! Convert selected columns and fitted weights to thin SVD factors.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based n-column permutation.
+        !! V contains right vectors, not their adjoint.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); scaled matrix
         integer, intent(in) :: k !! selected rank
-        integer, intent(in) :: idx(:) !! pivot permutation
-        real(dp), intent(in) :: proj(:, :) !! interpolation coefficients
-        real(dp), intent(out) :: u(:, :) !! left singular vectors
-        real(dp), intent(out) :: s(:) !! scaled singular values
-        real(dp), intent(out) :: v(:, :) !! right singular vectors
+        integer, intent(in) :: idx(:) !! shape (n); pivot permutation
+        real(dp), intent(in) :: proj(:, :) !! shape (k,n-k); interpolation coefficients
+        real(dp), intent(out) :: u(:, :) !! shape (m,k); left singular vectors
+        real(dp), intent(out) :: s(:) !! shape (k); scaled singular values
+        real(dp), intent(out) :: v(:, :) !! shape (n,k); right singular vectors
         integer, intent(out) :: status !! factorization status
         call id_to_svd(a(:,idx(1:k)),idx,proj,u,s,v,status)
     end subroutine real_factors
 
-    subroutine complex_factors(a, k, idx, proj, u, s, v, status)
-        complex(dp), intent(in) :: a(:, :) !! scaled matrix
+    recursive subroutine complex_factors(a, k, idx, proj, u, s, v, status)
+        !! Convert selected columns and fitted weights to thin SVD factors.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based n-column permutation.
+        !! V contains right vectors, not their adjoint.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); scaled matrix
         integer, intent(in) :: k !! selected rank
-        integer, intent(in) :: idx(:) !! pivot permutation
-        complex(dp), intent(in) :: proj(:, :) !! interpolation coefficients
-        complex(dp), intent(out) :: u(:, :) !! left singular vectors
-        real(dp), intent(out) :: s(:) !! scaled singular values
-        complex(dp), intent(out) :: v(:, :) !! right singular vectors
+        integer, intent(in) :: idx(:) !! shape (n); pivot permutation
+        complex(dp), intent(in) :: proj(:, :) !! shape (k,n-k); interpolation coefficients
+        complex(dp), intent(out) :: u(:, :) !! shape (m,k); left singular vectors
+        real(dp), intent(out) :: s(:) !! shape (k); scaled singular values
+        complex(dp), intent(out) :: v(:, :) !! shape (n,k); right singular vectors
         integer, intent(out) :: status !! factorization status
         call id_to_svd(a(:,idx(1:k)),idx,proj,u,s,v,status)
     end subroutine complex_factors
 
-    subroutine random_svd_real_rank(a, k, u, s, v, status, seed, oversampling)
-        real(dp), intent(in) :: a(:, :) !! m-by-n input
+    recursive subroutine random_svd_real_rank(a, k, u, s, v, status, seed, oversampling)
+        !! Compute thin SVD factors through seeded randomized interpolative decomposition.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension rank_extent = size(u,2)
+        !! @require rank_extent >= 0
+        !! m,n>=0; integer rank k is in 0..min(m,n); rank_extent=k and tail=n-k.
+        !! S contains descending singular values; V contains right vectors, not their adjoint.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n input
         integer, intent(in) :: k !! target rank, 0..min(m,n)
-        real(dp), intent(out) :: u(:, :) !! m-by-k orthonormal columns
-        real(dp), intent(out) :: s(:) !! k singular values, descending
-        real(dp), intent(out) :: v(:, :) !! n-by-k orthonormal columns
+        real(dp), intent(out) :: u(:, :) !! shape (m,rank_extent); m-by-k orthonormal columns
+        real(dp), intent(out) :: s(:) !! shape (rank_extent); k singular values, descending
+        real(dp), intent(out) :: v(:, :) !! shape (n,rank_extent); n-by-k orthonormal columns
         integer, intent(out) :: status !! linalg_status_* code
         integer(int64), optional, intent(in) :: seed !! reproducible local RNG seed
         integer, optional, intent(in) :: oversampling !! extra sketch rows, default 8
@@ -271,12 +303,21 @@ contains
         end if
     end subroutine random_svd_real_rank
 
-    subroutine random_svd_complex_rank(a, k, u, s, v, status, seed, oversampling)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n complex input
+    recursive subroutine random_svd_complex_rank(a, k, u, s, v, status, seed, oversampling)
+        !! Compute thin SVD factors through seeded randomized interpolative decomposition.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension rank_extent = size(u,2)
+        !! @require rank_extent >= 0
+        !! m,n>=0; integer rank k is in 0..min(m,n); rank_extent=k and tail=n-k.
+        !! S contains descending singular values; V contains right vectors, not their adjoint.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n complex input
         integer, intent(in) :: k !! target rank
-        complex(dp), intent(out) :: u(:, :) !! m-by-k orthonormal columns
-        real(dp), intent(out) :: s(:) !! k singular values, descending
-        complex(dp), intent(out) :: v(:, :) !! n-by-k orthonormal columns
+        complex(dp), intent(out) :: u(:, :) !! shape (m,rank_extent); m-by-k orthonormal columns
+        real(dp), intent(out) :: s(:) !! shape (rank_extent); k singular values, descending
+        complex(dp), intent(out) :: v(:, :) !! shape (n,rank_extent); n-by-k orthonormal columns
         integer, intent(out) :: status !! linalg_status_* code
         integer(int64), optional, intent(in) :: seed !! reproducible local RNG seed
         integer, optional, intent(in) :: oversampling !! extra sketch rows, default 8
@@ -324,13 +365,17 @@ contains
         end if
     end subroutine random_svd_complex_rank
 
-    subroutine random_svd_real_tol(a, eps, k, u, s, v, status, seed, oversampling)
-        real(dp), intent(in) :: a(:, :) !! m-by-n matrix
+    recursive subroutine random_svd_real_tol(a, eps, k, u, s, v, status, seed, oversampling)
+        !! Select a native interpolative rank by a relative Frobenius criterion.
+        !! m=size(a,1)>=0; n=size(a,2)>=0; on success 0<=k<=min(m,n).
+        !! Output shapes describe success; native failure may leave allocated empty results.
+        !! Native tolerance and seed/oversampling defaults are preserved.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix
         real(dp), intent(in) :: eps !! relative Frobenius tolerance, 0 <= eps < 1
         integer, intent(out) :: k !! selected numerical rank
-        real(dp), allocatable, intent(out) :: u(:, :) !! allocated m-by-k vectors
-        real(dp), allocatable, intent(out) :: s(:) !! allocated k singular values
-        real(dp), allocatable, intent(out) :: v(:, :) !! allocated n-by-k vectors
+        real(dp), allocatable, intent(out) :: u(:, :) !! shape (m,k); allocated m-by-k vectors
+        real(dp), allocatable, intent(out) :: s(:) !! shape (k); allocated k singular values
+        real(dp), allocatable, intent(out) :: v(:, :) !! shape (n,k); allocated n-by-k vectors
         integer, intent(out) :: status !! linalg_status_* code
         integer(int64), optional, intent(in) :: seed !! reproducible local seed
         integer, optional, intent(in) :: oversampling !! extra sketch rows, default 8
@@ -404,13 +449,17 @@ contains
         end if
     end subroutine random_svd_real_tol
 
-    subroutine random_svd_complex_tol(a, eps, k, u, s, v, status, seed, oversampling)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n complex matrix
+    recursive subroutine random_svd_complex_tol(a, eps, k, u, s, v, status, seed, oversampling)
+        !! Select a native interpolative rank by a relative Frobenius criterion.
+        !! m=size(a,1)>=0; n=size(a,2)>=0; on success 0<=k<=min(m,n).
+        !! Output shapes describe success; native failure may leave allocated empty results.
+        !! Native tolerance and seed/oversampling defaults are preserved.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n complex matrix
         real(dp), intent(in) :: eps !! relative Frobenius tolerance, 0 <= eps < 1
         integer, intent(out) :: k !! selected numerical rank
-        complex(dp), allocatable, intent(out) :: u(:, :) !! allocated m-by-k vectors
-        real(dp), allocatable, intent(out) :: s(:) !! allocated k singular values
-        complex(dp), allocatable, intent(out) :: v(:, :) !! allocated n-by-k vectors
+        complex(dp), allocatable, intent(out) :: u(:, :) !! shape (m,k); allocated m-by-k vectors
+        real(dp), allocatable, intent(out) :: s(:) !! shape (k); allocated k singular values
+        complex(dp), allocatable, intent(out) :: v(:, :) !! shape (n,k); allocated n-by-k vectors
         integer, intent(out) :: status !! linalg_status_* code
         integer(int64), optional, intent(in) :: seed !! reproducible local seed
         integer, optional, intent(in) :: oversampling !! extra sketch rows, default 8

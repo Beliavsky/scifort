@@ -1,0 +1,108 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "idx",
+        "proj"
+      ],
+      "arguments": [
+        "a",
+        "k",
+        "idx",
+        "proj",
+        "status",
+        "has_seed",
+        "seed",
+        "has_oversampling",
+        "oversampling"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "proj": "interleaved_f64"
+      },
+      "dimension_inputs": {
+        "rank_extent": "k"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "rank_extent",
+        "tail"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0,
+        "rank_extent": 0,
+        "tail": 0
+      },
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "random_id_complex_fixed",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "oversampling": "has_oversampling",
+        "seed": "has_seed"
+      },
+      "output_error_status": 9,
+      "procedure": "randomized_interp_decomp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          },
+          "rank_extent": {
+            "argument": "proj",
+            "axis": 1
+          },
+          "tail": {
+            "argument": "proj",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0,
+          "rank_extent": 0,
+          "tail": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "rank_extent",
+          "tail"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_id_random_complex_randomized_interp_decomp"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_interpolative_random.f90",
+  "source_sha256": "174056d990963029d5030a1fab37a2448f5593d28ae979959ab7bbfc95bab743"
+}

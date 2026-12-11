@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2932,
+    "array_adapters": 2944,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4226,
-    "python": 4124,
+    "exports": 4238,
+    "python": 4136,
     "scalar": 1192
   },
   "procedures": [
@@ -18206,6 +18206,30 @@
       "python": "integrals.sici_array"
     },
     {
+      "array_adapter": "scifort_id_adaptive_complex_interp_decomp_tol",
+      "module": "scifort_interpolative_bridge",
+      "procedure": "interp_decomp_tol",
+      "python": "id_adaptive_complex.interp_decomp_tol"
+    },
+    {
+      "array_adapter": "scifort_id_adaptive_complex_interpolative_svd_tol",
+      "module": "scifort_interpolative_bridge",
+      "procedure": "interpolative_svd_tol",
+      "python": "id_adaptive_complex.interpolative_svd_tol"
+    },
+    {
+      "array_adapter": "scifort_id_adaptive_complex_randomized_interp_decomp_tol",
+      "module": "scifort_interpolative_bridge",
+      "procedure": "randomized_interp_decomp_tol",
+      "python": "id_adaptive_complex.randomized_interp_decomp_tol"
+    },
+    {
+      "array_adapter": "scifort_id_adaptive_complex_randomized_interpolative_svd_tol",
+      "module": "scifort_interpolative_bridge",
+      "procedure": "randomized_interpolative_svd_tol",
+      "python": "id_adaptive_complex.randomized_interpolative_svd_tol"
+    },
+    {
       "bulk": "scifort_invgamma_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_invgamma_cdf_elementwise_f64",
@@ -20392,6 +20416,54 @@
       "module": "scifort_linalg_indefinite_solve",
       "procedure": "solve_indefinite",
       "python": "indefinite_complex_vector.solve_indefinite"
+    },
+    {
+      "array_adapter": "scifort_id_fixed_complex_id_to_svd",
+      "module": "scifort_linalg_interpolative",
+      "procedure": "id_to_svd",
+      "python": "id_fixed_complex.id_to_svd"
+    },
+    {
+      "array_adapter": "scifort_id_fixed_complex_interp_decomp",
+      "module": "scifort_linalg_interpolative",
+      "procedure": "interp_decomp",
+      "python": "id_fixed_complex.interp_decomp"
+    },
+    {
+      "array_adapter": "scifort_id_fixed_complex_reconstruct_interp_matrix",
+      "module": "scifort_linalg_interpolative",
+      "procedure": "reconstruct_interp_matrix",
+      "python": "id_fixed_complex.reconstruct_interp_matrix"
+    },
+    {
+      "array_adapter": "scifort_id_fixed_complex_reconstruct_matrix_from_id",
+      "module": "scifort_linalg_interpolative",
+      "procedure": "reconstruct_matrix_from_id",
+      "python": "id_fixed_complex.reconstruct_matrix_from_id"
+    },
+    {
+      "array_adapter": "scifort_id_fixed_complex_reconstruct_skel_matrix",
+      "module": "scifort_linalg_interpolative",
+      "procedure": "reconstruct_skel_matrix",
+      "python": "id_fixed_complex.reconstruct_skel_matrix"
+    },
+    {
+      "array_adapter": "scifort_id_random_complex_randomized_interp_decomp",
+      "module": "scifort_linalg_interpolative_random",
+      "procedure": "randomized_interp_decomp",
+      "python": "id_random_complex.randomized_interp_decomp"
+    },
+    {
+      "array_adapter": "scifort_id_svd_complex_interpolative_svd",
+      "module": "scifort_linalg_interpolative_svd",
+      "procedure": "interpolative_svd",
+      "python": "id_svd_complex.interpolative_svd"
+    },
+    {
+      "array_adapter": "scifort_id_svd_random_complex_randomized_interpolative_svd",
+      "module": "scifort_linalg_interpolative_svd_random",
+      "procedure": "randomized_interpolative_svd",
+      "python": "id_svd_random_complex.randomized_interpolative_svd"
     },
     {
       "array_adapter": "scifort_khatri_rao_c_c_32",

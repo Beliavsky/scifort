@@ -26146,6 +26146,114 @@
           "ne": 0
         }
       }
+    },
+    "id_adaptive_real": {
+      "manifests": [
+        "bindings/cabi_config/id_adaptive_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "interp_decomp_tol": {
+          "cap": 0
+        },
+        "randomized_interp_decomp_tol": {
+          "cap": 0
+        },
+        "interpolative_svd_tol": {
+          "cap": 0
+        },
+        "randomized_interpolative_svd_tol": {
+          "cap": 0
+        }
+      }
+    },
+    "id_adaptive_complex": {
+      "manifests": [
+        "bindings/cabi_config/id_adaptive_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "interp_decomp_tol": {
+          "cap": 0
+        },
+        "randomized_interp_decomp_tol": {
+          "cap": 0
+        },
+        "interpolative_svd_tol": {
+          "cap": 0
+        },
+        "randomized_interpolative_svd_tol": {
+          "cap": 0
+        }
+      }
+    },
+    "id_fixed_real": {
+      "manifests": [
+        "bindings/cabi_config/id_fixed_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "interp_decomp": {
+          "tail": 0
+        }
+      }
+    },
+    "id_svd_real": {
+      "manifests": [
+        "bindings/cabi_config/id_svd_real.json"
+      ],
+      "defaults": {}
+    },
+    "id_random_real": {
+      "manifests": [
+        "bindings/cabi_config/id_random_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "randomized_interp_decomp": {
+          "tail": 0
+        }
+      }
+    },
+    "id_svd_random_real": {
+      "manifests": [
+        "bindings/cabi_config/id_svd_random_real.json"
+      ],
+      "defaults": {}
+    },
+    "id_fixed_complex": {
+      "manifests": [
+        "bindings/cabi_config/id_fixed_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "interp_decomp": {
+          "tail": 0
+        }
+      }
+    },
+    "id_svd_complex": {
+      "manifests": [
+        "bindings/cabi_config/id_svd_complex.json"
+      ],
+      "defaults": {}
+    },
+    "id_random_complex": {
+      "manifests": [
+        "bindings/cabi_config/id_random_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "randomized_interp_decomp": {
+          "tail": 0
+        }
+      }
+    },
+    "id_svd_random_complex": {
+      "manifests": [
+        "bindings/cabi_config/id_svd_random_complex.json"
+      ],
+      "defaults": {}
     }
   },
   "reduction_facades": {

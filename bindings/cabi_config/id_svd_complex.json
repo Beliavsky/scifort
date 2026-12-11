@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_interpolative_svd.f90",
+  "module": "scifort_linalg_interpolative_svd",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_id_svd_complex",
+  "header_guard": "SCIFORT_GENERATED_ID_SVD_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "interpolative_svd": "interpolative_svd_complex_rank"
+  },
+  "subroutines": {
+    "interpolative_svd": {
+      "symbol": "scifort_id_svd_complex_interpolative_svd",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "rank_extent",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "u": [
+          "m",
+          "rank_extent"
+        ],
+        "s": [
+          "rank_extent"
+        ],
+        "v": [
+          "n",
+          "rank_extent"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute thin SVD factors through deterministic interpolative decomposition.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "m-by-n complex matrix",
+        "k": "target rank, 0 <= k <= min(m,n)",
+        "u": "m-by-k orthonormal left vectors",
+        "s": "k nonnegative singular values",
+        "v": "n-by-k orthonormal right vectors",
+        "status": "linalg_status_* outcome"
+      },
+      "dimension_inputs": {
+        "rank_extent": "k"
+      }
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "rank_extent": "candidate rank_extent extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/id_svd_complex_generated.f90",
+    "header": "include/scifort_generated_id_svd_complex.h",
+    "coverage": "bindings/cabi_config/id_svd_complex_coverage.json",
+    "shape_documentation": "docs/id_svd_complex_shapes.md"
+  }
+}

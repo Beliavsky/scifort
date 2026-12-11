@@ -1,0 +1,282 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_interpolative.f90",
+  "module": "scifort_linalg_interpolative",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_id_fixed_real",
+  "header_guard": "SCIFORT_GENERATED_ID_FIXED_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "interp_decomp": "interp_real_rank",
+    "reconstruct_skel_matrix": "skeleton_real",
+    "reconstruct_interp_matrix": "interp_matrix_real",
+    "reconstruct_matrix_from_id": "reconstruct_real",
+    "id_to_svd": "id_to_svd_real"
+  },
+  "subroutines": {
+    "interp_decomp": {
+      "symbol": "scifort_id_fixed_real_interp_decomp",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "rank_extent",
+          "minimum": 0
+        },
+        {
+          "name": "tail",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "rank_extent",
+          "tail"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a fixed-rank column interpolative decomposition using pivoted QR.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "m-by-n real matrix",
+        "k": "requested rank, 0 <= k <= min(m,n)",
+        "idx": "one-based pivoted column indices",
+        "proj": "k-by-(n-k) interpolation coefficients",
+        "status": "linalg_status_* outcome"
+      },
+      "dimension_inputs": {
+        "rank_extent": "k"
+      },
+      "allocatable_outputs": [
+        "idx",
+        "proj"
+      ],
+      "output_error_status": 9
+    },
+    "reconstruct_skel_matrix": {
+      "symbol": "scifort_id_fixed_real_reconstruct_skel_matrix",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "rank_extent",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "idx": [
+          "n"
+        ],
+        "b": [
+          "m",
+          "rank_extent"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Extract original matrix columns selected by an interpolative permutation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "original m-by-n real matrix",
+        "k": "number of selected columns",
+        "idx": "one-based permutation, length n",
+        "b": "m-by-k skeleton column matrix",
+        "status": "linalg_status_* outcome"
+      },
+      "dimension_inputs": {
+        "rank_extent": "k"
+      }
+    },
+    "reconstruct_interp_matrix": {
+      "symbol": "scifort_id_fixed_real_reconstruct_interp_matrix",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "tail",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "k",
+          "tail"
+        ],
+        "p": [
+          "k",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble the identity-and-coefficient interpolation matrix in original column order.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "idx": "one-based permutation of n columns",
+        "proj": "k-by-(n-k) coefficients",
+        "p": "k-by-n interpolation matrix",
+        "status": "linalg_status_* outcome"
+      }
+    },
+    "reconstruct_matrix_from_id": {
+      "symbol": "scifort_id_fixed_real_reconstruct_matrix_from_id",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "tail",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "m",
+          "k"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "k",
+          "tail"
+        ],
+        "a": [
+          "m",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Convert skeleton columns and interpolation coefficients into the reconstructed matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "m-by-k skeleton matrix",
+        "idx": "one-based column permutation",
+        "proj": "k-by-(n-k) interpolation coefficients",
+        "a": "reconstructed m-by-n matrix",
+        "status": "linalg_status_* outcome"
+      }
+    },
+    "id_to_svd": {
+      "symbol": "scifort_id_fixed_real_id_to_svd",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "tail",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "m",
+          "k"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "k",
+          "tail"
+        ],
+        "u": [
+          "m",
+          "k"
+        ],
+        "s": [
+          "k"
+        ],
+        "v": [
+          "n",
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Convert skeleton columns and interpolation coefficients into thin SVD factors.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "m-by-k skeleton matrix",
+        "idx": "one-based column permutation",
+        "proj": "k-by-(n-k) interpolation coefficients",
+        "u": "m-by-k left singular vectors",
+        "s": "k singular values, descending",
+        "v": "n-by-k right singular vectors (not V^T)",
+        "status": "linalg_status_* outcome"
+      }
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "rank_extent": "candidate rank_extent extent",
+    "tail": "candidate tail extent",
+    "k": "candidate k extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/id_fixed_real_generated.f90",
+    "header": "include/scifort_generated_id_fixed_real.h",
+    "coverage": "bindings/cabi_config/id_fixed_real_coverage.json",
+    "shape_documentation": "docs/id_fixed_real_shapes.md"
+  }
+}

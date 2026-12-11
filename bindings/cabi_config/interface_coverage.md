@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4226 |
+| exports | 4238 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2932 |
+| array_adapters | 2944 |
 | elementwise | 1192 |
-| python | 4124 |
+| python | 4136 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2647,6 +2647,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_integrals_bridge | integrals_shichi_array |  |  | scifort_shichi_array_f64 |  | integrals.shichi_array |
 | scifort_integrals_bridge | integrals_sici |  |  | scifort_sici_f64 |  | integrals.sici |
 | scifort_integrals_bridge | integrals_sici_array |  |  | scifort_sici_array_f64 |  | integrals.sici_array |
+| scifort_interpolative_bridge | interp_decomp_tol |  |  | scifort_id_adaptive_complex_interp_decomp_tol |  | id_adaptive_complex.interp_decomp_tol |
+| scifort_interpolative_bridge | interpolative_svd_tol |  |  | scifort_id_adaptive_complex_interpolative_svd_tol |  | id_adaptive_complex.interpolative_svd_tol |
+| scifort_interpolative_bridge | randomized_interp_decomp_tol |  |  | scifort_id_adaptive_complex_randomized_interp_decomp_tol |  | id_adaptive_complex.randomized_interp_decomp_tol |
+| scifort_interpolative_bridge | randomized_interpolative_svd_tol |  |  | scifort_id_adaptive_complex_randomized_interpolative_svd_tol |  | id_adaptive_complex.randomized_interpolative_svd_tol |
 | scifort_invgamma_probability_bridge | invgamma_cdf | scifort_invgamma_cdf_f64 | scifort_invgamma_cdf_vec_f64 |  | scifort_invgamma_cdf_elementwise_f64 | invgamma.cdf |
 | scifort_invgamma_probability_bridge | invgamma_isf | scifort_invgamma_isf_f64 | scifort_invgamma_isf_vec_f64 |  | scifort_invgamma_isf_elementwise_f64 | invgamma.isf |
 | scifort_invgamma_probability_bridge | invgamma_logcdf | scifort_invgamma_logcdf_f64 | scifort_invgamma_logcdf_vec_f64 |  | scifort_invgamma_logcdf_elementwise_f64 | invgamma.logcdf |
@@ -2913,6 +2917,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_hilbert | invhilbert_exact_decimal |  |  |  |  |  |
 | scifort_linalg_indefinite_solve | ldl_solve |  |  | scifort_indefinite_complex_vector_ldl_solve |  | indefinite_complex_vector.ldl_solve |
 | scifort_linalg_indefinite_solve | solve_indefinite |  |  | scifort_indefinite_complex_vector_solve_indefinite |  | indefinite_complex_vector.solve_indefinite |
+| scifort_linalg_interpolative | id_to_svd |  |  | scifort_id_fixed_complex_id_to_svd |  | id_fixed_complex.id_to_svd |
+| scifort_linalg_interpolative | interp_decomp |  |  | scifort_id_fixed_complex_interp_decomp |  | id_fixed_complex.interp_decomp |
+| scifort_linalg_interpolative | reconstruct_interp_matrix |  |  | scifort_id_fixed_complex_reconstruct_interp_matrix |  | id_fixed_complex.reconstruct_interp_matrix |
+| scifort_linalg_interpolative | reconstruct_matrix_from_id |  |  | scifort_id_fixed_complex_reconstruct_matrix_from_id |  | id_fixed_complex.reconstruct_matrix_from_id |
+| scifort_linalg_interpolative | reconstruct_skel_matrix |  |  | scifort_id_fixed_complex_reconstruct_skel_matrix |  | id_fixed_complex.reconstruct_skel_matrix |
+| scifort_linalg_interpolative_random | randomized_interp_decomp |  |  | scifort_id_random_complex_randomized_interp_decomp |  | id_random_complex.randomized_interp_decomp |
+| scifort_linalg_interpolative_svd | interpolative_svd |  |  | scifort_id_svd_complex_interpolative_svd |  | id_svd_complex.interpolative_svd |
+| scifort_linalg_interpolative_svd_random | randomized_interpolative_svd |  |  | scifort_id_svd_random_complex_randomized_interpolative_svd |  | id_svd_random_complex.randomized_interpolative_svd |
 | scifort_linalg_khatri_rao | khatri_rao |  |  | scifort_khatri_rao_c_c_32 |  | khatri_rao_c_c_32.khatri_rao |
 | scifort_linalg_ldl | ldl |  |  | scifort_ldl_complex_ldl |  | ldl_complex.ldl |
 | scifort_linalg_leslie | leslie |  |  | scifort_matrix_leslie_cc_batch_leslie_f64 |  | matrix_leslie_cc_batch.leslie |

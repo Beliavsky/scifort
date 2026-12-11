@@ -1,3 +1,14 @@
+## 2026-12-11 - Generated dense interpolative interfaces
+
+- Generate 24 real/complex fixed/adaptive ID, reconstruction and interpolative
+  SVD methods from ten configurations, retaining native Frobenius conventions.
+- Use small capacity-copy bridges for rank-selected allocations; preserve seed
+  and oversampling absence, one-based C indices and zero-based Python indices.
+- Document native shape contracts and permit independent checked callers through
+  reviewed recursive local-state procedures and generated adapters.
+- Add exact native/C, strict C/C++, reconstruction, capacity, boundary,
+  repeatability, concurrency and dependent native-operator regression checks.
+
 ## 2026-12-11 - Safe interpolative RNG seed normalization
 
 - Normalize all signed int64 seeds without negating the most-negative value in

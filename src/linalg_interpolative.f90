@@ -40,15 +40,18 @@ module scifort_linalg_interpolative
         module procedure id_to_svd_real, id_to_svd_complex
     end interface id_to_svd
 
+! Recursive declarations permit independent callers with checked recursion guards.
 contains
 
-    pure logical function finite_complex(a) result(ok)
+    recursive pure logical function finite_complex(a) result(ok)
         complex(dp), intent(in) :: a(:, :) !! complex input values
         ok = all(ieee_is_finite(real(a,dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_complex
 
-    pure logical function valid_indices(idx) result(ok)
-        integer, intent(in) :: idx(:) !! one-based permutation of columns 1:n
+    recursive pure logical function valid_indices(idx) result(ok)
+        !! Validate a candidate permutation of n column indices.
+        !! n=size(idx)>=0; invalid entries return false.
+        integer, intent(in) :: idx(:) !! shape (n); one-based permutation of columns 1:n
         logical :: seen(size(idx))
         integer :: i, n
         n = size(idx)
@@ -65,8 +68,10 @@ contains
     ! Frobenius-norm tail of the triangular R, scaled before squaring.
     ! Selecting a rank from ||R(k+1:,:)||_F gives a deterministic
     ! Frobenius error certificate for the interpolative approximation.
-    integer function rank_from_qr_real(af, eps, scale) result(k)
-        real(dp), intent(in) :: af(:, :) !! Householder QR with upper-triangular R
+    recursive integer function rank_from_qr_real(af, eps, scale) result(k)
+        !! Select rank from the scaled triangular QR tail.
+        !! m=size(af,1)>=0; n=size(af,2)>=0; returned rank is in 0..min(m,n).
+        real(dp), intent(in) :: af(:, :) !! shape (m,n); Householder QR with upper-triangular R
         real(dp), intent(in) :: eps !! requested relative Frobenius error, 0 <= eps < 1
         real(dp), intent(in) :: scale !! positive scale of original input
         real(dp), allocatable :: row_energy(:)
@@ -89,8 +94,10 @@ contains
         end do
     end function rank_from_qr_real
 
-    integer function rank_from_qr_complex(af, eps, scale) result(k)
-        complex(dp), intent(in) :: af(:, :) !! complex Householder QR
+    recursive integer function rank_from_qr_complex(af, eps, scale) result(k)
+        !! Select rank from the scaled triangular QR tail.
+        !! m=size(af,1)>=0; n=size(af,2)>=0; returned rank is in 0..min(m,n).
+        complex(dp), intent(in) :: af(:, :) !! shape (m,n); complex Householder QR
         real(dp), intent(in) :: eps !! requested relative Frobenius error
         real(dp), intent(in) :: scale !! positive input scale
         real(dp), allocatable :: row_energy(:)
@@ -113,11 +120,22 @@ contains
         end do
     end function rank_from_qr_complex
 
-    subroutine interp_real_rank(a, k, idx, proj, status)
-        real(dp), intent(in) :: a(:, :) !! m-by-n real matrix
+    recursive subroutine interp_real_rank(a, k, idx, proj, status)
+        !! Compute a fixed-rank column interpolative decomposition using pivoted QR.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension rank_extent = size(proj,1)
+        !! @require rank_extent >= 0
+        !! @dimension tail = size(proj,2)
+        !! @require tail >= 0
+        !! m,n>=0; integer rank k is in 0..min(m,n); rank_extent=k and tail=n-k.
+        !! idx contains each one-based index 1..n once. Empty extents are permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n real matrix
         integer, intent(in) :: k !! requested rank, 0 <= k <= min(m,n)
-        integer, allocatable, intent(out) :: idx(:) !! one-based pivoted column indices
-        real(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); one-based pivoted column indices
+        real(dp), allocatable, intent(out) :: proj(:, :) !! shape (rank_extent,tail); k-by-(n-k) interpolation coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), allocatable :: af(:, :), tau(:)
         integer :: m, n, i
@@ -143,11 +161,22 @@ contains
         if (status /= linalg_status_success) proj = 0.0_dp
     end subroutine interp_real_rank
 
-    subroutine interp_complex_rank(a, k, idx, proj, status)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n complex matrix
+    recursive subroutine interp_complex_rank(a, k, idx, proj, status)
+        !! Compute a fixed-rank column interpolative decomposition using pivoted QR.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension rank_extent = size(proj,1)
+        !! @require rank_extent >= 0
+        !! @dimension tail = size(proj,2)
+        !! @require tail >= 0
+        !! m,n>=0; integer rank k is in 0..min(m,n); rank_extent=k and tail=n-k.
+        !! idx contains each one-based index 1..n once. Empty extents are permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n complex matrix
         integer, intent(in) :: k !! requested rank, 0 <= k <= min(m,n)
-        integer, allocatable, intent(out) :: idx(:) !! one-based pivoted column indices
-        complex(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); one-based pivoted column indices
+        complex(dp), allocatable, intent(out) :: proj(:, :) !! shape (rank_extent,tail); k-by-(n-k) interpolation coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp), allocatable :: af(:, :), tau(:)
         integer :: m, n, i
@@ -173,12 +202,16 @@ contains
         if (status /= linalg_status_success) proj = cmplx(0.0_dp,0.0_dp,dp)
     end subroutine interp_complex_rank
 
-    subroutine interp_real_tol(a, eps, k, idx, proj, status)
-        real(dp), intent(in) :: a(:, :) !! m-by-n real matrix
+    recursive subroutine interp_real_tol(a, eps, k, idx, proj, status)
+        !! Select a native interpolative rank by a relative Frobenius criterion.
+        !! m=size(a,1)>=0; n=size(a,2)>=0; on success 0<=k<=min(m,n).
+        !! Output shapes describe success; native failure may leave allocated empty results.
+        !! Native tolerance and seed/oversampling defaults are preserved.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n real matrix
         real(dp), intent(in) :: eps !! relative Frobenius error, 0 <= eps < 1
         integer, intent(out) :: k !! selected rank
-        integer, allocatable, intent(out) :: idx(:) !! one-based pivoted column indices
-        real(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); one-based pivoted column indices
+        real(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) interpolation coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), allocatable :: af(:, :), tau(:)
         real(dp) :: scale
@@ -223,12 +256,16 @@ contains
         end if
     end subroutine interp_real_tol
 
-    subroutine interp_complex_tol(a, eps, k, idx, proj, status)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n complex matrix
+    recursive subroutine interp_complex_tol(a, eps, k, idx, proj, status)
+        !! Select a native interpolative rank by a relative Frobenius criterion.
+        !! m=size(a,1)>=0; n=size(a,2)>=0; on success 0<=k<=min(m,n).
+        !! Output shapes describe success; native failure may leave allocated empty results.
+        !! Native tolerance and seed/oversampling defaults are preserved.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n complex matrix
         real(dp), intent(in) :: eps !! relative Frobenius error, 0 <= eps < 1
         integer, intent(out) :: k !! selected rank
-        integer, allocatable, intent(out) :: idx(:) !! one-based pivoted column indices
-        complex(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); one-based pivoted column indices
+        complex(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) interpolation coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp), allocatable :: af(:, :), tau(:)
         real(dp) :: scale
@@ -273,12 +310,15 @@ contains
         end if
     end subroutine interp_complex_tol
 
-    subroutine projection_real(a, af, k, idx, proj, status)
-        real(dp), intent(in) :: a(:, :) !! original m-by-n matrix
-        real(dp), intent(in) :: af(:, :) !! pivoted QR factors of a
+    recursive subroutine projection_real(a, af, k, idx, proj, status)
+        !! Recover interpolation weights by triangular substitution or native least squares.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based n-column permutation.
+        !! AF contains the matching pivoted QR factors of A.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); original m-by-n matrix
+        real(dp), intent(in) :: af(:, :) !! shape (m,n); pivoted QR factors of a
         integer, intent(in) :: k !! selected rank
-        integer, intent(in) :: idx(:) !! pivoted columns
-        real(dp), intent(out) :: proj(:, :) !! interpolation coefficients
+        integer, intent(in) :: idx(:) !! shape (n); pivoted columns
+        real(dp), intent(out) :: proj(:, :) !! shape (k,n-k); interpolation coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp) :: cutoff, rhs, scale
         integer :: n, i, j
@@ -303,12 +343,15 @@ contains
         if (.not. all(ieee_is_finite(proj))) status = linalg_status_no_convergence
     end subroutine projection_real
 
-    subroutine projection_complex(a, af, k, idx, proj, status)
-        complex(dp), intent(in) :: a(:, :) !! original m-by-n matrix
-        complex(dp), intent(in) :: af(:, :) !! pivoted QR factors of a
+    recursive subroutine projection_complex(a, af, k, idx, proj, status)
+        !! Recover interpolation weights by triangular substitution or native least squares.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based n-column permutation.
+        !! AF contains the matching pivoted QR factors of A.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); original m-by-n matrix
+        complex(dp), intent(in) :: af(:, :) !! shape (m,n); pivoted QR factors of a
         integer, intent(in) :: k !! selected rank
-        integer, intent(in) :: idx(:) !! pivoted columns
-        complex(dp), intent(out) :: proj(:, :) !! interpolation coefficients
+        integer, intent(in) :: idx(:) !! shape (n); pivoted columns
+        complex(dp), intent(out) :: proj(:, :) !! shape (k,n-k); interpolation coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp) :: rhs
         real(dp) :: cutoff, scale
@@ -334,11 +377,20 @@ contains
         if (.not. finite_complex(proj)) status = linalg_status_no_convergence
     end subroutine projection_complex
 
-    subroutine skeleton_real(a, k, idx, b, status)
-        real(dp), intent(in) :: a(:, :) !! original m-by-n real matrix
+    recursive subroutine skeleton_real(a, k, idx, b, status)
+        !! Extract original matrix columns selected by an interpolative permutation.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension rank_extent = size(b,2)
+        !! @require rank_extent >= 0
+        !! m,n>=0; integer rank k is in 0..min(m,n); rank_extent=k and tail=n-k.
+        !! idx contains each one-based index 1..n once. Empty extents are permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); original m-by-n real matrix
         integer, intent(in) :: k !! number of selected columns
-        integer, intent(in) :: idx(:) !! one-based permutation, length n
-        real(dp), intent(out) :: b(:, :) !! m-by-k skeleton column matrix
+        integer, intent(in) :: idx(:) !! shape (n); one-based permutation, length n
+        real(dp), intent(out) :: b(:, :) !! shape (m,rank_extent); m-by-k skeleton column matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         b = 0.0_dp
         status = linalg_status_invalid_shape
@@ -351,11 +403,20 @@ contains
         status = linalg_status_success
     end subroutine skeleton_real
 
-    subroutine skeleton_complex(a, k, idx, b, status)
-        complex(dp), intent(in) :: a(:, :) !! original m-by-n complex matrix
+    recursive subroutine skeleton_complex(a, k, idx, b, status)
+        !! Extract original matrix columns selected by an interpolative permutation.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension rank_extent = size(b,2)
+        !! @require rank_extent >= 0
+        !! m,n>=0; integer rank k is in 0..min(m,n); rank_extent=k and tail=n-k.
+        !! idx contains each one-based index 1..n once. Empty extents are permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); original m-by-n complex matrix
         integer, intent(in) :: k !! number of selected columns
-        integer, intent(in) :: idx(:) !! one-based permutation, length n
-        complex(dp), intent(out) :: b(:, :) !! m-by-k skeleton column matrix
+        integer, intent(in) :: idx(:) !! shape (n); one-based permutation, length n
+        complex(dp), intent(out) :: b(:, :) !! shape (m,rank_extent); m-by-k skeleton column matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         b = cmplx(0.0_dp,0.0_dp,dp)
         status = linalg_status_invalid_shape
@@ -368,10 +429,19 @@ contains
         status = linalg_status_success
     end subroutine skeleton_complex
 
-    subroutine interp_matrix_real(idx, proj, p, status)
-        integer, intent(in) :: idx(:) !! one-based permutation of n columns
-        real(dp), intent(in) :: proj(:, :) !! k-by-(n-k) coefficients
-        real(dp), intent(out) :: p(:, :) !! k-by-n interpolation matrix
+    recursive subroutine interp_matrix_real(idx, proj, p, status)
+        !! Assemble the identity-and-coefficient interpolation matrix in original column order.
+        !! @dimension n = size(idx,1)
+        !! @require n >= 0
+        !! @dimension k = size(proj,1)
+        !! @require k >= 0
+        !! @dimension tail = size(proj,2)
+        !! @require tail >= 0
+        !! n=size(idx)>=0; k=size(proj,1) is in 0..n; tail=n-k.
+        !! idx is a one-based permutation of 1..n; P has k rows. Empty extents are permitted.
+        integer, intent(in) :: idx(:) !! shape (n); one-based permutation of n columns
+        real(dp), intent(in) :: proj(:, :) !! shape (k,tail); k-by-(n-k) coefficients
+        real(dp), intent(out) :: p(:, :) !! shape (k,n); k-by-n interpolation matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         integer :: i, k, n
         p = 0.0_dp
@@ -392,10 +462,19 @@ contains
         status = linalg_status_success
     end subroutine interp_matrix_real
 
-    subroutine interp_matrix_complex(idx, proj, p, status)
-        integer, intent(in) :: idx(:) !! one-based permutation of n columns
-        complex(dp), intent(in) :: proj(:, :) !! k-by-(n-k) coefficients
-        complex(dp), intent(out) :: p(:, :) !! k-by-n interpolation matrix
+    recursive subroutine interp_matrix_complex(idx, proj, p, status)
+        !! Assemble the identity-and-coefficient interpolation matrix in original column order.
+        !! @dimension n = size(idx,1)
+        !! @require n >= 0
+        !! @dimension k = size(proj,1)
+        !! @require k >= 0
+        !! @dimension tail = size(proj,2)
+        !! @require tail >= 0
+        !! n=size(idx)>=0; k=size(proj,1) is in 0..n; tail=n-k.
+        !! idx is a one-based permutation of 1..n; P has k rows. Empty extents are permitted.
+        integer, intent(in) :: idx(:) !! shape (n); one-based permutation of n columns
+        complex(dp), intent(in) :: proj(:, :) !! shape (k,tail); k-by-(n-k) coefficients
+        complex(dp), intent(out) :: p(:, :) !! shape (k,n); k-by-n interpolation matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         integer :: i, k, n
         p = cmplx(0.0_dp,0.0_dp,dp)
@@ -416,11 +495,22 @@ contains
         status = linalg_status_success
     end subroutine interp_matrix_complex
 
-    subroutine reconstruct_real(b, idx, proj, a, status)
-        real(dp), intent(in) :: b(:, :) !! m-by-k skeleton matrix
-        integer, intent(in) :: idx(:) !! one-based column permutation
-        real(dp), intent(in) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
-        real(dp), intent(out) :: a(:, :) !! reconstructed m-by-n matrix
+    recursive subroutine reconstruct_real(b, idx, proj, a, status)
+        !! Convert skeleton columns and interpolation coefficients into the reconstructed matrix.
+        !! @dimension m = size(b,1)
+        !! @require m >= 0
+        !! @dimension k = size(b,2)
+        !! @require k >= 0
+        !! @dimension n = size(idx,1)
+        !! @require n >= 0
+        !! @dimension tail = size(proj,2)
+        !! @require tail >= 0
+        !! m,n>=0; k=size(b,2); tail=n-k; idx is a one-based permutation of 1..n.
+        !! 0<=k<=n; zero rank reconstructs a zero matrix.
+        real(dp), intent(in) :: b(:, :) !! shape (m,k); m-by-k skeleton matrix
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
+        real(dp), intent(in) :: proj(:, :) !! shape (k,tail); k-by-(n-k) interpolation coefficients
+        real(dp), intent(out) :: a(:, :) !! shape (m,n); reconstructed m-by-n matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         integer :: i, k, n
         a = 0.0_dp
@@ -441,11 +531,22 @@ contains
         if (all(ieee_is_finite(a))) status = linalg_status_success
     end subroutine reconstruct_real
 
-    subroutine reconstruct_complex(b, idx, proj, a, status)
-        complex(dp), intent(in) :: b(:, :) !! m-by-k skeleton matrix
-        integer, intent(in) :: idx(:) !! one-based column permutation
-        complex(dp), intent(in) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
-        complex(dp), intent(out) :: a(:, :) !! reconstructed m-by-n matrix
+    recursive subroutine reconstruct_complex(b, idx, proj, a, status)
+        !! Convert skeleton columns and interpolation coefficients into the reconstructed matrix.
+        !! @dimension m = size(b,1)
+        !! @require m >= 0
+        !! @dimension k = size(b,2)
+        !! @require k >= 0
+        !! @dimension n = size(idx,1)
+        !! @require n >= 0
+        !! @dimension tail = size(proj,2)
+        !! @require tail >= 0
+        !! m,n>=0; k=size(b,2); tail=n-k; idx is a one-based permutation of 1..n.
+        !! 0<=k<=n; zero rank reconstructs a zero matrix.
+        complex(dp), intent(in) :: b(:, :) !! shape (m,k); m-by-k skeleton matrix
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
+        complex(dp), intent(in) :: proj(:, :) !! shape (k,tail); k-by-(n-k) interpolation coefficients
+        complex(dp), intent(out) :: a(:, :) !! shape (m,n); reconstructed m-by-n matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         integer :: i, k, n
         a = cmplx(0.0_dp,0.0_dp,dp)
@@ -468,13 +569,24 @@ contains
 
     ! The ID-to-SVD conversion uses QR on the small skeleton and SVD on
     ! the k-by-n core. It never forms the original m-by-n matrix.
-    subroutine id_to_svd_real(b, idx, proj, u, s, v, status)
-        real(dp), intent(in) :: b(:, :) !! m-by-k skeleton matrix
-        integer, intent(in) :: idx(:) !! one-based column permutation
-        real(dp), intent(in) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
-        real(dp), intent(out) :: u(:, :) !! m-by-k left singular vectors
-        real(dp), intent(out) :: s(:) !! k singular values, descending
-        real(dp), intent(out) :: v(:, :) !! n-by-k right singular vectors (not V^T)
+    recursive subroutine id_to_svd_real(b, idx, proj, u, s, v, status)
+        !! Convert skeleton columns and interpolation coefficients into thin SVD factors.
+        !! @dimension m = size(b,1)
+        !! @require m >= 0
+        !! @dimension k = size(b,2)
+        !! @require k >= 0
+        !! @dimension n = size(idx,1)
+        !! @require n >= 0
+        !! @dimension tail = size(proj,2)
+        !! @require tail >= 0
+        !! m,n>=0; k=size(b,2); tail=n-k; idx is a one-based permutation of 1..n.
+        !! 0<=k<=min(m,n); V contains right vectors, not their adjoint.
+        real(dp), intent(in) :: b(:, :) !! shape (m,k); m-by-k skeleton matrix
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
+        real(dp), intent(in) :: proj(:, :) !! shape (k,tail); k-by-(n-k) interpolation coefficients
+        real(dp), intent(out) :: u(:, :) !! shape (m,k); m-by-k left singular vectors
+        real(dp), intent(out) :: s(:) !! shape (k); k singular values, descending
+        real(dp), intent(out) :: v(:, :) !! shape (n,k); n-by-k right singular vectors (not V^T)
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), allocatable :: q(:, :), r(:, :), p(:, :), core(:, :), uu(:, :), vh(:, :)
         integer :: k, m, n
@@ -504,13 +616,24 @@ contains
         v = transpose(vh)
     end subroutine id_to_svd_real
 
-    subroutine id_to_svd_complex(b, idx, proj, u, s, v, status)
-        complex(dp), intent(in) :: b(:, :) !! m-by-k skeleton matrix
-        integer, intent(in) :: idx(:) !! one-based column permutation
-        complex(dp), intent(in) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
-        complex(dp), intent(out) :: u(:, :) !! m-by-k left singular vectors
-        real(dp), intent(out) :: s(:) !! k singular values, descending
-        complex(dp), intent(out) :: v(:, :) !! n-by-k right singular vectors (not V^H)
+    recursive subroutine id_to_svd_complex(b, idx, proj, u, s, v, status)
+        !! Convert skeleton columns and interpolation coefficients into thin SVD factors.
+        !! @dimension m = size(b,1)
+        !! @require m >= 0
+        !! @dimension k = size(b,2)
+        !! @require k >= 0
+        !! @dimension n = size(idx,1)
+        !! @require n >= 0
+        !! @dimension tail = size(proj,2)
+        !! @require tail >= 0
+        !! m,n>=0; k=size(b,2); tail=n-k; idx is a one-based permutation of 1..n.
+        !! 0<=k<=min(m,n); V contains right vectors, not their adjoint.
+        complex(dp), intent(in) :: b(:, :) !! shape (m,k); m-by-k skeleton matrix
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
+        complex(dp), intent(in) :: proj(:, :) !! shape (k,tail); k-by-(n-k) interpolation coefficients
+        complex(dp), intent(out) :: u(:, :) !! shape (m,k); m-by-k left singular vectors
+        real(dp), intent(out) :: s(:) !! shape (k); k singular values, descending
+        complex(dp), intent(out) :: v(:, :) !! shape (n,k); n-by-k right singular vectors (not V^H)
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp), allocatable :: q(:, :), r(:, :), p(:, :), core(:, :), uu(:, :), vh(:, :)
         integer :: k, m, n

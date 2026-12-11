@@ -1,0 +1,382 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "b",
+        "idx",
+        "proj",
+        "u",
+        "s",
+        "v",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "k",
+        "n",
+        "tail"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "tail": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "id_to_svd_real",
+      "optional_promoted_to_required": [],
+      "procedure": "id_to_svd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "b",
+            "axis": 2
+          },
+          "m": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n": {
+            "argument": "idx",
+            "axis": 1
+          },
+          "tail": {
+            "argument": "proj",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "tail": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "m",
+          "k"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "k",
+          "tail"
+        ],
+        "s": [
+          "k"
+        ],
+        "u": [
+          "m",
+          "k"
+        ],
+        "v": [
+          "n",
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_id_fixed_real_id_to_svd"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "idx",
+        "proj"
+      ],
+      "arguments": [
+        "a",
+        "k",
+        "idx",
+        "proj",
+        "status"
+      ],
+      "dimension_inputs": {
+        "rank_extent": "k"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "rank_extent",
+        "tail"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0,
+        "rank_extent": 0,
+        "tail": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "interp_real_rank",
+      "optional_promoted_to_required": [],
+      "output_error_status": 9,
+      "procedure": "interp_decomp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          },
+          "rank_extent": {
+            "argument": "proj",
+            "axis": 1
+          },
+          "tail": {
+            "argument": "proj",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0,
+          "rank_extent": 0,
+          "tail": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "rank_extent",
+          "tail"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_id_fixed_real_interp_decomp"
+      ]
+    },
+    {
+      "arguments": [
+        "idx",
+        "proj",
+        "p",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "k",
+        "tail"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0,
+        "tail": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "interp_matrix_real",
+      "optional_promoted_to_required": [],
+      "procedure": "reconstruct_interp_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "proj",
+            "axis": 1
+          },
+          "n": {
+            "argument": "idx",
+            "axis": 1
+          },
+          "tail": {
+            "argument": "proj",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0,
+          "tail": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "idx": [
+          "n"
+        ],
+        "p": [
+          "k",
+          "n"
+        ],
+        "proj": [
+          "k",
+          "tail"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_id_fixed_real_reconstruct_interp_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "idx",
+        "proj",
+        "a",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "k",
+        "n",
+        "tail"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "tail": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "reconstruct_real",
+      "optional_promoted_to_required": [],
+      "procedure": "reconstruct_matrix_from_id",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "b",
+            "axis": 2
+          },
+          "m": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n": {
+            "argument": "idx",
+            "axis": 1
+          },
+          "tail": {
+            "argument": "proj",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "tail": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "k"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "k",
+          "tail"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_id_fixed_real_reconstruct_matrix_from_id"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "k",
+        "idx",
+        "b",
+        "status"
+      ],
+      "dimension_inputs": {
+        "rank_extent": "k"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "rank_extent"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0,
+        "rank_extent": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "skeleton_real",
+      "optional_promoted_to_required": [],
+      "procedure": "reconstruct_skel_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          },
+          "rank_extent": {
+            "argument": "b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0,
+          "rank_extent": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "rank_extent"
+        ],
+        "idx": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_id_fixed_real_reconstruct_skel_matrix"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/linalg_interpolative.f90",
+  "source_sha256": "bb3090dff0a2014a4f0d833c7247c988048e57ece9743949e7d8ec3326c5385d"
+}

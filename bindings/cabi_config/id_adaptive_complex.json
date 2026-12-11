@@ -1,0 +1,242 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/interpolative_bridge.f90",
+  "module": "scifort_interpolative_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_id_adaptive_complex",
+  "header_guard": "SCIFORT_GENERATED_ID_ADAPTIVE_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "interp_decomp_tol": "interp_decomp_tol_complex",
+    "randomized_interp_decomp_tol": "randomized_interp_decomp_tol_complex",
+    "interpolative_svd_tol": "interpolative_svd_tol_complex",
+    "randomized_interpolative_svd_tol": "randomized_interpolative_svd_tol_complex"
+  },
+  "subroutines": {
+    "interp_decomp_tol": {
+      "symbol": "scifort_id_adaptive_complex_interp_decomp_tol",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "cap",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "cap",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy native tolerance-selected interpolative coefficients into caller-capacity buffers.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "input matrix; empty extents permitted",
+        "eps": "finite relative Frobenius tolerance, 0 <= eps < 1",
+        "k": "selected/required rank; zero on native failure",
+        "idx": "one-based permutation, zero on failure",
+        "proj": "leading (k,n-k) coefficients",
+        "status": "native status; 9 for shape or insufficient capacity"
+      }
+    },
+    "randomized_interp_decomp_tol": {
+      "symbol": "scifort_id_adaptive_complex_randomized_interp_decomp_tol",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "cap",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "cap",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy native tolerance-selected interpolative coefficients into caller-capacity buffers.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "input matrix; empty extents permitted",
+        "eps": "finite relative Frobenius tolerance, 0 <= eps < 1",
+        "k": "selected/required rank; zero on native failure",
+        "idx": "one-based permutation, zero on failure",
+        "proj": "leading (k,n-k) coefficients",
+        "status": "native status; 9 for shape or insufficient capacity",
+        "seed": "reproducible local RNG seed; native default when absent",
+        "oversampling": "extra sketch rows, >=0; native default 8",
+        "has_seed": "0 absent; 1 present",
+        "has_oversampling": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "seed": "has_seed",
+        "oversampling": "has_oversampling"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    },
+    "interpolative_svd_tol": {
+      "symbol": "scifort_id_adaptive_complex_interpolative_svd_tol",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "cap",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "u": [
+          "m",
+          "cap"
+        ],
+        "s": [
+          "cap"
+        ],
+        "v": [
+          "n",
+          "cap"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy native tolerance-selected SVD factors into caller-capacity buffers.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "input matrix; empty extents permitted",
+        "eps": "finite relative Frobenius tolerance, 0 <= eps < 1",
+        "k": "selected/required rank; zero on native failure",
+        "u": "leading k left singular vectors",
+        "s": "leading k descending singular values",
+        "v": "leading k right vectors, not their adjoint",
+        "status": "native status; 9 for shape or insufficient capacity"
+      }
+    },
+    "randomized_interpolative_svd_tol": {
+      "symbol": "scifort_id_adaptive_complex_randomized_interpolative_svd_tol",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "cap",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "u": [
+          "m",
+          "cap"
+        ],
+        "s": [
+          "cap"
+        ],
+        "v": [
+          "n",
+          "cap"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy native tolerance-selected SVD factors into caller-capacity buffers.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "input matrix; empty extents permitted",
+        "eps": "finite relative Frobenius tolerance, 0 <= eps < 1",
+        "k": "selected/required rank; zero on native failure",
+        "u": "leading k left singular vectors",
+        "s": "leading k descending singular values",
+        "v": "leading k right vectors, not their adjoint",
+        "status": "native status; 9 for shape or insufficient capacity",
+        "seed": "reproducible local RNG seed; native default when absent",
+        "oversampling": "extra sketch rows, >=0; native default 8",
+        "has_seed": "0 absent; 1 present",
+        "has_oversampling": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "seed": "has_seed",
+        "oversampling": "has_oversampling"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "cap": "candidate cap extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/id_adaptive_complex_generated.f90",
+    "header": "include/scifort_generated_id_adaptive_complex.h",
+    "coverage": "bindings/cabi_config/id_adaptive_complex_coverage.json",
+    "shape_documentation": "docs/id_adaptive_complex_shapes.md"
+  }
+}

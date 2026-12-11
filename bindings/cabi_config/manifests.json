@@ -540,5 +540,15 @@
   "band_reduce_real.json",
   "indefinite_complex_matrix.json",
   "indefinite_complex_vector.json",
-  "band_reduce_complex.json"
+  "band_reduce_complex.json",
+  "id_adaptive_real.json",
+  "id_adaptive_complex.json",
+  "id_fixed_real.json",
+  "id_svd_real.json",
+  "id_random_real.json",
+  "id_svd_random_real.json",
+  "id_fixed_complex.json",
+  "id_svd_complex.json",
+  "id_random_complex.json",
+  "id_svd_random_complex.json"
 ]

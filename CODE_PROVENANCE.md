@@ -1,3 +1,24 @@
+## Dense interpolative decomposition language interfaces
+
+The ten reviewed configurations, generated Fortran/C/Python interfaces, Python
+geometry/index facade, capacity-copy bridge and independent fixtures are original
+MIT interface code. All decomposition, rank selection, sketching, refitting and
+SVD arithmetic remains in the existing native implementations. Existing
+numerical references, copyright notices and provenance remain authoritative.
+No third-party implementation, coefficient or new dependency is imported.
+NumPy 2.2.6 and SciPy 1.15.3 provide independent mathematical comparisons without
+implementation translation.
+
+The bridge follows the existing SciFort caller-capacity convention: it invokes
+one native adaptive calculation, checks allocated geometry and copies leading
+results into zeroed caller buffers. It performs no numerical rank selection.
+The four dense providers receive purpose/shape comments and explicit recursive
+attributes after local-state review. Beyond the separately recorded seed
+normalization correction, executable statements, imports and argument
+declarations are unchanged. Exact native/C tests cover all 24 generated calls;
+original dense/operator tests and the seed-boundary regression remain included.
+See `docs/interpolative_c_api.md` for numerical and buffer limitations.
+
 ## Interpolative RNG seed bounds
 
 The seed-normalization correction and native regression program are original MIT

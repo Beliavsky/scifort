@@ -85,6 +85,16 @@
     "hermitian_real",
     "hypothesis_cdf_callbacks",
     "hypothesis_slices",
+    "id_adaptive_complex",
+    "id_adaptive_real",
+    "id_fixed_complex",
+    "id_fixed_real",
+    "id_random_complex",
+    "id_random_real",
+    "id_svd_complex",
+    "id_svd_random_complex",
+    "id_svd_random_real",
+    "id_svd_real",
     "indefinite_complex_matrix",
     "indefinite_complex_vector",
     "indefinite_real_matrix",
@@ -1971,6 +1981,46 @@
       "src/c_api/hypsecant_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/id_adaptive_complex_generated.f90": [
+      "src/c_api/interpolative_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/id_adaptive_real_generated.f90": [
+      "src/c_api/interpolative_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/id_fixed_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative.f90"
+    ],
+    "src/c_api/generated/id_fixed_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative.f90"
+    ],
+    "src/c_api/generated/id_random_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative_random.f90"
+    ],
+    "src/c_api/generated/id_random_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative_random.f90"
+    ],
+    "src/c_api/generated/id_svd_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative_svd.f90"
+    ],
+    "src/c_api/generated/id_svd_random_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative_svd_random.f90"
+    ],
+    "src/c_api/generated/id_svd_random_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative_svd_random.f90"
+    ],
+    "src/c_api/generated/id_svd_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative_svd.f90"
+    ],
     "src/c_api/generated/indefinite_complex_matrix_generated.f90": [
       "src/kinds.f90",
       "src/linalg_indefinite_solve.f90"
@@ -3663,6 +3713,13 @@
       "src/kinds.f90",
       "src/special/exponential_integrals.f90"
     ],
+    "src/c_api/interpolative_bridge.f90": [
+      "src/kinds.f90",
+      "src/linalg_interpolative.f90",
+      "src/linalg_interpolative_random.f90",
+      "src/linalg_interpolative_svd.f90",
+      "src/linalg_interpolative_svd_random.f90"
+    ],
     "src/c_api/invgamma_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/invgamma.f90"
@@ -4875,6 +4932,31 @@
       "src/kinds.f90",
       "src/linalg.f90",
       "src/linalg_ldl.f90"
+    ],
+    "src/linalg_interpolative.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_qr.f90",
+      "src/linalg_svd.f90"
+    ],
+    "src/linalg_interpolative_random.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_interpolative.f90",
+      "src/linalg_qr.f90",
+      "src/linalg_svd.f90"
+    ],
+    "src/linalg_interpolative_svd.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_interpolative.f90"
+    ],
+    "src/linalg_interpolative_svd_random.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_interpolative.f90",
+      "src/linalg_qr.f90",
+      "src/linalg_svd.f90"
     ],
     "src/linalg_khatri_rao.f90": [
       "src/kinds.f90",
@@ -6984,6 +7066,16 @@
     "scifort_c_api_generated_hypothesis_groups": "src/c_api/generated/hypothesis_groups_generated.f90",
     "scifort_c_api_generated_hypothesis_normality": "src/c_api/generated/hypothesis_normality_generated.f90",
     "scifort_c_api_generated_hypsecant": "src/c_api/generated/hypsecant_generated.f90",
+    "scifort_c_api_generated_id_adaptive_complex": "src/c_api/generated/id_adaptive_complex_generated.f90",
+    "scifort_c_api_generated_id_adaptive_real": "src/c_api/generated/id_adaptive_real_generated.f90",
+    "scifort_c_api_generated_id_fixed_complex": "src/c_api/generated/id_fixed_complex_generated.f90",
+    "scifort_c_api_generated_id_fixed_real": "src/c_api/generated/id_fixed_real_generated.f90",
+    "scifort_c_api_generated_id_random_complex": "src/c_api/generated/id_random_complex_generated.f90",
+    "scifort_c_api_generated_id_random_real": "src/c_api/generated/id_random_real_generated.f90",
+    "scifort_c_api_generated_id_svd_complex": "src/c_api/generated/id_svd_complex_generated.f90",
+    "scifort_c_api_generated_id_svd_random_complex": "src/c_api/generated/id_svd_random_complex_generated.f90",
+    "scifort_c_api_generated_id_svd_random_real": "src/c_api/generated/id_svd_random_real_generated.f90",
+    "scifort_c_api_generated_id_svd_real": "src/c_api/generated/id_svd_real_generated.f90",
     "scifort_c_api_generated_indefinite_complex_matrix": "src/c_api/generated/indefinite_complex_matrix_generated.f90",
     "scifort_c_api_generated_indefinite_complex_vector": "src/c_api/generated/indefinite_complex_vector_generated.f90",
     "scifort_c_api_generated_indefinite_real_matrix": "src/c_api/generated/indefinite_real_matrix_generated.f90",
@@ -7584,6 +7676,7 @@
     "scifort_integrate_sparse_jacobian": "src/integrate/sparse_jacobian.f90",
     "scifort_integrate_sparse_lu": "src/integrate/sparse_lu.f90",
     "scifort_integrate_tanhsinh": "src/integrate/tanhsinh.f90",
+    "scifort_interpolative_bridge": "src/c_api/interpolative_bridge.f90",
     "scifort_invgamma": "src/stats/invgamma.f90",
     "scifort_invgamma_probability_bridge": "src/c_api/invgamma_probability_bridge.f90",
     "scifort_invgauss": "src/stats/invgauss.f90",
@@ -7659,6 +7752,10 @@
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
     "scifort_linalg_hilbert": "src/linalg_hilbert.f90",
     "scifort_linalg_indefinite_solve": "src/linalg_indefinite_solve.f90",
+    "scifort_linalg_interpolative": "src/linalg_interpolative.f90",
+    "scifort_linalg_interpolative_random": "src/linalg_interpolative_random.f90",
+    "scifort_linalg_interpolative_svd": "src/linalg_interpolative_svd.f90",
+    "scifort_linalg_interpolative_svd_random": "src/linalg_interpolative_svd_random.f90",
     "scifort_linalg_khatri_rao": "src/linalg_khatri_rao.f90",
     "scifort_linalg_ldl": "src/linalg_ldl.f90",
     "scifort_linalg_leslie": "src/linalg_leslie.f90",
@@ -8299,6 +8396,16 @@
     "src/c_api/generated/hypothesis_groups_generated.f90": "684c696c591c137be9f1d45ae5dd9d3a1ec9ff554af25d75c911fa82c376f3ad",
     "src/c_api/generated/hypothesis_normality_generated.f90": "fbdd6206c30c0b155e3ab623fa8275621ec33799c01700fbaaa5c3538913829c",
     "src/c_api/generated/hypsecant_generated.f90": "b761d446b577a240a994bb598db9357747825baecd49f4d32a4dbd4bbedd3d86",
+    "src/c_api/generated/id_adaptive_complex_generated.f90": "9dee3657de7846b9476d21f03364c28ac626b1c600f9821f42e221c5472786a4",
+    "src/c_api/generated/id_adaptive_real_generated.f90": "bc90c9c46caa094000716d583452a5e1d49854609f9bcf0f2b7f026b119b6772",
+    "src/c_api/generated/id_fixed_complex_generated.f90": "680edd9604c165a82163412cdd6f3561e993310d93073ce55ad9000c19d050a8",
+    "src/c_api/generated/id_fixed_real_generated.f90": "5bbd22b158788724c5c667f5d63468d55983c99afab8ea781d8280815d1b852d",
+    "src/c_api/generated/id_random_complex_generated.f90": "3a436069d2dfb2c532fc31c748e8e08296b101b2bbe9113cf329e61eefdbca9e",
+    "src/c_api/generated/id_random_real_generated.f90": "f0596c23fff25e9fd349cd9ced1cd7cefcfd44fed6a3a88924725e6e0eaa426e",
+    "src/c_api/generated/id_svd_complex_generated.f90": "4027a20cd9fdcd6f3b51e8146057c224fe391b9c409400536dc71d8dc1b73975",
+    "src/c_api/generated/id_svd_random_complex_generated.f90": "24bd14cb291c1f0102242e7139c25d485c5604037d1569dcd1189e9a9128a1ab",
+    "src/c_api/generated/id_svd_random_real_generated.f90": "26616ccf7d71048215f83c166f55c9c79e045c5276becee44507f43b1950fb5b",
+    "src/c_api/generated/id_svd_real_generated.f90": "ab2463fc7ae3aa124ac9108dec88ca9ce60a07f6aaa197e9bb7e9d837c792a3f",
     "src/c_api/generated/indefinite_complex_matrix_generated.f90": "2d92a772f4de23002310af1f1e9ce170025ffa2d6005e633628b24bcb1f38868",
     "src/c_api/generated/indefinite_complex_vector_generated.f90": "ecea8b934555171955b36173a6a9caf1836db8d73ec928020681646d6b9fa897",
     "src/c_api/generated/indefinite_real_matrix_generated.f90": "ad6d1fcef5e23fd87c78fba4d2cc2aa4479855ed6e7ca6776ebeef16928035b8",
@@ -8706,6 +8813,7 @@
     "src/c_api/hypsecant_probability_bridge.f90": "d41719928eb61ce3395bb5f07d0671a0980b868a50afbdeeee3c71355c1db34b",
     "src/c_api/integer_sequences_bridge.f90": "0c93e08892a98c0781ee543e2b0b2b6b0a022a9810c4fef73461d407bc5b50e5",
     "src/c_api/integrals_bridge.f90": "0891d82fa70b93ea3277927204e6f8482c1f6929af61cd592d814f04518e1e10",
+    "src/c_api/interpolative_bridge.f90": "c20331fe0b6079f272848bc80d24cf100270ca4ac25019c30f4a96ac9bf5b0b1",
     "src/c_api/invgamma_probability_bridge.f90": "fe410c6e6b0cdae41acde32a867fd11bf2c926e848d051bc0b74db3c623c9ebc",
     "src/c_api/invgauss_probability_bridge.f90": "c8b5cd11b3ec2160320f28f6eec9fe0e67074204f0bc4db890b7fc17c55b2597",
     "src/c_api/invweibull_probability_bridge.f90": "c89fa83cdf6eb5980943f0778fe35fcde93139fa87232658b0ecdb60876752c6",
@@ -8921,6 +9029,10 @@
     "src/linalg_hessenberg.f90": "1fa8df45b2d34cb60a87d8871f63aa1b89abe8a34b7ca31313262d83032d47c2",
     "src/linalg_hilbert.f90": "2c490a580484c1d24d0b70436fe66e8ae2bf9419c80c83e073e0809b8b766d74",
     "src/linalg_indefinite_solve.f90": "b054ba823ea38958b447f3d8c93de04e15478e71fb437dbad4ade7044b1b68c8",
+    "src/linalg_interpolative.f90": "bb3090dff0a2014a4f0d833c7247c988048e57ece9743949e7d8ec3326c5385d",
+    "src/linalg_interpolative_random.f90": "174056d990963029d5030a1fab37a2448f5593d28ae979959ab7bbfc95bab743",
+    "src/linalg_interpolative_svd.f90": "100929812ed5f95c676351a24af508a4556f5f3adb5ec17c74687a482baac663",
+    "src/linalg_interpolative_svd_random.f90": "1093b1480935c455222fa1fff1d6080a162a683bd61d366b2aac92f0915a8b2e",
     "src/linalg_khatri_rao.f90": "aeb2fac35d7d572439b3222617c334da51ae9fa5960e98a7ddc28fd9b20cefc8",
     "src/linalg_ldl.f90": "64c9bf04998d6d7bb0666299a35691d6ed3008affa6df8e97845f49fa820df94",
     "src/linalg_leslie.f90": "0352b4b978d324d4f54e9f966dcc2cb2bf3a373073f49cdc27c50a2dccef02a4",
@@ -9943,6 +10055,21 @@
     "src/c_api/hypothesis_normality_bridge.f90",
     "src/c_api/generated/hypothesis_normality_generated.f90",
     "src/c_api/generated/hypsecant_generated.f90",
+    "src/linalg_interpolative.f90",
+    "src/linalg_interpolative_random.f90",
+    "src/linalg_interpolative_svd.f90",
+    "src/linalg_interpolative_svd_random.f90",
+    "src/c_api/interpolative_bridge.f90",
+    "src/c_api/generated/id_adaptive_complex_generated.f90",
+    "src/c_api/generated/id_adaptive_real_generated.f90",
+    "src/c_api/generated/id_fixed_complex_generated.f90",
+    "src/c_api/generated/id_fixed_real_generated.f90",
+    "src/c_api/generated/id_random_complex_generated.f90",
+    "src/c_api/generated/id_random_real_generated.f90",
+    "src/c_api/generated/id_svd_complex_generated.f90",
+    "src/c_api/generated/id_svd_random_complex_generated.f90",
+    "src/c_api/generated/id_svd_random_real_generated.f90",
+    "src/c_api/generated/id_svd_real_generated.f90",
     "src/linalg_ldl.f90",
     "src/linalg_indefinite_solve.f90",
     "src/c_api/generated/indefinite_complex_matrix_generated.f90",

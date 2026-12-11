@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_interpolative_random.f90",
+  "module": "scifort_linalg_interpolative_random",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_id_random_complex",
+  "header_guard": "SCIFORT_GENERATED_ID_RANDOM_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "randomized_interp_decomp": "random_id_complex_fixed"
+  },
+  "subroutines": {
+    "randomized_interp_decomp": {
+      "symbol": "scifort_id_random_complex_randomized_interp_decomp",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "rank_extent",
+          "minimum": 0
+        },
+        {
+          "name": "tail",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "idx": [
+          "n"
+        ],
+        "proj": [
+          "rank_extent",
+          "tail"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a seeded fixed-rank randomized interpolative decomposition.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "m-by-n input matrix",
+        "k": "requested rank 0..min(m,n)",
+        "idx": "one-based n-column permutation",
+        "proj": "k-by-(n-k) weights",
+        "status": "linalg_status_* outcome",
+        "seed": "reproducible local seed",
+        "oversampling": "extra sketch rows, default 8",
+        "has_seed": "0 absent; 1 present",
+        "has_oversampling": "0 absent; 1 present"
+      },
+      "dimension_inputs": {
+        "rank_extent": "k"
+      },
+      "allocatable_outputs": [
+        "idx",
+        "proj"
+      ],
+      "output_error_status": 9,
+      "optional_scalars": {
+        "seed": "has_seed",
+        "oversampling": "has_oversampling"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "rank_extent": "candidate rank_extent extent",
+    "tail": "candidate tail extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/id_random_complex_generated.f90",
+    "header": "include/scifort_generated_id_random_complex.h",
+    "coverage": "bindings/cabi_config/id_random_complex_coverage.json",
+    "shape_documentation": "docs/id_random_complex_shapes.md"
+  }
+}

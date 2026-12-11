@@ -7,6 +7,7 @@ from ._matrix_products import PRODUCT_GROUPS
 from ._factor_edits import FACTOR_EDIT_GROUPS
 from ._factor_maps import FACTOR_MAP_GROUPS
 from ._structure_solves import STRUCTURE_SOLVE_GROUPS
+from ._interpolative import INTERPOLATIVE_GROUPS
 from .linalg import LinearAlgebra
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
@@ -100,7 +101,7 @@ class Scifort(API):
                     'balance_real','balance_complex','procrustes_rr','procrustes_rc','procrustes_cr','procrustes_cc',
                     'subspaces_real','subspaces_complex','subspace_angles_rr','subspace_angles_rc',
                     'subspace_angles_cr','subspace_angles_cc','funm_real_complex','funm_complex','funm_real')+
-                    STRUCTURED_GROUPS+PRODUCT_GROUPS+FACTOR_EDIT_GROUPS+FACTOR_MAP_GROUPS+STRUCTURE_SOLVE_GROUPS})
+                    STRUCTURED_GROUPS+PRODUCT_GROUPS+FACTOR_EDIT_GROUPS+FACTOR_MAP_GROUPS+STRUCTURE_SOLVE_GROUPS+INTERPOLATIVE_GROUPS})
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

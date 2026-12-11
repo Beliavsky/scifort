@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_interpolative_svd_random.f90",
+  "module": "scifort_linalg_interpolative_svd_random",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_id_svd_random_real",
+  "header_guard": "SCIFORT_GENERATED_ID_SVD_RANDOM_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "randomized_interpolative_svd": "random_svd_real_rank"
+  },
+  "subroutines": {
+    "randomized_interpolative_svd": {
+      "symbol": "scifort_id_svd_random_real_randomized_interpolative_svd",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "rank_extent",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "u": [
+          "m",
+          "rank_extent"
+        ],
+        "s": [
+          "rank_extent"
+        ],
+        "v": [
+          "n",
+          "rank_extent"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute thin SVD factors through seeded randomized interpolative decomposition.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "m-by-n input",
+        "k": "target rank, 0..min(m,n)",
+        "u": "m-by-k orthonormal columns",
+        "s": "k singular values, descending",
+        "v": "n-by-k orthonormal columns",
+        "status": "linalg_status_* code",
+        "seed": "reproducible local RNG seed",
+        "oversampling": "extra sketch rows, default 8",
+        "has_seed": "0 absent; 1 present",
+        "has_oversampling": "0 absent; 1 present"
+      },
+      "dimension_inputs": {
+        "rank_extent": "k"
+      },
+      "optional_scalars": {
+        "seed": "has_seed",
+        "oversampling": "has_oversampling"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "rank_extent": "candidate rank_extent extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/id_svd_random_real_generated.f90",
+    "header": "include/scifort_generated_id_svd_random_real.h",
+    "coverage": "bindings/cabi_config/id_svd_random_real_coverage.json",
+    "shape_documentation": "docs/id_svd_random_real_shapes.md"
+  }
+}

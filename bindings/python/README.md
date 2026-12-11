@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [dense interpolative interfaces](../../docs/interpolative_c_api.md) add 24
+generated real/complex methods for fixed/adaptive ID, reconstruction helpers
+and deterministic/randomized interpolative SVD, with native local-seed behavior.
+
 The [structural inspection and solve interfaces](../../docs/structure_solves_c_api.md)
 add 34 generated methods for exact typed matrix inspection, compact band
 reduction and indefinite solves with reusable native LDL factors.
