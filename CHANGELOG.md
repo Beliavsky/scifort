@@ -1,3 +1,13 @@
+## 2026-12-11 - Matrix analysis and native-limit interfaces
+
+- Generate 15 principal root/sign/logarithm/power, exponential-condition and
+  public dense-helper overloads, plus five compiled native-limit getters.
+- Expose branch and real-only behavior, native controls/diagnostics, failure
+  buffers and explicit matrix-order limits through C and Python.
+- Document constrained public/private arrays without changing numerical code.
+- Validate both profiles with references, identities, native/C comparisons,
+  strict C/C++ clients and original native assertions.
+
 ## 2026-12-11 - Generated scalar parameter accessors
 
 - Generate public scalar PARAMETER accessors from reviewed native declarations,

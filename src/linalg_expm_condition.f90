@@ -26,7 +26,11 @@ module scifort_linalg_expm_condition
 contains
 
     subroutine expm_cond_real(a, condition, status, tol, max_iterations, iterations)
-        real(dp), intent(in) :: a(:, :) !! square real matrix, 1 <= n <= 48
+        !! Estimate the relative Frobenius condition number of the matrix exponential.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=48; all matrices have matching square order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real matrix, 1 <= n <= 48
         real(dp), intent(out) :: condition !! relative Frobenius condition number, zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(in), optional :: tol !! relative Ritz residual tolerance, default 1e-9
@@ -38,7 +42,11 @@ contains
     end subroutine expm_cond_real
 
     subroutine expm_cond_complex(a, condition, status, tol, max_iterations, iterations)
-        complex(dp), intent(in) :: a(:, :) !! square complex matrix, 1 <= n <= 48
+        !! Estimate the relative Frobenius condition number of the matrix exponential.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=48; all matrices have matching square order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square complex matrix, 1 <= n <= 48
         real(dp), intent(out) :: condition !! relative Frobenius condition number, zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(in), optional :: tol !! relative Ritz residual tolerance, default 1e-9
@@ -49,7 +57,9 @@ contains
     end subroutine expm_cond_complex
 
     subroutine condition_core(a, real_input, condition, status, tol, max_iterations, iterations)
-        complex(dp), intent(in) :: a(:, :) !! input square matrix
+        !! Estimate a Frechet operator norm using the native Lanczos iteration.
+        !! 1<=n=size(a,1)<=48; the input is square with finite entries.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); input square matrix
         logical, intent(in) :: real_input !! use real perturbations for the real API
         real(dp), intent(out) :: condition !! relative condition number
         integer, intent(out) :: status !! linalg_status_* result
@@ -180,7 +190,9 @@ contains
     end subroutine condition_core
 
     pure logical function diagonal_matrix(a) result(is_diagonal)
-        complex(dp), intent(in) :: a(:, :) !! square matrix to inspect
+        !! Test a square complex matrix for zero offdiagonal entries.
+        !! n=size(a,1)>=0; size(a,2)=n; an empty matrix passes the diagonal test.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square matrix to inspect
         integer :: i, j
         is_diagonal = .false.
         do j = 1, size(a,2)
@@ -192,7 +204,9 @@ contains
     end function diagonal_matrix
 
     subroutine diagonal_condition(a, anorm, condition, status)
-        complex(dp), intent(in) :: a(:, :) !! shifted diagonal input matrix
+        !! Evaluate the exponential condition number for a shifted diagonal input.
+        !! n=size(a,1)>=1; the shifted input is square and diagonal.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); shifted diagonal input matrix
         real(dp), intent(in) :: anorm !! Frobenius norm of unshifted matrix
         real(dp), intent(out) :: condition !! exact relative Frobenius condition number
         integer, intent(out) :: status !! success or no convergence

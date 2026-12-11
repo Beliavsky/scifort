@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_polar.f90",
+  "module": "scifort_linalg_polar",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_polar_limits",
+  "header_guard": "SCIFORT_GENERATED_POLAR_LIMITS_H",
+  "functions": {},
+  "excluded": {
+    "polar": "Selected by a numerical procedure manifest."
+  },
+  "argument_docs": {},
+  "constants": {
+    "polar_max_min_dimension": {
+      "symbol": "scifort_polar_max_min_dimension_i32",
+      "description": "Read the compiled native polar_max_min_dimension limit."
+    },
+    "polar_max_max_dimension": {
+      "symbol": "scifort_polar_max_max_dimension_i32",
+      "description": "Read the compiled native polar_max_max_dimension limit."
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/polar_limits_generated.f90",
+    "header": "include/scifort_generated_polar_limits.h",
+    "coverage": "bindings/cabi_config/polar_limits_coverage.json",
+    "shape_documentation": "docs/polar_limits_shapes.md"
+  }
+}

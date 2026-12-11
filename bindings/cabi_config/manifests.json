@@ -304,5 +304,15 @@
   "expm_complex.json",
   "expm_complex_batch.json",
   "expm_frechet_real.json",
-  "expm_frechet_complex.json"
+  "expm_frechet_complex.json",
+  "matrix_functions_real.json",
+  "matrix_functions_complex.json",
+  "logarithm_real.json",
+  "logarithm_complex.json",
+  "expm_condition_real.json",
+  "expm_condition_complex.json",
+  "polar_limits.json",
+  "frechet_limits.json",
+  "matrix_function_limits.json",
+  "logarithm_limits.json"
 ]

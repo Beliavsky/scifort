@@ -84,7 +84,8 @@ class Scifort(API):
                     'toeplitz_rr_matrix','toeplitz_rc_matrix','toeplitz_cr_matrix','toeplitz_cc_matrix',
                     'tridiagonal_eigen','banded_eigen_real','banded_eigen_complex',
                     'matrix_methods_real','matrix_methods_complex',
-                    'matrix_methods_real_batch','matrix_methods_complex_batch')})
+                    'matrix_methods_real_batch','matrix_methods_complex_batch',
+                    'matrix_analysis_real','matrix_analysis_complex')})
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

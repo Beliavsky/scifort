@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_matrix_functions.f90",
+  "module": "scifort_linalg_matrix_functions",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_functions_real",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_FUNCTIONS_REAL_H",
+  "functions": {},
+  "excluded": {
+    "dense_complex_schur": "Selected by another reviewed matrix-analysis manifest.",
+    "dense_inverse": "Selected by another reviewed matrix-analysis manifest.",
+    "matrix_function_max_order": "Selected by another reviewed matrix-analysis manifest."
+  },
+  "generic_specifics": {
+    "sqrtm": "sqrtm_real_input",
+    "signm": "signm_real_input"
+  },
+  "argument_docs": {
+    "n": "candidate matrix order",
+    "has_tol": "0 absent; 1 present",
+    "has_max_iter": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "sqrtm": {
+      "symbol": "scifort_matrix_functions_real_sqrtm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute the principal complex square root of a finite square matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square input matrix",
+        "x": "principal complex square root",
+        "status": "linalg_status_* result",
+        "residual": "relative Frobenius residual"
+      },
+      "required_optional_outputs": [
+        "residual"
+      ]
+    },
+    "sqrtm_real": {
+      "symbol": "scifort_matrix_functions_real_sqrtm_real_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a principal square root only when the native result is numerically real.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square input matrix",
+        "x": "real-valued principal square root when it exists",
+        "status": "success only when the complex root is numerically real",
+        "residual": "relative Frobenius residual"
+      },
+      "required_optional_outputs": [
+        "residual"
+      ]
+    },
+    "signm": {
+      "symbol": "scifort_matrix_functions_real_signm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute the matrix sign using the native scaled Newton iteration.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square matrix",
+        "x": "real matrix sign",
+        "status": "linalg_status_* result",
+        "tol": "relative tolerance, default 1e-11",
+        "max_iter": "maximum scaled-Newton iterations, default 100",
+        "iterations": "Newton iterations performed",
+        "residual": "relative involution residual"
+      },
+      "required_optional_outputs": [
+        "residual",
+        "iterations"
+      ],
+      "optional_scalars": {
+        "tol": "has_tol",
+        "max_iter": "has_max_iter"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_functions_real_generated.f90",
+    "header": "include/scifort_generated_matrix_functions_real.h",
+    "coverage": "bindings/cabi_config/matrix_functions_real_coverage.json",
+    "shape_documentation": "docs/matrix_functions_real_shapes.md"
+  }
+}

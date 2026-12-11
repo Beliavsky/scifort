@@ -1,3 +1,18 @@
+## Matrix analysis and native-limit language interfaces
+
+The six numerical manifests, four constant manifests, generated adapters, Python
+layout facade and integration fixtures are original MIT code. They call existing
+matrix root/sign/logarithm/power, exponential-condition and dense backend APIs,
+or read compiled native parameters. No numerical implementation, coefficient,
+third-party dependency or license text is imported. Existing native mathematical
+references, provenance and notices remain authoritative.
+
+Native edits are purpose/shape documentation only. AST comparison preserves
+executable statements, imports, signatures and expanded declarations. Independent
+SciPy references, branch tests, matrix identities and native/C comparisons check
+result conventions. See `docs/matrix_analysis_c_api.md` for compatibility, limits,
+parameter transport, error behavior and validation scope.
+
 ## Public scalar parameter accessors
 
 The reusable scalar PARAMETER validator/emitter, coverage aggregation correction

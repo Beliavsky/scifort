@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_expm_frechet.f90",
+  "module": "scifort_linalg_expm_frechet",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_frechet_limits",
+  "header_guard": "SCIFORT_GENERATED_FRECHET_LIMITS_H",
+  "functions": {},
+  "excluded": {
+    "expm_frechet": "Selected by a numerical procedure manifest."
+  },
+  "argument_docs": {},
+  "constants": {
+    "expm_frechet_max_order": {
+      "symbol": "scifort_expm_frechet_max_order_i32",
+      "description": "Read the compiled native expm_frechet_max_order limit."
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/frechet_limits_generated.f90",
+    "header": "include/scifort_generated_frechet_limits.h",
+    "coverage": "bindings/cabi_config/frechet_limits_coverage.json",
+    "shape_documentation": "docs/frechet_limits_shapes.md"
+  }
+}

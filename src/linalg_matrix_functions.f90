@@ -32,8 +32,12 @@ module scifort_linalg_matrix_functions
 contains
 
     subroutine sqrtm_real_input(a, x, status, residual)
-        real(dp), intent(in) :: a(:, :) !! real square input matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! principal complex square root (n,n)
+        !! Compute the principal complex square root of a finite square matrix.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square input matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); principal complex square root
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(out), optional :: residual !! relative Frobenius residual
 
@@ -41,8 +45,12 @@ contains
     end subroutine sqrtm_real_input
 
     subroutine sqrtm_real(a, x, status, residual)
-        real(dp), intent(in) :: a(:, :) !! real square input matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! real-valued principal square root when it exists
+        !! Compute a principal square root only when the native result is numerically real.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square input matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); real-valued principal square root when it exists
         integer, intent(out) :: status !! success only when the complex root is numerically real
         real(dp), intent(out), optional :: residual !! relative Frobenius residual
         complex(dp), allocatable :: xc(:, :)
@@ -61,8 +69,12 @@ contains
     end subroutine sqrtm_real
 
     subroutine sqrtm_complex_input(a, x, status, residual, real_input)
-        complex(dp), intent(in) :: a(:, :) !! complex square input matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! principal complex square root (n,n)
+        !! Compute the principal complex square root of a finite square matrix.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square input matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); principal complex square root
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(out), optional :: residual !! relative Frobenius residual
         logical, intent(in), optional :: real_input !! force +imaginary branch for negative real eigenvalues
@@ -140,8 +152,12 @@ contains
     end subroutine sqrtm_complex_input
 
     subroutine signm_real_input(a, x, status, tol, max_iter, iterations, residual)
-        real(dp), intent(in) :: a(:, :) !! real square matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! real matrix sign (n,n)
+        !! Compute the matrix sign using the native scaled Newton iteration.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); real matrix sign
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(in), optional :: tol !! relative tolerance, default 1e-11
         integer, intent(in), optional :: max_iter !! maximum scaled-Newton iterations, default 100
@@ -163,8 +179,12 @@ contains
     end subroutine signm_real_input
 
     subroutine signm_complex_input(a, x, status, tol, max_iter, iterations, residual)
-        complex(dp), intent(in) :: a(:, :) !! square matrix without imaginary-axis eigenvalues
-        complex(dp), intent(out) :: x(:, :) !! complex matrix sign (n,n)
+        !! Compute the matrix sign using the native scaled Newton iteration.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square matrix without imaginary-axis eigenvalues
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); complex matrix sign
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(in), optional :: tol !! relative tolerance, default 1e-11
         integer, intent(in), optional :: max_iter !! maximum scaled-Newton iterations, default 100
@@ -235,8 +255,12 @@ contains
     end subroutine signm_complex_input
 
     subroutine dense_inverse(a, inverse, status)
-        complex(dp), intent(in) :: a(:, :) !! complex square matrix (n,n)
-        complex(dp), intent(out) :: inverse(:, :) !! matrix inverse on success
+        !! Invert a nonsingular complex square matrix by the native pivoted elimination helper.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=1; A and inverse have matching square order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square matrix
+        complex(dp), intent(out) :: inverse(:, :) !! shape (n,n); matrix inverse on success
         integer, intent(out) :: status !! success or singular/invalid
         complex(dp), allocatable :: b(:, :), trow(:)
         complex(dp) :: factor
@@ -295,9 +319,13 @@ contains
     ! Unitary Householder QR and Hessenberg shifted QR, adapted from SciFort's
     ! scifort_sparse_linalg_complex_eigs (MIT).  Returns A = Z*T*Z^H.
     subroutine dense_complex_schur(a, t, z, status)
-        complex(dp), intent(in) :: a(:, :) !! dense square matrix
-        complex(dp), intent(out) :: t(:, :) !! upper triangular Schur factor
-        complex(dp), intent(out) :: z(:, :) !! unitary Schur basis
+        !! Compute a dense complex Schur factor and its unitary similarity basis.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; A, T and Z are square with matching order; no shape validation is performed here.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); dense square matrix
+        complex(dp), intent(out) :: t(:, :) !! shape (n,n); upper triangular Schur factor
+        complex(dp), intent(out) :: z(:, :) !! shape (n,n); unitary Schur basis
         integer, intent(out) :: status !! zero on successful convergence
         complex(dp), allocatable :: u(:, :), r(:, :), block(:, :), temp(:, :), v(:)
         complex(dp) :: scalar, alpha, beta, gamma, delta, mean, disc, mu
@@ -374,9 +402,11 @@ contains
     end subroutine dense_complex_schur
 
     subroutine complex_qr(b, u, r)
-        complex(dp), intent(in) :: b(:, :) !! square input matrix
-        complex(dp), intent(out) :: u(:, :) !! unitary Q
-        complex(dp), intent(out) :: r(:, :) !! upper-triangular R
+        !! Compute a square complex QR factorization using Householder reflectors.
+        !! n=size(b,1)>=0; every matrix is square of matching order.
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); square input matrix
+        complex(dp), intent(out) :: u(:, :) !! shape (n,n); unitary Q
+        complex(dp), intent(out) :: r(:, :) !! shape (n,n); upper-triangular R
         complex(dp) :: v(size(b, 1)), scalar
         integer :: n, j, col, row
 
@@ -401,8 +431,10 @@ contains
     end subroutine complex_qr
 
     subroutine reflector(x, v)
-        complex(dp), intent(in) :: x(:) !! column segment
-        complex(dp), intent(out) :: v(:) !! normalized Householder vector
+        !! Construct a normalized Householder vector for a column segment.
+        !! n=size(x)>=0; the output segment matches the input, including empty segments.
+        complex(dp), intent(in) :: x(:) !! shape (n); column segment
+        complex(dp), intent(out) :: v(:) !! shape (n); normalized Householder vector
         complex(dp) :: phase
         real(dp) :: magnitude, denominator
 

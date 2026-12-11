@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_logarithm.f90",
+  "module": "scifort_linalg_logarithm",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_logarithm_real",
+  "header_guard": "SCIFORT_GENERATED_LOGARITHM_REAL_H",
+  "functions": {},
+  "excluded": {
+    "logm_max_order": "Selected by another reviewed matrix-analysis manifest."
+  },
+  "generic_specifics": {
+    "logm": "logm_real_input",
+    "fractional_matrix_power": "fractional_power_real_input"
+  },
+  "argument_docs": {
+    "n": "candidate matrix order",
+    "has_tol": "0 absent; 1 present",
+    "has_max_sqrt": "0 absent; 1 present",
+    "has_max_terms": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "logm": {
+      "symbol": "scifort_logarithm_real_logm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute the principal logarithm by native inverse scaling and odd-power series.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square real matrix",
+        "x": "principal matrix logarithm",
+        "status": "linalg_status_* result",
+        "residual": "relative exp(log(A))-A reconstruction error",
+        "square_roots": "number of matrix square roots",
+        "terms": "odd-power series terms used",
+        "tol": "relative series tolerance, default 8*epsilon",
+        "max_sqrt": "maximum square roots, default 32",
+        "max_terms": "maximum series terms, default 80"
+      },
+      "required_optional_outputs": [
+        "residual",
+        "square_roots",
+        "terms"
+      ],
+      "optional_scalars": {
+        "tol": "has_tol",
+        "max_sqrt": "has_max_sqrt",
+        "max_terms": "has_max_terms"
+      }
+    },
+    "logm_real": {
+      "symbol": "scifort_logarithm_real_logm_real_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a principal logarithm only when the native result is numerically real.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square real matrix",
+        "x": "real principal logarithm, if it exists",
+        "status": "nonzero when logarithm is non-real or undefined",
+        "residual": "relative reconstruction error"
+      },
+      "required_optional_outputs": [
+        "residual"
+      ]
+    },
+    "fractional_matrix_power": {
+      "symbol": "scifort_logarithm_real_fractional_matrix_power_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a principal real-exponent matrix power with native branch handling.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square matrix",
+        "t": "real exponent; finite",
+        "x": "principal A**t, possibly complex",
+        "status": "linalg_status_* result"
+      }
+    },
+    "fractional_matrix_power_real": {
+      "symbol": "scifort_logarithm_real_fractional_matrix_power_real_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a principal matrix power only when the result is numerically real.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square real matrix",
+        "t": "real finite exponent",
+        "x": "real principal A**t, if real-valued",
+        "status": "nonzero if result is not real or undefined"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/logarithm_real_generated.f90",
+    "header": "include/scifort_generated_logarithm_real.h",
+    "coverage": "bindings/cabi_config/logarithm_real_coverage.json",
+    "shape_documentation": "docs/logarithm_real_shapes.md"
+  }
+}

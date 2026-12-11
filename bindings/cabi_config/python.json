@@ -23395,6 +23395,41 @@
         },
         "expm": {}
       }
+    },
+    "matrix_analysis_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_functions_real.json",
+        "bindings/cabi_config/logarithm_real.json",
+        "bindings/cabi_config/expm_condition_real.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_analysis_complex": {
+      "manifests": [
+        "bindings/cabi_config/matrix_functions_complex.json",
+        "bindings/cabi_config/logarithm_complex.json",
+        "bindings/cabi_config/expm_condition_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "sqrtm": {
+          "real_input": false
+        },
+        "fractional_matrix_power": {
+          "real_input": false
+        }
+      }
+    },
+    "matrix_limits": {
+      "manifests": [
+        "bindings/cabi_config/polar_limits.json",
+        "bindings/cabi_config/frechet_limits.json",
+        "bindings/cabi_config/matrix_function_limits.json",
+        "bindings/cabi_config/logarithm_limits.json"
+      ],
+      "prefix": "",
+      "defaults": {}
     }
   },
   "reduction_facades": {

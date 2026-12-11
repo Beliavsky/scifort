@@ -1,0 +1,44 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "polar",
+      "reason": "Selected by a numerical procedure manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "value",
+        "status"
+      ],
+      "native_constant": true,
+      "native_constant_type": "integer",
+      "optional_promoted_to_required": [],
+      "procedure": "polar_max_max_dimension",
+      "result_argument": "value",
+      "state": "generated",
+      "symbols": [
+        "scifort_polar_max_max_dimension_i32"
+      ]
+    },
+    {
+      "arguments": [
+        "value",
+        "status"
+      ],
+      "native_constant": true,
+      "native_constant_type": "integer",
+      "optional_promoted_to_required": [],
+      "procedure": "polar_max_min_dimension",
+      "result_argument": "value",
+      "state": "generated",
+      "symbols": [
+        "scifort_polar_max_min_dimension_i32"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_polar.f90",
+  "source_sha256": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c"
+}

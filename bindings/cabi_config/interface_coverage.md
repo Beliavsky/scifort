@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4123 |
+| exports | 4135 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2810 |
+| array_adapters | 2850 |
 | elementwise | 1192 |
-| python | 4027 |
+| python | 4042 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -119,15 +119,15 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_bessel_zeros | bessel_zeros_status_invalid_argument |  |  |  |  |  |
 | scifort_bessel_zeros | bessel_zeros_status_numerical_failure |  |  |  |  |  |
 | scifort_bessel_zeros | bessel_zeros_status_success |  |  |  |  |  |
-| scifort_bessel_zeros | jn_zeros |  |  |  |  | bessel_zeros.jn_zeros |
-| scifort_bessel_zeros | jnjnp_zeros |  |  |  |  | bessel_zeros.jnjnp_zeros |
-| scifort_bessel_zeros | jnp_zeros |  |  |  |  | bessel_zeros.jnp_zeros |
-| scifort_bessel_zeros | jnyn_zeros |  |  |  |  | bessel_zeros.jnyn_zeros |
+| scifort_bessel_zeros | jn_zeros |  |  | scifort_jn_zeros_f64 |  | bessel_zeros.jn_zeros |
+| scifort_bessel_zeros | jnjnp_zeros |  |  | scifort_jnjnp_zeros_f64 |  | bessel_zeros.jnjnp_zeros |
+| scifort_bessel_zeros | jnp_zeros |  |  | scifort_jnp_zeros_f64 |  | bessel_zeros.jnp_zeros |
+| scifort_bessel_zeros | jnyn_zeros |  |  | scifort_jnyn_zeros_f64 |  | bessel_zeros.jnyn_zeros |
 | scifort_bessel_zeros | y0_zeros |  |  | scifort_complex_y0_zeros_f64 |  | complex_bessel_zeros.y0_zeros |
 | scifort_bessel_zeros | y1_zeros |  |  | scifort_complex_y1_zeros_f64 |  | complex_bessel_zeros.y1_zeros |
 | scifort_bessel_zeros | y1p_zeros |  |  | scifort_complex_y1p_zeros_f64 |  | complex_bessel_zeros.y1p_zeros |
-| scifort_bessel_zeros | yn_zeros |  |  |  |  | bessel_zeros.yn_zeros |
-| scifort_bessel_zeros | ynp_zeros |  |  |  |  | bessel_zeros.ynp_zeros |
+| scifort_bessel_zeros | yn_zeros |  |  | scifort_yn_zeros_f64 |  | bessel_zeros.yn_zeros |
+| scifort_bessel_zeros | ynp_zeros |  |  | scifort_ynp_zeros_f64 |  | bessel_zeros.ynp_zeros |
 | scifort_beta | beta_cdf | scifort_beta_cdf_f64 | scifort_beta_cdf_vec_f64 |  | scifort_beta_cdf_elementwise_f64 | beta.cdf |
 | scifort_beta | beta_isf | scifort_beta_isf_f64 | scifort_beta_isf_vec_f64 |  | scifort_beta_isf_elementwise_f64 | beta.isf |
 | scifort_beta | beta_logcdf | scifort_beta_logcdf_f64 | scifort_beta_logcdf_vec_f64 |  | scifort_beta_logcdf_elementwise_f64 | beta.logcdf |
@@ -2845,19 +2845,19 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg | solve_lower |  |  | scifort_solve_lower_f64 |  | linalg.solve_lower |
 | scifort_linalg | symmetric_eigen_jacobi |  |  | scifort_symmetric_eigen_jacobi_f64 |  | linalg.symmetric_eigen_jacobi |
 | scifort_linalg_banded | cho_solve_banded |  |  | scifort_complex_cho_solve_banded_matrix_f64 |  | banded_complex_matrix.cho_solve_banded |
-| scifort_linalg_banded | cholesky_banded |  |  |  |  | banded_complex.cholesky_banded |
-| scifort_linalg_banded | lu_factor_banded |  |  |  |  | banded_complex.lu_factor_banded |
+| scifort_linalg_banded | cholesky_banded |  |  | scifort_complex_cholesky_banded_f64 |  | banded_complex.cholesky_banded |
+| scifort_linalg_banded | lu_factor_banded |  |  | scifort_complex_lu_factor_banded_f64 |  | banded_complex.lu_factor_banded |
 | scifort_linalg_banded | lu_solve_banded |  |  | scifort_complex_lu_solve_banded_matrix_f64 |  | banded_complex_matrix.lu_solve_banded |
 | scifort_linalg_banded | solve_banded |  |  | scifort_complex_solve_banded_matrix_f64 |  | banded_complex_matrix.solve_banded |
 | scifort_linalg_banded | solveh_banded |  |  | scifort_complex_solveh_banded_matrix_f64 |  | banded_complex_matrix.solveh_banded |
 | scifort_linalg_banded_eigen | eig_banded |  |  | scifort_banded_eigen_complex_eig_banded_f64 |  | banded_eigen_complex.eig_banded |
-| scifort_linalg_banded_eigen | eigh_tridiagonal |  |  |  |  | tridiagonal_eigen.eigh_tridiagonal |
+| scifort_linalg_banded_eigen | eigh_tridiagonal |  |  | scifort_tridiagonal_eigen_eigh_tridiagonal_f64 |  | tridiagonal_eigen.eigh_tridiagonal |
 | scifort_linalg_banded_eigen | eigvals_banded |  |  | scifort_banded_eigen_complex_eigvals_banded_f64 |  | banded_eigen_complex.eigvals_banded |
-| scifort_linalg_banded_eigen | eigvalsh_tridiagonal |  |  |  |  | tridiagonal_eigen.eigvalsh_tridiagonal |
-| scifort_linalg_dense | cho_factor |  |  |  |  | dense_complex.cho_factor |
+| scifort_linalg_banded_eigen | eigvalsh_tridiagonal |  |  | scifort_tridiagonal_eigen_eigvalsh_tridiagonal_f64 |  | tridiagonal_eigen.eigvalsh_tridiagonal |
+| scifort_linalg_dense | cho_factor |  |  | scifort_complex_cho_factor_f64 |  | dense_complex.cho_factor |
 | scifort_linalg_dense | cho_solve |  |  | scifort_complex_cho_solve_matrix_f64 |  | dense_complex_matrix.cho_solve |
-| scifort_linalg_dense | cholesky |  |  |  |  | dense_complex.cholesky |
-| scifort_linalg_dense | lu_factor |  |  |  |  | dense_complex.lu_factor |
+| scifort_linalg_dense | cholesky |  |  | scifort_complex_cholesky_f64 |  | dense_complex.cholesky |
+| scifort_linalg_dense | lu_factor |  |  | scifort_complex_lu_factor_f64 |  | dense_complex.lu_factor |
 | scifort_linalg_dense | lu_solve |  |  | scifort_complex_lu_solve_matrix_f64 |  | dense_complex_matrix.lu_solve |
 | scifort_linalg_dense | solve_triangular |  |  | scifort_complex_solve_triangular_matrix_f64 |  | dense_complex_matrix.solve_triangular |
 | scifort_linalg_dense_eigen | eigh |  |  | scifort_complex_eigh_f64 |  | hermitian_complex.eigh |
@@ -2865,34 +2865,46 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_det_inv | det |  |  | scifort_complex_det_f64 |  | det_inv_complex.det |
 | scifort_linalg_det_inv | inv |  |  | scifort_complex_inv_f64 |  | det_inv_complex.inv |
 | scifort_linalg_expm | expm |  |  | scifort_expm_complex_batch_f64 |  | matrix_methods_complex_batch.expm |
+| scifort_linalg_expm_condition | expm_cond |  |  | scifort_expm_condition_complex_expm_cond_f64 |  | matrix_analysis_complex.expm_cond |
 | scifort_linalg_expm_frechet | expm_frechet |  |  | scifort_expm_frechet_complex_f64 |  | matrix_methods_complex.expm_frechet |
-| scifort_linalg_expm_frechet | expm_frechet_max_order |  |  |  |  |  |
+| scifort_linalg_expm_frechet | expm_frechet_max_order |  |  | scifort_expm_frechet_max_order_i32 |  | matrix_limits.expm_frechet_max_order |
 | scifort_linalg_general_eigen | eig |  |  | scifort_complex_eig_f64 |  | eig_complex.eig |
 | scifort_linalg_general_eigen | eigvals |  |  | scifort_complex_eigvals_f64 |  | eig_complex.eigvals |
 | scifort_linalg_generalized_eigen | eig |  |  | scifort_generalized_eig_cc_f64 |  | generalized_eig_cc.eig |
 | scifort_linalg_generalized_eigen | eigvals |  |  | scifort_generalized_eigvals_cc_f64 |  | generalized_eig_cc.eigvals |
 | scifort_linalg_hessenberg | hessenberg |  |  | scifort_hessenberg_complex_f64 |  | matrix_methods_complex.hessenberg |
+| scifort_linalg_logarithm | fractional_matrix_power |  |  | scifort_logarithm_complex_fractional_matrix_power_f64 |  | matrix_analysis_complex.fractional_matrix_power |
+| scifort_linalg_logarithm | fractional_matrix_power_real |  |  | scifort_logarithm_real_fractional_matrix_power_real_f64 |  | matrix_analysis_real.fractional_matrix_power_real |
+| scifort_linalg_logarithm | logm |  |  | scifort_logarithm_complex_logm_f64 |  | matrix_analysis_complex.logm |
+| scifort_linalg_logarithm | logm_max_order |  |  | scifort_logm_max_order_i32 |  | matrix_limits.logm_max_order |
+| scifort_linalg_logarithm | logm_real |  |  | scifort_logarithm_real_logm_real_f64 |  | matrix_analysis_real.logm_real |
 | scifort_linalg_lu | lu |  |  | scifort_complex_lu_f64 |  | lu_complex.lu |
 | scifort_linalg_lu | lu_indices |  |  | scifort_complex_lu_indices_f64 |  | lu_complex.lu_indices |
 | scifort_linalg_lu | lu_permuted |  |  | scifort_complex_lu_permuted_f64 |  | lu_complex.lu_permuted |
+| scifort_linalg_matrix_functions | dense_complex_schur |  |  | scifort_matrix_functions_complex_dense_complex_schur_f64 |  | matrix_analysis_complex.dense_complex_schur |
+| scifort_linalg_matrix_functions | dense_inverse |  |  | scifort_matrix_functions_complex_dense_inverse_f64 |  | matrix_analysis_complex.dense_inverse |
+| scifort_linalg_matrix_functions | matrix_function_max_order |  |  | scifort_matrix_function_max_order_i32 |  | matrix_limits.matrix_function_max_order |
+| scifort_linalg_matrix_functions | signm |  |  | scifort_matrix_functions_complex_signm_f64 |  | matrix_analysis_complex.signm |
+| scifort_linalg_matrix_functions | sqrtm |  |  | scifort_matrix_functions_complex_sqrtm_f64 |  | matrix_analysis_complex.sqrtm |
+| scifort_linalg_matrix_functions | sqrtm_real |  |  | scifort_matrix_functions_real_sqrtm_real_f64 |  | matrix_analysis_real.sqrtm_real |
 | scifort_linalg_pinvh | pinvh |  |  | scifort_pinvh_complex_batch_f64 |  | matrix_methods_complex_batch.pinvh |
 | scifort_linalg_polar | polar |  |  | scifort_polar_complex_f64 |  | matrix_methods_complex.polar |
-| scifort_linalg_polar | polar_max_max_dimension |  |  |  |  |  |
-| scifort_linalg_polar | polar_max_min_dimension |  |  |  |  |  |
+| scifort_linalg_polar | polar_max_max_dimension |  |  | scifort_polar_max_max_dimension_i32 |  | matrix_limits.polar_max_max_dimension |
+| scifort_linalg_polar | polar_max_min_dimension |  |  | scifort_polar_max_min_dimension_i32 |  | matrix_limits.polar_max_min_dimension |
 | scifort_linalg_qr | lstsq |  |  | scifort_complex_lstsq_matrix_f64 |  | qr_complex_matrix.lstsq |
-| scifort_linalg_qr | qr |  |  |  |  | qr_complex.qr |
-| scifort_linalg_qr | qr_factor |  |  |  |  | qr_complex.qr_factor |
+| scifort_linalg_qr | qr |  |  | scifort_complex_qr_f64 |  | qr_complex.qr |
+| scifort_linalg_qr | qr_factor |  |  | scifort_complex_qr_factor_f64 |  | qr_complex.qr_factor |
 | scifort_linalg_qr | qr_solve |  |  | scifort_complex_qr_solve_matrix_f64 |  | qr_complex_matrix.qr_solve |
-| scifort_linalg_qr | qr_unpack |  |  |  |  | qr_complex.qr_unpack |
+| scifort_linalg_qr | qr_unpack |  |  | scifort_complex_qr_unpack_f64 |  | qr_complex.qr_unpack |
 | scifort_linalg_svd | cond2 |  |  | scifort_complex_cond2_f64 |  | svd_complex.cond2 |
-| scifort_linalg_svd | diagsvd |  |  |  |  | svd_real.diagsvd |
+| scifort_linalg_svd | diagsvd |  |  | scifort_diagsvd_f64 |  | svd_real.diagsvd |
 | scifort_linalg_svd | matrix_rank |  |  | scifort_complex_matrix_rank_f64 |  | svd_complex.matrix_rank |
 | scifort_linalg_svd | pinv |  |  | scifort_complex_pinv_f64 |  | svd_complex.pinv |
 | scifort_linalg_svd | svd |  |  | scifort_complex_svd_f64 |  | svd_complex.svd |
 | scifort_linalg_svd | svd_lstsq |  |  | scifort_complex_svd_lstsq_f64 |  | svd_complex.svd_lstsq |
 | scifort_linalg_svd | svdvals |  |  | scifort_complex_svdvals_f64 |  | svd_complex.svdvals |
 | scifort_linalg_toeplitz | solve_toeplitz |  |  | scifort_toeplitz_cc_matrix_solve_toeplitz_f64 |  | toeplitz_cc_matrix.solve_toeplitz |
-| scifort_linalg_toeplitz | toeplitz |  |  |  |  | toeplitz_cc.toeplitz |
+| scifort_linalg_toeplitz | toeplitz |  |  | scifort_toeplitz_cc_toeplitz_f64 |  | toeplitz_cc.toeplitz |
 | scifort_loggamma_probability_bridge | loggamma_cdf | scifort_loggamma_cdf_f64 | scifort_loggamma_cdf_vec_f64 |  | scifort_loggamma_cdf_elementwise_f64 | loggamma.cdf |
 | scifort_loggamma_probability_bridge | loggamma_isf | scifort_loggamma_isf_f64 | scifort_loggamma_isf_vec_f64 |  | scifort_loggamma_isf_elementwise_f64 | loggamma.isf |
 | scifort_loggamma_probability_bridge | loggamma_logcdf | scifort_loggamma_logcdf_f64 | scifort_loggamma_logcdf_vec_f64 |  | scifort_loggamma_logcdf_elementwise_f64 | loggamma.logcdf |
@@ -3533,13 +3545,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_resampling_bridge | helpers_pvalue_one |  |  | scifort_resampling_pvalue_one_f64 |  | resampling_helpers.pvalue_one |
 | scifort_resampling_bridge | helpers_pvalue_two |  |  | scifort_resampling_pvalue_two_f64 |  | resampling_helpers.pvalue_two |
 | scifort_resampling_bridge | helpers_statistic |  |  | scifort_resampling_statistic_f64 |  | resampling_helpers.statistic |
-| scifort_resampling_bridge | slices_bootstrap_one |  |  |  |  | resampling_slices.bootstrap_one |
-| scifort_resampling_bridge | slices_bootstrap_two |  |  |  |  | resampling_slices.bootstrap_two |
-| scifort_resampling_bridge | slices_monte_carlo_one |  |  |  |  | resampling_slices.monte_carlo_one |
-| scifort_resampling_bridge | slices_monte_carlo_two |  |  |  |  | resampling_slices.monte_carlo_two |
-| scifort_resampling_bridge | slices_permutation_test |  |  |  |  | resampling_slices.permutation_test |
-| scifort_resampling_bridge | slices_power_one |  |  |  |  | resampling_slices.power_one |
-| scifort_resampling_bridge | slices_power_two |  |  |  |  | resampling_slices.power_two |
+| scifort_resampling_bridge | slices_bootstrap_one |  |  | scifort_bootstrap_one_slices_f64 |  | resampling_slices.bootstrap_one |
+| scifort_resampling_bridge | slices_bootstrap_two |  |  | scifort_bootstrap_two_slices_f64 |  | resampling_slices.bootstrap_two |
+| scifort_resampling_bridge | slices_monte_carlo_one |  |  | scifort_monte_carlo_one_slices_f64 |  | resampling_slices.monte_carlo_one |
+| scifort_resampling_bridge | slices_monte_carlo_two |  |  | scifort_monte_carlo_two_slices_f64 |  | resampling_slices.monte_carlo_two |
+| scifort_resampling_bridge | slices_permutation_test |  |  | scifort_permutation_test_slices_f64 |  | resampling_slices.permutation_test |
+| scifort_resampling_bridge | slices_power_one |  |  | scifort_power_one_slices_f64 |  | resampling_slices.power_one |
+| scifort_resampling_bridge | slices_power_two |  |  | scifort_power_two_slices_f64 |  | resampling_slices.power_two |
 | scifort_resampling_callbacks_bridge | callbacks_bootstrap_one |  |  | scifort_bootstrap_one_callback_slices_f64 |  | resampling_callbacks.bootstrap_one |
 | scifort_resampling_callbacks_bridge | callbacks_bootstrap_percentile |  |  | scifort_bootstrap_percentile_callback_slices_f64 |  | resampling_callbacks.bootstrap_percentile |
 | scifort_resampling_callbacks_bridge | callbacks_bootstrap_two |  |  | scifort_bootstrap_two_callback_slices_f64 |  | resampling_callbacks.bootstrap_two |

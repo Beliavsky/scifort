@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_expm_condition.f90",
+  "module": "scifort_linalg_expm_condition",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_expm_condition_real",
+  "header_guard": "SCIFORT_GENERATED_EXPM_CONDITION_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "expm_cond": "expm_cond_real"
+  },
+  "argument_docs": {
+    "n": "candidate matrix order",
+    "has_tol": "0 absent; 1 present",
+    "has_max_iterations": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "expm_cond": {
+      "symbol": "scifort_expm_condition_real_expm_cond_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Estimate the relative Frobenius condition number of the matrix exponential.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square real matrix, 1 <= n <= 48",
+        "condition": "relative Frobenius condition number, zero on failure",
+        "status": "linalg_status_* result",
+        "tol": "relative Ritz residual tolerance, default 1e-9",
+        "max_iterations": "Lanczos steps, default 80",
+        "iterations": "actual Lanczos steps executed"
+      },
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "tol": "has_tol",
+        "max_iterations": "has_max_iterations"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/expm_condition_real_generated.f90",
+    "header": "include/scifort_generated_expm_condition_real.h",
+    "coverage": "bindings/cabi_config/expm_condition_real_coverage.json",
+    "shape_documentation": "docs/expm_condition_real_shapes.md"
+  }
+}

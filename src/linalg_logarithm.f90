@@ -36,8 +36,12 @@ contains
 
     subroutine logm_real_input(a, x, status, residual, square_roots, terms, &
             tol, max_sqrt, max_terms)
-        real(dp), intent(in) :: a(:, :) !! square real matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! principal matrix logarithm (n,n)
+        !! Compute the principal logarithm by native inverse scaling and odd-power series.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); principal matrix logarithm
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(out), optional :: residual !! relative exp(log(A))-A reconstruction error
         integer, intent(out), optional :: square_roots !! number of matrix square roots
@@ -52,8 +56,12 @@ contains
 
     subroutine logm_complex_input(a, x, status, residual, square_roots, terms, &
             tol, max_sqrt, max_terms)
-        complex(dp), intent(in) :: a(:, :) !! square complex matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! principal matrix logarithm (n,n)
+        !! Compute the principal logarithm by native inverse scaling and odd-power series.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square complex matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); principal matrix logarithm
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(out), optional :: residual !! relative exp(log(A))-A reconstruction error
         integer, intent(out), optional :: square_roots !! number of matrix square roots
@@ -66,8 +74,12 @@ contains
     end subroutine logm_complex_input
 
     subroutine logm_real(a, x, status, residual)
-        real(dp), intent(in) :: a(:, :) !! square real matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! real principal logarithm, if it exists
+        !! Compute a principal logarithm only when the native result is numerically real.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); real principal logarithm, if it exists
         integer, intent(out) :: status !! nonzero when logarithm is non-real or undefined
         real(dp), intent(out), optional :: residual !! relative reconstruction error
         complex(dp), allocatable :: z(:, :)
@@ -87,8 +99,10 @@ contains
 
     subroutine logm_core(a, x, status, residual, square_roots, terms, &
             tol, max_sqrt, max_terms, real_input)
-        complex(dp), intent(in) :: a(:, :) !! square complex input (n,n)
-        complex(dp), intent(out) :: x(:, :) !! principal logarithm (n,n)
+        !! Evaluate a principal logarithm using square roots, scaling and an odd-power series.
+        !! 1<=n=size(a,1)<=logm_max_order; all matrices share the square order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square complex input
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); principal logarithm
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(out), optional :: residual !! relative reconstruction error on scaled input
         integer, intent(out), optional :: square_roots !! successive square roots taken
@@ -226,18 +240,26 @@ contains
     end subroutine logm_core
 
     subroutine fractional_power_real_input(a, t, x, status)
-        real(dp), intent(in) :: a(:, :) !! real square matrix (n,n)
+        !! Compute a principal real-exponent matrix power with native branch handling.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square matrix
         real(dp), intent(in) :: t !! real exponent; finite
-        complex(dp), intent(out) :: x(:, :) !! principal A**t (n,n), possibly complex
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); principal A**t, possibly complex
         integer, intent(out) :: status !! linalg_status_* result
 
         call fractional_power_complex_input(cmplx(a, kind=dp), t, x, status, real_input=.true.)
     end subroutine fractional_power_real_input
 
     subroutine fractional_matrix_power_real(a, t, x, status)
-        real(dp), intent(in) :: a(:, :) !! square real matrix (n,n)
+        !! Compute a principal matrix power only when the result is numerically real.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real matrix
         real(dp), intent(in) :: t !! real finite exponent
-        real(dp), intent(out) :: x(:, :) !! real principal A**t, if real-valued
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); real principal A**t, if real-valued
         integer, intent(out) :: status !! nonzero if result is not real or undefined
         complex(dp), allocatable :: z(:, :)
         real(dp) :: magnitude
@@ -255,9 +277,13 @@ contains
     end subroutine fractional_matrix_power_real
 
     subroutine fractional_power_complex_input(a, t, x, status, real_input)
-        complex(dp), intent(in) :: a(:, :) !! square complex matrix (n,n)
+        !! Compute a principal real-exponent matrix power with native branch handling.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! 1<=n<=40; all matrices have matching square order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square complex matrix
         real(dp), intent(in) :: t !! finite real exponent
-        complex(dp), intent(out) :: x(:, :) !! principal matrix power A**t (n,n)
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); principal matrix power A**t
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in), optional :: real_input !! real input, for square-root branch
         complex(dp), allocatable :: logarithm(:, :), unused(:, :), zero(:, :), eye(:, :)
@@ -333,9 +359,11 @@ contains
     end subroutine fractional_power_complex_input
 
     subroutine integral_matrix_power(a, exponent, x, status)
-        complex(dp), intent(in) :: a(:, :) !! square matrix (n,n)
+        !! Apply repeated squaring, with native inversion for negative integer powers.
+        !! n=size(a,1)>=1; A and X are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square matrix
         integer, intent(in) :: exponent !! nonzero integer exponent
-        complex(dp), intent(out) :: x(:, :) !! A raised to integer exponent
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); A raised to integer exponent
         integer, intent(out) :: status !! singular for negative power if not invertible
         complex(dp), allocatable :: b(:, :), eye(:, :), work(:, :)
         integer :: n, i, k, code
@@ -380,9 +408,11 @@ contains
     end subroutine integral_matrix_power
 
     subroutine solve_dense(a, rhs, x, status)
-        complex(dp), intent(in) :: a(:, :) !! square coefficient matrix (n,n)
-        complex(dp), intent(in) :: rhs(:, :) !! right-hand sides (n,m)
-        complex(dp), intent(out) :: x(:, :) !! solutions (n,m)
+        !! Solve dense complex systems by pivoted elimination and back substitution.
+        !! n=size(a,1)>=1; m=size(rhs,2)>=0; zero RHS columns are permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square coefficient matrix
+        complex(dp), intent(in) :: rhs(:, :) !! shape (n,m); right-hand sides
+        complex(dp), intent(out) :: x(:, :) !! shape (n,m); solutions
         integer, intent(out) :: status !! success, singular, or invalid shape
         complex(dp), allocatable :: b(:, :), r(:, :), row(:)
         complex(dp) :: factor

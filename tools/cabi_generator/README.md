@@ -20,8 +20,8 @@ The generated C subroutine writes `value` and status 0 through valid nonnull,
 nonoverlapping output pointers. Integers/logicals use C int; real values use
 double; complex values use a real/imaginary double pair. Pure recursive getters
 read the compiled native parameter directly. The generator never evaluates its
-initializer or copies a literal value into Python. Recompiling the native module
-therefore changes the returned value without regenerating the Python layer.
+initializer or copies a literal value into Python. Rebuilding the native module
+and its dependent getters changes returned values without regenerating Python.
 Python array groups may include constant-only manifests; getters take no inputs
 and return int, float, complex or bool. Complex getters accept a zero-dimensional
 `complex128` output buffer under the existing scalar-result rules.
@@ -57,7 +57,7 @@ The independent `test_logical_outputs.py` fixtures cover nonstandard mappings,
 required/promoted/optional outputs, native failure metadata, empty arrays,
 invalid flags/extents, strict C11/C++11 clients, Python booleans, callback exception
 identity and concurrent calls in checked/optimized builds.
-The complete generator suite passed 235 tests on December 11, 2026, using
+The complete generator suite passed 239 tests on December 11, 2026, using
 GNU Fortran/GCC/G++ 17.0.0 20261129 (experimental) on Windows with Python 3.13.3
 and fparser 0.2.5. This does not establish another project's compiled integration.
 

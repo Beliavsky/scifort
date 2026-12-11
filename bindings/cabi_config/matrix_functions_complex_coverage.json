@@ -1,0 +1,254 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "t",
+        "z",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "t": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "dense_complex_schur",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "t": [
+          "n",
+          "n"
+        ],
+        "z": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_functions_complex_dense_complex_schur_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "inverse",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "inverse": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "dense_inverse",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "inverse": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_functions_complex_dense_inverse_f64"
+      ]
+    },
+    {
+      "procedure": "matrix_function_max_order",
+      "reason": "Selected by another reviewed matrix-analysis manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "a",
+        "x",
+        "status",
+        "has_tol",
+        "tol",
+        "has_max_iter",
+        "max_iter",
+        "iterations",
+        "residual"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "signm_complex_input",
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual"
+      ],
+      "optional_scalars": {
+        "max_iter": "has_max_iter",
+        "tol": "has_tol"
+      },
+      "procedure": "signm",
+      "required_optional_outputs": [
+        "residual",
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_functions_complex_signm_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "x",
+        "status",
+        "residual",
+        "real_input"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "real_input": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "sqrtm_complex_input",
+      "optional_promoted_to_required": [
+        "residual",
+        "real_input"
+      ],
+      "procedure": "sqrtm",
+      "required_optional_outputs": [
+        "residual"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_functions_complex_sqrtm_f64"
+      ]
+    },
+    {
+      "procedure": "sqrtm_real",
+      "reason": "Selected by another reviewed matrix-analysis manifest.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/linalg_matrix_functions.f90",
+  "source_sha256": "abcc507d32407245998d9d769c4d04fc1be0a4443d9a60af5af9ea8b8e8a1bbe"
+}

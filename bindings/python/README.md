@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [matrix-analysis interfaces](../../docs/matrix_analysis_c_api.md) add principal
+roots/logarithms/powers, matrix signs, exponential condition numbers and public
+dense helpers. `api.matrix_limits` reads five compiled native limits through
+generated zero-argument getters.
+
 The [matrix-method interfaces](../../docs/matrix_methods_c_api.md) add real/complex
 Hessenberg and polar decompositions, Hermitian pseudoinverses, matrix exponentials
 and Frechet derivatives to `api.linalg`, including native batches and diagnostics.

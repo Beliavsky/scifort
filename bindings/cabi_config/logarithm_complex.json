@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_logarithm.f90",
+  "module": "scifort_linalg_logarithm",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_logarithm_complex",
+  "header_guard": "SCIFORT_GENERATED_LOGARITHM_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "fractional_matrix_power_real": "Selected by another reviewed matrix-analysis manifest.",
+    "logm_max_order": "Selected by another reviewed matrix-analysis manifest.",
+    "logm_real": "Selected by another reviewed matrix-analysis manifest."
+  },
+  "generic_specifics": {
+    "logm": "logm_complex_input",
+    "fractional_matrix_power": "fractional_power_complex_input"
+  },
+  "argument_docs": {
+    "n": "candidate matrix order",
+    "has_tol": "0 absent; 1 present",
+    "has_max_sqrt": "0 absent; 1 present",
+    "has_max_terms": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "logm": {
+      "symbol": "scifort_logarithm_complex_logm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute the principal logarithm by native inverse scaling and odd-power series.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square complex matrix",
+        "x": "principal matrix logarithm",
+        "status": "linalg_status_* result",
+        "residual": "relative exp(log(A))-A reconstruction error",
+        "square_roots": "number of matrix square roots",
+        "terms": "odd-power series terms used",
+        "tol": "relative series tolerance, default 8*epsilon",
+        "max_sqrt": "maximum square roots, default 32",
+        "max_terms": "maximum series terms, default 80"
+      },
+      "required_optional_outputs": [
+        "residual",
+        "square_roots",
+        "terms"
+      ],
+      "optional_scalars": {
+        "tol": "has_tol",
+        "max_sqrt": "has_max_sqrt",
+        "max_terms": "has_max_terms"
+      }
+    },
+    "fractional_matrix_power": {
+      "symbol": "scifort_logarithm_complex_fractional_matrix_power_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a principal real-exponent matrix power with native branch handling.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square complex matrix",
+        "t": "finite real exponent",
+        "x": "principal matrix power A**t",
+        "status": "linalg_status_* result",
+        "real_input": "real input, for square-root branch"
+      },
+      "logical_inputs": {
+        "real_input": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/logarithm_complex_generated.f90",
+    "header": "include/scifort_generated_logarithm_complex.h",
+    "coverage": "bindings/cabi_config/logarithm_complex_coverage.json",
+    "shape_documentation": "docs/logarithm_complex_shapes.md"
+  }
+}

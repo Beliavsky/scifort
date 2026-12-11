@@ -124,8 +124,8 @@ Hessenberg output allocation errors return status 6. Other statuses are native
 contracts; the binding layer does not expand algorithm limits or change methods.
 
 Native public constants `polar_max_min_dimension`, `polar_max_max_dimension` and
-`expm_frechet_max_order` remain Fortran-public constants. Their values are documented
-above; generated C/Python constant accessors are not implemented by this batch.
+`expm_frechet_max_order` are also available through the generated
+[native-limit accessors](matrix_analysis_c_api.md#compiled-native-limits).
 
 Generated shape tables are available for [real Hessenberg](hessenberg_real_shapes.md),
 [complex Hessenberg](hessenberg_complex_shapes.md), [real polar](polar_real_shapes.md),

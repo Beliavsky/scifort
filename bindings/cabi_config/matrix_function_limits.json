@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_matrix_functions.f90",
+  "module": "scifort_linalg_matrix_functions",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_function_limits",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_FUNCTION_LIMITS_H",
+  "functions": {},
+  "excluded": {
+    "dense_complex_schur": "Selected by a numerical procedure manifest.",
+    "dense_inverse": "Selected by a numerical procedure manifest.",
+    "signm": "Selected by a numerical procedure manifest.",
+    "sqrtm": "Selected by a numerical procedure manifest.",
+    "sqrtm_real": "Selected by a numerical procedure manifest."
+  },
+  "argument_docs": {},
+  "constants": {
+    "matrix_function_max_order": {
+      "symbol": "scifort_matrix_function_max_order_i32",
+      "description": "Read the compiled native matrix_function_max_order limit."
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_function_limits_generated.f90",
+    "header": "include/scifort_generated_matrix_function_limits.h",
+    "coverage": "bindings/cabi_config/matrix_function_limits_coverage.json",
+    "shape_documentation": "docs/matrix_function_limits_shapes.md"
+  }
+}

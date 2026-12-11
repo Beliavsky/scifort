@@ -83,6 +83,9 @@
     "lu_complex",
     "lu_real",
     "mathieu_values",
+    "matrix_analysis_complex",
+    "matrix_analysis_real",
+    "matrix_limits",
     "matrix_methods_complex",
     "matrix_methods_complex_batch",
     "matrix_methods_real",
@@ -1450,6 +1453,14 @@
       "src/kinds.f90",
       "src/linalg_expm.f90"
     ],
+    "src/c_api/generated/expm_condition_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm_condition.f90"
+    ],
+    "src/c_api/generated/expm_condition_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm_condition.f90"
+    ],
     "src/c_api/generated/expm_frechet_complex_generated.f90": [
       "src/kinds.f90",
       "src/linalg_expm_frechet.f90"
@@ -1509,6 +1520,10 @@
     "src/c_api/generated/foldnorm_generated.f90": [
       "src/c_api/foldnorm_probability_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/generated/frechet_limits_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm_frechet.f90"
     ],
     "src/c_api/generated/gamma_generated.f90": [
       "src/kinds.f90",
@@ -1772,6 +1787,18 @@
       "src/kinds.f90",
       "src/linalg.f90"
     ],
+    "src/c_api/generated/logarithm_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_logarithm.f90"
+    ],
+    "src/c_api/generated/logarithm_limits_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_logarithm.f90"
+    ],
+    "src/c_api/generated/logarithm_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_logarithm.f90"
+    ],
     "src/c_api/generated/loggamma_generated.f90": [
       "src/c_api/loggamma_probability_bridge.f90",
       "src/kinds.f90"
@@ -1815,6 +1842,18 @@
     "src/c_api/generated/mathieu_values_generated.f90": [
       "src/c_api/mathieu_values_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/generated/matrix_function_limits_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matrix_functions.f90"
+    ],
+    "src/c_api/generated/matrix_functions_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matrix_functions.f90"
+    ],
+    "src/c_api/generated/matrix_functions_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matrix_functions.f90"
     ],
     "src/c_api/generated/matrix_helpers_generated.f90": [
       "src/kinds.f90",
@@ -1999,6 +2038,10 @@
       "src/kinds.f90"
     ],
     "src/c_api/generated/polar_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_polar.f90"
+    ],
+    "src/c_api/generated/polar_limits_generated.f90": [
       "src/kinds.f90",
       "src/linalg_polar.f90"
     ],
@@ -3599,6 +3642,11 @@
       "src/linalg.f90",
       "src/linalg_dense.f90"
     ],
+    "src/linalg_expm_condition.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_expm_frechet.f90"
+    ],
     "src/linalg_expm_frechet.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
@@ -3617,6 +3665,12 @@
     "src/linalg_hessenberg.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
+    ],
+    "src/linalg_logarithm.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_expm_frechet.f90",
+      "src/linalg_matrix_functions.f90"
     ],
     "src/linalg_lu.f90": [
       "src/kinds.f90",
@@ -5552,6 +5606,8 @@
     "scifort_c_api_generated_erlang": "src/c_api/generated/erlang_generated.f90",
     "scifort_c_api_generated_expm_complex": "src/c_api/generated/expm_complex_generated.f90",
     "scifort_c_api_generated_expm_complex_batch": "src/c_api/generated/expm_complex_batch_generated.f90",
+    "scifort_c_api_generated_expm_condition_complex": "src/c_api/generated/expm_condition_complex_generated.f90",
+    "scifort_c_api_generated_expm_condition_real": "src/c_api/generated/expm_condition_real_generated.f90",
     "scifort_c_api_generated_expm_frechet_complex": "src/c_api/generated/expm_frechet_complex_generated.f90",
     "scifort_c_api_generated_expm_frechet_real": "src/c_api/generated/expm_frechet_real_generated.f90",
     "scifort_c_api_generated_expm_real": "src/c_api/generated/expm_real_generated.f90",
@@ -5567,6 +5623,7 @@
     "scifort_c_api_generated_fit_batch": "src/c_api/generated/fit_batch_generated.f90",
     "scifort_c_api_generated_foldcauchy": "src/c_api/generated/foldcauchy_generated.f90",
     "scifort_c_api_generated_foldnorm": "src/c_api/generated/foldnorm_generated.f90",
+    "scifort_c_api_generated_frechet_limits": "src/c_api/generated/frechet_limits_generated.f90",
     "scifort_c_api_generated_gamma": "src/c_api/generated/gamma_generated.f90",
     "scifort_c_api_generated_gausshyper": "src/c_api/generated/gausshyper_generated.f90",
     "scifort_c_api_generated_gaussian_kde": "src/c_api/generated/gaussian_kde_generated.f90",
@@ -5631,6 +5688,9 @@
     "scifort_c_api_generated_levy_l": "src/c_api/generated/levy_l_generated.f90",
     "scifort_c_api_generated_levy_stable": "src/c_api/generated/levy_stable_generated.f90",
     "scifort_c_api_generated_linalg": "src/c_api/generated/linalg_generated.f90",
+    "scifort_c_api_generated_logarithm_complex": "src/c_api/generated/logarithm_complex_generated.f90",
+    "scifort_c_api_generated_logarithm_limits": "src/c_api/generated/logarithm_limits_generated.f90",
+    "scifort_c_api_generated_logarithm_real": "src/c_api/generated/logarithm_real_generated.f90",
     "scifort_c_api_generated_loggamma": "src/c_api/generated/loggamma_generated.f90",
     "scifort_c_api_generated_logistic": "src/c_api/generated/logistic_generated.f90",
     "scifort_c_api_generated_loglaplace": "src/c_api/generated/loglaplace_generated.f90",
@@ -5642,6 +5702,9 @@
     "scifort_c_api_generated_lu_complex": "src/c_api/generated/lu_complex_generated.f90",
     "scifort_c_api_generated_lu_real": "src/c_api/generated/lu_real_generated.f90",
     "scifort_c_api_generated_mathieu_values": "src/c_api/generated/mathieu_values_generated.f90",
+    "scifort_c_api_generated_matrix_function_limits": "src/c_api/generated/matrix_function_limits_generated.f90",
+    "scifort_c_api_generated_matrix_functions_complex": "src/c_api/generated/matrix_functions_complex_generated.f90",
+    "scifort_c_api_generated_matrix_functions_real": "src/c_api/generated/matrix_functions_real_generated.f90",
     "scifort_c_api_generated_matrix_helpers": "src/c_api/generated/matrix_helpers_generated.f90",
     "scifort_c_api_generated_matrix_normal": "src/c_api/generated/matrix_normal_generated.f90",
     "scifort_c_api_generated_matrix_summary_batch": "src/c_api/generated/matrix_summary_batch_generated.f90",
@@ -5683,6 +5746,7 @@
     "scifort_c_api_generated_poisson": "src/c_api/generated/poisson_generated.f90",
     "scifort_c_api_generated_poisson_binom": "src/c_api/generated/poisson_binom_generated.f90",
     "scifort_c_api_generated_polar_complex": "src/c_api/generated/polar_complex_generated.f90",
+    "scifort_c_api_generated_polar_limits": "src/c_api/generated/polar_limits_generated.f90",
     "scifort_c_api_generated_polar_real": "src/c_api/generated/polar_real_generated.f90",
     "scifort_c_api_generated_polynomial_coefficients": "src/c_api/generated/polynomial_coefficients_generated.f90",
     "scifort_c_api_generated_polynomial_quadrature": "src/c_api/generated/polynomial_quadrature_generated.f90",
@@ -6042,10 +6106,12 @@
     "scifort_linalg_dense_eigen": "src/linalg_dense_eigen.f90",
     "scifort_linalg_det_inv": "src/linalg_det_inv.f90",
     "scifort_linalg_expm": "src/linalg_expm.f90",
+    "scifort_linalg_expm_condition": "src/linalg_expm_condition.f90",
     "scifort_linalg_expm_frechet": "src/linalg_expm_frechet.f90",
     "scifort_linalg_general_eigen": "src/linalg_general_eigen.f90",
     "scifort_linalg_generalized_eigen": "src/linalg_generalized_eigen.f90",
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
+    "scifort_linalg_logarithm": "src/linalg_logarithm.f90",
     "scifort_linalg_lu": "src/linalg_lu.f90",
     "scifort_linalg_matrix_functions": "src/linalg_matrix_functions.f90",
     "scifort_linalg_pinvh": "src/linalg_pinvh.f90",
@@ -6589,6 +6655,8 @@
     "src/c_api/generated/erlang_generated.f90": "8e586e96c1d836fe398e894d63bb1dd2dd5f7ac6677c993ee4a057aba8a22409",
     "src/c_api/generated/expm_complex_batch_generated.f90": "534c61b0c2276e1b86e5a6b35bddc8b64239844bd8eff253286f231328548af7",
     "src/c_api/generated/expm_complex_generated.f90": "78a30d080a5547ce9b5d043824bfec63471c995de5c84a1b29544ee558cc61b9",
+    "src/c_api/generated/expm_condition_complex_generated.f90": "49acebbd1d5459eef5e257bc98786cb3880f2a61cfd8321a6ffa32a2c546487b",
+    "src/c_api/generated/expm_condition_real_generated.f90": "43ffbb02aa19afc14c62734434472021965f6bc03e02213799922ad7bf99fc23",
     "src/c_api/generated/expm_frechet_complex_generated.f90": "ceb3a2aa632727643327b9b18ab0555dad7cd541574a3b827eda0181bc6196d0",
     "src/c_api/generated/expm_frechet_real_generated.f90": "f43565d7932028e6191e7fdf22b516288782bc890638237b5bc501040d58ee5e",
     "src/c_api/generated/expm_real_batch_generated.f90": "1dc6e2218d452df72ec0a8a17c710b0e470c8fa5884e745ee5b5b9579885e00d",
@@ -6604,6 +6672,7 @@
     "src/c_api/generated/fit_generated.f90": "6f599b7a8bc0092b05bc3bfe33861f2dfed5cf860a2d9808ae8c7a422770cf82",
     "src/c_api/generated/foldcauchy_generated.f90": "1faf761b8058854bfe9db4ef24c99d0d672e11ac8641a2f8702dcdc33b66c05d",
     "src/c_api/generated/foldnorm_generated.f90": "518e09ec6d39469f174d7a7317e3d3a1b759d24c66860006514f09f02d39ac4e",
+    "src/c_api/generated/frechet_limits_generated.f90": "7f88b19caacbed13cef3344f61c261a600fdaab580fea3d4ad77218df0d18a39",
     "src/c_api/generated/gamma_generated.f90": "747fc30a93f32ace72240a720c60bef4c3a5c18d7c167d41de144dae7c521d52",
     "src/c_api/generated/gausshyper_generated.f90": "459aa7da0b735c5b5cb3e71fbaf96623a524f159fc6ed26cead7d093e0ecb83b",
     "src/c_api/generated/gaussian_kde_generated.f90": "1c51b8ac9c535e4ff59851c437fab6a6458b713cd5c447b5a2dc1a0285d09273",
@@ -6668,6 +6737,9 @@
     "src/c_api/generated/levy_l_generated.f90": "c9d042cf0ad52ef474bcf04cb93a69c70f3d3d365033f4d17252088498713091",
     "src/c_api/generated/levy_stable_generated.f90": "596eaeb8393be99d8856b91dd31ea018a08aebcae8c93e0a9cbb9d792c5f9344",
     "src/c_api/generated/linalg_generated.f90": "567cc92538c53a7a4506fd400838cd16ec2b81975340912b8c1789a0956cd50e",
+    "src/c_api/generated/logarithm_complex_generated.f90": "e1493c97cde09809e88faa2f8a4d1b2d256f9f4b0a7ce91df953ce03031c356f",
+    "src/c_api/generated/logarithm_limits_generated.f90": "79d159c0ee43eeff9202c0fa41b2b7d11b1f267b16a892753fff3ed1985946b9",
+    "src/c_api/generated/logarithm_real_generated.f90": "0149c644e77ffa9f8bd4b7b277697aea1b1a7aba34ba414f97f199d86780e1aa",
     "src/c_api/generated/loggamma_generated.f90": "b44b417622e7bb7e3a0ad55253e42ff7335d005d4b46d4a6f01b067026e2e497",
     "src/c_api/generated/logistic_generated.f90": "238eef1a8c74f312caa813fafb9662a256207e9fe2c5fa9a52c275f367e771ba",
     "src/c_api/generated/loglaplace_generated.f90": "73408407c8db1422ce118340db98f79ff9c3b500f9783d61542b58ce7de99527",
@@ -6679,6 +6751,9 @@
     "src/c_api/generated/lu_complex_generated.f90": "638eb018d458b6c691cc18281c4ce05acff8095436ecc6a3c08c16daaeb59ee5",
     "src/c_api/generated/lu_real_generated.f90": "77c73891a4cf110c8ff30e5bf6d1b80eb84bad07efb874ce2e29ba20f93fdda4",
     "src/c_api/generated/mathieu_values_generated.f90": "5bfaf45603e3121408c8191430127144dd4f3e053c94e65a17a5a5bb4e407e89",
+    "src/c_api/generated/matrix_function_limits_generated.f90": "9c1d341ee8a4dba7bb2a83a06f5a373be1a8b33bce581093a4a5ebe0f6509157",
+    "src/c_api/generated/matrix_functions_complex_generated.f90": "b4406b54ed3f23bbd80e6f34219ef0c5d107e219518635d2bc6922fb9db8cbaf",
+    "src/c_api/generated/matrix_functions_real_generated.f90": "5ed75bef40491e28578cda805609804b93dca23415c9de8122809835b68dc65a",
     "src/c_api/generated/matrix_helpers_generated.f90": "44692a5f0358ff147b968a8d2b95cbf033d87ba02899c3f670c9ee1df0095eb5",
     "src/c_api/generated/matrix_normal_generated.f90": "c2ce9aee5194ba90ad4f698b538ff0c99847a1f480d34033df7f584d7ba08b28",
     "src/c_api/generated/matrix_summary_batch_generated.f90": "5248b5fbaf1c6afdfa0e6c9b638333b96dd07b0fcd8f6df2b6ae95f898bbe0a4",
@@ -6720,6 +6795,7 @@
     "src/c_api/generated/poisson_binom_generated.f90": "c1f17721ad3045772b05378009919e6212aeb9cabe373c4ec60584aca0b420e6",
     "src/c_api/generated/poisson_generated.f90": "997e2e6be992358955d6a2e1da30c254cdf5b4ca769dc0ed5b07a62579bc5e27",
     "src/c_api/generated/polar_complex_generated.f90": "5367a0351e8ced11c5d95e019159f9d0dbd5104b07c4a18d8bd59f172aa66cd2",
+    "src/c_api/generated/polar_limits_generated.f90": "2b841af87c4b5e5f467d9e5015f8d69bd77bd6cd1116af6b054b7874520d8c30",
     "src/c_api/generated/polar_real_generated.f90": "cf3700fe6135380dea8de60f67bad4ee7e6ef4bb489747725636dc4b428ebac6",
     "src/c_api/generated/polynomial_coefficients_generated.f90": "6b7539a5048c0ff26149f816ebd13a6ced8cfc13bf62eec44c73aafc8caa2fc2",
     "src/c_api/generated/polynomial_quadrature_generated.f90": "3a25ed76cc745d592434b7da3c30e8e92ad669bd6835fd4cf1e33407f1c2eece",
@@ -7023,12 +7099,14 @@
     "src/linalg_dense_eigen.f90": "145af155ec12a205486a36335216817940381c1303177dae3084aece6b14d0ea",
     "src/linalg_det_inv.f90": "622cc4e5b0ea785135021dbdc482ea9da971529b4e253a0d6ecdb30bd69254b9",
     "src/linalg_expm.f90": "05e847710eab2f207987b15ba3bbcb79dc13cebfcbf60d0fcac3dfaaf585c6ff",
+    "src/linalg_expm_condition.f90": "410ef63f3df42b68ecdd21e7ae9e58a9ee000b133f06414d817fd23e97da66e6",
     "src/linalg_expm_frechet.f90": "65c12508b36d194a83406e703ddcc3d66df1c86962efd4394d0ce255ab62f705",
     "src/linalg_general_eigen.f90": "6305b2463886cbc40c1fc89ff17062bce8673c78a0c64524ea5e2b2e59d33282",
     "src/linalg_generalized_eigen.f90": "f7562265f587a84fe2138529c2c124df67125930de9484c5f69ddcb072c9c948",
     "src/linalg_hessenberg.f90": "1fa8df45b2d34cb60a87d8871f63aa1b89abe8a34b7ca31313262d83032d47c2",
+    "src/linalg_logarithm.f90": "d90215962f9c34f70aa2fb37ddf1c0eb1d6510e6320199e6c848c4cdb52b8759",
     "src/linalg_lu.f90": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6",
-    "src/linalg_matrix_functions.f90": "1ce32711714227a592616e34173624f7d0383595cc274f141102a6ce3afd465b",
+    "src/linalg_matrix_functions.f90": "abcc507d32407245998d9d769c4d04fc1be0a4443d9a60af5af9ea8b8e8a1bbe",
     "src/linalg_pinvh.f90": "354b734c3d7558ba058bfaded4f5639f3f5179f260f39086159a7f0b2b294243",
     "src/linalg_polar.f90": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c",
     "src/linalg_qr.f90": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6",
@@ -7928,6 +8006,9 @@
     "src/c_api/generated/expm_complex_batch_generated.f90",
     "src/c_api/generated/expm_complex_generated.f90",
     "src/linalg_expm_frechet.f90",
+    "src/linalg_expm_condition.f90",
+    "src/c_api/generated/expm_condition_complex_generated.f90",
+    "src/c_api/generated/expm_condition_real_generated.f90",
     "src/c_api/generated/expm_frechet_complex_generated.f90",
     "src/c_api/generated/expm_frechet_real_generated.f90",
     "src/c_api/generated/expm_real_batch_generated.f90",
@@ -7946,6 +8027,7 @@
     "src/c_api/generated/fit_generated.f90",
     "src/c_api/generated/foldcauchy_generated.f90",
     "src/c_api/generated/foldnorm_generated.f90",
+    "src/c_api/generated/frechet_limits_generated.f90",
     "src/c_api/generated/gamma_generated.f90",
     "src/c_api/generated/gausshyper_generated.f90",
     "src/stats/gaussian_kde.f90",
@@ -8039,6 +8121,10 @@
     "src/c_api/generated/levy_l_generated.f90",
     "src/c_api/generated/levy_stable_generated.f90",
     "src/c_api/generated/linalg_generated.f90",
+    "src/linalg_logarithm.f90",
+    "src/c_api/generated/logarithm_complex_generated.f90",
+    "src/c_api/generated/logarithm_limits_generated.f90",
+    "src/c_api/generated/logarithm_real_generated.f90",
     "src/c_api/generated/loggamma_generated.f90",
     "src/c_api/generated/logistic_generated.f90",
     "src/c_api/generated/loglaplace_generated.f90",
@@ -8053,6 +8139,9 @@
     "src/special/mathieu.f90",
     "src/c_api/mathieu_values_bridge.f90",
     "src/c_api/generated/mathieu_values_generated.f90",
+    "src/c_api/generated/matrix_function_limits_generated.f90",
+    "src/c_api/generated/matrix_functions_complex_generated.f90",
+    "src/c_api/generated/matrix_functions_real_generated.f90",
     "src/c_api/generated/matrix_helpers_generated.f90",
     "src/c_api/generated/matrix_normal_generated.f90",
     "src/c_api/matrix_summary_batch_bridge.f90",
@@ -8125,6 +8214,7 @@
     "src/c_api/generated/poisson_generated.f90",
     "src/linalg_polar.f90",
     "src/c_api/generated/polar_complex_generated.f90",
+    "src/c_api/generated/polar_limits_generated.f90",
     "src/c_api/generated/polar_real_generated.f90",
     "src/special/orthogonal_constructors.f90",
     "src/c_api/polynomial_coefficients_bridge.f90",

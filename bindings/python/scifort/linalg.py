@@ -53,6 +53,33 @@ class FrechetResult(NamedTuple):
     scalings: int
 
 
+class MatrixResidualResult(NamedTuple):
+    """SciFort extension: matrix result and native reconstruction residual."""
+    x: np.ndarray
+    residual: float
+
+
+class MatrixSignResult(NamedTuple):
+    """SciFort extension: matrix sign and native Newton diagnostics."""
+    x: np.ndarray
+    iterations: int
+    residual: float
+
+
+class MatrixLogResult(NamedTuple):
+    """SciFort extension: principal logarithm and native series diagnostics."""
+    x: np.ndarray
+    residual: float
+    square_roots: int
+    terms: int
+
+
+class ExpmConditionResult(NamedTuple):
+    """SciFort extension: relative Frobenius condition estimate and native iterations."""
+    value: float
+    iterations: int
+
+
 def _numeric(value,name,rank):
     array=np.asarray(value)
     if array.dtype.kind not in 'biufc':raise TypeError(f'{name} must contain numeric values')
@@ -566,3 +593,67 @@ class LinearAlgebra:
         if return_info:
             return FrechetResult(out['exp_a'] if compute_expm else None,out['frechet'],out['terms'],out['scalings'])
         return (out['exp_a'],out['frechet']) if compute_expm else out['frechet']
+
+    def _matrix_analysis_group(self,a):
+        return self._decompositions['matrix_analysis_complex' if np.iscomplexobj(a) else 'matrix_analysis_real']
+
+    @staticmethod
+    def _real_matrix(a):
+        a=_numeric(a,'a',2)
+        if np.iscomplexobj(a):raise TypeError('this native real-result method requires real input')
+        return a
+
+    def sqrtm(self,a,*,return_info=False):
+        """Return the native principal square root as a complex matrix, including real input."""
+        a=_numeric(a,'a',2)
+        out=self._checked(self._matrix_analysis_group(a).sqrtm(a))
+        return MatrixResidualResult(out['x'],out['residual']) if return_info else out['x']
+
+    def sqrtm_real(self,a,*,return_info=False):
+        """SciFort extension: require a numerically real principal square root."""
+        a=self._real_matrix(a);out=self._checked(self._matrix_analysis_group(a).sqrtm_real(a))
+        return MatrixResidualResult(out['x'],out['residual']) if return_info else out['x']
+
+    def signm(self,a,*,tol=None,max_iter=None,return_info=False):
+        """Return the native matrix sign; iteration controls/diagnostics are SciFort extensions."""
+        a=_numeric(a,'a',2)
+        out=self._checked(self._matrix_analysis_group(a).signm(a,tol=tol,max_iter=max_iter))
+        return MatrixSignResult(out['x'],out['iterations'],out['residual']) if return_info else out['x']
+
+    def logm(self,a,*,tol=None,max_sqrt=None,max_terms=None,return_info=False):
+        """Return the native principal logarithm as a complex matrix, retaining native branch rules."""
+        a=_numeric(a,'a',2)
+        out=self._checked(self._matrix_analysis_group(a).logm(a,tol=tol,max_sqrt=max_sqrt,max_terms=max_terms))
+        return MatrixLogResult(out['x'],out['residual'],out['square_roots'],out['terms']) if return_info else out['x']
+
+    def logm_real(self,a,*,return_info=False):
+        """SciFort extension: require a numerically real principal logarithm."""
+        a=self._real_matrix(a);out=self._checked(self._matrix_analysis_group(a).logm_real(a))
+        return MatrixResidualResult(out['x'],out['residual']) if return_info else out['x']
+
+    def fractional_matrix_power(self,a,t):
+        """Return the native principal real-exponent matrix power as a complex matrix."""
+        a=_numeric(a,'a',2)
+        return self._checked(self._matrix_analysis_group(a).fractional_matrix_power(a,t))['x']
+
+    def fractional_matrix_power_real(self,a,t):
+        """SciFort extension: require a numerically real principal matrix power."""
+        a=self._real_matrix(a)
+        return self._checked(self._matrix_analysis_group(a).fractional_matrix_power_real(a,t))['x']
+
+    def expm_cond(self,a,*,tol=None,max_iterations=None,return_info=False):
+        """Return the native relative Frobenius condition estimate for the exponential."""
+        a=_numeric(a,'a',2)
+        out=self._checked(self._matrix_analysis_group(a).expm_cond(a,tol=tol,max_iterations=max_iterations))
+        return ExpmConditionResult(out['condition'],out['iterations']) if return_info else out['condition']
+
+    def dense_complex_schur(self,a):
+        """SciFort extension: expose the native dense complex Schur backend helper."""
+        a=_numeric(a,'a',2)
+        out=self._checked(self._decompositions['matrix_analysis_complex'].dense_complex_schur(a))
+        return out['t'],out['z']
+
+    def dense_inverse(self,a):
+        """SciFort extension: expose the native complex elimination helper."""
+        a=_numeric(a,'a',2)
+        return self._checked(self._decompositions['matrix_analysis_complex'].dense_inverse(a))['inverse']
