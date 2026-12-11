@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2784,
+    "array_adapters": 2791,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4086,
-    "python": 3993,
+    "exports": 4093,
+    "python": 4000,
     "scalar": 1192
   },
   "procedures": [
@@ -19985,6 +19985,48 @@
       "module": "scifort_linalg",
       "procedure": "symmetric_eigen_jacobi",
       "python": "linalg.symmetric_eigen_jacobi"
+    },
+    {
+      "array_adapter": "scifort_complex_eig_f64",
+      "module": "scifort_linalg_general_eigen",
+      "procedure": "eig",
+      "python": "eig_complex.eig"
+    },
+    {
+      "array_adapter": "scifort_complex_eigvals_f64",
+      "module": "scifort_linalg_general_eigen",
+      "procedure": "eigvals",
+      "python": "eig_complex.eigvals"
+    },
+    {
+      "array_adapter": "scifort_generalized_eig_cc_f64",
+      "module": "scifort_linalg_generalized_eigen",
+      "procedure": "eig",
+      "python": "generalized_eig_cc.eig"
+    },
+    {
+      "array_adapter": "scifort_generalized_eigvals_cc_f64",
+      "module": "scifort_linalg_generalized_eigen",
+      "procedure": "eigvals",
+      "python": "generalized_eig_cc.eigvals"
+    },
+    {
+      "array_adapter": "scifort_complex_lu_f64",
+      "module": "scifort_linalg_lu",
+      "procedure": "lu",
+      "python": "lu_complex.lu"
+    },
+    {
+      "array_adapter": "scifort_complex_lu_indices_f64",
+      "module": "scifort_linalg_lu",
+      "procedure": "lu_indices",
+      "python": "lu_complex.lu_indices"
+    },
+    {
+      "array_adapter": "scifort_complex_lu_permuted_f64",
+      "module": "scifort_linalg_lu",
+      "procedure": "lu_permuted",
+      "python": "lu_complex.lu_permuted"
     },
     {
       "array_adapter": "scifort_complex_lstsq_matrix_f64",

@@ -1,5 +1,11 @@
 # SciFort Python interface
 
+The [LU and general eigenvalue interfaces](../../docs/lu_eigen_c_api.md) expose
+rectangular real/complex LU and ordinary/generalized eigenproblems through
+`api.linalg.lu`, `eig` and `eigvals`. Generalized problems support mixed input
+categories, homogeneous eigenvalues and independently selected left/right vectors.
+Native general eigenvalue solvers currently support matrix orders 0 through 40.
+
 The [SVD and QR interfaces](../../docs/svd_qr_c_api.md) add real/complex
 decompositions, pseudoinverses, numerical rank, condition numbers and vector/matrix
 least squares to `api.linalg`. Compact QR arrays are caller-owned; Python pivots

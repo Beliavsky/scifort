@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_lu.f90",
+  "module": "scifort_linalg_lu",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_lu_complex",
+  "header_guard": "SCIFORT_GENERATED_LU_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "lu": "lu_complex",
+    "lu_indices": "lu_indices_complex",
+    "lu_permuted": "lu_permuted_complex"
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "k": "candidate k extent"
+  },
+  "subroutines": {
+    "lu": {
+      "symbol": "scifort_complex_lu_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "p": [
+          "m",
+          "m"
+        ],
+        "l": [
+          "m",
+          "k"
+        ],
+        "u": [
+          "k",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Factor a rectangular matrix into permutation, lower and upper factors.",
+      "argument_docs": {
+        "a": "m-by-n matrix",
+        "p": "m-by-m permutation matrix, A = P L U",
+        "l": "m-by-min(m,n) lower factor",
+        "u": "min(m,n)-by-n upper factor",
+        "status": "linalg_status_* outcome",
+        "check_finite": "finite input validation, default true"
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "lu_indices": {
+      "symbol": "scifort_complex_lu_indices_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "perm": [
+          "m"
+        ],
+        "l": [
+          "m",
+          "k"
+        ],
+        "u": [
+          "k",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Factor a rectangular matrix with row permutation indices.",
+      "argument_docs": {
+        "a": "m-by-n input, including rectangular and singular matrices",
+        "perm": "one-based row indices: A = L(perm,:) * U, length m",
+        "l": "unit lower trapezoid, shape (m,min(m,n))",
+        "u": "upper trapezoid, shape (min(m,n),n)",
+        "status": "linalg_status_* outcome",
+        "check_finite": "finite input validation, default true"
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "lu_permuted": {
+      "symbol": "scifort_complex_lu_permuted_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "pl": [
+          "m",
+          "k"
+        ],
+        "u": [
+          "k",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Factor a rectangular matrix with the permutation applied to the lower factor.",
+      "argument_docs": {
+        "a": "m-by-n matrix",
+        "pl": "m-by-min(m,n) matrix P*L",
+        "u": "min(m,n)-by-n upper factor",
+        "status": "linalg_status_* outcome",
+        "check_finite": "finite input validation, default true"
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/lu_complex_generated.f90",
+    "header": "include/scifort_generated_lu_complex.h",
+    "coverage": "bindings/cabi_config/lu_complex_coverage.json",
+    "shape_documentation": "docs/lu_complex_shapes.md"
+  }
+}

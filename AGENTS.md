@@ -167,6 +167,8 @@ Never trade away correctness or provenance merely to add more functions.
   also opt into the prototype. Reviewed multiple-comparison and simultaneous-interval
   bridges also opt into the prototype. Reviewed binned-statistic bridges also opt in.
   Reviewed real/complex native SVD and QR overloads also opt into the prototype.
+  Reviewed real/complex native LU and ordinary/generalized eigenvalue overloads
+  also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

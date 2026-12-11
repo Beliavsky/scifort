@@ -1,0 +1,126 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "w",
+        "status",
+        "want_vr",
+        "vr",
+        "want_vl",
+        "vl"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "vl": "interleaved_f64",
+        "vr": "interleaved_f64",
+        "w": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "eig_complex",
+      "optional_outputs": {
+        "vl": "want_vl",
+        "vr": "want_vr"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 6,
+      "procedure": "eig",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "vl": [
+          "n",
+          "n"
+        ],
+        "vr": [
+          "n",
+          "n"
+        ],
+        "w": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_eig_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "w",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "w": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "eigvals_complex",
+      "optional_promoted_to_required": [],
+      "procedure": "eigvals",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "w": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_eigvals_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/linalg_general_eigen.f90",
+  "source_sha256": "d3c549254dcf57ce5c3ba0c54bd41a016a47d1f9038f4c898128f89c3441edb9"
+}

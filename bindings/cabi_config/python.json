@@ -22727,6 +22727,166 @@
           "method": "auto"
         }
       }
+    },
+    "lu_real": {
+      "manifests": [
+        "bindings/cabi_config/lu_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "lu": {
+          "check_finite": true
+        },
+        "lu_indices": {
+          "check_finite": true
+        },
+        "lu_permuted": {
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "lu": {
+          "k": 0
+        },
+        "lu_indices": {
+          "k": 0
+        },
+        "lu_permuted": {
+          "k": 0
+        }
+      }
+    },
+    "eig_real": {
+      "manifests": [
+        "bindings/cabi_config/eig_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eig": {
+          "want_vr": 1,
+          "want_vl": 0
+        }
+      }
+    },
+    "lu_complex": {
+      "manifests": [
+        "bindings/cabi_config/lu_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "lu": {
+          "check_finite": true
+        },
+        "lu_indices": {
+          "check_finite": true
+        },
+        "lu_permuted": {
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "lu": {
+          "k": 0
+        },
+        "lu_indices": {
+          "k": 0
+        },
+        "lu_permuted": {
+          "k": 0
+        }
+      }
+    },
+    "eig_complex": {
+      "manifests": [
+        "bindings/cabi_config/eig_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eig": {
+          "want_vr": 1,
+          "want_vl": 0
+        }
+      }
+    },
+    "generalized_eig_rr": {
+      "manifests": [
+        "bindings/cabi_config/generalized_eig_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eig": {
+          "want_vr": 1,
+          "want_vl": 0,
+          "want_alpha": 0,
+          "want_beta": 0,
+          "method": "auto"
+        },
+        "eigvals": {
+          "want_alpha": 0,
+          "want_beta": 0,
+          "method": "auto"
+        }
+      }
+    },
+    "generalized_eig_rc": {
+      "manifests": [
+        "bindings/cabi_config/generalized_eig_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eig": {
+          "want_vr": 1,
+          "want_vl": 0,
+          "want_alpha": 0,
+          "want_beta": 0,
+          "method": "auto"
+        },
+        "eigvals": {
+          "want_alpha": 0,
+          "want_beta": 0,
+          "method": "auto"
+        }
+      }
+    },
+    "generalized_eig_cr": {
+      "manifests": [
+        "bindings/cabi_config/generalized_eig_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eig": {
+          "want_vr": 1,
+          "want_vl": 0,
+          "want_alpha": 0,
+          "want_beta": 0,
+          "method": "auto"
+        },
+        "eigvals": {
+          "want_alpha": 0,
+          "want_beta": 0,
+          "method": "auto"
+        }
+      }
+    },
+    "generalized_eig_cc": {
+      "manifests": [
+        "bindings/cabi_config/generalized_eig_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eig": {
+          "want_vr": 1,
+          "want_vl": 0,
+          "want_alpha": 0,
+          "want_beta": 0,
+          "method": "auto"
+        },
+        "eigvals": {
+          "want_alpha": 0,
+          "want_beta": 0,
+          "method": "auto"
+        }
+      }
     }
   },
   "reduction_facades": {

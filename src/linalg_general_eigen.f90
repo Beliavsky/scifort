@@ -28,11 +28,15 @@ module scifort_linalg_general_eigen
 contains
 
     subroutine eig_real(a, w, status, vr, vl)
-        real(dp), intent(in) :: a(:, :) !! real square coefficient matrix (n,n), 0 <= n <= 40
-        complex(dp), intent(out) :: w(:) !! n eigenvalues (order unspecified)
+        !! Compute eigenvalues and optional normalized left/right eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square coefficient matrix (n,n), 0 <= n <= 40
+        complex(dp), intent(out) :: w(:) !! shape (n); n eigenvalues (order unspecified)
         integer, intent(out) :: status !! success, invalid shape, or numerical nonconvergence
-        complex(dp), intent(out), optional :: vr(:, :) !! normalized right eigenvectors (n,n)
-        complex(dp), intent(out), optional :: vl(:, :) !! normalized left eigenvectors (n,n)
+        complex(dp), intent(out), optional :: vr(:, :) !! shape (n,n); normalized right eigenvectors (n,n)
+        complex(dp), intent(out), optional :: vl(:, :) !! shape (n,n); normalized left eigenvectors (n,n)
 
         w = cmplx(0.0_dp, 0.0_dp, dp)
         if (present(vr)) vr = cmplx(0.0_dp, 0.0_dp, dp)
@@ -45,11 +49,15 @@ contains
     end subroutine eig_real
 
     subroutine eig_complex(a, w, status, vr, vl)
-        complex(dp), intent(in) :: a(:, :) !! complex square coefficient matrix (n,n), 0 <= n <= 40
-        complex(dp), intent(out) :: w(:) !! n eigenvalues (order unspecified)
+        !! Compute eigenvalues and optional normalized left/right eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square coefficient matrix (n,n), 0 <= n <= 40
+        complex(dp), intent(out) :: w(:) !! shape (n); n eigenvalues (order unspecified)
         integer, intent(out) :: status !! success, invalid shape, or numerical nonconvergence
-        complex(dp), intent(out), optional :: vr(:, :) !! normalized right eigenvectors (n,n)
-        complex(dp), intent(out), optional :: vl(:, :) !! normalized left eigenvectors (n,n)
+        complex(dp), intent(out), optional :: vr(:, :) !! shape (n,n); normalized right eigenvectors (n,n)
+        complex(dp), intent(out), optional :: vl(:, :) !! shape (n,n); normalized left eigenvectors (n,n)
 
         w = cmplx(0.0_dp, 0.0_dp, dp)
         if (present(vr)) vr = cmplx(0.0_dp, 0.0_dp, dp)
@@ -63,27 +71,37 @@ contains
     end subroutine eig_complex
 
     subroutine eigvals_real(a, w, status)
-        real(dp), intent(in) :: a(:, :) !! square real matrix, order 0..40
-        complex(dp), intent(out) :: w(:) !! n eigenvalues, order unspecified
+        !! Compute eigenvalues without constructing eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real matrix, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); n eigenvalues, order unspecified
         integer, intent(out) :: status !! linalg_status_* outcome
 
         call eig_real(a, w, status)
     end subroutine eigvals_real
 
     subroutine eigvals_complex(a, w, status)
-        complex(dp), intent(in) :: a(:, :) !! square complex matrix, order 0..40
-        complex(dp), intent(out) :: w(:) !! n eigenvalues, order unspecified
+        !! Compute eigenvalues without constructing eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square complex matrix, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); n eigenvalues, order unspecified
         integer, intent(out) :: status !! linalg_status_* outcome
 
         call eig_complex(a, w, status)
     end subroutine eigvals_complex
 
     logical function valid_shapes(n, m, nw, vr, vl)
+        !! n,m,nw are candidate extents; true requires n=m=nw and 0<=n<=40.
+        !! Optional candidate arrays have unrestricted extents; true requires both axes equal n.
         integer, intent(in) :: n !! number of rows
         integer, intent(in) :: m !! number of columns
         integer, intent(in) :: nw !! eigenvalue output capacity
-        complex(dp), intent(in), optional :: vr(:, :) !! optional right eigenvector output (shape only)
-        complex(dp), intent(in), optional :: vl(:, :) !! optional left eigenvector output (shape only)
+        complex(dp), intent(in), optional :: vr(:, :) !! candidate right eigenvector array; true requires shape (n,n)
+        complex(dp), intent(in), optional :: vl(:, :) !! candidate left eigenvector array; true requires shape (n,n)
 
         valid_shapes = .false.
         if (n /= m .or. n > matrix_function_max_order .or. nw /= n) return
@@ -97,11 +115,12 @@ contains
     end function valid_shapes
 
     subroutine eig_core(a, w, status, vr, vl)
-        complex(dp), intent(in) :: a(:, :) !! finite general square matrix
-        complex(dp), intent(out) :: w(:) !! eigenvalues, in Schur diagonal order
+        !! n=size(a,1), 0<=n<=40; A is square and outputs have matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); finite general square matrix
+        complex(dp), intent(out) :: w(:) !! shape (n); eigenvalues, in Schur diagonal order
         integer, intent(out) :: status !! success or no convergence
-        complex(dp), intent(out), optional :: vr(:, :) !! right eigenvectors
-        complex(dp), intent(out), optional :: vl(:, :) !! left eigenvectors
+        complex(dp), intent(out), optional :: vr(:, :) !! shape (n,n); right eigenvectors
+        complex(dp), intent(out), optional :: vl(:, :) !! shape (n,n); left eigenvectors
 
         complex(dp), allocatable :: t(:, :), q(:, :), y(:), v(:)
         real(dp) :: magnitude, residual, tolerance
@@ -190,10 +209,11 @@ contains
     end subroutine eig_core
 
     subroutine triangular_eigenvector(t, j, left, y)
-        complex(dp), intent(in) :: t(:, :) !! upper triangular complex Schur matrix
+        !! n=size(t,1)>=1; T is square and 1<=j<=n.
+        complex(dp), intent(in) :: t(:, :) !! shape (n,n); upper triangular complex Schur matrix
         integer, intent(in) :: j !! target diagonal index, 1..n
         logical, intent(in) :: left !! true: eigenvector of T^H
-        complex(dp), intent(out) :: y(:) !! unnormalized Schur-coordinate eigenvector
+        complex(dp), intent(out) :: y(:) !! shape (n); unnormalized Schur-coordinate eigenvector
 
         complex(dp) :: delta, subtotal
         real(dp) :: separation, magnitude
@@ -239,7 +259,8 @@ contains
     end subroutine triangular_eigenvector
 
     subroutine normalize_eigenvector(v, status)
-        complex(dp), intent(inout) :: v(:) !! vector to normalize to Euclidean norm one
+        !! n=size(v)>=1; V is scaled in place.
+        complex(dp), intent(inout) :: v(:) !! shape (n); vector to normalize to Euclidean norm one
         integer, intent(out) :: status !! success or numerical failure
         real(dp) :: magnitude, norm
 

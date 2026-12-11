@@ -27,10 +27,18 @@ module scifort_linalg_lu
     end interface
 contains
     subroutine lu_indices_real(a, perm, l, u, status, check_finite)
-        real(dp), intent(in) :: a(:, :) !! m-by-n input, including rectangular and singular matrices
-        integer, intent(out) :: perm(:) !! one-based row indices: A = L(perm,:) * U, length m
-        real(dp), intent(out) :: l(:, :) !! unit lower trapezoid, shape (m,min(m,n))
-        real(dp), intent(out) :: u(:, :) !! upper trapezoid, shape (min(m,n),n)
+        !! Factor a rectangular matrix with row permutation indices.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(l,2)
+        !! @require k >= 0
+        !! m,n>=0; k=min(m,n); empty and singular inputs are permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n input, including rectangular and singular matrices
+        integer, intent(out) :: perm(:) !! shape (m); one-based row indices: A = L(perm,:) * U, length m
+        real(dp), intent(out) :: l(:, :) !! shape (m,k); unit lower trapezoid, shape (m,min(m,n))
+        real(dp), intent(out) :: u(:, :) !! shape (k,n); upper trapezoid, shape (min(m,n),n)
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
         real(dp), allocatable :: work(:, :)
@@ -99,10 +107,18 @@ contains
     end subroutine lu_indices_real
 
     subroutine lu_real(a, p, l, u, status, check_finite)
-        real(dp), intent(in) :: a(:, :) !! m-by-n matrix
-        real(dp), intent(out) :: p(:, :) !! m-by-m permutation matrix, A = P L U
-        real(dp), intent(out) :: l(:, :) !! m-by-min(m,n) lower factor
-        real(dp), intent(out) :: u(:, :) !! min(m,n)-by-n upper factor
+        !! Factor a rectangular matrix into permutation, lower and upper factors.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(l,2)
+        !! @require k >= 0
+        !! m,n>=0; k=min(m,n); empty and singular inputs are permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix
+        real(dp), intent(out) :: p(:, :) !! shape (m,m); m-by-m permutation matrix, A = P L U
+        real(dp), intent(out) :: l(:, :) !! shape (m,k); m-by-min(m,n) lower factor
+        real(dp), intent(out) :: u(:, :) !! shape (k,n); min(m,n)-by-n upper factor
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
         integer, allocatable :: perm(:)
@@ -123,9 +139,17 @@ contains
     end subroutine lu_real
 
     subroutine lu_permuted_real(a, pl, u, status, check_finite)
-        real(dp), intent(in) :: a(:, :) !! m-by-n matrix
-        real(dp), intent(out) :: pl(:, :) !! m-by-min(m,n) matrix P*L
-        real(dp), intent(out) :: u(:, :) !! min(m,n)-by-n upper factor
+        !! Factor a rectangular matrix with the permutation applied to the lower factor.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(pl,2)
+        !! @require k >= 0
+        !! m,n>=0; k=min(m,n); empty and singular inputs are permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix
+        real(dp), intent(out) :: pl(:, :) !! shape (m,k); m-by-min(m,n) matrix P*L
+        real(dp), intent(out) :: u(:, :) !! shape (k,n); min(m,n)-by-n upper factor
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
         real(dp), allocatable :: l(:, :)
@@ -148,10 +172,18 @@ contains
         end do
     end subroutine lu_permuted_real
     subroutine lu_indices_complex(a, perm, l, u, status, check_finite)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n input, including rectangular and singular matrices
-        integer, intent(out) :: perm(:) !! one-based row indices: A = L(perm,:) * U, length m
-        complex(dp), intent(out) :: l(:, :) !! unit lower trapezoid, shape (m,min(m,n))
-        complex(dp), intent(out) :: u(:, :) !! upper trapezoid, shape (min(m,n),n)
+        !! Factor a rectangular matrix with row permutation indices.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(l,2)
+        !! @require k >= 0
+        !! m,n>=0; k=min(m,n); empty and singular inputs are permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n input, including rectangular and singular matrices
+        integer, intent(out) :: perm(:) !! shape (m); one-based row indices: A = L(perm,:) * U, length m
+        complex(dp), intent(out) :: l(:, :) !! shape (m,k); unit lower trapezoid, shape (m,min(m,n))
+        complex(dp), intent(out) :: u(:, :) !! shape (k,n); upper trapezoid, shape (min(m,n),n)
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
         complex(dp), allocatable :: work(:, :)
@@ -222,10 +254,18 @@ contains
     end subroutine lu_indices_complex
 
     subroutine lu_complex(a, p, l, u, status, check_finite)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n matrix
-        complex(dp), intent(out) :: p(:, :) !! m-by-m permutation matrix, A = P L U
-        complex(dp), intent(out) :: l(:, :) !! m-by-min(m,n) lower factor
-        complex(dp), intent(out) :: u(:, :) !! min(m,n)-by-n upper factor
+        !! Factor a rectangular matrix into permutation, lower and upper factors.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(l,2)
+        !! @require k >= 0
+        !! m,n>=0; k=min(m,n); empty and singular inputs are permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix
+        complex(dp), intent(out) :: p(:, :) !! shape (m,m); m-by-m permutation matrix, A = P L U
+        complex(dp), intent(out) :: l(:, :) !! shape (m,k); m-by-min(m,n) lower factor
+        complex(dp), intent(out) :: u(:, :) !! shape (k,n); min(m,n)-by-n upper factor
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
         integer, allocatable :: perm(:)
@@ -246,9 +286,17 @@ contains
     end subroutine lu_complex
 
     subroutine lu_permuted_complex(a, pl, u, status, check_finite)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n matrix
-        complex(dp), intent(out) :: pl(:, :) !! m-by-min(m,n) matrix P*L
-        complex(dp), intent(out) :: u(:, :) !! min(m,n)-by-n upper factor
+        !! Factor a rectangular matrix with the permutation applied to the lower factor.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(pl,2)
+        !! @require k >= 0
+        !! m,n>=0; k=min(m,n); empty and singular inputs are permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix
+        complex(dp), intent(out) :: pl(:, :) !! shape (m,k); m-by-min(m,n) matrix P*L
+        complex(dp), intent(out) :: u(:, :) !! shape (k,n); min(m,n)-by-n upper factor
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
         complex(dp), allocatable :: l(:, :)

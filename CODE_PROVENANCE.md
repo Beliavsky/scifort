@@ -1,3 +1,27 @@
+## Rectangular LU and ordinary/generalized eigenvalue interfaces
+
+The generator's explicit recursive-adapter opt-in and independent deterministic
+reentry fixture are original MIT code. The option adds a Fortran declaration
+attribute, contains no numerical policy and changes no C signature. Reviewed
+SVD/QR manifests select it after a repeated checked concurrent regression exposed
+an adapter guard; native reentry declarations and numerical provenance remain
+as previously recorded.
+
+The eight consuming manifests, Python result/layout facade and independent
+interface fixtures are original SciFort MIT code. Adapters are emitted by the
+existing project-independent generator and call the public LU and eigenvalue
+generics directly. No external implementation, numerical coefficient, dependency
+or license text is imported. Existing native LU, Schur and QZ provenance and
+notices remain authoritative; these interfaces add no factorization algorithm.
+
+Native modifications in `src/linalg_lu.f90`, `src/linalg_general_eigen.f90` and
+`src/linalg_generalized_eigen.f90` document procedure purpose and constrained
+array shapes. AST review confirms preserved numerical statements, imports,
+argument lists and expanded declarations. Independent SciPy public results,
+reconstruction, eigenvector residuals and direct native/C comparisons validate
+transport without assuming unique pivots or eigenvector phases.
+See `docs/lu_eigen_c_api.md` for layout, order limits and remaining batch work.
+
 ## Optional argument generation and SVD/QR interfaces
 
 The optional-output, optional-scalar and character-enumeration generator policies,

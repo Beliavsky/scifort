@@ -32,118 +32,151 @@ module scifort_linalg_generalized_eigen
 contains
 
     subroutine eig_rr(a, b, w, status, vr, vl, alpha, beta, method)
-        real(dp), intent(in) :: a(:, :) !! first square matrix A, order 0..40
-        real(dp), intent(in) :: b(:, :) !! second square matrix B, order 0..40
-        complex(dp), intent(out) :: w(:) !! generalized eigenvalues, infinite when beta=0
+        !! Compute eigenvalues and optional normalized left/right eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix A, order 0..40
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix B, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); generalized eigenvalues, infinite when beta=0
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: vr(:, :) !! normalized right eigenvectors
-        complex(dp), intent(out), optional :: vl(:, :) !! normalized left eigenvectors
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous eigenvalue numerators
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous eigenvalue denominators
+        complex(dp), intent(out), optional :: vr(:, :) !! shape (n,n); normalized right eigenvectors
+        complex(dp), intent(out), optional :: vl(:, :) !! shape (n,n); normalized left eigenvectors
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous eigenvalue numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous eigenvalue denominators
         character(len=*), intent(in), optional :: method !! QZ algorithm: auto, iterative, inverse
 
         call generalized_eig_core(cmplx(a,kind=dp),cmplx(b,kind=dp),w,status,vr,vl,alpha,beta,method)
     end subroutine eig_rr
 
     subroutine eigvals_rr(a, b, w, status, alpha, beta, method)
-        real(dp), intent(in) :: a(:, :) !! first square matrix A, order 0..40
-        real(dp), intent(in) :: b(:, :) !! second square matrix B, order 0..40
-        complex(dp), intent(out) :: w(:) !! generalized eigenvalues
+        !! Compute eigenvalues without constructing eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix A, order 0..40
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix B, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); generalized eigenvalues
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerators
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominators
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominators
         character(len=*), intent(in), optional :: method !! QZ algorithm selection
 
         call generalized_eig_core(cmplx(a,kind=dp),cmplx(b,kind=dp),w,status,alpha=alpha,beta=beta,method=method)
     end subroutine eigvals_rr
 
     subroutine eig_rc(a, b, w, status, vr, vl, alpha, beta, method)
-        real(dp), intent(in) :: a(:, :) !! first square matrix A, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second square matrix B, order 0..40
-        complex(dp), intent(out) :: w(:) !! generalized eigenvalues, infinite when beta=0
+        !! Compute eigenvalues and optional normalized left/right eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix A, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix B, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); generalized eigenvalues, infinite when beta=0
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: vr(:, :) !! normalized right eigenvectors
-        complex(dp), intent(out), optional :: vl(:, :) !! normalized left eigenvectors
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous eigenvalue numerators
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous eigenvalue denominators
+        complex(dp), intent(out), optional :: vr(:, :) !! shape (n,n); normalized right eigenvectors
+        complex(dp), intent(out), optional :: vl(:, :) !! shape (n,n); normalized left eigenvectors
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous eigenvalue numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous eigenvalue denominators
         character(len=*), intent(in), optional :: method !! QZ algorithm: auto, iterative, inverse
 
         call generalized_eig_core(cmplx(a,kind=dp),b,w,status,vr,vl,alpha,beta,method)
     end subroutine eig_rc
 
     subroutine eigvals_rc(a, b, w, status, alpha, beta, method)
-        real(dp), intent(in) :: a(:, :) !! first square matrix A, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second square matrix B, order 0..40
-        complex(dp), intent(out) :: w(:) !! generalized eigenvalues
+        !! Compute eigenvalues without constructing eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix A, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix B, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); generalized eigenvalues
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerators
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominators
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominators
         character(len=*), intent(in), optional :: method !! QZ algorithm selection
 
         call generalized_eig_core(cmplx(a,kind=dp),b,w,status,alpha=alpha,beta=beta,method=method)
     end subroutine eigvals_rc
 
     subroutine eig_cr(a, b, w, status, vr, vl, alpha, beta, method)
-        complex(dp), intent(in) :: a(:, :) !! first square matrix A, order 0..40
-        real(dp), intent(in) :: b(:, :) !! second square matrix B, order 0..40
-        complex(dp), intent(out) :: w(:) !! generalized eigenvalues, infinite when beta=0
+        !! Compute eigenvalues and optional normalized left/right eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix A, order 0..40
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix B, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); generalized eigenvalues, infinite when beta=0
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: vr(:, :) !! normalized right eigenvectors
-        complex(dp), intent(out), optional :: vl(:, :) !! normalized left eigenvectors
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous eigenvalue numerators
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous eigenvalue denominators
+        complex(dp), intent(out), optional :: vr(:, :) !! shape (n,n); normalized right eigenvectors
+        complex(dp), intent(out), optional :: vl(:, :) !! shape (n,n); normalized left eigenvectors
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous eigenvalue numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous eigenvalue denominators
         character(len=*), intent(in), optional :: method !! QZ algorithm: auto, iterative, inverse
 
         call generalized_eig_core(a,cmplx(b,kind=dp),w,status,vr,vl,alpha,beta,method)
     end subroutine eig_cr
 
     subroutine eigvals_cr(a, b, w, status, alpha, beta, method)
-        complex(dp), intent(in) :: a(:, :) !! first square matrix A, order 0..40
-        real(dp), intent(in) :: b(:, :) !! second square matrix B, order 0..40
-        complex(dp), intent(out) :: w(:) !! generalized eigenvalues
+        !! Compute eigenvalues without constructing eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix A, order 0..40
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix B, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); generalized eigenvalues
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerators
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominators
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominators
         character(len=*), intent(in), optional :: method !! QZ algorithm selection
 
         call generalized_eig_core(a,cmplx(b,kind=dp),w,status,alpha=alpha,beta=beta,method=method)
     end subroutine eigvals_cr
 
     subroutine eig_cc(a, b, w, status, vr, vl, alpha, beta, method)
-        complex(dp), intent(in) :: a(:, :) !! first square matrix A, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second square matrix B, order 0..40
-        complex(dp), intent(out) :: w(:) !! generalized eigenvalues, infinite when beta=0
+        !! Compute eigenvalues and optional normalized left/right eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix A, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix B, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); generalized eigenvalues, infinite when beta=0
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: vr(:, :) !! normalized right eigenvectors
-        complex(dp), intent(out), optional :: vl(:, :) !! normalized left eigenvectors
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous eigenvalue numerators
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous eigenvalue denominators
+        complex(dp), intent(out), optional :: vr(:, :) !! shape (n,n); normalized right eigenvectors
+        complex(dp), intent(out), optional :: vl(:, :) !! shape (n,n); normalized left eigenvectors
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous eigenvalue numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous eigenvalue denominators
         character(len=*), intent(in), optional :: method !! QZ algorithm: auto, iterative, inverse
 
         call generalized_eig_core(a,b,w,status,vr,vl,alpha,beta,method)
     end subroutine eig_cc
 
     subroutine eigvals_cc(a, b, w, status, alpha, beta, method)
-        complex(dp), intent(in) :: a(:, :) !! first square matrix A, order 0..40
-        complex(dp), intent(in) :: b(:, :) !! second square matrix B, order 0..40
-        complex(dp), intent(out) :: w(:) !! generalized eigenvalues
+        !! Compute eigenvalues without constructing eigenvectors.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n=size(a,1), 0<=n<=40; all matrices are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first square matrix A, order 0..40
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second square matrix B, order 0..40
+        complex(dp), intent(out) :: w(:) !! shape (n); generalized eigenvalues
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: alpha(:) !! homogeneous numerators
-        complex(dp), intent(out), optional :: beta(:) !! homogeneous denominators
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); homogeneous numerators
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); homogeneous denominators
         character(len=*), intent(in), optional :: method !! QZ algorithm selection
 
         call generalized_eig_core(a,b,w,status,alpha=alpha,beta=beta,method=method)
     end subroutine eigvals_cc
 
     subroutine generalized_eig_core(a,b,w,status,vr,vl,alpha,beta,method)
-        complex(dp), intent(in) :: a(:, :) !! first matrix A, square
-        complex(dp), intent(in) :: b(:, :) !! second matrix B, square
-        complex(dp), intent(out) :: w(:) !! eigenvalues of A v = lambda B v
+        !! n=size(a,1), 0<=n<=40; A and B are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); first matrix A, square
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); second matrix B, square
+        complex(dp), intent(out) :: w(:) !! shape (n); eigenvalues of A v = lambda B v
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: vr(:, :) !! normalized right eigenvectors
-        complex(dp), intent(out), optional :: vl(:, :) !! normalized left eigenvectors
-        complex(dp), intent(out), optional :: alpha(:) !! diagonal of first QZ factor
-        complex(dp), intent(out), optional :: beta(:) !! diagonal of second QZ factor
+        complex(dp), intent(out), optional :: vr(:, :) !! shape (n,n); normalized right eigenvectors
+        complex(dp), intent(out), optional :: vl(:, :) !! shape (n,n); normalized left eigenvectors
+        complex(dp), intent(out), optional :: alpha(:) !! shape (n); diagonal of first QZ factor
+        complex(dp), intent(out), optional :: beta(:) !! shape (n); diagonal of second QZ factor
         character(len=*), intent(in), optional :: method !! auto, iterative, inverse
 
         complex(dp), allocatable :: aa(:, :), bb(:, :), q(:, :), z(:, :), h(:, :)
@@ -332,10 +365,11 @@ contains
     end subroutine safe_eigenvalue
 
     subroutine triangular_pencil_vector(h,j,left,y)
-        complex(dp), intent(in) :: h(:, :) !! upper triangular pencil factor, H(j,j)=0
+        !! n=size(h,1)>=1; H is square and 1<=j<=n.
+        complex(dp), intent(in) :: h(:, :) !! shape (n,n); upper triangular pencil factor, H(j,j)=0
         integer, intent(in) :: j !! target diagonal index, 1..n
         logical, intent(in) :: left !! if true, solve H^H y=0; else H y=0
-        complex(dp), intent(out) :: y(:) !! (possibly scaled) eigenvector
+        complex(dp), intent(out) :: y(:) !! shape (n); (possibly scaled) eigenvector
         complex(dp) :: delta, subtotal
         real(dp) :: sep, magnitude
         integer :: i, n
@@ -380,8 +414,9 @@ contains
     end subroutine triangular_pencil_vector
 
     pure real(dp) function scaled_residual(h,y,left) result(residual)
-        complex(dp), intent(in) :: h(:, :) !! homogeneous triangular pencil
-        complex(dp), intent(in) :: y(:) !! Schur-coordinate eigenvector
+        !! n=size(h,1)>=1; H is square and Y has n components.
+        complex(dp), intent(in) :: h(:, :) !! shape (n,n); homogeneous triangular pencil
+        complex(dp), intent(in) :: y(:) !! shape (n); Schur-coordinate eigenvector
         logical, intent(in) :: left !! use conjugate transpose when true
         real(dp) :: scale
 
@@ -396,7 +431,8 @@ contains
     end function scaled_residual
 
     subroutine normalize_vector(v,status)
-        complex(dp), intent(inout) :: v(:) !! eigenvector, returned with Euclidean norm 1
+        !! n=size(v)>=1; V is scaled in place.
+        complex(dp), intent(inout) :: v(:) !! shape (n); eigenvector, returned with Euclidean norm 1
         integer, intent(out) :: status !! success or no convergence
         real(dp) :: scale, norm
 

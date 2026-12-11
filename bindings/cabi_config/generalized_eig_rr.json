@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_generalized_eigen.f90",
+  "module": "scifort_linalg_generalized_eigen",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_generalized_eig_rr",
+  "header_guard": "SCIFORT_GENERATED_GENERALIZED_EIG_RR_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "eig": "eig_rr",
+    "eigvals": "eigvals_rr"
+  },
+  "argument_docs": {
+    "n": "candidate n extent",
+    "want_vr": "0 absent; 1 present; publish on native success",
+    "want_vl": "0 absent; 1 present; publish on native success",
+    "want_alpha": "0 absent; 1 present; publish on native success",
+    "want_beta": "0 absent; 1 present; publish on native success"
+  },
+  "subroutines": {
+    "eig": {
+      "symbol": "scifort_generalized_eig_rr_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "w": [
+          "n"
+        ],
+        "vr": [
+          "n",
+          "n"
+        ],
+        "vl": [
+          "n",
+          "n"
+        ],
+        "alpha": [
+          "n"
+        ],
+        "beta": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute eigenvalues and optional normalized left/right eigenvectors.",
+      "argument_docs": {
+        "a": "first square matrix A, order 0..40",
+        "b": "second square matrix B, order 0..40",
+        "w": "generalized eigenvalues, infinite when beta=0",
+        "status": "linalg_status_* outcome",
+        "vr": "normalized right eigenvectors by column, published on success",
+        "vl": "normalized left eigenvectors by column, published on success",
+        "alpha": "homogeneous eigenvalue numerators, published on success",
+        "beta": "homogeneous eigenvalue denominators, published on success",
+        "method": "QZ algorithm: auto, iterative, inverse"
+      },
+      "optional_outputs": {
+        "vr": "want_vr",
+        "vl": "want_vl",
+        "alpha": "want_alpha",
+        "beta": "want_beta"
+      },
+      "output_error_status": 6,
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "iterative": 1,
+          "inverse": 2
+        }
+      }
+    },
+    "eigvals": {
+      "symbol": "scifort_generalized_eigvals_rr_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "w": [
+          "n"
+        ],
+        "alpha": [
+          "n"
+        ],
+        "beta": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute eigenvalues without constructing eigenvectors.",
+      "argument_docs": {
+        "a": "first square matrix A, order 0..40",
+        "b": "second square matrix B, order 0..40",
+        "w": "generalized eigenvalues",
+        "status": "linalg_status_* outcome",
+        "alpha": "homogeneous eigenvalue numerators, published on success",
+        "beta": "homogeneous eigenvalue denominators, published on success",
+        "method": "QZ algorithm selection"
+      },
+      "optional_outputs": {
+        "alpha": "want_alpha",
+        "beta": "want_beta"
+      },
+      "output_error_status": 6,
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "iterative": 1,
+          "inverse": 2
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/generalized_eig_rr_generated.f90",
+    "header": "include/scifort_generated_generalized_eig_rr.h",
+    "coverage": "bindings/cabi_config/generalized_eig_rr_coverage.json",
+    "shape_documentation": "docs/generalized_eig_rr_shapes.md"
+  }
+}

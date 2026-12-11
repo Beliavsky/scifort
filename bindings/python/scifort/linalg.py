@@ -30,11 +30,13 @@ class LinearAlgebra:
     New convenience methods return arrays/tuples and raise LinAlgError on native
     failure. The generated groups remain available for status and caller-buffer use.
     """
-    def __init__(self,raw,svd_real,svd_complex,qr_real,qr_complex,qr_real_matrix,qr_complex_matrix):
+    def __init__(self,raw,svd_real,svd_complex,qr_real,qr_complex,qr_real_matrix,qr_complex_matrix,
+                 *,decompositions=None):
         self._raw=raw
         self._svd={False:svd_real,True:svd_complex}
         self._qr={False:qr_real,True:qr_complex}
         self._qr_matrix={False:qr_real_matrix,True:qr_complex_matrix}
+        self._decompositions=decompositions or {}
 
     def __getattr__(self,name):return getattr(self._raw,name)
 
@@ -149,3 +151,57 @@ class LinearAlgebra:
         group=(self._qr if b.ndim==1 else self._qr_matrix)[np.iscomplexobj(af) or np.iscomplexobj(tau) or np.iscomplexobj(b)]
         out=self._checked(group.qr_solve(af,tau,indices,b,want_rank=int(bool(return_rank)),rcond=rcond))
         return (out['x'],out['rank']) if return_rank else out['x']
+
+    def lu(self,a,permute_l=False,check_finite=True,*,p_indices=False):
+        """Return native rectangular LU factors, optionally permuting L or indexing P.
+
+        Permutation indices are zero-based and satisfy a = l[indices,:] @ u.
+        Empty and singular inputs retain native support.
+        """
+        a=_numeric(a,'a',2)
+        group=self._decompositions['lu_complex' if np.iscomplexobj(a) else 'lu_real']
+        k=min(a.shape)
+        if permute_l:
+            out=self._checked(group.lu_permuted(a,check_finite=check_finite,k=k))
+            return out['pl'],out['u']
+        if p_indices:
+            out=self._checked(group.lu_indices(a,check_finite=check_finite,k=k))
+            return out['perm']-1,out['l'],out['u']
+        out=self._checked(group.lu(a,check_finite=check_finite,k=k))
+        return out['p'],out['l'],out['u']
+
+    def _eigen(self,a,b,left,right,homogeneous,method,values_only):
+        a=_numeric(a,'a',2)
+        options={}
+        if b is None:
+            if method!='auto':raise ValueError('method selection requires a generalized eigenproblem')
+            group=self._decompositions['eig_complex' if np.iscomplexobj(a) else 'eig_real']
+            inputs=(a,)
+        else:
+            b=_numeric(b,'b',2)
+            categories=('c' if np.iscomplexobj(a) else 'r')+('c' if np.iscomplexobj(b) else 'r')
+            group=self._decompositions['generalized_eig_'+categories]
+            inputs=(a,b)
+            options.update(method=method,want_alpha=int(bool(homogeneous)),want_beta=int(bool(homogeneous)))
+        if values_only:
+            out=self._checked(group.eigvals(*inputs,**options))
+        else:
+            out=self._checked(group.eig(*inputs,want_vl=int(bool(left)),want_vr=int(bool(right)),**options))
+        w=out['w']
+        if homogeneous:
+            w=np.stack((out['alpha'],out['beta'])) if b is not None else np.stack((w,np.ones_like(w)))
+        if not left and not right:return w
+        return (w,*([out['vl']] if left else []),*([out['vr']] if right else []))
+
+    def eig(self,a,b=None,left=False,right=True,homogeneous_eigvals=False,*,method='auto'):
+        """Return native ordinary/generalized eigenvalues and selected eigenvectors.
+
+        Matrix order is limited by the native solver to 0..40. Generalized method
+        selection (auto/iterative/inverse) is a SciFort extension. Eigenvalue order
+        is unspecified; left/right vectors are normalized by the native solver.
+        """
+        return self._eigen(a,b,left,right,homogeneous_eigvals,method,False)
+
+    def eigvals(self,a,b=None,homogeneous_eigvals=False,*,method='auto'):
+        """Return native eigenvalues without requesting eigenvectors; order 0..40."""
+        return self._eigen(a,b,False,False,homogeneous_eigvals,method,True)

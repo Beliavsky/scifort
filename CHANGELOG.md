@@ -1,3 +1,25 @@
+## 2026-12-11 - Explicit adapter reentry
+
+- Add a reusable boolean `recursive_adapter` opt-in for reviewed native call
+  chains, preserving existing C signatures and default adapter declarations.
+- Enable it for SVD/QR after a repeated checked concurrent test exposed an
+  intermittent recursion guard in the adapter itself.
+- Add deterministic callback-free native/C reentry and concurrent Python checks
+  in checked and optimized builds with strict C/C++ clients.
+
+## 2026-12-11 - Rectangular LU and general eigenvalue interfaces
+
+- Generate C/Python adapters for eighteen existing LU and ordinary/generalized
+  eigenvalue overloads, including all mixed real/complex matrix pairs.
+- Add rectangular LU Python layouts, zero-based permutation indices and selected
+  left/right or homogeneous eigenvalue results without reimplementing algorithms.
+- Document constrained public/private assumed-shape arguments in the three native
+  modules while preserving executable statements and declarations.
+- Add independent SciPy references, native/C exact checks, strict C/C++ clients,
+  all optional-result selections, empty inputs, infinite roots and failure canaries.
+- Retain native order/convergence limits and document the pending Hermitian
+  selection and checked-concurrency portions of the dense eigenvalue batch.
+
 ## 2026-12-11 - Generated optional arguments and SVD/QR interfaces
 
 - Extend the project-independent generator with optional numeric outputs,

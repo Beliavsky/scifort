@@ -259,5 +259,13 @@
   "qr_real_matrix.json",
   "svd_complex.json",
   "qr_complex.json",
-  "qr_complex_matrix.json"
+  "qr_complex_matrix.json",
+  "lu_real.json",
+  "eig_real.json",
+  "lu_complex.json",
+  "eig_complex.json",
+  "generalized_eig_rr.json",
+  "generalized_eig_rc.json",
+  "generalized_eig_cr.json",
+  "generalized_eig_cc.json"
 ]

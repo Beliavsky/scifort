@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4086 |
+| exports | 4093 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2784 |
+| array_adapters | 2791 |
 | elementwise | 1192 |
-| python | 3993 |
+| python | 4000 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2844,6 +2844,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg | psd_decompose |  |  | scifort_psd_decompose_f64 |  | linalg.psd_decompose |
 | scifort_linalg | solve_lower |  |  | scifort_solve_lower_f64 |  | linalg.solve_lower |
 | scifort_linalg | symmetric_eigen_jacobi |  |  | scifort_symmetric_eigen_jacobi_f64 |  | linalg.symmetric_eigen_jacobi |
+| scifort_linalg_general_eigen | eig |  |  | scifort_complex_eig_f64 |  | eig_complex.eig |
+| scifort_linalg_general_eigen | eigvals |  |  | scifort_complex_eigvals_f64 |  | eig_complex.eigvals |
+| scifort_linalg_generalized_eigen | eig |  |  | scifort_generalized_eig_cc_f64 |  | generalized_eig_cc.eig |
+| scifort_linalg_generalized_eigen | eigvals |  |  | scifort_generalized_eigvals_cc_f64 |  | generalized_eig_cc.eigvals |
+| scifort_linalg_lu | lu |  |  | scifort_complex_lu_f64 |  | lu_complex.lu |
+| scifort_linalg_lu | lu_indices |  |  | scifort_complex_lu_indices_f64 |  | lu_complex.lu_indices |
+| scifort_linalg_lu | lu_permuted |  |  | scifort_complex_lu_permuted_f64 |  | lu_complex.lu_permuted |
 | scifort_linalg_qr | lstsq |  |  | scifort_complex_lstsq_matrix_f64 |  | qr_complex_matrix.lstsq |
 | scifort_linalg_qr | qr |  |  |  |  | qr_complex.qr |
 | scifort_linalg_qr | qr_factor |  |  |  |  | qr_complex.qr_factor |

@@ -1,0 +1,240 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "p",
+        "l",
+        "u",
+        "status",
+        "check_finite"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "lu_real",
+      "optional_promoted_to_required": [
+        "check_finite"
+      ],
+      "procedure": "lu",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "l",
+            "axis": 2
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "l": [
+          "m",
+          "k"
+        ],
+        "p": [
+          "m",
+          "m"
+        ],
+        "u": [
+          "k",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lu_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "perm",
+        "l",
+        "u",
+        "status",
+        "check_finite"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "lu_indices_real",
+      "optional_promoted_to_required": [
+        "check_finite"
+      ],
+      "procedure": "lu_indices",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "l",
+            "axis": 2
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "l": [
+          "m",
+          "k"
+        ],
+        "perm": [
+          "m"
+        ],
+        "u": [
+          "k",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lu_indices_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "pl",
+        "u",
+        "status",
+        "check_finite"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "lu_permuted_real",
+      "optional_promoted_to_required": [
+        "check_finite"
+      ],
+      "procedure": "lu_permuted",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "pl",
+            "axis": 2
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "pl": [
+          "m",
+          "k"
+        ],
+        "u": [
+          "k",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lu_permuted_f64"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_lu.f90",
+  "source_sha256": "49c2f4e8b33f4150553c50d8517b600dc8637190915f36189c279a041e70184f"
+}

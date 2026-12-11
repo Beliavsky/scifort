@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_general_eigen.f90",
+  "module": "scifort_linalg_general_eigen",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_eig_complex",
+  "header_guard": "SCIFORT_GENERATED_EIG_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "eig": "eig_complex",
+    "eigvals": "eigvals_complex"
+  },
+  "argument_docs": {
+    "n": "candidate n extent",
+    "want_vr": "0 absent; 1 present; publish on native success",
+    "want_vl": "0 absent; 1 present; publish on native success"
+  },
+  "subroutines": {
+    "eig": {
+      "symbol": "scifort_complex_eig_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "w": [
+          "n"
+        ],
+        "vr": [
+          "n",
+          "n"
+        ],
+        "vl": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute eigenvalues and optional normalized left/right eigenvectors.",
+      "argument_docs": {
+        "a": "complex square coefficient matrix (n,n), 0 <= n <= 40",
+        "w": "n eigenvalues (order unspecified)",
+        "status": "success, invalid shape, or numerical nonconvergence",
+        "vr": "normalized right eigenvectors by column, published on success",
+        "vl": "normalized left eigenvectors by column, published on success"
+      },
+      "optional_outputs": {
+        "vr": "want_vr",
+        "vl": "want_vl"
+      },
+      "output_error_status": 6
+    },
+    "eigvals": {
+      "symbol": "scifort_complex_eigvals_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "w": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute eigenvalues without constructing eigenvectors.",
+      "argument_docs": {
+        "a": "square complex matrix, order 0..40",
+        "w": "n eigenvalues, order unspecified",
+        "status": "linalg_status_* outcome"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/eig_complex_generated.f90",
+    "header": "include/scifort_generated_eig_complex.h",
+    "coverage": "bindings/cabi_config/eig_complex_coverage.json",
+    "shape_documentation": "docs/eig_complex_shapes.md"
+  }
+}
