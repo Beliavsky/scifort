@@ -4,6 +4,7 @@ from fparser.two import Fortran2003 as F
 from fparser.two.utils import walk
 import fill_callbacks
 import scalar_callbacks
+import array_output_callbacks
 
 
 def prepare(policy, node, native_args, identifier, kind):
@@ -19,7 +20,8 @@ def prepare(policy, node, native_args, identifier, kind):
             raise ValueError(f'{arg}: callback cannot also have another argument policy')
         if not isinstance(rule, dict):
             raise ValueError('callback rules must be objects')
-        extra = ({'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else
+        extra = ({'input_rank','output_rank','error_status'} if array_output_callbacks.is_output(rule) else
+                 {'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else
                  {'error_status'} if rule.get('signature') in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair') else
                  {'arity'} if rule.get('signature')=='reals_to_real' else set())
         if (set(rule) != {'interface', 'signature', 'context'} | extra
@@ -27,7 +29,8 @@ def prepare(policy, node, native_args, identifier, kind):
                                              'state_to_real_vector', 'real_to_real',
                                              'real_and_vector_to_real', 'real_to_real_vector',
                                              'real_vector_to_real_impure','real_vector_to_real_vector',
-                                             'reals_to_real','integer_and_vector_to_real_pair')):
+                                             'reals_to_real','integer_and_vector_to_real_pair',
+                                             'real_and_array_to_real_array')):
             raise ValueError('callbacks require interface, context and a reviewed signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
@@ -97,6 +100,8 @@ def vector_count(rule):
 
 
 def c_parameters(rule):
+    if array_output_callbacks.is_output(rule):
+        return array_output_callbacks.c_parameters(rule)
     if rule['signature']=='reals_to_real':
         return ', '.join(['double']*rule['arity']+['void *'])
     if rule['signature']=='integer_and_vector_to_real_pair':
@@ -115,6 +120,9 @@ def local_name(callbacks, arg, role):
     """Reserve short internal names independently of native identifier lengths."""
     # Some compilers compare C-binding procedure-pointer names across host scopes.
     # Distinguish C signatures even when callback ordinals coincide in a module.
+    if array_output_callbacks.is_output(callbacks[arg]):
+        tag = 'array'+str(callbacks[arg]['input_rank'])+str(callbacks[arg]['output_rank'])
+        return f'cg_{role}_{tag}_{list(callbacks).index(arg)}'
     tag = 'reals'+str(callbacks[arg]['arity']) if callbacks[arg]['signature']=='reals_to_real' else {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
            'state_to_real_vector': 'fill', 'real_to_real': 'scalar',
            'real_and_vector_to_real': 'scalar_vector', 'real_to_real_vector': 'scalar_output',
@@ -167,7 +175,7 @@ def adapters(callbacks, entry=None):
     for arg, rule in callbacks.items():
         adapter = local_name(callbacks, arg, 'callback')
         function = local_name(callbacks, arg, 'function')
-        if rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair'):
+        if array_output_callbacks.is_output(rule) or rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair'):
             lines += fill_callbacks.adapter(adapter,function,rule)
             continue
         if fill_callbacks.is_fill(rule):

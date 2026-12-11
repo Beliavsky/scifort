@@ -1,3 +1,14 @@
+## 2026-12-10 - Array callbacks and owned callback results
+
+- Add reusable scalar-plus-array callbacks for all rank-one/rank-two input and
+  output combinations, with explicit C extents and Fortran matrix layouts.
+- Permit reviewed callback constructors to return independently owned handles;
+  stage owners, release failed results and preserve original Python exceptions.
+- Validate destructor argument ordering against the Python owner's calling
+  convention; retain the rejection of existing-handle inputs on callback calls.
+- Add independent checked/optimized C11/C++11/Python fixtures for array views,
+  callback failures, reentry, concurrency and repeated allocation-leak checks.
+
 ## 2026-12-10 - Nested integration and Lebedev interfaces
 
 - Generate C/Python interfaces for dblquad, tplquad, nquad and Lebedev size/fill

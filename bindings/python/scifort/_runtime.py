@@ -223,14 +223,21 @@ class CallbackFrame:
                                           C.c_int, C.POINTER(C.c_double), C.c_void_p)
     _vector_output_signature = C.CFUNCTYPE(C.c_int, C.c_double, C.c_int,
                                           C.POINTER(C.c_double), C.c_void_p)
+    _scalar_array_signatures = {
+        (ir,orr): C.CFUNCTYPE(C.c_int,C.c_double,*([C.c_int]*ir),C.POINTER(C.c_double),
+                             *([C.c_int]*orr),C.POINTER(C.c_double),C.c_void_p)
+        for ir in (1,2) for orr in (1,2)}
 
     def __init__(self):
         self.functions = []
         self.error = None
 
-    def wrap(self, function, name, signature='real_vector_to_real', state_length=None, arity=None):
+    def wrap(self, function, name, signature='real_vector_to_real', state_length=None, arity=None,
+             input_rank=None, output_rank=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature == 'real_and_array_to_real_array':
+            return self._wrap_scalar_array(function,name,input_rank,output_rank)
         if signature == 'reals_to_real':
             return self._wrap_reals(function,name,arity)
         if signature == 'integer_and_vector_to_real_pair':
@@ -334,6 +341,43 @@ class CallbackFrame:
                 self.error=error
                 return 1
         callback=self._pair_output_signature(invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_scalar_array(self,function,name,input_rank,output_rank):
+        if (type(input_rank) is not int or type(output_rank) is not int
+                or (input_rank,output_rank) not in self._scalar_array_signatures):
+            raise ValueError('scalar/array callback ranks must be 1 or 2')
+        def invoke(scalar,*arguments):
+            if self.error is not None:
+                return 1
+            try:
+                input_shape=tuple(arguments[:input_rank])
+                xpointer=arguments[input_rank]
+                output_shape=tuple(arguments[input_rank+1:input_rank+1+output_rank])
+                ypointer=arguments[input_rank+1+output_rank]
+                if any(extent<0 for extent in (*input_shape,*output_shape)):
+                    raise ValueError('native callback supplied negative extents')
+                # Python integer multiplication avoids overflow during validation.
+                nx=ny=1
+                for extent in input_shape:nx*=extent
+                for extent in output_shape:ny*=extent
+                if nx>2**31-1 or ny>2**31-1 or nx and not xpointer or ny and not ypointer:
+                    raise ValueError('native callback supplied invalid array storage')
+                flat=(np.ctypeslib.as_array(xpointer,shape=(nx,)) if nx else
+                      np.empty(0,dtype=np.float64))
+                values=np.array(flat.reshape(input_shape,order='F'),copy=True,order='F')
+                values.flags.writeable=False
+                result=np.asarray(function(float(scalar),values))
+                if result.shape!=output_shape or result.dtype.kind not in 'biuf':
+                    raise TypeError(f'{name} must return a real array of shape {output_shape}')
+                converted=np.asarray(result,dtype=np.float64).ravel(order='F')
+                if ny:np.copyto(np.ctypeslib.as_array(ypointer,shape=(ny,)),converted)
+                return 0
+            except BaseException as error:
+                self.error=error
+                return 1
+        callback=self._scalar_array_signatures[input_rank,output_rank](invoke)
         self.functions.append(callback)
         return callback
 
@@ -481,7 +525,8 @@ class ArrayGroup:
             if info['category'] == 'callback':
                 rule = spec['callbacks'][arg]
                 length = spec['state_codecs'][rule['state_codec']]['length'] if rule['signature'] == 'state_to_real_vector' else None
-                values[arg] = callback_frame.wrap(value, arg, rule['signature'], length, rule.get('arity'))
+                values[arg] = callback_frame.wrap(value, arg, rule['signature'], length, rule.get('arity'),
+                    rule.get('input_rank'),rule.get('output_rank'))
                 values[rule['context']] = None
                 continue
             if info['category'] == 'handle':
@@ -661,7 +706,23 @@ class ArrayGroup:
         self._functions[name](*(dimensions[d] for d in spec['dimensions']),
                               *(values[a] for a in spec['arguments']))
         if callback_frame is not None:
-            callback_frame.raise_if_failed()
+            try:
+                callback_frame.raise_if_failed()
+            except BaseException as error:
+                # Scalar-returning callbacks have no C error status. The native
+                # constructor may still return owned results after Python failed.
+                # Dispose every such result before re-raising the original error.
+                for arg, scalar in scalars.items():
+                    if spec['metadata'][arg]['category'] == 'handle' and scalar.value:
+                        try:
+                            OwnedHandle(self._library,scalar,spec['opaque_handles'][arg]).close()
+                        except BaseException as cleanup_error:
+                            # Notes are available in Python 3.11+, while the
+                            # generated runtime also supports Python 3.10.
+                            note=getattr(BaseException,'add_note',None)
+                            if note is not None:
+                                note(error,f'native callback-result cleanup failed: {cleanup_error}')
+                raise
             for arg, array in staged_states.items():
                 np.copyto(originals[arg], array)
             for arg, array in outputs.items():

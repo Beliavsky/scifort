@@ -510,10 +510,12 @@ entry. Per-owner locking still protects close/call lifetime. Native procedures
 must themselves permit concurrent/reentrant execution; the generator cannot
 infer this from handle ownership or add it to the consuming implementation.
 
-This policy supports subroutines without owning handles or non-codec native
-`intent(inout)` arguments. It does not yet support asynchronous callbacks,
-retained callbacks, callback presence flags, gradients or
-arbitrary callback signatures. The independent compiled regression is
+This policy supports subroutines without non-codec native `intent(inout)`
+arguments. Callback constructors may return newly owned handles under the
+[staged ownership contract](#callback-constructors-and-owned-results).
+It does not support asynchronous callbacks, retained callbacks, callback
+presence flags, automatic gradient inference or arbitrary callback signatures.
+The independent compiled regression is
 `tests/test_callbacks.py`; SciFort's numerical bridge integrations are separate.
 
 #### Scalar real callbacks
@@ -1481,7 +1483,10 @@ The native argument must be a nonoptional scalar `type(c_ptr)` with explicit
 values; output/inout slots become `void **`. Arrays of pointers, optional handles,
 function results, state-codec/handle overlap and implicit ownership inference are
 rejected. Each release symbol must be selected in the same manifest and accept
-exactly one matching inout handle and a required native integer status. It must
+exactly one matching inout handle followed by a required native integer status,
+in that order. Status-first release declarations are rejected because the Python
+owner uses the same portable `(void **handle, int *status)` calling convention.
+It must
 clear its slot on success and accept a null slot as already closed.
 
 `type` is a reviewed Python identity tag, not a C object layout or a runtime C
@@ -2316,3 +2321,138 @@ integer inputs, partial C failure, output canaries, invalid declarations/results
 exception identity, nesting and independent concurrent calls. Numerical bounds,
 axis ordering and integration policies belong in consuming project bridges and
 facades. These protocols do not themselves add a new SciFort integration API.
+
+## Scalar plus vector/matrix callbacks
+
+`real_and_array_to_real_array` wraps a local non-pure abstract subroutine with
+three arguments: a real scalar input, a rank-one or rank-two assumed-shape real
+input and a rank-one or rank-two assumed-shape real output. All four rank pairs
+are supported. Configure the reviewed interface, borrowed context, positive
+C-int failure status and explicit ranks:
+
+```json
+"callbacks": {
+  "mapping": {
+    "interface": "array_mapping",
+    "signature": "real_and_array_to_real_array",
+    "input_rank": 1,
+    "output_rank": 2,
+    "context": "context",
+    "error_status": 8
+  }
+}
+```
+
+For these ranks the C signature is:
+
+```c
+int mapping(double scalar, int nx, const double *x,
+            int ny1, int ny2, double *y, void *context);
+```
+
+Each array has one C-int extent per axis, in Fortran axis order; input extents
+precede its pointer, followed by output extents and its pointer. Storage is
+column-major, with the first axis varying fastest. Input and output shapes are
+independent and may contain zero extents. Native adapters check each extent and
+total element count against C-int capacity before narrowing or invoking foreign
+code. Empty callback arrays need not be dereferenced; the generated outer entry
+point's existing pointer-validity requirements are unchanged. Noncontiguous
+native actuals use the compiler's normal array association/temporary handling;
+no compiler descriptor crosses the C boundary.
+
+Inputs are borrowed/read-only. Fill every requested output element and return
+zero. A nonzero callback status sets the configured call-level failure, skips
+later foreign callbacks and supplies NaNs while native execution finishes.
+Ordinary caller outputs are staged and preserved on callback failure. Never
+retain array pointers or unwind exceptions through Fortran. Borrowed context may
+be null and must stay live; user side effects cannot be rolled back.
+
+Python exposes `mapping(float_scalar, owned_readonly_array) -> real_array`.
+Input copies preserve the native rank/shape and Fortran layout. Returned arrays
+must have exactly the requested shape and numeric real dtype; no broadcasting
+is performed. Strided and non-native-endian results are converted in Fortran
+element order. The original `BaseException` is deferred until native return.
+Adapters permit recursion; consuming native paths must also support it.
+
+The independent `test_scalar_array_callbacks.py` fixture compiles all four
+signatures in one module with checked/optimized Fortran, C11, C++11 and Python.
+It checks non-square matrices, reversed native array views, empty shapes,
+retained input copies, strided/endian conversion, invalid declarations/results,
+partial C failure, output canaries, exception identity, nesting and independent
+concurrent contexts. A genuinely empty native matrix with an individually
+oversized extent checks rejection before any foreign callback without a large
+allocation. No ODE state meaning, Jacobian dimensions, numerical
+algorithm or SciFort status policy is embedded in this transport.
+
+## Callback constructors and owned results
+
+A reviewed callback subroutine may also declare `opaque_handles` for **new
+`intent(out)` owners only**. Existing handles with `intent(in)` or `intent(inout)`
+remain rejected on callback procedures: callback-triggered destruction could
+otherwise invalidate an object still in use by native code. Non-callback handle
+methods retain their existing contracts and locking.
+
+Each new owner must be independent and have a release symbol selected in the
+same manifest, accepting `(handle, status)` in that order. Native destructors
+must be infallible for valid objects, accept a null slot and null the owning slot
+when released. The generator validates the declaration, not the destructor's
+semantic correctness. There is no global object registry or inferred ownership.
+
+Generated adapters initialize private handle slots to null before native entry.
+For status-returning callback failure, they release every returned private
+owner through its configured generated destructor, preserve existing caller
+handle slots and ordinary output buffers, and return the callback failure.
+When no callback fails, native status/output semantics are retained, including
+any nonnull native failure result: the caller must release every published owner.
+
+Scalar-returning C callbacks cannot report a separate transport status. Python
+therefore also disposes every returned owner before re-raising a deferred
+callback exception, covering native constructors that finish and allocate
+results after receiving NaN. The original exception object is preserved.
+Cleanup failure is a destructor-contract violation; Python 3.11+ attaches a note
+to the original exception. Python 3.10 retains the original exception without
+the newer note facility. No result pointer survives successful cleanup.
+
+The independent `test_callback_handles.py` fixture combines scalar callbacks,
+vector-fill callbacks and the new scalar/array protocol with two independently
+owned results. Checked/optimized C11/C++11/Python calls check successful owners,
+partial C failure, preservation of existing caller slots, invalid/null callbacks,
+exact Python exception identity, finalization and repeated zero-live-allocation
+checks. Its private allocation counter is test instrumentation, not generated
+or production runtime state. Solver creation, result fields, dense-output
+evaluation and Python solver facades remain consuming-project work; these
+features do not themselves expose SciFort's ODE solvers yet.
+
+Local validation on Windows used GNU Fortran/GCC/G++ 17.0.0 experimental
+20261129, Python 3.13.3, NumPy 2.2.6 and fparser 0.2.5. All 203 generator
+tests passed, with checked/optimized compiled fixtures. The final array fixture,
+including the oversized empty-extent case, also passed its two focused tests.
+These checks used:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_scalar_array_callbacks.py -v
+```
+
+The new compiled fixtures use `-O0 -g -fcheck=all -fbacktrace` and `-O3`, each
+with `-std=f2018 -fimplicit-none -Werror=implicit-interface`. Their strict C11
+and C++11 clients use `-Wall -Wextra -Werror`. Python source also passed syntax
+parsing for the declared Python 3.10 minimum; a Python 3.10 interpreter and
+other platforms were not exercised. No native numerical source changed.
+
+The regenerated SciFort runtime also passed all 34 sampled, adaptive, nested,
+QMC and cubature integration regressions in each checked and optimized build:
+
+```text
+set PYTHONPATH=bindings/python;bindings/python/tests
+set SCIFORT_QUADRATURE_CHECKED=1
+python -m unittest test_nested_integration_c_api test_adaptive_quadrature_c_api test_quadrature_c_api test_multidimensional_integration_c_api -v
+set SCIFORT_QUADRATURE_CHECKED=0
+python -m unittest test_nested_integration_c_api test_adaptive_quadrature_c_api test_quadrature_c_api test_multidimensional_integration_c_api -v
+```
+
+Their existing per-source QUADPACK options and focused dependency closures are
+unchanged. Read-only verification checked all 1279 generated artifacts with zero
+cache misses or parses. Python ASCII/syntax, documentation links and Git
+whitespace checks passed. These results do not claim a full production DLL build
+or `fpm test`.

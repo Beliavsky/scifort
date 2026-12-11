@@ -1,3 +1,20 @@
+## Scalar/array callbacks and owned callback results
+
+The reusable scalar-plus-array callback transport, staged callback-result
+ownership helpers, Python exception cleanup and independent arithmetic/heap
+fixtures are original MIT code. They import no numerical implementation,
+coefficients, dependency or third-party license text. Rank/layout, callback
+status and ownership policies remain project independent; no ODE algorithm or
+SciFort solver semantics are embedded in the generator. Existing numerical
+source and ABI symbols are unchanged. The heap fixture's private allocation
+counter is test-only instrumentation for detecting leaked objects.
+
+These capabilities prepare the generator for native solver interfaces; they do
+not themselves expose SciFort's `solve_ivp` or `odeint` methods. Native bridges,
+solver configuration, result/dense-output ownership and numerical comparisons
+remain integration work. See `tools/cabi_generator/README.md` for the reviewed
+callback/ownership contracts and independent compiled fixtures.
+
 ## Nested integration and Lebedev interfaces
 
 The reusable multi-scalar and paired-output callback protocols, independent

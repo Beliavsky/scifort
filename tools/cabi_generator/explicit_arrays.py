@@ -4,6 +4,7 @@ import re
 
 import shape_contracts
 import callbacks as callback_support
+import callback_handles
 
 from fparser.two import Fortran2003 as F
 
@@ -88,8 +89,8 @@ def prepare(config, api, identifier, source_lines):
         native_args = args[:]
         callbacks, optional_callbacks = callback_support.prepare(
             policy, node, native_args, identifier, config['kind_name'])
-        if callbacks and (is_function or policy.get('opaque_handles')):
-            raise ValueError('callbacks currently require subroutines without owning handles')
+        if callbacks and is_function:
+            raise ValueError('callbacks currently require subroutines')
         handles = policy.get('opaque_handles', {})
         if (not isinstance(handles, dict) or ('opaque_handles' in policy and not handles)
                 or set(handles) - set(native_args) or is_function and handles):
@@ -228,6 +229,8 @@ def prepare(config, api, identifier, source_lines):
                         or arg in optional_arrays):
                     raise ValueError(f'{name}: opaque handles require scalar type(c_ptr) and intent only')
                 metadata[arg] = dict(intent=intent, rank=0, category='handle')
+                if callbacks and intent != 'out':
+                    raise ValueError('callback procedures support newly owned output handles only')
                 continue
             if arg == status:
                 expected_attrs = {'intent(out)', 'optional'} if optional_status else {'intent(out)'}
@@ -447,6 +450,7 @@ def prepare(config, api, identifier, source_lines):
                 raise ValueError('opaque release_symbol must be selected in the same manifest')
             payload = [a for a in release['args'] if a != release['policy']['status_argument']]
             if (release['dimensions'] or len(payload) != 1
+                    or release['args'] != [payload[0], release['policy']['status_argument']]
                     or release['metadata'][payload[0]] != dict(intent='inout', rank=0, category='handle')
                     or release.get('opaque_handles', {}).get(payload[0]) != handle
                     or release.get('synthetic_status') or release.get('optional_status')):
@@ -585,6 +589,7 @@ def emit(entry, index, config):
     lines += callback_support.declarations(entry.get('callbacks', {}))
     if has_fill:
         lines.append('        integer(c_int) :: cg_callback_failure')
+    lines += callback_handles.declarations(entry,has_fill)
     allocated_outputs = entry.get('allocatable_outputs', [])
     staged_outputs = [a for a in args if has_fill and a != status
                       and metadata.get(a, {}).get('intent') == 'out'
@@ -638,6 +643,7 @@ def emit(entry, index, config):
                                f'            1/merge(1,0,{alias} == c_int{bits}_t)']
     if has_fill:
         lines.append('        cg_callback_failure=0_c_int')
+    lines += callback_handles.initialize(entry)
     for arg in entry.get('callbacks', {}):
         function = callback_support.local_name(entry['callbacks'], arg, 'function')
         lines += [f'        if (.not. c_associated({arg})) then',
@@ -743,12 +749,17 @@ def emit(entry, index, config):
             actual = f'cg_allocated_{arg}'
         if arg in staged_outputs:
             actual = f'cg_staged_{arg}'
+        if arg in callback_handles.outputs(entry):
+            actual = f'cg_owned_{arg}'
         if arg in entry.get('callbacks', {}):
             actual = callback_support.local_name(entry['callbacks'], arg, 'callback')
         lines.append(f"            {arg}={actual}" + (", &" if i < len(native_args)-1 else ")"))
     if has_fill:
-        lines += ['        if (cg_callback_failure /= 0_c_int) then',
+        lines += ['        if (cg_callback_failure /= 0_c_int) then']
+        lines += callback_handles.cleanup(entry)
+        lines += [
                   f'            {status}=cg_callback_failure', '            return', '        end if']
+    lines += callback_handles.publish(entry)
     for arg in staged_outputs:
         lines.append(f'        {arg}=cg_staged_{arg}')
     for arg in entry.get('state_codecs', {}):
@@ -864,6 +875,14 @@ def emit(entry, index, config):
                 and 'Pure scalar callback contract:' not in h]
         header[-3:-3]=[' * Non-pure vector callbacks may update caller context; input vectors remain read-only.',
                        ' * Input vectors are borrowed for the callback only; never retain their pointers.']
+    if any(callback_support.array_output_callbacks.is_output(r)
+           for r in entry.get('callbacks',{}).values()):
+        header=[h for h in header if 'Pure scalar callback contract:' not in h]
+        header[-3:-3]=[
+            ' * Scalar/array callbacks use explicit per-axis extents and column-major array storage.',
+            ' * Input arrays are borrowed/read-only; fill every requested output element and return 0.',
+            ' * Nonzero callback status preserves ordinary caller outputs and skips later foreign callbacks.',
+            ' * Never retain array pointers; context side effects cannot be rolled back.']
     if any(r['signature']=='integer_and_vector_to_real_pair' for r in entry.get('callbacks',{}).values()):
         header=[h for h in header if 'Pure scalar callback contract:' not in h]
         header[-3:-3]=[
@@ -890,6 +909,11 @@ def emit(entry, index, config):
         header[-3:-3] = [' * Opaque inputs must be live handles of the reviewed type, or NULL where documented.',
                         ' * Do not dereference/copy ownership; destruction invalidates all aliases.',
                         ' * Handle outputs are owning; release exactly once with the configured destructor.']
+        if entry.get('callbacks'):
+            header[-3:-3] = [
+                ' * Newly owned handles are staged; C callback failure releases them before returning.',
+                ' * Existing caller handle slots remain unchanged on callback failure.',
+                ' * Native destructors must be infallible for valid newly owned objects.']
     if entry.get('optional_arrays'):
         record['optional_arrays'] = entry['optional_arrays']
         header[-3:-3] = [' * Optional-array flags: 0 absent, 1 present; other values preserve outputs and return invalid status.',
