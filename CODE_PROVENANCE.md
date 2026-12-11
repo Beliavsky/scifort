@@ -1,3 +1,19 @@
+## Optional argument generation and SVD/QR interfaces
+
+The optional-output, optional-scalar and character-enumeration generator policies,
+independent fixtures, consuming manifests, Python layout facade and interface
+tests are original MIT code. No external implementation, coefficient, dependency
+or license text is imported. These policies describe native argument transport;
+project names, numerical defaults and method choices remain consuming configuration.
+
+The 27 adapters call existing public SVD/QR generics directly. Existing numerical
+provenance and source notices remain authoritative. Native changes add procedure
+purpose and constrained-array documentation plus explicit recursion declarations;
+numerical statements, imports, argument lists and expanded declarations are
+preserved. NumPy/SciPy public results are independent test references, with
+reconstruction/orthogonality checks avoiding singular-vector phase assumptions.
+See `docs/svd_qr_c_api.md` for layout, optional-output and compatibility contracts.
+
 ## Multi-array callback generation and boundary-value solver interfaces
 
 The multi-array callback protocol, independent fixtures, consuming BVP bridges,

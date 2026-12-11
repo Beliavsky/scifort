@@ -1,0 +1,342 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_svd.f90",
+  "module": "scifort_linalg_svd",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_svd_real",
+  "header_guard": "SCIFORT_GENERATED_SVD_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "svd": "svd_real",
+    "svdvals": "svdvals_real",
+    "cond2": "cond2_real",
+    "matrix_rank": "matrix_rank_real",
+    "pinv": "pinv_real",
+    "svd_lstsq": "svd_lstsq_real"
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "nu": "candidate nu extent",
+    "k": "candidate k extent",
+    "nv": "candidate nv extent",
+    "has_max_sweeps": "0 absent; 1 present; ignored scalar when absent",
+    "has_tol": "0 absent; 1 present; ignored scalar when absent",
+    "has_rcond": "0 absent; 1 present; ignored scalar when absent",
+    "want_rank": "0 absent; 1 present",
+    "h": "candidate h extent",
+    "r": "candidate r extent",
+    "c": "candidate c extent"
+  },
+  "subroutines": {
+    "svd": {
+      "symbol": "scifort_svd_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "nv",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "u": [
+          "m",
+          "nu"
+        ],
+        "s": [
+          "k"
+        ],
+        "vh": [
+          "nv",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute a singular-value decomposition with full or economy factors.",
+      "argument_docs": {
+        "a": "finite m-by-n real matrix, m,n >= 1",
+        "u": "m-by-k or m-by-m left singular vectors",
+        "s": "k singular values in descending order",
+        "vh": "k-by-n or n-by-n transposed right vectors",
+        "status": "linalg_status_* outcome",
+        "max_sweeps": "Jacobi sweep limit, default 120",
+        "full_matrices": "full square factors; default false"
+      },
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      },
+      "logical_inputs": {
+        "full_matrices": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "svdvals": {
+      "symbol": "scifort_svdvals_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "s": [
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute singular values without constructing singular vectors.",
+      "argument_docs": {
+        "a": "finite m-by-n real matrix, m,n >= 1",
+        "s": "min(m,n) singular values, descending",
+        "status": "linalg_status_* outcome",
+        "max_sweeps": "Jacobi sweep limit, default 120"
+      },
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      }
+    },
+    "cond2": {
+      "symbol": "scifort_cond2_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute the spectral condition number from singular values.",
+      "argument_docs": {
+        "a": "finite rectangular matrix, m,n >= 1",
+        "condition": "2-norm spectral condition number, +Inf if singular",
+        "status": "linalg_status_* outcome",
+        "max_sweeps": "Jacobi sweep limit, default 120"
+      },
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      }
+    },
+    "matrix_rank": {
+      "symbol": "scifort_matrix_rank_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Estimate numerical matrix rank using the native cutoff.",
+      "argument_docs": {
+        "a": "finite rectangular matrix, m,n >= 1",
+        "rank": "numerical rank, 0 to min(m,n)",
+        "status": "linalg_status_* outcome",
+        "tol": "absolute singular-value threshold, >= 0",
+        "max_sweeps": "Jacobi sweep limit, default 120"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "max_sweeps": "has_max_sweeps"
+      }
+    },
+    "pinv": {
+      "symbol": "scifort_pinv_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "ap": [
+          "n",
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute a Moore-Penrose pseudoinverse and optional numerical rank.",
+      "argument_docs": {
+        "a": "m-by-n finite input matrix, m,n >= 1",
+        "ap": "n-by-m Moore-Penrose pseudoinverse",
+        "status": "linalg_status_* result",
+        "rank": "rank estimate on success",
+        "rcond": "relative cutoff, default max(m,n)*epsilon"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "output_error_status": 6
+    },
+    "svd_lstsq": {
+      "symbol": "scifort_svd_lstsq_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Solve least-squares systems with an SVD minimum-norm solution.",
+      "argument_docs": {
+        "a": "m-by-n coefficient matrix, m,n >= 1",
+        "b": "m-by-nrhs right-hand sides",
+        "x": "n-by-nrhs minimum-norm solutions",
+        "status": "linalg_status_* outcome",
+        "rank": "rank estimate on success",
+        "rcond": "nonnegative relative cutoff; default max(m,n)*epsilon"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "output_error_status": 6
+    },
+    "diagsvd": {
+      "symbol": "scifort_diagsvd_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "c",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "s": [
+          "k"
+        ],
+        "d": [
+          "r",
+          "c"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Construct a rectangular matrix with the supplied diagonal values.",
+      "argument_docs": {
+        "s": "min(m,n) values to place on the diagonal",
+        "m": "output row count, >= 0",
+        "n": "output column count, >= 0",
+        "d": "m-by-n rectangular diagonal matrix",
+        "status": "linalg_status_* outcome"
+      },
+      "dimension_inputs": {
+        "r": "m",
+        "c": "n"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/svd_real_generated.f90",
+    "header": "include/scifort_generated_svd_real.h",
+    "coverage": "bindings/cabi_config/svd_real_coverage.json",
+    "shape_documentation": "docs/svd_real_shapes.md"
+  }
+}

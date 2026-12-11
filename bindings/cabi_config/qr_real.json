@@ -1,0 +1,294 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_qr.f90",
+  "module": "scifort_linalg_qr",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qr_real",
+  "header_guard": "SCIFORT_GENERATED_QR_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "qr": "qr_real",
+    "qr_factor": "qr_factor_real",
+    "qr_unpack": "qr_unpack_real",
+    "qr_solve": "qr_solve_real_vector",
+    "lstsq": "lstsq_real_vector"
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "qcols": "candidate qcols extent",
+    "want_pivots": "0 absent; 1 present",
+    "k": "candidate k extent",
+    "p": "candidate p extent",
+    "has_rcond": "0 absent; 1 present; ignored scalar when absent",
+    "want_rank": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "qr": {
+      "symbol": "scifort_qr_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "qcols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "q": [
+          "m",
+          "qcols"
+        ],
+        "r": [
+          "qcols",
+          "n"
+        ],
+        "pivots": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute full or economy QR with optional column pivoting.",
+      "argument_docs": {
+        "a": "m-by-n input matrix",
+        "q": "reduced or complete Q, size m-by-k or m-by-m",
+        "r": "corresponding k-by-n or m-by-n R",
+        "status": "success, invalid_shape, or no_convergence",
+        "pivots": "one-based column order on success"
+      },
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "output_error_status": 6
+    },
+    "qr_factor": {
+      "symbol": "scifort_qr_factor_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "af": [
+          "m",
+          "n"
+        ],
+        "tau": [
+          "k"
+        ],
+        "pivots": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Compute compact Householder QR and an optional column permutation.",
+      "argument_docs": {
+        "a": "m-by-n matrix, both dimensions positive",
+        "af": "compact QR, same shape as a; zero on failure",
+        "tau": "min(m,n) Householder coefficients",
+        "status": "linalg_status_* outcome",
+        "pivots": "one-based column order on success"
+      },
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "output_error_status": 6
+    },
+    "qr_unpack": {
+      "symbol": "scifort_qr_unpack_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "qcols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "tau": [
+          "k"
+        ],
+        "q": [
+          "m",
+          "qcols"
+        ],
+        "r": [
+          "qcols",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Expand compact Householder QR factors into Q and R.",
+      "argument_docs": {
+        "af": "compact QR from qr_factor",
+        "tau": "corresponding Householder coefficients",
+        "q": "m-by-min(m,n) or m-by-m orthogonal/unitary Q",
+        "r": "upper trapezoidal R, same row count as q columns",
+        "status": "linalg_status_* outcome"
+      }
+    },
+    "qr_solve": {
+      "symbol": "scifort_qr_solve_vector_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "tau": [
+          "k"
+        ],
+        "pivots": [
+          "p"
+        ],
+        "b": [
+          "m"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Solve tall or square systems from compact pivoted QR factors.",
+      "argument_docs": {
+        "af": "compact pivoted QR from qr_factor, m >= n",
+        "tau": "corresponding length-n Householder coefficients",
+        "pivots": "one-based column order; valid permutation of 1..n when required",
+        "b": "m-element right-hand side",
+        "x": "n-element least-squares solution; zero on failure",
+        "status": "linalg_status_* result",
+        "rank": "rank estimate on success",
+        "rcond": "relative diagonal threshold; default m*epsilon"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "output_error_status": 6
+    },
+    "lstsq": {
+      "symbol": "scifort_lstsq_vector_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Solve least-squares or minimum-norm systems using the native method selector.",
+      "argument_docs": {
+        "a": "m-by-n coefficient matrix",
+        "b": "m-element right-hand side",
+        "x": "n-element least-squares/minimum-norm solution",
+        "status": "linalg_status_* result",
+        "rank": "rank estimate on success",
+        "rcond": "relative threshold; default max(m,n)*epsilon",
+        "method": "'auto' (default), 'qr', or 'svd'"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "output_error_status": 6,
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "qr": 1,
+          "svd": 2
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qr_real_generated.f90",
+    "header": "include/scifort_generated_qr_real.h",
+    "coverage": "bindings/cabi_config/qr_real_coverage.json",
+    "shape_documentation": "docs/qr_real_shapes.md"
+  }
+}

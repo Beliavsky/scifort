@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_qr.f90",
+  "module": "scifort_linalg_qr",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qr_real_matrix",
+  "header_guard": "SCIFORT_GENERATED_QR_REAL_MATRIX_H",
+  "functions": {},
+  "excluded": {
+    "qr": "Covered by another reviewed SVD/QR manifest.",
+    "qr_factor": "Covered by another reviewed SVD/QR manifest.",
+    "qr_unpack": "Covered by another reviewed SVD/QR manifest."
+  },
+  "generic_specifics": {
+    "qr_solve": "qr_solve_real_matrix",
+    "lstsq": "lstsq_real_matrix"
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "k": "candidate k extent",
+    "p": "candidate p extent",
+    "h": "candidate h extent",
+    "has_rcond": "0 absent; 1 present; ignored scalar when absent",
+    "want_rank": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "qr_solve": {
+      "symbol": "scifort_qr_solve_matrix_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "tau": [
+          "k"
+        ],
+        "pivots": [
+          "p"
+        ],
+        "b": [
+          "m",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Solve tall or square systems from compact pivoted QR factors.",
+      "argument_docs": {
+        "af": "compact pivoted QR from qr_factor, m >= n",
+        "tau": "corresponding length-n Householder coefficients",
+        "pivots": "one-based column order; valid permutation of 1..n when required",
+        "b": "right-hand sides, (m,nrhs)",
+        "x": "least-squares solutions, (n,nrhs)",
+        "status": "linalg_status_* result",
+        "rank": "rank estimate on success",
+        "rcond": "relative diagonal threshold; default m*epsilon"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "output_error_status": 6
+    },
+    "lstsq": {
+      "symbol": "scifort_lstsq_matrix_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "description": "Solve least-squares or minimum-norm systems using the native method selector.",
+      "argument_docs": {
+        "a": "m-by-n coefficient matrix",
+        "b": "right-hand sides (m,nrhs)",
+        "x": "solutions (n,nrhs), zero on failure",
+        "status": "linalg_status_* result",
+        "rank": "rank estimate on success",
+        "rcond": "relative threshold; default max(m,n)*epsilon",
+        "method": "'auto' (default), 'qr', or 'svd'"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "output_error_status": 6,
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "qr": 1,
+          "svd": 2
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qr_real_matrix_generated.f90",
+    "header": "include/scifort_generated_qr_real_matrix.h",
+    "coverage": "bindings/cabi_config/qr_real_matrix_coverage.json",
+    "shape_documentation": "docs/qr_real_matrix_shapes.md"
+  }
+}

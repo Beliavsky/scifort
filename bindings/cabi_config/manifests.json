@@ -253,5 +253,11 @@
   "ode.json",
   "complex_ode.json",
   "bvp.json",
-  "complex_bvp.json"
+  "complex_bvp.json",
+  "svd_real.json",
+  "qr_real.json",
+  "qr_real_matrix.json",
+  "svd_complex.json",
+  "qr_complex.json",
+  "qr_complex_matrix.json"
 ]

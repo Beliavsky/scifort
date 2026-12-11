@@ -1,0 +1,398 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "status",
+        "want_rank",
+        "rank",
+        "has_rcond",
+        "rcond",
+        "method"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "qr": 1,
+          "svd": 2
+        }
+      },
+      "dimension_order": [
+        "m",
+        "n"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "lstsq_real_vector",
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "optional_promoted_to_required": [
+        "method"
+      ],
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "output_error_status": 6,
+      "procedure": "lstsq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lstsq_vector_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "q",
+        "r",
+        "status",
+        "want_pivots",
+        "pivots"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "qcols"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0,
+        "qcols": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_real",
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 6,
+      "procedure": "qr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          },
+          "qcols": {
+            "argument": "q",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0,
+          "qcols": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "pivots": [
+          "n"
+        ],
+        "q": [
+          "m",
+          "qcols"
+        ],
+        "r": [
+          "qcols",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "af",
+        "tau",
+        "status",
+        "want_pivots",
+        "pivots"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_factor_real",
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 6,
+      "procedure": "qr_factor",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "tau",
+            "axis": 1
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "af": [
+          "m",
+          "n"
+        ],
+        "pivots": [
+          "n"
+        ],
+        "tau": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_factor_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "af",
+        "tau",
+        "pivots",
+        "b",
+        "x",
+        "status",
+        "want_rank",
+        "rank",
+        "has_rcond",
+        "rcond"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "k",
+        "p"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_solve_real_vector",
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "output_error_status": 6,
+      "procedure": "qr_solve",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "tau",
+            "axis": 1
+          },
+          "m": {
+            "argument": "af",
+            "axis": 1
+          },
+          "n": {
+            "argument": "af",
+            "axis": 2
+          },
+          "p": {
+            "argument": "pivots",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m"
+        ],
+        "pivots": [
+          "p"
+        ],
+        "tau": [
+          "k"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_solve_vector_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "af",
+        "tau",
+        "q",
+        "r",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "k",
+        "qcols"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "qcols": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_unpack_real",
+      "optional_promoted_to_required": [],
+      "procedure": "qr_unpack",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "tau",
+            "axis": 1
+          },
+          "m": {
+            "argument": "af",
+            "axis": 1
+          },
+          "n": {
+            "argument": "af",
+            "axis": 2
+          },
+          "qcols": {
+            "argument": "q",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "qcols": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "q": [
+          "m",
+          "qcols"
+        ],
+        "r": [
+          "qcols",
+          "n"
+        ],
+        "tau": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_unpack_f64"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/linalg_qr.f90",
+  "source_sha256": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6"
+}

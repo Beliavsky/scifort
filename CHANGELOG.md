@@ -1,3 +1,15 @@
+## 2026-12-11 - Generated optional arguments and SVD/QR interfaces
+
+- Extend the project-independent generator with optional numeric outputs,
+  optional scalar inputs preserving native defaults, and character-option enums.
+- Generate C/Python adapters for 27 existing real/complex SVD and QR overloads.
+- Add Python decompositions, compact QR factors, rank, pseudoinverse, condition
+  number and vector/matrix least squares, preserving earlier helper interfaces.
+- Document constrained native array shapes and permit checked concurrent calls
+  through recursion declarations without changing numerical statements.
+- Validate independent generator fixtures, native/C agreement for every overload,
+  strict C/C++ clients, SciPy references, failure canaries and concurrent calls.
+
 ## 2026-12-10 - Multi-array callbacks and boundary-value solver interfaces
 
 - Extend the reusable generator with reviewed real/complex multi-array callbacks,

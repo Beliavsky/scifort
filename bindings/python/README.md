@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [SVD and QR interfaces](../../docs/svd_qr_c_api.md) add real/complex
+decompositions, pseudoinverses, numerical rank, condition numbers and vector/matrix
+least squares to `api.linalg`. Compact QR arrays are caller-owned; Python pivots
+are zero-based. Earlier linear-algebra helpers retain their result/status API.
+
 `api.plots` supports [custom PPF callbacks](../../docs/probability_plot_callbacks_c_api.md)
 for probability plots and PPCC searches/grids. Pass `ppf(probability, params)`;
 the parameter vector is an owned read-only copy, with one candidate shape during

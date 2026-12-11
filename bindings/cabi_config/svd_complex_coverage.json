@@ -1,0 +1,449 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "condition",
+        "status",
+        "has_max_sweeps",
+        "max_sweeps"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "cond2_complex",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      },
+      "procedure": "cond2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_cond2_f64"
+      ]
+    },
+    {
+      "procedure": "diagsvd",
+      "reason": "Covered by another reviewed SVD/QR manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "a",
+        "rank",
+        "status",
+        "has_tol",
+        "tol",
+        "has_max_sweeps",
+        "max_sweeps"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "matrix_rank_complex",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps",
+        "tol": "has_tol"
+      },
+      "procedure": "matrix_rank",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_matrix_rank_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "ap",
+        "status",
+        "want_rank",
+        "rank",
+        "has_rcond",
+        "rcond"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "ap": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "pinv_complex",
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "output_error_status": 6,
+      "procedure": "pinv",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "ap": [
+          "n",
+          "m"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_pinv_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "u",
+        "s",
+        "vh",
+        "status",
+        "has_max_sweeps",
+        "max_sweeps",
+        "full_matrices"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "u": "interleaved_f64",
+        "vh": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "nu",
+        "k",
+        "nv"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "nu": 0,
+        "nv": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "full_matrices": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "svd_complex",
+      "optional_promoted_to_required": [
+        "full_matrices"
+      ],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      },
+      "procedure": "svd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "s",
+            "axis": 1
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          },
+          "nu": {
+            "argument": "u",
+            "axis": 2
+          },
+          "nv": {
+            "argument": "vh",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "nu": 0,
+          "nv": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "s": [
+          "k"
+        ],
+        "u": [
+          "m",
+          "nu"
+        ],
+        "vh": [
+          "nv",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_svd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "status",
+        "want_rank",
+        "rank",
+        "has_rcond",
+        "rcond"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "h"
+      ],
+      "dimensions": {
+        "h": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "svd_lstsq_complex",
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "output_error_status": 6,
+      "procedure": "svd_lstsq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "b",
+            "axis": 2
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "h": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_svd_lstsq_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "s",
+        "status",
+        "has_max_sweeps",
+        "max_sweeps"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "svdvals_complex",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      },
+      "procedure": "svdvals",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "s",
+            "axis": 1
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "s": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_svdvals_f64"
+      ]
+    }
+  ],
+  "public_api_count": 7,
+  "source": "src/linalg_svd.f90",
+  "source_sha256": "bc44fa7886c930c233ac2c7580b9d92a96d3afaaf73e20370494451da611fb95"
+}

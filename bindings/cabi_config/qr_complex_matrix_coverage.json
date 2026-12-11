@@ -1,0 +1,219 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "status",
+        "want_rank",
+        "rank",
+        "has_rcond",
+        "rcond",
+        "method"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "qr": 1,
+          "svd": 2
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "h"
+      ],
+      "dimensions": {
+        "h": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "lstsq_complex_matrix",
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "optional_promoted_to_required": [
+        "method"
+      ],
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "output_error_status": 6,
+      "procedure": "lstsq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "b",
+            "axis": 2
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "h": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_lstsq_matrix_f64"
+      ]
+    },
+    {
+      "procedure": "qr",
+      "reason": "Covered by another reviewed SVD/QR manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "qr_factor",
+      "reason": "Covered by another reviewed SVD/QR manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "af",
+        "tau",
+        "pivots",
+        "b",
+        "x",
+        "status",
+        "want_rank",
+        "rank",
+        "has_rcond",
+        "rcond"
+      ],
+      "complex_arrays": {
+        "af": "interleaved_f64",
+        "b": "interleaved_f64",
+        "tau": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "k",
+        "p",
+        "h"
+      ],
+      "dimensions": {
+        "h": 0,
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_solve_complex_matrix",
+      "optional_outputs": {
+        "rank": "want_rank"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rcond": "has_rcond"
+      },
+      "output_error_status": 6,
+      "procedure": "qr_solve",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "b",
+            "axis": 2
+          },
+          "k": {
+            "argument": "tau",
+            "axis": 1
+          },
+          "m": {
+            "argument": "af",
+            "axis": 1
+          },
+          "n": {
+            "argument": "af",
+            "axis": 2
+          },
+          "p": {
+            "argument": "pivots",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "h": 0,
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "h"
+        ],
+        "pivots": [
+          "p"
+        ],
+        "tau": [
+          "k"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_qr_solve_matrix_f64"
+      ]
+    },
+    {
+      "procedure": "qr_unpack",
+      "reason": "Covered by another reviewed SVD/QR manifest.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/linalg_qr.f90",
+  "source_sha256": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6"
+}

@@ -2,6 +2,7 @@
 """SciFort distributions and statistical procedures through its binary64 C interface."""
 from ._generated import API
 from .censored import CensoredLikelihoods
+from .linalg import LinearAlgebra
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
@@ -72,6 +73,8 @@ class Scifort(API):
         self.integrate = Integration(self.quadrature, self.adaptive_quadrature,
                                      self.multidimensional_integration, self.nested_integration,
                                      self.ode, self.complex_ode, self.bvp, self.complex_bvp)
+        self.linalg = LinearAlgebra(self.linalg,self.svd_real,self.svd_complex,self.qr_real,self.qr_complex,
+                                   self.qr_real_matrix,self.qr_complex_matrix)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2776,
+    "array_adapters": 2784,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4074,
-    "python": 3981,
+    "exports": 4086,
+    "python": 3993,
     "scalar": 1192
   },
   "procedures": [
@@ -19985,6 +19985,86 @@
       "module": "scifort_linalg",
       "procedure": "symmetric_eigen_jacobi",
       "python": "linalg.symmetric_eigen_jacobi"
+    },
+    {
+      "array_adapter": "scifort_complex_lstsq_matrix_f64",
+      "module": "scifort_linalg_qr",
+      "procedure": "lstsq",
+      "python": "qr_complex_matrix.lstsq"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed SVD/QR manifest.",
+      "module": "scifort_linalg_qr",
+      "procedure": "qr",
+      "python": "qr_complex.qr",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed SVD/QR manifest.",
+      "module": "scifort_linalg_qr",
+      "procedure": "qr_factor",
+      "python": "qr_complex.qr_factor",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_complex_qr_solve_matrix_f64",
+      "module": "scifort_linalg_qr",
+      "procedure": "qr_solve",
+      "python": "qr_complex_matrix.qr_solve"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed SVD/QR manifest.",
+      "module": "scifort_linalg_qr",
+      "procedure": "qr_unpack",
+      "python": "qr_complex.qr_unpack",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_complex_cond2_f64",
+      "module": "scifort_linalg_svd",
+      "procedure": "cond2",
+      "python": "svd_complex.cond2"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed SVD/QR manifest.",
+      "module": "scifort_linalg_svd",
+      "procedure": "diagsvd",
+      "python": "svd_real.diagsvd",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_complex_matrix_rank_f64",
+      "module": "scifort_linalg_svd",
+      "procedure": "matrix_rank",
+      "python": "svd_complex.matrix_rank"
+    },
+    {
+      "array_adapter": "scifort_complex_pinv_f64",
+      "module": "scifort_linalg_svd",
+      "procedure": "pinv",
+      "python": "svd_complex.pinv"
+    },
+    {
+      "array_adapter": "scifort_complex_svd_f64",
+      "module": "scifort_linalg_svd",
+      "procedure": "svd",
+      "python": "svd_complex.svd"
+    },
+    {
+      "array_adapter": "scifort_complex_svd_lstsq_f64",
+      "module": "scifort_linalg_svd",
+      "procedure": "svd_lstsq",
+      "python": "svd_complex.svd_lstsq"
+    },
+    {
+      "array_adapter": "scifort_complex_svdvals_f64",
+      "module": "scifort_linalg_svd",
+      "procedure": "svdvals",
+      "python": "svd_complex.svdvals"
     },
     {
       "bulk": "scifort_loggamma_cdf_vec_f64",

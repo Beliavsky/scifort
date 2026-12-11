@@ -53,8 +53,19 @@ contains
     end function finite_complex
 
     recursive subroutine svd_real(a, u, s, vh, status, max_sweeps, full_matrices)
-        !! m=size(a,1)>=1; n=size(a,2)>=1; k=min(m,n).
-        !! nu=m and nv=n when full_matrices is true; otherwise nu=nv=k.
+        !! Compute a singular-value decomposition with full or economy factors.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension nu = size(u,2)
+        !! @require nu >= 0
+        !! @dimension k = size(s,1)
+        !! @require k >= 0
+        !! @dimension nv = size(vh,1)
+        !! @require nv >= 0
+        !! Valid m,n>=1; k=min(m,n). nu=m,nv=n for full factors, otherwise nu=nv=k.
         real(dp), intent(in) :: a(:, :) !! shape (m,n); finite m-by-n real matrix, m,n >= 1
         real(dp), intent(out) :: u(:, :) !! shape (m,nu); m-by-k or m-by-m left singular vectors
         real(dp), intent(out) :: s(:) !! shape (k); k singular values in descending order
@@ -100,8 +111,19 @@ contains
     end subroutine svd_real
 
     recursive subroutine svd_complex(a, u, s, vh, status, max_sweeps, full_matrices)
-        !! m=size(a,1)>=1; n=size(a,2)>=1; k=min(m,n).
-        !! nu=m and nv=n when full_matrices is true; otherwise nu=nv=k.
+        !! Compute a singular-value decomposition with full or economy factors.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension nu = size(u,2)
+        !! @require nu >= 0
+        !! @dimension k = size(s,1)
+        !! @require k >= 0
+        !! @dimension nv = size(vh,1)
+        !! @require nv >= 0
+        !! Valid m,n>=1; k=min(m,n). nu=m,nv=n for full factors, otherwise nu=nv=k.
         complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite m-by-n complex matrix, m,n >= 1
         complex(dp), intent(out) :: u(:, :) !! shape (m,nu); m-by-k or m-by-m unitary-column factor
         real(dp), intent(out) :: s(:) !! shape (k); k singular values in descending order
@@ -167,7 +189,7 @@ contains
     end subroutine svd_complex
 
     recursive subroutine complete_unitary(q, k, status)
-        !! n=size(q,1)>=1; 1<=k<=n.
+        !! n=size(q,1)>=1; 1<=k<=n known orthonormal columns.
         complex(dp), intent(inout) :: q(:, :) !! shape (n,n); n-by-n matrix with k orthonormal columns
         integer, intent(in) :: k !! number of known columns, 1 <= k <= n
         integer, intent(out) :: status !! success or no_convergence
@@ -205,9 +227,18 @@ contains
         status = linalg_status_success
     end subroutine complete_unitary
 
-    subroutine svdvals_real(a, s, status, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! finite m-by-n real matrix, m,n >= 1
-        real(dp), intent(out) :: s(:) !! min(m,n) singular values, descending
+    recursive subroutine svdvals_real(a, s, status, max_sweeps)
+        !! Compute singular values without constructing singular vectors.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(s,1)
+        !! @require k >= 0
+        !! Valid m,n>=1; k=min(m,n); all k singular values are returned.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); finite m-by-n real matrix, m,n >= 1
+        real(dp), intent(out) :: s(:) !! shape (k); min(m,n) singular values, descending
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! Jacobi sweep limit, default 120
         integer :: m, n, k, limit
@@ -230,9 +261,18 @@ contains
         end if
     end subroutine svdvals_real
 
-    subroutine svdvals_complex(a, s, status, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! finite m-by-n complex matrix, m,n >= 1
-        real(dp), intent(out) :: s(:) !! min(m,n) singular values, descending
+    recursive subroutine svdvals_complex(a, s, status, max_sweeps)
+        !! Compute singular values without constructing singular vectors.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(s,1)
+        !! @require k >= 0
+        !! Valid m,n>=1; k=min(m,n); all k singular values are returned.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite m-by-n complex matrix, m,n >= 1
+        real(dp), intent(out) :: s(:) !! shape (k); min(m,n) singular values, descending
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! Jacobi sweep limit, default 120
         integer :: m, n, k, limit
@@ -258,9 +298,10 @@ contains
     ! Singular-value-only Jacobi sweeps. Unlike tall_svd, these routines
     ! neither accumulate right rotations nor construct left singular vectors.
     ! The real path also avoids promoting a real matrix to complex arithmetic.
-    subroutine tall_svdvals_real(a, s, status, limit)
-        real(dp), intent(in) :: a(:, :) !! tall real matrix, rows >= columns
-        real(dp), intent(out) :: s(:) !! singular values in descending order
+    recursive subroutine tall_svdvals_real(a, s, status, limit)
+        !! m=size(a,1)>=n=size(a,2)>=1; all n singular values are returned.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); tall real matrix, rows >= columns
+        real(dp), intent(out) :: s(:) !! shape (n); singular values in descending order
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in) :: limit !! maximum sweeps, >= 1
         real(dp), allocatable :: w(:, :), column(:)
@@ -325,9 +366,10 @@ contains
         status = linalg_status_success
     end subroutine tall_svdvals_real
 
-    subroutine tall_svdvals_complex(a, s, status, limit)
-        complex(dp), intent(in) :: a(:, :) !! tall complex matrix, rows >= columns
-        real(dp), intent(out) :: s(:) !! singular values in descending order
+    recursive subroutine tall_svdvals_complex(a, s, status, limit)
+        !! m=size(a,1)>=n=size(a,2)>=1; all n singular values are returned.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); tall complex matrix, rows >= columns
+        real(dp), intent(out) :: s(:) !! shape (n); singular values in descending order
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in) :: limit !! maximum sweeps, >= 1
         complex(dp), allocatable :: w(:, :), column(:)
@@ -392,7 +434,7 @@ contains
         status = linalg_status_success
     end subroutine tall_svdvals_complex
 
-    subroutine sort_singular_values(s)
+    recursive subroutine sort_singular_values(s)
         real(dp), intent(inout) :: s(:) !! singular values, sorted in place
         real(dp) :: swap_sigma
         integer :: j, best
@@ -406,8 +448,15 @@ contains
         end do
     end subroutine sort_singular_values
 
-    subroutine cond2_real(a, condition, status, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! finite rectangular matrix, m,n >= 1
+    recursive subroutine cond2_real(a, condition, status, max_sweeps)
+        !! Compute the spectral condition number from singular values.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Valid m,n>=1. The condition uses all min(m,n) singular values.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); finite rectangular matrix, m,n >= 1
         real(dp), intent(out) :: condition !! 2-norm spectral condition number, +Inf if singular
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! Jacobi sweep limit, default 120
@@ -425,8 +474,15 @@ contains
         call singular_values_condition(s,condition)
     end subroutine cond2_real
 
-    subroutine cond2_complex(a, condition, status, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! finite rectangular matrix, m,n >= 1
+    recursive subroutine cond2_complex(a, condition, status, max_sweeps)
+        !! Compute the spectral condition number from singular values.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Valid m,n>=1. The condition uses all min(m,n) singular values.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite rectangular matrix, m,n >= 1
         real(dp), intent(out) :: condition !! 2-norm spectral condition number, +Inf if singular
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! Jacobi sweep limit, default 120
@@ -444,8 +500,9 @@ contains
         call singular_values_condition(s,condition)
     end subroutine cond2_complex
 
-    subroutine singular_values_condition(s, condition)
-        real(dp), intent(in) :: s(:) !! descending nonnegative singular values, nonempty
+    recursive subroutine singular_values_condition(s, condition)
+        !! k=size(s)>=1; descending nonnegative singular values are required.
+        real(dp), intent(in) :: s(:) !! shape (k); descending nonnegative singular values, nonempty
         real(dp), intent(out) :: condition !! finite condition or positive IEEE infinity
 
         if (s(size(s)) == 0.0_dp) then
@@ -457,8 +514,15 @@ contains
         end if
     end subroutine singular_values_condition
 
-    subroutine matrix_rank_real(a, rank, status, tol, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! finite rectangular matrix, m,n >= 1
+    recursive subroutine matrix_rank_real(a, rank, status, tol, max_sweeps)
+        !! Estimate numerical matrix rank using the native cutoff.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Valid m,n>=1; omitted tol uses the native size/epsilon/largest-value cutoff.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); finite rectangular matrix, m,n >= 1
         integer, intent(out) :: rank !! numerical rank, 0 to min(m,n)
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: tol !! absolute singular-value threshold, >= 0
@@ -483,8 +547,15 @@ contains
         rank = count(s > cutoff)
     end subroutine matrix_rank_real
 
-    subroutine matrix_rank_complex(a, rank, status, tol, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! finite rectangular matrix, m,n >= 1
+    recursive subroutine matrix_rank_complex(a, rank, status, tol, max_sweeps)
+        !! Estimate numerical matrix rank using the native cutoff.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Valid m,n>=1; omitted tol uses the native size/epsilon/largest-value cutoff.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite rectangular matrix, m,n >= 1
         integer, intent(out) :: rank !! numerical rank, 0 to min(m,n)
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: tol !! absolute singular-value threshold, >= 0
@@ -509,11 +580,20 @@ contains
         rank = count(s > cutoff)
     end subroutine matrix_rank_complex
 
-    subroutine diagsvd(s, m, n, d, status)
-        real(dp), intent(in) :: s(:) !! min(m,n) values to place on the diagonal
+    recursive subroutine diagsvd(s, m, n, d, status)
+        !! Construct a rectangular matrix with the supplied diagonal values.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension k = size(s,1)
+        !! @require k >= 0
+        !! @dimension r = size(d,1)
+        !! @require r >= 0
+        !! @dimension c = size(d,2)
+        !! @require c >= 0
+        !! Valid m,n>=0; k=min(m,n), r=m and c=n. Empty extents are permitted.
+        real(dp), intent(in) :: s(:) !! shape (k); min(m,n) values to place on the diagonal
         integer, intent(in) :: m !! output row count, >= 0
         integer, intent(in) :: n !! output column count, >= 0
-        real(dp), intent(out) :: d(:, :) !! m-by-n rectangular diagonal matrix
+        real(dp), intent(out) :: d(:, :) !! shape (r,c); m-by-n rectangular diagonal matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         integer :: i
 
@@ -531,7 +611,7 @@ contains
     end subroutine diagsvd
 
     recursive subroutine tall_svd(a, u, s, v, status, limit)
-        !! m=size(a,1)>=n=size(a,2)>=1.
+        !! m=size(a,1)>=n=size(a,2)>=1; U has n columns and V is square.
         complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite input matrix with m >= n
         complex(dp), intent(out) :: u(:, :) !! shape (m,n); m-by-n orthonormal columns
         real(dp), intent(out) :: s(:) !! shape (n); descending singular values
@@ -656,10 +736,19 @@ contains
         status = linalg_status_success
     end subroutine tall_svd
 
-    subroutine svd_lstsq_real(a, b, x, status, rank, rcond)
-        real(dp), intent(in) :: a(:, :) !! m-by-n coefficient matrix, m,n >= 1
-        real(dp), intent(in) :: b(:, :) !! m-by-nrhs right-hand sides
-        real(dp), intent(out) :: x(:, :) !! n-by-nrhs minimum-norm solutions
+    recursive subroutine svd_lstsq_real(a, b, x, status, rank, rcond)
+        !! Solve least-squares systems with an SVD minimum-norm solution.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid m,n>=1; h=size(b,2)>=0, including zero right-hand sides.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n coefficient matrix, m,n >= 1
+        real(dp), intent(in) :: b(:, :) !! shape (m,h); m-by-nrhs right-hand sides
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); n-by-nrhs minimum-norm solutions
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(out), optional :: rank !! estimated numerical rank from singular values
         real(dp), intent(in), optional :: rcond !! nonnegative relative cutoff; default max(m,n)*epsilon
@@ -701,10 +790,19 @@ contains
         end if
     end subroutine svd_lstsq_real
 
-    subroutine svd_lstsq_complex(a, b, x, status, rank, rcond)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n coefficient matrix, m,n >= 1
-        complex(dp), intent(in) :: b(:, :) !! m-by-nrhs right-hand sides
-        complex(dp), intent(out) :: x(:, :) !! n-by-nrhs minimum-norm solutions
+    recursive subroutine svd_lstsq_complex(a, b, x, status, rank, rcond)
+        !! Solve least-squares systems with an SVD minimum-norm solution.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid m,n>=1; h=size(b,2)>=0, including zero right-hand sides.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n coefficient matrix, m,n >= 1
+        complex(dp), intent(in) :: b(:, :) !! shape (m,h); m-by-nrhs right-hand sides
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); n-by-nrhs minimum-norm solutions
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(out), optional :: rank !! estimated numerical rank from singular values
         real(dp), intent(in), optional :: rcond !! nonnegative relative cutoff; default max(m,n)*epsilon
@@ -748,7 +846,13 @@ contains
     end subroutine svd_lstsq_complex
 
     recursive subroutine pinv_real(a, ap, status, rank, rcond)
-        !! m=size(a,1)>=1; n=size(a,2)>=1.
+        !! Compute a Moore-Penrose pseudoinverse and optional numerical rank.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Valid m,n>=1; the inverse has transposed shape. Optional rank is a scalar.
         real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n finite input matrix, m,n >= 1
         real(dp), intent(out) :: ap(:, :) !! shape (n,m); n-by-m Moore-Penrose pseudoinverse
         integer, intent(out) :: status !! linalg_status_* result
@@ -789,7 +893,13 @@ contains
     end subroutine pinv_real
 
     recursive subroutine pinv_complex(a, ap, status, rank, rcond)
-        !! m=size(a,1)>=1; n=size(a,2)>=1.
+        !! Compute a Moore-Penrose pseudoinverse and optional numerical rank.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Valid m,n>=1; the inverse has transposed shape. Optional rank is a scalar.
         complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n finite input matrix, m,n >= 1
         complex(dp), intent(out) :: ap(:, :) !! shape (n,m); n-by-m Moore-Penrose pseudoinverse
         integer, intent(out) :: status !! linalg_status_* result

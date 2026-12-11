@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4074 |
+| exports | 4086 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2776 |
+| array_adapters | 2784 |
 | elementwise | 1192 |
-| python | 3981 |
+| python | 3993 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2844,6 +2844,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg | psd_decompose |  |  | scifort_psd_decompose_f64 |  | linalg.psd_decompose |
 | scifort_linalg | solve_lower |  |  | scifort_solve_lower_f64 |  | linalg.solve_lower |
 | scifort_linalg | symmetric_eigen_jacobi |  |  | scifort_symmetric_eigen_jacobi_f64 |  | linalg.symmetric_eigen_jacobi |
+| scifort_linalg_qr | lstsq |  |  | scifort_complex_lstsq_matrix_f64 |  | qr_complex_matrix.lstsq |
+| scifort_linalg_qr | qr |  |  |  |  | qr_complex.qr |
+| scifort_linalg_qr | qr_factor |  |  |  |  | qr_complex.qr_factor |
+| scifort_linalg_qr | qr_solve |  |  | scifort_complex_qr_solve_matrix_f64 |  | qr_complex_matrix.qr_solve |
+| scifort_linalg_qr | qr_unpack |  |  |  |  | qr_complex.qr_unpack |
+| scifort_linalg_svd | cond2 |  |  | scifort_complex_cond2_f64 |  | svd_complex.cond2 |
+| scifort_linalg_svd | diagsvd |  |  |  |  | svd_real.diagsvd |
+| scifort_linalg_svd | matrix_rank |  |  | scifort_complex_matrix_rank_f64 |  | svd_complex.matrix_rank |
+| scifort_linalg_svd | pinv |  |  | scifort_complex_pinv_f64 |  | svd_complex.pinv |
+| scifort_linalg_svd | svd |  |  | scifort_complex_svd_f64 |  | svd_complex.svd |
+| scifort_linalg_svd | svd_lstsq |  |  | scifort_complex_svd_lstsq_f64 |  | svd_complex.svd_lstsq |
+| scifort_linalg_svd | svdvals |  |  | scifort_complex_svdvals_f64 |  | svd_complex.svdvals |
 | scifort_loggamma_probability_bridge | loggamma_cdf | scifort_loggamma_cdf_f64 | scifort_loggamma_cdf_vec_f64 |  | scifort_loggamma_cdf_elementwise_f64 | loggamma.cdf |
 | scifort_loggamma_probability_bridge | loggamma_isf | scifort_loggamma_isf_f64 | scifort_loggamma_isf_vec_f64 |  | scifort_loggamma_isf_elementwise_f64 | loggamma.isf |
 | scifort_loggamma_probability_bridge | loggamma_logcdf | scifort_loggamma_logcdf_f64 | scifort_loggamma_logcdf_vec_f64 |  | scifort_loggamma_logcdf_elementwise_f64 | loggamma.logcdf |

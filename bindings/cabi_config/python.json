@@ -22579,6 +22579,154 @@
           "n": 0
         }
       }
+    },
+    "svd_real": {
+      "manifests": [
+        "bindings/cabi_config/svd_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "svd": {
+          "full_matrices": false
+        },
+        "pinv": {
+          "want_rank": 1
+        },
+        "svd_lstsq": {
+          "want_rank": 1
+        }
+      },
+      "output_dimensions": {
+        "svd": {
+          "k": 0,
+          "nu": 0,
+          "nv": 0
+        },
+        "svdvals": {
+          "k": 0
+        }
+      }
+    },
+    "qr_real": {
+      "manifests": [
+        "bindings/cabi_config/qr_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "qr": {
+          "want_pivots": 0
+        },
+        "qr_factor": {
+          "want_pivots": 0
+        },
+        "qr_solve": {
+          "want_rank": 1
+        },
+        "lstsq": {
+          "want_rank": 1,
+          "method": "auto"
+        }
+      },
+      "output_dimensions": {
+        "qr": {
+          "qcols": 0
+        },
+        "qr_factor": {
+          "k": 0
+        },
+        "qr_unpack": {
+          "qcols": 0
+        }
+      }
+    },
+    "qr_real_matrix": {
+      "manifests": [
+        "bindings/cabi_config/qr_real_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "qr_solve": {
+          "want_rank": 1
+        },
+        "lstsq": {
+          "want_rank": 1,
+          "method": "auto"
+        }
+      }
+    },
+    "svd_complex": {
+      "manifests": [
+        "bindings/cabi_config/svd_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "svd": {
+          "full_matrices": false
+        },
+        "pinv": {
+          "want_rank": 1
+        },
+        "svd_lstsq": {
+          "want_rank": 1
+        }
+      },
+      "output_dimensions": {
+        "svd": {
+          "k": 0,
+          "nu": 0,
+          "nv": 0
+        },
+        "svdvals": {
+          "k": 0
+        }
+      }
+    },
+    "qr_complex": {
+      "manifests": [
+        "bindings/cabi_config/qr_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "qr": {
+          "want_pivots": 0
+        },
+        "qr_factor": {
+          "want_pivots": 0
+        },
+        "qr_solve": {
+          "want_rank": 1
+        },
+        "lstsq": {
+          "want_rank": 1,
+          "method": "auto"
+        }
+      },
+      "output_dimensions": {
+        "qr": {
+          "qcols": 0
+        },
+        "qr_factor": {
+          "k": 0
+        },
+        "qr_unpack": {
+          "qcols": 0
+        }
+      }
+    },
+    "qr_complex_matrix": {
+      "manifests": [
+        "bindings/cabi_config/qr_complex_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "qr_solve": {
+          "want_rank": 1
+        },
+        "lstsq": {
+          "want_rank": 1,
+          "method": "auto"
+        }
+      }
     }
   },
   "reduction_facades": {

@@ -646,6 +646,18 @@ class ArrayGroup:
         callback_frame = CallbackFrame(self._library) if spec.get('callbacks') else None
         for arg in spec['inputs']:
             info, value = spec['metadata'][arg], inputs[arg]
+            if arg in spec.get('optional_scalars',{}):
+                values[spec['optional_scalars'][arg]]=int(value is not None)
+                if value is None:
+                    values[arg]=0
+                    continue
+            if arg in spec.get('character_inputs',{}):
+                choices=spec['character_inputs'][arg]
+                if isinstance(value,str):
+                    if value not in choices:raise ValueError(f'{arg} must name a reviewed character choice')
+                    value=choices[value]
+                elif isinstance(value,(bool,np.bool_)) or not isinstance(value,(int,np.integer)) or value not in choices.values():
+                    raise ValueError(f'{arg} must be a reviewed character choice or integer enum')
             if info['category'] == 'callback':
                 rule = spec['callbacks'][arg]
                 length = spec['state_codecs'][rule['state_codec']]['length'] if rule['signature'] == 'state_to_real_vector' else None
@@ -695,6 +707,11 @@ class ArrayGroup:
             originals[arg] = array
             if not info['rank']:
                 values[arg] = int(array) if info['category'] == 'integer' else float(array)
+        optional_selected={}
+        for arg,flag in spec.get('optional_outputs',{}).items():
+            if values[flag] not in (0,1):
+                raise ValueError(f'{flag} must be 0 or 1')
+            optional_selected[arg]=values[flag]==1
         dimensions = {}
         for dim in spec['dimensions']:
             if dim in spec.get('dimension_inputs', {}):
@@ -850,12 +867,14 @@ class ArrayGroup:
             for arg, array in staged_states.items():
                 np.copyto(originals[arg], array)
             for arg, array in outputs.items():
-                if array.size:
+                if array.size and (arg not in optional_selected or optional_selected[arg] and status.value==0):
                     np.copyto(array, buffers[arg])
         for arg, scalar in scalars.items():
             outputs[arg] = (OwnedHandle(self._library, scalar, spec['opaque_handles'][arg])
                             if spec['metadata'][arg]['category'] == 'handle' and scalar.value
                             else scalar.value)
+        for arg,selected in optional_selected.items():
+            if not selected or status.value:outputs[arg]=None
         if 'result_argument' in spec:
             if status.value:
                 raise RuntimeError(f'C ABI returned unexpected status {status.value}')

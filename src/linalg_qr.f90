@@ -44,12 +44,12 @@ module scifort_linalg_qr
     end interface lstsq
 
 contains
-    pure logical function finite_real(x) result(valid)
+    recursive pure logical function finite_real(x) result(valid)
         real(dp), intent(in) :: x(:, :) !! values to inspect for NaNs and infinities
         valid = all(ieee_is_finite(x))
     end function finite_real
 
-    pure real(dp) function safe_norm_real(v) result(norm)
+    recursive pure real(dp) function safe_norm_real(v) result(norm)
         real(dp), intent(in) :: v(:) !! input vector, any finite values
         real(dp) :: scale
         scale = 0.0_dp
@@ -58,12 +58,21 @@ contains
         if (scale > 0.0_dp) norm = scale * sqrt(sum((abs(v)/scale)**2))
     end function safe_norm_real
 
-    subroutine qr_factor_real(a, af, tau, status, pivots)
-        real(dp), intent(in) :: a(:, :) !! m-by-n matrix, both dimensions positive
-        real(dp), intent(out) :: af(:, :) !! compact QR, same shape as a; zero on failure
-        real(dp), intent(out) :: tau(:) !! min(m,n) Householder coefficients
+    recursive subroutine qr_factor_real(a, af, tau, status, pivots)
+        !! Compute compact Householder QR and an optional column permutation.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! Valid m,n>=1; k=min(m,n). Optional pivots enables column pivoting.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix, both dimensions positive
+        real(dp), intent(out) :: af(:, :) !! shape (m,n); compact QR, same shape as a; zero on failure
+        real(dp), intent(out) :: tau(:) !! shape (k); min(m,n) Householder coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
-        integer, intent(out), optional :: pivots(:) !! final one-based column order; enables pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based column order; valid permutation of 1..n when required
         real(dp) :: alpha, beta, step
         real(dp), allocatable :: column(:)
         real(dp) :: length, trail, best, candidate
@@ -134,11 +143,22 @@ contains
         status = linalg_status_success
     end subroutine qr_factor_real
 
-    subroutine qr_unpack_real(af, tau, q, r, status)
-        real(dp), intent(in) :: af(:, :) !! compact QR from qr_factor
-        real(dp), intent(in) :: tau(:) !! corresponding Householder coefficients
-        real(dp), intent(out) :: q(:, :) !! m-by-min(m,n) or m-by-m orthogonal/unitary Q
-        real(dp), intent(out) :: r(:, :) !! upper trapezoidal R, same row count as q columns
+    recursive subroutine qr_unpack_real(af, tau, q, r, status)
+        !! Expand compact Householder QR factors into Q and R.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(af,1)
+        !! @require m >= 0
+        !! @dimension n = size(af,2)
+        !! @require n >= 0
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension qcols = size(q,2)
+        !! @require qcols >= 0
+        !! Valid m,n>=1; k=min(m,n); qcols is m or k.
+        real(dp), intent(in) :: af(:, :) !! shape (m,n); compact QR from qr_factor
+        real(dp), intent(in) :: tau(:) !! shape (k); corresponding Householder coefficients
+        real(dp), intent(out) :: q(:, :) !! shape (m,qcols); m-by-min(m,n) or m-by-m orthogonal/unitary Q
+        real(dp), intent(out) :: r(:, :) !! shape (qcols,n); upper trapezoidal R, same row count as q columns
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp) :: step
         integer :: m, n, kmax, qcols, k, j, i
@@ -180,12 +200,22 @@ contains
         status = linalg_status_success
     end subroutine qr_unpack_real
 
-    subroutine qr_real(a, q, r, status, pivots)
-        real(dp), intent(in) :: a(:, :) !! m-by-n input matrix
-        real(dp), intent(out) :: q(:, :) !! reduced or complete Q, size m-by-k or m-by-m
-        real(dp), intent(out) :: r(:, :) !! corresponding k-by-n or m-by-n R
+    recursive subroutine qr_real(a, q, r, status, pivots)
+        !! Compute full or economy QR with optional column pivoting.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension qcols = size(q,2)
+        !! @require qcols >= 0
+        !! Valid m,n>=1; qcols is m for full Q or min(m,n) for economy Q.
+        !! Optional pivots has n entries when present and enables column pivoting.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n input matrix
+        real(dp), intent(out) :: q(:, :) !! shape (m,qcols); reduced or complete Q, size m-by-k or m-by-m
+        real(dp), intent(out) :: r(:, :) !! shape (qcols,n); corresponding k-by-n or m-by-n R
         integer, intent(out) :: status !! success, invalid_shape, or no_convergence
-        integer, intent(out), optional :: pivots(:) !! final one-based column order; pivoted QR
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based column order; valid permutation of 1..n when required
         real(dp), allocatable :: af(:, :), tau(:)
         integer :: m, n, kmax
 
@@ -204,12 +234,12 @@ contains
         if (status /= linalg_status_success) return
         call qr_unpack_real(af,tau,q,r,status)
     end subroutine qr_real
-    pure logical function finite_complex(x) result(valid)
+    recursive pure logical function finite_complex(x) result(valid)
         complex(dp), intent(in) :: x(:, :) !! values to inspect for NaNs and infinities
         valid = all(ieee_is_finite(real(x,dp))) .and. all(ieee_is_finite(aimag(x)))
     end function finite_complex
 
-    pure real(dp) function safe_norm_complex(v) result(norm)
+    recursive pure real(dp) function safe_norm_complex(v) result(norm)
         complex(dp), intent(in) :: v(:) !! input vector, any finite values
         real(dp) :: scale
         scale = 0.0_dp
@@ -218,12 +248,21 @@ contains
         if (scale > 0.0_dp) norm = scale * sqrt(sum((abs(v)/scale)**2))
     end function safe_norm_complex
 
-    subroutine qr_factor_complex(a, af, tau, status, pivots)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n matrix, both dimensions positive
-        complex(dp), intent(out) :: af(:, :) !! compact QR, same shape as a; zero on failure
-        complex(dp), intent(out) :: tau(:) !! min(m,n) Householder coefficients
+    recursive subroutine qr_factor_complex(a, af, tau, status, pivots)
+        !! Compute compact Householder QR and an optional column permutation.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! Valid m,n>=1; k=min(m,n). Optional pivots enables column pivoting.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix, both dimensions positive
+        complex(dp), intent(out) :: af(:, :) !! shape (m,n); compact QR, same shape as a; zero on failure
+        complex(dp), intent(out) :: tau(:) !! shape (k); min(m,n) Householder coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
-        integer, intent(out), optional :: pivots(:) !! final one-based column order; enables pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based column order; valid permutation of 1..n when required
         complex(dp) :: alpha, beta, step
         complex(dp), allocatable :: column(:)
         real(dp) :: length, trail, best, candidate
@@ -295,11 +334,22 @@ contains
         status = linalg_status_success
     end subroutine qr_factor_complex
 
-    subroutine qr_unpack_complex(af, tau, q, r, status)
-        complex(dp), intent(in) :: af(:, :) !! compact QR from qr_factor
-        complex(dp), intent(in) :: tau(:) !! corresponding Householder coefficients
-        complex(dp), intent(out) :: q(:, :) !! m-by-min(m,n) or m-by-m orthogonal/unitary Q
-        complex(dp), intent(out) :: r(:, :) !! upper trapezoidal R, same row count as q columns
+    recursive subroutine qr_unpack_complex(af, tau, q, r, status)
+        !! Expand compact Householder QR factors into Q and R.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(af,1)
+        !! @require m >= 0
+        !! @dimension n = size(af,2)
+        !! @require n >= 0
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension qcols = size(q,2)
+        !! @require qcols >= 0
+        !! Valid m,n>=1; k=min(m,n); qcols is m or k.
+        complex(dp), intent(in) :: af(:, :) !! shape (m,n); compact QR from qr_factor
+        complex(dp), intent(in) :: tau(:) !! shape (k); corresponding Householder coefficients
+        complex(dp), intent(out) :: q(:, :) !! shape (m,qcols); m-by-min(m,n) or m-by-m orthogonal/unitary Q
+        complex(dp), intent(out) :: r(:, :) !! shape (qcols,n); upper trapezoidal R, same row count as q columns
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp) :: step
         integer :: m, n, kmax, qcols, k, j, i
@@ -342,12 +392,22 @@ contains
         status = linalg_status_success
     end subroutine qr_unpack_complex
 
-    subroutine qr_complex(a, q, r, status, pivots)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n input matrix
-        complex(dp), intent(out) :: q(:, :) !! reduced or complete Q, size m-by-k or m-by-m
-        complex(dp), intent(out) :: r(:, :) !! corresponding k-by-n or m-by-n R
+    recursive subroutine qr_complex(a, q, r, status, pivots)
+        !! Compute full or economy QR with optional column pivoting.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension qcols = size(q,2)
+        !! @require qcols >= 0
+        !! Valid m,n>=1; qcols is m for full Q or min(m,n) for economy Q.
+        !! Optional pivots has n entries when present and enables column pivoting.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n input matrix
+        complex(dp), intent(out) :: q(:, :) !! shape (m,qcols); reduced or complete Q, size m-by-k or m-by-m
+        complex(dp), intent(out) :: r(:, :) !! shape (qcols,n); corresponding k-by-n or m-by-n R
         integer, intent(out) :: status !! success, invalid_shape, or no_convergence
-        integer, intent(out), optional :: pivots(:) !! final one-based column order; pivoted QR
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based column order; valid permutation of 1..n when required
         complex(dp), allocatable :: af(:, :), tau(:)
         integer :: m, n, kmax
 
@@ -366,10 +426,17 @@ contains
         if (status /= linalg_status_success) return
         call qr_unpack_complex(af,tau,q,r,status)
     end subroutine qr_complex
-    subroutine lstsq_real_vector(a, b, x, status, rank, rcond, method)
-        real(dp), intent(in) :: a(:, :) !! m-by-n coefficient matrix
-        real(dp), intent(in) :: b(:) !! m-element right-hand side
-        real(dp), intent(out) :: x(:) !! n-element least-squares/minimum-norm solution
+    recursive subroutine lstsq_real_vector(a, b, x, status, rank, rcond, method)
+        !! Solve least-squares or minimum-norm systems using the native method selector.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Valid m,n>=1; method selects auto, QR or SVD using the native implementation.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n coefficient matrix
+        real(dp), intent(in) :: b(:) !! shape (m); m-element right-hand side
+        real(dp), intent(out) :: x(:) !! shape (n); n-element least-squares/minimum-norm solution
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! estimated rank (0 on invalid input)
         real(dp), intent(in), optional :: rcond !! relative threshold; default max(m,n)*epsilon
@@ -389,10 +456,20 @@ contains
         if (status == linalg_status_success) x = solution(:,1)
     end subroutine lstsq_real_vector
 
-    subroutine lstsq_real_matrix(a, b, x, status, rank, rcond, method)
-        real(dp), intent(in) :: a(:, :) !! m-by-n coefficient matrix
-        real(dp), intent(in) :: b(:, :) !! right-hand sides (m,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions (n,nrhs), zero on failure
+    recursive subroutine lstsq_real_matrix(a, b, x, status, rank, rcond, method)
+        !! Solve least-squares or minimum-norm systems using the native method selector.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid m,n>=1; h>=0, including empty RHS columns.
+        !! method selects auto, QR or SVD using the native implementation.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n coefficient matrix
+        real(dp), intent(in) :: b(:, :) !! shape (m,h); right-hand sides (m,nrhs)
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solutions (n,nrhs), zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! estimated QR or SVD rank
         real(dp), intent(in), optional :: rcond !! relative threshold; default max(m,n)*epsilon
@@ -509,10 +586,17 @@ contains
         status = linalg_status_success
     end subroutine lstsq_real_matrix
 
-    subroutine lstsq_complex_vector(a, b, x, status, rank, rcond, method)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n coefficient matrix
-        complex(dp), intent(in) :: b(:) !! m-element right-hand side
-        complex(dp), intent(out) :: x(:) !! n-element least-squares/minimum-norm solution
+    recursive subroutine lstsq_complex_vector(a, b, x, status, rank, rcond, method)
+        !! Solve least-squares or minimum-norm systems using the native method selector.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Valid m,n>=1; method selects auto, QR or SVD using the native implementation.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n coefficient matrix
+        complex(dp), intent(in) :: b(:) !! shape (m); m-element right-hand side
+        complex(dp), intent(out) :: x(:) !! shape (n); n-element least-squares/minimum-norm solution
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! estimated rank (0 on invalid input)
         real(dp), intent(in), optional :: rcond !! relative threshold; default max(m,n)*epsilon
@@ -532,10 +616,20 @@ contains
         if (status == linalg_status_success) x = solution(:,1)
     end subroutine lstsq_complex_vector
 
-    subroutine lstsq_complex_matrix(a, b, x, status, rank, rcond, method)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n coefficient matrix
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides (m,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solutions (n,nrhs), zero on failure
+    recursive subroutine lstsq_complex_matrix(a, b, x, status, rank, rcond, method)
+        !! Solve least-squares or minimum-norm systems using the native method selector.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid m,n>=1; h>=0, including empty RHS columns.
+        !! method selects auto, QR or SVD using the native implementation.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n coefficient matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (m,h); right-hand sides (m,nrhs)
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solutions (n,nrhs), zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! estimated QR or SVD rank
         real(dp), intent(in), optional :: rcond !! relative threshold; default max(m,n)*epsilon
@@ -652,12 +746,23 @@ contains
         status = linalg_status_success
     end subroutine lstsq_complex_matrix
 
-    subroutine qr_solve_real_vector(af, tau, pivots, b, x, status, rank, rcond)
-        real(dp), intent(in) :: af(:, :) !! compact pivoted QR from qr_factor, m >= n
-        real(dp), intent(in) :: tau(:) !! corresponding length-n Householder coefficients
-        integer, intent(in) :: pivots(:) !! final one-based column permutation, length n
-        real(dp), intent(in) :: b(:) !! m-element right-hand side
-        real(dp), intent(out) :: x(:) !! n-element least-squares solution; zero on failure
+    recursive subroutine qr_solve_real_vector(af, tau, pivots, b, x, status, rank, rcond)
+        !! Solve tall or square systems from compact pivoted QR factors.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(af,1)
+        !! @require m >= 0
+        !! @dimension n = size(af,2)
+        !! @require n >= 0
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension p = size(pivots,1)
+        !! @require p >= 0
+        !! Valid m>=n>=1; k=p=n; pivots is a permutation of 1..n.
+        real(dp), intent(in) :: af(:, :) !! shape (m,n); compact pivoted QR from qr_factor, m >= n
+        real(dp), intent(in) :: tau(:) !! shape (k); corresponding length-n Householder coefficients
+        integer, intent(in) :: pivots(:) !! shape (p); one-based column order; valid permutation of 1..n when required
+        real(dp), intent(in) :: b(:) !! shape (m); m-element right-hand side
+        real(dp), intent(out) :: x(:) !! shape (n); n-element least-squares solution; zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! estimated numerical rank
         real(dp), intent(in), optional :: rcond !! relative diagonal threshold; default m*epsilon
@@ -676,12 +781,26 @@ contains
         if (status == linalg_status_success) x = solution(:,1)
     end subroutine qr_solve_real_vector
 
-    subroutine qr_solve_real_matrix(af, tau, pivots, b, x, status, rank, rcond)
-        real(dp), intent(in) :: af(:, :) !! compact pivoted QR from qr_factor, m >= n
-        real(dp), intent(in) :: tau(:) !! corresponding length-n Householder coefficients
-        integer, intent(in) :: pivots(:) !! final one-based column permutation, length n
-        real(dp), intent(in) :: b(:, :) !! right-hand sides, (m,nrhs)
-        real(dp), intent(out) :: x(:, :) !! least-squares solutions, (n,nrhs)
+    recursive subroutine qr_solve_real_matrix(af, tau, pivots, b, x, status, rank, rcond)
+        !! Solve tall or square systems from compact pivoted QR factors.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(af,1)
+        !! @require m >= 0
+        !! @dimension n = size(af,2)
+        !! @require n >= 0
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension p = size(pivots,1)
+        !! @require p >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid m>=n>=1; k=p=n; h>=0, including empty RHS columns.
+        !! pivots is a permutation of 1..n.
+        real(dp), intent(in) :: af(:, :) !! shape (m,n); compact pivoted QR from qr_factor, m >= n
+        real(dp), intent(in) :: tau(:) !! shape (k); corresponding length-n Householder coefficients
+        integer, intent(in) :: pivots(:) !! shape (p); one-based column order; valid permutation of 1..n when required
+        real(dp), intent(in) :: b(:, :) !! shape (m,h); right-hand sides, (m,nrhs)
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); least-squares solutions, (n,nrhs)
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! estimated numerical rank
         real(dp), intent(in), optional :: rcond !! relative diagonal threshold; default m*epsilon
@@ -753,12 +872,23 @@ contains
         status = linalg_status_success
     end subroutine qr_solve_real_matrix
 
-    subroutine qr_solve_complex_vector(af, tau, pivots, b, x, status, rank, rcond)
-        complex(dp), intent(in) :: af(:, :) !! compact pivoted QR from qr_factor, m >= n
-        complex(dp), intent(in) :: tau(:) !! corresponding length-n Householder coefficients
-        integer, intent(in) :: pivots(:) !! final one-based column permutation, length n
-        complex(dp), intent(in) :: b(:) !! m-element right-hand side
-        complex(dp), intent(out) :: x(:) !! n-element least-squares solution; zero on failure
+    recursive subroutine qr_solve_complex_vector(af, tau, pivots, b, x, status, rank, rcond)
+        !! Solve tall or square systems from compact pivoted QR factors.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(af,1)
+        !! @require m >= 0
+        !! @dimension n = size(af,2)
+        !! @require n >= 0
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension p = size(pivots,1)
+        !! @require p >= 0
+        !! Valid m>=n>=1; k=p=n; pivots is a permutation of 1..n.
+        complex(dp), intent(in) :: af(:, :) !! shape (m,n); compact pivoted QR from qr_factor, m >= n
+        complex(dp), intent(in) :: tau(:) !! shape (k); corresponding length-n Householder coefficients
+        integer, intent(in) :: pivots(:) !! shape (p); one-based column order; valid permutation of 1..n when required
+        complex(dp), intent(in) :: b(:) !! shape (m); m-element right-hand side
+        complex(dp), intent(out) :: x(:) !! shape (n); n-element least-squares solution; zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! estimated numerical rank
         real(dp), intent(in), optional :: rcond !! relative diagonal threshold; default m*epsilon
@@ -777,12 +907,26 @@ contains
         if (status == linalg_status_success) x = solution(:,1)
     end subroutine qr_solve_complex_vector
 
-    subroutine qr_solve_complex_matrix(af, tau, pivots, b, x, status, rank, rcond)
-        complex(dp), intent(in) :: af(:, :) !! compact pivoted QR from qr_factor, m >= n
-        complex(dp), intent(in) :: tau(:) !! corresponding length-n Householder coefficients
-        integer, intent(in) :: pivots(:) !! final one-based column permutation, length n
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides, (m,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! least-squares solutions, (n,nrhs)
+    recursive subroutine qr_solve_complex_matrix(af, tau, pivots, b, x, status, rank, rcond)
+        !! Solve tall or square systems from compact pivoted QR factors.
+        !! Candidate buffer dimensions are nonnegative; native status checks enforce validity.
+        !! @dimension m = size(af,1)
+        !! @require m >= 0
+        !! @dimension n = size(af,2)
+        !! @require n >= 0
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension p = size(pivots,1)
+        !! @require p >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid m>=n>=1; k=p=n; h>=0, including empty RHS columns.
+        !! pivots is a permutation of 1..n.
+        complex(dp), intent(in) :: af(:, :) !! shape (m,n); compact pivoted QR from qr_factor, m >= n
+        complex(dp), intent(in) :: tau(:) !! shape (k); corresponding length-n Householder coefficients
+        integer, intent(in) :: pivots(:) !! shape (p); one-based column order; valid permutation of 1..n when required
+        complex(dp), intent(in) :: b(:, :) !! shape (m,h); right-hand sides, (m,nrhs)
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); least-squares solutions, (n,nrhs)
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! estimated numerical rank
         real(dp), intent(in), optional :: rcond !! relative diagonal threshold; default m*epsilon
