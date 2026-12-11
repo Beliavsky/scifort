@@ -138,7 +138,8 @@ expanded declarations. Final changes to native source after those tests are
 documentation only. The full generator suite passed all 228 tests; the focused
 compiled library contains 20 dependency-ordered sources. Review also preserved
 271 existing individual C headers and 4,334 existing generated Python method
-signatures. The earlier full Fortran checkpoint predates these adapters;
+signatures. A final read-only pipeline check confirmed all 1,359 generated
+artifacts were current on the main branch. The earlier full Fortran checkpoint predates these adapters;
 a full final-state run is still required before merge or release.
 
 Run focused tests from CMD:
