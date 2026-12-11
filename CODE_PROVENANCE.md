@@ -1,3 +1,13 @@
+## Generator logical array transport
+
+The logical-array output support, policies and independent fixtures are original
+MIT interface code. Native logical values are encoded elementwise using explicit
+reviewed C-int mappings and decoded into Python boolean arrays. No native
+logical representation, third-party implementation, numerical algorithm,
+coefficient or new dependency is imported. The generator remains independent of
+SciFort names and numerical policies. Existing optional-output publication rules
+and scalar logical mappings are retained.
+
 ## Factor application and conversion language interfaces
 
 The 24 reviewed configurations, generated C/Fortran/Python adapters, project

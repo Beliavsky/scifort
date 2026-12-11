@@ -44,12 +44,12 @@ def prepare(config, api, identifier, source_lines):
                 or len(set(allocated_outputs)) != len(allocated_outputs)
                 or ('allocatable_outputs' in policy and not allocated_outputs)):
             raise ValueError(f'{name}: allocatable_outputs needs distinct argument names')
-        if allocated_outputs or policy.get('optional_outputs'):
+        if allocated_outputs or policy.get('optional_outputs') or logical_output_support.has_arrays(policy):
             if is_function or type(policy.get('output_error_status')) is not int or not (
                     1 <= policy['output_error_status'] <= 2147483647):
                 raise ValueError(f'{name}: allocatable outputs need a positive output_error_status')
         elif 'output_error_status' in policy:
-            raise ValueError(f'{name}: output_error_status requires allocatable_outputs or optional_outputs')
+            raise ValueError(f'{name}: output_error_status requires allocated, optional or logical array outputs')
         integer_kinds = policy.get('integer_kinds', {})
         if not isinstance(integer_kinds, dict):
             raise ValueError(f'{name}: integer_kinds must be an object')
@@ -311,9 +311,14 @@ def prepare(config, api, identifier, source_lines):
                 continue
             if str(dtype).lower() == "logical":
                 if arg in logical_outputs:
-                    if intent!='out' or any(entity.items[1:]):
-                        raise ValueError('logical outputs require scalar default logical intent(out)')
-                    metadata[arg]=dict(intent='out',rank=0,category='integer',optional='optional' in attrs)
+                    shape=entity.items[1]
+                    if (intent!='out' or any(entity.items[2:]) or (shape and (
+                            not isinstance(shape,F.Assumed_Shape_Spec_List)
+                            or not 1<=len(shape.items)<=15
+                            or any(str(item)!=':' for item in shape.items)))):
+                        raise ValueError('logical outputs require default logical intent(out), scalar or assumed-shape rank 1..15')
+                    metadata[arg]=dict(intent='out',rank=len(shape.items) if shape else 0,
+                                       category='integer',optional='optional' in attrs)
                     continue
                 if (arg not in logical_inputs or intent != "in" or any(entity.items[1:])):
                     raise ValueError(f"{name}: logical inputs need an explicit scalar mapping")
@@ -840,6 +845,7 @@ def emit(entry, index, config):
                 lines.append(f'        cg_complex_{arg}=cmplx({arg}(1,{section}), {arg}(2,{section}), kind=cg_kind)')
         if arg in entry.get('optional_arrays',{}):lines.append('        end if')
     lines += input_presence.allocate(entry)
+    lines += logical_output_support.allocate(entry)
     lines += optional_output_support.allocate(entry)
     lines += optional_scalar_support.allocate(entry)
     native_args = entry.get('native_args', args)
@@ -1132,6 +1138,13 @@ def emit(entry, index, config):
         for arg,mapping in policy['logical_outputs'].items():
             header[-3:-3]=[f" * {arg}: C int output, false={mapping['false']}, true={mapping['true']}."]
         header[-3:-3]=[' * Required logical outputs retain native failure metadata; optional outputs publish only on success.']
+        logical_arrays=[a for a in policy['logical_outputs'] if metadata[a]['rank']]
+        if logical_arrays:
+            record['logical_array_outputs']=logical_arrays
+            header[-3:-3]=[
+                ' * Logical arrays use C int element buffers, not native logical or C bool storage.',
+                ' * Nonempty logical-array element counts must fit the default/C integer; overflow returns invalid status.',
+                f" * Logical stage allocation failure returns status {policy['output_error_status']} before native execution."]
     if entry.get('shape_contract'):
         record['shape_contract'] = entry['shape_contract']
     if entry.get('length_choices'):

@@ -1,3 +1,12 @@
+## 2026-12-11 - Generated logical array outputs
+
+- Extend project-independent logical output mappings to assumed-shape ranks
+  one through fifteen, using C-int buffers and decoded Python boolean arrays.
+- Preserve required native failure metadata and optional-output absence/success
+  rules, with checked stage allocation and overflow-safe element counts.
+- Add independent nonstandard-mapping, rank, empty-array, presence, failure,
+  caller-buffer, concurrency and strict C/C++ tests in checked/optimized builds.
+
 ## 2026-12-11 - Generated factor application and conversion interfaces
 
 - Generate 30 methods from 24 reviewed manifests for QR application/products,

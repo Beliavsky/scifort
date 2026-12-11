@@ -125,15 +125,29 @@ Independent checked/optimized C11/C++11/Python fixtures cover computed parameter
 type rejection, mixed procedure/constant manifests, recompiled values, signed zero,
 logical mappings and concurrent reads.
 
-## Scalar logical outputs
+## Logical outputs
 
-`logical_outputs` maps reviewed default-kind native scalar `logical, intent(out)`
+`logical_outputs` maps reviewed default-kind native `logical, intent(out)`
 arguments to distinct C-int values, for example
 `{"used_dense": {"false": 0, "true": 1}}`. The adapter calls native code with a
 local Fortran logical and encodes the result into a caller-owned C `int` output.
 Neither Fortran logical layout nor C/C++ bool representation crosses the ABI.
-Generated Python methods return bool. Logical arrays, other kinds and INOUT
-logical arguments remain unsupported.
+Generated Python methods return bool for scalars and NumPy boolean arrays for
+assumed-shape ranks one through fifteen. Other logical kinds, INOUT, logical
+inputs with array rank and allocatable logical native outputs remain unsupported.
+
+Array outputs use reviewed `shapes`, ordinary explicit C-int element buffers and
+local native logical stages. Supply positive `output_error_status` for stage
+allocation failures. Dimensions/flags and nonempty element counts are checked
+before native execution; a count above the default/C integer maximum returns
+`invalid_status`. Empty extents are permitted when the configured minima allow
+them. Presence-controlled arrays use the existing `optional_outputs` protocol;
+promoted optional arrays use `required_optional_outputs`. Required/promoted
+stages publish native failure metadata, so the reviewed native procedure must
+define every element on every return path. Optional stages publish only on
+native success. Caller-provided Python `out` arrays hold the mapped C integers;
+the result object contains separate decoded boolean arrays. No Fortran logical
+layout or C/C++ bool layout is assumed.
 
 Required outputs and `required_optional_outputs` retain native failure metadata;
 the reviewed native procedure must define those outputs on every return path.
@@ -144,11 +158,11 @@ return before logical result publication; original Python callback exceptions
 are re-raised. No global state is introduced. Coverage and shape tables record
 the integer mappings.
 
-The independent `test_logical_outputs.py` fixtures cover nonstandard mappings,
+The independent `test_logical_outputs.py` and `test_logical_array_outputs.py` fixtures cover nonstandard mappings,
 required/promoted/optional outputs, native failure metadata, empty arrays,
 invalid flags/extents, strict C11/C++11 clients, Python booleans, callback exception
 identity and concurrent calls in checked/optimized builds.
-The complete generator suite passed 243 tests on December 11, 2026, using
+The complete generator suite passed 248 tests on December 11, 2026, using
 GNU Fortran/GCC/G++ 17.0.0 20261129 (experimental) on Windows with Python 3.13.3
 and fparser 0.2.5. This does not establish another project's compiled integration.
 
