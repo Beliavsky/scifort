@@ -1,0 +1,127 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "qr_apply",
+      "reason": "Compact-factor application is generated in matching same-kind groups.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "a",
+        "c",
+        "product",
+        "r",
+        "status",
+        "mode",
+        "want_pivots",
+        "pivots",
+        "conjugate"
+      ],
+      "character_inputs": {
+        "mode": {
+          "left": 1,
+          "right": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "product": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "cin",
+        "cout",
+        "k"
+      ],
+      "dimensions": {
+        "cin": 0,
+        "cout": 0,
+        "k": 0,
+        "m": 1,
+        "n": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "conjugate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "multiply_complex_real_vector",
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "optional_promoted_to_required": [
+        "mode",
+        "conjugate"
+      ],
+      "output_error_status": 9,
+      "procedure": "qr_multiply",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cin": {
+            "argument": "c",
+            "axis": 1
+          },
+          "cout": {
+            "argument": "product",
+            "axis": 1
+          },
+          "k": {
+            "argument": "r",
+            "axis": 1
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "cin": 0,
+          "cout": 0,
+          "k": 0,
+          "m": 1,
+          "n": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "c": [
+          "cin"
+        ],
+        "pivots": [
+          "n"
+        ],
+        "product": [
+          "cout"
+        ],
+        "r": [
+          "k",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_map_cr_vector_qr_multiply"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/linalg_qr_multiply.f90",
+  "source_sha256": "66b77f7a8049e48b01be25454d17b388d2def58cdcccf5147afbcbaa7ffd64e8"
+}

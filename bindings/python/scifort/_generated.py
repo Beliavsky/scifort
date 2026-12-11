@@ -58240,6 +58240,206 @@ class Contingency_slices(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('relative_risk_confidence_interval', {'exposed_cases': exposed_cases, 'exposed_total': exposed_total, 'control_cases': control_cases, 'control_total': control_total, 'confidence_level': confidence_level}, out)
 
+class Cs_decomp_complex(ArrayGroup):
+    _specs = {'cossin': {'arguments': ['x',
+                              'p',
+                              'q',
+                              'u',
+                              'cs',
+                              'vh',
+                              'status',
+                              'swap_sign',
+                              'compute_u',
+                              'compute_vh'],
+                'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                'ucols': {'argument': 'u', 'axis': 2},
+                                'urows': {'argument': 'u', 'axis': 1},
+                                'vcols': {'argument': 'vh', 'axis': 2},
+                                'vrows': {'argument': 'vh', 'axis': 1}},
+                'dimensions': ['m', 'urows', 'ucols', 'vrows', 'vcols'],
+                'inputs': ['x', 'p', 'q', 'swap_sign', 'compute_u', 'compute_vh'],
+                'logical_inputs': {'compute_u': {'false': 0, 'true': 1},
+                                   'compute_vh': {'false': 0, 'true': 1},
+                                   'swap_sign': {'false': 0, 'true': 1}},
+                'metadata': {'compute_u': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                             'compute_vh': {'category': 'logical',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 0},
+                             'cs': {'category': 'real', 'intent': 'out', 'rank': 2},
+                             'p': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'q': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'swap_sign': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                             'u': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                             'vh': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                             'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                'minimums': {'m': 2, 'ucols': 0, 'urows': 0, 'vcols': 0, 'vrows': 0},
+                'output_dimensions': {'ucols': 0, 'urows': 0, 'vcols': 0, 'vrows': 0},
+                'outputs': ['u', 'cs', 'vh'],
+                'shapes': {'cs': ['m', 'm'],
+                           'u': ['urows', 'ucols'],
+                           'vh': ['vrows', 'vcols'],
+                           'x': ['m', 'm']},
+                'status': 'status',
+                'symbol': 'scifort_cs_decomp_complex_cossin'},
+     'cossin_separate': {'arguments': ['x',
+                                       'p',
+                                       'q',
+                                       'u1',
+                                       'u2',
+                                       'theta',
+                                       'v1h',
+                                       'v2h',
+                                       'status',
+                                       'swap_sign'],
+                         'definitions': {'angles': {'argument': 'theta', 'axis': 1},
+                                         'm': {'argument': 'x', 'axis': 1},
+                                         'mp': {'argument': 'u2', 'axis': 1},
+                                         'mq': {'argument': 'v2h', 'axis': 1},
+                                         'pd': {'argument': 'u1', 'axis': 1},
+                                         'qd': {'argument': 'v1h', 'axis': 1}},
+                         'dimension_inputs': {'pd': 'p', 'qd': 'q'},
+                         'dimensions': ['m', 'pd', 'mp', 'angles', 'qd', 'mq'],
+                         'inputs': ['x', 'p', 'q', 'swap_sign'],
+                         'logical_inputs': {'swap_sign': {'false': 0, 'true': 1}},
+                         'metadata': {'p': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'q': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'swap_sign': {'category': 'logical',
+                                                    'intent': 'in',
+                                                    'optional': True,
+                                                    'rank': 0},
+                                      'theta': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'u1': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                      'u2': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                      'v1h': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                      'v2h': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                      'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                         'minimums': {'angles': 0, 'm': 2, 'mp': 0, 'mq': 0, 'pd': 0, 'qd': 0},
+                         'output_dimensions': {'angles': 0, 'mp': 0, 'mq': 0},
+                         'outputs': ['u1', 'u2', 'theta', 'v1h', 'v2h'],
+                         'shapes': {'theta': ['angles'],
+                                    'u1': ['pd', 'pd'],
+                                    'u2': ['mp', 'mp'],
+                                    'v1h': ['qd', 'qd'],
+                                    'v2h': ['mq', 'mq'],
+                                    'x': ['m', 'm']},
+                         'status': 'status',
+                         'symbol': 'scifort_cs_decomp_complex_cossin_separate'}}
+
+    def cossin(self, x, p, q, swap_sign=False, compute_u=True, compute_vh=True, *, urows=0, ucols=0, vrows=0, vcols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cossin', {'x': x, 'p': p, 'q': q, 'swap_sign': swap_sign, 'compute_u': compute_u, 'compute_vh': compute_vh, 'urows': urows, 'ucols': ucols, 'vrows': vrows, 'vcols': vcols}, out)
+
+    def cossin_separate(self, x, p, q, swap_sign=False, *, mp=0, angles=0, mq=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cossin_separate', {'x': x, 'p': p, 'q': q, 'swap_sign': swap_sign, 'mp': mp, 'angles': angles, 'mq': mq}, out)
+
+class Cs_decomp_real(ArrayGroup):
+    _specs = {'cossin': {'arguments': ['x',
+                              'p',
+                              'q',
+                              'u',
+                              'cs',
+                              'vt',
+                              'status',
+                              'swap_sign',
+                              'compute_u',
+                              'compute_vh'],
+                'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                'ucols': {'argument': 'u', 'axis': 2},
+                                'urows': {'argument': 'u', 'axis': 1},
+                                'vcols': {'argument': 'vt', 'axis': 2},
+                                'vrows': {'argument': 'vt', 'axis': 1}},
+                'dimensions': ['m', 'urows', 'ucols', 'vrows', 'vcols'],
+                'inputs': ['x', 'p', 'q', 'swap_sign', 'compute_u', 'compute_vh'],
+                'logical_inputs': {'compute_u': {'false': 0, 'true': 1},
+                                   'compute_vh': {'false': 0, 'true': 1},
+                                   'swap_sign': {'false': 0, 'true': 1}},
+                'metadata': {'compute_u': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                             'compute_vh': {'category': 'logical',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 0},
+                             'cs': {'category': 'real', 'intent': 'out', 'rank': 2},
+                             'p': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'q': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'swap_sign': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                             'u': {'category': 'real', 'intent': 'out', 'rank': 2},
+                             'vt': {'category': 'real', 'intent': 'out', 'rank': 2},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                'minimums': {'m': 2, 'ucols': 0, 'urows': 0, 'vcols': 0, 'vrows': 0},
+                'output_dimensions': {'ucols': 0, 'urows': 0, 'vcols': 0, 'vrows': 0},
+                'outputs': ['u', 'cs', 'vt'],
+                'shapes': {'cs': ['m', 'm'],
+                           'u': ['urows', 'ucols'],
+                           'vt': ['vrows', 'vcols'],
+                           'x': ['m', 'm']},
+                'status': 'status',
+                'symbol': 'scifort_cs_decomp_real_cossin'},
+     'cossin_separate': {'arguments': ['x',
+                                       'p',
+                                       'q',
+                                       'u1',
+                                       'u2',
+                                       'theta',
+                                       'v1t',
+                                       'v2t',
+                                       'status',
+                                       'swap_sign'],
+                         'definitions': {'angles': {'argument': 'theta', 'axis': 1},
+                                         'm': {'argument': 'x', 'axis': 1},
+                                         'mp': {'argument': 'u2', 'axis': 1},
+                                         'mq': {'argument': 'v2t', 'axis': 1},
+                                         'pd': {'argument': 'u1', 'axis': 1},
+                                         'qd': {'argument': 'v1t', 'axis': 1}},
+                         'dimension_inputs': {'pd': 'p', 'qd': 'q'},
+                         'dimensions': ['m', 'pd', 'mp', 'angles', 'qd', 'mq'],
+                         'inputs': ['x', 'p', 'q', 'swap_sign'],
+                         'logical_inputs': {'swap_sign': {'false': 0, 'true': 1}},
+                         'metadata': {'p': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'q': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'swap_sign': {'category': 'logical',
+                                                    'intent': 'in',
+                                                    'optional': True,
+                                                    'rank': 0},
+                                      'theta': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'u1': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                      'u2': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                      'v1t': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                      'v2t': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                         'minimums': {'angles': 0, 'm': 2, 'mp': 0, 'mq': 0, 'pd': 0, 'qd': 0},
+                         'output_dimensions': {'angles': 0, 'mp': 0, 'mq': 0},
+                         'outputs': ['u1', 'u2', 'theta', 'v1t', 'v2t'],
+                         'shapes': {'theta': ['angles'],
+                                    'u1': ['pd', 'pd'],
+                                    'u2': ['mp', 'mp'],
+                                    'v1t': ['qd', 'qd'],
+                                    'v2t': ['mq', 'mq'],
+                                    'x': ['m', 'm']},
+                         'status': 'status',
+                         'symbol': 'scifort_cs_decomp_real_cossin_separate'}}
+
+    def cossin(self, x, p, q, swap_sign=False, compute_u=True, compute_vh=True, *, urows=0, ucols=0, vrows=0, vcols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cossin', {'x': x, 'p': p, 'q': q, 'swap_sign': swap_sign, 'compute_u': compute_u, 'compute_vh': compute_vh, 'urows': urows, 'ucols': ucols, 'vrows': vrows, 'vcols': vcols}, out)
+
+    def cossin_separate(self, x, p, q, swap_sign=False, *, mp=0, angles=0, mq=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cossin_separate', {'x': x, 'p': p, 'q': q, 'swap_sign': swap_sign, 'mp': mp, 'angles': angles, 'mq': mq}, out)
+
 class Dense_complex(ArrayGroup):
     _specs = {'cho_factor': {'arguments': ['a', 'f', 'status', 'lower'],
                     'definitions': {'n': {'argument': 'a', 'axis': 1}},
@@ -61151,6 +61351,138 @@ class Eig_real(ArrayGroup):
     def eigvals(self, a, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('eigvals', {'a': a}, out)
+
+class Eig_real_basis_complex(ArrayGroup):
+    _specs = {'cdf2rdf': {'arguments': ['w', 'v', 'wr', 'vr', 'status'],
+                 'definitions': {'n': {'argument': 'w', 'axis': 1}},
+                 'dimensions': ['n'],
+                 'inputs': ['w', 'v'],
+                 'logical_inputs': {},
+                 'metadata': {'v': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                              'vr': {'category': 'real', 'intent': 'out', 'rank': 2},
+                              'w': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                              'wr': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                 'minimums': {'n': 0},
+                 'outputs': ['wr', 'vr'],
+                 'shapes': {'v': ['n', 'n'], 'vr': ['n', 'n'], 'w': ['n'], 'wr': ['n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_eig_real_basis_complex_cdf2rdf'}}
+
+    def cdf2rdf(self, w, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cdf2rdf', {'w': w, 'v': v}, out)
+
+class Eig_real_basis_complex_batch(ArrayGroup):
+    _specs = {'cdf2rdf': {'arguments': ['w', 'v', 'wr', 'vr', 'status'],
+                 'definitions': {'batch': {'argument': 'w', 'axis': 1},
+                                 'n': {'argument': 'w', 'axis': 2}},
+                 'dimensions': ['batch', 'n'],
+                 'inputs': ['w', 'v'],
+                 'logical_inputs': {},
+                 'metadata': {'v': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                              'vr': {'category': 'real', 'intent': 'out', 'rank': 3},
+                              'w': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                              'wr': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                 'minimums': {'batch': 1, 'n': 0},
+                 'outputs': ['wr', 'vr'],
+                 'shapes': {'v': ['batch', 'n', 'n'],
+                            'vr': ['batch', 'n', 'n'],
+                            'w': ['batch', 'n'],
+                            'wr': ['batch', 'n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_eig_real_basis_complex_batch_cdf2rdf'}}
+
+    def cdf2rdf(self, w, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cdf2rdf', {'w': w, 'v': v}, out)
+
+class Eig_real_basis_real(ArrayGroup):
+    _specs = {'cdf2rdf': {'arguments': ['w', 'v', 'wr', 'vr', 'status'],
+                 'definitions': {'n': {'argument': 'w', 'axis': 1}},
+                 'dimensions': ['n'],
+                 'inputs': ['w', 'v'],
+                 'logical_inputs': {},
+                 'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 2},
+                              'vr': {'category': 'real', 'intent': 'out', 'rank': 2},
+                              'w': {'category': 'real', 'intent': 'in', 'rank': 1},
+                              'wr': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                 'minimums': {'n': 0},
+                 'outputs': ['wr', 'vr'],
+                 'shapes': {'v': ['n', 'n'], 'vr': ['n', 'n'], 'w': ['n'], 'wr': ['n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_eig_real_basis_real_cdf2rdf'}}
+
+    def cdf2rdf(self, w, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cdf2rdf', {'w': w, 'v': v}, out)
+
+class Eig_real_basis_real_batch(ArrayGroup):
+    _specs = {'cdf2rdf': {'arguments': ['w', 'v', 'wr', 'vr', 'status'],
+                 'definitions': {'batch': {'argument': 'w', 'axis': 1},
+                                 'n': {'argument': 'w', 'axis': 2}},
+                 'dimensions': ['batch', 'n'],
+                 'inputs': ['w', 'v'],
+                 'logical_inputs': {},
+                 'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 3},
+                              'vr': {'category': 'real', 'intent': 'out', 'rank': 3},
+                              'w': {'category': 'real', 'intent': 'in', 'rank': 2},
+                              'wr': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                 'minimums': {'batch': 1, 'n': 0},
+                 'outputs': ['wr', 'vr'],
+                 'shapes': {'v': ['batch', 'n', 'n'],
+                            'vr': ['batch', 'n', 'n'],
+                            'w': ['batch', 'n'],
+                            'wr': ['batch', 'n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_eig_real_basis_real_batch_cdf2rdf'}}
+
+    def cdf2rdf(self, w, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cdf2rdf', {'w': w, 'v': v}, out)
+
+class Eig_real_basis_real_values(ArrayGroup):
+    _specs = {'cdf2rdf': {'arguments': ['w', 'v', 'wr', 'vr', 'status'],
+                 'definitions': {'n': {'argument': 'w', 'axis': 1}},
+                 'dimensions': ['n'],
+                 'inputs': ['w', 'v'],
+                 'logical_inputs': {},
+                 'metadata': {'v': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                              'vr': {'category': 'real', 'intent': 'out', 'rank': 2},
+                              'w': {'category': 'real', 'intent': 'in', 'rank': 1},
+                              'wr': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                 'minimums': {'n': 0},
+                 'outputs': ['wr', 'vr'],
+                 'shapes': {'v': ['n', 'n'], 'vr': ['n', 'n'], 'w': ['n'], 'wr': ['n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_eig_real_basis_real_values_cdf2rdf'}}
+
+    def cdf2rdf(self, w, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cdf2rdf', {'w': w, 'v': v}, out)
+
+class Eig_real_basis_real_values_batch(ArrayGroup):
+    _specs = {'cdf2rdf': {'arguments': ['w', 'v', 'wr', 'vr', 'status'],
+                 'definitions': {'batch': {'argument': 'w', 'axis': 1},
+                                 'n': {'argument': 'w', 'axis': 2}},
+                 'dimensions': ['batch', 'n'],
+                 'inputs': ['w', 'v'],
+                 'logical_inputs': {},
+                 'metadata': {'v': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                              'vr': {'category': 'real', 'intent': 'out', 'rank': 3},
+                              'w': {'category': 'real', 'intent': 'in', 'rank': 2},
+                              'wr': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                 'minimums': {'batch': 1, 'n': 0},
+                 'outputs': ['wr', 'vr'],
+                 'shapes': {'v': ['batch', 'n', 'n'],
+                            'vr': ['batch', 'n', 'n'],
+                            'w': ['batch', 'n'],
+                            'wr': ['batch', 'n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_eig_real_basis_real_values_batch_cdf2rdf'}}
+
+    def cdf2rdf(self, w, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cdf2rdf', {'w': w, 'v': v}, out)
 
 class Ellipsoidal_values(ArrayGroup):
     _specs = {'ellip_harm': {'arguments': ['h2', 'k2', 'n', 'p', 's', 'signm', 'signn', 'value', 'status'],
@@ -148413,6 +148745,620 @@ class Qr_edit_real_vector(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('qr_update', {'q': q, 'r': r, 'u': u, 'v': v}, out)
 
+class Qr_map_cc_matrix(ArrayGroup):
+    _specs = {'qr_apply': {'arguments': ['af', 'tau', 'c', 'product', 'status', 'mode', 'conjugate'],
+                  'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                  'definitions': {'ccols': {'argument': 'c', 'axis': 2},
+                                  'crows': {'argument': 'c', 'axis': 1},
+                                  'k': {'argument': 'tau', 'axis': 1},
+                                  'm': {'argument': 'af', 'axis': 1},
+                                  'n': {'argument': 'af', 'axis': 2},
+                                  'pcols': {'argument': 'product', 'axis': 2},
+                                  'prows': {'argument': 'product', 'axis': 1}},
+                  'dimensions': ['m', 'n', 'k', 'crows', 'ccols', 'prows', 'pcols'],
+                  'inputs': ['af', 'tau', 'c', 'mode', 'conjugate'],
+                  'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                  'metadata': {'af': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                               'c': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                               'conjugate': {'category': 'logical',
+                                             'intent': 'in',
+                                             'optional': True,
+                                             'rank': 0},
+                               'mode': {'category': 'integer',
+                                        'intent': 'in',
+                                        'optional': True,
+                                        'rank': 0},
+                               'product': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                               'tau': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'ccols': 0,
+                               'crows': 0,
+                               'k': 0,
+                               'm': 1,
+                               'n': 1,
+                               'pcols': 0,
+                               'prows': 0},
+                  'output_dimensions': {'pcols': 0, 'prows': 0},
+                  'outputs': ['product'],
+                  'shapes': {'af': ['m', 'n'],
+                             'c': ['crows', 'ccols'],
+                             'product': ['prows', 'pcols'],
+                             'tau': ['k']},
+                  'status': 'status',
+                  'symbol': 'scifort_qr_map_cc_matrix_qr_apply'},
+     'qr_multiply': {'arguments': ['a',
+                                   'c',
+                                   'product',
+                                   'r',
+                                   'status',
+                                   'mode',
+                                   'want_pivots',
+                                   'pivots',
+                                   'conjugate'],
+                     'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                     'definitions': {'ccols': {'argument': 'c', 'axis': 2},
+                                     'crows': {'argument': 'c', 'axis': 1},
+                                     'k': {'argument': 'r', 'axis': 1},
+                                     'm': {'argument': 'a', 'axis': 1},
+                                     'n': {'argument': 'a', 'axis': 2},
+                                     'pcols': {'argument': 'product', 'axis': 2},
+                                     'prows': {'argument': 'product', 'axis': 1}},
+                     'dimensions': ['m', 'n', 'crows', 'ccols', 'prows', 'pcols', 'k'],
+                     'inputs': ['a', 'c', 'mode', 'want_pivots', 'conjugate'],
+                     'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                     'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                  'c': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                  'conjugate': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                  'mode': {'category': 'integer',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                                  'pivots': {'category': 'integer',
+                                             'intent': 'out',
+                                             'optional': True,
+                                             'rank': 1},
+                                  'product': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'r': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'want_pivots': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'rank': 0}},
+                     'minimums': {'ccols': 0,
+                                  'crows': 0,
+                                  'k': 0,
+                                  'm': 1,
+                                  'n': 1,
+                                  'pcols': 0,
+                                  'prows': 0},
+                     'optional_outputs': {'pivots': 'want_pivots'},
+                     'output_dimensions': {'k': 0, 'pcols': 0, 'prows': 0},
+                     'outputs': ['product', 'r', 'pivots'],
+                     'shapes': {'a': ['m', 'n'],
+                                'c': ['crows', 'ccols'],
+                                'pivots': ['n'],
+                                'product': ['prows', 'pcols'],
+                                'r': ['k', 'n']},
+                     'status': 'status',
+                     'symbol': 'scifort_qr_map_cc_matrix_qr_multiply'}}
+
+    def qr_apply(self, af, tau, c, mode='right', conjugate=False, *, prows=0, pcols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_apply', {'af': af, 'tau': tau, 'c': c, 'mode': mode, 'conjugate': conjugate, 'prows': prows, 'pcols': pcols}, out)
+
+    def qr_multiply(self, a, c, mode='right', want_pivots=0, conjugate=False, *, prows=0, pcols=0, k=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_multiply', {'a': a, 'c': c, 'mode': mode, 'want_pivots': want_pivots, 'conjugate': conjugate, 'prows': prows, 'pcols': pcols, 'k': k}, out)
+
+class Qr_map_cc_vector(ArrayGroup):
+    _specs = {'qr_apply': {'arguments': ['af', 'tau', 'c', 'product', 'status', 'mode', 'conjugate'],
+                  'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                  'definitions': {'cin': {'argument': 'c', 'axis': 1},
+                                  'cout': {'argument': 'product', 'axis': 1},
+                                  'k': {'argument': 'tau', 'axis': 1},
+                                  'm': {'argument': 'af', 'axis': 1},
+                                  'n': {'argument': 'af', 'axis': 2}},
+                  'dimensions': ['m', 'n', 'k', 'cin', 'cout'],
+                  'inputs': ['af', 'tau', 'c', 'mode', 'conjugate'],
+                  'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                  'metadata': {'af': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                               'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                               'conjugate': {'category': 'logical',
+                                             'intent': 'in',
+                                             'optional': True,
+                                             'rank': 0},
+                               'mode': {'category': 'integer',
+                                        'intent': 'in',
+                                        'optional': True,
+                                        'rank': 0},
+                               'product': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'tau': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'cin': 0, 'cout': 0, 'k': 0, 'm': 1, 'n': 1},
+                  'output_dimensions': {'cout': 0},
+                  'outputs': ['product'],
+                  'shapes': {'af': ['m', 'n'], 'c': ['cin'], 'product': ['cout'], 'tau': ['k']},
+                  'status': 'status',
+                  'symbol': 'scifort_qr_map_cc_vector_qr_apply'},
+     'qr_multiply': {'arguments': ['a',
+                                   'c',
+                                   'product',
+                                   'r',
+                                   'status',
+                                   'mode',
+                                   'want_pivots',
+                                   'pivots',
+                                   'conjugate'],
+                     'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                     'definitions': {'cin': {'argument': 'c', 'axis': 1},
+                                     'cout': {'argument': 'product', 'axis': 1},
+                                     'k': {'argument': 'r', 'axis': 1},
+                                     'm': {'argument': 'a', 'axis': 1},
+                                     'n': {'argument': 'a', 'axis': 2}},
+                     'dimensions': ['m', 'n', 'cin', 'cout', 'k'],
+                     'inputs': ['a', 'c', 'mode', 'want_pivots', 'conjugate'],
+                     'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                     'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                  'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                  'conjugate': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                  'mode': {'category': 'integer',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                                  'pivots': {'category': 'integer',
+                                             'intent': 'out',
+                                             'optional': True,
+                                             'rank': 1},
+                                  'product': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'r': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'want_pivots': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'rank': 0}},
+                     'minimums': {'cin': 0, 'cout': 0, 'k': 0, 'm': 1, 'n': 1},
+                     'optional_outputs': {'pivots': 'want_pivots'},
+                     'output_dimensions': {'cout': 0, 'k': 0},
+                     'outputs': ['product', 'r', 'pivots'],
+                     'shapes': {'a': ['m', 'n'],
+                                'c': ['cin'],
+                                'pivots': ['n'],
+                                'product': ['cout'],
+                                'r': ['k', 'n']},
+                     'status': 'status',
+                     'symbol': 'scifort_qr_map_cc_vector_qr_multiply'}}
+
+    def qr_apply(self, af, tau, c, mode='right', conjugate=False, *, cout=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_apply', {'af': af, 'tau': tau, 'c': c, 'mode': mode, 'conjugate': conjugate, 'cout': cout}, out)
+
+    def qr_multiply(self, a, c, mode='right', want_pivots=0, conjugate=False, *, cout=0, k=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_multiply', {'a': a, 'c': c, 'mode': mode, 'want_pivots': want_pivots, 'conjugate': conjugate, 'cout': cout, 'k': k}, out)
+
+class Qr_map_cr_matrix(ArrayGroup):
+    _specs = {'qr_multiply': {'arguments': ['a',
+                                   'c',
+                                   'product',
+                                   'r',
+                                   'status',
+                                   'mode',
+                                   'want_pivots',
+                                   'pivots',
+                                   'conjugate'],
+                     'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                     'definitions': {'ccols': {'argument': 'c', 'axis': 2},
+                                     'crows': {'argument': 'c', 'axis': 1},
+                                     'k': {'argument': 'r', 'axis': 1},
+                                     'm': {'argument': 'a', 'axis': 1},
+                                     'n': {'argument': 'a', 'axis': 2},
+                                     'pcols': {'argument': 'product', 'axis': 2},
+                                     'prows': {'argument': 'product', 'axis': 1}},
+                     'dimensions': ['m', 'n', 'crows', 'ccols', 'prows', 'pcols', 'k'],
+                     'inputs': ['a', 'c', 'mode', 'want_pivots', 'conjugate'],
+                     'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                     'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                  'c': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                  'conjugate': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                  'mode': {'category': 'integer',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                                  'pivots': {'category': 'integer',
+                                             'intent': 'out',
+                                             'optional': True,
+                                             'rank': 1},
+                                  'product': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'r': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'want_pivots': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'rank': 0}},
+                     'minimums': {'ccols': 0,
+                                  'crows': 0,
+                                  'k': 0,
+                                  'm': 1,
+                                  'n': 1,
+                                  'pcols': 0,
+                                  'prows': 0},
+                     'optional_outputs': {'pivots': 'want_pivots'},
+                     'output_dimensions': {'k': 0, 'pcols': 0, 'prows': 0},
+                     'outputs': ['product', 'r', 'pivots'],
+                     'shapes': {'a': ['m', 'n'],
+                                'c': ['crows', 'ccols'],
+                                'pivots': ['n'],
+                                'product': ['prows', 'pcols'],
+                                'r': ['k', 'n']},
+                     'status': 'status',
+                     'symbol': 'scifort_qr_map_cr_matrix_qr_multiply'}}
+
+    def qr_multiply(self, a, c, mode='right', want_pivots=0, conjugate=False, *, prows=0, pcols=0, k=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_multiply', {'a': a, 'c': c, 'mode': mode, 'want_pivots': want_pivots, 'conjugate': conjugate, 'prows': prows, 'pcols': pcols, 'k': k}, out)
+
+class Qr_map_cr_vector(ArrayGroup):
+    _specs = {'qr_multiply': {'arguments': ['a',
+                                   'c',
+                                   'product',
+                                   'r',
+                                   'status',
+                                   'mode',
+                                   'want_pivots',
+                                   'pivots',
+                                   'conjugate'],
+                     'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                     'definitions': {'cin': {'argument': 'c', 'axis': 1},
+                                     'cout': {'argument': 'product', 'axis': 1},
+                                     'k': {'argument': 'r', 'axis': 1},
+                                     'm': {'argument': 'a', 'axis': 1},
+                                     'n': {'argument': 'a', 'axis': 2}},
+                     'dimensions': ['m', 'n', 'cin', 'cout', 'k'],
+                     'inputs': ['a', 'c', 'mode', 'want_pivots', 'conjugate'],
+                     'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                     'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                  'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                  'conjugate': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                  'mode': {'category': 'integer',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                                  'pivots': {'category': 'integer',
+                                             'intent': 'out',
+                                             'optional': True,
+                                             'rank': 1},
+                                  'product': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'r': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'want_pivots': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'rank': 0}},
+                     'minimums': {'cin': 0, 'cout': 0, 'k': 0, 'm': 1, 'n': 1},
+                     'optional_outputs': {'pivots': 'want_pivots'},
+                     'output_dimensions': {'cout': 0, 'k': 0},
+                     'outputs': ['product', 'r', 'pivots'],
+                     'shapes': {'a': ['m', 'n'],
+                                'c': ['cin'],
+                                'pivots': ['n'],
+                                'product': ['cout'],
+                                'r': ['k', 'n']},
+                     'status': 'status',
+                     'symbol': 'scifort_qr_map_cr_vector_qr_multiply'}}
+
+    def qr_multiply(self, a, c, mode='right', want_pivots=0, conjugate=False, *, cout=0, k=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_multiply', {'a': a, 'c': c, 'mode': mode, 'want_pivots': want_pivots, 'conjugate': conjugate, 'cout': cout, 'k': k}, out)
+
+class Qr_map_rc_matrix(ArrayGroup):
+    _specs = {'qr_multiply': {'arguments': ['a',
+                                   'c',
+                                   'product',
+                                   'r',
+                                   'status',
+                                   'mode',
+                                   'want_pivots',
+                                   'pivots',
+                                   'conjugate'],
+                     'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                     'definitions': {'ccols': {'argument': 'c', 'axis': 2},
+                                     'crows': {'argument': 'c', 'axis': 1},
+                                     'k': {'argument': 'r', 'axis': 1},
+                                     'm': {'argument': 'a', 'axis': 1},
+                                     'n': {'argument': 'a', 'axis': 2},
+                                     'pcols': {'argument': 'product', 'axis': 2},
+                                     'prows': {'argument': 'product', 'axis': 1}},
+                     'dimensions': ['m', 'n', 'crows', 'ccols', 'prows', 'pcols', 'k'],
+                     'inputs': ['a', 'c', 'mode', 'want_pivots', 'conjugate'],
+                     'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                     'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                  'c': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                  'conjugate': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                  'mode': {'category': 'integer',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                                  'pivots': {'category': 'integer',
+                                             'intent': 'out',
+                                             'optional': True,
+                                             'rank': 1},
+                                  'product': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'r': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'want_pivots': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'rank': 0}},
+                     'minimums': {'ccols': 0,
+                                  'crows': 0,
+                                  'k': 0,
+                                  'm': 1,
+                                  'n': 1,
+                                  'pcols': 0,
+                                  'prows': 0},
+                     'optional_outputs': {'pivots': 'want_pivots'},
+                     'output_dimensions': {'k': 0, 'pcols': 0, 'prows': 0},
+                     'outputs': ['product', 'r', 'pivots'],
+                     'shapes': {'a': ['m', 'n'],
+                                'c': ['crows', 'ccols'],
+                                'pivots': ['n'],
+                                'product': ['prows', 'pcols'],
+                                'r': ['k', 'n']},
+                     'status': 'status',
+                     'symbol': 'scifort_qr_map_rc_matrix_qr_multiply'}}
+
+    def qr_multiply(self, a, c, mode='right', want_pivots=0, conjugate=False, *, prows=0, pcols=0, k=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_multiply', {'a': a, 'c': c, 'mode': mode, 'want_pivots': want_pivots, 'conjugate': conjugate, 'prows': prows, 'pcols': pcols, 'k': k}, out)
+
+class Qr_map_rc_vector(ArrayGroup):
+    _specs = {'qr_multiply': {'arguments': ['a',
+                                   'c',
+                                   'product',
+                                   'r',
+                                   'status',
+                                   'mode',
+                                   'want_pivots',
+                                   'pivots',
+                                   'conjugate'],
+                     'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                     'definitions': {'cin': {'argument': 'c', 'axis': 1},
+                                     'cout': {'argument': 'product', 'axis': 1},
+                                     'k': {'argument': 'r', 'axis': 1},
+                                     'm': {'argument': 'a', 'axis': 1},
+                                     'n': {'argument': 'a', 'axis': 2}},
+                     'dimensions': ['m', 'n', 'cin', 'cout', 'k'],
+                     'inputs': ['a', 'c', 'mode', 'want_pivots', 'conjugate'],
+                     'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                     'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                  'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                  'conjugate': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                  'mode': {'category': 'integer',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                                  'pivots': {'category': 'integer',
+                                             'intent': 'out',
+                                             'optional': True,
+                                             'rank': 1},
+                                  'product': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'r': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                  'want_pivots': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'rank': 0}},
+                     'minimums': {'cin': 0, 'cout': 0, 'k': 0, 'm': 1, 'n': 1},
+                     'optional_outputs': {'pivots': 'want_pivots'},
+                     'output_dimensions': {'cout': 0, 'k': 0},
+                     'outputs': ['product', 'r', 'pivots'],
+                     'shapes': {'a': ['m', 'n'],
+                                'c': ['cin'],
+                                'pivots': ['n'],
+                                'product': ['cout'],
+                                'r': ['k', 'n']},
+                     'status': 'status',
+                     'symbol': 'scifort_qr_map_rc_vector_qr_multiply'}}
+
+    def qr_multiply(self, a, c, mode='right', want_pivots=0, conjugate=False, *, cout=0, k=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_multiply', {'a': a, 'c': c, 'mode': mode, 'want_pivots': want_pivots, 'conjugate': conjugate, 'cout': cout, 'k': k}, out)
+
+class Qr_map_rr_matrix(ArrayGroup):
+    _specs = {'qr_apply': {'arguments': ['af', 'tau', 'c', 'product', 'status', 'mode', 'conjugate'],
+                  'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                  'definitions': {'ccols': {'argument': 'c', 'axis': 2},
+                                  'crows': {'argument': 'c', 'axis': 1},
+                                  'k': {'argument': 'tau', 'axis': 1},
+                                  'm': {'argument': 'af', 'axis': 1},
+                                  'n': {'argument': 'af', 'axis': 2},
+                                  'pcols': {'argument': 'product', 'axis': 2},
+                                  'prows': {'argument': 'product', 'axis': 1}},
+                  'dimensions': ['m', 'n', 'k', 'crows', 'ccols', 'prows', 'pcols'],
+                  'inputs': ['af', 'tau', 'c', 'mode', 'conjugate'],
+                  'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                  'metadata': {'af': {'category': 'real', 'intent': 'in', 'rank': 2},
+                               'c': {'category': 'real', 'intent': 'in', 'rank': 2},
+                               'conjugate': {'category': 'logical',
+                                             'intent': 'in',
+                                             'optional': True,
+                                             'rank': 0},
+                               'mode': {'category': 'integer',
+                                        'intent': 'in',
+                                        'optional': True,
+                                        'rank': 0},
+                               'product': {'category': 'real', 'intent': 'out', 'rank': 2},
+                               'tau': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'ccols': 0,
+                               'crows': 0,
+                               'k': 0,
+                               'm': 1,
+                               'n': 1,
+                               'pcols': 0,
+                               'prows': 0},
+                  'output_dimensions': {'pcols': 0, 'prows': 0},
+                  'outputs': ['product'],
+                  'shapes': {'af': ['m', 'n'],
+                             'c': ['crows', 'ccols'],
+                             'product': ['prows', 'pcols'],
+                             'tau': ['k']},
+                  'status': 'status',
+                  'symbol': 'scifort_qr_map_rr_matrix_qr_apply'},
+     'qr_multiply': {'arguments': ['a',
+                                   'c',
+                                   'product',
+                                   'r',
+                                   'status',
+                                   'mode',
+                                   'want_pivots',
+                                   'pivots',
+                                   'conjugate'],
+                     'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                     'definitions': {'ccols': {'argument': 'c', 'axis': 2},
+                                     'crows': {'argument': 'c', 'axis': 1},
+                                     'k': {'argument': 'r', 'axis': 1},
+                                     'm': {'argument': 'a', 'axis': 1},
+                                     'n': {'argument': 'a', 'axis': 2},
+                                     'pcols': {'argument': 'product', 'axis': 2},
+                                     'prows': {'argument': 'product', 'axis': 1}},
+                     'dimensions': ['m', 'n', 'crows', 'ccols', 'prows', 'pcols', 'k'],
+                     'inputs': ['a', 'c', 'mode', 'want_pivots', 'conjugate'],
+                     'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                     'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                  'c': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                  'conjugate': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                  'mode': {'category': 'integer',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                                  'pivots': {'category': 'integer',
+                                             'intent': 'out',
+                                             'optional': True,
+                                             'rank': 1},
+                                  'product': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                  'r': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                  'want_pivots': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'rank': 0}},
+                     'minimums': {'ccols': 0,
+                                  'crows': 0,
+                                  'k': 0,
+                                  'm': 1,
+                                  'n': 1,
+                                  'pcols': 0,
+                                  'prows': 0},
+                     'optional_outputs': {'pivots': 'want_pivots'},
+                     'output_dimensions': {'k': 0, 'pcols': 0, 'prows': 0},
+                     'outputs': ['product', 'r', 'pivots'],
+                     'shapes': {'a': ['m', 'n'],
+                                'c': ['crows', 'ccols'],
+                                'pivots': ['n'],
+                                'product': ['prows', 'pcols'],
+                                'r': ['k', 'n']},
+                     'status': 'status',
+                     'symbol': 'scifort_qr_map_rr_matrix_qr_multiply'}}
+
+    def qr_apply(self, af, tau, c, mode='right', conjugate=False, *, prows=0, pcols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_apply', {'af': af, 'tau': tau, 'c': c, 'mode': mode, 'conjugate': conjugate, 'prows': prows, 'pcols': pcols}, out)
+
+    def qr_multiply(self, a, c, mode='right', want_pivots=0, conjugate=False, *, prows=0, pcols=0, k=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_multiply', {'a': a, 'c': c, 'mode': mode, 'want_pivots': want_pivots, 'conjugate': conjugate, 'prows': prows, 'pcols': pcols, 'k': k}, out)
+
+class Qr_map_rr_vector(ArrayGroup):
+    _specs = {'qr_apply': {'arguments': ['af', 'tau', 'c', 'product', 'status', 'mode', 'conjugate'],
+                  'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                  'definitions': {'cin': {'argument': 'c', 'axis': 1},
+                                  'cout': {'argument': 'product', 'axis': 1},
+                                  'k': {'argument': 'tau', 'axis': 1},
+                                  'm': {'argument': 'af', 'axis': 1},
+                                  'n': {'argument': 'af', 'axis': 2}},
+                  'dimensions': ['m', 'n', 'k', 'cin', 'cout'],
+                  'inputs': ['af', 'tau', 'c', 'mode', 'conjugate'],
+                  'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                  'metadata': {'af': {'category': 'real', 'intent': 'in', 'rank': 2},
+                               'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'conjugate': {'category': 'logical',
+                                             'intent': 'in',
+                                             'optional': True,
+                                             'rank': 0},
+                               'mode': {'category': 'integer',
+                                        'intent': 'in',
+                                        'optional': True,
+                                        'rank': 0},
+                               'product': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'tau': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'cin': 0, 'cout': 0, 'k': 0, 'm': 1, 'n': 1},
+                  'output_dimensions': {'cout': 0},
+                  'outputs': ['product'],
+                  'shapes': {'af': ['m', 'n'], 'c': ['cin'], 'product': ['cout'], 'tau': ['k']},
+                  'status': 'status',
+                  'symbol': 'scifort_qr_map_rr_vector_qr_apply'},
+     'qr_multiply': {'arguments': ['a',
+                                   'c',
+                                   'product',
+                                   'r',
+                                   'status',
+                                   'mode',
+                                   'want_pivots',
+                                   'pivots',
+                                   'conjugate'],
+                     'character_inputs': {'mode': {'left': 1, 'right': 0}},
+                     'definitions': {'cin': {'argument': 'c', 'axis': 1},
+                                     'cout': {'argument': 'product', 'axis': 1},
+                                     'k': {'argument': 'r', 'axis': 1},
+                                     'm': {'argument': 'a', 'axis': 1},
+                                     'n': {'argument': 'a', 'axis': 2}},
+                     'dimensions': ['m', 'n', 'cin', 'cout', 'k'],
+                     'inputs': ['a', 'c', 'mode', 'want_pivots', 'conjugate'],
+                     'logical_inputs': {'conjugate': {'false': 0, 'true': 1}},
+                     'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                  'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                  'conjugate': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                  'mode': {'category': 'integer',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                                  'pivots': {'category': 'integer',
+                                             'intent': 'out',
+                                             'optional': True,
+                                             'rank': 1},
+                                  'product': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                  'r': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                  'want_pivots': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'rank': 0}},
+                     'minimums': {'cin': 0, 'cout': 0, 'k': 0, 'm': 1, 'n': 1},
+                     'optional_outputs': {'pivots': 'want_pivots'},
+                     'output_dimensions': {'cout': 0, 'k': 0},
+                     'outputs': ['product', 'r', 'pivots'],
+                     'shapes': {'a': ['m', 'n'],
+                                'c': ['cin'],
+                                'pivots': ['n'],
+                                'product': ['cout'],
+                                'r': ['k', 'n']},
+                     'status': 'status',
+                     'symbol': 'scifort_qr_map_rr_vector_qr_multiply'}}
+
+    def qr_apply(self, af, tau, c, mode='right', conjugate=False, *, cout=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_apply', {'af': af, 'tau': tau, 'c': c, 'mode': mode, 'conjugate': conjugate, 'cout': cout}, out)
+
+    def qr_multiply(self, a, c, mode='right', want_pivots=0, conjugate=False, *, cout=0, k=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_multiply', {'a': a, 'c': c, 'mode': mode, 'want_pivots': want_pivots, 'conjugate': conjugate, 'cout': cout, 'k': k}, out)
+
 class Qr_real(ArrayGroup):
     _specs = {'lstsq': {'arguments': ['a',
                              'b',
@@ -167292,6 +168238,226 @@ class Svd_complex(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('svdvals', {'a': a, 'max_sweeps': max_sweeps, 'k': k}, out)
 
+class Svd_diagonal_c(ArrayGroup):
+    _specs = {'diagsvd': {'arguments': ['singular_values', 'm', 'n', 'result_matrix', 'status'],
+                 'definitions': {'cols': {'argument': 'result_matrix', 'axis': 2},
+                                 'k': {'argument': 'singular_values', 'axis': 1},
+                                 'rows': {'argument': 'result_matrix', 'axis': 1}},
+                 'dimension_inputs': {'cols': 'n', 'rows': 'm'},
+                 'dimensions': ['k', 'rows', 'cols'],
+                 'inputs': ['singular_values', 'm', 'n'],
+                 'logical_inputs': {},
+                 'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'result_matrix': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                              'singular_values': {'category': 'complex',
+                                                  'intent': 'in',
+                                                  'rank': 1}},
+                 'minimums': {'cols': 0, 'k': 0, 'rows': 0},
+                 'outputs': ['result_matrix'],
+                 'shapes': {'result_matrix': ['rows', 'cols'], 'singular_values': ['k']},
+                 'status': 'status',
+                 'symbol': 'scifort_svd_diagonal_c_diagsvd'}}
+
+    def diagsvd(self, singular_values, m, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('diagsvd', {'singular_values': singular_values, 'm': m, 'n': n}, out)
+
+class Svd_diagonal_c_batch(ArrayGroup):
+    _specs = {'diagsvd': {'arguments': ['singular_values', 'm', 'n', 'result_matrix', 'status'],
+                 'definitions': {'batch': {'argument': 'singular_values', 'axis': 1},
+                                 'cols': {'argument': 'result_matrix', 'axis': 3},
+                                 'k': {'argument': 'singular_values', 'axis': 2},
+                                 'rows': {'argument': 'result_matrix', 'axis': 2}},
+                 'dimension_inputs': {'cols': 'n', 'rows': 'm'},
+                 'dimensions': ['batch', 'k', 'rows', 'cols'],
+                 'inputs': ['singular_values', 'm', 'n'],
+                 'logical_inputs': {},
+                 'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'result_matrix': {'category': 'complex', 'intent': 'out', 'rank': 3},
+                              'singular_values': {'category': 'complex',
+                                                  'intent': 'in',
+                                                  'rank': 2}},
+                 'minimums': {'batch': 1, 'cols': 0, 'k': 0, 'rows': 0},
+                 'outputs': ['result_matrix'],
+                 'shapes': {'result_matrix': ['batch', 'rows', 'cols'],
+                            'singular_values': ['batch', 'k']},
+                 'status': 'status',
+                 'symbol': 'scifort_svd_diagonal_c_batch_diagsvd'}}
+
+    def diagsvd(self, singular_values, m, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('diagsvd', {'singular_values': singular_values, 'm': m, 'n': n}, out)
+
+class Svd_diagonal_i32(ArrayGroup):
+    _specs = {'diagsvd': {'arguments': ['singular_values', 'm', 'n', 'result_matrix', 'status'],
+                 'definitions': {'cols': {'argument': 'result_matrix', 'axis': 2},
+                                 'k': {'argument': 'singular_values', 'axis': 1},
+                                 'rows': {'argument': 'result_matrix', 'axis': 1}},
+                 'dimension_inputs': {'cols': 'n', 'rows': 'm'},
+                 'dimensions': ['k', 'rows', 'cols'],
+                 'inputs': ['singular_values', 'm', 'n'],
+                 'logical_inputs': {},
+                 'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'result_matrix': {'category': 'integer',
+                                                'integer_bits': 32,
+                                                'intent': 'out',
+                                                'rank': 2},
+                              'singular_values': {'category': 'integer',
+                                                  'integer_bits': 32,
+                                                  'intent': 'in',
+                                                  'rank': 1}},
+                 'minimums': {'cols': 0, 'k': 0, 'rows': 0},
+                 'outputs': ['result_matrix'],
+                 'shapes': {'result_matrix': ['rows', 'cols'], 'singular_values': ['k']},
+                 'status': 'status',
+                 'symbol': 'scifort_svd_diagonal_i32_diagsvd'}}
+
+    def diagsvd(self, singular_values, m, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('diagsvd', {'singular_values': singular_values, 'm': m, 'n': n}, out)
+
+class Svd_diagonal_i32_batch(ArrayGroup):
+    _specs = {'diagsvd': {'arguments': ['singular_values', 'm', 'n', 'result_matrix', 'status'],
+                 'definitions': {'batch': {'argument': 'singular_values', 'axis': 1},
+                                 'cols': {'argument': 'result_matrix', 'axis': 3},
+                                 'k': {'argument': 'singular_values', 'axis': 2},
+                                 'rows': {'argument': 'result_matrix', 'axis': 2}},
+                 'dimension_inputs': {'cols': 'n', 'rows': 'm'},
+                 'dimensions': ['batch', 'k', 'rows', 'cols'],
+                 'inputs': ['singular_values', 'm', 'n'],
+                 'logical_inputs': {},
+                 'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'result_matrix': {'category': 'integer',
+                                                'integer_bits': 32,
+                                                'intent': 'out',
+                                                'rank': 3},
+                              'singular_values': {'category': 'integer',
+                                                  'integer_bits': 32,
+                                                  'intent': 'in',
+                                                  'rank': 2}},
+                 'minimums': {'batch': 1, 'cols': 0, 'k': 0, 'rows': 0},
+                 'outputs': ['result_matrix'],
+                 'shapes': {'result_matrix': ['batch', 'rows', 'cols'],
+                            'singular_values': ['batch', 'k']},
+                 'status': 'status',
+                 'symbol': 'scifort_svd_diagonal_i32_batch_diagsvd'}}
+
+    def diagsvd(self, singular_values, m, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('diagsvd', {'singular_values': singular_values, 'm': m, 'n': n}, out)
+
+class Svd_diagonal_i64(ArrayGroup):
+    _specs = {'diagsvd': {'arguments': ['singular_values', 'm', 'n', 'result_matrix', 'status'],
+                 'definitions': {'cols': {'argument': 'result_matrix', 'axis': 2},
+                                 'k': {'argument': 'singular_values', 'axis': 1},
+                                 'rows': {'argument': 'result_matrix', 'axis': 1}},
+                 'dimension_inputs': {'cols': 'n', 'rows': 'm'},
+                 'dimensions': ['k', 'rows', 'cols'],
+                 'inputs': ['singular_values', 'm', 'n'],
+                 'logical_inputs': {},
+                 'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'result_matrix': {'category': 'integer',
+                                                'integer_bits': 64,
+                                                'intent': 'out',
+                                                'rank': 2},
+                              'singular_values': {'category': 'integer',
+                                                  'integer_bits': 64,
+                                                  'intent': 'in',
+                                                  'rank': 1}},
+                 'minimums': {'cols': 0, 'k': 0, 'rows': 0},
+                 'outputs': ['result_matrix'],
+                 'shapes': {'result_matrix': ['rows', 'cols'], 'singular_values': ['k']},
+                 'status': 'status',
+                 'symbol': 'scifort_svd_diagonal_i64_diagsvd'}}
+
+    def diagsvd(self, singular_values, m, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('diagsvd', {'singular_values': singular_values, 'm': m, 'n': n}, out)
+
+class Svd_diagonal_i64_batch(ArrayGroup):
+    _specs = {'diagsvd': {'arguments': ['singular_values', 'm', 'n', 'result_matrix', 'status'],
+                 'definitions': {'batch': {'argument': 'singular_values', 'axis': 1},
+                                 'cols': {'argument': 'result_matrix', 'axis': 3},
+                                 'k': {'argument': 'singular_values', 'axis': 2},
+                                 'rows': {'argument': 'result_matrix', 'axis': 2}},
+                 'dimension_inputs': {'cols': 'n', 'rows': 'm'},
+                 'dimensions': ['batch', 'k', 'rows', 'cols'],
+                 'inputs': ['singular_values', 'm', 'n'],
+                 'logical_inputs': {},
+                 'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'result_matrix': {'category': 'integer',
+                                                'integer_bits': 64,
+                                                'intent': 'out',
+                                                'rank': 3},
+                              'singular_values': {'category': 'integer',
+                                                  'integer_bits': 64,
+                                                  'intent': 'in',
+                                                  'rank': 2}},
+                 'minimums': {'batch': 1, 'cols': 0, 'k': 0, 'rows': 0},
+                 'outputs': ['result_matrix'],
+                 'shapes': {'result_matrix': ['batch', 'rows', 'cols'],
+                            'singular_values': ['batch', 'k']},
+                 'status': 'status',
+                 'symbol': 'scifort_svd_diagonal_i64_batch_diagsvd'}}
+
+    def diagsvd(self, singular_values, m, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('diagsvd', {'singular_values': singular_values, 'm': m, 'n': n}, out)
+
+class Svd_diagonal_r(ArrayGroup):
+    _specs = {'diagsvd': {'arguments': ['singular_values', 'm', 'n', 'result_matrix', 'status'],
+                 'definitions': {'cols': {'argument': 'result_matrix', 'axis': 2},
+                                 'k': {'argument': 'singular_values', 'axis': 1},
+                                 'rows': {'argument': 'result_matrix', 'axis': 1}},
+                 'dimension_inputs': {'cols': 'n', 'rows': 'm'},
+                 'dimensions': ['k', 'rows', 'cols'],
+                 'inputs': ['singular_values', 'm', 'n'],
+                 'logical_inputs': {},
+                 'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'result_matrix': {'category': 'real', 'intent': 'out', 'rank': 2},
+                              'singular_values': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                 'minimums': {'cols': 0, 'k': 0, 'rows': 0},
+                 'outputs': ['result_matrix'],
+                 'shapes': {'result_matrix': ['rows', 'cols'], 'singular_values': ['k']},
+                 'status': 'status',
+                 'symbol': 'scifort_svd_diagonal_r_diagsvd'}}
+
+    def diagsvd(self, singular_values, m, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('diagsvd', {'singular_values': singular_values, 'm': m, 'n': n}, out)
+
+class Svd_diagonal_r_batch(ArrayGroup):
+    _specs = {'diagsvd': {'arguments': ['singular_values', 'm', 'n', 'result_matrix', 'status'],
+                 'definitions': {'batch': {'argument': 'singular_values', 'axis': 1},
+                                 'cols': {'argument': 'result_matrix', 'axis': 3},
+                                 'k': {'argument': 'singular_values', 'axis': 2},
+                                 'rows': {'argument': 'result_matrix', 'axis': 2}},
+                 'dimension_inputs': {'cols': 'n', 'rows': 'm'},
+                 'dimensions': ['batch', 'k', 'rows', 'cols'],
+                 'inputs': ['singular_values', 'm', 'n'],
+                 'logical_inputs': {},
+                 'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'result_matrix': {'category': 'real', 'intent': 'out', 'rank': 3},
+                              'singular_values': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                 'minimums': {'batch': 1, 'cols': 0, 'k': 0, 'rows': 0},
+                 'outputs': ['result_matrix'],
+                 'shapes': {'result_matrix': ['batch', 'rows', 'cols'],
+                            'singular_values': ['batch', 'k']},
+                 'status': 'status',
+                 'symbol': 'scifort_svd_diagonal_r_batch_diagsvd'}}
+
+    def diagsvd(self, singular_values, m, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('diagsvd', {'singular_values': singular_values, 'm': m, 'n': n}, out)
+
 class Svd_real(ArrayGroup):
     _specs = {'cond2': {'arguments': ['a', 'condition', 'status', 'has_max_sweeps', 'max_sweeps'],
                'definitions': {'m': {'argument': 'a', 'axis': 1},
@@ -168700,6 +169866,8 @@ class API(Library):
         self.complex_zeros = Complex_zeros(self._library)
         self.complex_zeta_values = Complex_zeta_values(self._library)
         self.contingency_slices = Contingency_slices(self._library)
+        self.cs_decomp_complex = Cs_decomp_complex(self._library)
+        self.cs_decomp_real = Cs_decomp_real(self._library)
         self.dense_complex = Dense_complex(self._library)
         self.dense_complex_matrix = Dense_complex_matrix(self._library)
         self.dense_real = Dense_real(self._library)
@@ -168714,6 +169882,12 @@ class API(Library):
         self.ecdf_bridge = Ecdf_bridge(self._library)
         self.eig_complex = Eig_complex(self._library)
         self.eig_real = Eig_real(self._library)
+        self.eig_real_basis_complex = Eig_real_basis_complex(self._library)
+        self.eig_real_basis_complex_batch = Eig_real_basis_complex_batch(self._library)
+        self.eig_real_basis_real = Eig_real_basis_real(self._library)
+        self.eig_real_basis_real_batch = Eig_real_basis_real_batch(self._library)
+        self.eig_real_basis_real_values = Eig_real_basis_real_values(self._library)
+        self.eig_real_basis_real_values_batch = Eig_real_basis_real_values_batch(self._library)
         self.ellipsoidal_values = Ellipsoidal_values(self._library)
         self.fit_batch = Fit_batch(self._library)
         self.fit_bridge = Fit_bridge(self._library)
@@ -168936,6 +170110,14 @@ class API(Library):
         self.qr_edit_complex_vector = Qr_edit_complex_vector(self._library)
         self.qr_edit_real_matrix = Qr_edit_real_matrix(self._library)
         self.qr_edit_real_vector = Qr_edit_real_vector(self._library)
+        self.qr_map_cc_matrix = Qr_map_cc_matrix(self._library)
+        self.qr_map_cc_vector = Qr_map_cc_vector(self._library)
+        self.qr_map_cr_matrix = Qr_map_cr_matrix(self._library)
+        self.qr_map_cr_vector = Qr_map_cr_vector(self._library)
+        self.qr_map_rc_matrix = Qr_map_rc_matrix(self._library)
+        self.qr_map_rc_vector = Qr_map_rc_vector(self._library)
+        self.qr_map_rr_matrix = Qr_map_rr_matrix(self._library)
+        self.qr_map_rr_vector = Qr_map_rr_vector(self._library)
         self.qr_real = Qr_real(self._library)
         self.qr_real_matrix = Qr_real_matrix(self._library)
         self.quadrature = Quadrature(self._library)
@@ -168978,6 +170160,14 @@ class API(Library):
         self.summary_batch = Summary_batch(self._library)
         self.survival = Survival(self._library)
         self.svd_complex = Svd_complex(self._library)
+        self.svd_diagonal_c = Svd_diagonal_c(self._library)
+        self.svd_diagonal_c_batch = Svd_diagonal_c_batch(self._library)
+        self.svd_diagonal_i32 = Svd_diagonal_i32(self._library)
+        self.svd_diagonal_i32_batch = Svd_diagonal_i32_batch(self._library)
+        self.svd_diagonal_i64 = Svd_diagonal_i64(self._library)
+        self.svd_diagonal_i64_batch = Svd_diagonal_i64_batch(self._library)
+        self.svd_diagonal_r = Svd_diagonal_r(self._library)
+        self.svd_diagonal_r_batch = Svd_diagonal_r_batch(self._library)
         self.svd_real = Svd_real(self._library)
         self.toeplitz_cc = Toeplitz_cc(self._library)
         self.toeplitz_cc_matrix = Toeplitz_cc_matrix(self._library)

@@ -1,0 +1,95 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "singular_values",
+        "m",
+        "n",
+        "result_matrix",
+        "status"
+      ],
+      "dimension_inputs": {
+        "cols": "n",
+        "rows": "m"
+      },
+      "dimension_order": [
+        "batch",
+        "k",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "batch": 1,
+        "cols": 0,
+        "k": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "result_matrix": {
+          "bits": 32,
+          "kind": "int32",
+          "module": "iso_fortran_env"
+        },
+        "singular_values": {
+          "bits": 32,
+          "kind": "int32",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "diagsvd_i32_2",
+      "optional_promoted_to_required": [],
+      "procedure": "diagsvd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "singular_values",
+            "axis": 1
+          },
+          "cols": {
+            "argument": "result_matrix",
+            "axis": 3
+          },
+          "k": {
+            "argument": "singular_values",
+            "axis": 2
+          },
+          "rows": {
+            "argument": "result_matrix",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 1,
+          "cols": 0,
+          "k": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "result_matrix": [
+          "batch",
+          "rows",
+          "cols"
+        ],
+        "singular_values": [
+          "batch",
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_svd_diagonal_i32_batch_diagsvd"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_diagsvd.f90",
+  "source_sha256": "aeb632a28a3cdfaa80995ae79b4a9fe16ec0cfb7dcccc286c230e217c4f1b464"
+}

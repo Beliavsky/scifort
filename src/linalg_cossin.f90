@@ -68,8 +68,10 @@ contains
     ! Known columns are renormalized by two-pass modified Gram-Schmidt.
     ! Remaining columns are chosen greedily from the coordinate basis.
     subroutine complete_basis(a, present_column, status)
-        complex(dp), intent(inout) :: a(:, :) !! n-by-n matrix, known columns on entry
-        logical, intent(inout) :: present_column(:) !! true for known columns
+        !! Reorthogonalize known columns and complete an orthonormal square basis.
+        !! n=size(a,1)=size(a,2)>=1; present_column has n flags.
+        complex(dp), intent(inout) :: a(:, :) !! shape (n,n); known columns on entry, completed basis on success
+        logical, intent(inout) :: present_column(:) !! shape (n); true for known columns
         integer, intent(out) :: status !! success or no_convergence
         complex(dp), allocatable :: trial(:), best_trial(:), basis(:)
         real(dp) :: best_norm, trial_norm
@@ -116,14 +118,29 @@ contains
     end subroutine complete_basis
 
     subroutine cossin_separate_complex(x, p, q, u1, u2, theta, v1h, v2h, status, swap_sign)
-        complex(dp), intent(in) :: x(:, :) !! m-by-m approximately unitary matrix
+        !! Return diagonal unitary/orthogonal blocks and principal cosine-sine angles.
+        !! @dimension m = size(x,1)
+        !! @require m >= 2
+        !! @dimension pd = size(u1,1)
+        !! @require pd >= 0
+        !! @dimension mp = size(u2,1)
+        !! @require mp >= 0
+        !! @dimension angles = size(theta,1)
+        !! @require angles >= 0
+        !! @dimension qd = size(v1h,1)
+        !! @require qd >= 0
+        !! @dimension mq = size(v2h,1)
+        !! @require mq >= 0
+        !! m=size(x,1)>=2; X is square and approximately orthogonal/unitary; 1<=p,q<m.
+        !! pd=p; qd=q; mp=m-p; mq=m-q; angles=min(p,mp,q,mq)>=1.
+        complex(dp), intent(in) :: x(:, :) !! shape (m,m); m-by-m approximately unitary matrix
         integer, intent(in) :: p !! upper block row count, 0 < p < m
         integer, intent(in) :: q !! left block column count, 0 < q < m
-        complex(dp), intent(out) :: u1(:, :) !! upper p-by-p unitary factor
-        complex(dp), intent(out) :: u2(:, :) !! lower (m-p)-by-(m-p) unitary factor
-        real(dp), intent(out) :: theta(:) !! min(p,m-p,q,m-q) CS angles in [0,pi/2]
-        complex(dp), intent(out) :: v1h(:, :) !! q-by-q conjugate right factor
-        complex(dp), intent(out) :: v2h(:, :) !! (m-q)-by-(m-q) conjugate right factor
+        complex(dp), intent(out) :: u1(:, :) !! shape (pd,pd); upper p-by-p unitary factor
+        complex(dp), intent(out) :: u2(:, :) !! shape (mp,mp); lower (m-p)-by-(m-p) unitary factor
+        real(dp), intent(out) :: theta(:) !! shape (angles); min(p,m-p,q,m-q) CS angles in [0,pi/2]
+        complex(dp), intent(out) :: v1h(:, :) !! shape (qd,qd); q-by-q conjugate right factor
+        complex(dp), intent(out) :: v2h(:, :) !! shape (mq,mq); (m-q)-by-(m-q) conjugate right factor
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: swap_sign !! exchange signs of sine / off-diagonal identity blocks
         complex(dp), allocatable :: v1(:, :), v2(:, :), u2_work(:, :), z(:)
@@ -231,14 +248,29 @@ contains
     end subroutine cossin_separate_complex
 
     subroutine cossin_separate_real(x, p, q, u1, u2, theta, v1t, v2t, status, swap_sign)
-        real(dp), intent(in) :: x(:, :) !! m-by-m approximately orthogonal matrix
+        !! Return diagonal unitary/orthogonal blocks and principal cosine-sine angles.
+        !! @dimension m = size(x,1)
+        !! @require m >= 2
+        !! @dimension pd = size(u1,1)
+        !! @require pd >= 0
+        !! @dimension mp = size(u2,1)
+        !! @require mp >= 0
+        !! @dimension angles = size(theta,1)
+        !! @require angles >= 0
+        !! @dimension qd = size(v1t,1)
+        !! @require qd >= 0
+        !! @dimension mq = size(v2t,1)
+        !! @require mq >= 0
+        !! m=size(x,1)>=2; X is square and approximately orthogonal/unitary; 1<=p,q<m.
+        !! pd=p; qd=q; mp=m-p; mq=m-q; angles=min(p,mp,q,mq)>=1.
+        real(dp), intent(in) :: x(:, :) !! shape (m,m); m-by-m approximately orthogonal matrix
         integer, intent(in) :: p !! upper block row count
         integer, intent(in) :: q !! left block column count
-        real(dp), intent(out) :: u1(:, :) !! p-by-p orthogonal factor
-        real(dp), intent(out) :: u2(:, :) !! (m-p)-by-(m-p) orthogonal factor
-        real(dp), intent(out) :: theta(:) !! CS angles in radians
-        real(dp), intent(out) :: v1t(:, :) !! q-by-q transposed right factor
-        real(dp), intent(out) :: v2t(:, :) !! (m-q)-by-(m-q) transposed right factor
+        real(dp), intent(out) :: u1(:, :) !! shape (pd,pd); p-by-p orthogonal factor
+        real(dp), intent(out) :: u2(:, :) !! shape (mp,mp); (m-p)-by-(m-p) orthogonal factor
+        real(dp), intent(out) :: theta(:) !! shape (angles); CS angles in radians
+        real(dp), intent(out) :: v1t(:, :) !! shape (qd,qd); q-by-q transposed right factor
+        real(dp), intent(out) :: v2t(:, :) !! shape (mq,mq); (m-q)-by-(m-q) transposed right factor
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: swap_sign !! exchange sine block signs
         complex(dp), allocatable :: u1c(:, :), u2c(:, :), v1c(:, :), v2c(:, :)
@@ -272,11 +304,13 @@ contains
 
     ! Build SciPy's canonical CS middle matrix, including the case p/=q.
     pure subroutine middle_factor(m, p, q, theta, cs, flip)
+        !! Construct the canonical real CS middle matrix from its angles.
+        !! m>=2; 1<=p,q<m; r=min(p,m-p,q,m-q); theta has r entries and cs is (m,m).
         integer, intent(in) :: m !! full matrix order
         integer, intent(in) :: p !! top block row count
         integer, intent(in) :: q !! left block column count
-        real(dp), intent(in) :: theta(:) !! r CS angles
-        real(dp), intent(out) :: cs(:, :) !! m-by-m canonical CS factor
+        real(dp), intent(in) :: theta(:) !! shape (r); CS angles
+        real(dp), intent(out) :: cs(:, :) !! shape (m,m); canonical CS factor
         logical, intent(in) :: flip !! swap signs on off-diagonal terms
         integer :: n11, n12, n21, n22, r, i, sgn
         real(dp) :: c, s
@@ -312,12 +346,26 @@ contains
     end subroutine middle_factor
 
     subroutine cossin_complex(x, p, q, u, cs, vh, status, swap_sign, compute_u, compute_vh)
-        complex(dp), intent(in) :: x(:, :) !! m-by-m unitary input
+        !! Compute a complete cosine-sine decomposition of an orthogonal/unitary matrix.
+        !! @dimension m = size(x,1)
+        !! @require m >= 2
+        !! @dimension urows = size(u,1)
+        !! @require urows >= 0
+        !! @dimension ucols = size(u,2)
+        !! @require ucols >= 0
+        !! @dimension vrows = size(vh,1)
+        !! @require vrows >= 0
+        !! @dimension vcols = size(vh,2)
+        !! @require vcols >= 0
+        !! m=size(x,1)>=2; X is square and approximately orthogonal/unitary; 1<=p,q<m.
+        !! Enabled U and V require shape (m,m); disabled factors accept (0,0) or (m,m).
+        !! CS has shape (m,m); compute flags control publication, not all internal arithmetic.
+        complex(dp), intent(in) :: x(:, :) !! shape (m,m); m-by-m unitary input
         integer, intent(in) :: p !! partition row count, 0 < p < m
         integer, intent(in) :: q !! partition column count, 0 < q < m
-        complex(dp), intent(out) :: u(:, :) !! m-by-m block-unitary, or empty when disabled
-        real(dp), intent(out) :: cs(:, :) !! m-by-m real CS middle factor
-        complex(dp), intent(out) :: vh(:, :) !! m-by-m block-unitary, or empty when disabled
+        complex(dp), intent(out) :: u(:, :) !! shape (urows,ucols); m-by-m block-unitary, or empty when disabled
+        real(dp), intent(out) :: cs(:, :) !! shape (m,m); m-by-m real CS middle factor
+        complex(dp), intent(out) :: vh(:, :) !! shape (vrows,vcols); m-by-m block-unitary, or empty when disabled
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: swap_sign !! use alternative CS signs; default false
         logical, intent(in), optional :: compute_u !! return U (default true)
@@ -359,12 +407,26 @@ contains
     end subroutine cossin_complex
 
     subroutine cossin_real(x, p, q, u, cs, vt, status, swap_sign, compute_u, compute_vh)
-        real(dp), intent(in) :: x(:, :) !! m-by-m orthogonal input
+        !! Compute a complete cosine-sine decomposition of an orthogonal/unitary matrix.
+        !! @dimension m = size(x,1)
+        !! @require m >= 2
+        !! @dimension urows = size(u,1)
+        !! @require urows >= 0
+        !! @dimension ucols = size(u,2)
+        !! @require ucols >= 0
+        !! @dimension vrows = size(vt,1)
+        !! @require vrows >= 0
+        !! @dimension vcols = size(vt,2)
+        !! @require vcols >= 0
+        !! m=size(x,1)>=2; X is square and approximately orthogonal/unitary; 1<=p,q<m.
+        !! Enabled U and V require shape (m,m); disabled factors accept (0,0) or (m,m).
+        !! CS has shape (m,m); compute flags control publication, not all internal arithmetic.
+        real(dp), intent(in) :: x(:, :) !! shape (m,m); m-by-m orthogonal input
         integer, intent(in) :: p !! partition row count
         integer, intent(in) :: q !! partition column count
-        real(dp), intent(out) :: u(:, :) !! m-by-m block-orthogonal, or empty when disabled
-        real(dp), intent(out) :: cs(:, :) !! m-by-m real CS middle factor
-        real(dp), intent(out) :: vt(:, :) !! m-by-m block-orthogonal, or empty when disabled
+        real(dp), intent(out) :: u(:, :) !! shape (urows,ucols); m-by-m block-orthogonal, or empty when disabled
+        real(dp), intent(out) :: cs(:, :) !! shape (m,m); m-by-m real CS middle factor
+        real(dp), intent(out) :: vt(:, :) !! shape (vrows,vcols); m-by-m block-orthogonal, or empty when disabled
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: swap_sign !! use alternative CS signs
         logical, intent(in), optional :: compute_u !! return U (default true)

@@ -25,10 +25,16 @@ module scifort_linalg_cdf2rdf
 contains
 
     pure subroutine cdf2rdf_complex(w, v, wr, vr, status)
-        complex(dp), intent(in) :: w(:) !! eigenvalues of a real n-by-n matrix
-        complex(dp), intent(in) :: v(:, :) !! corresponding right eigenvectors, columns (n,n)
-        real(dp), intent(out) :: wr(:, :) !! real n-by-n block eigenvalue matrix
-        real(dp), intent(out) :: vr(:, :) !! real n-by-n invariant-basis matrix
+        !! Convert a real matrix eigendecomposition into real block eigenvalues and invariant-basis columns.
+        !! @dimension n = size(w,1)
+        !! @require n >= 0
+        !! n is the eigenvalue count, including zero; corresponding vector/result matrices are square.
+        !! Nonreal roots must pair in occurrence order; real roots may separate pair members.
+        !! Native pair tolerances apply; the first vector of each pair supplies its real basis.
+        complex(dp), intent(in) :: w(:) !! shape (n); eigenvalues of a real n-by-n matrix
+        complex(dp), intent(in) :: v(:, :) !! shape (n,n); corresponding right eigenvectors, columns (n,n)
+        real(dp), intent(out) :: wr(:, :) !! shape (n,n); real n-by-n block eigenvalue matrix
+        real(dp), intent(out) :: vr(:, :) !! shape (n,n); real n-by-n invariant-basis matrix
         integer, intent(out) :: status !! success, invalid shape/pairs, or nonfinite input
 
         integer :: n, i, first
@@ -94,8 +100,10 @@ contains
     end subroutine cdf2rdf_complex
 
     pure logical function valid_conjugate_pairs(w, nonreal) result(ok)
-        complex(dp), intent(in) :: w(:) !! finite eigenvalues
-        logical, intent(in) :: nonreal(:) !! candidate members of conjugate pairs
+        !! Validate successive nonreal occurrences as conjugate pairs.
+        !! n=size(w)>=0; nonreal has the same length.
+        complex(dp), intent(in) :: w(:) !! shape (n); finite eigenvalues
+        logical, intent(in) :: nonreal(:) !! shape (n); candidate members of conjugate pairs
         real(dp), parameter :: pair_tolerance = 128.0_dp * epsilon(1.0_dp)
         real(dp) :: scale
         integer :: i, first
@@ -116,10 +124,19 @@ contains
     end function valid_conjugate_pairs
 
     pure subroutine cdf2rdf_complex_batch(w, v, wr, vr, status)
-        complex(dp), intent(in) :: w(:, :) !! eigenvalues (batch,n), batch >=1
-        complex(dp), intent(in) :: v(:, :, :) !! right eigenvectors (batch,n,n)
-        real(dp), intent(out) :: wr(:, :, :) !! real block matrices (batch,n,n)
-        real(dp), intent(out) :: vr(:, :, :) !! real basis matrices (batch,n,n)
+        !! Convert a real matrix eigendecomposition into real block eigenvalues and invariant-basis columns.
+        !! @dimension batch = size(w,1)
+        !! @require batch >= 1
+        !! @dimension n = size(w,2)
+        !! @require n >= 0
+        !! n is the eigenvalue count, including zero; corresponding vector/result matrices are square.
+        !! Nonreal roots must pair in occurrence order; real roots may separate pair members.
+        !! Native pair tolerances apply; the first vector of each pair supplies its real basis.
+        !! batch>=1; empty leading batches are rejected.
+        complex(dp), intent(in) :: w(:, :) !! shape (batch,n); eigenvalues (batch,n), batch >=1
+        complex(dp), intent(in) :: v(:, :, :) !! shape (batch,n,n); right eigenvectors (batch,n,n)
+        real(dp), intent(out) :: wr(:, :, :) !! shape (batch,n,n); real block matrices (batch,n,n)
+        real(dp), intent(out) :: vr(:, :, :) !! shape (batch,n,n); real basis matrices (batch,n,n)
         integer, intent(out) :: status !! shared success or first batch failure
 
         integer :: nb, n, b
@@ -145,10 +162,16 @@ contains
     end subroutine cdf2rdf_complex_batch
 
     pure subroutine cdf2rdf_real(w, v, wr, vr, status)
-        real(dp), intent(in) :: w(:) !! real eigenvalues (n)
-        real(dp), intent(in) :: v(:, :) !! real right eigenvectors (n,n)
-        real(dp), intent(out) :: wr(:, :) !! diagonal eigenvalue matrix (n,n)
-        real(dp), intent(out) :: vr(:, :) !! unchanged real eigenvectors (n,n)
+        !! Convert a real matrix eigendecomposition into real block eigenvalues and invariant-basis columns.
+        !! @dimension n = size(w,1)
+        !! @require n >= 0
+        !! n is the eigenvalue count, including zero; corresponding vector/result matrices are square.
+        !! Nonreal roots must pair in occurrence order; real roots may separate pair members.
+        !! Native pair tolerances apply; the first vector of each pair supplies its real basis.
+        real(dp), intent(in) :: w(:) !! shape (n); real eigenvalues (n)
+        real(dp), intent(in) :: v(:, :) !! shape (n,n); real right eigenvectors (n,n)
+        real(dp), intent(out) :: wr(:, :) !! shape (n,n); diagonal eigenvalue matrix (n,n)
+        real(dp), intent(out) :: vr(:, :) !! shape (n,n); unchanged real eigenvectors (n,n)
         integer, intent(out) :: status !! status of shape and finite checks
 
         integer :: n, i
@@ -171,10 +194,19 @@ contains
     end subroutine cdf2rdf_real
 
     pure subroutine cdf2rdf_real_batch(w, v, wr, vr, status)
-        real(dp), intent(in) :: w(:, :) !! eigenvalues (batch,n), batch >= 1
-        real(dp), intent(in) :: v(:, :, :) !! eigenvectors (batch,n,n)
-        real(dp), intent(out) :: wr(:, :, :) !! diagonal matrices (batch,n,n)
-        real(dp), intent(out) :: vr(:, :, :) !! unchanged eigenvectors (batch,n,n)
+        !! Convert a real matrix eigendecomposition into real block eigenvalues and invariant-basis columns.
+        !! @dimension batch = size(w,1)
+        !! @require batch >= 1
+        !! @dimension n = size(w,2)
+        !! @require n >= 0
+        !! n is the eigenvalue count, including zero; corresponding vector/result matrices are square.
+        !! Nonreal roots must pair in occurrence order; real roots may separate pair members.
+        !! Native pair tolerances apply; the first vector of each pair supplies its real basis.
+        !! batch>=1; empty leading batches are rejected.
+        real(dp), intent(in) :: w(:, :) !! shape (batch,n); eigenvalues (batch,n), batch >= 1
+        real(dp), intent(in) :: v(:, :, :) !! shape (batch,n,n); eigenvectors (batch,n,n)
+        real(dp), intent(out) :: wr(:, :, :) !! shape (batch,n,n); diagonal matrices (batch,n,n)
+        real(dp), intent(out) :: vr(:, :, :) !! shape (batch,n,n); unchanged eigenvectors (batch,n,n)
         integer, intent(out) :: status !! success, shape error or nonfinite input
 
         integer :: nb, n, b
@@ -200,20 +232,35 @@ contains
     end subroutine cdf2rdf_real_batch
 
     pure subroutine cdf2rdf_real_values(w, v, wr, vr, status)
-        real(dp), intent(in) :: w(:) !! real eigenvalues (n)
-        complex(dp), intent(in) :: v(:, :) !! corresponding complex right eigenvectors (n,n)
-        real(dp), intent(out) :: wr(:, :) !! diagonal eigenvalue matrix (n,n)
-        real(dp), intent(out) :: vr(:, :) !! real parts of the eigenvectors (n,n)
+        !! Convert a real matrix eigendecomposition into real block eigenvalues and invariant-basis columns.
+        !! @dimension n = size(w,1)
+        !! @require n >= 0
+        !! n is the eigenvalue count, including zero; corresponding vector/result matrices are square.
+        !! Nonreal roots must pair in occurrence order; real roots may separate pair members.
+        !! Native pair tolerances apply; the first vector of each pair supplies its real basis.
+        real(dp), intent(in) :: w(:) !! shape (n); real eigenvalues (n)
+        complex(dp), intent(in) :: v(:, :) !! shape (n,n); corresponding complex right eigenvectors (n,n)
+        real(dp), intent(out) :: wr(:, :) !! shape (n,n); diagonal eigenvalue matrix (n,n)
+        real(dp), intent(out) :: vr(:, :) !! shape (n,n); real parts of the eigenvectors (n,n)
         integer, intent(out) :: status !! success, shape error or nonfinite input
 
         call cdf2rdf_complex(cmplx(w,0.0_dp,dp), v, wr, vr, status)
     end subroutine cdf2rdf_real_values
 
     pure subroutine cdf2rdf_real_values_batch(w, v, wr, vr, status)
-        real(dp), intent(in) :: w(:, :) !! real eigenvalues (batch,n)
-        complex(dp), intent(in) :: v(:, :, :) !! right eigenvectors (batch,n,n)
-        real(dp), intent(out) :: wr(:, :, :) !! diagonal block matrices (batch,n,n)
-        real(dp), intent(out) :: vr(:, :, :) !! real eigenvectors (batch,n,n)
+        !! Convert a real matrix eigendecomposition into real block eigenvalues and invariant-basis columns.
+        !! @dimension batch = size(w,1)
+        !! @require batch >= 1
+        !! @dimension n = size(w,2)
+        !! @require n >= 0
+        !! n is the eigenvalue count, including zero; corresponding vector/result matrices are square.
+        !! Nonreal roots must pair in occurrence order; real roots may separate pair members.
+        !! Native pair tolerances apply; the first vector of each pair supplies its real basis.
+        !! batch>=1; empty leading batches are rejected.
+        real(dp), intent(in) :: w(:, :) !! shape (batch,n); real eigenvalues (batch,n)
+        complex(dp), intent(in) :: v(:, :, :) !! shape (batch,n,n); right eigenvectors (batch,n,n)
+        real(dp), intent(out) :: wr(:, :, :) !! shape (batch,n,n); diagonal block matrices (batch,n,n)
+        real(dp), intent(out) :: vr(:, :, :) !! shape (batch,n,n); real eigenvectors (batch,n,n)
         integer, intent(out) :: status !! success, shape error or nonfinite input
 
         call cdf2rdf_complex_batch(cmplx(w,0.0_dp,dp), v, wr, vr, status)

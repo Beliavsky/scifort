@@ -46,6 +46,8 @@
     "complex_zeros",
     "complex_zeta_values",
     "contingency_slices",
+    "cs_decomp_complex",
+    "cs_decomp_real",
     "dense_complex",
     "dense_complex_matrix",
     "dense_real",
@@ -60,6 +62,12 @@
     "ecdf_bridge",
     "eig_complex",
     "eig_real",
+    "eig_real_basis_complex",
+    "eig_real_basis_complex_batch",
+    "eig_real_basis_real",
+    "eig_real_basis_real_batch",
+    "eig_real_basis_real_values",
+    "eig_real_basis_real_values_batch",
     "ellipsoidal_values",
     "fit_batch",
     "fit_bridge",
@@ -282,6 +290,14 @@
     "qr_edit_complex_vector",
     "qr_edit_real_matrix",
     "qr_edit_real_vector",
+    "qr_map_cc_matrix",
+    "qr_map_cc_vector",
+    "qr_map_cr_matrix",
+    "qr_map_cr_vector",
+    "qr_map_rc_matrix",
+    "qr_map_rc_vector",
+    "qr_map_rr_matrix",
+    "qr_map_rr_vector",
     "qr_real",
     "qr_real_matrix",
     "quadrature",
@@ -324,6 +340,14 @@
     "summary_batch",
     "survival",
     "svd_complex",
+    "svd_diagonal_c",
+    "svd_diagonal_c_batch",
+    "svd_diagonal_i32",
+    "svd_diagonal_i32_batch",
+    "svd_diagonal_i64",
+    "svd_diagonal_i64_batch",
+    "svd_diagonal_r",
+    "svd_diagonal_r_batch",
     "svd_real",
     "toeplitz_cc",
     "toeplitz_cc_matrix",
@@ -1541,6 +1565,14 @@
       "src/c_api/crystalball_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/cs_decomp_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_cossin.f90"
+    ],
+    "src/c_api/generated/cs_decomp_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_cossin.f90"
+    ],
     "src/c_api/generated/dense_complex_generated.f90": [
       "src/kinds.f90",
       "src/linalg_dense.f90"
@@ -1628,6 +1660,30 @@
     "src/c_api/generated/eig_complex_generated.f90": [
       "src/kinds.f90",
       "src/linalg_general_eigen.f90"
+    ],
+    "src/c_api/generated/eig_real_basis_complex_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_cdf2rdf.f90"
+    ],
+    "src/c_api/generated/eig_real_basis_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_cdf2rdf.f90"
+    ],
+    "src/c_api/generated/eig_real_basis_real_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_cdf2rdf.f90"
+    ],
+    "src/c_api/generated/eig_real_basis_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_cdf2rdf.f90"
+    ],
+    "src/c_api/generated/eig_real_basis_real_values_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_cdf2rdf.f90"
+    ],
+    "src/c_api/generated/eig_real_basis_real_values_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_cdf2rdf.f90"
     ],
     "src/c_api/generated/eig_real_generated.f90": [
       "src/kinds.f90",
@@ -2955,6 +3011,38 @@
       "src/kinds.f90",
       "src/linalg_qr_updates.f90"
     ],
+    "src/c_api/generated/qr_map_cc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_multiply.f90"
+    ],
+    "src/c_api/generated/qr_map_cc_vector_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_multiply.f90"
+    ],
+    "src/c_api/generated/qr_map_cr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_multiply.f90"
+    ],
+    "src/c_api/generated/qr_map_cr_vector_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_multiply.f90"
+    ],
+    "src/c_api/generated/qr_map_rc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_multiply.f90"
+    ],
+    "src/c_api/generated/qr_map_rc_vector_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_multiply.f90"
+    ],
+    "src/c_api/generated/qr_map_rr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_multiply.f90"
+    ],
+    "src/c_api/generated/qr_map_rr_vector_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_multiply.f90"
+    ],
     "src/c_api/generated/qr_real_generated.f90": [
       "src/kinds.f90",
       "src/linalg_qr.f90"
@@ -3204,6 +3292,38 @@
     "src/c_api/generated/svd_complex_generated.f90": [
       "src/kinds.f90",
       "src/linalg_svd.f90"
+    ],
+    "src/c_api/generated/svd_diagonal_c_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_diagsvd.f90"
+    ],
+    "src/c_api/generated/svd_diagonal_c_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_diagsvd.f90"
+    ],
+    "src/c_api/generated/svd_diagonal_i32_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_diagsvd.f90"
+    ],
+    "src/c_api/generated/svd_diagonal_i32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_diagsvd.f90"
+    ],
+    "src/c_api/generated/svd_diagonal_i64_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_diagsvd.f90"
+    ],
+    "src/c_api/generated/svd_diagonal_i64_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_diagsvd.f90"
+    ],
+    "src/c_api/generated/svd_diagonal_r_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_diagsvd.f90"
+    ],
+    "src/c_api/generated/svd_diagonal_r_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_diagsvd.f90"
     ],
     "src/c_api/generated/svd_real_generated.f90": [
       "src/kinds.f90",
@@ -4580,6 +4700,10 @@
       "src/kinds.f90",
       "src/linalg.f90"
     ],
+    "src/linalg_cdf2rdf.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_circulant.f90": [
       "src/kinds.f90",
       "src/linalg.f90",
@@ -4592,6 +4716,11 @@
     "src/linalg_convolution_matrix.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
+    ],
+    "src/linalg_cossin.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_svd.f90"
     ],
     "src/linalg_dense.f90": [
       "src/kinds.f90",
@@ -4611,6 +4740,10 @@
       "src/linalg_lu.f90"
     ],
     "src/linalg_dft.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_diagsvd.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
     ],
@@ -4745,6 +4878,11 @@
       "src/kinds.f90",
       "src/linalg.f90",
       "src/linalg_svd.f90"
+    ],
+    "src/linalg_qr_multiply.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_qr.f90"
     ],
     "src/linalg_qr_updates.f90": [
       "src/kinds.f90",
@@ -6671,6 +6809,8 @@
     "scifort_c_api_generated_continuous_likelihood_nd": "src/c_api/generated/continuous_likelihood_nd_generated.f90",
     "scifort_c_api_generated_cosine": "src/c_api/generated/cosine_generated.f90",
     "scifort_c_api_generated_crystalball": "src/c_api/generated/crystalball_generated.f90",
+    "scifort_c_api_generated_cs_decomp_complex": "src/c_api/generated/cs_decomp_complex_generated.f90",
+    "scifort_c_api_generated_cs_decomp_real": "src/c_api/generated/cs_decomp_real_generated.f90",
     "scifort_c_api_generated_dense_complex": "src/c_api/generated/dense_complex_generated.f90",
     "scifort_c_api_generated_dense_complex_matrix": "src/c_api/generated/dense_complex_matrix_generated.f90",
     "scifort_c_api_generated_dense_real": "src/c_api/generated/dense_real_generated.f90",
@@ -6693,6 +6833,12 @@
     "scifort_c_api_generated_ecdf": "src/c_api/generated/ecdf_generated.f90",
     "scifort_c_api_generated_eig_complex": "src/c_api/generated/eig_complex_generated.f90",
     "scifort_c_api_generated_eig_real": "src/c_api/generated/eig_real_generated.f90",
+    "scifort_c_api_generated_eig_real_basis_complex": "src/c_api/generated/eig_real_basis_complex_generated.f90",
+    "scifort_c_api_generated_eig_real_basis_complex_batch": "src/c_api/generated/eig_real_basis_complex_batch_generated.f90",
+    "scifort_c_api_generated_eig_real_basis_real": "src/c_api/generated/eig_real_basis_real_generated.f90",
+    "scifort_c_api_generated_eig_real_basis_real_batch": "src/c_api/generated/eig_real_basis_real_batch_generated.f90",
+    "scifort_c_api_generated_eig_real_basis_real_values": "src/c_api/generated/eig_real_basis_real_values_generated.f90",
+    "scifort_c_api_generated_eig_real_basis_real_values_batch": "src/c_api/generated/eig_real_basis_real_values_batch_generated.f90",
     "scifort_c_api_generated_elementary": "src/c_api/generated/elementary_generated.f90",
     "scifort_c_api_generated_ellipsoidal_values": "src/c_api/generated/ellipsoidal_values_generated.f90",
     "scifort_c_api_generated_erlang": "src/c_api/generated/erlang_generated.f90",
@@ -7015,6 +7161,14 @@
     "scifort_c_api_generated_qr_edit_complex_vector": "src/c_api/generated/qr_edit_complex_vector_generated.f90",
     "scifort_c_api_generated_qr_edit_real_matrix": "src/c_api/generated/qr_edit_real_matrix_generated.f90",
     "scifort_c_api_generated_qr_edit_real_vector": "src/c_api/generated/qr_edit_real_vector_generated.f90",
+    "scifort_c_api_generated_qr_map_cc_matrix": "src/c_api/generated/qr_map_cc_matrix_generated.f90",
+    "scifort_c_api_generated_qr_map_cc_vector": "src/c_api/generated/qr_map_cc_vector_generated.f90",
+    "scifort_c_api_generated_qr_map_cr_matrix": "src/c_api/generated/qr_map_cr_matrix_generated.f90",
+    "scifort_c_api_generated_qr_map_cr_vector": "src/c_api/generated/qr_map_cr_vector_generated.f90",
+    "scifort_c_api_generated_qr_map_rc_matrix": "src/c_api/generated/qr_map_rc_matrix_generated.f90",
+    "scifort_c_api_generated_qr_map_rc_vector": "src/c_api/generated/qr_map_rc_vector_generated.f90",
+    "scifort_c_api_generated_qr_map_rr_matrix": "src/c_api/generated/qr_map_rr_matrix_generated.f90",
+    "scifort_c_api_generated_qr_map_rr_vector": "src/c_api/generated/qr_map_rr_vector_generated.f90",
     "scifort_c_api_generated_qr_real": "src/c_api/generated/qr_real_generated.f90",
     "scifort_c_api_generated_qr_real_matrix": "src/c_api/generated/qr_real_matrix_generated.f90",
     "scifort_c_api_generated_quadrature": "src/c_api/generated/quadrature_generated.f90",
@@ -7073,6 +7227,14 @@
     "scifort_c_api_generated_subspaces_real": "src/c_api/generated/subspaces_real_generated.f90",
     "scifort_c_api_generated_summary_batch": "src/c_api/generated/summary_batch_generated.f90",
     "scifort_c_api_generated_svd_complex": "src/c_api/generated/svd_complex_generated.f90",
+    "scifort_c_api_generated_svd_diagonal_c": "src/c_api/generated/svd_diagonal_c_generated.f90",
+    "scifort_c_api_generated_svd_diagonal_c_batch": "src/c_api/generated/svd_diagonal_c_batch_generated.f90",
+    "scifort_c_api_generated_svd_diagonal_i32": "src/c_api/generated/svd_diagonal_i32_generated.f90",
+    "scifort_c_api_generated_svd_diagonal_i32_batch": "src/c_api/generated/svd_diagonal_i32_batch_generated.f90",
+    "scifort_c_api_generated_svd_diagonal_i64": "src/c_api/generated/svd_diagonal_i64_generated.f90",
+    "scifort_c_api_generated_svd_diagonal_i64_batch": "src/c_api/generated/svd_diagonal_i64_batch_generated.f90",
+    "scifort_c_api_generated_svd_diagonal_r": "src/c_api/generated/svd_diagonal_r_generated.f90",
+    "scifort_c_api_generated_svd_diagonal_r_batch": "src/c_api/generated/svd_diagonal_r_batch_generated.f90",
     "scifort_c_api_generated_svd_real": "src/c_api/generated/svd_real_generated.f90",
     "scifort_c_api_generated_toeplitz_cc": "src/c_api/generated/toeplitz_cc_generated.f90",
     "scifort_c_api_generated_toeplitz_cc_matrix": "src/c_api/generated/toeplitz_cc_matrix_generated.f90",
@@ -7381,13 +7543,16 @@
     "scifort_linalg_banded_eigen": "src/linalg_banded_eigen.f90",
     "scifort_linalg_banded_tridiagonal": "src/linalg_banded_tridiagonal.f90",
     "scifort_linalg_block_diag": "src/linalg_block_diag.f90",
+    "scifort_linalg_cdf2rdf": "src/linalg_cdf2rdf.f90",
     "scifort_linalg_circulant": "src/linalg_circulant.f90",
     "scifort_linalg_companion": "src/linalg_companion.f90",
     "scifort_linalg_convolution_matrix": "src/linalg_convolution_matrix.f90",
+    "scifort_linalg_cossin": "src/linalg_cossin.f90",
     "scifort_linalg_dense": "src/linalg_dense.f90",
     "scifort_linalg_dense_eigen": "src/linalg_dense_eigen.f90",
     "scifort_linalg_det_inv": "src/linalg_det_inv.f90",
     "scifort_linalg_dft": "src/linalg_dft.f90",
+    "scifort_linalg_diagsvd": "src/linalg_diagsvd.f90",
     "scifort_linalg_expm": "src/linalg_expm.f90",
     "scifort_linalg_expm_condition": "src/linalg_expm_condition.f90",
     "scifort_linalg_expm_frechet": "src/linalg_expm_frechet.f90",
@@ -7416,6 +7581,7 @@
     "scifort_linalg_polar": "src/linalg_polar.f90",
     "scifort_linalg_procrustes": "src/linalg_procrustes.f90",
     "scifort_linalg_qr": "src/linalg_qr.f90",
+    "scifort_linalg_qr_multiply": "src/linalg_qr_multiply.f90",
     "scifort_linalg_qr_updates": "src/linalg_qr_updates.f90",
     "scifort_linalg_qz": "src/linalg_qz.f90",
     "scifort_linalg_qz_lapack": "src/linalg_qz_lapack.f90",
@@ -7942,6 +8108,8 @@
     "src/c_api/generated/continuous_likelihood_nd_generated.f90": "83f5e3de7aaf82450a87dfc8d2e7e71ab9f810c477ccaa97ba032e1237b167f6",
     "src/c_api/generated/cosine_generated.f90": "6f7f50e5b8f616ebd1b7115c8f1af40d540faa8fd3b9323a0a186f603c6b0597",
     "src/c_api/generated/crystalball_generated.f90": "b96bb3a221cbbc75f1092c781d4929b93b55cf4f18f72d8ed1e00aee5d55b064",
+    "src/c_api/generated/cs_decomp_complex_generated.f90": "5b1249fcbc3cbaa34f9f386d608f5fde756aad7a05fb2c16d8ec6dad47afb691",
+    "src/c_api/generated/cs_decomp_real_generated.f90": "e121025bfb96dd2ced3f6531c0c32f82e8fbcdb02ef836a7a027c628b4dd1e2f",
     "src/c_api/generated/dense_complex_generated.f90": "e0689bcad69d03cc792516a26ce07b4c6d2d227613ea1345c7974c225ff53ac0",
     "src/c_api/generated/dense_complex_matrix_generated.f90": "b8f0c3f838c9b75b91ef8ed86813de7cbc021d4666e1b29976b200f0abdf459e",
     "src/c_api/generated/dense_real_generated.f90": "4c3404441fa9218f98e1e9a4954148c4c38c2b038d97bc01aaccf055064d6f99",
@@ -7963,6 +8131,12 @@
     "src/c_api/generated/dweibull_generated.f90": "f5c34a2574574c50d8198bb6465fd58a7b05018dcacab7959866932339a1315c",
     "src/c_api/generated/ecdf_generated.f90": "51c35ef2b5cd1d42b19039d3ac659d5b243820ffe1f8e56930605c81cc789687",
     "src/c_api/generated/eig_complex_generated.f90": "9663976926f8ee9537ded21e06e8ac77aa949e92c528754f460896a045eb76f3",
+    "src/c_api/generated/eig_real_basis_complex_batch_generated.f90": "4d1da0f983619cedcae45e276642c95d61d51e5ab7ef25259d1a669831e1ebb1",
+    "src/c_api/generated/eig_real_basis_complex_generated.f90": "9a1bed0f5d91bef70923e05cfba120d2d4142acbabcc900b63b518d4ac300d52",
+    "src/c_api/generated/eig_real_basis_real_batch_generated.f90": "33a298f90c19005a770a3cba776334854b4832c5873b0443b92376e3cb799acc",
+    "src/c_api/generated/eig_real_basis_real_generated.f90": "33ada8a376cfab37e077f10526433b50568b7c9e693119eb3b14d11fe0d902ec",
+    "src/c_api/generated/eig_real_basis_real_values_batch_generated.f90": "270eeff67819b17c1d355cceec6745f12f8fe4a6b19bff2624a89f06d6a53652",
+    "src/c_api/generated/eig_real_basis_real_values_generated.f90": "469dd7b367d16d6eb83cca0f2bcdd5e88a54a92ada823fa144cd83e5e5e09e29",
     "src/c_api/generated/eig_real_generated.f90": "21fc78e022b0164f86668e8c41b5c6b3ed177296695e01fdef6c25c284db8d68",
     "src/c_api/generated/elementary_generated.f90": "cfbb6080992e9e7dc28400703cd8af7f5d7bfb80cb6d37aad931700f282338e1",
     "src/c_api/generated/ellipsoidal_values_generated.f90": "42c285dc0da2331e25a3ecae2817f6a2013f2a7e56a1a65b321aaf5d5d5ebb88",
@@ -8286,6 +8460,14 @@
     "src/c_api/generated/qr_edit_complex_vector_generated.f90": "e01e0f26392494e346fe85dbf9e9fdef2333ef565f2eaa4fc18d6bf65ed27669",
     "src/c_api/generated/qr_edit_real_matrix_generated.f90": "a836324e7a011b5b0b2cf4b514e68cf9e14ec0b42f5ccdd1596175f7592b7c1c",
     "src/c_api/generated/qr_edit_real_vector_generated.f90": "1bd2f4ae0f72e7ae410b74cb87b37bd93ab74b19395d69befc786e608af4c267",
+    "src/c_api/generated/qr_map_cc_matrix_generated.f90": "3c45bb1886b82c3db30de7bffc42b5ced9b5e4b19e980241b06240193d68c9de",
+    "src/c_api/generated/qr_map_cc_vector_generated.f90": "4100ab4256b7a89952132b49a92d7772e2bc82400c981c18408ed172b7fabf3c",
+    "src/c_api/generated/qr_map_cr_matrix_generated.f90": "5e07398e21d8aa6623a61dde086703c8e707b4e7c034bebccf8909ddb4e155e8",
+    "src/c_api/generated/qr_map_cr_vector_generated.f90": "30da3d79c9f74358178c20a0c7277a18be0c93f00b1e304decf4462632df90d0",
+    "src/c_api/generated/qr_map_rc_matrix_generated.f90": "83c345dd02f544fd7feb42e090c0806238ad2770d35010d8145077df608d1d1f",
+    "src/c_api/generated/qr_map_rc_vector_generated.f90": "e59ae75659007f59d06ba9f1f8a9ffe2d63f5994e26c0c5301c9689e908072cb",
+    "src/c_api/generated/qr_map_rr_matrix_generated.f90": "2ce338887ae1a52194ea3182cbdacdbe6264d1be23d73d166b24f4d5a99c1b52",
+    "src/c_api/generated/qr_map_rr_vector_generated.f90": "6eaf38fa4a00edbe0391495f16bac01c846ef261f967f0a05c6f682d042b4f0f",
     "src/c_api/generated/qr_real_generated.f90": "d8db2a38fc374c4a27b00f2881849d80bf9a9d86fc1b02c738a26562fbc0bc64",
     "src/c_api/generated/qr_real_matrix_generated.f90": "eb441b00d222ad477f4f1458ec9764b686e30320775f6bb87d30a5c47261f123",
     "src/c_api/generated/quadrature_generated.f90": "d184478bd531c331c3c342775c1831f2a102feb6d959cffa9fd0a94aa0301933",
@@ -8344,6 +8526,14 @@
     "src/c_api/generated/subspaces_real_generated.f90": "fcebdb54ff6e8b3d73b4c8b7caff6203cb6d97fc9d6201dcdf3f85dd8be11540",
     "src/c_api/generated/summary_batch_generated.f90": "bef84b1d0f46d45ffe7f11649a50c73236e5c138e41fda8c5ea58b43308af267",
     "src/c_api/generated/svd_complex_generated.f90": "e3e7969020983697bcd4889e3ddf86c2540d55ac5ae29c06ef9bbaea1aab461f",
+    "src/c_api/generated/svd_diagonal_c_batch_generated.f90": "08e07718ca101f80f0106f47efda3712f408a6f1f1a4d4a542ad8e481686e3f1",
+    "src/c_api/generated/svd_diagonal_c_generated.f90": "ad695069acc8e56b2447bf022de40908ddd376d0d437822eb7fc8c9e739192e3",
+    "src/c_api/generated/svd_diagonal_i32_batch_generated.f90": "a2bfef58fe684730a69577ce4775ec26bc61902c3229e33d8aae69a0f811b370",
+    "src/c_api/generated/svd_diagonal_i32_generated.f90": "bd3b67e0a7787fdc552f19d517981270af1811070d646fb5f793f530f47b705e",
+    "src/c_api/generated/svd_diagonal_i64_batch_generated.f90": "0ead1d1927f8e22420decf1ae77ce6c72386d008dae50168552f2ec37777d714",
+    "src/c_api/generated/svd_diagonal_i64_generated.f90": "fe8e082986ef4d6772fa2441fb2d3eccc4aed6dff194048082d2fb9cfd0a84ca",
+    "src/c_api/generated/svd_diagonal_r_batch_generated.f90": "caf5a846484b93dc10e0fa41ac17928399492da41443a38bda0a08f2762e9c74",
+    "src/c_api/generated/svd_diagonal_r_generated.f90": "876765b3b649e72a43827b668ac50339ce750220f1a18a7e94c920da157d5eea",
     "src/c_api/generated/svd_real_generated.f90": "9627f5000e926bd7c2f5c4d76e05ca13db55bfa319f895847e98f62e81748ab6",
     "src/c_api/generated/toeplitz_cc_generated.f90": "1739d74e3460d6f2a4c44f18a3beeeea657cee42e5be7c17fd0334dd0c0f3b79",
     "src/c_api/generated/toeplitz_cc_matrix_generated.f90": "60eaabd122de7fbd728e1d1945a5ee68af3f083a039a08ac8fa0251739459f12",
@@ -8599,13 +8789,16 @@
     "src/linalg_banded_eigen.f90": "6e430ad8f6228156701b0f66ab9becdb7e78d78d44fca4f7a4a25ba87784052f",
     "src/linalg_banded_tridiagonal.f90": "b64bc5c37b533c259cfbc1e9b0101ccb3d05e5033b7d714b20ca50bfa98584ee",
     "src/linalg_block_diag.f90": "4b8023c63a5497061baf63b71de1a5b1f30016f451292fa277e415fb7df2eddc",
+    "src/linalg_cdf2rdf.f90": "dca595a05a458d11aee750a7ad0e89f724770fa2a48cd60039509b8f031e422c",
     "src/linalg_circulant.f90": "3f02d89dd5003cfedc909de459e194d3df6c04d9691babe1a23d68823145c228",
     "src/linalg_companion.f90": "a08b7c5f887cc6787cedbc5273180208b044fb942e2ac65102d9b970f1e64536",
     "src/linalg_convolution_matrix.f90": "2d0247a4c9f00571bdb603e135d4fe3e5b9201311dd2bccf95a8c36ed1e650a9",
+    "src/linalg_cossin.f90": "ebfc1acd4316e24c616b87fe44cea1a7019340263842af1dcd7aba9e503dfdf2",
     "src/linalg_dense.f90": "942cb612142afe8fab4e7b813c783397314e134e0bcc6d5b45fa15e0ec8b3ef7",
     "src/linalg_dense_eigen.f90": "145af155ec12a205486a36335216817940381c1303177dae3084aece6b14d0ea",
     "src/linalg_det_inv.f90": "622cc4e5b0ea785135021dbdc482ea9da971529b4e253a0d6ecdb30bd69254b9",
     "src/linalg_dft.f90": "411827e1fbcbaeb4868bdef9efcf737cfa0db83ad99c5e1541c672621eaea0fb",
+    "src/linalg_diagsvd.f90": "aeb632a28a3cdfaa80995ae79b4a9fe16ec0cfb7dcccc286c230e217c4f1b464",
     "src/linalg_expm.f90": "05e847710eab2f207987b15ba3bbcb79dc13cebfcbf60d0fcac3dfaaf585c6ff",
     "src/linalg_expm_condition.f90": "410ef63f3df42b68ecdd21e7ae9e58a9ee000b133f06414d817fd23e97da66e6",
     "src/linalg_expm_frechet.f90": "65c12508b36d194a83406e703ddcc3d66df1c86962efd4394d0ce255ab62f705",
@@ -8634,6 +8827,7 @@
     "src/linalg_polar.f90": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c",
     "src/linalg_procrustes.f90": "7a89a16cc790e5bf544dc11c943bc8120790ddb9707c3c71edcdb7c7aa2318de",
     "src/linalg_qr.f90": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6",
+    "src/linalg_qr_multiply.f90": "66b77f7a8049e48b01be25454d17b388d2def58cdcccf5147afbcbaa7ffd64e8",
     "src/linalg_qr_updates.f90": "276872dc10e5726a858ae35adc5c60d497442259cc2a1f7f1fe2e32ef2a89065",
     "src/linalg_qz.f90": "9ba75f34218b6b6aac9a801ca142f7321b3815bd33dba1f140965f92aafd80a2",
     "src/linalg_qz_lapack.f90": "2639088eb90059e442d2315eb02090b1f215cad7dfdee77d62c3c5a1d6dba2fd",
@@ -9486,6 +9680,9 @@
     "src/c_api/generated/continuous_likelihood_nd_generated.f90",
     "src/c_api/generated/cosine_generated.f90",
     "src/c_api/generated/crystalball_generated.f90",
+    "src/linalg_cossin.f90",
+    "src/c_api/generated/cs_decomp_complex_generated.f90",
+    "src/c_api/generated/cs_decomp_real_generated.f90",
     "src/linalg_dense.f90",
     "src/c_api/generated/dense_complex_generated.f90",
     "src/c_api/generated/dense_complex_matrix_generated.f90",
@@ -9533,6 +9730,13 @@
     "src/linalg_matrix_functions.f90",
     "src/linalg_general_eigen.f90",
     "src/c_api/generated/eig_complex_generated.f90",
+    "src/linalg_cdf2rdf.f90",
+    "src/c_api/generated/eig_real_basis_complex_batch_generated.f90",
+    "src/c_api/generated/eig_real_basis_complex_generated.f90",
+    "src/c_api/generated/eig_real_basis_real_batch_generated.f90",
+    "src/c_api/generated/eig_real_basis_real_generated.f90",
+    "src/c_api/generated/eig_real_basis_real_values_batch_generated.f90",
+    "src/c_api/generated/eig_real_basis_real_values_generated.f90",
     "src/c_api/generated/eig_real_generated.f90",
     "src/c_api/elementary_bridge.f90",
     "src/c_api/generated/elementary_generated.f90",
@@ -9970,6 +10174,15 @@
     "src/c_api/generated/qr_edit_complex_vector_generated.f90",
     "src/c_api/generated/qr_edit_real_matrix_generated.f90",
     "src/c_api/generated/qr_edit_real_vector_generated.f90",
+    "src/linalg_qr_multiply.f90",
+    "src/c_api/generated/qr_map_cc_matrix_generated.f90",
+    "src/c_api/generated/qr_map_cc_vector_generated.f90",
+    "src/c_api/generated/qr_map_cr_matrix_generated.f90",
+    "src/c_api/generated/qr_map_cr_vector_generated.f90",
+    "src/c_api/generated/qr_map_rc_matrix_generated.f90",
+    "src/c_api/generated/qr_map_rc_vector_generated.f90",
+    "src/c_api/generated/qr_map_rr_matrix_generated.f90",
+    "src/c_api/generated/qr_map_rr_vector_generated.f90",
     "src/c_api/generated/qr_real_generated.f90",
     "src/c_api/generated/qr_real_matrix_generated.f90",
     "src/c_api/quadrature_bridge.f90",
@@ -10054,6 +10267,15 @@
     "src/c_api/summary_batch_bridge.f90",
     "src/c_api/generated/summary_batch_generated.f90",
     "src/c_api/generated/svd_complex_generated.f90",
+    "src/linalg_diagsvd.f90",
+    "src/c_api/generated/svd_diagonal_c_batch_generated.f90",
+    "src/c_api/generated/svd_diagonal_c_generated.f90",
+    "src/c_api/generated/svd_diagonal_i32_batch_generated.f90",
+    "src/c_api/generated/svd_diagonal_i32_generated.f90",
+    "src/c_api/generated/svd_diagonal_i64_batch_generated.f90",
+    "src/c_api/generated/svd_diagonal_i64_generated.f90",
+    "src/c_api/generated/svd_diagonal_r_batch_generated.f90",
+    "src/c_api/generated/svd_diagonal_r_generated.f90",
     "src/c_api/generated/svd_real_generated.f90",
     "src/linalg_toeplitz.f90",
     "src/c_api/generated/toeplitz_cc_generated.f90",

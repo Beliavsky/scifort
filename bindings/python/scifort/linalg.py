@@ -5,6 +5,7 @@ import numpy as np
 from ._structured_matrices import StructuredMatrices
 from ._matrix_products import MatrixProducts
 from ._factor_edits import FactorEdits
+from ._factor_maps import FactorMaps
 
 
 class LeastSquaresResult(NamedTuple):
@@ -129,7 +130,7 @@ def _numeric(value,name,rank):
     return array
 
 
-class LinearAlgebra(StructuredMatrices,MatrixProducts,FactorEdits):
+class LinearAlgebra(StructuredMatrices,MatrixProducts,FactorEdits,FactorMaps):
     """Native dense SVD/QR operations and unchanged access to earlier linalg helpers.
 
     New convenience methods return arrays/tuples and raise LinAlgError on native
@@ -188,7 +189,16 @@ class LinearAlgebra(StructuredMatrices,MatrixProducts,FactorEdits):
         return self._checked(self._svd[np.iscomplexobj(a)].cond2(a,max_sweeps=max_sweeps))['condition']
 
     def diagsvd(self,s,M,N):
-        """Construct a real rectangular diagonal matrix, including permitted empty extents."""
+        """Construct a typed rectangular diagonal matrix, optionally with one batch axis.
+
+        Real vectors retain the original finite-value requirement. Generated typed
+        groups add integer/complex and batch routes without changing s/M/N keywords.
+        """
+        values=np.asarray(s)
+        if 'svd_diagonal_r' in self._decompositions:
+            if values.ndim==1 and values.dtype.kind=='f' and not np.all(np.isfinite(values)):
+                raise np.linalg.LinAlgError('native linear algebra failed: nonfinite diagonal')
+            return self._typed_diagsvd(s,M,N)
         s=_numeric(s,'s',1)
         if np.iscomplexobj(s):raise TypeError('s must contain real values')
         return self._checked(self._svd[False].diagsvd(s,M,N))['d']

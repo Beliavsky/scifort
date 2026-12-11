@@ -191,6 +191,8 @@ Never trade away correctness or provenance merely to add more functions.
   bridge procedures also opt in.
   Reviewed LDL/RQ factorization and QR update/insertion/deletion overloads also
   opt into the prototype.
+  Reviewed compact QR application/multiplication, cosine-sine decomposition,
+  real eigenbasis conversion and SVD diagonal construction overloads also opt in.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

@@ -1,3 +1,13 @@
+## 2026-12-11 - Generated factor application and conversion interfaces
+
+- Generate 30 methods from 24 reviewed manifests for QR application/products,
+  cosine-sine decomposition, eigenbasis conversion and typed diagonal matrices.
+- Preserve mixed arithmetic, compact factor reuse, optional pivots, native
+  batch/empty shapes and exact int64 diagonal entries through C and Python.
+- Document purpose and shape constraints in four native modules. Preserve
+  diagsvd keyword names, legacy fallback and real-vector finite-value behavior.
+- Add native/C, strict C/C++, reconstruction and original-regression checks.
+
 ## 2026-12-11 - Generated LDL/RQ and QR edit interfaces
 
 - Generate all 20 real/complex LDL, RQ/R-only and QR update/insertion/deletion

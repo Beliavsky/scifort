@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_cossin.f90",
+  "module": "scifort_linalg_cossin",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_cs_decomp_real",
+  "header_guard": "SCIFORT_GENERATED_CS_DECOMP_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "cossin": "cossin_real",
+    "cossin_separate": "cossin_separate_real"
+  },
+  "subroutines": {
+    "cossin": {
+      "symbol": "scifort_cs_decomp_real_cossin",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 2
+        },
+        {
+          "name": "urows",
+          "minimum": 0
+        },
+        {
+          "name": "ucols",
+          "minimum": 0
+        },
+        {
+          "name": "vrows",
+          "minimum": 0
+        },
+        {
+          "name": "vcols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "m"
+        ],
+        "u": [
+          "urows",
+          "ucols"
+        ],
+        "cs": [
+          "m",
+          "m"
+        ],
+        "vt": [
+          "vrows",
+          "vcols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a complete cosine-sine decomposition of an orthogonal/unitary matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "x": "m-by-m orthogonal input",
+        "p": "partition row count",
+        "q": "partition column count",
+        "u": "m-by-m block-orthogonal, or empty when disabled",
+        "cs": "m-by-m real CS middle factor",
+        "vt": "m-by-m block-orthogonal, or empty when disabled",
+        "status": "linalg_status_* outcome",
+        "swap_sign": "use alternative CS signs",
+        "compute_u": "return U (default true)",
+        "compute_vh": "return V^T (default true)"
+      },
+      "logical_inputs": {
+        "swap_sign": {
+          "false": 0,
+          "true": 1
+        },
+        "compute_u": {
+          "false": 0,
+          "true": 1
+        },
+        "compute_vh": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cossin_separate": {
+      "symbol": "scifort_cs_decomp_real_cossin_separate",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 2
+        },
+        {
+          "name": "pd",
+          "minimum": 0
+        },
+        {
+          "name": "mp",
+          "minimum": 0
+        },
+        {
+          "name": "angles",
+          "minimum": 0
+        },
+        {
+          "name": "qd",
+          "minimum": 0
+        },
+        {
+          "name": "mq",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "m"
+        ],
+        "u1": [
+          "pd",
+          "pd"
+        ],
+        "u2": [
+          "mp",
+          "mp"
+        ],
+        "theta": [
+          "angles"
+        ],
+        "v1t": [
+          "qd",
+          "qd"
+        ],
+        "v2t": [
+          "mq",
+          "mq"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Return diagonal unitary/orthogonal blocks and principal cosine-sine angles.",
+      "shape_contract": true,
+      "argument_docs": {
+        "x": "m-by-m approximately orthogonal matrix",
+        "p": "upper block row count",
+        "q": "left block column count",
+        "u1": "p-by-p orthogonal factor",
+        "u2": "(m-p)-by-(m-p) orthogonal factor",
+        "theta": "CS angles in radians",
+        "v1t": "q-by-q transposed right factor",
+        "v2t": "(m-q)-by-(m-q) transposed right factor",
+        "status": "linalg_status_* outcome",
+        "swap_sign": "exchange sine block signs"
+      },
+      "logical_inputs": {
+        "swap_sign": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "dimension_inputs": {
+        "pd": "p",
+        "qd": "q"
+      }
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "urows": "candidate urows extent",
+    "ucols": "candidate ucols extent",
+    "vrows": "candidate vrows extent",
+    "vcols": "candidate vcols extent",
+    "pd": "candidate pd extent",
+    "mp": "candidate mp extent",
+    "angles": "candidate angles extent",
+    "qd": "candidate qd extent",
+    "mq": "candidate mq extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/cs_decomp_real_generated.f90",
+    "header": "include/scifort_generated_cs_decomp_real.h",
+    "coverage": "bindings/cabi_config/cs_decomp_real_coverage.json",
+    "shape_documentation": "docs/cs_decomp_real_shapes.md"
+  }
+}

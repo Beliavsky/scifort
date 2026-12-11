@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [factor application and conversion interfaces](../../docs/factor_maps_c_api.md)
+add 30 generated methods for compact/mixed QR products, cosine-sine factors,
+real eigenbasis conversion and exact typed rectangular diagonal construction.
+
 The [LDL/RQ and QR edit interfaces](../../docs/factor_edits_c_api.md) add 20
 generated real/complex methods, native RQ batches and rank-one/rank-k QR edits.
 Python converts permutations and edit positions to zero-based indexing.

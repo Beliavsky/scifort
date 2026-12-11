@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_cdf2rdf.f90",
+  "module": "scifort_linalg_cdf2rdf",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_eig_real_basis_real_batch",
+  "header_guard": "SCIFORT_GENERATED_EIG_REAL_BASIS_REAL_BATCH_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "cdf2rdf": "cdf2rdf_real_batch"
+  },
+  "subroutines": {
+    "cdf2rdf": {
+      "symbol": "scifort_eig_real_basis_real_batch_cdf2rdf",
+      "dimensions": [
+        {
+          "name": "batch",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "batch",
+          "n"
+        ],
+        "v": [
+          "batch",
+          "n",
+          "n"
+        ],
+        "wr": [
+          "batch",
+          "n",
+          "n"
+        ],
+        "vr": [
+          "batch",
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Convert a real matrix eigendecomposition into real block eigenvalues and invariant-basis columns.",
+      "shape_contract": true,
+      "argument_docs": {
+        "w": "eigenvalues (batch,n), batch >= 1",
+        "v": "eigenvectors (batch,n,n)",
+        "wr": "diagonal matrices (batch,n,n)",
+        "vr": "unchanged eigenvectors (batch,n,n)",
+        "status": "success, shape error or nonfinite input"
+      }
+    }
+  },
+  "argument_docs": {
+    "batch": "candidate batch extent",
+    "n": "candidate n extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/eig_real_basis_real_batch_generated.f90",
+    "header": "include/scifort_generated_eig_real_basis_real_batch.h",
+    "coverage": "bindings/cabi_config/eig_real_basis_real_batch_coverage.json",
+    "shape_documentation": "docs/eig_real_basis_real_batch_shapes.md"
+  }
+}

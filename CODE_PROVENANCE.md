@@ -1,3 +1,19 @@
+## Factor application and conversion language interfaces
+
+The 24 reviewed configurations, generated C/Fortran/Python adapters, project
+Python facade and independent agreement fixtures are original MIT interface
+code. Existing native QR application, cosine-sine decomposition, eigenbasis
+conversion and rectangular diagonal routines perform all numerical arithmetic.
+No third-party implementation, coefficient or dependency is imported. Existing
+native provenance and licenses remain authoritative. SciPy 1.15.3 supplies
+independent reference comparisons without source translation.
+
+Purpose and shape documentation preserves native executable statements,
+imports, signatures and declarations in all four provider modules. Exact
+native/C comparisons cover all 30 methods; reconstruction checks avoid assuming
+identical QR phases across real/complex backends. See
+`docs/factor_maps_c_api.md` for array layouts and compatibility limitations.
+
 ## LDL/RQ and QR edit language interfaces
 
 The ten consuming manifests, generated adapters/headers, Python geometry/index

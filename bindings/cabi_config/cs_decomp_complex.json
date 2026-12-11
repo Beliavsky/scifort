@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_cossin.f90",
+  "module": "scifort_linalg_cossin",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_cs_decomp_complex",
+  "header_guard": "SCIFORT_GENERATED_CS_DECOMP_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "cossin": "cossin_complex",
+    "cossin_separate": "cossin_separate_complex"
+  },
+  "subroutines": {
+    "cossin": {
+      "symbol": "scifort_cs_decomp_complex_cossin",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 2
+        },
+        {
+          "name": "urows",
+          "minimum": 0
+        },
+        {
+          "name": "ucols",
+          "minimum": 0
+        },
+        {
+          "name": "vrows",
+          "minimum": 0
+        },
+        {
+          "name": "vcols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "m"
+        ],
+        "u": [
+          "urows",
+          "ucols"
+        ],
+        "cs": [
+          "m",
+          "m"
+        ],
+        "vh": [
+          "vrows",
+          "vcols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a complete cosine-sine decomposition of an orthogonal/unitary matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "x": "m-by-m unitary input",
+        "p": "partition row count, 0 < p < m",
+        "q": "partition column count, 0 < q < m",
+        "u": "m-by-m block-unitary, or empty when disabled",
+        "cs": "m-by-m real CS middle factor",
+        "vh": "m-by-m block-unitary, or empty when disabled",
+        "status": "linalg_status_* outcome",
+        "swap_sign": "use alternative CS signs; default false",
+        "compute_u": "return U (default true)",
+        "compute_vh": "return V^H (default true)"
+      },
+      "logical_inputs": {
+        "swap_sign": {
+          "false": 0,
+          "true": 1
+        },
+        "compute_u": {
+          "false": 0,
+          "true": 1
+        },
+        "compute_vh": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cossin_separate": {
+      "symbol": "scifort_cs_decomp_complex_cossin_separate",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 2
+        },
+        {
+          "name": "pd",
+          "minimum": 0
+        },
+        {
+          "name": "mp",
+          "minimum": 0
+        },
+        {
+          "name": "angles",
+          "minimum": 0
+        },
+        {
+          "name": "qd",
+          "minimum": 0
+        },
+        {
+          "name": "mq",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "m"
+        ],
+        "u1": [
+          "pd",
+          "pd"
+        ],
+        "u2": [
+          "mp",
+          "mp"
+        ],
+        "theta": [
+          "angles"
+        ],
+        "v1h": [
+          "qd",
+          "qd"
+        ],
+        "v2h": [
+          "mq",
+          "mq"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Return diagonal unitary/orthogonal blocks and principal cosine-sine angles.",
+      "shape_contract": true,
+      "argument_docs": {
+        "x": "m-by-m approximately unitary matrix",
+        "p": "upper block row count, 0 < p < m",
+        "q": "left block column count, 0 < q < m",
+        "u1": "upper p-by-p unitary factor",
+        "u2": "lower (m-p)-by-(m-p) unitary factor",
+        "theta": "min(p,m-p,q,m-q) CS angles in [0,pi/2]",
+        "v1h": "q-by-q conjugate right factor",
+        "v2h": "(m-q)-by-(m-q) conjugate right factor",
+        "status": "linalg_status_* outcome",
+        "swap_sign": "exchange signs of sine / off-diagonal identity blocks"
+      },
+      "logical_inputs": {
+        "swap_sign": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "dimension_inputs": {
+        "pd": "p",
+        "qd": "q"
+      }
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "urows": "candidate urows extent",
+    "ucols": "candidate ucols extent",
+    "vrows": "candidate vrows extent",
+    "vcols": "candidate vcols extent",
+    "pd": "candidate pd extent",
+    "mp": "candidate mp extent",
+    "angles": "candidate angles extent",
+    "qd": "candidate qd extent",
+    "mq": "candidate mq extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/cs_decomp_complex_generated.f90",
+    "header": "include/scifort_generated_cs_decomp_complex.h",
+    "coverage": "bindings/cabi_config/cs_decomp_complex_coverage.json",
+    "shape_documentation": "docs/cs_decomp_complex_shapes.md"
+  }
+}

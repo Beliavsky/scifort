@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_cdf2rdf.f90",
+  "module": "scifort_linalg_cdf2rdf",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_eig_real_basis_complex",
+  "header_guard": "SCIFORT_GENERATED_EIG_REAL_BASIS_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "cdf2rdf": "cdf2rdf_complex"
+  },
+  "subroutines": {
+    "cdf2rdf": {
+      "symbol": "scifort_eig_real_basis_complex_cdf2rdf",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n"
+        ],
+        "v": [
+          "n",
+          "n"
+        ],
+        "wr": [
+          "n",
+          "n"
+        ],
+        "vr": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Convert a real matrix eigendecomposition into real block eigenvalues and invariant-basis columns.",
+      "shape_contract": true,
+      "argument_docs": {
+        "w": "eigenvalues of a real n-by-n matrix",
+        "v": "corresponding right eigenvectors, columns (n,n)",
+        "wr": "real n-by-n block eigenvalue matrix",
+        "vr": "real n-by-n invariant-basis matrix",
+        "status": "success, invalid shape/pairs, or nonfinite input"
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "candidate n extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/eig_real_basis_complex_generated.f90",
+    "header": "include/scifort_generated_eig_real_basis_complex.h",
+    "coverage": "bindings/cabi_config/eig_real_basis_complex_coverage.json",
+    "shape_documentation": "docs/eig_real_basis_complex_shapes.md"
+  }
+}

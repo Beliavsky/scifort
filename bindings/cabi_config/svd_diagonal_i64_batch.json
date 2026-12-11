@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_diagsvd.f90",
+  "module": "scifort_linalg_diagsvd",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_svd_diagonal_i64_batch",
+  "header_guard": "SCIFORT_GENERATED_SVD_DIAGONAL_I64_BATCH_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "diagsvd": "diagsvd_i64_2"
+  },
+  "subroutines": {
+    "diagsvd": {
+      "symbol": "scifort_svd_diagonal_i64_batch_diagsvd",
+      "dimensions": [
+        {
+          "name": "batch",
+          "minimum": 1
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "singular_values": [
+          "batch",
+          "k"
+        ],
+        "result_matrix": [
+          "batch",
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Place diagonal entries into a rectangular zero-filled SVD sigma matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "singular_values": "singular values; length min(m,n)",
+        "m": "number of output rows, >=0",
+        "n": "number of output columns, >=0",
+        "result_matrix": "diagonal SVD sigma matrix",
+        "status": "success or invalid_shape"
+      },
+      "dimension_inputs": {
+        "rows": "m",
+        "cols": "n"
+      },
+      "integer_kinds": {
+        "singular_values": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        },
+        "result_matrix": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "batch": "candidate batch extent",
+    "k": "candidate k extent",
+    "rows": "candidate rows extent",
+    "cols": "candidate cols extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/svd_diagonal_i64_batch_generated.f90",
+    "header": "include/scifort_generated_svd_diagonal_i64_batch.h",
+    "coverage": "bindings/cabi_config/svd_diagonal_i64_batch_coverage.json",
+    "shape_documentation": "docs/svd_diagonal_i64_batch_shapes.md"
+  }
+}

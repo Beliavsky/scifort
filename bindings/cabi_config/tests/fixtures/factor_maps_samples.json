@@ -1,0 +1,2604 @@
+[
+  {
+    "group": "qr_map_rr_matrix",
+    "method": "qr_apply",
+    "categories": {
+      "af": "r",
+      "tau": "r",
+      "c": "r",
+      "product": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "complex": false
+      },
+      "af": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "tau": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": true
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_map_rr_matrix",
+    "method": "qr_multiply",
+    "categories": {
+      "a": "r",
+      "c": "r",
+      "product": "r",
+      "r": "r",
+      "pivots": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "complex": false
+      },
+      "a": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          0.0,
+          1.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": false
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        2.0,
+        3.0,
+        0.0,
+        1.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_map_rr_vector",
+    "method": "qr_apply",
+    "categories": {
+      "af": "r",
+      "tau": "r",
+      "c": "r",
+      "product": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "af": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "tau": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": true
+    },
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_map_rr_vector",
+    "method": "qr_multiply",
+    "categories": {
+      "a": "r",
+      "c": "r",
+      "product": "r",
+      "r": "r",
+      "pivots": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "a": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          0.0,
+          1.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": false
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        2.0,
+        3.0,
+        0.0,
+        1.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_map_cc_matrix",
+    "method": "qr_apply",
+    "categories": {
+      "af": "c",
+      "tau": "c",
+      "c": "c",
+      "product": "c"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25
+        ],
+        "complex": true
+      },
+      "af": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "tau": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          -1.0
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": true
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        -0.25,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.25,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_map_cc_matrix",
+    "method": "qr_multiply",
+    "categories": {
+      "a": "c",
+      "c": "c",
+      "product": "c",
+      "r": "c",
+      "pivots": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25
+        ],
+        "complex": true
+      },
+      "a": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.2,
+          2.0,
+          0.1,
+          3.0,
+          0.3,
+          0.0,
+          -0.1,
+          1.0,
+          0.2,
+          2.0,
+          -0.2
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": false
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.2,
+        2.0,
+        0.1,
+        3.0,
+        0.3,
+        0.0,
+        -0.1,
+        1.0,
+        0.2,
+        2.0,
+        -0.2
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_map_cc_vector",
+    "method": "qr_apply",
+    "categories": {
+      "af": "c",
+      "tau": "c",
+      "c": "c",
+      "product": "c"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "af": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "tau": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          -1.0
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": true
+    },
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        -0.25,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_map_cc_vector",
+    "method": "qr_multiply",
+    "categories": {
+      "a": "c",
+      "c": "c",
+      "product": "c",
+      "r": "c",
+      "pivots": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "a": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.2,
+          2.0,
+          0.1,
+          3.0,
+          0.3,
+          0.0,
+          -0.1,
+          1.0,
+          0.2,
+          2.0,
+          -0.2
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": false
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.2,
+        2.0,
+        0.1,
+        3.0,
+        0.3,
+        0.0,
+        -0.1,
+        1.0,
+        0.2,
+        2.0,
+        -0.2
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_map_rc_matrix",
+    "method": "qr_multiply",
+    "categories": {
+      "a": "r",
+      "c": "c",
+      "product": "c",
+      "r": "c",
+      "pivots": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25
+        ],
+        "complex": true
+      },
+      "a": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          0.0,
+          1.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": false
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_map_rc_vector",
+    "method": "qr_multiply",
+    "categories": {
+      "a": "r",
+      "c": "c",
+      "product": "c",
+      "r": "c",
+      "pivots": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "a": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          0.0,
+          1.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": false
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_map_cr_matrix",
+    "method": "qr_multiply",
+    "categories": {
+      "a": "c",
+      "c": "r",
+      "product": "c",
+      "r": "c",
+      "pivots": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "complex": false
+      },
+      "a": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.2,
+          2.0,
+          0.1,
+          3.0,
+          0.3,
+          0.0,
+          -0.1,
+          1.0,
+          0.2,
+          2.0,
+          -0.2
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": false
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.2,
+        2.0,
+        0.1,
+        3.0,
+        0.3,
+        0.0,
+        -0.1,
+        1.0,
+        0.2,
+        2.0,
+        -0.2
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_map_cr_vector",
+    "method": "qr_multiply",
+    "categories": {
+      "a": "c",
+      "c": "r",
+      "product": "c",
+      "r": "c",
+      "pivots": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "a": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.2,
+          2.0,
+          0.1,
+          3.0,
+          0.3,
+          0.0,
+          -0.1,
+          1.0,
+          0.2,
+          2.0,
+          -0.2
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "mode": "left",
+      "conjugate": false
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.2,
+        2.0,
+        0.1,
+        3.0,
+        0.3,
+        0.0,
+        -0.1,
+        1.0,
+        0.2,
+        2.0,
+        -0.2
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "cs_decomp_real",
+    "method": "cossin",
+    "categories": {
+      "x": "r",
+      "u": "r",
+      "cs": "r",
+      "vt": "r"
+    },
+    "dimensions": {
+      "m": 4,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "x": {
+        "shape": [
+          4,
+          4
+        ],
+        "values": [
+          0.9800665778412416,
+          0.0,
+          0.19866933079506122,
+          0.0,
+          0.0,
+          0.7648421872844885,
+          0.0,
+          0.644217687237691,
+          -0.19866933079506122,
+          -0.0,
+          0.9800665778412416,
+          0.0,
+          -0.0,
+          -0.644217687237691,
+          0.0,
+          0.7648421872844885
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "p": 2,
+      "q": 2,
+      "swap_sign": false,
+      "compute_u": true,
+      "compute_vh": true
+    },
+    "expected": {
+      "shape": [
+        4,
+        4
+      ],
+      "values": [
+        0.9800665778412416,
+        0.0,
+        0.19866933079506122,
+        0.0,
+        0.0,
+        0.7648421872844885,
+        0.0,
+        0.644217687237691,
+        -0.19866933079506122,
+        -0.0,
+        0.9800665778412416,
+        0.0,
+        -0.0,
+        -0.644217687237691,
+        0.0,
+        0.7648421872844885
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "cs_decomp_real",
+    "method": "cossin_separate",
+    "categories": {
+      "x": "r",
+      "u1": "r",
+      "u2": "r",
+      "theta": "r",
+      "v1t": "r",
+      "v2t": "r"
+    },
+    "dimensions": {
+      "m": 4,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "x": {
+        "shape": [
+          4,
+          4
+        ],
+        "values": [
+          0.9800665778412416,
+          0.0,
+          0.19866933079506122,
+          0.0,
+          0.0,
+          0.7648421872844885,
+          0.0,
+          0.644217687237691,
+          -0.19866933079506122,
+          -0.0,
+          0.9800665778412416,
+          0.0,
+          -0.0,
+          -0.644217687237691,
+          0.0,
+          0.7648421872844885
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "p": 2,
+      "q": 2,
+      "swap_sign": false
+    },
+    "expected": {
+      "shape": [
+        4,
+        4
+      ],
+      "values": [
+        0.9800665778412416,
+        0.0,
+        0.19866933079506122,
+        0.0,
+        0.0,
+        0.7648421872844885,
+        0.0,
+        0.644217687237691,
+        -0.19866933079506122,
+        -0.0,
+        0.9800665778412416,
+        0.0,
+        -0.0,
+        -0.644217687237691,
+        0.0,
+        0.7648421872844885
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "cs_decomp_complex",
+    "method": "cossin",
+    "categories": {
+      "x": "c",
+      "u": "c",
+      "cs": "r",
+      "vh": "c"
+    },
+    "dimensions": {
+      "m": 4,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "x": {
+        "shape": [
+          4,
+          4
+        ],
+        "values": [
+          0.9800665778412416,
+          0.0,
+          0.0,
+          0.0,
+          -0.19866933079506122,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7648421872844885,
+          0.0,
+          0.0,
+          0.0,
+          -0.644217687237691,
+          -0.19866933079506122,
+          0.0,
+          0.0,
+          0.0,
+          -0.9800665778412416,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.644217687237691,
+          0.0,
+          0.0,
+          0.0,
+          -0.7648421872844885
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "p": 2,
+      "q": 2,
+      "swap_sign": false,
+      "compute_u": true,
+      "compute_vh": true
+    },
+    "expected": {
+      "shape": [
+        4,
+        4
+      ],
+      "values": [
+        0.9800665778412416,
+        0.0,
+        0.0,
+        0.0,
+        -0.19866933079506122,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7648421872844885,
+        0.0,
+        0.0,
+        0.0,
+        -0.644217687237691,
+        -0.19866933079506122,
+        0.0,
+        0.0,
+        0.0,
+        -0.9800665778412416,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.644217687237691,
+        0.0,
+        0.0,
+        0.0,
+        -0.7648421872844885
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "cs_decomp_complex",
+    "method": "cossin_separate",
+    "categories": {
+      "x": "c",
+      "u1": "c",
+      "u2": "c",
+      "theta": "r",
+      "v1h": "c",
+      "v2h": "c"
+    },
+    "dimensions": {
+      "m": 4,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "x": {
+        "shape": [
+          4,
+          4
+        ],
+        "values": [
+          0.9800665778412416,
+          0.0,
+          0.0,
+          0.0,
+          -0.19866933079506122,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7648421872844885,
+          0.0,
+          0.0,
+          0.0,
+          -0.644217687237691,
+          -0.19866933079506122,
+          0.0,
+          0.0,
+          0.0,
+          -0.9800665778412416,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.644217687237691,
+          0.0,
+          0.0,
+          0.0,
+          -0.7648421872844885
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "p": 2,
+      "q": 2,
+      "swap_sign": false
+    },
+    "expected": {
+      "shape": [
+        4,
+        4
+      ],
+      "values": [
+        0.9800665778412416,
+        0.0,
+        0.0,
+        0.0,
+        -0.19866933079506122,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7648421872844885,
+        0.0,
+        0.0,
+        0.0,
+        -0.644217687237691,
+        -0.19866933079506122,
+        0.0,
+        0.0,
+        0.0,
+        -0.9800665778412416,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.644217687237691,
+        0.0,
+        0.0,
+        0.0,
+        -0.7648421872844885
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "eig_real_basis_complex",
+    "method": "cdf2rdf",
+    "categories": {
+      "w": "c",
+      "v": "c",
+      "wr": "r",
+      "vr": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "w": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          1.0,
+          -2.0
+        ],
+        "complex": true
+      },
+      "v": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          -0.0,
+          -1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "complex": true
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        1.0,
+        2.0,
+        -2.0,
+        1.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "eig_real_basis_complex_batch",
+    "method": "cdf2rdf",
+    "categories": {
+      "w": "c",
+      "v": "c",
+      "wr": "r",
+      "vr": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "w": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          2.0,
+          4.0,
+          1.0,
+          -2.0,
+          2.0,
+          -4.0
+        ],
+        "complex": true
+      },
+      "v": {
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          -0.0,
+          -1.0,
+          -0.0,
+          -1.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "complex": true
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        1.0,
+        2.0,
+        2.0,
+        4.0,
+        -2.0,
+        -4.0,
+        1.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "eig_real_basis_real",
+    "method": "cdf2rdf",
+    "categories": {
+      "w": "r",
+      "v": "r",
+      "wr": "r",
+      "vr": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "w": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "complex": false
+      },
+      "v": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "eig_real_basis_real_batch",
+    "method": "cdf2rdf",
+    "categories": {
+      "w": "r",
+      "v": "r",
+      "wr": "r",
+      "vr": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "w": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "v": {
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        4.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "eig_real_basis_real_values",
+    "method": "cdf2rdf",
+    "categories": {
+      "w": "r",
+      "v": "c",
+      "wr": "r",
+      "vr": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "w": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "complex": false
+      },
+      "v": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25
+        ],
+        "complex": true
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "eig_real_basis_real_values_batch",
+    "method": "cdf2rdf",
+    "categories": {
+      "w": "r",
+      "v": "c",
+      "wr": "r",
+      "vr": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "w": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "v": {
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          1.0,
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.25,
+          1.0,
+          0.25
+        ],
+        "complex": true
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        4.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "svd_diagonal_i32",
+    "method": "diagsvd",
+    "categories": {
+      "singular_values": "i32",
+      "result_matrix": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "singular_values": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "m": 3,
+      "n": 2
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "svd_diagonal_i32_batch",
+    "method": "diagsvd",
+    "categories": {
+      "singular_values": "i32",
+      "result_matrix": "i32"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "singular_values": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "m": 3,
+      "n": 2
+    },
+    "expected": {
+      "shape": [
+        2,
+        3,
+        2
+      ],
+      "values": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "svd_diagonal_i64",
+    "method": "diagsvd",
+    "categories": {
+      "singular_values": "i64",
+      "result_matrix": "i64"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "singular_values": {
+        "shape": [
+          2
+        ],
+        "values": [
+          9007199254740993,
+          9007199254740994
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "m": 3,
+      "n": 2
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        9007199254740993,
+        0,
+        0,
+        0,
+        9007199254740994,
+        0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "svd_diagonal_i64_batch",
+    "method": "diagsvd",
+    "categories": {
+      "singular_values": "i64",
+      "result_matrix": "i64"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "singular_values": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          9007199254740993,
+          9007199254740993,
+          9007199254740994,
+          9007199254740994
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "m": 3,
+      "n": 2
+    },
+    "expected": {
+      "shape": [
+        2,
+        3,
+        2
+      ],
+      "values": [
+        9007199254740993,
+        9007199254740993,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9007199254740994,
+        9007199254740994,
+        0,
+        0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "svd_diagonal_r",
+    "method": "diagsvd",
+    "categories": {
+      "singular_values": "r",
+      "result_matrix": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "singular_values": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "m": 3,
+      "n": 2
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "svd_diagonal_r_batch",
+    "method": "diagsvd",
+    "categories": {
+      "singular_values": "r",
+      "result_matrix": "r"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "singular_values": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          1.0,
+          2.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "m": 3,
+      "n": 2
+    },
+    "expected": {
+      "shape": [
+        2,
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "svd_diagonal_c",
+    "method": "diagsvd",
+    "categories": {
+      "singular_values": "c",
+      "result_matrix": "c"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "singular_values": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          2.0,
+          -0.5
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "m": 3,
+      "n": 2
+    },
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "svd_diagonal_c_batch",
+    "method": "diagsvd",
+    "categories": {
+      "singular_values": "c",
+      "result_matrix": "c"
+    },
+    "dimensions": {
+      "m": 3,
+      "n": 2,
+      "k": 2,
+      "cin": 2,
+      "cout": 3,
+      "crows": 2,
+      "ccols": 2,
+      "prows": 3,
+      "pcols": 2,
+      "urows": 4,
+      "ucols": 4,
+      "vrows": 4,
+      "vcols": 4,
+      "pd": 2,
+      "qd": 2,
+      "mp": 2,
+      "mq": 2,
+      "angles": 2,
+      "batch": 2,
+      "rows": 3,
+      "cols": 2
+    },
+    "inputs": {
+      "singular_values": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          1.0,
+          0.25,
+          2.0,
+          -0.5,
+          2.0,
+          -0.5
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "m": 3,
+      "n": 2
+    },
+    "expected": {
+      "shape": [
+        2,
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.25,
+        1.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        -0.5,
+        2.0,
+        -0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  }
+]

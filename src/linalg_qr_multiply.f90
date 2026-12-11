@@ -42,10 +42,28 @@ contains
     end function finite_complex
 
     subroutine apply_real_matrix(af, tau, c, product, status, mode, conjugate)
-        real(dp), intent(in) :: af(:, :) !! m-by-n compact Householder QR matrix
-        real(dp), intent(in) :: tau(:) !! min(m,n) Householder multipliers
-        real(dp), intent(in) :: c(:, :) !! k-by-p (left) or p-by-m (right) matrix
-        real(dp), intent(out) :: product(:, :) !! m-by-p (left) or p-by-k (right) result
+        !! Apply economic Q or its elementwise conjugate using compact Householder factors.
+        !! @dimension m = size(af,1)
+        !! @require m >= 1
+        !! @dimension n = size(af,2)
+        !! @require n >= 1
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension crows = size(c,1)
+        !! @require crows >= 0
+        !! @dimension ccols = size(c,2)
+        !! @require ccols >= 0
+        !! @dimension prows = size(product,1)
+        !! @require prows >= 0
+        !! @dimension pcols = size(product,2)
+        !! @require pcols >= 0
+        !! m,n>=1; k=min(m,n); af and tau are matching compact Householder factors.
+        !! Left mode: C has k rows and product has m rows; their column counts agree.
+        !! Right mode: C has m columns and product has k columns; their row counts agree.
+        real(dp), intent(in) :: af(:, :) !! shape (m,n); m-by-n compact Householder QR matrix
+        real(dp), intent(in) :: tau(:) !! shape (k); min(m,n) Householder multipliers
+        real(dp), intent(in) :: c(:, :) !! shape (crows,ccols); k-by-p (left) or p-by-m (right) matrix
+        real(dp), intent(out) :: product(:, :) !! shape (prows,pcols); m-by-p (left) or p-by-k (right) result
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
         logical, intent(in), optional :: conjugate !! no effect on real Q; default false
@@ -107,10 +125,28 @@ contains
     end subroutine apply_real_matrix
 
     subroutine apply_complex_matrix(af, tau, c, product, status, mode, conjugate)
-        complex(dp), intent(in) :: af(:, :) !! m-by-n compact Householder QR matrix
-        complex(dp), intent(in) :: tau(:) !! min(m,n) Householder multipliers
-        complex(dp), intent(in) :: c(:, :) !! k-by-p (left) or p-by-m (right) matrix
-        complex(dp), intent(out) :: product(:, :) !! m-by-p (left) or p-by-k (right) result
+        !! Apply economic Q or its elementwise conjugate using compact Householder factors.
+        !! @dimension m = size(af,1)
+        !! @require m >= 1
+        !! @dimension n = size(af,2)
+        !! @require n >= 1
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension crows = size(c,1)
+        !! @require crows >= 0
+        !! @dimension ccols = size(c,2)
+        !! @require ccols >= 0
+        !! @dimension prows = size(product,1)
+        !! @require prows >= 0
+        !! @dimension pcols = size(product,2)
+        !! @require pcols >= 0
+        !! m,n>=1; k=min(m,n); af and tau are matching compact Householder factors.
+        !! Left mode: C has k rows and product has m rows; their column counts agree.
+        !! Right mode: C has m columns and product has k columns; their row counts agree.
+        complex(dp), intent(in) :: af(:, :) !! shape (m,n); m-by-n compact Householder QR matrix
+        complex(dp), intent(in) :: tau(:) !! shape (k); min(m,n) Householder multipliers
+        complex(dp), intent(in) :: c(:, :) !! shape (crows,ccols); k-by-p (left) or p-by-m (right) matrix
+        complex(dp), intent(out) :: product(:, :) !! shape (prows,pcols); m-by-p (left) or p-by-k (right) result
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
         logical, intent(in), optional :: conjugate !! use elementwise conjugate Q; default false
@@ -187,10 +223,23 @@ contains
     end subroutine apply_complex_matrix
 
     subroutine apply_real_vector(af, tau, c, product, status, mode, conjugate)
-        real(dp), intent(in) :: af(:, :) !! compact real QR factors
-        real(dp), intent(in) :: tau(:) !! Householder multipliers
-        real(dp), intent(in) :: c(:) !! k (left) or m (right) elements
-        real(dp), intent(out) :: product(:) !! m (left) or k (right) elements
+        !! Apply economic Q or its elementwise conjugate using compact Householder factors.
+        !! @dimension m = size(af,1)
+        !! @require m >= 1
+        !! @dimension n = size(af,2)
+        !! @require n >= 1
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension cin = size(c,1)
+        !! @require cin >= 0
+        !! @dimension cout = size(product,1)
+        !! @require cout >= 0
+        !! m,n>=1; k=min(m,n); af and tau are matching compact Householder factors.
+        !! Left mode requires cin=k, cout=m; right mode requires cin=m, cout=k.
+        real(dp), intent(in) :: af(:, :) !! shape (m,n); compact real QR factors
+        real(dp), intent(in) :: tau(:) !! shape (k); Householder multipliers
+        real(dp), intent(in) :: c(:) !! shape (cin); k (left) or m (right) elements
+        real(dp), intent(out) :: product(:) !! shape (cout); m (left) or k (right) elements
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
         logical, intent(in), optional :: conjugate !! ignored for real Q
@@ -212,10 +261,23 @@ contains
     end subroutine apply_real_vector
 
     subroutine apply_complex_vector(af, tau, c, product, status, mode, conjugate)
-        complex(dp), intent(in) :: af(:, :) !! compact complex QR factors
-        complex(dp), intent(in) :: tau(:) !! Householder multipliers
-        complex(dp), intent(in) :: c(:) !! k (left) or m (right) elements
-        complex(dp), intent(out) :: product(:) !! m (left) or k (right) elements
+        !! Apply economic Q or its elementwise conjugate using compact Householder factors.
+        !! @dimension m = size(af,1)
+        !! @require m >= 1
+        !! @dimension n = size(af,2)
+        !! @require n >= 1
+        !! @dimension k = size(tau,1)
+        !! @require k >= 0
+        !! @dimension cin = size(c,1)
+        !! @require cin >= 0
+        !! @dimension cout = size(product,1)
+        !! @require cout >= 0
+        !! m,n>=1; k=min(m,n); af and tau are matching compact Householder factors.
+        !! Left mode requires cin=k, cout=m; right mode requires cin=m, cout=k.
+        complex(dp), intent(in) :: af(:, :) !! shape (m,n); compact complex QR factors
+        complex(dp), intent(in) :: tau(:) !! shape (k); Householder multipliers
+        complex(dp), intent(in) :: c(:) !! shape (cin); k (left) or m (right) elements
+        complex(dp), intent(out) :: product(:) !! shape (cout); m (left) or k (right) elements
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
         logical, intent(in), optional :: conjugate !! use elementwise conjugate Q
@@ -237,13 +299,32 @@ contains
     end subroutine apply_complex_vector
 
     subroutine multiply_real_matrix(a, c, product, r, status, mode, pivots, conjugate)
-        real(dp), intent(in) :: a(:, :) !! m-by-n matrix to QR-factor
-        real(dp), intent(in) :: c(:, :) !! k-by-p (left) or p-by-m (right)
-        real(dp), intent(out) :: product(:, :) !! m-by-p (left) or p-by-k (right)
-        real(dp), intent(out) :: r(:, :) !! k-by-n economic upper trapezoidal factor
+        !! Factor a matrix and multiply economic Q or its elementwise conjugate by C.
+        !! @dimension m = size(a,1)
+        !! @require m >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 1
+        !! @dimension crows = size(c,1)
+        !! @require crows >= 0
+        !! @dimension ccols = size(c,2)
+        !! @require ccols >= 0
+        !! @dimension prows = size(product,1)
+        !! @require prows >= 0
+        !! @dimension pcols = size(product,2)
+        !! @require pcols >= 0
+        !! @dimension k = size(r,1)
+        !! @require k >= 0
+        !! m,n>=1; k=min(m,n); R has shape (k,n).
+        !! Requesting pivots activates column pivoting; successful pivot indices are one-based.
+        !! Left mode: C has k rows and product has m rows; their column counts agree.
+        !! Right mode: C has m columns and product has k columns; their row counts agree.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix to QR-factor
+        real(dp), intent(in) :: c(:, :) !! shape (crows,ccols); k-by-p (left) or p-by-m (right)
+        real(dp), intent(out) :: product(:, :) !! shape (prows,pcols); m-by-p (left) or p-by-k (right)
+        real(dp), intent(out) :: r(:, :) !! shape (k,n); k-by-n economic upper trapezoidal factor
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
-        integer, intent(out), optional :: pivots(:) !! one-based permutation; activates pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based permutation; activates pivoting
         logical, intent(in), optional :: conjugate !! ignored for real Q
         real(dp), allocatable :: af(:, :), tau(:)
         integer :: m, n, k, i
@@ -274,13 +355,32 @@ contains
     end subroutine multiply_real_matrix
 
     subroutine multiply_complex_matrix(a, c, product, r, status, mode, pivots, conjugate)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n matrix to QR-factor
-        complex(dp), intent(in) :: c(:, :) !! k-by-p (left) or p-by-m (right)
-        complex(dp), intent(out) :: product(:, :) !! m-by-p (left) or p-by-k (right)
-        complex(dp), intent(out) :: r(:, :) !! k-by-n economic upper trapezoidal factor
+        !! Factor a matrix and multiply economic Q or its elementwise conjugate by C.
+        !! @dimension m = size(a,1)
+        !! @require m >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 1
+        !! @dimension crows = size(c,1)
+        !! @require crows >= 0
+        !! @dimension ccols = size(c,2)
+        !! @require ccols >= 0
+        !! @dimension prows = size(product,1)
+        !! @require prows >= 0
+        !! @dimension pcols = size(product,2)
+        !! @require pcols >= 0
+        !! @dimension k = size(r,1)
+        !! @require k >= 0
+        !! m,n>=1; k=min(m,n); R has shape (k,n).
+        !! Requesting pivots activates column pivoting; successful pivot indices are one-based.
+        !! Left mode: C has k rows and product has m rows; their column counts agree.
+        !! Right mode: C has m columns and product has k columns; their row counts agree.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n matrix to QR-factor
+        complex(dp), intent(in) :: c(:, :) !! shape (crows,ccols); k-by-p (left) or p-by-m (right)
+        complex(dp), intent(out) :: product(:, :) !! shape (prows,pcols); m-by-p (left) or p-by-k (right)
+        complex(dp), intent(out) :: r(:, :) !! shape (k,n); k-by-n economic upper trapezoidal factor
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
-        integer, intent(out), optional :: pivots(:) !! one-based permutation; activates pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based permutation; activates pivoting
         logical, intent(in), optional :: conjugate !! use elementwise conjugate Q
         complex(dp), allocatable :: af(:, :), tau(:)
         integer :: m, n, k, i
@@ -311,13 +411,27 @@ contains
     end subroutine multiply_complex_matrix
 
     subroutine multiply_real_vector(a, c, product, r, status, mode, pivots, conjugate)
-        real(dp), intent(in) :: a(:, :) !! real m-by-n coefficient matrix
-        real(dp), intent(in) :: c(:) !! k (left) or m (right) elements
-        real(dp), intent(out) :: product(:) !! m (left) or k (right) elements
-        real(dp), intent(out) :: r(:, :) !! k-by-n R matrix
+        !! Factor a matrix and multiply economic Q or its elementwise conjugate by C.
+        !! @dimension m = size(a,1)
+        !! @require m >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 1
+        !! @dimension cin = size(c,1)
+        !! @require cin >= 0
+        !! @dimension cout = size(product,1)
+        !! @require cout >= 0
+        !! @dimension k = size(r,1)
+        !! @require k >= 0
+        !! m,n>=1; k=min(m,n); R has shape (k,n).
+        !! Requesting pivots activates column pivoting; successful pivot indices are one-based.
+        !! Left mode requires cin=k, cout=m; right mode requires cin=m, cout=k.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); real m-by-n coefficient matrix
+        real(dp), intent(in) :: c(:) !! shape (cin); k (left) or m (right) elements
+        real(dp), intent(out) :: product(:) !! shape (cout); m (left) or k (right) elements
+        real(dp), intent(out) :: r(:, :) !! shape (k,n); k-by-n R matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
-        integer, intent(out), optional :: pivots(:) !! one-based permutation; activates pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based permutation; activates pivoting
         logical, intent(in), optional :: conjugate !! ignored for real Q
         real(dp), allocatable :: result(:, :)
         character(:), allocatable :: side
@@ -337,13 +451,27 @@ contains
     end subroutine multiply_real_vector
 
     subroutine multiply_complex_vector(a, c, product, r, status, mode, pivots, conjugate)
-        complex(dp), intent(in) :: a(:, :) !! complex m-by-n coefficient matrix
-        complex(dp), intent(in) :: c(:) !! k (left) or m (right) elements
-        complex(dp), intent(out) :: product(:) !! m (left) or k (right) elements
-        complex(dp), intent(out) :: r(:, :) !! k-by-n R matrix
+        !! Factor a matrix and multiply economic Q or its elementwise conjugate by C.
+        !! @dimension m = size(a,1)
+        !! @require m >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 1
+        !! @dimension cin = size(c,1)
+        !! @require cin >= 0
+        !! @dimension cout = size(product,1)
+        !! @require cout >= 0
+        !! @dimension k = size(r,1)
+        !! @require k >= 0
+        !! m,n>=1; k=min(m,n); R has shape (k,n).
+        !! Requesting pivots activates column pivoting; successful pivot indices are one-based.
+        !! Left mode requires cin=k, cout=m; right mode requires cin=m, cout=k.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); complex m-by-n coefficient matrix
+        complex(dp), intent(in) :: c(:) !! shape (cin); k (left) or m (right) elements
+        complex(dp), intent(out) :: product(:) !! shape (cout); m (left) or k (right) elements
+        complex(dp), intent(out) :: r(:, :) !! shape (k,n); k-by-n R matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
-        integer, intent(out), optional :: pivots(:) !! one-based permutation; activates pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based permutation; activates pivoting
         logical, intent(in), optional :: conjugate !! use elementwise conjugate Q
         complex(dp), allocatable :: result(:, :)
         character(:), allocatable :: side
@@ -363,49 +491,115 @@ contains
     end subroutine multiply_complex_vector
 
     subroutine multiply_real_complex_matrix(a, c, product, r, status, mode, pivots, conjugate)
-        real(dp), intent(in) :: a(:, :) !! real m-by-n coefficient matrix
-        complex(dp), intent(in) :: c(:, :) !! complex k-by-p (left) or p-by-m (right)
-        complex(dp), intent(out) :: product(:, :) !! complex result, shape determined by mode
-        complex(dp), intent(out) :: r(:, :) !! complex k-by-n upper factor
+        !! Factor a matrix and multiply economic Q or its elementwise conjugate by C.
+        !! @dimension m = size(a,1)
+        !! @require m >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 1
+        !! @dimension crows = size(c,1)
+        !! @require crows >= 0
+        !! @dimension ccols = size(c,2)
+        !! @require ccols >= 0
+        !! @dimension prows = size(product,1)
+        !! @require prows >= 0
+        !! @dimension pcols = size(product,2)
+        !! @require pcols >= 0
+        !! @dimension k = size(r,1)
+        !! @require k >= 0
+        !! m,n>=1; k=min(m,n); R has shape (k,n).
+        !! Requesting pivots activates column pivoting; successful pivot indices are one-based.
+        !! Left mode: C has k rows and product has m rows; their column counts agree.
+        !! Right mode: C has m columns and product has k columns; their row counts agree.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); real m-by-n coefficient matrix
+        complex(dp), intent(in) :: c(:, :) !! shape (crows,ccols); complex k-by-p (left) or p-by-m (right)
+        complex(dp), intent(out) :: product(:, :) !! shape (prows,pcols); complex result, shape determined by mode
+        complex(dp), intent(out) :: r(:, :) !! shape (k,n); complex k-by-n upper factor
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
-        integer, intent(out), optional :: pivots(:) !! one-based permutation; activates pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based permutation; activates pivoting
         logical, intent(in), optional :: conjugate !! use elementwise conjugate Q
         call multiply_complex_matrix(cmplx(a,0.0_dp,dp),c,product,r,status,mode,pivots,conjugate)
     end subroutine multiply_real_complex_matrix
 
     subroutine multiply_complex_real_matrix(a, c, product, r, status, mode, pivots, conjugate)
-        complex(dp), intent(in) :: a(:, :) !! complex m-by-n coefficient matrix
-        real(dp), intent(in) :: c(:, :) !! real k-by-p (left) or p-by-m (right)
-        complex(dp), intent(out) :: product(:, :) !! complex result, shape determined by mode
-        complex(dp), intent(out) :: r(:, :) !! complex k-by-n upper factor
+        !! Factor a matrix and multiply economic Q or its elementwise conjugate by C.
+        !! @dimension m = size(a,1)
+        !! @require m >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 1
+        !! @dimension crows = size(c,1)
+        !! @require crows >= 0
+        !! @dimension ccols = size(c,2)
+        !! @require ccols >= 0
+        !! @dimension prows = size(product,1)
+        !! @require prows >= 0
+        !! @dimension pcols = size(product,2)
+        !! @require pcols >= 0
+        !! @dimension k = size(r,1)
+        !! @require k >= 0
+        !! m,n>=1; k=min(m,n); R has shape (k,n).
+        !! Requesting pivots activates column pivoting; successful pivot indices are one-based.
+        !! Left mode: C has k rows and product has m rows; their column counts agree.
+        !! Right mode: C has m columns and product has k columns; their row counts agree.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); complex m-by-n coefficient matrix
+        real(dp), intent(in) :: c(:, :) !! shape (crows,ccols); real k-by-p (left) or p-by-m (right)
+        complex(dp), intent(out) :: product(:, :) !! shape (prows,pcols); complex result, shape determined by mode
+        complex(dp), intent(out) :: r(:, :) !! shape (k,n); complex k-by-n upper factor
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
-        integer, intent(out), optional :: pivots(:) !! one-based permutation; activates pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based permutation; activates pivoting
         logical, intent(in), optional :: conjugate !! use elementwise conjugate Q
         call multiply_complex_matrix(a,cmplx(c,0.0_dp,dp),product,r,status,mode,pivots,conjugate)
     end subroutine multiply_complex_real_matrix
 
     subroutine multiply_real_complex_vector(a, c, product, r, status, mode, pivots, conjugate)
-        real(dp), intent(in) :: a(:, :) !! real m-by-n coefficient matrix
-        complex(dp), intent(in) :: c(:) !! complex k (left) or m (right) elements
-        complex(dp), intent(out) :: product(:) !! complex result, shape determined by mode
-        complex(dp), intent(out) :: r(:, :) !! complex k-by-n upper factor
+        !! Factor a matrix and multiply economic Q or its elementwise conjugate by C.
+        !! @dimension m = size(a,1)
+        !! @require m >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 1
+        !! @dimension cin = size(c,1)
+        !! @require cin >= 0
+        !! @dimension cout = size(product,1)
+        !! @require cout >= 0
+        !! @dimension k = size(r,1)
+        !! @require k >= 0
+        !! m,n>=1; k=min(m,n); R has shape (k,n).
+        !! Requesting pivots activates column pivoting; successful pivot indices are one-based.
+        !! Left mode requires cin=k, cout=m; right mode requires cin=m, cout=k.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); real m-by-n coefficient matrix
+        complex(dp), intent(in) :: c(:) !! shape (cin); complex k (left) or m (right) elements
+        complex(dp), intent(out) :: product(:) !! shape (cout); complex result, shape determined by mode
+        complex(dp), intent(out) :: r(:, :) !! shape (k,n); complex k-by-n upper factor
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
-        integer, intent(out), optional :: pivots(:) !! one-based permutation; activates pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based permutation; activates pivoting
         logical, intent(in), optional :: conjugate !! use elementwise conjugate Q
         call multiply_complex_vector(cmplx(a,0.0_dp,dp),c,product,r,status,mode,pivots,conjugate)
     end subroutine multiply_real_complex_vector
 
     subroutine multiply_complex_real_vector(a, c, product, r, status, mode, pivots, conjugate)
-        complex(dp), intent(in) :: a(:, :) !! complex m-by-n coefficient matrix
-        real(dp), intent(in) :: c(:) !! real k (left) or m (right) elements
-        complex(dp), intent(out) :: product(:) !! complex result, shape determined by mode
-        complex(dp), intent(out) :: r(:, :) !! complex k-by-n upper factor
+        !! Factor a matrix and multiply economic Q or its elementwise conjugate by C.
+        !! @dimension m = size(a,1)
+        !! @require m >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 1
+        !! @dimension cin = size(c,1)
+        !! @require cin >= 0
+        !! @dimension cout = size(product,1)
+        !! @require cout >= 0
+        !! @dimension k = size(r,1)
+        !! @require k >= 0
+        !! m,n>=1; k=min(m,n); R has shape (k,n).
+        !! Requesting pivots activates column pivoting; successful pivot indices are one-based.
+        !! Left mode requires cin=k, cout=m; right mode requires cin=m, cout=k.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); complex m-by-n coefficient matrix
+        real(dp), intent(in) :: c(:) !! shape (cin); real k (left) or m (right) elements
+        complex(dp), intent(out) :: product(:) !! shape (cout); complex result, shape determined by mode
+        complex(dp), intent(out) :: r(:, :) !! shape (k,n); complex k-by-n upper factor
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'right' (default) or 'left'
-        integer, intent(out), optional :: pivots(:) !! one-based permutation; activates pivoting
+        integer, intent(out), optional :: pivots(:) !! shape (n); one-based permutation; activates pivoting
         logical, intent(in), optional :: conjugate !! use elementwise conjugate Q
         call multiply_complex_vector(a,cmplx(c,0.0_dp,dp),product,r,status,mode,pivots,conjugate)
     end subroutine multiply_complex_real_vector

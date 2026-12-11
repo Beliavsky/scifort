@@ -1,0 +1,231 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "p",
+        "q",
+        "u",
+        "cs",
+        "vt",
+        "status",
+        "swap_sign",
+        "compute_u",
+        "compute_vh"
+      ],
+      "dimension_order": [
+        "m",
+        "urows",
+        "ucols",
+        "vrows",
+        "vcols"
+      ],
+      "dimensions": {
+        "m": 2,
+        "ucols": 0,
+        "urows": 0,
+        "vcols": 0,
+        "vrows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "compute_u": {
+          "false": 0,
+          "true": 1
+        },
+        "compute_vh": {
+          "false": 0,
+          "true": 1
+        },
+        "swap_sign": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "cossin_real",
+      "optional_promoted_to_required": [
+        "swap_sign",
+        "compute_u",
+        "compute_vh"
+      ],
+      "procedure": "cossin",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "x",
+            "axis": 1
+          },
+          "ucols": {
+            "argument": "u",
+            "axis": 2
+          },
+          "urows": {
+            "argument": "u",
+            "axis": 1
+          },
+          "vcols": {
+            "argument": "vt",
+            "axis": 2
+          },
+          "vrows": {
+            "argument": "vt",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "m": 2,
+          "ucols": 0,
+          "urows": 0,
+          "vcols": 0,
+          "vrows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cs": [
+          "m",
+          "m"
+        ],
+        "u": [
+          "urows",
+          "ucols"
+        ],
+        "vt": [
+          "vrows",
+          "vcols"
+        ],
+        "x": [
+          "m",
+          "m"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cs_decomp_real_cossin"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "p",
+        "q",
+        "u1",
+        "u2",
+        "theta",
+        "v1t",
+        "v2t",
+        "status",
+        "swap_sign"
+      ],
+      "dimension_inputs": {
+        "pd": "p",
+        "qd": "q"
+      },
+      "dimension_order": [
+        "m",
+        "pd",
+        "mp",
+        "angles",
+        "qd",
+        "mq"
+      ],
+      "dimensions": {
+        "angles": 0,
+        "m": 2,
+        "mp": 0,
+        "mq": 0,
+        "pd": 0,
+        "qd": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "swap_sign": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "cossin_separate_real",
+      "optional_promoted_to_required": [
+        "swap_sign"
+      ],
+      "procedure": "cossin_separate",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "angles": {
+            "argument": "theta",
+            "axis": 1
+          },
+          "m": {
+            "argument": "x",
+            "axis": 1
+          },
+          "mp": {
+            "argument": "u2",
+            "axis": 1
+          },
+          "mq": {
+            "argument": "v2t",
+            "axis": 1
+          },
+          "pd": {
+            "argument": "u1",
+            "axis": 1
+          },
+          "qd": {
+            "argument": "v1t",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "angles": 0,
+          "m": 2,
+          "mp": 0,
+          "mq": 0,
+          "pd": 0,
+          "qd": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "theta": [
+          "angles"
+        ],
+        "u1": [
+          "pd",
+          "pd"
+        ],
+        "u2": [
+          "mp",
+          "mp"
+        ],
+        "v1t": [
+          "qd",
+          "qd"
+        ],
+        "v2t": [
+          "mq",
+          "mq"
+        ],
+        "x": [
+          "m",
+          "m"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cs_decomp_real_cossin_separate"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/linalg_cossin.f90",
+  "source_sha256": "ebfc1acd4316e24c616b87fe44cea1a7019340263842af1dcd7aba9e503dfdf2"
+}

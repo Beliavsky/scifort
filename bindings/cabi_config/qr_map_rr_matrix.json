@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_qr_multiply.f90",
+  "module": "scifort_linalg_qr_multiply",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qr_map_rr_matrix",
+  "header_guard": "SCIFORT_GENERATED_QR_MAP_RR_MATRIX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "qr_apply": "apply_real_matrix",
+    "qr_multiply": "multiply_real_matrix"
+  },
+  "subroutines": {
+    "qr_apply": {
+      "symbol": "scifort_qr_map_rr_matrix_qr_apply",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "crows",
+          "minimum": 0
+        },
+        {
+          "name": "ccols",
+          "minimum": 0
+        },
+        {
+          "name": "prows",
+          "minimum": 0
+        },
+        {
+          "name": "pcols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "tau": [
+          "k"
+        ],
+        "c": [
+          "crows",
+          "ccols"
+        ],
+        "product": [
+          "prows",
+          "pcols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Apply economic Q or its elementwise conjugate using compact Householder factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "af": "m-by-n compact Householder QR matrix",
+        "tau": "min(m,n) Householder multipliers",
+        "c": "k-by-p (left) or p-by-m (right) matrix",
+        "product": "m-by-p (left) or p-by-k (right) result",
+        "status": "linalg_status_* outcome",
+        "mode": "'right' (default) or 'left'",
+        "conjugate": "no effect on real Q; default false"
+      },
+      "character_inputs": {
+        "mode": {
+          "right": 0,
+          "left": 1
+        }
+      },
+      "logical_inputs": {
+        "conjugate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "qr_multiply": {
+      "symbol": "scifort_qr_map_rr_matrix_qr_multiply",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "crows",
+          "minimum": 0
+        },
+        {
+          "name": "ccols",
+          "minimum": 0
+        },
+        {
+          "name": "prows",
+          "minimum": 0
+        },
+        {
+          "name": "pcols",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "c": [
+          "crows",
+          "ccols"
+        ],
+        "product": [
+          "prows",
+          "pcols"
+        ],
+        "r": [
+          "k",
+          "n"
+        ],
+        "pivots": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Factor a matrix and multiply economic Q or its elementwise conjugate by C.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "m-by-n matrix to QR-factor",
+        "c": "k-by-p (left) or p-by-m (right)",
+        "product": "m-by-p (left) or p-by-k (right)",
+        "r": "k-by-n economic upper trapezoidal factor",
+        "status": "linalg_status_* outcome",
+        "mode": "'right' (default) or 'left'",
+        "pivots": "one-based permutation; activates pivoting",
+        "conjugate": "ignored for real Q",
+        "want_pivots": "0 absent; 1 present"
+      },
+      "character_inputs": {
+        "mode": {
+          "right": 0,
+          "left": 1
+        }
+      },
+      "logical_inputs": {
+        "conjugate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "output_error_status": 9
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "k": "candidate k extent",
+    "crows": "candidate crows extent",
+    "ccols": "candidate ccols extent",
+    "prows": "candidate prows extent",
+    "pcols": "candidate pcols extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qr_map_rr_matrix_generated.f90",
+    "header": "include/scifort_generated_qr_map_rr_matrix.h",
+    "coverage": "bindings/cabi_config/qr_map_rr_matrix_coverage.json",
+    "shape_documentation": "docs/qr_map_rr_matrix_shapes.md"
+  }
+}

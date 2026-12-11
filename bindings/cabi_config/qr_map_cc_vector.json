@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_qr_multiply.f90",
+  "module": "scifort_linalg_qr_multiply",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qr_map_cc_vector",
+  "header_guard": "SCIFORT_GENERATED_QR_MAP_CC_VECTOR_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "qr_apply": "apply_complex_vector",
+    "qr_multiply": "multiply_complex_vector"
+  },
+  "subroutines": {
+    "qr_apply": {
+      "symbol": "scifort_qr_map_cc_vector_qr_apply",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "cin",
+          "minimum": 0
+        },
+        {
+          "name": "cout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "tau": [
+          "k"
+        ],
+        "c": [
+          "cin"
+        ],
+        "product": [
+          "cout"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Apply economic Q or its elementwise conjugate using compact Householder factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "af": "compact complex QR factors",
+        "tau": "Householder multipliers",
+        "c": "k (left) or m (right) elements",
+        "product": "m (left) or k (right) elements",
+        "status": "linalg_status_* outcome",
+        "mode": "'right' (default) or 'left'",
+        "conjugate": "use elementwise conjugate Q"
+      },
+      "character_inputs": {
+        "mode": {
+          "right": 0,
+          "left": 1
+        }
+      },
+      "logical_inputs": {
+        "conjugate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "qr_multiply": {
+      "symbol": "scifort_qr_map_cc_vector_qr_multiply",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "cin",
+          "minimum": 0
+        },
+        {
+          "name": "cout",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "c": [
+          "cin"
+        ],
+        "product": [
+          "cout"
+        ],
+        "r": [
+          "k",
+          "n"
+        ],
+        "pivots": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Factor a matrix and multiply economic Q or its elementwise conjugate by C.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex m-by-n coefficient matrix",
+        "c": "k (left) or m (right) elements",
+        "product": "m (left) or k (right) elements",
+        "r": "k-by-n R matrix",
+        "status": "linalg_status_* outcome",
+        "mode": "'right' (default) or 'left'",
+        "pivots": "one-based permutation; activates pivoting",
+        "conjugate": "use elementwise conjugate Q",
+        "want_pivots": "0 absent; 1 present"
+      },
+      "character_inputs": {
+        "mode": {
+          "right": 0,
+          "left": 1
+        }
+      },
+      "logical_inputs": {
+        "conjugate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "output_error_status": 9
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "k": "candidate k extent",
+    "cin": "candidate cin extent",
+    "cout": "candidate cout extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qr_map_cc_vector_generated.f90",
+    "header": "include/scifort_generated_qr_map_cc_vector.h",
+    "coverage": "bindings/cabi_config/qr_map_cc_vector_coverage.json",
+    "shape_documentation": "docs/qr_map_cc_vector_shapes.md"
+  }
+}

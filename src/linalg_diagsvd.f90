@@ -24,10 +24,19 @@ module scifort_linalg_diagsvd
 contains
 
     pure subroutine diagsvd_i32_1(singular_values, m, n, result_matrix, status)
-        integer(int32), intent(in) :: singular_values(:) !! singular values; length min(m,n)
+        !! Place diagonal entries into a rectangular zero-filled SVD sigma matrix.
+        !! @dimension k = size(singular_values,1)
+        !! @require k >= 0
+        !! @dimension rows = size(result_matrix,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(result_matrix,2)
+        !! @require cols >= 0
+        !! rows=m>=0; cols=n>=0; k=min(m,n); empty matrix extents are permitted.
+        !! Values are copied without positivity or finite-value restrictions.
+        integer(int32), intent(in) :: singular_values(:) !! shape (k); singular values; length min(m,n)
         integer, intent(in) :: m !! number of output rows, >=0
         integer, intent(in) :: n !! number of output columns, >=0
-        integer(int32), intent(out) :: result_matrix(:, :) !! diagonal SVD sigma matrix
+        integer(int32), intent(out) :: result_matrix(:, :) !! shape (rows,cols); diagonal SVD sigma matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i
 
@@ -43,10 +52,22 @@ contains
     end subroutine diagsvd_i32_1
 
     pure subroutine diagsvd_i32_2(singular_values, m, n, result_matrix, status)
-        integer(int32), intent(in) :: singular_values(:, :) !! singular values; length min(m,n)
+        !! Place diagonal entries into a rectangular zero-filled SVD sigma matrix.
+        !! @dimension batch = size(singular_values,1)
+        !! @require batch >= 1
+        !! @dimension k = size(singular_values,2)
+        !! @require k >= 0
+        !! @dimension rows = size(result_matrix,2)
+        !! @require rows >= 0
+        !! @dimension cols = size(result_matrix,3)
+        !! @require cols >= 0
+        !! rows=m>=0; cols=n>=0; k=min(m,n); empty matrix extents are permitted.
+        !! Values are copied without positivity or finite-value restrictions.
+        !! batch>=1; empty leading batches are rejected.
+        integer(int32), intent(in) :: singular_values(:, :) !! shape (batch,k); singular values; length min(m,n)
         integer, intent(in) :: m !! number of output rows, >=0
         integer, intent(in) :: n !! number of output columns, >=0
-        integer(int32), intent(out) :: result_matrix(:, :, :) !! diagonal SVD sigma matrix
+        integer(int32), intent(out) :: result_matrix(:, :, :) !! shape (batch,rows,cols); diagonal SVD sigma matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i
         integer :: b, batch
@@ -68,10 +89,19 @@ contains
     end subroutine diagsvd_i32_2
 
     pure subroutine diagsvd_i64_1(singular_values, m, n, result_matrix, status)
-        integer(int64), intent(in) :: singular_values(:) !! singular values; length min(m,n)
+        !! Place diagonal entries into a rectangular zero-filled SVD sigma matrix.
+        !! @dimension k = size(singular_values,1)
+        !! @require k >= 0
+        !! @dimension rows = size(result_matrix,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(result_matrix,2)
+        !! @require cols >= 0
+        !! rows=m>=0; cols=n>=0; k=min(m,n); empty matrix extents are permitted.
+        !! Values are copied without positivity or finite-value restrictions.
+        integer(int64), intent(in) :: singular_values(:) !! shape (k); singular values; length min(m,n)
         integer, intent(in) :: m !! number of output rows, >=0
         integer, intent(in) :: n !! number of output columns, >=0
-        integer(int64), intent(out) :: result_matrix(:, :) !! diagonal SVD sigma matrix
+        integer(int64), intent(out) :: result_matrix(:, :) !! shape (rows,cols); diagonal SVD sigma matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i
 
@@ -87,10 +117,22 @@ contains
     end subroutine diagsvd_i64_1
 
     pure subroutine diagsvd_i64_2(singular_values, m, n, result_matrix, status)
-        integer(int64), intent(in) :: singular_values(:, :) !! singular values; length min(m,n)
+        !! Place diagonal entries into a rectangular zero-filled SVD sigma matrix.
+        !! @dimension batch = size(singular_values,1)
+        !! @require batch >= 1
+        !! @dimension k = size(singular_values,2)
+        !! @require k >= 0
+        !! @dimension rows = size(result_matrix,2)
+        !! @require rows >= 0
+        !! @dimension cols = size(result_matrix,3)
+        !! @require cols >= 0
+        !! rows=m>=0; cols=n>=0; k=min(m,n); empty matrix extents are permitted.
+        !! Values are copied without positivity or finite-value restrictions.
+        !! batch>=1; empty leading batches are rejected.
+        integer(int64), intent(in) :: singular_values(:, :) !! shape (batch,k); singular values; length min(m,n)
         integer, intent(in) :: m !! number of output rows, >=0
         integer, intent(in) :: n !! number of output columns, >=0
-        integer(int64), intent(out) :: result_matrix(:, :, :) !! diagonal SVD sigma matrix
+        integer(int64), intent(out) :: result_matrix(:, :, :) !! shape (batch,rows,cols); diagonal SVD sigma matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i
         integer :: b, batch
@@ -112,10 +154,19 @@ contains
     end subroutine diagsvd_i64_2
 
     pure subroutine diagsvd_r_1(singular_values, m, n, result_matrix, status)
-        real(dp), intent(in) :: singular_values(:) !! singular values; length min(m,n)
+        !! Place diagonal entries into a rectangular zero-filled SVD sigma matrix.
+        !! @dimension k = size(singular_values,1)
+        !! @require k >= 0
+        !! @dimension rows = size(result_matrix,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(result_matrix,2)
+        !! @require cols >= 0
+        !! rows=m>=0; cols=n>=0; k=min(m,n); empty matrix extents are permitted.
+        !! Values are copied without positivity or finite-value restrictions.
+        real(dp), intent(in) :: singular_values(:) !! shape (k); singular values; length min(m,n)
         integer, intent(in) :: m !! number of output rows, >=0
         integer, intent(in) :: n !! number of output columns, >=0
-        real(dp), intent(out) :: result_matrix(:, :) !! diagonal SVD sigma matrix
+        real(dp), intent(out) :: result_matrix(:, :) !! shape (rows,cols); diagonal SVD sigma matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i
 
@@ -131,10 +182,22 @@ contains
     end subroutine diagsvd_r_1
 
     pure subroutine diagsvd_r_2(singular_values, m, n, result_matrix, status)
-        real(dp), intent(in) :: singular_values(:, :) !! singular values; length min(m,n)
+        !! Place diagonal entries into a rectangular zero-filled SVD sigma matrix.
+        !! @dimension batch = size(singular_values,1)
+        !! @require batch >= 1
+        !! @dimension k = size(singular_values,2)
+        !! @require k >= 0
+        !! @dimension rows = size(result_matrix,2)
+        !! @require rows >= 0
+        !! @dimension cols = size(result_matrix,3)
+        !! @require cols >= 0
+        !! rows=m>=0; cols=n>=0; k=min(m,n); empty matrix extents are permitted.
+        !! Values are copied without positivity or finite-value restrictions.
+        !! batch>=1; empty leading batches are rejected.
+        real(dp), intent(in) :: singular_values(:, :) !! shape (batch,k); singular values; length min(m,n)
         integer, intent(in) :: m !! number of output rows, >=0
         integer, intent(in) :: n !! number of output columns, >=0
-        real(dp), intent(out) :: result_matrix(:, :, :) !! diagonal SVD sigma matrix
+        real(dp), intent(out) :: result_matrix(:, :, :) !! shape (batch,rows,cols); diagonal SVD sigma matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i
         integer :: b, batch
@@ -156,10 +219,19 @@ contains
     end subroutine diagsvd_r_2
 
     pure subroutine diagsvd_c_1(singular_values, m, n, result_matrix, status)
-        complex(dp), intent(in) :: singular_values(:) !! singular values; length min(m,n)
+        !! Place diagonal entries into a rectangular zero-filled SVD sigma matrix.
+        !! @dimension k = size(singular_values,1)
+        !! @require k >= 0
+        !! @dimension rows = size(result_matrix,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(result_matrix,2)
+        !! @require cols >= 0
+        !! rows=m>=0; cols=n>=0; k=min(m,n); empty matrix extents are permitted.
+        !! Values are copied without positivity or finite-value restrictions.
+        complex(dp), intent(in) :: singular_values(:) !! shape (k); singular values; length min(m,n)
         integer, intent(in) :: m !! number of output rows, >=0
         integer, intent(in) :: n !! number of output columns, >=0
-        complex(dp), intent(out) :: result_matrix(:, :) !! diagonal SVD sigma matrix
+        complex(dp), intent(out) :: result_matrix(:, :) !! shape (rows,cols); diagonal SVD sigma matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i
 
@@ -175,10 +247,22 @@ contains
     end subroutine diagsvd_c_1
 
     pure subroutine diagsvd_c_2(singular_values, m, n, result_matrix, status)
-        complex(dp), intent(in) :: singular_values(:, :) !! singular values; length min(m,n)
+        !! Place diagonal entries into a rectangular zero-filled SVD sigma matrix.
+        !! @dimension batch = size(singular_values,1)
+        !! @require batch >= 1
+        !! @dimension k = size(singular_values,2)
+        !! @require k >= 0
+        !! @dimension rows = size(result_matrix,2)
+        !! @require rows >= 0
+        !! @dimension cols = size(result_matrix,3)
+        !! @require cols >= 0
+        !! rows=m>=0; cols=n>=0; k=min(m,n); empty matrix extents are permitted.
+        !! Values are copied without positivity or finite-value restrictions.
+        !! batch>=1; empty leading batches are rejected.
+        complex(dp), intent(in) :: singular_values(:, :) !! shape (batch,k); singular values; length min(m,n)
         integer, intent(in) :: m !! number of output rows, >=0
         integer, intent(in) :: n !! number of output columns, >=0
-        complex(dp), intent(out) :: result_matrix(:, :, :) !! diagonal SVD sigma matrix
+        complex(dp), intent(out) :: result_matrix(:, :, :) !! shape (batch,rows,cols); diagonal SVD sigma matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i
         integer :: b, batch

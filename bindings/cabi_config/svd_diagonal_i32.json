@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_diagsvd.f90",
+  "module": "scifort_linalg_diagsvd",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_svd_diagonal_i32",
+  "header_guard": "SCIFORT_GENERATED_SVD_DIAGONAL_I32_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "diagsvd": "diagsvd_i32_1"
+  },
+  "subroutines": {
+    "diagsvd": {
+      "symbol": "scifort_svd_diagonal_i32_diagsvd",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "singular_values": [
+          "k"
+        ],
+        "result_matrix": [
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Place diagonal entries into a rectangular zero-filled SVD sigma matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "singular_values": "singular values; length min(m,n)",
+        "m": "number of output rows, >=0",
+        "n": "number of output columns, >=0",
+        "result_matrix": "diagonal SVD sigma matrix",
+        "status": "success or invalid_shape"
+      },
+      "dimension_inputs": {
+        "rows": "m",
+        "cols": "n"
+      },
+      "integer_kinds": {
+        "singular_values": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        },
+        "result_matrix": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "k": "candidate k extent",
+    "rows": "candidate rows extent",
+    "cols": "candidate cols extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/svd_diagonal_i32_generated.f90",
+    "header": "include/scifort_generated_svd_diagonal_i32.h",
+    "coverage": "bindings/cabi_config/svd_diagonal_i32_coverage.json",
+    "shape_documentation": "docs/svd_diagonal_i32_shapes.md"
+  }
+}

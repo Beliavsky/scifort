@@ -1,0 +1,75 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "w",
+        "v",
+        "wr",
+        "vr",
+        "status"
+      ],
+      "dimension_order": [
+        "batch",
+        "n"
+      ],
+      "dimensions": {
+        "batch": 1,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "cdf2rdf_real_batch",
+      "optional_promoted_to_required": [],
+      "procedure": "cdf2rdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n": {
+            "argument": "w",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 1,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "v": [
+          "batch",
+          "n",
+          "n"
+        ],
+        "vr": [
+          "batch",
+          "n",
+          "n"
+        ],
+        "w": [
+          "batch",
+          "n"
+        ],
+        "wr": [
+          "batch",
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_eig_real_basis_real_batch_cdf2rdf"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_cdf2rdf.f90",
+  "source_sha256": "dca595a05a458d11aee750a7ad0e89f724770fa2a48cd60039509b8f031e422c"
+}

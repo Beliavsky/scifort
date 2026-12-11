@@ -25692,6 +25692,324 @@
           "nnew": 0
         }
       }
+    },
+    "qr_map_rr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/qr_map_rr_matrix.json"
+      ],
+      "defaults": {
+        "qr_apply": {
+          "mode": "right",
+          "conjugate": false
+        },
+        "qr_multiply": {
+          "mode": "right",
+          "conjugate": false,
+          "want_pivots": 0
+        }
+      },
+      "output_dimensions": {
+        "qr_apply": {
+          "prows": 0,
+          "pcols": 0
+        },
+        "qr_multiply": {
+          "prows": 0,
+          "pcols": 0,
+          "k": 0
+        }
+      }
+    },
+    "qr_map_rr_vector": {
+      "manifests": [
+        "bindings/cabi_config/qr_map_rr_vector.json"
+      ],
+      "defaults": {
+        "qr_apply": {
+          "mode": "right",
+          "conjugate": false
+        },
+        "qr_multiply": {
+          "mode": "right",
+          "conjugate": false,
+          "want_pivots": 0
+        }
+      },
+      "output_dimensions": {
+        "qr_apply": {
+          "cout": 0
+        },
+        "qr_multiply": {
+          "cout": 0,
+          "k": 0
+        }
+      }
+    },
+    "qr_map_cc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/qr_map_cc_matrix.json"
+      ],
+      "defaults": {
+        "qr_apply": {
+          "mode": "right",
+          "conjugate": false
+        },
+        "qr_multiply": {
+          "mode": "right",
+          "conjugate": false,
+          "want_pivots": 0
+        }
+      },
+      "output_dimensions": {
+        "qr_apply": {
+          "prows": 0,
+          "pcols": 0
+        },
+        "qr_multiply": {
+          "prows": 0,
+          "pcols": 0,
+          "k": 0
+        }
+      }
+    },
+    "qr_map_cc_vector": {
+      "manifests": [
+        "bindings/cabi_config/qr_map_cc_vector.json"
+      ],
+      "defaults": {
+        "qr_apply": {
+          "mode": "right",
+          "conjugate": false
+        },
+        "qr_multiply": {
+          "mode": "right",
+          "conjugate": false,
+          "want_pivots": 0
+        }
+      },
+      "output_dimensions": {
+        "qr_apply": {
+          "cout": 0
+        },
+        "qr_multiply": {
+          "cout": 0,
+          "k": 0
+        }
+      }
+    },
+    "qr_map_rc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/qr_map_rc_matrix.json"
+      ],
+      "defaults": {
+        "qr_multiply": {
+          "mode": "right",
+          "conjugate": false,
+          "want_pivots": 0
+        }
+      },
+      "output_dimensions": {
+        "qr_multiply": {
+          "prows": 0,
+          "pcols": 0,
+          "k": 0
+        }
+      }
+    },
+    "qr_map_rc_vector": {
+      "manifests": [
+        "bindings/cabi_config/qr_map_rc_vector.json"
+      ],
+      "defaults": {
+        "qr_multiply": {
+          "mode": "right",
+          "conjugate": false,
+          "want_pivots": 0
+        }
+      },
+      "output_dimensions": {
+        "qr_multiply": {
+          "cout": 0,
+          "k": 0
+        }
+      }
+    },
+    "qr_map_cr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/qr_map_cr_matrix.json"
+      ],
+      "defaults": {
+        "qr_multiply": {
+          "mode": "right",
+          "conjugate": false,
+          "want_pivots": 0
+        }
+      },
+      "output_dimensions": {
+        "qr_multiply": {
+          "prows": 0,
+          "pcols": 0,
+          "k": 0
+        }
+      }
+    },
+    "qr_map_cr_vector": {
+      "manifests": [
+        "bindings/cabi_config/qr_map_cr_vector.json"
+      ],
+      "defaults": {
+        "qr_multiply": {
+          "mode": "right",
+          "conjugate": false,
+          "want_pivots": 0
+        }
+      },
+      "output_dimensions": {
+        "qr_multiply": {
+          "cout": 0,
+          "k": 0
+        }
+      }
+    },
+    "cs_decomp_real": {
+      "manifests": [
+        "bindings/cabi_config/cs_decomp_real.json"
+      ],
+      "defaults": {
+        "cossin": {
+          "swap_sign": false,
+          "compute_u": true,
+          "compute_vh": true
+        },
+        "cossin_separate": {
+          "swap_sign": false
+        }
+      },
+      "output_dimensions": {
+        "cossin": {
+          "urows": 0,
+          "ucols": 0,
+          "vrows": 0,
+          "vcols": 0
+        },
+        "cossin_separate": {
+          "mp": 0,
+          "angles": 0,
+          "mq": 0
+        }
+      }
+    },
+    "cs_decomp_complex": {
+      "manifests": [
+        "bindings/cabi_config/cs_decomp_complex.json"
+      ],
+      "defaults": {
+        "cossin": {
+          "swap_sign": false,
+          "compute_u": true,
+          "compute_vh": true
+        },
+        "cossin_separate": {
+          "swap_sign": false
+        }
+      },
+      "output_dimensions": {
+        "cossin": {
+          "urows": 0,
+          "ucols": 0,
+          "vrows": 0,
+          "vcols": 0
+        },
+        "cossin_separate": {
+          "mp": 0,
+          "angles": 0,
+          "mq": 0
+        }
+      }
+    },
+    "eig_real_basis_complex": {
+      "manifests": [
+        "bindings/cabi_config/eig_real_basis_complex.json"
+      ],
+      "defaults": {}
+    },
+    "eig_real_basis_complex_batch": {
+      "manifests": [
+        "bindings/cabi_config/eig_real_basis_complex_batch.json"
+      ],
+      "defaults": {}
+    },
+    "eig_real_basis_real": {
+      "manifests": [
+        "bindings/cabi_config/eig_real_basis_real.json"
+      ],
+      "defaults": {}
+    },
+    "eig_real_basis_real_batch": {
+      "manifests": [
+        "bindings/cabi_config/eig_real_basis_real_batch.json"
+      ],
+      "defaults": {}
+    },
+    "eig_real_basis_real_values": {
+      "manifests": [
+        "bindings/cabi_config/eig_real_basis_real_values.json"
+      ],
+      "defaults": {}
+    },
+    "eig_real_basis_real_values_batch": {
+      "manifests": [
+        "bindings/cabi_config/eig_real_basis_real_values_batch.json"
+      ],
+      "defaults": {}
+    },
+    "svd_diagonal_i32": {
+      "manifests": [
+        "bindings/cabi_config/svd_diagonal_i32.json"
+      ],
+      "defaults": {}
+    },
+    "svd_diagonal_i32_batch": {
+      "manifests": [
+        "bindings/cabi_config/svd_diagonal_i32_batch.json"
+      ],
+      "defaults": {}
+    },
+    "svd_diagonal_i64": {
+      "manifests": [
+        "bindings/cabi_config/svd_diagonal_i64.json"
+      ],
+      "defaults": {}
+    },
+    "svd_diagonal_i64_batch": {
+      "manifests": [
+        "bindings/cabi_config/svd_diagonal_i64_batch.json"
+      ],
+      "defaults": {}
+    },
+    "svd_diagonal_r": {
+      "manifests": [
+        "bindings/cabi_config/svd_diagonal_r.json"
+      ],
+      "defaults": {}
+    },
+    "svd_diagonal_r_batch": {
+      "manifests": [
+        "bindings/cabi_config/svd_diagonal_r_batch.json"
+      ],
+      "defaults": {}
+    },
+    "svd_diagonal_c": {
+      "manifests": [
+        "bindings/cabi_config/svd_diagonal_c.json"
+      ],
+      "defaults": {}
+    },
+    "svd_diagonal_c_batch": {
+      "manifests": [
+        "bindings/cabi_config/svd_diagonal_c_batch.json"
+      ],
+      "defaults": {}
     }
   },
   "reduction_facades": {

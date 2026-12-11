@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4214 |
+| exports | 4220 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2920 |
+| array_adapters | 2926 |
 | elementwise | 1192 |
-| python | 4112 |
+| python | 4118 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2869,12 +2869,15 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_banded_eigen | eigh_tridiagonal |  |  | scifort_tridiagonal_eigen_eigh_tridiagonal_f64 |  | tridiagonal_eigen.eigh_tridiagonal |
 | scifort_linalg_banded_eigen | eigvals_banded |  |  | scifort_banded_eigen_complex_eigvals_banded_f64 |  | banded_eigen_complex.eigvals_banded |
 | scifort_linalg_banded_eigen | eigvalsh_tridiagonal |  |  | scifort_tridiagonal_eigen_eigvalsh_tridiagonal_f64 |  | tridiagonal_eigen.eigvalsh_tridiagonal |
+| scifort_linalg_cdf2rdf | cdf2rdf |  |  | scifort_eig_real_basis_real_values_batch_cdf2rdf |  | eig_real_basis_real_values_batch.cdf2rdf |
 | scifort_linalg_circulant | circulant |  |  | scifort_matrix_circulant_complex_circulant_f64 |  | matrix_circulant_complex.circulant |
 | scifort_linalg_circulant | solve_circulant |  |  | scifort_matrix_circulant_complex_matrix_solve_circulant_f64 |  | matrix_circulant_complex_matrix.solve_circulant |
 | scifort_linalg_companion | companion |  |  | scifort_matrix_companion_integer_batch_companion_f64 |  | matrix_companion_integer_batch.companion |
 | scifort_linalg_companion | fiedler_companion |  |  | scifort_matrix_companion_integer_batch_fiedler_companion_f64 |  | matrix_companion_integer_batch.fiedler_companion |
 | scifort_linalg_convolution_matrix | convolution_matrix |  |  | scifort_matrix_convolution_integer_batch_convolution_matrix_i32 |  | matrix_convolution_integer_batch.convolution_matrix |
 | scifort_linalg_convolution_matrix | convolution_matrix_rows |  |  |  |  |  |
+| scifort_linalg_cossin | cossin |  |  | scifort_cs_decomp_complex_cossin |  | cs_decomp_complex.cossin |
+| scifort_linalg_cossin | cossin_separate |  |  | scifort_cs_decomp_complex_cossin_separate |  | cs_decomp_complex.cossin_separate |
 | scifort_linalg_dense | cho_factor |  |  | scifort_complex_cho_factor_f64 |  | dense_complex.cho_factor |
 | scifort_linalg_dense | cho_solve |  |  | scifort_complex_cho_solve_matrix_f64 |  | dense_complex_matrix.cho_solve |
 | scifort_linalg_dense | cholesky |  |  | scifort_complex_cholesky_f64 |  | dense_complex.cholesky |
@@ -2886,6 +2889,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_det_inv | det |  |  | scifort_complex_det_f64 |  | det_inv_complex.det |
 | scifort_linalg_det_inv | inv |  |  | scifort_complex_inv_f64 |  | det_inv_complex.inv |
 | scifort_linalg_dft | dft |  |  | scifort_matrix_dft_dft_f64 |  | matrix_dft.dft |
+| scifort_linalg_diagsvd | diagsvd |  |  | scifort_svd_diagonal_c_batch_diagsvd |  | svd_diagonal_c_batch.diagsvd |
 | scifort_linalg_expm | expm |  |  | scifort_expm_complex_batch_f64 |  | matrix_methods_complex_batch.expm |
 | scifort_linalg_expm_condition | expm_cond |  |  | scifort_expm_condition_complex_expm_cond_f64 |  | matrix_analysis_complex.expm_cond |
 | scifort_linalg_expm_frechet | expm_frechet |  |  | scifort_expm_frechet_complex_f64 |  | matrix_methods_complex.expm_frechet |
@@ -2948,6 +2952,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_qr | qr_factor |  |  | scifort_complex_qr_factor_f64 |  | qr_complex.qr_factor |
 | scifort_linalg_qr | qr_solve |  |  | scifort_complex_qr_solve_matrix_f64 |  | qr_complex_matrix.qr_solve |
 | scifort_linalg_qr | qr_unpack |  |  | scifort_complex_qr_unpack_f64 |  | qr_complex.qr_unpack |
+| scifort_linalg_qr_multiply | qr_apply |  |  | scifort_qr_map_cc_vector_qr_apply |  | qr_map_cc_vector.qr_apply |
+| scifort_linalg_qr_multiply | qr_multiply |  |  | scifort_qr_map_cr_vector_qr_multiply |  | qr_map_cr_vector.qr_multiply |
 | scifort_linalg_qr_updates | qr_delete |  |  | scifort_qr_edit_complex_vector_qr_delete |  | qr_edit_complex_vector.qr_delete |
 | scifort_linalg_qr_updates | qr_insert |  |  | scifort_qr_edit_complex_matrix_qr_insert |  | qr_edit_complex_matrix.qr_insert |
 | scifort_linalg_qr_updates | qr_update |  |  | scifort_qr_edit_complex_matrix_qr_update |  | qr_edit_complex_matrix.qr_update |

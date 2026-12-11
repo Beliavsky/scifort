@@ -1,0 +1,259 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "af",
+        "tau",
+        "c",
+        "product",
+        "status",
+        "mode",
+        "conjugate"
+      ],
+      "character_inputs": {
+        "mode": {
+          "left": 1,
+          "right": 0
+        }
+      },
+      "complex_arrays": {
+        "af": "interleaved_f64",
+        "c": "interleaved_f64",
+        "product": "interleaved_f64",
+        "tau": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "k",
+        "crows",
+        "ccols",
+        "prows",
+        "pcols"
+      ],
+      "dimensions": {
+        "ccols": 0,
+        "crows": 0,
+        "k": 0,
+        "m": 1,
+        "n": 1,
+        "pcols": 0,
+        "prows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "conjugate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "apply_complex_matrix",
+      "optional_promoted_to_required": [
+        "mode",
+        "conjugate"
+      ],
+      "procedure": "qr_apply",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ccols": {
+            "argument": "c",
+            "axis": 2
+          },
+          "crows": {
+            "argument": "c",
+            "axis": 1
+          },
+          "k": {
+            "argument": "tau",
+            "axis": 1
+          },
+          "m": {
+            "argument": "af",
+            "axis": 1
+          },
+          "n": {
+            "argument": "af",
+            "axis": 2
+          },
+          "pcols": {
+            "argument": "product",
+            "axis": 2
+          },
+          "prows": {
+            "argument": "product",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ccols": 0,
+          "crows": 0,
+          "k": 0,
+          "m": 1,
+          "n": 1,
+          "pcols": 0,
+          "prows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "af": [
+          "m",
+          "n"
+        ],
+        "c": [
+          "crows",
+          "ccols"
+        ],
+        "product": [
+          "prows",
+          "pcols"
+        ],
+        "tau": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_map_cc_matrix_qr_apply"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "c",
+        "product",
+        "r",
+        "status",
+        "mode",
+        "want_pivots",
+        "pivots",
+        "conjugate"
+      ],
+      "character_inputs": {
+        "mode": {
+          "left": 1,
+          "right": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "c": "interleaved_f64",
+        "product": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "crows",
+        "ccols",
+        "prows",
+        "pcols",
+        "k"
+      ],
+      "dimensions": {
+        "ccols": 0,
+        "crows": 0,
+        "k": 0,
+        "m": 1,
+        "n": 1,
+        "pcols": 0,
+        "prows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "conjugate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "multiply_complex_matrix",
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "optional_promoted_to_required": [
+        "mode",
+        "conjugate"
+      ],
+      "output_error_status": 9,
+      "procedure": "qr_multiply",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ccols": {
+            "argument": "c",
+            "axis": 2
+          },
+          "crows": {
+            "argument": "c",
+            "axis": 1
+          },
+          "k": {
+            "argument": "r",
+            "axis": 1
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          },
+          "pcols": {
+            "argument": "product",
+            "axis": 2
+          },
+          "prows": {
+            "argument": "product",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ccols": 0,
+          "crows": 0,
+          "k": 0,
+          "m": 1,
+          "n": 1,
+          "pcols": 0,
+          "prows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "c": [
+          "crows",
+          "ccols"
+        ],
+        "pivots": [
+          "n"
+        ],
+        "product": [
+          "prows",
+          "pcols"
+        ],
+        "r": [
+          "k",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_map_cc_matrix_qr_multiply"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/linalg_qr_multiply.f90",
+  "source_sha256": "66b77f7a8049e48b01be25454d17b388d2def58cdcccf5147afbcbaa7ffd64e8"
+}

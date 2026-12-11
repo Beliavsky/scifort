@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_qr_multiply.f90",
+  "module": "scifort_linalg_qr_multiply",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qr_map_cr_vector",
+  "header_guard": "SCIFORT_GENERATED_QR_MAP_CR_VECTOR_H",
+  "functions": {},
+  "excluded": {
+    "qr_apply": "Compact-factor application is generated in matching same-kind groups."
+  },
+  "generic_specifics": {
+    "qr_multiply": "multiply_complex_real_vector"
+  },
+  "subroutines": {
+    "qr_multiply": {
+      "symbol": "scifort_qr_map_cr_vector_qr_multiply",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "cin",
+          "minimum": 0
+        },
+        {
+          "name": "cout",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "c": [
+          "cin"
+        ],
+        "product": [
+          "cout"
+        ],
+        "r": [
+          "k",
+          "n"
+        ],
+        "pivots": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Factor a matrix and multiply economic Q or its elementwise conjugate by C.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex m-by-n coefficient matrix",
+        "c": "real k (left) or m (right) elements",
+        "product": "complex result, shape determined by mode",
+        "r": "complex k-by-n upper factor",
+        "status": "linalg_status_* outcome",
+        "mode": "'right' (default) or 'left'",
+        "pivots": "one-based permutation; activates pivoting",
+        "conjugate": "use elementwise conjugate Q",
+        "want_pivots": "0 absent; 1 present"
+      },
+      "character_inputs": {
+        "mode": {
+          "right": 0,
+          "left": 1
+        }
+      },
+      "logical_inputs": {
+        "conjugate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_outputs": {
+        "pivots": "want_pivots"
+      },
+      "output_error_status": 9
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "cin": "candidate cin extent",
+    "cout": "candidate cout extent",
+    "k": "candidate k extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qr_map_cr_vector_generated.f90",
+    "header": "include/scifort_generated_qr_map_cr_vector.h",
+    "coverage": "bindings/cabi_config/qr_map_cr_vector_coverage.json",
+    "shape_documentation": "docs/qr_map_cr_vector_shapes.md"
+  }
+}

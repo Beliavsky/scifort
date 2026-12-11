@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2920,
+    "array_adapters": 2926,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4214,
-    "python": 4112,
+    "exports": 4220,
+    "python": 4118,
     "scalar": 1192
   },
   "procedures": [
@@ -20125,6 +20125,12 @@
       "python": "tridiagonal_eigen.eigvalsh_tridiagonal"
     },
     {
+      "array_adapter": "scifort_eig_real_basis_real_values_batch_cdf2rdf",
+      "module": "scifort_linalg_cdf2rdf",
+      "procedure": "cdf2rdf",
+      "python": "eig_real_basis_real_values_batch.cdf2rdf"
+    },
+    {
       "array_adapter": "scifort_matrix_circulant_complex_circulant_f64",
       "module": "scifort_linalg_circulant",
       "procedure": "circulant",
@@ -20160,6 +20166,18 @@
       "module": "scifort_linalg_convolution_matrix",
       "procedure": "convolution_matrix_rows",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_cs_decomp_complex_cossin",
+      "module": "scifort_linalg_cossin",
+      "procedure": "cossin",
+      "python": "cs_decomp_complex.cossin"
+    },
+    {
+      "array_adapter": "scifort_cs_decomp_complex_cossin_separate",
+      "module": "scifort_linalg_cossin",
+      "procedure": "cossin_separate",
+      "python": "cs_decomp_complex.cossin_separate"
     },
     {
       "array_adapter": "scifort_complex_cho_factor_f64",
@@ -20226,6 +20244,12 @@
       "module": "scifort_linalg_dft",
       "procedure": "dft",
       "python": "matrix_dft.dft"
+    },
+    {
+      "array_adapter": "scifort_svd_diagonal_c_batch_diagsvd",
+      "module": "scifort_linalg_diagsvd",
+      "procedure": "diagsvd",
+      "python": "svd_diagonal_c_batch.diagsvd"
     },
     {
       "array_adapter": "scifort_expm_complex_batch_f64",
@@ -20612,6 +20636,18 @@
       "module": "scifort_linalg_qr",
       "procedure": "qr_unpack",
       "python": "qr_complex.qr_unpack"
+    },
+    {
+      "array_adapter": "scifort_qr_map_cc_vector_qr_apply",
+      "module": "scifort_linalg_qr_multiply",
+      "procedure": "qr_apply",
+      "python": "qr_map_cc_vector.qr_apply"
+    },
+    {
+      "array_adapter": "scifort_qr_map_cr_vector_qr_multiply",
+      "module": "scifort_linalg_qr_multiply",
+      "procedure": "qr_multiply",
+      "python": "qr_map_cr_vector.qr_multiply"
     },
     {
       "array_adapter": "scifort_qr_edit_complex_vector_qr_delete",
