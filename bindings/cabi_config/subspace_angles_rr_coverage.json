@@ -1,0 +1,99 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "null_space_bounded",
+      "reason": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "orth_bounded",
+      "reason": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "angles",
+        "count",
+        "status",
+        "has_rcond",
+        "rcond",
+        "has_max_sweeps",
+        "max_sweeps"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "p",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "subspace_angles_rr",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps",
+        "rcond": "has_rcond"
+      },
+      "procedure": "subspace_angles_bounded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "angles",
+            "axis": 1
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          },
+          "p": {
+            "argument": "b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "angles": [
+          "k"
+        ],
+        "b": [
+          "m",
+          "p"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_subspace_angles_rr_subspace_angles_bounded_f64"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/subspace_bridge.f90",
+  "source_sha256": "390af42dc7be625fa459e312308c62e7543bcf136871ed40211d10defda96b24"
+}

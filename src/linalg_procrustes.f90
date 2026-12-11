@@ -64,9 +64,15 @@ contains
     end subroutine scaled_product3
 
     subroutine procrustes_real(a, b, r, scale_factor, status, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! source matrix (m,n), finite or empty
-        real(dp), intent(in) :: b(:, :) !! target matrix, exactly shape (m,n)
-        real(dp), intent(out) :: r(:, :) !! optimal orthogonal factor, shape (n,n)
+        !! Find the native least-squares orthogonal/unitary alignment.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Empty extents are permitted; all stated input/output shapes must agree.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); source matrix, finite or empty
+        real(dp), intent(in) :: b(:, :) !! shape (m,n); target matrix
+        real(dp), intent(out) :: r(:, :) !! shape (n,n); optimal orthogonal factor
         real(dp), intent(out) :: scale_factor !! nuclear norm of transpose(A)*B
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! positive SVD Jacobi sweep limit; default 120
@@ -116,9 +122,15 @@ contains
     end subroutine procrustes_real
 
     subroutine procrustes_complex(a, b, r, scale_factor, status, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! source matrix (m,n), finite or empty
-        complex(dp), intent(in) :: b(:, :) !! target matrix, exactly shape (m,n)
-        complex(dp), intent(out) :: r(:, :) !! optimal unitary factor, shape (n,n)
+        !! Find the native least-squares orthogonal/unitary alignment.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Empty extents are permitted; all stated input/output shapes must agree.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); source matrix, finite or empty
+        complex(dp), intent(in) :: b(:, :) !! shape (m,n); target matrix
+        complex(dp), intent(out) :: r(:, :) !! shape (n,n); optimal unitary factor
         real(dp), intent(out) :: scale_factor !! nuclear norm of conjugate-transpose(A)*B
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! positive SVD Jacobi sweep limit; default 120
@@ -170,9 +182,15 @@ contains
     end subroutine procrustes_complex
 
     subroutine procrustes_real_complex(a, b, r, scale_factor, status, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! real source matrix (m,n)
-        complex(dp), intent(in) :: b(:, :) !! complex target matrix (m,n)
-        complex(dp), intent(out) :: r(:, :) !! unitary matrix (n,n)
+        !! Find the native least-squares orthogonal/unitary alignment.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Empty extents are permitted; all stated input/output shapes must agree.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); real source matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (m,n); complex target matrix
+        complex(dp), intent(out) :: r(:, :) !! shape (n,n); unitary matrix
         real(dp), intent(out) :: scale_factor !! nuclear norm of transpose(A)*B
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! positive SVD Jacobi sweep limit
@@ -181,9 +199,15 @@ contains
     end subroutine procrustes_real_complex
 
     subroutine procrustes_complex_real(a, b, r, scale_factor, status, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! complex source matrix (m,n)
-        real(dp), intent(in) :: b(:, :) !! real target matrix (m,n)
-        complex(dp), intent(out) :: r(:, :) !! unitary matrix (n,n)
+        !! Find the native least-squares orthogonal/unitary alignment.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! Empty extents are permitted; all stated input/output shapes must agree.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); complex source matrix
+        real(dp), intent(in) :: b(:, :) !! shape (m,n); real target matrix
+        complex(dp), intent(out) :: r(:, :) !! shape (n,n); unitary matrix
         real(dp), intent(out) :: scale_factor !! nuclear norm of conjugate-transpose(A)*B
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! positive SVD Jacobi sweep limit

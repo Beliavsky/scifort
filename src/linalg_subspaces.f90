@@ -56,8 +56,9 @@ contains
     end function finite_complex_matrix
 
     subroutine orth_real(a, q, status, rcond, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! m-by-n real matrix, including empty matrices
-        real(dp), allocatable, intent(out) :: q(:, :) !! m-by-r orthonormal range basis
+        !! Return a range basis; m=size(a,1)>=0, n=size(a,2)>=0; r is native numerical rank, 0<=r<=min(m,n).
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); real matrix, including empty matrices
+        real(dp), allocatable, intent(out) :: q(:, :) !! shape (m,r); orthonormal range basis
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: rcond !! relative singular value cutoff, >= 0
         integer, intent(in), optional :: max_sweeps !! positive Jacobi sweep limit
@@ -77,8 +78,9 @@ contains
     end subroutine orth_real
 
     subroutine orth_complex(a, q, status, rcond, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n finite complex matrix
-        complex(dp), allocatable, intent(out) :: q(:, :) !! m-by-r orthonormal range basis
+        !! Return a range basis; m=size(a,1)>=0, n=size(a,2)>=0; r is native numerical rank, 0<=r<=min(m,n).
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite complex matrix
+        complex(dp), allocatable, intent(out) :: q(:, :) !! shape (m,r); orthonormal range basis
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: rcond !! relative singular value cutoff, >= 0
         integer, intent(in), optional :: max_sweeps !! positive Jacobi sweep limit
@@ -109,8 +111,9 @@ contains
     end subroutine orth_complex
 
     subroutine null_space_real(a, z, status, rcond, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! m-by-n real matrix, including empty matrices
-        real(dp), allocatable, intent(out) :: z(:, :) !! n-by-(n-r) orthonormal kernel basis
+        !! Return a null basis; m=size(a,1)>=0, n=size(a,2)>=0; r is native numerical rank, 0<=r<=min(m,n).
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); real matrix, including empty matrices
+        real(dp), allocatable, intent(out) :: z(:, :) !! shape (n,n-r); n-by- orthonormal kernel basis
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: rcond !! relative singular value cutoff, >= 0
         integer, intent(in), optional :: max_sweeps !! positive Jacobi sweep limit
@@ -130,8 +133,9 @@ contains
     end subroutine null_space_real
 
     subroutine null_space_complex(a, z, status, rcond, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n finite complex matrix
-        complex(dp), allocatable, intent(out) :: z(:, :) !! n-by-(n-r) orthonormal kernel basis
+        !! Return a null basis; m=size(a,1)>=0, n=size(a,2)>=0; r is native numerical rank, 0<=r<=min(m,n).
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite complex matrix
+        complex(dp), allocatable, intent(out) :: z(:, :) !! shape (n,n-r); n-by- orthonormal kernel basis
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: rcond !! relative singular value cutoff, >= 0
         integer, intent(in), optional :: max_sweeps !! positive Jacobi sweep limit
@@ -220,9 +224,12 @@ contains
     end subroutine null_space_complex
 
     subroutine subspace_angles_real(a, b, angles, status, rcond, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! first real column-space matrix, m-by-n
-        real(dp), intent(in) :: b(:, :) !! second real column-space matrix, m-by-k
-        real(dp), allocatable, intent(out) :: angles(:) !! principal angles, descending, radians
+        !! Return descending principal angles;
+        !! m=size(a,1)>=0, n=size(a,2)>=0, p=size(b,2)>=0;
+        !! h=min(rank(A),rank(B)).
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); first real column-space matrix
+        real(dp), intent(in) :: b(:, :) !! shape (m,p); second real column-space matrix
+        real(dp), allocatable, intent(out) :: angles(:) !! shape (h); principal angles, descending, radians
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: rcond !! rank cutoff for both inputs, >= 0
         integer, intent(in), optional :: max_sweeps !! positive Jacobi sweep limit
@@ -232,9 +239,12 @@ contains
     end subroutine subspace_angles_real
 
     subroutine subspace_angles_real_complex(a, b, angles, status, rcond, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! first real column-space matrix, m-by-n
-        complex(dp), intent(in) :: b(:, :) !! second complex column-space matrix, m-by-k
-        real(dp), allocatable, intent(out) :: angles(:) !! principal angles, descending, radians
+        !! Return descending principal angles;
+        !! m=size(a,1)>=0, n=size(a,2)>=0, p=size(b,2)>=0;
+        !! h=min(rank(A),rank(B)).
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); first real column-space matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (m,p); second complex column-space matrix
+        real(dp), allocatable, intent(out) :: angles(:) !! shape (h); principal angles, descending, radians
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: rcond !! rank cutoff for both inputs, >= 0
         integer, intent(in), optional :: max_sweeps !! positive Jacobi sweep limit
@@ -243,9 +253,12 @@ contains
     end subroutine subspace_angles_real_complex
 
     subroutine subspace_angles_complex_real(a, b, angles, status, rcond, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! first complex column-space matrix, m-by-n
-        real(dp), intent(in) :: b(:, :) !! second real column-space matrix, m-by-k
-        real(dp), allocatable, intent(out) :: angles(:) !! principal angles, descending, radians
+        !! Return descending principal angles;
+        !! m=size(a,1)>=0, n=size(a,2)>=0, p=size(b,2)>=0;
+        !! h=min(rank(A),rank(B)).
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); first complex column-space matrix
+        real(dp), intent(in) :: b(:, :) !! shape (m,p); second real column-space matrix
+        real(dp), allocatable, intent(out) :: angles(:) !! shape (h); principal angles, descending, radians
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: rcond !! rank cutoff for both inputs, >= 0
         integer, intent(in), optional :: max_sweeps !! positive Jacobi sweep limit
@@ -254,9 +267,12 @@ contains
     end subroutine subspace_angles_complex_real
 
     subroutine subspace_angles_complex(a, b, angles, status, rcond, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! first column-space matrix, m-by-n
-        complex(dp), intent(in) :: b(:, :) !! second column-space matrix, m-by-k
-        real(dp), allocatable, intent(out) :: angles(:) !! principal angles, descending, radians
+        !! Return descending principal angles;
+        !! m=size(a,1)>=0, n=size(a,2)>=0, p=size(b,2)>=0;
+        !! h=min(rank(A),rank(B)).
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); first column-space matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (m,p); second column-space matrix
+        real(dp), allocatable, intent(out) :: angles(:) !! shape (h); principal angles, descending, radians
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), intent(in), optional :: rcond !! rank cutoff for both inputs, >= 0
         integer, intent(in), optional :: max_sweeps !! positive Jacobi sweep limit

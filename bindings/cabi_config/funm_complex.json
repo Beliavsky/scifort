@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_funm.f90",
+  "module": "scifort_linalg_funm",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_funm_complex",
+  "header_guard": "SCIFORT_GENERATED_FUNM_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "funm_real": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+    "scalar_matrix_derivative": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+    "scalar_matrix_function": "Callback interface or selected by another reviewed analytic-linalg manifest."
+  },
+  "argument_docs": {
+    "n": "candidate n extent",
+    "has_separation_tol": "0 absent; 1 present",
+    "has_taylor_max_order": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "funm": {
+      "symbol": "scifort_funm_complex_funm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate an analytic matrix function using native Schur-Parlett methods.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square complex input, order 1..matrix_function_max_order",
+        "func": "analytic scalar function defined around the spectrum",
+        "x": "complex f(A), same square shape as input",
+        "status": "linalg_status_*; nonzero means output is not valid",
+        "commutator_residual": "normalized ||AF-FA||_1; not an error bound",
+        "func_context": "borrowed caller context; may be null",
+        "derivative_context": "borrowed caller context; may be null",
+        "separation_tol": "relative spectral clustering threshold, default 1e-10",
+        "derivative": "optional k-th complex scalar derivative; required for repeated eigenvalue blocks",
+        "taylor_max_order": "optional higher derivative order limit, 1..128"
+      },
+      "callbacks": {
+        "func": {
+          "interface": "scalar_matrix_function",
+          "signature": "complex_to_complex",
+          "context": "func_context",
+          "error_status": 9
+        },
+        "derivative": {
+          "interface": "scalar_matrix_derivative",
+          "signature": "complex_and_integer_to_complex",
+          "context": "derivative_context",
+          "error_status": 9
+        }
+      },
+      "nullable_callbacks": [
+        "derivative"
+      ],
+      "optional_scalars": {
+        "separation_tol": "has_separation_tol",
+        "taylor_max_order": "has_taylor_max_order"
+      },
+      "required_optional_outputs": [
+        "commutator_residual"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/funm_complex_generated.f90",
+    "header": "include/scifort_generated_funm_complex.h",
+    "coverage": "bindings/cabi_config/funm_complex_coverage.json",
+    "shape_documentation": "docs/funm_complex_shapes.md"
+  },
+  "generic_specifics": {
+    "funm": "funm_complex_input"
+  }
+}

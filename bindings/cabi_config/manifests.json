@@ -337,5 +337,20 @@
   "qz_real.json",
   "ordqz_real.json",
   "schur_factors_real.json",
-  "schur_factors_complex.json"
+  "schur_factors_complex.json",
+  "balance_real.json",
+  "subspaces_real.json",
+  "balance_complex.json",
+  "subspaces_complex.json",
+  "procrustes_rr.json",
+  "subspace_angles_rr.json",
+  "procrustes_rc.json",
+  "subspace_angles_rc.json",
+  "procrustes_cr.json",
+  "subspace_angles_cr.json",
+  "procrustes_cc.json",
+  "subspace_angles_cc.json",
+  "funm_real_complex.json",
+  "funm_complex.json",
+  "funm_real.json"
 ]

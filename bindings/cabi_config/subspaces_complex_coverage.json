@@ -1,0 +1,160 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "z",
+        "count",
+        "status",
+        "has_rcond",
+        "rcond",
+        "has_max_sweeps",
+        "max_sweeps"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "null_space_complex",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps",
+        "rcond": "has_rcond"
+      },
+      "procedure": "null_space_bounded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "z",
+            "axis": 2
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "z": [
+          "n",
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_subspaces_complex_null_space_bounded_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "q",
+        "count",
+        "status",
+        "has_rcond",
+        "rcond",
+        "has_max_sweeps",
+        "max_sweeps"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "q": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "orth_complex",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps",
+        "rcond": "has_rcond"
+      },
+      "procedure": "orth_bounded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "q",
+            "axis": 2
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "q": [
+          "m",
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_subspaces_complex_orth_bounded_f64"
+      ]
+    },
+    {
+      "procedure": "subspace_angles_bounded",
+      "reason": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/subspace_bridge.f90",
+  "source_sha256": "390af42dc7be625fa459e312308c62e7543bcf136871ed40211d10defda96b24"
+}

@@ -661,10 +661,7 @@ def emit(entry, index, config):
     has_fill = any(callback_support.fill_callbacks.is_fill(r) for r in entry.get('callbacks', {}).values())
     lines += callback_support.declarations(entry.get('callbacks', {}))
     for arg in policy.get('nullable_callbacks',[]):
-        signature = callback_support.local_name(entry['callbacks'],arg,'native_signature')
-        pointer = callback_support.local_name(entry['callbacks'],arg,'nullable')
-        lines += callback_support.predicate_callbacks.nullable_declaration(
-            signature,pointer,entry['callbacks'][arg])
+        lines += callback_support.nullable_declaration(entry['callbacks'],arg)
     if has_fill:
         lines.append('        integer(c_int) :: cg_callback_failure')
     lines += callback_handles.declarations(entry,has_fill)
@@ -992,6 +989,16 @@ def emit(entry, index, config):
             ' * Return C int 0 for false or 1 for true; other decisions return the configured error status.',
             ' * Invalid decisions preserve all outputs and suppress subsequent callback invocations.',
             ' * Predicate callbacks are non-pure; context changes are permitted.']
+    if any(callback_support.complex_callbacks.is_complex(r) for r in entry.get('callbacks',{}).values()):
+        if all(callback_support.complex_callbacks.is_complex(r) or callback_support.predicate_callbacks.is_predicate(r)
+               for r in entry['callbacks'].values()):
+            header = [h for h in header if 'Pure callback contract:' not in h
+                      and 'Values are borrowed/read-only' not in h]
+        header[-3:-3] = [
+            ' * Complex-function callbacks receive real/imaginary components and optional integer input by value.',
+            ' * Write result real/imaginary components through the supplied output pointers; return 0 on success.',
+            ' * Nonzero callback status preserves all outputs and returns the configured call error status.',
+            ' * These callbacks are non-pure; context changes are permitted.']
     if has_fill:
         header = [h.replace('Pure callback contract:', 'Pure scalar callback contract:') for h in header]
         header = [h.replace('Values are borrowed/read-only', 'Scalar-statistic inputs are borrowed/read-only')

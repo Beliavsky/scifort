@@ -1,5 +1,41 @@
 # C ABI generator prototype
 
+## Complex-valued scalar callbacks
+
+`complex_to_complex` and `complex_and_integer_to_complex` support reviewed
+non-pure native functions of a complex scalar, optionally followed by a default
+integer, returning the configured complex kind. Explicit result declarations and
+typed complex function prefixes are recognized. Pure interfaces, explicit integer
+kinds, array inputs/results and pointer attributes are rejected.
+
+```json
+"callbacks": {
+  "func": {"interface": "scalar_function", "signature": "complex_to_complex",
+           "context": "func_context", "error_status": 9},
+  "derivative": {"interface": "scalar_derivative", "signature": "complex_and_integer_to_complex",
+                 "context": "derivative_context", "error_status": 9}
+},
+"nullable_callbacks": ["derivative"]
+```
+
+The C functions return int status and receive real/imaginary input doubles by
+value, an optional C int, separate result real/imaginary double pointers and a
+borrowed context pointer. Return zero after writing both result components.
+Nonzero callback status maps to the configured positive call error status,
+preserves outputs and suppresses later foreign callback invocations. No C complex
+return layout is used. NaN/infinity values are transported; numerical acceptance
+belongs to the consuming native procedure.
+
+Python callbacks receive Python complex and, where applicable, int arguments.
+They may return a numeric scalar, including a NumPy zero-dimensional numeric
+value. Nonnumeric/nonscalar results raise TypeError. Original BaseException
+identity and output protection follow the existing callback frame rules.
+Optional complex-function callbacks may opt into `nullable_callbacks`: C NULL or
+Python None preserves actual native absence, without a fabricated callback.
+Required callback behavior is unchanged. The independent fixtures cover C/C++/
+Python, checked/optimized builds, contexts, absence, failures, signed zero,
+nonfinite components, nested calls and concurrent calls.
+
 ## Complex predicate callbacks
 
 The reviewed signatures `complex_to_logical` and `two_complex_to_logical`
@@ -36,21 +72,18 @@ outputs. The independent fixtures cover mixed real/predicate callbacks, nested
 calls and concurrent calls; consuming native algorithms still require their own
 reentry review.
 
-The opt-in `nullable_callbacks` list currently supports these reviewed predicates
-only. Every selected dummy must be native OPTIONAL. Its C null function pointer
-or Python None means actual native absence, preserving PRESENT/default behavior.
+The opt-in `nullable_callbacks` list supports these reviewed predicates and the
+complex-valued scalar signatures above. Every selected dummy must be native
+OPTIONAL. Its C null function pointer or Python None means actual native absence,
+preserving PRESENT/default behavior.
 Generated Python methods default it to None. The adapter uses a per-call native
 procedure pointer, without saved or global state. Other callbacks retain their
 existing required C/Python behavior, even when their native dummy is optional.
 The independent tests exercise both absence and supplied callbacks in checked
 and optimized C11/C++11/Python builds.
 
-The subsequent 241-test regression run passed 240 tests and found one malformed
-callback-signature rejection raising TypeError instead of ValueError. The fix,
-additional malformed-signature cases and final predicate result declarations
-passed five affected callback test methods, including checked/optimized compiled
-clients. The full run is not recorded as an all-pass final-state checkpoint;
-repeat the complete suite before merging/releasing a final generator version.
+Malformed callback-signature values are rejected with ValueError, including
+nonscalar/list values. These cases are included in the passing regression suite.
 
 ## Public scalar constants
 
@@ -109,7 +142,7 @@ The independent `test_logical_outputs.py` fixtures cover nonstandard mappings,
 required/promoted/optional outputs, native failure metadata, empty arrays,
 invalid flags/extents, strict C11/C++11 clients, Python booleans, callback exception
 identity and concurrent calls in checked/optimized builds.
-The earlier complete generator suite passed 239 tests on December 11, 2026, using
+The complete generator suite passed 243 tests on December 11, 2026, using
 GNU Fortran/GCC/G++ 17.0.0 20261129 (experimental) on Windows with Python 3.13.3
 and fparser 0.2.5. This does not establish another project's compiled integration.
 

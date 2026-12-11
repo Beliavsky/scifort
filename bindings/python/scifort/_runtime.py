@@ -219,6 +219,10 @@ class CallbackFrame:
         n:C.CFUNCTYPE(C.c_double,*([C.c_double]*n),C.c_void_p) for n in (2,3)}
     _predicate_signatures = {
         n:C.CFUNCTYPE(C.c_int,*([C.c_double]*(2*n)),C.c_void_p) for n in (1,2)}
+    _complex_result_signatures = {
+        integer:C.CFUNCTYPE(C.c_int,C.c_double,C.c_double,*([C.c_int] if integer else []),
+                            C.POINTER(C.c_double),C.POINTER(C.c_double),C.c_void_p)
+        for integer in (False,True)}
     _pair_output_signature = C.CFUNCTYPE(C.c_int,C.c_int,C.c_int,C.POINTER(C.c_double),
                                        C.POINTER(C.c_double),C.POINTER(C.c_double),C.c_void_p)
     _vector_vector_signature = C.CFUNCTYPE(C.c_int, C.c_int, C.POINTER(C.c_double),
@@ -242,6 +246,8 @@ class CallbackFrame:
              input_rank=None, output_rank=None, result_handle=None, arguments=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature in ('complex_to_complex','complex_and_integer_to_complex'):
+            return self._wrap_complex_result(function,name,signature=='complex_and_integer_to_complex')
         if signature in ('complex_to_logical','two_complex_to_logical'):
             return self._wrap_predicate(function,name,1 if signature=='complex_to_logical' else 2)
         if signature=='arrays_to_arrays':
@@ -339,6 +345,26 @@ class CallbackFrame:
                 self.error=error
                 return float('nan')
         callback=self._multi_scalar_signatures[arity](invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_complex_result(self,function,name,with_integer):
+        def invoke(xr,xi,*arguments):
+            if self.error is not None:return 1
+            try:
+                value=complex(xr,xi)
+                args=(value,int(arguments[0])) if with_integer else (value,)
+                yr,yi=arguments[1:3] if with_integer else arguments[:2]
+                result=np.asarray(function(*args))
+                if result.ndim!=0 or result.dtype.kind not in 'biufc':
+                    raise TypeError(f'{name} must return a numeric scalar')
+                result=complex(result.item())
+                yr[0],yi[0]=result.real,result.imag
+                return 0
+            except BaseException as error:
+                self.error=error
+                return 1
+        callback=self._complex_result_signatures[with_integer](invoke)
         self.functions.append(callback)
         return callback
 

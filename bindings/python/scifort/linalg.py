@@ -86,6 +86,18 @@ class OrderedFactors(NamedTuple):
     sdim: int
 
 
+class SubspaceBasis(NamedTuple):
+    """SciFort extension: an owning basis and its dimension (rank or nullity)."""
+    basis: np.ndarray
+    dimension: int
+
+
+class FunmResult(NamedTuple):
+    """SciFort extension: matrix value and commutation defect, not an error bound."""
+    x: np.ndarray
+    commutator_residual: float
+
+
 class MatrixSignResult(NamedTuple):
     """SciFort extension: matrix sign and native Newton diagnostics."""
     x: np.ndarray
@@ -623,6 +635,61 @@ class LinearAlgebra:
 
     def _matrix_analysis_group(self,a):
         return self._decompositions['matrix_analysis_complex' if np.iscomplexobj(a) else 'matrix_analysis_real']
+
+    def matrix_balance(self,a,permute=True,scale=True,separate=False):
+        """Return native balanced B and T, or B and (scales, zero-based permutation)."""
+        a=_numeric(a,'a',2)
+        group=self._decompositions['balance_complex' if np.iscomplexobj(a) else 'balance_real']
+        out=self._checked(group.matrix_balance(a,permute=permute,scale=scale))
+        return (out['b'],(out['scale_factors'],out['permutation']-1)) if separate else (out['b'],out['t'])
+
+    def orthogonal_procrustes(self,a,b,*,max_sweeps=None):
+        """Return the native orthogonal/unitary alignment and nuclear-norm scale."""
+        arrays=self._equation_inputs(a=a,b=b)
+        pair=''.join('c' if np.iscomplexobj(arrays[k]) else 'r' for k in ('a','b'))
+        out=self._checked(self._decompositions['procrustes_'+pair].orthogonal_procrustes(
+            **arrays,max_sweeps=max_sweeps))
+        return out['r'],out['scale_factor']
+
+    def _subspace_basis(self,name,a,rcond,max_sweeps,return_info):
+        a=_numeric(a,'a',2)
+        group=self._decompositions['subspaces_complex' if np.iscomplexobj(a) else 'subspaces_real']
+        capacity=min(a.shape) if name=='orth' else a.shape[1]
+        out=self._checked(getattr(group,name+'_bounded')(a,rcond=rcond,max_sweeps=max_sweeps,k=capacity))
+        basis=out['q' if name=='orth' else 'z'][:,:out['count']].copy(order='F')
+        return SubspaceBasis(basis,out['count']) if return_info else basis
+
+    def orth(self,a,rcond=None,*,max_sweeps=None,return_info=False):
+        """Return an owning native orthonormal column-space basis."""
+        return self._subspace_basis('orth',a,rcond,max_sweeps,return_info)
+
+    def null_space(self,a,rcond=None,*,max_sweeps=None,return_info=False):
+        """Return an owning native orthonormal null-space basis, including wide inputs."""
+        return self._subspace_basis('null_space',a,rcond,max_sweeps,return_info)
+
+    def subspace_angles(self,a,b,*,rcond=None,max_sweeps=None):
+        """Return descending native principal angles in radians between column spaces."""
+        arrays=self._equation_inputs(a=a,b=b)
+        pair=''.join('c' if np.iscomplexobj(arrays[k]) else 'r' for k in ('a','b'))
+        capacity=min(arrays['a'].shape[0],arrays['a'].shape[1],arrays['b'].shape[1])
+        out=self._checked(self._decompositions['subspace_angles_'+pair].subspace_angles_bounded(
+            **arrays,rcond=rcond,max_sweeps=max_sweeps,k=capacity))
+        return out['angles'][:out['count']].copy()
+
+    def _funm(self,a,func,derivative,separation_tol,taylor_max_order,return_info,real_only):
+        a=self._real_matrix(a) if real_only else _numeric(a,'a',2)
+        group='funm_real' if real_only else 'funm_complex' if np.iscomplexobj(a) else 'funm_real_complex'
+        out=self._checked(getattr(self._decompositions[group],'funm_real' if real_only else 'funm')(
+            a,func,derivative=derivative,separation_tol=separation_tol,taylor_max_order=taylor_max_order))
+        return FunmResult(out['x'],out['commutator_residual']) if return_info else out['x']
+
+    def funm(self,a,func,*,derivative=None,separation_tol=None,taylor_max_order=None,return_info=False):
+        """Evaluate native analytic f(A); func/derivative receive complex scalar arguments."""
+        return self._funm(a,func,derivative,separation_tol,taylor_max_order,return_info,False)
+
+    def funm_real(self,a,func,*,derivative=None,separation_tol=None,taylor_max_order=None,return_info=False):
+        """SciFort extension: require a numerically real analytic matrix-function result."""
+        return self._funm(a,func,derivative,separation_tol,taylor_max_order,return_info,True)
 
     @staticmethod
     def _schur_selection(sort,default):

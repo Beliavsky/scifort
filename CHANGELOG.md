@@ -1,3 +1,14 @@
+## 2026-12-11 - Analytic matrix and subspace interfaces
+
+- Generate 17 balancing, mixed Procrustes, subspace basis/angle and analytic
+  matrix-function methods with reviewed native shape documentation.
+- Preserve rank-dependent result sizes with caller-capacity bridges, actual
+  extents and query behavior, without duplicating numerical implementations.
+- Add reusable complex-valued scalar callbacks and optional derivative callbacks,
+  using explicit real/imaginary C outputs and deferred Python exceptions.
+- Keep Taylor product destination shapes explicit to avoid a checked
+  gfortran 17 descriptor-overflow abort, with a mixed-cluster regression case.
+
 ## 2026-12-11 - Schur and generalized Schur interfaces
 
 - Generate 18 real/complex Schur/QZ, ordered-QZ, factor-conversion/checking and

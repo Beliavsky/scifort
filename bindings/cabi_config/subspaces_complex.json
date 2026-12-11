@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/subspace_bridge.f90",
+  "module": "scifort_subspace_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_subspaces_complex",
+  "header_guard": "SCIFORT_GENERATED_SUBSPACES_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "subspace_angles_bounded": "Callback interface or selected by another reviewed analytic-linalg manifest."
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "k": "candidate k extent",
+    "has_rcond": "0 absent; 1 present",
+    "has_max_sweeps": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "orth_bounded": {
+      "symbol": "scifort_subspaces_complex_orth_bounded_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "q": [
+          "m",
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy a native column-space basis into a caller-capacity buffer.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "matrix defining the column space",
+        "q": "column-space basis; leading count columns",
+        "count": "required/returned extent; zero on native failure",
+        "status": "native status, or 9 for shape/capacity mismatch",
+        "rcond": "nonnegative finite native relative rank cutoff",
+        "max_sweeps": "positive native Jacobi sweep limit"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond",
+        "max_sweeps": "has_max_sweeps"
+      }
+    },
+    "null_space_bounded": {
+      "symbol": "scifort_subspaces_complex_null_space_bounded_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "z": [
+          "n",
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy a native null-space basis into a caller-capacity buffer.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "linear map defining the null space",
+        "z": "null-space basis; leading count columns",
+        "count": "required/returned extent; zero on native failure",
+        "status": "native status, or 9 for shape/capacity mismatch",
+        "rcond": "nonnegative finite native relative rank cutoff",
+        "max_sweeps": "positive native Jacobi sweep limit"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond",
+        "max_sweeps": "has_max_sweeps"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/subspaces_complex_generated.f90",
+    "header": "include/scifort_generated_subspaces_complex.h",
+    "coverage": "bindings/cabi_config/subspaces_complex_coverage.json",
+    "shape_documentation": "docs/subspaces_complex_shapes.md"
+  },
+  "generic_specifics": {
+    "orth_bounded": "orth_complex",
+    "null_space_bounded": "null_space_complex"
+  }
+}

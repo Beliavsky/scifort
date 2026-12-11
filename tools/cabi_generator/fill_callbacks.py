@@ -8,13 +8,16 @@ import array_output_callbacks
 import owned_output_callbacks
 import multi_array_callbacks
 import predicate_callbacks
+import complex_callbacks
 
 
 def is_fill(rule):
-    return predicate_callbacks.is_predicate(rule) or multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
+    return complex_callbacks.is_complex(rule) or predicate_callbacks.is_predicate(rule) or multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
 
 
 def validate(rule, module, kind, policy):
+    if complex_callbacks.is_complex(rule):
+        return complex_callbacks.validate(rule,module,kind)
     if predicate_callbacks.is_predicate(rule):
         return predicate_callbacks.validate(rule,module,kind)
     if multi_array_callbacks.is_output(rule):
@@ -63,6 +66,8 @@ def validate(rule, module, kind, policy):
 
 
 def declaration(signature, function, rule):
+    if complex_callbacks.is_complex(rule):
+        return complex_callbacks.declaration(signature,function,rule)
     if predicate_callbacks.is_predicate(rule):
         return predicate_callbacks.declaration(signature,function,rule)
     if multi_array_callbacks.is_output(rule):
@@ -89,6 +94,8 @@ def declaration(signature, function, rule):
 
 
 def adapter(name, function, rule, codec=None, aliases=None):
+    if complex_callbacks.is_complex(rule):
+        return complex_callbacks.adapter(name,function,rule)
     if predicate_callbacks.is_predicate(rule):
         return predicate_callbacks.adapter(name,function,rule)
     if multi_array_callbacks.is_output(rule):

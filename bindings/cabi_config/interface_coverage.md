@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4161 |
+| exports | 4170 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2873 |
+| array_adapters | 2880 |
 | elementwise | 1192 |
-| python | 4065 |
+| python | 4072 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2844,6 +2844,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg | psd_decompose |  |  | scifort_psd_decompose_f64 |  | linalg.psd_decompose |
 | scifort_linalg | solve_lower |  |  | scifort_solve_lower_f64 |  | linalg.solve_lower |
 | scifort_linalg | symmetric_eigen_jacobi |  |  | scifort_symmetric_eigen_jacobi_f64 |  | linalg.symmetric_eigen_jacobi |
+| scifort_linalg_balance | matrix_balance |  |  | scifort_balance_complex_matrix_balance_f64 |  | balance_complex.matrix_balance |
 | scifort_linalg_banded | cho_solve_banded |  |  | scifort_complex_cho_solve_banded_matrix_f64 |  | banded_complex_matrix.cho_solve_banded |
 | scifort_linalg_banded | cholesky_banded |  |  | scifort_complex_cholesky_banded_f64 |  | banded_complex.cholesky_banded |
 | scifort_linalg_banded | lu_factor_banded |  |  | scifort_complex_lu_factor_banded_f64 |  | banded_complex.lu_factor_banded |
@@ -2868,6 +2869,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_expm_condition | expm_cond |  |  | scifort_expm_condition_complex_expm_cond_f64 |  | matrix_analysis_complex.expm_cond |
 | scifort_linalg_expm_frechet | expm_frechet |  |  | scifort_expm_frechet_complex_f64 |  | matrix_methods_complex.expm_frechet |
 | scifort_linalg_expm_frechet | expm_frechet_max_order |  |  | scifort_expm_frechet_max_order_i32 |  | matrix_limits.expm_frechet_max_order |
+| scifort_linalg_funm | funm |  |  | scifort_funm_complex_funm_f64 |  | funm_complex.funm |
+| scifort_linalg_funm | funm_real |  |  | scifort_funm_real_funm_real_f64 |  | funm_real.funm_real |
+| scifort_linalg_funm | scalar_matrix_derivative |  |  |  |  |  |
+| scifort_linalg_funm | scalar_matrix_function |  |  |  |  |  |
 | scifort_linalg_general_eigen | eig |  |  | scifort_complex_eig_f64 |  | eig_complex.eig |
 | scifort_linalg_general_eigen | eigvals |  |  | scifort_complex_eigvals_f64 |  | eig_complex.eigvals |
 | scifort_linalg_generalized_eigen | eig |  |  | scifort_generalized_eig_cc_f64 |  | generalized_eig_cc.eig |
@@ -2899,6 +2904,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_polar | polar |  |  | scifort_polar_complex_f64 |  | matrix_methods_complex.polar |
 | scifort_linalg_polar | polar_max_max_dimension |  |  | scifort_polar_max_max_dimension_i32 |  | matrix_limits.polar_max_max_dimension |
 | scifort_linalg_polar | polar_max_min_dimension |  |  | scifort_polar_max_min_dimension_i32 |  | matrix_limits.polar_max_min_dimension |
+| scifort_linalg_procrustes | orthogonal_procrustes |  |  | scifort_procrustes_cc_orthogonal_procrustes_f64 |  | procrustes_cc.orthogonal_procrustes |
 | scifort_linalg_qr | lstsq |  |  | scifort_complex_lstsq_matrix_f64 |  | qr_complex_matrix.lstsq |
 | scifort_linalg_qr | qr |  |  | scifort_complex_qr_f64 |  | qr_complex.qr |
 | scifort_linalg_qr | qr_factor |  |  | scifort_complex_qr_factor_f64 |  | qr_complex.qr_factor |
@@ -3985,6 +3991,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_studentized_range_probability_bridge | studentized_range_pdf | scifort_studentized_range_pdf_f64 | scifort_studentized_range_pdf_vec_f64 |  | scifort_studentized_range_pdf_elementwise_f64 | studentized_range.pdf |
 | scifort_studentized_range_probability_bridge | studentized_range_ppf | scifort_studentized_range_ppf_f64 | scifort_studentized_range_ppf_vec_f64 |  | scifort_studentized_range_ppf_elementwise_f64 | studentized_range.ppf |
 | scifort_studentized_range_probability_bridge | studentized_range_sf | scifort_studentized_range_sf_f64 | scifort_studentized_range_sf_vec_f64 |  | scifort_studentized_range_sf_elementwise_f64 | studentized_range.sf |
+| scifort_subspace_bridge | null_space_bounded |  |  | scifort_subspaces_complex_null_space_bounded_f64 |  | subspaces_complex.null_space_bounded |
+| scifort_subspace_bridge | orth_bounded |  |  | scifort_subspaces_complex_orth_bounded_f64 |  | subspaces_complex.orth_bounded |
+| scifort_subspace_bridge | subspace_angles_bounded |  |  | scifort_subspace_angles_cc_subspace_angles_bounded_f64 |  | subspace_angles_cc.subspace_angles_bounded |
 | scifort_summary_batch_bridge | summary_dirichlet_cov |  |  | scifort_dirichlet_cov_batch_f64 |  | summary_batch.dirichlet_cov |
 | scifort_summary_batch_bridge | summary_dirichlet_entropy |  |  | scifort_dirichlet_entropy_batch_f64 |  | summary_batch.dirichlet_entropy |
 | scifort_summary_batch_bridge | summary_dirichlet_mean |  |  | scifort_dirichlet_mean_batch_f64 |  | summary_batch.dirichlet_mean |

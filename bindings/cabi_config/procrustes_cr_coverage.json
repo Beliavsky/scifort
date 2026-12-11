@@ -1,0 +1,77 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "r",
+        "scale_factor",
+        "status",
+        "has_max_sweeps",
+        "max_sweeps"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "procrustes_complex_real",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      },
+      "procedure": "orthogonal_procrustes",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "n"
+        ],
+        "r": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_procrustes_cr_orthogonal_procrustes_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_procrustes.f90",
+  "source_sha256": "7a89a16cc790e5bf544dc11c943bc8120790ddb9707c3c71edcdb7c7aa2318de"
+}

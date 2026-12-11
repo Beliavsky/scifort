@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2873,
+    "array_adapters": 2880,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4161,
-    "python": 4065,
+    "exports": 4170,
+    "python": 4072,
     "scalar": 1192
   },
   "procedures": [
@@ -19975,6 +19975,12 @@
       "python": "linalg.symmetric_eigen_jacobi"
     },
     {
+      "array_adapter": "scifort_balance_complex_matrix_balance_f64",
+      "module": "scifort_linalg_balance",
+      "procedure": "matrix_balance",
+      "python": "balance_complex.matrix_balance"
+    },
+    {
       "array_adapter": "scifort_complex_cho_solve_banded_matrix_f64",
       "module": "scifort_linalg_banded",
       "procedure": "cho_solve_banded",
@@ -20118,6 +20124,32 @@
       "native_constant": true,
       "procedure": "expm_frechet_max_order",
       "python": "matrix_limits.expm_frechet_max_order"
+    },
+    {
+      "array_adapter": "scifort_funm_complex_funm_f64",
+      "module": "scifort_linalg_funm",
+      "procedure": "funm",
+      "python": "funm_complex.funm"
+    },
+    {
+      "array_adapter": "scifort_funm_real_funm_real_f64",
+      "module": "scifort_linalg_funm",
+      "procedure": "funm_real",
+      "python": "funm_real.funm_real"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+      "module": "scifort_linalg_funm",
+      "procedure": "scalar_matrix_derivative",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+      "module": "scifort_linalg_funm",
+      "procedure": "scalar_matrix_function",
+      "scalar_generated": false
     },
     {
       "array_adapter": "scifort_complex_eig_f64",
@@ -20312,6 +20344,12 @@
       "native_constant": true,
       "procedure": "polar_max_min_dimension",
       "python": "matrix_limits.polar_max_min_dimension"
+    },
+    {
+      "array_adapter": "scifort_procrustes_cc_orthogonal_procrustes_f64",
+      "module": "scifort_linalg_procrustes",
+      "procedure": "orthogonal_procrustes",
+      "python": "procrustes_cc.orthogonal_procrustes"
     },
     {
       "array_adapter": "scifort_complex_lstsq_matrix_f64",
@@ -28152,6 +28190,24 @@
       "python": "studentized_range.sf",
       "scalar": "scifort_studentized_range_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_subspaces_complex_null_space_bounded_f64",
+      "module": "scifort_subspace_bridge",
+      "procedure": "null_space_bounded",
+      "python": "subspaces_complex.null_space_bounded"
+    },
+    {
+      "array_adapter": "scifort_subspaces_complex_orth_bounded_f64",
+      "module": "scifort_subspace_bridge",
+      "procedure": "orth_bounded",
+      "python": "subspaces_complex.orth_bounded"
+    },
+    {
+      "array_adapter": "scifort_subspace_angles_cc_subspace_angles_bounded_f64",
+      "module": "scifort_subspace_bridge",
+      "procedure": "subspace_angles_bounded",
+      "python": "subspace_angles_cc.subspace_angles_bounded"
     },
     {
       "array_adapter": "scifort_dirichlet_cov_batch_f64",

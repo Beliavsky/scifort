@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [analytic matrix and subspace interfaces](../../docs/analytic_linalg_c_api.md)
+provide matrix balancing, real/complex Procrustes alignment, owning orthonormal
+range/null bases, principal angles and analytic matrix functions with optional
+derivative callbacks. Rank-dependent storage and callback transport stay native.
+
 The [Schur/QZ interfaces](../../docs/schur_qz_c_api.md) provide real/complex
 decompositions, homogeneous eigenvalues, built-in/custom ordering and independent
 copies for reordering existing factors. Predicate callbacks preserve native

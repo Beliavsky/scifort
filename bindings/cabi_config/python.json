@@ -23652,6 +23652,157 @@
           "sort": "lhp"
         }
       }
+    },
+    "balance_real": {
+      "manifests": [
+        "bindings/cabi_config/balance_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matrix_balance": {
+          "permute": true,
+          "scale": true
+        }
+      }
+    },
+    "subspaces_real": {
+      "manifests": [
+        "bindings/cabi_config/subspaces_real.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "orth_bounded": {
+          "k": 0
+        },
+        "null_space_bounded": {
+          "k": 0
+        }
+      }
+    },
+    "balance_complex": {
+      "manifests": [
+        "bindings/cabi_config/balance_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matrix_balance": {
+          "permute": true,
+          "scale": true
+        }
+      }
+    },
+    "subspaces_complex": {
+      "manifests": [
+        "bindings/cabi_config/subspaces_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "orth_bounded": {
+          "k": 0
+        },
+        "null_space_bounded": {
+          "k": 0
+        }
+      }
+    },
+    "procrustes_rr": {
+      "manifests": [
+        "bindings/cabi_config/procrustes_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "subspace_angles_rr": {
+      "manifests": [
+        "bindings/cabi_config/subspace_angles_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "subspace_angles_bounded": {
+          "k": 0
+        }
+      }
+    },
+    "procrustes_rc": {
+      "manifests": [
+        "bindings/cabi_config/procrustes_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "subspace_angles_rc": {
+      "manifests": [
+        "bindings/cabi_config/subspace_angles_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "subspace_angles_bounded": {
+          "k": 0
+        }
+      }
+    },
+    "procrustes_cr": {
+      "manifests": [
+        "bindings/cabi_config/procrustes_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "subspace_angles_cr": {
+      "manifests": [
+        "bindings/cabi_config/subspace_angles_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "subspace_angles_bounded": {
+          "k": 0
+        }
+      }
+    },
+    "procrustes_cc": {
+      "manifests": [
+        "bindings/cabi_config/procrustes_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "subspace_angles_cc": {
+      "manifests": [
+        "bindings/cabi_config/subspace_angles_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "subspace_angles_bounded": {
+          "k": 0
+        }
+      }
+    },
+    "funm_real_complex": {
+      "manifests": [
+        "bindings/cabi_config/funm_real_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "funm_complex": {
+      "manifests": [
+        "bindings/cabi_config/funm_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "funm_real": {
+      "manifests": [
+        "bindings/cabi_config/funm_real.json"
+      ],
+      "prefix": "",
+      "defaults": {}
     }
   },
   "reduction_facades": {

@@ -21,14 +21,18 @@ module scifort_linalg_balance
 contains
 
     subroutine matrix_balance_real(a, b, status, t, permute, scale, scale_factors, permutation)
-        real(dp), intent(in) :: a(:, :) !! finite square input matrix, including (0,0)
-        real(dp), intent(out) :: b(:, :) !! balanced matrix B = inv(T) A T
+        !! Balance a matrix by native similarity permutations and binary scaling.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Empty extents are permitted; all stated input/output shapes must agree.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); finite square input matrix, including (0,0)
+        real(dp), intent(out) :: b(:, :) !! shape (n,n); balanced matrix B = inv(T) A T
         integer, intent(out) :: status !! success, invalid shape, or numerical failure
-        real(dp), intent(out), optional :: t(:, :) !! similarity transformation (n,n)
+        real(dp), intent(out), optional :: t(:, :) !! shape (n,n); similarity transformation
         logical, intent(in), optional :: permute !! isolate zero-coupled rows/columns (default true)
         logical, intent(in), optional :: scale !! use binary-power diagonal scaling (default true)
-        real(dp), intent(out), optional :: scale_factors(:) !! positive diagonal factors (n)
-        integer, intent(out), optional :: permutation(:) !! one-based original row for each new column (n)
+        real(dp), intent(out), optional :: scale_factors(:) !! shape (n); positive diagonal factors
+        integer, intent(out), optional :: permutation(:) !! shape (n); one-based original row for each new column
 
         integer :: n, j
         real(dp), allocatable :: factors(:)
@@ -69,14 +73,18 @@ contains
     end subroutine matrix_balance_real
 
     subroutine matrix_balance_complex(a, b, status, t, permute, scale, scale_factors, permutation)
-        complex(dp), intent(in) :: a(:, :) !! finite square input matrix, including (0,0)
-        complex(dp), intent(out) :: b(:, :) !! balanced matrix B = inv(T) A T
+        !! Balance a matrix by native similarity permutations and binary scaling.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Empty extents are permitted; all stated input/output shapes must agree.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); finite square input matrix, including (0,0)
+        complex(dp), intent(out) :: b(:, :) !! shape (n,n); balanced matrix B = inv(T) A T
         integer, intent(out) :: status !! success, invalid shape, or numerical failure
-        complex(dp), intent(out), optional :: t(:, :) !! similarity transformation (n,n)
+        complex(dp), intent(out), optional :: t(:, :) !! shape (n,n); similarity transformation
         logical, intent(in), optional :: permute !! isolate zero-coupled rows/columns (default true)
         logical, intent(in), optional :: scale !! use binary-power diagonal scaling (default true)
-        real(dp), intent(out), optional :: scale_factors(:) !! positive diagonal factors (n)
-        integer, intent(out), optional :: permutation(:) !! one-based original row for each new column (n)
+        real(dp), intent(out), optional :: scale_factors(:) !! shape (n); positive diagonal factors
+        integer, intent(out), optional :: permutation(:) !! shape (n); one-based original row for each new column
 
         integer :: n, j
         real(dp), allocatable :: factors(:)
@@ -118,10 +126,12 @@ contains
     end subroutine matrix_balance_complex
 
     subroutine balance_core(a, b, factors, perm, status, permute, scale)
-        complex(dp), intent(in) :: a(:, :) !! finite square input
-        complex(dp), intent(out) :: b(:, :) !! balanced output in original units
-        real(dp), intent(out) :: factors(:) !! positive binary-power similarity factors
-        integer, intent(out) :: perm(:) !! one-based permutation of original rows
+        !! Apply native balancing to square order n=size(a,1)>=0;
+        !! vector lengths equal n.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); finite square input
+        complex(dp), intent(out) :: b(:, :) !! shape (n,n); balanced output in original units
+        real(dp), intent(out) :: factors(:) !! shape (n); positive binary-power similarity factors
+        integer, intent(out) :: perm(:) !! shape (n); one-based permutation of original rows
         integer, intent(out) :: status !! numerical status
         logical, intent(in), optional :: permute !! permit similarity permutations (default true)
         logical, intent(in), optional :: scale !! permit diagonal scaling (default true)
@@ -257,9 +267,12 @@ contains
     end subroutine balance_core
 
     subroutine swap_similarity(b, perm, tmp, p, q)
-        complex(dp), intent(inout) :: b(:, :) !! similarity-permuted square matrix
-        integer, intent(inout) :: perm(:) !! accumulated original row indices
-        complex(dp), intent(inout) :: tmp(:) !! working row/column buffer
+        !! Swap rows/columns and their permutation;
+        !! n=size(b,1)>=1;
+        !! 1<=p,q<=n.
+        complex(dp), intent(inout) :: b(:, :) !! shape (n,n); similarity-permuted square matrix
+        integer, intent(inout) :: perm(:) !! shape (n); accumulated original row indices
+        complex(dp), intent(inout) :: tmp(:) !! shape (n); working row/column buffer
         integer, intent(in) :: p !! first index to swap
         integer, intent(in) :: q !! second index to swap
         integer :: old

@@ -46,9 +46,14 @@ contains
 
     subroutine funm_real_input(a, func, x, status, commutator_residual, &
             separation_tol, derivative, taylor_max_order)
-        real(dp), intent(in) :: a(:, :) !! square real input, order 1..matrix_function_max_order
+        !! Evaluate an analytic matrix function using native Schur-Parlett methods.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native input order is 1..40; X has the same square shape as A.
+        !! commutator_residual is a commutation defect, not an error bound.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real input, order 1..matrix_function_max_order
         procedure(scalar_matrix_function) :: func !! scalar analytic function evaluated at complex arguments
-        complex(dp), intent(out) :: x(:, :) !! complex f(A); same square shape as input
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); complex f(A); same square shape as input
         integer, intent(out) :: status !! linalg_status_*; nonzero means output is not valid
         real(dp), intent(out), optional :: commutator_residual !! normalized ||AF-FA||_1; not an error bound
         real(dp), intent(in), optional :: separation_tol !! relative eigenvalue clustering threshold, default 1e-10
@@ -61,9 +66,14 @@ contains
 
     subroutine funm_complex_input(a, func, x, status, commutator_residual, &
             separation_tol, derivative, taylor_max_order)
-        complex(dp), intent(in) :: a(:, :) !! square complex input, order 1..matrix_function_max_order
+        !! Evaluate an analytic matrix function using native Schur-Parlett methods.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native input order is 1..40; X has the same square shape as A.
+        !! commutator_residual is a commutation defect, not an error bound.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square complex input, order 1..matrix_function_max_order
         procedure(scalar_matrix_function) :: func !! analytic scalar function defined around the spectrum
-        complex(dp), intent(out) :: x(:, :) !! complex f(A), same square shape as input
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); complex f(A), same square shape as input
         integer, intent(out) :: status !! linalg_status_*; nonzero means output is not valid
         real(dp), intent(out), optional :: commutator_residual !! normalized ||AF-FA||_1; not an error bound
         real(dp), intent(in), optional :: separation_tol !! relative eigenvalue clustering threshold, default 1e-10
@@ -76,9 +86,14 @@ contains
 
     subroutine funm_real(a, func, x, status, commutator_residual, separation_tol, &
             derivative, taylor_max_order)
-        real(dp), intent(in) :: a(:, :) !! square real input, order 1..matrix_function_max_order
+        !! Evaluate an analytic matrix function requiring a numerically real result.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Native input order is 1..40; X has the same square shape as A.
+        !! commutator_residual is a commutation defect, not an error bound.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square real input, order 1..matrix_function_max_order
         procedure(scalar_matrix_function) :: func !! analytic function, real on input spectrum
-        real(dp), intent(out) :: x(:, :) !! real result f(A) when its imaginary part is negligible
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); real result f(A) when its imaginary part is negligible
         integer, intent(out) :: status !! nonzero when f(A) is non-real or cannot be evaluated
         real(dp), intent(out), optional :: commutator_residual !! normalized commutator; not an accuracy bound
         real(dp), intent(in), optional :: separation_tol !! eigenvalue clustering threshold, default 1e-10
@@ -102,9 +117,11 @@ contains
 
     subroutine funm_core(a, func, x, status, commutator_residual, &
             separation_tol, derivative, taylor_max_order)
-        complex(dp), intent(in) :: a(:, :) !! original square matrix
+        !! Evaluate the clustered Schur-Parlett matrix function;
+        !! 1<=n=size(a,1)<=40.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); original square matrix
         procedure(scalar_matrix_function) :: func !! scalar analytic function
-        complex(dp), intent(out) :: x(:, :) !! resulting matrix or zero on failure
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); resulting matrix or zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(out), optional :: commutator_residual !! normalized commutation defect, not error bound
         real(dp), intent(in), optional :: separation_tol !! relative spectral gap threshold
@@ -282,11 +299,13 @@ contains
     ! reordering guarantees that different diagonal blocks have separated
     ! spectra; the threshold also guards against an unresolved divisor.
     subroutine triangular_sylvester(a, b, c, tolerance, x, status)
-        complex(dp), intent(in) :: a(:, :) !! upper triangular left coefficient, (m,m)
-        complex(dp), intent(in) :: b(:, :) !! upper triangular right coefficient, (n,n)
-        complex(dp), intent(in) :: c(:, :) !! right-hand side, (m,n)
+        !! Solve A*X-X*B=C for triangular blocks;
+        !! m=size(a,1)>=0 and n=size(b,1)>=0.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,m); upper triangular left coefficient
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); upper triangular right coefficient
+        complex(dp), intent(in) :: c(:, :) !! shape (m,n); right-hand side
         real(dp), intent(in) :: tolerance !! minimum relative spectral separation
-        complex(dp), intent(out) :: x(:, :) !! solution (m,n), zero on failure
+        complex(dp), intent(out) :: x(:, :) !! shape (m,n); solution, zero on failure
         integer, intent(out) :: status !! success or numerically unresolved divisor
         complex(dp) :: rhs, delta
         real(dp) :: threshold
@@ -321,10 +340,13 @@ contains
     ! nonunitary eigenvector transforms; it also handles diagonalizable
     ! repeated eigenvalues when no derivative callback is available.
     subroutine reorder_schur_clusters(t, z, tolerance, block_id, status)
-        complex(dp), intent(inout) :: t(:, :) !! scaled upper triangular Schur matrix
-        complex(dp), intent(inout) :: z(:, :) !! Schur basis transformed with t
+        !! Group neighboring Schur clusters;
+        !! n=size(t,1)>=0;
+        !! block_id has length n.
+        complex(dp), intent(inout) :: t(:, :) !! shape (n,n); scaled upper triangular Schur matrix
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); Schur basis transformed with t
         real(dp), intent(in) :: tolerance !! relative eigenvalue proximity threshold
-        integer, intent(out) :: block_id(:) !! contiguous cluster number for each Schur index
+        integer, intent(out) :: block_id(:) !! shape (n); contiguous cluster number for each Schur index
         integer, intent(out) :: status !! success or a failed adjacent unitary swap
         integer :: i, j, k, left_id, right_id, n, temp_id
 
@@ -367,8 +389,11 @@ contains
     ! the first column of a 2x2 complex unitary rotation, ensuring the
     ! transformed 2x2 block remains upper triangular (up to roundoff).
     subroutine swap_schur_neighbors(t, z, p, status)
-        complex(dp), intent(inout) :: t(:, :) !! scaled triangular Schur factor
-        complex(dp), intent(inout) :: z(:, :) !! unitary Schur vectors
+        !! Exchange adjacent Schur values;
+        !! n=size(t,1)>=2;
+        !! 1<=p<n.
+        complex(dp), intent(inout) :: t(:, :) !! shape (n,n); scaled triangular Schur factor
+        complex(dp), intent(inout) :: z(:, :) !! shape (n,n); unitary Schur vectors
         integer, intent(in) :: p !! adjacent swap index, in 1..n-1
         integer, intent(out) :: status !! success, or numerical swap failure
         complex(dp) :: q11, q12, q21, q22, a, b, v1, v2
@@ -415,12 +440,14 @@ contains
     end subroutine swap_schur_neighbors
 
     subroutine taylor_block(t, magnitude, func, derivative, tolerance, f, status, max_order)
-        complex(dp), intent(in) :: t(:, :) !! contiguous Schur diagonal block in scaled units
+        !! Evaluate a Taylor series on a square Schur block;
+        !! 1<=n=size(t,1)<=40.
+        complex(dp), intent(in) :: t(:, :) !! shape (n,n); contiguous Schur diagonal block in scaled units
         real(dp), intent(in) :: magnitude !! original matrix magnitude, strictly positive
         procedure(scalar_matrix_function) :: func !! scalar f(z)
         procedure(scalar_matrix_derivative) :: derivative !! f^(k)(z) for requested k
         real(dp), intent(in) :: tolerance !! relative eigenvalue clustering tolerance
-        complex(dp), intent(out) :: f(:, :) !! result on the block
+        complex(dp), intent(out) :: f(:, :) !! shape (n,n); result on the block
         integer, intent(out) :: status !! success only when the selected Taylor mode converges
         integer, intent(in), optional :: max_order !! higher order limit, default n-1
         complex(dp) :: center, value, exact_value
@@ -471,7 +498,8 @@ contains
             ! for distinct but very close eigenvalues.
             remainder = identity
             do k = 1, n
-                remainder = matmul(remainder, nil)
+                ! Avoid reallocating descriptor arithmetic in gfortran 17 with -ftrapv.
+                remainder(:,:) = matmul(remainder, nil)
             end do
             defect = matrix_onenorm(remainder)
             bound = max(derivative_block_tol, 0.01_dp*tolerance)* &
@@ -485,7 +513,8 @@ contains
         converged = .not. extended
         small_terms = 0
         do k = 1, limit
-            power = matmul(power, magnitude*nil)/real(k, dp)
+            ! This product also retains the already allocated Taylor shape.
+            power(:,:) = matmul(power, magnitude*nil)/real(k, dp)
             ! If the block deviation is exactly nilpotent, the polynomial
             ! already terminates.  Avoid requesting undefined higher
             ! derivatives from user callbacks in that case.

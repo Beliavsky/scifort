@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_balance.f90",
+  "module": "scifort_linalg_balance",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_balance_complex",
+  "header_guard": "SCIFORT_GENERATED_BALANCE_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "candidate n extent"
+  },
+  "subroutines": {
+    "matrix_balance": {
+      "symbol": "scifort_balance_complex_matrix_balance_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "t": [
+          "n",
+          "n"
+        ],
+        "scale_factors": [
+          "n"
+        ],
+        "permutation": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Balance a matrix by native similarity permutations and binary scaling.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "finite square input matrix, including (0,0)",
+        "b": "balanced matrix B = inv(T) A T",
+        "status": "success, invalid shape, or numerical failure",
+        "t": "similarity transformation",
+        "permute": "isolate zero-coupled rows/columns (default true)",
+        "scale": "use binary-power diagonal scaling (default true)",
+        "scale_factors": "positive diagonal factors",
+        "permutation": "one-based original row for each new column"
+      },
+      "logical_inputs": {
+        "permute": {
+          "false": 0,
+          "true": 1
+        },
+        "scale": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "required_optional_outputs": [
+        "t",
+        "scale_factors",
+        "permutation"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/balance_complex_generated.f90",
+    "header": "include/scifort_generated_balance_complex.h",
+    "coverage": "bindings/cabi_config/balance_complex_coverage.json",
+    "shape_documentation": "docs/balance_complex_shapes.md"
+  },
+  "generic_specifics": {
+    "matrix_balance": "matrix_balance_complex"
+  }
+}

@@ -1,3 +1,25 @@
+## Analytic matrix and subspace language interfaces
+
+The complex scalar callback validator/emitter/runtime and independent fixtures,
+fifteen consuming manifests, generated adapters/headers, Python facade and
+subspace-capacity integration bridges are original MIT code. They transport
+language values or call existing native balancing, Procrustes, subspace and
+analytic matrix-function implementations. No third-party numerical code,
+coefficient, dependency or license text is imported. Existing native references
+and notices remain authoritative.
+
+The subspace bridges copy native rank-dependent allocations into caller-capacity
+buffers and report their actual extents. All explicit-shape/C adapters are
+generated. Native purpose/shape documentation preserves imports, signatures and
+expanded declarations in the four reviewed modules. The analytic matrix
+implementation also uses explicit array-section destinations for already
+allocated Taylor products. This preserves their arithmetic while avoiding a
+locally reproduced gfortran 17 `-ftrapv` abort in compiler-generated descriptor
+arithmetic. The other three native modules preserve all executable statements.
+Existing and new mixed-cluster tests verify the storage change.
+SciPy is used as an independent test reference without translating its source.
+See `docs/analytic_linalg_c_api.md` for contracts and validation scope.
+
 ## Schur and generalized Schur language interfaces
 
 The fifteen consuming manifests, generated adapters/headers, Python layout

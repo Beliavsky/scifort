@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/subspace_bridge.f90",
+  "module": "scifort_subspace_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_subspace_angles_cc",
+  "header_guard": "SCIFORT_GENERATED_SUBSPACE_ANGLES_CC_H",
+  "functions": {},
+  "excluded": {
+    "null_space_bounded": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+    "orth_bounded": "Callback interface or selected by another reviewed analytic-linalg manifest."
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "p": "candidate p extent",
+    "k": "candidate k extent",
+    "has_rcond": "0 absent; 1 present",
+    "has_max_sweeps": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "subspace_angles_bounded": {
+      "symbol": "scifort_subspace_angles_cc_subspace_angles_bounded_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "p"
+        ],
+        "angles": [
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy native principal angles into a caller-capacity buffer.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "first column-space matrix",
+        "b": "second column-space matrix",
+        "angles": "descending principal angles in radians; leading count entries",
+        "count": "required/returned extent; zero on native failure",
+        "status": "native status, or 9 for shape/capacity mismatch",
+        "rcond": "nonnegative finite native relative rank cutoff",
+        "max_sweeps": "positive native Jacobi sweep limit"
+      },
+      "optional_scalars": {
+        "rcond": "has_rcond",
+        "max_sweeps": "has_max_sweeps"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/subspace_angles_cc_generated.f90",
+    "header": "include/scifort_generated_subspace_angles_cc.h",
+    "coverage": "bindings/cabi_config/subspace_angles_cc_coverage.json",
+    "shape_documentation": "docs/subspace_angles_cc_shapes.md"
+  },
+  "generic_specifics": {
+    "subspace_angles_bounded": "subspace_angles_cc"
+  }
+}

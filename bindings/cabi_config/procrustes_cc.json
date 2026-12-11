@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_procrustes.f90",
+  "module": "scifort_linalg_procrustes",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_procrustes_cc",
+  "header_guard": "SCIFORT_GENERATED_PROCRUSTES_CC_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "has_max_sweeps": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "orthogonal_procrustes": {
+      "symbol": "scifort_procrustes_cc_orthogonal_procrustes_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "b": [
+          "m",
+          "n"
+        ],
+        "r": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Find the native least-squares orthogonal/unitary alignment.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "source matrix, finite or empty",
+        "b": "target matrix",
+        "r": "optimal unitary factor",
+        "scale_factor": "nuclear norm of conjugate-transpose(A)*B",
+        "status": "linalg_status_* outcome",
+        "max_sweeps": "positive SVD Jacobi sweep limit; default 120"
+      },
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/procrustes_cc_generated.f90",
+    "header": "include/scifort_generated_procrustes_cc.h",
+    "coverage": "bindings/cabi_config/procrustes_cc_coverage.json",
+    "shape_documentation": "docs/procrustes_cc_shapes.md"
+  },
+  "generic_specifics": {
+    "orthogonal_procrustes": "procrustes_complex"
+  }
+}

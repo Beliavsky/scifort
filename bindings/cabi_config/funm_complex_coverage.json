@@ -1,0 +1,109 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "func",
+        "func_context",
+        "x",
+        "status",
+        "commutator_residual",
+        "has_separation_tol",
+        "separation_tol",
+        "derivative",
+        "derivative_context",
+        "has_taylor_max_order",
+        "taylor_max_order"
+      ],
+      "callbacks": {
+        "derivative": {
+          "context": "derivative_context",
+          "error_status": 9,
+          "interface": "scalar_matrix_derivative",
+          "signature": "complex_and_integer_to_complex"
+        },
+        "func": {
+          "context": "func_context",
+          "error_status": 9,
+          "interface": "scalar_matrix_function",
+          "signature": "complex_to_complex"
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "funm_complex_input",
+      "nullable_callbacks": [
+        "derivative"
+      ],
+      "optional_promoted_to_required": [
+        "commutator_residual"
+      ],
+      "optional_scalars": {
+        "separation_tol": "has_separation_tol",
+        "taylor_max_order": "has_taylor_max_order"
+      },
+      "procedure": "funm",
+      "required_optional_outputs": [
+        "commutator_residual"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_funm_complex_funm_f64"
+      ]
+    },
+    {
+      "procedure": "funm_real",
+      "reason": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "scalar_matrix_derivative",
+      "reason": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "scalar_matrix_function",
+      "reason": "Callback interface or selected by another reviewed analytic-linalg manifest.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/linalg_funm.f90",
+  "source_sha256": "6143e28681aeea24c1ee0cd86d83c9494c5b2194dd75949d56391be7c04e8f94"
+}

@@ -5,6 +5,8 @@
     "airy_zeros",
     "associated_legendre_values",
     "association_slices",
+    "balance_complex",
+    "balance_real",
     "banded_complex",
     "banded_complex_matrix",
     "banded_eigen_complex",
@@ -60,6 +62,9 @@
     "ellipsoidal_values",
     "fit_batch",
     "fit_bridge",
+    "funm_complex",
+    "funm_real",
+    "funm_real_complex",
     "generalized_eig_cc",
     "generalized_eig_cr",
     "generalized_eig_rc",
@@ -122,6 +127,10 @@
     "polynomial_quadrature",
     "polynomial_values",
     "power_transform",
+    "procrustes_cc",
+    "procrustes_cr",
+    "procrustes_rc",
+    "procrustes_rr",
     "qmc",
     "qmc_engine",
     "qmc_sampler",
@@ -156,6 +165,12 @@
     "spherical_bessel_values",
     "spheroidal_values",
     "struve_values",
+    "subspace_angles_cc",
+    "subspace_angles_cr",
+    "subspace_angles_rc",
+    "subspace_angles_rr",
+    "subspaces_complex",
+    "subspaces_real",
     "summary_batch",
     "survival",
     "svd_complex",
@@ -1136,6 +1151,14 @@
       "src/kinds.f90",
       "src/random.f90"
     ],
+    "src/c_api/generated/balance_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_balance.f90"
+    ],
+    "src/c_api/generated/balance_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_balance.f90"
+    ],
     "src/c_api/generated/banded_complex_generated.f90": [
       "src/kinds.f90",
       "src/linalg_banded.f90"
@@ -1543,6 +1566,18 @@
     "src/c_api/generated/frechet_limits_generated.f90": [
       "src/kinds.f90",
       "src/linalg_expm_frechet.f90"
+    ],
+    "src/c_api/generated/funm_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_funm.f90"
+    ],
+    "src/c_api/generated/funm_real_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_funm.f90"
+    ],
+    "src/c_api/generated/funm_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_funm.f90"
     ],
     "src/c_api/generated/gamma_generated.f90": [
       "src/kinds.f90",
@@ -2140,6 +2175,22 @@
       "src/c_api/probability_plot_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/procrustes_cc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_procrustes.f90"
+    ],
+    "src/c_api/generated/procrustes_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_procrustes.f90"
+    ],
+    "src/c_api/generated/procrustes_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_procrustes.f90"
+    ],
+    "src/c_api/generated/procrustes_rr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_procrustes.f90"
+    ],
     "src/c_api/generated/qmc_engine_generated.f90": [
       "src/c_api/qmc_engine_bridge.f90",
       "src/c_api/rng_bridge.f90",
@@ -2366,6 +2417,30 @@
     ],
     "src/c_api/generated/studentized_range_generated.f90": [
       "src/c_api/studentized_range_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/subspace_angles_cc_generated.f90": [
+      "src/c_api/subspace_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/subspace_angles_cr_generated.f90": [
+      "src/c_api/subspace_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/subspace_angles_rc_generated.f90": [
+      "src/c_api/subspace_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/subspace_angles_rr_generated.f90": [
+      "src/c_api/subspace_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/subspaces_complex_generated.f90": [
+      "src/c_api/subspace_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/subspaces_real_generated.f90": [
+      "src/c_api/subspace_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/summary_batch_generated.f90": [
@@ -3093,6 +3168,10 @@
       "src/kinds.f90",
       "src/stats/studentized_range.f90"
     ],
+    "src/c_api/subspace_bridge.f90": [
+      "src/kinds.f90",
+      "src/linalg_subspaces.f90"
+    ],
     "src/c_api/summary_batch_bridge.f90": [
       "src/kinds.f90",
       "src/stats/dirichlet.f90",
@@ -3721,6 +3800,10 @@
     "src/linalg.f90": [
       "src/kinds.f90"
     ],
+    "src/linalg_balance.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_banded.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
@@ -3766,6 +3849,11 @@
     "src/linalg_expm_frechet.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
+    ],
+    "src/linalg_funm.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_matrix_functions.f90"
     ],
     "src/linalg_general_eigen.f90": [
       "src/kinds.f90",
@@ -3818,6 +3906,11 @@
       "src/kinds.f90",
       "src/linalg.f90"
     ],
+    "src/linalg_procrustes.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_svd.f90"
+    ],
     "src/linalg_qr.f90": [
       "src/kinds.f90",
       "src/linalg.f90",
@@ -3851,6 +3944,11 @@
       "src/kinds.f90",
       "src/linalg.f90",
       "src/linalg_matrix_functions.f90"
+    ],
+    "src/linalg_subspaces.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_svd.f90"
     ],
     "src/linalg_svd.f90": [
       "src/kinds.f90",
@@ -5662,6 +5760,8 @@
     "scifort_c_api_generated_argus": "src/c_api/generated/argus_generated.f90",
     "scifort_c_api_generated_associated_legendre_values": "src/c_api/generated/associated_legendre_values_generated.f90",
     "scifort_c_api_generated_association": "src/c_api/generated/association_generated.f90",
+    "scifort_c_api_generated_balance_complex": "src/c_api/generated/balance_complex_generated.f90",
+    "scifort_c_api_generated_balance_real": "src/c_api/generated/balance_real_generated.f90",
     "scifort_c_api_generated_banded_complex": "src/c_api/generated/banded_complex_generated.f90",
     "scifort_c_api_generated_banded_complex_matrix": "src/c_api/generated/banded_complex_matrix_generated.f90",
     "scifort_c_api_generated_banded_eigen_complex": "src/c_api/generated/banded_eigen_complex_generated.f90",
@@ -5763,6 +5863,9 @@
     "scifort_c_api_generated_foldcauchy": "src/c_api/generated/foldcauchy_generated.f90",
     "scifort_c_api_generated_foldnorm": "src/c_api/generated/foldnorm_generated.f90",
     "scifort_c_api_generated_frechet_limits": "src/c_api/generated/frechet_limits_generated.f90",
+    "scifort_c_api_generated_funm_complex": "src/c_api/generated/funm_complex_generated.f90",
+    "scifort_c_api_generated_funm_real": "src/c_api/generated/funm_real_generated.f90",
+    "scifort_c_api_generated_funm_real_complex": "src/c_api/generated/funm_real_complex_generated.f90",
     "scifort_c_api_generated_gamma": "src/c_api/generated/gamma_generated.f90",
     "scifort_c_api_generated_gausshyper": "src/c_api/generated/gausshyper_generated.f90",
     "scifort_c_api_generated_gaussian_kde": "src/c_api/generated/gaussian_kde_generated.f90",
@@ -5905,6 +6008,10 @@
     "scifort_c_api_generated_powernorm": "src/c_api/generated/powernorm_generated.f90",
     "scifort_c_api_generated_probability_plot": "src/c_api/generated/probability_plot_generated.f90",
     "scifort_c_api_generated_probability_plot_callbacks": "src/c_api/generated/probability_plot_callbacks_generated.f90",
+    "scifort_c_api_generated_procrustes_cc": "src/c_api/generated/procrustes_cc_generated.f90",
+    "scifort_c_api_generated_procrustes_cr": "src/c_api/generated/procrustes_cr_generated.f90",
+    "scifort_c_api_generated_procrustes_rc": "src/c_api/generated/procrustes_rc_generated.f90",
+    "scifort_c_api_generated_procrustes_rr": "src/c_api/generated/procrustes_rr_generated.f90",
     "scifort_c_api_generated_qmc": "src/c_api/generated/qmc_generated.f90",
     "scifort_c_api_generated_qmc_engine": "src/c_api/generated/qmc_engine_generated.f90",
     "scifort_c_api_generated_qmc_sampler": "src/c_api/generated/qmc_sampler_generated.f90",
@@ -5956,6 +6063,12 @@
     "scifort_c_api_generated_struve_values": "src/c_api/generated/struve_values_generated.f90",
     "scifort_c_api_generated_student_t": "src/c_api/generated/student_t_generated.f90",
     "scifort_c_api_generated_studentized_range": "src/c_api/generated/studentized_range_generated.f90",
+    "scifort_c_api_generated_subspace_angles_cc": "src/c_api/generated/subspace_angles_cc_generated.f90",
+    "scifort_c_api_generated_subspace_angles_cr": "src/c_api/generated/subspace_angles_cr_generated.f90",
+    "scifort_c_api_generated_subspace_angles_rc": "src/c_api/generated/subspace_angles_rc_generated.f90",
+    "scifort_c_api_generated_subspace_angles_rr": "src/c_api/generated/subspace_angles_rr_generated.f90",
+    "scifort_c_api_generated_subspaces_complex": "src/c_api/generated/subspaces_complex_generated.f90",
+    "scifort_c_api_generated_subspaces_real": "src/c_api/generated/subspaces_real_generated.f90",
     "scifort_c_api_generated_summary_batch": "src/c_api/generated/summary_batch_generated.f90",
     "scifort_c_api_generated_svd_complex": "src/c_api/generated/svd_complex_generated.f90",
     "scifort_c_api_generated_svd_real": "src/c_api/generated/svd_real_generated.f90",
@@ -6261,6 +6374,7 @@
     "scifort_levy_stable_probability_bridge": "src/c_api/levy_stable_probability_bridge.f90",
     "scifort_likelihood": "src/likelihood.f90",
     "scifort_linalg": "src/linalg.f90",
+    "scifort_linalg_balance": "src/linalg_balance.f90",
     "scifort_linalg_banded": "src/linalg_banded.f90",
     "scifort_linalg_banded_eigen": "src/linalg_banded_eigen.f90",
     "scifort_linalg_banded_tridiagonal": "src/linalg_banded_tridiagonal.f90",
@@ -6270,6 +6384,7 @@
     "scifort_linalg_expm": "src/linalg_expm.f90",
     "scifort_linalg_expm_condition": "src/linalg_expm_condition.f90",
     "scifort_linalg_expm_frechet": "src/linalg_expm_frechet.f90",
+    "scifort_linalg_funm": "src/linalg_funm.f90",
     "scifort_linalg_general_eigen": "src/linalg_general_eigen.f90",
     "scifort_linalg_generalized_eigen": "src/linalg_generalized_eigen.f90",
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
@@ -6280,12 +6395,14 @@
     "scifort_linalg_ordqz": "src/linalg_ordqz.f90",
     "scifort_linalg_pinvh": "src/linalg_pinvh.f90",
     "scifort_linalg_polar": "src/linalg_polar.f90",
+    "scifort_linalg_procrustes": "src/linalg_procrustes.f90",
     "scifort_linalg_qr": "src/linalg_qr.f90",
     "scifort_linalg_qz": "src/linalg_qz.f90",
     "scifort_linalg_qz_lapack": "src/linalg_qz_lapack.f90",
     "scifort_linalg_real_qz": "src/linalg_real_qz.f90",
     "scifort_linalg_riccati": "src/linalg_riccati.f90",
     "scifort_linalg_schur": "src/linalg_schur.f90",
+    "scifort_linalg_subspaces": "src/linalg_subspaces.f90",
     "scifort_linalg_svd": "src/linalg_svd.f90",
     "scifort_linalg_toeplitz": "src/linalg_toeplitz.f90",
     "scifort_linalg_trigonometric": "src/linalg_trigonometric.f90",
@@ -6449,6 +6566,7 @@
     "scifort_student_t": "src/stats/student_t.f90",
     "scifort_studentized_range": "src/stats/studentized_range.f90",
     "scifort_studentized_range_probability_bridge": "src/c_api/studentized_range_probability_bridge.f90",
+    "scifort_subspace_bridge": "src/c_api/subspace_bridge.f90",
     "scifort_summary_batch_bridge": "src/c_api/summary_batch_bridge.f90",
     "scifort_trapezoid": "src/stats/trapezoid.f90",
     "scifort_trapezoid_probability_bridge": "src/c_api/trapezoid_probability_bridge.f90",
@@ -6739,6 +6857,8 @@
     "src/c_api/generated/argus_generated.f90": "2182e1ff7391ea56c6d69ebd2c20ab7c0430ddacf769f397e03a30fa2d18e20d",
     "src/c_api/generated/associated_legendre_values_generated.f90": "5620509c3846a1552a947216b800cdbc3c36492ab1e0b49e4c024b0bc4083ef6",
     "src/c_api/generated/association_generated.f90": "408ec5bc189fec6b19403da10c6f9c18f3026cc45da281595e22c1b7d0a8a378",
+    "src/c_api/generated/balance_complex_generated.f90": "4f0d3b11a4b931d294a8ef4052e6a084e14b44df5f8833e91555e3e793e039ec",
+    "src/c_api/generated/balance_real_generated.f90": "17fb6560462ac6ea5e43e6927aef7b7e3e510c5a2b04c03721e4732777b514d3",
     "src/c_api/generated/banded_complex_generated.f90": "be589697f31727a277b472533ac055468d8660584083703012d996640e2b6b6c",
     "src/c_api/generated/banded_complex_matrix_generated.f90": "c758e4778f1171df4dff3ff048bd4bafcf5155da0ee77b55a8001481343856a5",
     "src/c_api/generated/banded_eigen_complex_generated.f90": "3ae5bd407bc5deee96c2d4b9193864193f3f012ae1a598c6cad58b9a1a026ccf",
@@ -6840,6 +6960,9 @@
     "src/c_api/generated/foldcauchy_generated.f90": "1faf761b8058854bfe9db4ef24c99d0d672e11ac8641a2f8702dcdc33b66c05d",
     "src/c_api/generated/foldnorm_generated.f90": "518e09ec6d39469f174d7a7317e3d3a1b759d24c66860006514f09f02d39ac4e",
     "src/c_api/generated/frechet_limits_generated.f90": "7f88b19caacbed13cef3344f61c261a600fdaab580fea3d4ad77218df0d18a39",
+    "src/c_api/generated/funm_complex_generated.f90": "5a96be6fa7210186d5155f2a73f8bd01c275f970835644039252e5d83bf99679",
+    "src/c_api/generated/funm_real_complex_generated.f90": "054b39969d532a152088c95aae655e369a421f9d512747da5bbe9c7f1f3cfe48",
+    "src/c_api/generated/funm_real_generated.f90": "0346689872ef8dca319c89c8e040462c2b252c881a4748dbc4a38fd9a8e5279c",
     "src/c_api/generated/gamma_generated.f90": "747fc30a93f32ace72240a720c60bef4c3a5c18d7c167d41de144dae7c521d52",
     "src/c_api/generated/gausshyper_generated.f90": "459aa7da0b735c5b5cb3e71fbaf96623a524f159fc6ed26cead7d093e0ecb83b",
     "src/c_api/generated/gaussian_kde_generated.f90": "1c51b8ac9c535e4ff59851c437fab6a6458b713cd5c447b5a2dc1a0285d09273",
@@ -6982,6 +7105,10 @@
     "src/c_api/generated/powernorm_generated.f90": "96de04167e35693d6febb7ff7c878a9cd4b4dfa83471869593a86bcbcba1218b",
     "src/c_api/generated/probability_plot_callbacks_generated.f90": "8882bdaab7ffadc08eb2934ea5e186ef0296644d993597d09bc08865c801283f",
     "src/c_api/generated/probability_plot_generated.f90": "dba184d866466c23382049426b499c66547bdd2ed6c42beaab7d5d038135f255",
+    "src/c_api/generated/procrustes_cc_generated.f90": "60baf13920734aaebc875bf3ce106dc3b2b80f09073d455759d6f78a4d49895b",
+    "src/c_api/generated/procrustes_cr_generated.f90": "37fe13f81134d682df4e03423d44cc26018ecc82382cc4a032f935273eac5a1e",
+    "src/c_api/generated/procrustes_rc_generated.f90": "a7280889e748df5aa356bbecfe2428f422048c77e7121cb079b1ea5794c1b95f",
+    "src/c_api/generated/procrustes_rr_generated.f90": "3033721a211be4eb3a387af83faec7c7cc6692f32a5f5ba551237d6c63704365",
     "src/c_api/generated/qmc_engine_generated.f90": "514cd8788851672c85bce324f4fe693fcf1553d99dbb20df1d9e0368e8074883",
     "src/c_api/generated/qmc_generated.f90": "46370f75a6035a964bfbfc1ebd8db8cc29cd8d824afa997aaea8df09458a1b68",
     "src/c_api/generated/qmc_sampler_generated.f90": "d2048317599593fe6e6a9cf77c5a1025dcd99fd7e97840183f5c2543944fc661",
@@ -7033,6 +7160,12 @@
     "src/c_api/generated/struve_values_generated.f90": "914f34db058c36e3e84b853b8a938339a288dc1267b6fcf07cef065f0680e1f8",
     "src/c_api/generated/student_t_generated.f90": "c86f8767f5e7114308c357eef3046b69df86442d2a864517b5987d93ee40ebdc",
     "src/c_api/generated/studentized_range_generated.f90": "e0f8b5759d978d7a5c6eaa6be8889f1023bcab1fd925826cb110f0b56af5d576",
+    "src/c_api/generated/subspace_angles_cc_generated.f90": "5f91350771b0685a4c225747918f485a378e01b45b984e84cb3713b793aeea5c",
+    "src/c_api/generated/subspace_angles_cr_generated.f90": "fbd02f0111d5cf231e73afb6404df5c1186b49c45f8ba8a36238e4612873d611",
+    "src/c_api/generated/subspace_angles_rc_generated.f90": "5463e7a1f3f01cc88c6208599255b84041ba187e8dfa22430161c0b7c607fd76",
+    "src/c_api/generated/subspace_angles_rr_generated.f90": "688aa8ebca72f4e949eb03b4093d02af17e7278fbe4cffa310ba27be2642db83",
+    "src/c_api/generated/subspaces_complex_generated.f90": "b61ded13b633c092c578b62ac87fd400e59a0e277629929b011bbc0a409ee017",
+    "src/c_api/generated/subspaces_real_generated.f90": "fcebdb54ff6e8b3d73b4c8b7caff6203cb6d97fc9d6201dcdf3f85dd8be11540",
     "src/c_api/generated/summary_batch_generated.f90": "bef84b1d0f46d45ffe7f11649a50c73236e5c138e41fda8c5ea58b43308af267",
     "src/c_api/generated/svd_complex_generated.f90": "e3e7969020983697bcd4889e3ddf86c2540d55ac5ae29c06ef9bbaea1aab461f",
     "src/c_api/generated/svd_real_generated.f90": "9627f5000e926bd7c2f5c4d76e05ca13db55bfa319f895847e98f62e81748ab6",
@@ -7191,6 +7324,7 @@
     "src/c_api/statistical_legacy_bridge.f90": "3d50d17ad72e95bd465e4b2fc1089f04e6e79ea7d6800f83e47525a93cb295cc",
     "src/c_api/struve_values_bridge.f90": "999c4aea2f9a56552b197af619685404f0b7c8e94bca891a491a133b638053c9",
     "src/c_api/studentized_range_probability_bridge.f90": "f87ee7aa390105735ce59623401c7ceba845d4c14cfc0dee05b3cf20d979f6d6",
+    "src/c_api/subspace_bridge.f90": "390af42dc7be625fa459e312308c62e7543bcf136871ed40211d10defda96b24",
     "src/c_api/summary_batch_bridge.f90": "c8a94f25fb7e69a321a6194fc694c2d0b43d720d9060d0d191417c255fa8ba79",
     "src/c_api/trapezoid_probability_bridge.f90": "aaa79770bac5e66fd8a3c2fcf2e0e27a8e94d1cd102d3e45447065b9275eeed0",
     "src/c_api/triang_probability_bridge.f90": "32586b608ac60eeccd46c2246c08bc0b801ef4f68bc2c4e3effb7bbf0b58d1a4",
@@ -7283,6 +7417,7 @@
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
     "src/linalg.f90": "126e3f1db743fe9f8e4bdf9e06d2f181a40d499a76b22062792c512013bd6b49",
+    "src/linalg_balance.f90": "aa2c9c7ac5052d775af4d1ce2eb8265a568b432f80f021dbfaad887076f128c1",
     "src/linalg_banded.f90": "a98d587ce575c8f550292e35c17017e237b1e4c467e019e2f68b2d7da7e952e0",
     "src/linalg_banded_eigen.f90": "6e430ad8f6228156701b0f66ab9becdb7e78d78d44fca4f7a4a25ba87784052f",
     "src/linalg_banded_tridiagonal.f90": "b64bc5c37b533c259cfbc1e9b0101ccb3d05e5033b7d714b20ca50bfa98584ee",
@@ -7292,6 +7427,7 @@
     "src/linalg_expm.f90": "05e847710eab2f207987b15ba3bbcb79dc13cebfcbf60d0fcac3dfaaf585c6ff",
     "src/linalg_expm_condition.f90": "410ef63f3df42b68ecdd21e7ae9e58a9ee000b133f06414d817fd23e97da66e6",
     "src/linalg_expm_frechet.f90": "65c12508b36d194a83406e703ddcc3d66df1c86962efd4394d0ce255ab62f705",
+    "src/linalg_funm.f90": "6143e28681aeea24c1ee0cd86d83c9494c5b2194dd75949d56391be7c04e8f94",
     "src/linalg_general_eigen.f90": "6305b2463886cbc40c1fc89ff17062bce8673c78a0c64524ea5e2b2e59d33282",
     "src/linalg_generalized_eigen.f90": "f7562265f587a84fe2138529c2c124df67125930de9484c5f69ddcb072c9c948",
     "src/linalg_hessenberg.f90": "1fa8df45b2d34cb60a87d8871f63aa1b89abe8a34b7ca31313262d83032d47c2",
@@ -7302,12 +7438,14 @@
     "src/linalg_ordqz.f90": "a775a8b8024d3c19437a25a701c5e488a230e02b14ba766255e2030d0b85212d",
     "src/linalg_pinvh.f90": "354b734c3d7558ba058bfaded4f5639f3f5179f260f39086159a7f0b2b294243",
     "src/linalg_polar.f90": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c",
+    "src/linalg_procrustes.f90": "7a89a16cc790e5bf544dc11c943bc8120790ddb9707c3c71edcdb7c7aa2318de",
     "src/linalg_qr.f90": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6",
     "src/linalg_qz.f90": "9ba75f34218b6b6aac9a801ca142f7321b3815bd33dba1f140965f92aafd80a2",
     "src/linalg_qz_lapack.f90": "2639088eb90059e442d2315eb02090b1f215cad7dfdee77d62c3c5a1d6dba2fd",
     "src/linalg_real_qz.f90": "9cfe625a0247f9142b47ae0f3f0caaf0526c2aeee206aca6965b02a576b5eb77",
     "src/linalg_riccati.f90": "b3f1a7530678562767a7bfb8064ab0e3b95d2beafa7f94f8fdbff2ad2f9779fa",
     "src/linalg_schur.f90": "f39934d8413195bc69026e642844512fc4e4933b22f02138e7deed5be5ff4f0c",
+    "src/linalg_subspaces.f90": "a8d5611118a454ec2117bc7d504c2bd912f424fa22b4def8f6ef8ddd2cbcac36",
     "src/linalg_svd.f90": "bc44fa7886c930c233ac2c7580b9d92a96d3afaaf73e20370494451da611fb95",
     "src/linalg_toeplitz.f90": "2dbfbbdfd6e61d2625f4f9a6e45e35eee8377bb62c8527a41c232cafe61f71f1",
     "src/linalg_trigonometric.f90": "0ecd083cdbd371d3f8e48d7e37ac39d7626ea43bd6615e0120641f208625fb49",
@@ -8000,6 +8138,9 @@
     "src/c_api/rng_bridge.f90",
     "src/c_api/generated/association_generated.f90",
     "src/linalg.f90",
+    "src/linalg_balance.f90",
+    "src/c_api/generated/balance_complex_generated.f90",
+    "src/c_api/generated/balance_real_generated.f90",
     "src/linalg_banded.f90",
     "src/c_api/generated/banded_complex_generated.f90",
     "src/c_api/generated/banded_complex_matrix_generated.f90",
@@ -8223,6 +8364,10 @@
     "src/c_api/generated/foldcauchy_generated.f90",
     "src/c_api/generated/foldnorm_generated.f90",
     "src/c_api/generated/frechet_limits_generated.f90",
+    "src/linalg_funm.f90",
+    "src/c_api/generated/funm_complex_generated.f90",
+    "src/c_api/generated/funm_real_complex_generated.f90",
+    "src/c_api/generated/funm_real_generated.f90",
     "src/c_api/generated/gamma_generated.f90",
     "src/c_api/generated/gausshyper_generated.f90",
     "src/stats/gaussian_kde.f90",
@@ -8444,6 +8589,11 @@
     "src/c_api/generated/probability_plot_callbacks_generated.f90",
     "src/c_api/probability_plot_bridge.f90",
     "src/c_api/generated/probability_plot_generated.f90",
+    "src/linalg_procrustes.f90",
+    "src/c_api/generated/procrustes_cc_generated.f90",
+    "src/c_api/generated/procrustes_cr_generated.f90",
+    "src/c_api/generated/procrustes_rc_generated.f90",
+    "src/c_api/generated/procrustes_rr_generated.f90",
     "src/c_api/qmc_engine_bridge.f90",
     "src/c_api/generated/qmc_engine_generated.f90",
     "src/c_api/qmc_bridge.f90",
@@ -8520,6 +8670,14 @@
     "src/c_api/generated/struve_values_generated.f90",
     "src/c_api/generated/student_t_generated.f90",
     "src/c_api/generated/studentized_range_generated.f90",
+    "src/linalg_subspaces.f90",
+    "src/c_api/subspace_bridge.f90",
+    "src/c_api/generated/subspace_angles_cc_generated.f90",
+    "src/c_api/generated/subspace_angles_cr_generated.f90",
+    "src/c_api/generated/subspace_angles_rc_generated.f90",
+    "src/c_api/generated/subspace_angles_rr_generated.f90",
+    "src/c_api/generated/subspaces_complex_generated.f90",
+    "src/c_api/generated/subspaces_real_generated.f90",
     "src/c_api/summary_batch_bridge.f90",
     "src/c_api/generated/summary_batch_generated.f90",
     "src/c_api/generated/svd_complex_generated.f90",

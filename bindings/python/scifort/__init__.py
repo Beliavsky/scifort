@@ -91,7 +91,10 @@ class Scifort(API):
                     'schur_real','schur_real_complex','schur_complex',
                     'qz_rr','qz_rc','qz_cr','qz_cc','qz_real',
                     'ordqz_rr','ordqz_rc','ordqz_cr','ordqz_cc','ordqz_real',
-                    'schur_factors_real','schur_factors_complex')})
+                    'schur_factors_real','schur_factors_complex',
+                    'balance_real','balance_complex','procrustes_rr','procrustes_rc','procrustes_cr','procrustes_cc',
+                    'subspaces_real','subspaces_complex','subspace_angles_rr','subspace_angles_rc',
+                    'subspace_angles_cr','subspace_angles_cc','funm_real_complex','funm_complex','funm_real')})
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""
