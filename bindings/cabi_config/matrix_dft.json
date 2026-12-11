@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_dft.f90",
+  "module": "scifort_linalg_dft",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_dft",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_DFT_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "order": "candidate order extent"
+  },
+  "subroutines": {
+    "dft": {
+      "symbol": "scifort_matrix_dft_dft_f64",
+      "dimensions": [
+        {
+          "name": "order",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "order",
+          "order"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct a complex discrete Fourier transform matrix with optional scaling.",
+      "shape_contract": true,
+      "argument_docs": {
+        "n": "DFT order, nonnegative",
+        "a": "complex output matrix",
+        "status": "success or invalid_shape/scale",
+        "scale": "'none' (default), 'sqrtn', 'n'"
+      },
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "character_inputs": {
+        "scale": {
+          "none": 0,
+          "sqrtn": 1,
+          "n": 2
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_dft_generated.f90",
+    "header": "include/scifort_generated_matrix_dft.h",
+    "coverage": "bindings/cabi_config/matrix_dft_coverage.json",
+    "shape_documentation": "docs/matrix_dft_shapes.md"
+  }
+}

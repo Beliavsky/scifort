@@ -1,0 +1,4670 @@
+[
+  {
+    "group": "matrix_hilbert_real",
+    "method": "hilbert",
+    "dimensions": {
+      "order": 3
+    },
+    "inputs": {
+      "n": 3
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        0.5,
+        0.3333333333333333,
+        0.5,
+        0.3333333333333333,
+        0.25,
+        0.3333333333333333,
+        0.25,
+        0.2
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_hilbert_real",
+    "method": "invhilbert",
+    "dimensions": {
+      "order": 3
+    },
+    "inputs": {
+      "n": 3
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        9.0,
+        -36.0,
+        30.0,
+        -36.0,
+        192.0,
+        -180.0,
+        30.0,
+        -180.0,
+        180.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_hilbert_i64",
+    "method": "invhilbert",
+    "dimensions": {
+      "order": 3
+    },
+    "inputs": {
+      "n": 3
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        9,
+        -36,
+        30,
+        -36,
+        192,
+        -180,
+        30,
+        -180,
+        180
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_pascal_real",
+    "method": "invpascal",
+    "dimensions": {
+      "order": 3
+    },
+    "inputs": {
+      "n": 3,
+      "kind": "symmetric"
+    },
+    "output": "p",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        3.0,
+        -3.0,
+        1.0,
+        -3.0,
+        5.0,
+        -2.0,
+        1.0,
+        -2.0,
+        1.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_pascal_real",
+    "method": "pascal",
+    "dimensions": {
+      "order": 3
+    },
+    "inputs": {
+      "n": 3,
+      "kind": "symmetric"
+    },
+    "output": "p",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        3.0,
+        6.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_pascal_i64",
+    "method": "invpascal",
+    "dimensions": {
+      "order": 3
+    },
+    "inputs": {
+      "n": 3,
+      "kind": "symmetric"
+    },
+    "output": "p",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        3,
+        -3,
+        1,
+        -3,
+        5,
+        -2,
+        1,
+        -2,
+        1
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_pascal_i64",
+    "method": "pascal",
+    "dimensions": {
+      "order": 3
+    },
+    "inputs": {
+      "n": 3,
+      "kind": "symmetric"
+    },
+    "output": "p",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        1,
+        3,
+        6
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_hadamard_i32",
+    "method": "hadamard",
+    "dimensions": {
+      "order": 4
+    },
+    "inputs": {
+      "n": 4
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        4,
+        4
+      ],
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_hadamard_i64",
+    "method": "hadamard",
+    "dimensions": {
+      "order": 4
+    },
+    "inputs": {
+      "n": 4
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        4,
+        4
+      ],
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_hadamard_real",
+    "method": "hadamard",
+    "dimensions": {
+      "order": 4
+    },
+    "inputs": {
+      "n": 4
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        4,
+        4
+      ],
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_hadamard_complex",
+    "method": "hadamard",
+    "dimensions": {
+      "order": 4
+    },
+    "inputs": {
+      "n": 4
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        4,
+        4
+      ],
+      "values": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.0,
+        -0.0,
+        1.0,
+        0.0,
+        -1.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        -1.0,
+        -0.0,
+        -1.0,
+        -0.0,
+        1.0,
+        0.0,
+        -1.0,
+        -0.0,
+        -1.0,
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_dft",
+    "method": "dft",
+    "dimensions": {
+      "order": 3
+    },
+    "inputs": {
+      "n": 3,
+      "scale": "none"
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.4999999999999998,
+        -0.8660254037844387,
+        -0.5000000000000004,
+        0.8660254037844385,
+        1.0,
+        0.0,
+        -0.5000000000000003,
+        0.8660254037844384,
+        -0.4999999999999992,
+        -0.8660254037844393
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_companion_real",
+    "method": "companion",
+    "dimensions": {
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          -3.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        1.0,
+        -2.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_real",
+    "method": "fiedler_companion",
+    "dimensions": {
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          -3.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        1.0,
+        -2.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_fiedler_real",
+    "method": "fiedler",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "f",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_real_batch",
+    "method": "companion",
+    "dimensions": {
+      "batch": 2,
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          -3.0,
+          -4.0,
+          2.0,
+          -6.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        -2.0,
+        3.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_real_batch",
+    "method": "fiedler_companion",
+    "dimensions": {
+      "batch": 2,
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          -3.0,
+          -4.0,
+          2.0,
+          -6.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        -2.0,
+        3.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_fiedler_real_batch",
+    "method": "fiedler",
+    "dimensions": {
+      "batch": 2,
+      "n": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          -1.0,
+          2.0,
+          3.0,
+          4.0,
+          7.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "f",
+    "expected": {
+      "shape": [
+        2,
+        3,
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        4.0,
+        3.0,
+        8.0,
+        1.0,
+        4.0,
+        0.0,
+        0.0,
+        2.0,
+        4.0,
+        3.0,
+        8.0,
+        2.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_complex",
+    "method": "companion",
+    "dimensions": {
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          -3.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        -0.0,
+        1.0,
+        0.0,
+        -2.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_companion_complex",
+    "method": "fiedler_companion",
+    "dimensions": {
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          -3.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        -0.0,
+        1.0,
+        0.0,
+        -2.0,
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_fiedler_complex",
+    "method": "fiedler",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "f",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_complex_batch",
+    "method": "companion",
+    "dimensions": {
+      "batch": 2,
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          -3.0,
+          0.0,
+          -4.0,
+          0.0,
+          2.0,
+          0.0,
+          -6.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        -0.0,
+        2.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        -2.0,
+        0.0,
+        3.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_companion_complex_batch",
+    "method": "fiedler_companion",
+    "dimensions": {
+      "batch": 2,
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          -3.0,
+          0.0,
+          -4.0,
+          0.0,
+          2.0,
+          0.0,
+          -6.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        -0.0,
+        2.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        -2.0,
+        -0.0,
+        3.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_fiedler_complex_batch",
+    "method": "fiedler",
+    "dimensions": {
+      "batch": 2,
+      "n": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          -1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0,
+          7.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "f",
+    "expected": {
+      "shape": [
+        2,
+        3,
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        4.0,
+        3.0,
+        8.0,
+        1.0,
+        4.0,
+        0.0,
+        0.0,
+        2.0,
+        4.0,
+        3.0,
+        8.0,
+        2.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_integer",
+    "method": "companion",
+    "dimensions": {
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1,
+          -3,
+          2
+        ],
+        "complex": false
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        1.0,
+        -2.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_integer",
+    "method": "fiedler_companion",
+    "dimensions": {
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1,
+          -3,
+          2
+        ],
+        "complex": false
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        1.0,
+        -2.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_fiedler_integer",
+    "method": "fiedler",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1,
+          2,
+          4
+        ],
+        "complex": false
+      }
+    },
+    "output": "f",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        2,
+        3,
+        2,
+        0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_integer_batch",
+    "method": "companion",
+    "dimensions": {
+      "batch": 2,
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1,
+          2,
+          -3,
+          -4,
+          2,
+          -6
+        ],
+        "complex": false
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        -2.0,
+        3.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_companion_integer_batch",
+    "method": "fiedler_companion",
+    "dimensions": {
+      "batch": 2,
+      "coefficients": 3,
+      "degree": 2
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1,
+          2,
+          -3,
+          -4,
+          2,
+          -6
+        ],
+        "complex": false
+      }
+    },
+    "output": "c",
+    "expected": {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "values": [
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        -2.0,
+        3.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_fiedler_integer_batch",
+    "method": "fiedler",
+    "dimensions": {
+      "batch": 2,
+      "n": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1,
+          -1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "complex": false
+      }
+    },
+    "output": "f",
+    "expected": {
+      "shape": [
+        2,
+        3,
+        3
+      ],
+      "values": [
+        0,
+        0,
+        1,
+        4,
+        3,
+        8,
+        1,
+        4,
+        0,
+        0,
+        2,
+        4,
+        3,
+        8,
+        2,
+        4,
+        0,
+        0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_hankel_rr",
+    "method": "hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        2.0,
+        4.0,
+        2.0,
+        4.0,
+        5.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_circulant_real",
+    "method": "circulant",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        2.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_circulant_real",
+    "method": "solve_circulant",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "b": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "singular": "raise",
+      "check_finite": true
+    },
+    "output": "x",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_circulant_real_matrix",
+    "method": "solve_circulant",
+    "dimensions": {
+      "n": 3,
+      "b0": 3,
+      "b1": 2,
+      "x0": 3,
+      "x1": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "b": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "complex": false
+      },
+      "singular": "raise",
+      "check_finite": true
+    },
+    "output": "x",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_hankel_rc",
+    "method": "hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        4.0,
+        0.0,
+        2.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_circulant_rc",
+    "method": "solve_circulant",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "b": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "singular": "raise",
+      "check_finite": true
+    },
+    "output": "x",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_circulant_rc_matrix",
+    "method": "solve_circulant",
+    "dimensions": {
+      "n": 3,
+      "b0": 3,
+      "b1": 2,
+      "x0": 3,
+      "x1": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "b": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0,
+          5.0,
+          0.0,
+          6.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "singular": "raise",
+      "check_finite": true
+    },
+    "output": "x",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_hankel_cr",
+    "method": "hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        4.0,
+        0.0,
+        2.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_circulant_cr",
+    "method": "solve_circulant",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "b": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "singular": "raise",
+      "check_finite": true
+    },
+    "output": "x",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_circulant_cr_matrix",
+    "method": "solve_circulant",
+    "dimensions": {
+      "n": 3,
+      "b0": 3,
+      "b1": 2,
+      "x0": 3,
+      "x1": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "b": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "complex": false
+      },
+      "singular": "raise",
+      "check_finite": true
+    },
+    "output": "x",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_hankel_cc",
+    "method": "hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        4.0,
+        0.0,
+        2.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_circulant_complex",
+    "method": "circulant",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_circulant_complex",
+    "method": "solve_circulant",
+    "dimensions": {
+      "n": 3
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "b": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "singular": "raise",
+      "check_finite": true
+    },
+    "output": "x",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_circulant_complex_matrix",
+    "method": "solve_circulant",
+    "dimensions": {
+      "n": 3,
+      "b0": 3,
+      "b1": 2,
+      "x0": 3,
+      "x1": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "b": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0,
+          5.0,
+          0.0,
+          6.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "singular": "raise",
+      "check_finite": true
+    },
+    "output": "x",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_leslie_rr",
+    "method": "leslie",
+    "dimensions": {
+      "n": 3,
+      "survivors": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "s": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          4.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        4.0,
+        5.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_leslie_rc",
+    "method": "leslie",
+    "dimensions": {
+      "n": 3,
+      "survivors": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "s": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_leslie_cr",
+    "method": "leslie",
+    "dimensions": {
+      "n": 3,
+      "survivors": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          3.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "s": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          4.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_leslie_cc",
+    "method": "leslie",
+    "dimensions": {
+      "n": 3,
+      "survivors": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          3.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "s": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_leslie_i32",
+    "method": "leslie",
+    "dimensions": {
+      "n": 3,
+      "survivors": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1,
+          3,
+          5
+        ],
+        "complex": false
+      },
+      "s": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2,
+          4
+        ],
+        "complex": false
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        4,
+        5,
+        0,
+        0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_leslie_i64",
+    "method": "leslie",
+    "dimensions": {
+      "n": 3,
+      "survivors": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1,
+          3,
+          5
+        ],
+        "complex": false
+      },
+      "s": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2,
+          4
+        ],
+        "complex": false
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        1,
+        2,
+        0,
+        3,
+        0,
+        4,
+        5,
+        0,
+        0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_leslie_rr_batch",
+    "method": "leslie",
+    "dimensions": {
+      "bf": 1,
+      "n": 3,
+      "bs": 2,
+      "survivors": 2,
+      "batch": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "s": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          2.0,
+          4.0,
+          4.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        2,
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        4.0,
+        4.0,
+        5.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_leslie_rc_batch",
+    "method": "leslie",
+    "dimensions": {
+      "bf": 1,
+      "n": 3,
+      "bs": 2,
+      "survivors": 2,
+      "batch": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          1.0,
+          3.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "s": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        2,
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_leslie_cr_batch",
+    "method": "leslie",
+    "dimensions": {
+      "bf": 1,
+      "n": 3,
+      "bs": 2,
+      "survivors": 2,
+      "batch": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          3.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "s": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          2.0,
+          4.0,
+          4.0
+        ],
+        "complex": false
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        2,
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_leslie_cc_batch",
+    "method": "leslie",
+    "dimensions": {
+      "bf": 1,
+      "n": 3,
+      "bs": 2,
+      "survivors": 2,
+      "batch": 2
+    },
+    "inputs": {
+      "f": {
+        "shape": [
+          1,
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          3.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "s": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "output": "a",
+    "expected": {
+      "shape": [
+        2,
+        3,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        4.0,
+        0.0,
+        5.0,
+        0.0,
+        5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_helmert",
+    "method": "helmert",
+    "dimensions": {
+      "rows": 2,
+      "order": 3
+    },
+    "inputs": {
+      "n": 3,
+      "full": false
+    },
+    "output": "h",
+    "expected": {
+      "shape": [
+        2,
+        3
+      ],
+      "values": [
+        0.7071067811865475,
+        0.4082482904638631,
+        -0.7071067811865475,
+        0.4082482904638631,
+        0.0,
+        -0.8164965809277261
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_convolution_real",
+    "method": "convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "rows": 5,
+      "cols": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "mode": "full"
+    },
+    "output": "matrix",
+    "expected": {
+      "shape": [
+        5,
+        3
+      ],
+      "values": [
+        1.0,
+        2.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_convolution_real_batch",
+    "method": "convolution_matrix",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "rows": 5,
+      "cols": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          1.0,
+          2.0,
+          2.0,
+          3.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "mode": "full"
+    },
+    "output": "matrix",
+    "expected": {
+      "shape": [
+        2,
+        5,
+        3
+      ],
+      "values": [
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_convolution_complex",
+    "method": "convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "rows": 5,
+      "cols": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "mode": "full"
+    },
+    "output": "matrix",
+    "expected": {
+      "shape": [
+        5,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_convolution_complex_batch",
+    "method": "convolution_matrix",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "rows": 5,
+      "cols": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "mode": "full"
+    },
+    "output": "matrix",
+    "expected": {
+      "shape": [
+        2,
+        5,
+        3
+      ],
+      "values": [
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_convolution_integer",
+    "method": "convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "rows": 5,
+      "cols": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1,
+          2,
+          3
+        ],
+        "complex": false
+      },
+      "mode": "full"
+    },
+    "output": "matrix",
+    "expected": {
+      "shape": [
+        5,
+        3
+      ],
+      "values": [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_convolution_integer_batch",
+    "method": "convolution_matrix",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "rows": 5,
+      "cols": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "complex": false
+      },
+      "mode": "full"
+    },
+    "output": "matrix",
+    "expected": {
+      "shape": [
+        2,
+        5,
+        3
+      ],
+      "values": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_mm_toeplitz_rr",
+    "method": "matmul_toeplitz",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        11.0,
+        4.0,
+        8.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_mm_toeplitz_rr_matrix",
+    "method": "matmul_toeplitz",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "nrhs": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        11.0,
+        4.0,
+        8.0,
+        23.0,
+        10.0,
+        20.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_mm_toeplitz_rc",
+    "method": "matmul_toeplitz",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        11.0,
+        0.0,
+        4.0,
+        0.0,
+        8.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_toeplitz_rc_matrix",
+    "method": "matmul_toeplitz",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "nrhs": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        11.0,
+        0.0,
+        4.0,
+        0.0,
+        8.0,
+        0.0,
+        23.0,
+        0.0,
+        10.0,
+        0.0,
+        20.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_toeplitz_cr",
+    "method": "matmul_toeplitz",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        11.0,
+        0.0,
+        4.0,
+        0.0,
+        8.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_toeplitz_cr_matrix",
+    "method": "matmul_toeplitz",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "nrhs": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        11.0,
+        0.0,
+        4.0,
+        0.0,
+        8.0,
+        0.0,
+        23.0,
+        0.0,
+        10.0,
+        0.0,
+        20.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_toeplitz_cc",
+    "method": "matmul_toeplitz",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        11.0,
+        0.0,
+        4.0,
+        0.0,
+        8.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_toeplitz_cc_matrix",
+    "method": "matmul_toeplitz",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "nrhs": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        11.0,
+        0.0,
+        4.0,
+        0.0,
+        8.0,
+        0.0,
+        23.0,
+        0.0,
+        10.0,
+        0.0,
+        20.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_hankel_rr",
+    "method": "matmul_hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        5.0,
+        10.0,
+        14.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_mm_hankel_rr_matrix",
+    "method": "matmul_hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "nrhs": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        5.0,
+        10.0,
+        14.0,
+        11.0,
+        22.0,
+        32.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_mm_hankel_rc",
+    "method": "matmul_hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        5.0,
+        0.0,
+        10.0,
+        0.0,
+        14.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_hankel_rc_matrix",
+    "method": "matmul_hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "nrhs": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          5.0
+        ],
+        "complex": false
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        5.0,
+        0.0,
+        10.0,
+        0.0,
+        14.0,
+        0.0,
+        11.0,
+        0.0,
+        22.0,
+        0.0,
+        32.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_hankel_cr",
+    "method": "matmul_hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        5.0,
+        0.0,
+        10.0,
+        0.0,
+        14.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_hankel_cr_matrix",
+    "method": "matmul_hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "nrhs": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        5.0,
+        0.0,
+        10.0,
+        0.0,
+        14.0,
+        0.0,
+        11.0,
+        0.0,
+        22.0,
+        0.0,
+        32.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_hankel_cc",
+    "method": "matmul_hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3
+      ],
+      "values": [
+        5.0,
+        0.0,
+        10.0,
+        0.0,
+        14.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_hankel_cc_matrix",
+    "method": "matmul_hankel",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "nrhs": 2
+    },
+    "inputs": {
+      "c": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2
+        ],
+        "values": [
+          99.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        5.0,
+        0.0,
+        10.0,
+        0.0,
+        14.0,
+        0.0,
+        11.0,
+        0.0,
+        22.0,
+        0.0,
+        32.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_conv_rr",
+    "method": "matmul_convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "n": 3,
+      "rows": 5
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "mode": "full",
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        5
+      ],
+      "values": [
+        1.0,
+        4.0,
+        10.0,
+        12.0,
+        9.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_mm_conv_rr_matrix",
+    "method": "matmul_convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "rows": 5
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "complex": false
+      },
+      "mode": "full",
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        5,
+        2
+      ],
+      "values": [
+        1.0,
+        4.0,
+        10.0,
+        12.0,
+        9.0,
+        4.0,
+        13.0,
+        28.0,
+        27.0,
+        18.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "matrix_mm_conv_rc",
+    "method": "matmul_convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "n": 3,
+      "rows": 5
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "mode": "full",
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        5
+      ],
+      "values": [
+        1.0,
+        0.0,
+        4.0,
+        0.0,
+        10.0,
+        0.0,
+        12.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_conv_rc_matrix",
+    "method": "matmul_convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "rows": 5
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "x": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0,
+          5.0,
+          0.0,
+          6.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "mode": "full",
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        5,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        4.0,
+        0.0,
+        10.0,
+        0.0,
+        12.0,
+        0.0,
+        9.0,
+        0.0,
+        4.0,
+        0.0,
+        13.0,
+        0.0,
+        28.0,
+        0.0,
+        27.0,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_conv_cr",
+    "method": "matmul_convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "n": 3,
+      "rows": 5
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "mode": "full",
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        5
+      ],
+      "values": [
+        1.0,
+        0.0,
+        4.0,
+        0.0,
+        10.0,
+        0.0,
+        12.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_conv_cr_matrix",
+    "method": "matmul_convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "rows": 5
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "complex": false
+      },
+      "mode": "full",
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        5,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        4.0,
+        0.0,
+        10.0,
+        0.0,
+        12.0,
+        0.0,
+        9.0,
+        0.0,
+        4.0,
+        0.0,
+        13.0,
+        0.0,
+        28.0,
+        0.0,
+        27.0,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_conv_cc",
+    "method": "matmul_convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "n": 3,
+      "rows": 5
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "mode": "full",
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        5
+      ],
+      "values": [
+        1.0,
+        0.0,
+        4.0,
+        0.0,
+        10.0,
+        0.0,
+        12.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_mm_conv_cc_matrix",
+    "method": "matmul_convolution_matrix",
+    "dimensions": {
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "rows": 5
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "x": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          2.0,
+          0.0,
+          3.0,
+          0.0,
+          4.0,
+          0.0,
+          5.0,
+          0.0,
+          6.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "mode": "full",
+      "check_finite": true
+    },
+    "output": "y",
+    "expected": {
+      "shape": [
+        5,
+        2
+      ],
+      "values": [
+        1.0,
+        0.0,
+        4.0,
+        0.0,
+        10.0,
+        0.0,
+        12.0,
+        0.0,
+        9.0,
+        0.0,
+        4.0,
+        0.0,
+        13.0,
+        0.0,
+        28.0,
+        0.0,
+        27.0,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "matrix_convolution_geometry",
+    "method": "convolution_rows",
+    "dimensions": {},
+    "inputs": {
+      "m": 3,
+      "n": 3,
+      "mode": "full"
+    },
+    "output": "rows",
+    "expected": {
+      "shape": [],
+      "values": [
+        5
+      ],
+      "complex": false
+    }
+  }
+]

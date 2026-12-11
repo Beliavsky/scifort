@@ -23,10 +23,16 @@ module scifort_linalg_hankel
 contains
 
     subroutine hankel_real(c, h, status, r)
-        real(dp), intent(in) :: c(:) !! first column, length n
-        real(dp), intent(out) :: h(:,:) !! Hankel matrix, shape (n,m)
+        !! Construct a Hankel matrix from its first column and optional last row.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(h,2)
+        !! @require m >= 0
+        !! n=size(c)>=0; m=size(r)>=0 when present; absent r requires m=n and zero tail.
+        real(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        real(dp), intent(out) :: h(:,:) !! shape (n,m); Hankel matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! last row, length m; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); last row, length m; r(1) ignored
         integer :: n, m, i, j, k
 
         h = 0.0_dp
@@ -54,10 +60,16 @@ contains
     end subroutine hankel_real
 
     subroutine hankel_complex(c, h, status, r)
-        complex(dp), intent(in) :: c(:) !! first column, length n
-        complex(dp), intent(out) :: h(:,:) !! Hankel matrix, shape (n,m)
+        !! Construct a Hankel matrix from its first column and optional last row.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(h,2)
+        !! @require m >= 0
+        !! n=size(c)>=0; m=size(r)>=0 when present; absent r requires m=n and zero tail.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        complex(dp), intent(out) :: h(:,:) !! shape (n,m); Hankel matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! last row, length m; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); last row, length m; r(1) ignored
         integer :: n, m, i, j, k
 
         h = (0.0_dp,0.0_dp)
@@ -87,19 +99,31 @@ contains
     end subroutine hankel_complex
 
     subroutine hankel_real_complex(c, h, status, r)
-        real(dp), intent(in) :: c(:) !! real first column, length n
-        complex(dp), intent(out) :: h(:,:) !! complex Hankel matrix, shape (n,m)
+        !! Construct a Hankel matrix from its first column and optional last row.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(h,2)
+        !! @require m >= 0
+        !! n=size(c)>=0; m=size(r)>=0 when present; absent r requires m=n and zero tail.
+        real(dp), intent(in) :: c(:) !! shape (n); real first column, length n
+        complex(dp), intent(out) :: h(:,:) !! shape (n,m); complex Hankel matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in) :: r(:) !! complex last row, length m; r(1) ignored
+        complex(dp), intent(in) :: r(:) !! shape (m); complex last row, length m; r(1) ignored
 
         call hankel_complex(cmplx(c,kind=dp),h,status,r)
     end subroutine hankel_real_complex
 
     subroutine hankel_complex_real(c, h, status, r)
-        complex(dp), intent(in) :: c(:) !! complex first column, length n
-        complex(dp), intent(out) :: h(:,:) !! complex Hankel matrix, shape (n,m)
+        !! Construct a Hankel matrix from its first column and optional last row.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(h,2)
+        !! @require m >= 0
+        !! n=size(c)>=0; m=size(r)>=0 when present; absent r requires m=n and zero tail.
+        complex(dp), intent(in) :: c(:) !! shape (n); complex first column, length n
+        complex(dp), intent(out) :: h(:,:) !! shape (n,m); complex Hankel matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in) :: r(:) !! real last row, length m; r(1) ignored
+        real(dp), intent(in) :: r(:) !! shape (m); real last row, length m; r(1) ignored
 
         call hankel_complex(c,h,status,cmplx(r,kind=dp))
     end subroutine hankel_complex_real

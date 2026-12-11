@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4170 |
+| exports | 4193 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2880 |
+| array_adapters | 2899 |
 | elementwise | 1192 |
-| python | 4072 |
+| python | 4091 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2855,6 +2855,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_banded_eigen | eigh_tridiagonal |  |  | scifort_tridiagonal_eigen_eigh_tridiagonal_f64 |  | tridiagonal_eigen.eigh_tridiagonal |
 | scifort_linalg_banded_eigen | eigvals_banded |  |  | scifort_banded_eigen_complex_eigvals_banded_f64 |  | banded_eigen_complex.eigvals_banded |
 | scifort_linalg_banded_eigen | eigvalsh_tridiagonal |  |  | scifort_tridiagonal_eigen_eigvalsh_tridiagonal_f64 |  | tridiagonal_eigen.eigvalsh_tridiagonal |
+| scifort_linalg_circulant | circulant |  |  | scifort_matrix_circulant_complex_circulant_f64 |  | matrix_circulant_complex.circulant |
+| scifort_linalg_circulant | solve_circulant |  |  | scifort_matrix_circulant_complex_matrix_solve_circulant_f64 |  | matrix_circulant_complex_matrix.solve_circulant |
+| scifort_linalg_companion | companion |  |  | scifort_matrix_companion_integer_batch_companion_f64 |  | matrix_companion_integer_batch.companion |
+| scifort_linalg_companion | fiedler_companion |  |  | scifort_matrix_companion_integer_batch_fiedler_companion_f64 |  | matrix_companion_integer_batch.fiedler_companion |
+| scifort_linalg_convolution_matrix | convolution_matrix |  |  | scifort_matrix_convolution_integer_batch_convolution_matrix_i32 |  | matrix_convolution_integer_batch.convolution_matrix |
+| scifort_linalg_convolution_matrix | convolution_matrix_rows |  |  |  |  |  |
 | scifort_linalg_dense | cho_factor |  |  | scifort_complex_cho_factor_f64 |  | dense_complex.cho_factor |
 | scifort_linalg_dense | cho_solve |  |  | scifort_complex_cho_solve_matrix_f64 |  | dense_complex_matrix.cho_solve |
 | scifort_linalg_dense | cholesky |  |  | scifort_complex_cholesky_f64 |  | dense_complex.cholesky |
@@ -2865,10 +2871,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_dense_eigen | eigvalsh |  |  | scifort_complex_eigvalsh_f64 |  | hermitian_complex.eigvalsh |
 | scifort_linalg_det_inv | det |  |  | scifort_complex_det_f64 |  | det_inv_complex.det |
 | scifort_linalg_det_inv | inv |  |  | scifort_complex_inv_f64 |  | det_inv_complex.inv |
+| scifort_linalg_dft | dft |  |  | scifort_matrix_dft_dft_f64 |  | matrix_dft.dft |
 | scifort_linalg_expm | expm |  |  | scifort_expm_complex_batch_f64 |  | matrix_methods_complex_batch.expm |
 | scifort_linalg_expm_condition | expm_cond |  |  | scifort_expm_condition_complex_expm_cond_f64 |  | matrix_analysis_complex.expm_cond |
 | scifort_linalg_expm_frechet | expm_frechet |  |  | scifort_expm_frechet_complex_f64 |  | matrix_methods_complex.expm_frechet |
 | scifort_linalg_expm_frechet | expm_frechet_max_order |  |  | scifort_expm_frechet_max_order_i32 |  | matrix_limits.expm_frechet_max_order |
+| scifort_linalg_fiedler | fiedler |  |  | scifort_matrix_fiedler_integer_batch_fiedler_i32 |  | matrix_fiedler_integer_batch.fiedler |
 | scifort_linalg_funm | funm |  |  | scifort_funm_complex_funm_f64 |  | funm_complex.funm |
 | scifort_linalg_funm | funm_real |  |  | scifort_funm_real_funm_real_f64 |  | funm_real.funm_real |
 | scifort_linalg_funm | scalar_matrix_derivative |  |  |  |  |  |
@@ -2877,7 +2885,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_general_eigen | eigvals |  |  | scifort_complex_eigvals_f64 |  | eig_complex.eigvals |
 | scifort_linalg_generalized_eigen | eig |  |  | scifort_generalized_eig_cc_f64 |  | generalized_eig_cc.eig |
 | scifort_linalg_generalized_eigen | eigvals |  |  | scifort_generalized_eigvals_cc_f64 |  | generalized_eig_cc.eigvals |
+| scifort_linalg_hadamard | hadamard |  |  | scifort_matrix_hadamard_complex_hadamard_f64 |  | matrix_hadamard_complex.hadamard |
+| scifort_linalg_hankel | hankel |  |  | scifort_matrix_hankel_cc_hankel_f64 |  | matrix_hankel_cc.hankel |
+| scifort_linalg_helmert | helmert |  |  | scifort_matrix_helmert_helmert_f64 |  | matrix_helmert.helmert |
 | scifort_linalg_hessenberg | hessenberg |  |  | scifort_hessenberg_complex_f64 |  | matrix_methods_complex.hessenberg |
+| scifort_linalg_hilbert | hilbert |  |  | scifort_matrix_hilbert_real_hilbert_f64 |  | matrix_hilbert_real.hilbert |
+| scifort_linalg_hilbert | invhilbert |  |  | scifort_matrix_hilbert_i64_invhilbert_i64 |  | matrix_hilbert_i64.invhilbert |
+| scifort_linalg_hilbert | invhilbert_exact_decimal |  |  |  |  |  |
+| scifort_linalg_leslie | leslie |  |  | scifort_matrix_leslie_cc_batch_leslie_f64 |  | matrix_leslie_cc_batch.leslie |
 | scifort_linalg_logarithm | fractional_matrix_power |  |  | scifort_logarithm_complex_fractional_matrix_power_f64 |  | matrix_analysis_complex.fractional_matrix_power |
 | scifort_linalg_logarithm | fractional_matrix_power_real |  |  | scifort_logarithm_real_fractional_matrix_power_real_f64 |  | matrix_analysis_real.fractional_matrix_power_real |
 | scifort_linalg_logarithm | logm |  |  | scifort_logarithm_complex_logm_f64 |  | matrix_analysis_complex.logm |
@@ -2886,6 +2901,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_lu | lu |  |  | scifort_complex_lu_f64 |  | lu_complex.lu |
 | scifort_linalg_lu | lu_indices |  |  | scifort_complex_lu_indices_f64 |  | lu_complex.lu_indices |
 | scifort_linalg_lu | lu_permuted |  |  | scifort_complex_lu_permuted_f64 |  | lu_complex.lu_permuted |
+| scifort_linalg_matmul_convolution_matrix | matmul_convolution_matrix |  |  | scifort_matrix_mm_conv_cc_matrix_matmul_convolution_matrix_f64 |  | matrix_mm_conv_cc_matrix.matmul_convolution_matrix |
+| scifort_linalg_matmul_hankel | matmul_hankel |  |  | scifort_matrix_mm_hankel_cc_matrix_matmul_hankel_f64 |  | matrix_mm_hankel_cc_matrix.matmul_hankel |
+| scifort_linalg_matmul_toeplitz | matmul_toeplitz |  |  | scifort_matrix_mm_toeplitz_cc_matrix_matmul_toeplitz_f64 |  | matrix_mm_toeplitz_cc_matrix.matmul_toeplitz |
 | scifort_linalg_matrix_equations | matrix_equation_max_unknowns |  |  | scifort_matrix_equation_max_unknowns_i32 |  | matrix_limits.matrix_equation_max_unknowns |
 | scifort_linalg_matrix_equations | matrix_equation_schur_max_order |  |  | scifort_matrix_equation_schur_max_order_i32 |  | matrix_limits.matrix_equation_schur_max_order |
 | scifort_linalg_matrix_equations | solve_continuous_lyapunov |  |  | scifort_matrix_equations_complex_solve_continuous_lyapunov_f64 |  | matrix_solvers_complex.solve_continuous_lyapunov |
@@ -2900,6 +2918,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_ordqz | ordqz |  |  | scifort_ordqz_real_ordqz_f64 |  | ordqz_real.ordqz |
 | scifort_linalg_ordqz | ordqz_factors |  |  |  |  |  |
 | scifort_linalg_ordqz | ordqz_selector |  |  |  |  |  |
+| scifort_linalg_pascal | invpascal |  |  | scifort_matrix_pascal_i64_invpascal_i64 |  | matrix_pascal_i64.invpascal |
+| scifort_linalg_pascal | invpascal_exact_decimal |  |  |  |  |  |
+| scifort_linalg_pascal | pascal |  |  | scifort_matrix_pascal_i64_pascal_i64 |  | matrix_pascal_i64.pascal |
+| scifort_linalg_pascal | pascal_exact_decimal |  |  |  |  |  |
 | scifort_linalg_pinvh | pinvh |  |  | scifort_pinvh_complex_batch_f64 |  | matrix_methods_complex_batch.pinvh |
 | scifort_linalg_polar | polar |  |  | scifort_polar_complex_f64 |  | matrix_methods_complex.polar |
 | scifort_linalg_polar | polar_max_max_dimension |  |  | scifort_polar_max_max_dimension_i32 |  | matrix_limits.polar_max_max_dimension |
@@ -3965,6 +3987,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_statistical_legacy_bridge | extra_smirnov | scifort_smirnov_f64 | scifort_smirnov_vec_f64 |  | scifort_smirnov_elementwise_f64 | statistical_legacy.smirnov |
 | scifort_statistical_legacy_bridge | extra_smirnovi | scifort_smirnovi_f64 | scifort_smirnovi_vec_f64 |  | scifort_smirnovi_elementwise_f64 | statistical_legacy.smirnovi |
 | scifort_statistical_legacy_bridge | extra_tklmbda | scifort_tklmbda_f64 | scifort_tklmbda_vec_f64 |  | scifort_tklmbda_elementwise_f64 | statistical_legacy.tklmbda |
+| scifort_structured_matrix_bridge | convolution_rows |  |  | scifort_matrix_convolution_geometry_convolution_rows_f64 |  | matrix_convolution_geometry.convolution_rows |
 | scifort_struve_values_bridge | values_it2struve0 |  |  | scifort_it2struve0_f64 |  | struve_values.it2struve0 |
 | scifort_struve_values_bridge | values_it2struve0_array |  |  | scifort_it2struve0_array_f64 |  | struve_values.it2struve0_array |
 | scifort_struve_values_bridge | values_itmodstruve0 |  |  | scifort_itmodstruve0_f64 |  | struve_values.itmodstruve0 |

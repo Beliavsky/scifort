@@ -1,3 +1,19 @@
+## Structured matrix language interfaces
+
+The seventy-five consuming manifests, generated adapters and headers, Python
+layout facade, convolution-geometry bridge and agreement fixtures are original
+MIT interface code. They call existing native structured-matrix implementations;
+no third-party numerical implementation, coefficient or dependency is imported.
+Existing numerical references and required notices remain authoritative.
+SciPy supplies independent test expectations without translation of its source.
+The bridge delegates output geometry to the existing native function. Native
+purpose and shape documentation preserves executable statements, imports,
+signatures and declarations in the reviewed modules, apart from the separately
+recorded integer Fiedler overflow correction. See
+`docs/structured_matrices_c_api.md` for coverage and remaining limitations.
+The generator's module-scope default-integer-kind alias and compiled name-hiding
+regression are original MIT implementation and tests.
+
 ## Checked integer Fiedler distances
 
 The private integer-distance guard and its boundary tests are original MIT code.

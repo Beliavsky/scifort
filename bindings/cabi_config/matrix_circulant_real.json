@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_circulant.f90",
+  "module": "scifort_linalg_circulant",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_circulant_real",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_CIRCULANT_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "candidate n extent",
+    "has_tol": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "circulant": {
+      "symbol": "scifort_matrix_circulant_real_circulant_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "a": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct a circulant matrix from its first column.",
+      "shape_contract": true,
+      "argument_docs": {
+        "c": "first column, length n (can be empty)",
+        "a": "circulant output",
+        "status": "linalg_status_* result"
+      }
+    },
+    "solve_circulant": {
+      "symbol": "scifort_matrix_circulant_real_solve_circulant_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve circulant linear systems using the native Fourier-domain solver.",
+      "shape_contract": true,
+      "argument_docs": {
+        "c": "first column",
+        "b": "right-hand side",
+        "x": "real solution, zero on failure",
+        "status": "linalg_status_* result",
+        "singular": "'raise' (default) or 'lstsq'",
+        "tol": "cutoff >= 0; default n*eps*max(abs(fft(c)))",
+        "check_finite": "reject nonfinite operands, default true"
+      },
+      "character_inputs": {
+        "singular": {
+          "raise": 0,
+          "lstsq": 1
+        }
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_circulant_real_generated.f90",
+    "header": "include/scifort_generated_matrix_circulant_real.h",
+    "coverage": "bindings/cabi_config/matrix_circulant_real_coverage.json",
+    "shape_documentation": "docs/matrix_circulant_real_shapes.md"
+  },
+  "generic_specifics": {
+    "circulant": "circulant_real",
+    "solve_circulant": "solve_circulant_real_vector"
+  }
+}

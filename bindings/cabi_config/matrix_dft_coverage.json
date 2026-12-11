@@ -1,0 +1,66 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "n",
+        "a",
+        "status",
+        "scale"
+      ],
+      "character_inputs": {
+        "scale": {
+          "n": 2,
+          "none": 0,
+          "sqrtn": 1
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64"
+      },
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "dimension_order": [
+        "order"
+      ],
+      "dimensions": {
+        "order": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "scale"
+      ],
+      "procedure": "dft",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "order": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "order": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "order",
+          "order"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_dft_dft_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_dft.f90",
+  "source_sha256": "411827e1fbcbaeb4868bdef9efcf737cfa0db83ad99c5e1541c672621eaea0fb"
+}

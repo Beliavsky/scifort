@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_hadamard.f90",
+  "module": "scifort_linalg_hadamard",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_hadamard_i32",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_HADAMARD_I32_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "order": "candidate order extent"
+  },
+  "subroutines": {
+    "hadamard": {
+      "symbol": "scifort_matrix_hadamard_i32_hadamard_i32",
+      "dimensions": [
+        {
+          "name": "order",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "order",
+          "order"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct a Sylvester Hadamard matrix of power-of-two order.",
+      "shape_contract": true,
+      "argument_docs": {
+        "n": "order, positive power of two",
+        "h": "output",
+        "status": "success or invalid_shape"
+      },
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "integer_kinds": {
+        "h": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_hadamard_i32_generated.f90",
+    "header": "include/scifort_generated_matrix_hadamard_i32.h",
+    "coverage": "bindings/cabi_config/matrix_hadamard_i32_coverage.json",
+    "shape_documentation": "docs/matrix_hadamard_i32_shapes.md"
+  },
+  "generic_specifics": {
+    "hadamard": "hadamard_i32"
+  }
+}

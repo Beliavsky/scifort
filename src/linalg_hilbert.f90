@@ -23,8 +23,12 @@ module scifort_linalg_hilbert
 contains
 
     pure subroutine hilbert(n, h, status)
+        !! Construct a Hilbert matrix with entries 1/(i+j-1).
+        !! @dimension order = size(h,1)
+        !! @require order >= 0
+        !! order=n>=0; the output is square, including empty order zero.
         integer, intent(in) :: n !! order, nonnegative
-        real(dp), intent(out) :: h(:,:) !! Hilbert matrix, shape (n,n)
+        real(dp), intent(out) :: h(:,:) !! shape (order,order); Hilbert matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, j
 
@@ -44,8 +48,12 @@ contains
     ! (-1)^(i+j) (i+j-1) C(n+i-1,n-j) C(n+j-1,n-i) C(i+j-2,i-1)^2.
     ! All factors are positive except the checkerboard sign.
     pure subroutine invhilbert_real(n, h, status)
+        !! Construct the inverse of a Hilbert matrix.
+        !! @dimension order = size(h,1)
+        !! @require order >= 0
+        !! order=n>=0; the output is square, including empty order zero.
         integer, intent(in) :: n !! order, nonnegative
-        real(dp), intent(out) :: h(:,:) !! floating inverse Hilbert matrix, shape (n,n)
+        real(dp), intent(out) :: h(:,:) !! shape (order,order); floating inverse Hilbert matrix
         integer, intent(out) :: status !! success, invalid_shape, or no_convergence on overflow
         integer :: i, j, t
         real(dp) :: factors(4), value
@@ -110,8 +118,12 @@ contains
     end subroutine choose_real
 
     pure subroutine invhilbert_int64(n, h, status)
+        !! Construct the inverse of a Hilbert matrix.
+        !! @dimension order = size(h,1)
+        !! @require order >= 0
+        !! order=n>=0; int64 overflow is reported by native status.
         integer, intent(in) :: n !! order, 0 <= n <= 14
-        integer(int64), intent(out) :: h(:,:) !! exact inverse, shape (n,n)
+        integer(int64), intent(out) :: h(:,:) !! shape (order,order); exact inverse
         integer, intent(out) :: status !! success or invalid_shape (including n>14)
         integer :: i, j
         integer(int64) :: value, c
@@ -150,8 +162,9 @@ contains
     end function choose_int64
 
     subroutine invhilbert_exact_decimal(n, h, status)
+        !! n>=0; output is an allocated square array of exact decimal strings.
         integer, intent(in) :: n !! order, nonnegative; exact results for n>14
-        character(*), intent(out) :: h(:,:) !! decimal representations of exact integers, shape (n,n)
+        character(*), intent(out) :: h(:,:) !! shape (n,n); decimal representations of exact integers
         integer, intent(out) :: status !! success or invalid_shape (including too-short strings)
         integer :: i, j, p, m, used, exponent, t, k, capacity
         integer(int64), allocatable :: digits(:)
@@ -251,7 +264,8 @@ contains
     end function v_number
 
     pure subroutine multiply_small(digits,used,multiplier,ok)
-        integer(int64), intent(inout) :: digits(:) !! little-endian base-10**9 limbs
+        !! capacity=size(digits)>=0; 0<=used<=capacity; spare limbs permit growth.
+        integer(int64), intent(inout) :: digits(:) !! shape (capacity); little-endian base-10**9 limbs
         integer, intent(inout) :: used !! count of occupied limbs
         integer(int64), intent(in) :: multiplier !! positive integer factor <= 2*n
         logical, intent(out) :: ok !! false on inadequate limb capacity
@@ -277,7 +291,8 @@ contains
     end subroutine multiply_small
 
     function decimal_string(digits,used) result(value)
-        integer(int64), intent(in) :: digits(:) !! little-endian base-10**9 limbs
+        !! capacity=size(digits)>=1; 1<=used<=capacity; only the first used limbs are read.
+        integer(int64), intent(in) :: digits(:) !! shape (capacity); little-endian base-10**9 limbs
         integer, intent(in) :: used !! count of occupied limbs
         character(:), allocatable :: value !! exact unsigned decimal number
         character(32) :: buffer

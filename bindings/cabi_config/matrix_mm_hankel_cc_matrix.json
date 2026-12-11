@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_matmul_hankel.f90",
+  "module": "scifort_linalg_matmul_hankel",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_mm_hankel_cc_matrix",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_MM_HANKEL_CC_MATRIX_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "candidate n extent",
+    "m": "candidate m extent",
+    "nrhs": "candidate nrhs extent",
+    "has_row": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "matmul_hankel": {
+      "symbol": "scifort_matrix_mm_hankel_cc_matrix_matmul_hankel_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "nrhs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "x": [
+          "m",
+          "nrhs"
+        ],
+        "y": [
+          "n",
+          "nrhs"
+        ],
+        "r": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Apply a Hankel operator by FFT without constructing its dense matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "c": "Hankel first column",
+        "x": "input matrix",
+        "y": "output matrix",
+        "status": "linalg_status_* outcome",
+        "r": "Hankel last row; r(1) ignored",
+        "check_finite": "check inputs, default true"
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "r": "has_row"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_mm_hankel_cc_matrix_generated.f90",
+    "header": "include/scifort_generated_matrix_mm_hankel_cc_matrix.h",
+    "coverage": "bindings/cabi_config/matrix_mm_hankel_cc_matrix_coverage.json",
+    "shape_documentation": "docs/matrix_mm_hankel_cc_matrix_shapes.md"
+  },
+  "generic_specifics": {
+    "matmul_hankel": "matmul_hankel_complex_complex_matrix"
+  }
+}

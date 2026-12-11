@@ -714,7 +714,8 @@ def emit(entry, index, config):
     lines += complex_scalars.declarations(entry)
     lines += ["        ! Direct array association requires matching native and C kinds.",
               "        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)",
-              "        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)", "",
+              "        integer, parameter :: cg_int_kind_check=1/merge(1,0,"+
+              ("cg_default_integer_kind" if 'kind' in args else "kind(0)")+" == c_int)", "",
               "        ! Reject invalid extents before calling the native procedure."]
     for number, (arg, alias) in enumerate(entry.get('integer_import_aliases', {}).items()):
         bits = metadata[arg]['integer_bits']

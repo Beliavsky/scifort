@@ -1,3 +1,16 @@
+## 2026-12-11 - Generated structured matrix interfaces
+
+- Generate 86 numeric methods from 75 reviewed manifests for structured matrix
+  constructors, circulant solves and FFT-based products.
+- Add typed Python selection, native batch layouts, optional row/axis handling
+  and a thin native convolution-geometry bridge.
+- Document constrained public/private arrays in fourteen native modules.
+- Add raw typed, native/C, strict C/C++ and Python convenience integration tests.
+- Keep arbitrary-precision decimal-string results deferred pending a C buffer
+  protocol; fixed-width integer methods retain checked overflow behavior.
+- Fix generator kind checks for native arguments named `kind`, with a compiled
+  character-enum regression test in both optimization profiles.
+
 ## 2026-12-11 - Checked integer Fiedler distances
 
 - Reject nonrepresentable integer distances with native status 4 and zero output

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/structured_matrix_bridge.f90",
+  "module": "scifort_structured_matrix_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_convolution_geometry",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_CONVOLUTION_GEOMETRY_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {},
+  "subroutines": {
+    "convolution_rows": {
+      "symbol": "scifort_matrix_convolution_geometry_convolution_rows_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Read the native row count for full, same or valid convolution.",
+      "shape_contract": true,
+      "argument_docs": {
+        "m": "positive kernel length",
+        "n": "positive multiplier length",
+        "mode": "full, same or valid convolution",
+        "rows": "native output row count; zero on error",
+        "status": "native geometry status"
+      },
+      "scalar_only": true,
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_convolution_geometry_generated.f90",
+    "header": "include/scifort_generated_matrix_convolution_geometry.h",
+    "coverage": "bindings/cabi_config/matrix_convolution_geometry_coverage.json",
+    "shape_documentation": "docs/matrix_convolution_geometry_shapes.md"
+  }
+}

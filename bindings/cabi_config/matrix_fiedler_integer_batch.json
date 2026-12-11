@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_fiedler.f90",
+  "module": "scifort_linalg_fiedler",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_fiedler_integer_batch",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_FIEDLER_INTEGER_BATCH_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "batch": "candidate batch extent",
+    "n": "candidate n extent"
+  },
+  "subroutines": {
+    "fiedler": {
+      "symbol": "scifort_matrix_fiedler_integer_batch_fiedler_i32",
+      "dimensions": [
+        {
+          "name": "batch",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "batch",
+          "n"
+        ],
+        "f": [
+          "batch",
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct matrices of pairwise absolute differences.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "integer batched vectors",
+        "f": "integer distance matrices",
+        "status": "success (0), invalid shape (1), or integer distance overflow (4)"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_fiedler_integer_batch_generated.f90",
+    "header": "include/scifort_generated_matrix_fiedler_integer_batch.h",
+    "coverage": "bindings/cabi_config/matrix_fiedler_integer_batch_coverage.json",
+    "shape_documentation": "docs/matrix_fiedler_integer_batch_shapes.md"
+  },
+  "generic_specifics": {
+    "fiedler": "fiedler_integer_batch"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_fiedler.f90",
+  "module": "scifort_linalg_fiedler",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_fiedler_real",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_FIEDLER_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "candidate n extent"
+  },
+  "subroutines": {
+    "fiedler": {
+      "symbol": "scifort_matrix_fiedler_real_fiedler_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n"
+        ],
+        "f": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct matrices of pairwise absolute differences.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "input numbers, length n >= 0",
+        "f": "distance matrix",
+        "status": "success (0) or invalid_shape (1)"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_fiedler_real_generated.f90",
+    "header": "include/scifort_generated_matrix_fiedler_real.h",
+    "coverage": "bindings/cabi_config/matrix_fiedler_real_coverage.json",
+    "shape_documentation": "docs/matrix_fiedler_real_shapes.md"
+  },
+  "generic_specifics": {
+    "fiedler": "fiedler_real"
+  }
+}

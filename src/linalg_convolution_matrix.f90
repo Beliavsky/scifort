@@ -66,8 +66,17 @@ contains
     end function convolution_matrix_rows
 
     pure subroutine convolution_matrix_real(a, matrix, status, mode)
-        real(dp), intent(in) :: a(:) !! coefficients, length m >= 1
-        real(dp), intent(out) :: matrix(:,:) !! matrix, shape (k,n); k from convolution_matrix_rows
+        !! Construct matrices for full, same or valid discrete convolution.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension rows = size(matrix,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(matrix,2)
+        !! @require cols >= 0
+        !! m>=1 and cols>=1; rows=convolution_matrix_rows(m,cols,mode).
+        !! Matching leading batches may be empty.
+        real(dp), intent(in) :: a(:) !! shape (m); coefficients, length m >= 1
+        real(dp), intent(out) :: matrix(:,:) !! shape (rows,cols); matrix; k from convolution_matrix_rows
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', or 'valid'
         integer :: k, shift, i, j, coefficient
@@ -89,8 +98,19 @@ contains
     end subroutine convolution_matrix_real
 
     pure subroutine convolution_matrix_real_batch(a, matrix, status, mode)
-        real(dp), intent(in) :: a(:,:) !! batched coefficients, shape (batch,m)
-        real(dp), intent(out) :: matrix(:,:,:) !! output, shape (batch,k,n)
+        !! Construct matrices for full, same or valid discrete convolution.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension rows = size(matrix,2)
+        !! @require rows >= 0
+        !! @dimension cols = size(matrix,3)
+        !! @require cols >= 0
+        !! m>=1 and cols>=1; rows=convolution_matrix_rows(m,cols,mode).
+        !! Matching leading batches may be empty.
+        real(dp), intent(in) :: a(:,:) !! shape (batch,m); batched coefficients
+        real(dp), intent(out) :: matrix(:,:,:) !! shape (batch,rows,cols); output
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         integer :: k, shift, batch, s
@@ -113,8 +133,17 @@ contains
     end subroutine convolution_matrix_real_batch
 
     pure subroutine convolution_matrix_complex(a, matrix, status, mode)
-        complex(dp), intent(in) :: a(:) !! coefficients, length m >= 1
-        complex(dp), intent(out) :: matrix(:,:) !! matrix, shape (k,n); k from convolution_matrix_rows
+        !! Construct matrices for full, same or valid discrete convolution.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension rows = size(matrix,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(matrix,2)
+        !! @require cols >= 0
+        !! m>=1 and cols>=1; rows=convolution_matrix_rows(m,cols,mode).
+        !! Matching leading batches may be empty.
+        complex(dp), intent(in) :: a(:) !! shape (m); coefficients, length m >= 1
+        complex(dp), intent(out) :: matrix(:,:) !! shape (rows,cols); matrix; k from convolution_matrix_rows
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', or 'valid'
         integer :: k, shift, i, j, coefficient
@@ -136,8 +165,19 @@ contains
     end subroutine convolution_matrix_complex
 
     pure subroutine convolution_matrix_complex_batch(a, matrix, status, mode)
-        complex(dp), intent(in) :: a(:,:) !! batched coefficients, shape (batch,m)
-        complex(dp), intent(out) :: matrix(:,:,:) !! output, shape (batch,k,n)
+        !! Construct matrices for full, same or valid discrete convolution.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension rows = size(matrix,2)
+        !! @require rows >= 0
+        !! @dimension cols = size(matrix,3)
+        !! @require cols >= 0
+        !! m>=1 and cols>=1; rows=convolution_matrix_rows(m,cols,mode).
+        !! Matching leading batches may be empty.
+        complex(dp), intent(in) :: a(:,:) !! shape (batch,m); batched coefficients
+        complex(dp), intent(out) :: matrix(:,:,:) !! shape (batch,rows,cols); output
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         integer :: k, shift, batch, s
@@ -160,8 +200,17 @@ contains
     end subroutine convolution_matrix_complex_batch
 
     pure subroutine convolution_matrix_integer(a, matrix, status, mode)
-        integer, intent(in) :: a(:) !! coefficients, length m >= 1
-        integer, intent(out) :: matrix(:,:) !! matrix, shape (k,n); k from convolution_matrix_rows
+        !! Construct matrices for full, same or valid discrete convolution.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension rows = size(matrix,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(matrix,2)
+        !! @require cols >= 0
+        !! m>=1 and cols>=1; rows=convolution_matrix_rows(m,cols,mode).
+        !! Matching leading batches may be empty.
+        integer, intent(in) :: a(:) !! shape (m); coefficients, length m >= 1
+        integer, intent(out) :: matrix(:,:) !! shape (rows,cols); matrix; k from convolution_matrix_rows
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', or 'valid'
         integer :: k, shift, i, j, coefficient
@@ -183,8 +232,19 @@ contains
     end subroutine convolution_matrix_integer
 
     pure subroutine convolution_matrix_integer_batch(a, matrix, status, mode)
-        integer, intent(in) :: a(:,:) !! batched coefficients, shape (batch,m)
-        integer, intent(out) :: matrix(:,:,:) !! output, shape (batch,k,n)
+        !! Construct matrices for full, same or valid discrete convolution.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension rows = size(matrix,2)
+        !! @require rows >= 0
+        !! @dimension cols = size(matrix,3)
+        !! @require cols >= 0
+        !! m>=1 and cols>=1; rows=convolution_matrix_rows(m,cols,mode).
+        !! Matching leading batches may be empty.
+        integer, intent(in) :: a(:,:) !! shape (batch,m); batched coefficients
+        integer, intent(out) :: matrix(:,:,:) !! shape (batch,rows,cols); output
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         integer :: k, shift, batch, s

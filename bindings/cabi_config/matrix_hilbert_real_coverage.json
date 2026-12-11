@@ -1,0 +1,103 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "n",
+        "h",
+        "status"
+      ],
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "dimension_order": [
+        "order"
+      ],
+      "dimensions": {
+        "order": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "hilbert",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "order": {
+            "argument": "h",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "order": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h": [
+          "order",
+          "order"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_hilbert_real_hilbert_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "h",
+        "status"
+      ],
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "dimension_order": [
+        "order"
+      ],
+      "dimensions": {
+        "order": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "invhilbert_real",
+      "optional_promoted_to_required": [],
+      "procedure": "invhilbert",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "order": {
+            "argument": "h",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "order": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h": [
+          "order",
+          "order"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_hilbert_real_invhilbert_f64"
+      ]
+    },
+    {
+      "procedure": "invhilbert_exact_decimal",
+      "reason": "Exact decimal character storage needs a separately reviewed C string protocol.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_hilbert.f90",
+  "source_sha256": "2c490a580484c1d24d0b70436fe66e8ae2bf9419c80c83e073e0809b8b766d74"
+}

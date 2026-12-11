@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_pascal.f90",
+  "module": "scifort_linalg_pascal",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_pascal_i64",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_PASCAL_I64_H",
+  "functions": {},
+  "excluded": {
+    "invpascal_exact_decimal": "Exact decimal character storage needs a separately reviewed C string protocol.",
+    "pascal_exact_decimal": "Exact decimal character storage needs a separately reviewed C string protocol."
+  },
+  "argument_docs": {
+    "order": "candidate order extent"
+  },
+  "subroutines": {
+    "pascal": {
+      "symbol": "scifort_matrix_pascal_i64_pascal_i64",
+      "dimensions": [
+        {
+          "name": "order",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "p": [
+          "order",
+          "order"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct a symmetric, lower-triangular or upper-triangular Pascal matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "n": "order, nonnegative",
+        "p": "exact Pascal entries when representable",
+        "status": "0 success; 1 invalid shape/kind; 4 integer overflow",
+        "kind": "'symmetric' (default), 'lower', or 'upper'"
+      },
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "character_inputs": {
+        "kind": {
+          "symmetric": 0,
+          "lower": 1,
+          "upper": 2
+        }
+      },
+      "integer_kinds": {
+        "p": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    },
+    "invpascal": {
+      "symbol": "scifort_matrix_pascal_i64_invpascal_i64",
+      "dimensions": [
+        {
+          "name": "order",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "p": [
+          "order",
+          "order"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct the inverse of the selected Pascal matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "n": "order, nonnegative",
+        "p": "exact inverse Pascal matrix",
+        "status": "0 success; 1 invalid shape/kind; 4 integer overflow",
+        "kind": "'symmetric' (default), 'lower', or 'upper'"
+      },
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "character_inputs": {
+        "kind": {
+          "symmetric": 0,
+          "lower": 1,
+          "upper": 2
+        }
+      },
+      "integer_kinds": {
+        "p": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_pascal_i64_generated.f90",
+    "header": "include/scifort_generated_matrix_pascal_i64.h",
+    "coverage": "bindings/cabi_config/matrix_pascal_i64_coverage.json",
+    "shape_documentation": "docs/matrix_pascal_i64_shapes.md"
+  },
+  "generic_specifics": {
+    "pascal": "pascal_int64",
+    "invpascal": "invpascal_int64"
+  }
+}

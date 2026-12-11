@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_companion.f90",
+  "module": "scifort_linalg_companion",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_companion_real_batch",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_COMPANION_REAL_BATCH_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "batch": "candidate batch extent",
+    "coefficients": "candidate coefficients extent",
+    "degree": "candidate degree extent"
+  },
+  "subroutines": {
+    "companion": {
+      "symbol": "scifort_matrix_companion_real_batch_companion_f64",
+      "dimensions": [
+        {
+          "name": "batch",
+          "minimum": 0
+        },
+        {
+          "name": "coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "degree",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "batch",
+          "coefficients"
+        ],
+        "c": [
+          "batch",
+          "degree",
+          "degree"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct companion matrices from polynomial coefficients.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "polynomial batch, shape (batch,number of coefficients)",
+        "c": "companion matrices",
+        "status": "success (0) or invalid_shape (1)"
+      }
+    },
+    "fiedler_companion": {
+      "symbol": "scifort_matrix_companion_real_batch_fiedler_companion_f64",
+      "dimensions": [
+        {
+          "name": "batch",
+          "minimum": 0
+        },
+        {
+          "name": "coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "degree",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "batch",
+          "coefficients"
+        ],
+        "c": [
+          "batch",
+          "degree",
+          "degree"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct Fiedler companion matrices from polynomial coefficients.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "polynomial batch",
+        "c": "Fiedler companions",
+        "status": "success (0) or invalid_shape (1)"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_companion_real_batch_generated.f90",
+    "header": "include/scifort_generated_matrix_companion_real_batch.h",
+    "coverage": "bindings/cabi_config/matrix_companion_real_batch_coverage.json",
+    "shape_documentation": "docs/matrix_companion_real_batch_shapes.md"
+  },
+  "generic_specifics": {
+    "companion": "companion_real_batch",
+    "fiedler_companion": "fiedler_companion_real_batch"
+  }
+}

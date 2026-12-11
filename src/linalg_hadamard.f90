@@ -36,8 +36,12 @@ contains
     end function entry_sign
 
     pure subroutine hadamard_i32(n, h, status)
+        !! Construct a Sylvester Hadamard matrix of power-of-two order.
+        !! @dimension order = size(h,1)
+        !! @require order >= 0
+        !! order=n is a positive power of two.
         integer, intent(in) :: n !! order, positive power of two
-        integer(int32), intent(out) :: h(:,:) !! output, shape (n,n)
+        integer(int32), intent(out) :: h(:,:) !! shape (order,order); output
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, j
 
@@ -54,8 +58,12 @@ contains
     end subroutine hadamard_i32
 
     pure subroutine hadamard_i64(n, h, status)
+        !! Construct a Sylvester Hadamard matrix of power-of-two order.
+        !! @dimension order = size(h,1)
+        !! @require order >= 0
+        !! order=n is a positive power of two.
         integer, intent(in) :: n !! order, positive power of two
-        integer(int64), intent(out) :: h(:,:) !! output, shape (n,n)
+        integer(int64), intent(out) :: h(:,:) !! shape (order,order); output
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, j
 
@@ -72,8 +80,12 @@ contains
     end subroutine hadamard_i64
 
     pure subroutine hadamard_real(n, h, status)
+        !! Construct a Sylvester Hadamard matrix of power-of-two order.
+        !! @dimension order = size(h,1)
+        !! @require order >= 0
+        !! order=n is a positive power of two.
         integer, intent(in) :: n !! order, positive power of two
-        real(dp), intent(out) :: h(:,:) !! output, shape (n,n)
+        real(dp), intent(out) :: h(:,:) !! shape (order,order); output
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, j
 
@@ -90,8 +102,12 @@ contains
     end subroutine hadamard_real
 
     pure subroutine hadamard_complex(n, h, status)
+        !! Construct a Sylvester Hadamard matrix of power-of-two order.
+        !! @dimension order = size(h,1)
+        !! @require order >= 0
+        !! order=n is a positive power of two.
         integer, intent(in) :: n !! order, positive power of two
-        complex(dp), intent(out) :: h(:,:) !! output, shape (n,n)
+        complex(dp), intent(out) :: h(:,:) !! shape (order,order); output
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, j
 

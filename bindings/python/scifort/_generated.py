@@ -134281,6 +134281,1546 @@ class Matrix_analysis_real(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('expm_cond', {'a': a, 'tol': tol, 'max_iterations': max_iterations}, out)
 
+class Matrix_circulant_complex(ArrayGroup):
+    _specs = {'circulant': {'arguments': ['c', 'a', 'status'],
+                   'definitions': {'n': {'argument': 'c', 'axis': 1}},
+                   'dimensions': ['n'],
+                   'inputs': ['c'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'c': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'n': 0},
+                   'outputs': ['a'],
+                   'shapes': {'a': ['n', 'n'], 'c': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_circulant_complex_circulant_f64'},
+     'solve_circulant': {'arguments': ['c',
+                                       'b',
+                                       'x',
+                                       'status',
+                                       'singular',
+                                       'has_tol',
+                                       'tol',
+                                       'check_finite'],
+                         'character_inputs': {'singular': {'lstsq': 1, 'raise': 0}},
+                         'definitions': {'n': {'argument': 'c', 'axis': 1}},
+                         'dimensions': ['n'],
+                         'inputs': ['c', 'b', 'singular', 'tol', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_tol': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'singular': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'optional': True,
+                                                   'rank': 0},
+                                      'tol': {'category': 'real',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                      'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'n': 0},
+                         'optional_scalars': {'tol': 'has_tol'},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['n'], 'c': ['n'], 'x': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_circulant_complex_solve_circulant_f64'}}
+
+    def circulant(self, c, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('circulant', {'c': c}, out)
+
+    def solve_circulant(self, c, b, singular='raise', tol=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_circulant', {'c': c, 'b': b, 'singular': singular, 'tol': tol, 'check_finite': check_finite}, out)
+
+class Matrix_circulant_complex_matrix(ArrayGroup):
+    _specs = {'solve_circulant': {'arguments': ['c',
+                                       'b',
+                                       'x',
+                                       'status',
+                                       'singular',
+                                       'has_tol',
+                                       'tol',
+                                       'check_finite',
+                                       'has_baxis',
+                                       'baxis',
+                                       'has_outaxis',
+                                       'outaxis'],
+                         'character_inputs': {'singular': {'lstsq': 1, 'raise': 0}},
+                         'definitions': {'b0': {'argument': 'b', 'axis': 1},
+                                         'b1': {'argument': 'b', 'axis': 2},
+                                         'n': {'argument': 'c', 'axis': 1},
+                                         'x0': {'argument': 'x', 'axis': 1},
+                                         'x1': {'argument': 'x', 'axis': 2}},
+                         'dimensions': ['n', 'b0', 'b1', 'x0', 'x1'],
+                         'inputs': ['c',
+                                    'b',
+                                    'singular',
+                                    'tol',
+                                    'check_finite',
+                                    'baxis',
+                                    'outaxis'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                      'baxis': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                      'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_baxis': {'category': 'integer',
+                                                    'intent': 'in',
+                                                    'rank': 0},
+                                      'has_outaxis': {'category': 'integer',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                      'has_tol': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'outaxis': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0},
+                                      'singular': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'optional': True,
+                                                   'rank': 0},
+                                      'tol': {'category': 'real',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                      'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'b0': 0, 'b1': 0, 'n': 0, 'x0': 0, 'x1': 0},
+                         'optional_scalars': {'baxis': 'has_baxis',
+                                              'outaxis': 'has_outaxis',
+                                              'tol': 'has_tol'},
+                         'output_dimensions': {'x0': 0, 'x1': 0},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['b0', 'b1'], 'c': ['n'], 'x': ['x0', 'x1']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_circulant_complex_matrix_solve_circulant_f64'}}
+
+    def solve_circulant(self, c, b, singular='raise', tol=None, check_finite=True, baxis=None, outaxis=None, *, x0=0, x1=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_circulant', {'c': c, 'b': b, 'singular': singular, 'tol': tol, 'check_finite': check_finite, 'baxis': baxis, 'outaxis': outaxis, 'x0': x0, 'x1': x1}, out)
+
+class Matrix_circulant_cr(ArrayGroup):
+    _specs = {'solve_circulant': {'arguments': ['c',
+                                       'b',
+                                       'x',
+                                       'status',
+                                       'singular',
+                                       'has_tol',
+                                       'tol',
+                                       'check_finite'],
+                         'character_inputs': {'singular': {'lstsq': 1, 'raise': 0}},
+                         'definitions': {'n': {'argument': 'c', 'axis': 1}},
+                         'dimensions': ['n'],
+                         'inputs': ['c', 'b', 'singular', 'tol', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_tol': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'singular': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'optional': True,
+                                                   'rank': 0},
+                                      'tol': {'category': 'real',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                      'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'n': 0},
+                         'optional_scalars': {'tol': 'has_tol'},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['n'], 'c': ['n'], 'x': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_circulant_cr_solve_circulant_f64'}}
+
+    def solve_circulant(self, c, b, singular='raise', tol=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_circulant', {'c': c, 'b': b, 'singular': singular, 'tol': tol, 'check_finite': check_finite}, out)
+
+class Matrix_circulant_cr_matrix(ArrayGroup):
+    _specs = {'solve_circulant': {'arguments': ['c',
+                                       'b',
+                                       'x',
+                                       'status',
+                                       'singular',
+                                       'has_tol',
+                                       'tol',
+                                       'check_finite',
+                                       'has_baxis',
+                                       'baxis',
+                                       'has_outaxis',
+                                       'outaxis'],
+                         'character_inputs': {'singular': {'lstsq': 1, 'raise': 0}},
+                         'definitions': {'b0': {'argument': 'b', 'axis': 1},
+                                         'b1': {'argument': 'b', 'axis': 2},
+                                         'n': {'argument': 'c', 'axis': 1},
+                                         'x0': {'argument': 'x', 'axis': 1},
+                                         'x1': {'argument': 'x', 'axis': 2}},
+                         'dimensions': ['n', 'b0', 'b1', 'x0', 'x1'],
+                         'inputs': ['c',
+                                    'b',
+                                    'singular',
+                                    'tol',
+                                    'check_finite',
+                                    'baxis',
+                                    'outaxis'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                      'baxis': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                      'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_baxis': {'category': 'integer',
+                                                    'intent': 'in',
+                                                    'rank': 0},
+                                      'has_outaxis': {'category': 'integer',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                      'has_tol': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'outaxis': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0},
+                                      'singular': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'optional': True,
+                                                   'rank': 0},
+                                      'tol': {'category': 'real',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                      'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'b0': 0, 'b1': 0, 'n': 0, 'x0': 0, 'x1': 0},
+                         'optional_scalars': {'baxis': 'has_baxis',
+                                              'outaxis': 'has_outaxis',
+                                              'tol': 'has_tol'},
+                         'output_dimensions': {'x0': 0, 'x1': 0},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['b0', 'b1'], 'c': ['n'], 'x': ['x0', 'x1']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_circulant_cr_matrix_solve_circulant_f64'}}
+
+    def solve_circulant(self, c, b, singular='raise', tol=None, check_finite=True, baxis=None, outaxis=None, *, x0=0, x1=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_circulant', {'c': c, 'b': b, 'singular': singular, 'tol': tol, 'check_finite': check_finite, 'baxis': baxis, 'outaxis': outaxis, 'x0': x0, 'x1': x1}, out)
+
+class Matrix_circulant_rc(ArrayGroup):
+    _specs = {'solve_circulant': {'arguments': ['c',
+                                       'b',
+                                       'x',
+                                       'status',
+                                       'singular',
+                                       'has_tol',
+                                       'tol',
+                                       'check_finite'],
+                         'character_inputs': {'singular': {'lstsq': 1, 'raise': 0}},
+                         'definitions': {'n': {'argument': 'c', 'axis': 1}},
+                         'dimensions': ['n'],
+                         'inputs': ['c', 'b', 'singular', 'tol', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_tol': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'singular': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'optional': True,
+                                                   'rank': 0},
+                                      'tol': {'category': 'real',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                      'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'n': 0},
+                         'optional_scalars': {'tol': 'has_tol'},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['n'], 'c': ['n'], 'x': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_circulant_rc_solve_circulant_f64'}}
+
+    def solve_circulant(self, c, b, singular='raise', tol=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_circulant', {'c': c, 'b': b, 'singular': singular, 'tol': tol, 'check_finite': check_finite}, out)
+
+class Matrix_circulant_rc_matrix(ArrayGroup):
+    _specs = {'solve_circulant': {'arguments': ['c',
+                                       'b',
+                                       'x',
+                                       'status',
+                                       'singular',
+                                       'has_tol',
+                                       'tol',
+                                       'check_finite',
+                                       'has_baxis',
+                                       'baxis',
+                                       'has_outaxis',
+                                       'outaxis'],
+                         'character_inputs': {'singular': {'lstsq': 1, 'raise': 0}},
+                         'definitions': {'b0': {'argument': 'b', 'axis': 1},
+                                         'b1': {'argument': 'b', 'axis': 2},
+                                         'n': {'argument': 'c', 'axis': 1},
+                                         'x0': {'argument': 'x', 'axis': 1},
+                                         'x1': {'argument': 'x', 'axis': 2}},
+                         'dimensions': ['n', 'b0', 'b1', 'x0', 'x1'],
+                         'inputs': ['c',
+                                    'b',
+                                    'singular',
+                                    'tol',
+                                    'check_finite',
+                                    'baxis',
+                                    'outaxis'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                      'baxis': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                      'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_baxis': {'category': 'integer',
+                                                    'intent': 'in',
+                                                    'rank': 0},
+                                      'has_outaxis': {'category': 'integer',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                      'has_tol': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'outaxis': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0},
+                                      'singular': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'optional': True,
+                                                   'rank': 0},
+                                      'tol': {'category': 'real',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                      'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'b0': 0, 'b1': 0, 'n': 0, 'x0': 0, 'x1': 0},
+                         'optional_scalars': {'baxis': 'has_baxis',
+                                              'outaxis': 'has_outaxis',
+                                              'tol': 'has_tol'},
+                         'output_dimensions': {'x0': 0, 'x1': 0},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['b0', 'b1'], 'c': ['n'], 'x': ['x0', 'x1']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_circulant_rc_matrix_solve_circulant_f64'}}
+
+    def solve_circulant(self, c, b, singular='raise', tol=None, check_finite=True, baxis=None, outaxis=None, *, x0=0, x1=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_circulant', {'c': c, 'b': b, 'singular': singular, 'tol': tol, 'check_finite': check_finite, 'baxis': baxis, 'outaxis': outaxis, 'x0': x0, 'x1': x1}, out)
+
+class Matrix_circulant_real(ArrayGroup):
+    _specs = {'circulant': {'arguments': ['c', 'a', 'status'],
+                   'definitions': {'n': {'argument': 'c', 'axis': 1}},
+                   'dimensions': ['n'],
+                   'inputs': ['c'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'c': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'n': 0},
+                   'outputs': ['a'],
+                   'shapes': {'a': ['n', 'n'], 'c': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_circulant_real_circulant_f64'},
+     'solve_circulant': {'arguments': ['c',
+                                       'b',
+                                       'x',
+                                       'status',
+                                       'singular',
+                                       'has_tol',
+                                       'tol',
+                                       'check_finite'],
+                         'character_inputs': {'singular': {'lstsq': 1, 'raise': 0}},
+                         'definitions': {'n': {'argument': 'c', 'axis': 1}},
+                         'dimensions': ['n'],
+                         'inputs': ['c', 'b', 'singular', 'tol', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_tol': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'singular': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'optional': True,
+                                                   'rank': 0},
+                                      'tol': {'category': 'real',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'n': 0},
+                         'optional_scalars': {'tol': 'has_tol'},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['n'], 'c': ['n'], 'x': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_circulant_real_solve_circulant_f64'}}
+
+    def circulant(self, c, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('circulant', {'c': c}, out)
+
+    def solve_circulant(self, c, b, singular='raise', tol=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_circulant', {'c': c, 'b': b, 'singular': singular, 'tol': tol, 'check_finite': check_finite}, out)
+
+class Matrix_circulant_real_matrix(ArrayGroup):
+    _specs = {'solve_circulant': {'arguments': ['c',
+                                       'b',
+                                       'x',
+                                       'status',
+                                       'singular',
+                                       'has_tol',
+                                       'tol',
+                                       'check_finite',
+                                       'has_baxis',
+                                       'baxis',
+                                       'has_outaxis',
+                                       'outaxis'],
+                         'character_inputs': {'singular': {'lstsq': 1, 'raise': 0}},
+                         'definitions': {'b0': {'argument': 'b', 'axis': 1},
+                                         'b1': {'argument': 'b', 'axis': 2},
+                                         'n': {'argument': 'c', 'axis': 1},
+                                         'x0': {'argument': 'x', 'axis': 1},
+                                         'x1': {'argument': 'x', 'axis': 2}},
+                         'dimensions': ['n', 'b0', 'b1', 'x0', 'x1'],
+                         'inputs': ['c',
+                                    'b',
+                                    'singular',
+                                    'tol',
+                                    'check_finite',
+                                    'baxis',
+                                    'outaxis'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                      'baxis': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                      'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_baxis': {'category': 'integer',
+                                                    'intent': 'in',
+                                                    'rank': 0},
+                                      'has_outaxis': {'category': 'integer',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                      'has_tol': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'outaxis': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0},
+                                      'singular': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'optional': True,
+                                                   'rank': 0},
+                                      'tol': {'category': 'real',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'b0': 0, 'b1': 0, 'n': 0, 'x0': 0, 'x1': 0},
+                         'optional_scalars': {'baxis': 'has_baxis',
+                                              'outaxis': 'has_outaxis',
+                                              'tol': 'has_tol'},
+                         'output_dimensions': {'x0': 0, 'x1': 0},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['b0', 'b1'], 'c': ['n'], 'x': ['x0', 'x1']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_circulant_real_matrix_solve_circulant_f64'}}
+
+    def solve_circulant(self, c, b, singular='raise', tol=None, check_finite=True, baxis=None, outaxis=None, *, x0=0, x1=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_circulant', {'c': c, 'b': b, 'singular': singular, 'tol': tol, 'check_finite': check_finite, 'baxis': baxis, 'outaxis': outaxis, 'x0': x0, 'x1': x1}, out)
+
+class Matrix_companion_complex(ArrayGroup):
+    _specs = {'companion': {'arguments': ['a', 'c', 'status'],
+                   'definitions': {'coefficients': {'argument': 'a', 'axis': 1},
+                                   'degree': {'argument': 'c', 'axis': 1}},
+                   'dimensions': ['coefficients', 'degree'],
+                   'inputs': ['a'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                   'minimums': {'coefficients': 0, 'degree': 0},
+                   'output_dimensions': {'degree': 0},
+                   'outputs': ['c'],
+                   'shapes': {'a': ['coefficients'], 'c': ['degree', 'degree']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_companion_complex_companion_f64'},
+     'fiedler_companion': {'arguments': ['a', 'c', 'status'],
+                           'definitions': {'coefficients': {'argument': 'a', 'axis': 1},
+                                           'degree': {'argument': 'c', 'axis': 1}},
+                           'dimensions': ['coefficients', 'degree'],
+                           'inputs': ['a'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                        'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                           'minimums': {'coefficients': 0, 'degree': 0},
+                           'output_dimensions': {'degree': 0},
+                           'outputs': ['c'],
+                           'shapes': {'a': ['coefficients'], 'c': ['degree', 'degree']},
+                           'status': 'status',
+                           'symbol': 'scifort_matrix_companion_complex_fiedler_companion_f64'}}
+
+    def companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('companion', {'a': a, 'degree': degree}, out)
+
+    def fiedler_companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler_companion', {'a': a, 'degree': degree}, out)
+
+class Matrix_companion_complex_batch(ArrayGroup):
+    _specs = {'companion': {'arguments': ['a', 'c', 'status'],
+                   'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                   'coefficients': {'argument': 'a', 'axis': 2},
+                                   'degree': {'argument': 'c', 'axis': 2}},
+                   'dimensions': ['batch', 'coefficients', 'degree'],
+                   'inputs': ['a'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                   'minimums': {'batch': 0, 'coefficients': 0, 'degree': 0},
+                   'output_dimensions': {'degree': 0},
+                   'outputs': ['c'],
+                   'shapes': {'a': ['batch', 'coefficients'], 'c': ['batch', 'degree', 'degree']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_companion_complex_batch_companion_f64'},
+     'fiedler_companion': {'arguments': ['a', 'c', 'status'],
+                           'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                           'coefficients': {'argument': 'a', 'axis': 2},
+                                           'degree': {'argument': 'c', 'axis': 2}},
+                           'dimensions': ['batch', 'coefficients', 'degree'],
+                           'inputs': ['a'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                        'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                           'minimums': {'batch': 0, 'coefficients': 0, 'degree': 0},
+                           'output_dimensions': {'degree': 0},
+                           'outputs': ['c'],
+                           'shapes': {'a': ['batch', 'coefficients'],
+                                      'c': ['batch', 'degree', 'degree']},
+                           'status': 'status',
+                           'symbol': 'scifort_matrix_companion_complex_batch_fiedler_companion_f64'}}
+
+    def companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('companion', {'a': a, 'degree': degree}, out)
+
+    def fiedler_companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler_companion', {'a': a, 'degree': degree}, out)
+
+class Matrix_companion_integer(ArrayGroup):
+    _specs = {'companion': {'arguments': ['a', 'c', 'status'],
+                   'definitions': {'coefficients': {'argument': 'a', 'axis': 1},
+                                   'degree': {'argument': 'c', 'axis': 1}},
+                   'dimensions': ['coefficients', 'degree'],
+                   'inputs': ['a'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                   'minimums': {'coefficients': 0, 'degree': 0},
+                   'output_dimensions': {'degree': 0},
+                   'outputs': ['c'],
+                   'shapes': {'a': ['coefficients'], 'c': ['degree', 'degree']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_companion_integer_companion_f64'},
+     'fiedler_companion': {'arguments': ['a', 'c', 'status'],
+                           'definitions': {'coefficients': {'argument': 'a', 'axis': 1},
+                                           'degree': {'argument': 'c', 'axis': 1}},
+                           'dimensions': ['coefficients', 'degree'],
+                           'inputs': ['a'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                           'minimums': {'coefficients': 0, 'degree': 0},
+                           'output_dimensions': {'degree': 0},
+                           'outputs': ['c'],
+                           'shapes': {'a': ['coefficients'], 'c': ['degree', 'degree']},
+                           'status': 'status',
+                           'symbol': 'scifort_matrix_companion_integer_fiedler_companion_f64'}}
+
+    def companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('companion', {'a': a, 'degree': degree}, out)
+
+    def fiedler_companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler_companion', {'a': a, 'degree': degree}, out)
+
+class Matrix_companion_integer_batch(ArrayGroup):
+    _specs = {'companion': {'arguments': ['a', 'c', 'status'],
+                   'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                   'coefficients': {'argument': 'a', 'axis': 2},
+                                   'degree': {'argument': 'c', 'axis': 2}},
+                   'dimensions': ['batch', 'coefficients', 'degree'],
+                   'inputs': ['a'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'integer', 'intent': 'in', 'rank': 2},
+                                'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                   'minimums': {'batch': 0, 'coefficients': 0, 'degree': 0},
+                   'output_dimensions': {'degree': 0},
+                   'outputs': ['c'],
+                   'shapes': {'a': ['batch', 'coefficients'], 'c': ['batch', 'degree', 'degree']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_companion_integer_batch_companion_f64'},
+     'fiedler_companion': {'arguments': ['a', 'c', 'status'],
+                           'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                           'coefficients': {'argument': 'a', 'axis': 2},
+                                           'degree': {'argument': 'c', 'axis': 2}},
+                           'dimensions': ['batch', 'coefficients', 'degree'],
+                           'inputs': ['a'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'integer', 'intent': 'in', 'rank': 2},
+                                        'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                           'minimums': {'batch': 0, 'coefficients': 0, 'degree': 0},
+                           'output_dimensions': {'degree': 0},
+                           'outputs': ['c'],
+                           'shapes': {'a': ['batch', 'coefficients'],
+                                      'c': ['batch', 'degree', 'degree']},
+                           'status': 'status',
+                           'symbol': 'scifort_matrix_companion_integer_batch_fiedler_companion_f64'}}
+
+    def companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('companion', {'a': a, 'degree': degree}, out)
+
+    def fiedler_companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler_companion', {'a': a, 'degree': degree}, out)
+
+class Matrix_companion_real(ArrayGroup):
+    _specs = {'companion': {'arguments': ['a', 'c', 'status'],
+                   'definitions': {'coefficients': {'argument': 'a', 'axis': 1},
+                                   'degree': {'argument': 'c', 'axis': 1}},
+                   'dimensions': ['coefficients', 'degree'],
+                   'inputs': ['a'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                   'minimums': {'coefficients': 0, 'degree': 0},
+                   'output_dimensions': {'degree': 0},
+                   'outputs': ['c'],
+                   'shapes': {'a': ['coefficients'], 'c': ['degree', 'degree']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_companion_real_companion_f64'},
+     'fiedler_companion': {'arguments': ['a', 'c', 'status'],
+                           'definitions': {'coefficients': {'argument': 'a', 'axis': 1},
+                                           'degree': {'argument': 'c', 'axis': 1}},
+                           'dimensions': ['coefficients', 'degree'],
+                           'inputs': ['a'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                        'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                           'minimums': {'coefficients': 0, 'degree': 0},
+                           'output_dimensions': {'degree': 0},
+                           'outputs': ['c'],
+                           'shapes': {'a': ['coefficients'], 'c': ['degree', 'degree']},
+                           'status': 'status',
+                           'symbol': 'scifort_matrix_companion_real_fiedler_companion_f64'}}
+
+    def companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('companion', {'a': a, 'degree': degree}, out)
+
+    def fiedler_companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler_companion', {'a': a, 'degree': degree}, out)
+
+class Matrix_companion_real_batch(ArrayGroup):
+    _specs = {'companion': {'arguments': ['a', 'c', 'status'],
+                   'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                   'coefficients': {'argument': 'a', 'axis': 2},
+                                   'degree': {'argument': 'c', 'axis': 2}},
+                   'dimensions': ['batch', 'coefficients', 'degree'],
+                   'inputs': ['a'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                   'minimums': {'batch': 0, 'coefficients': 0, 'degree': 0},
+                   'output_dimensions': {'degree': 0},
+                   'outputs': ['c'],
+                   'shapes': {'a': ['batch', 'coefficients'], 'c': ['batch', 'degree', 'degree']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_companion_real_batch_companion_f64'},
+     'fiedler_companion': {'arguments': ['a', 'c', 'status'],
+                           'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                           'coefficients': {'argument': 'a', 'axis': 2},
+                                           'degree': {'argument': 'c', 'axis': 2}},
+                           'dimensions': ['batch', 'coefficients', 'degree'],
+                           'inputs': ['a'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                        'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                           'minimums': {'batch': 0, 'coefficients': 0, 'degree': 0},
+                           'output_dimensions': {'degree': 0},
+                           'outputs': ['c'],
+                           'shapes': {'a': ['batch', 'coefficients'],
+                                      'c': ['batch', 'degree', 'degree']},
+                           'status': 'status',
+                           'symbol': 'scifort_matrix_companion_real_batch_fiedler_companion_f64'}}
+
+    def companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('companion', {'a': a, 'degree': degree}, out)
+
+    def fiedler_companion(self, a, *, degree=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler_companion', {'a': a, 'degree': degree}, out)
+
+class Matrix_convolution_complex(ArrayGroup):
+    _specs = {'convolution_matrix': {'arguments': ['a', 'matrix', 'status', 'mode'],
+                            'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                            'definitions': {'cols': {'argument': 'matrix', 'axis': 2},
+                                            'm': {'argument': 'a', 'axis': 1},
+                                            'rows': {'argument': 'matrix', 'axis': 1}},
+                            'dimensions': ['m', 'rows', 'cols'],
+                            'inputs': ['a', 'mode'],
+                            'logical_inputs': {},
+                            'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                         'matrix': {'category': 'complex',
+                                                    'intent': 'out',
+                                                    'rank': 2},
+                                         'mode': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0}},
+                            'minimums': {'cols': 0, 'm': 0, 'rows': 0},
+                            'output_dimensions': {'cols': 0, 'rows': 0},
+                            'outputs': ['matrix'],
+                            'shapes': {'a': ['m'], 'matrix': ['rows', 'cols']},
+                            'status': 'status',
+                            'symbol': 'scifort_matrix_convolution_complex_convolution_matrix_f64'}}
+
+    def convolution_matrix(self, a, mode='full', *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('convolution_matrix', {'a': a, 'mode': mode, 'rows': rows, 'cols': cols}, out)
+
+class Matrix_convolution_complex_batch(ArrayGroup):
+    _specs = {'convolution_matrix': {'arguments': ['a', 'matrix', 'status', 'mode'],
+                            'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                            'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                            'cols': {'argument': 'matrix', 'axis': 3},
+                                            'm': {'argument': 'a', 'axis': 2},
+                                            'rows': {'argument': 'matrix', 'axis': 2}},
+                            'dimensions': ['batch', 'm', 'rows', 'cols'],
+                            'inputs': ['a', 'mode'],
+                            'logical_inputs': {},
+                            'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                         'matrix': {'category': 'complex',
+                                                    'intent': 'out',
+                                                    'rank': 3},
+                                         'mode': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0}},
+                            'minimums': {'batch': 0, 'cols': 0, 'm': 0, 'rows': 0},
+                            'output_dimensions': {'cols': 0, 'rows': 0},
+                            'outputs': ['matrix'],
+                            'shapes': {'a': ['batch', 'm'], 'matrix': ['batch', 'rows', 'cols']},
+                            'status': 'status',
+                            'symbol': 'scifort_matrix_convolution_complex_batch_convolution_matrix_f64'}}
+
+    def convolution_matrix(self, a, mode='full', *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('convolution_matrix', {'a': a, 'mode': mode, 'rows': rows, 'cols': cols}, out)
+
+class Matrix_convolution_geometry(ArrayGroup):
+    _specs = {'convolution_rows': {'arguments': ['m', 'n', 'mode', 'rows', 'status'],
+                          'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                          'definitions': {},
+                          'dimensions': [],
+                          'inputs': ['m', 'n', 'mode'],
+                          'logical_inputs': {},
+                          'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'mode': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': False,
+                                                'rank': 0},
+                                       'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'rows': {'category': 'integer', 'intent': 'out', 'rank': 0}},
+                          'minimums': {},
+                          'outputs': ['rows'],
+                          'shapes': {},
+                          'status': 'status',
+                          'symbol': 'scifort_matrix_convolution_geometry_convolution_rows_f64'}}
+
+    def convolution_rows(self, m, n, mode='full', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('convolution_rows', {'m': m, 'n': n, 'mode': mode}, out)
+
+class Matrix_convolution_integer(ArrayGroup):
+    _specs = {'convolution_matrix': {'arguments': ['a', 'matrix', 'status', 'mode'],
+                            'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                            'definitions': {'cols': {'argument': 'matrix', 'axis': 2},
+                                            'm': {'argument': 'a', 'axis': 1},
+                                            'rows': {'argument': 'matrix', 'axis': 1}},
+                            'dimensions': ['m', 'rows', 'cols'],
+                            'inputs': ['a', 'mode'],
+                            'logical_inputs': {},
+                            'metadata': {'a': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'matrix': {'category': 'integer',
+                                                    'intent': 'out',
+                                                    'rank': 2},
+                                         'mode': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0}},
+                            'minimums': {'cols': 0, 'm': 0, 'rows': 0},
+                            'output_dimensions': {'cols': 0, 'rows': 0},
+                            'outputs': ['matrix'],
+                            'shapes': {'a': ['m'], 'matrix': ['rows', 'cols']},
+                            'status': 'status',
+                            'symbol': 'scifort_matrix_convolution_integer_convolution_matrix_i32'}}
+
+    def convolution_matrix(self, a, mode='full', *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('convolution_matrix', {'a': a, 'mode': mode, 'rows': rows, 'cols': cols}, out)
+
+class Matrix_convolution_integer_batch(ArrayGroup):
+    _specs = {'convolution_matrix': {'arguments': ['a', 'matrix', 'status', 'mode'],
+                            'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                            'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                            'cols': {'argument': 'matrix', 'axis': 3},
+                                            'm': {'argument': 'a', 'axis': 2},
+                                            'rows': {'argument': 'matrix', 'axis': 2}},
+                            'dimensions': ['batch', 'm', 'rows', 'cols'],
+                            'inputs': ['a', 'mode'],
+                            'logical_inputs': {},
+                            'metadata': {'a': {'category': 'integer', 'intent': 'in', 'rank': 2},
+                                         'matrix': {'category': 'integer',
+                                                    'intent': 'out',
+                                                    'rank': 3},
+                                         'mode': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0}},
+                            'minimums': {'batch': 0, 'cols': 0, 'm': 0, 'rows': 0},
+                            'output_dimensions': {'cols': 0, 'rows': 0},
+                            'outputs': ['matrix'],
+                            'shapes': {'a': ['batch', 'm'], 'matrix': ['batch', 'rows', 'cols']},
+                            'status': 'status',
+                            'symbol': 'scifort_matrix_convolution_integer_batch_convolution_matrix_i32'}}
+
+    def convolution_matrix(self, a, mode='full', *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('convolution_matrix', {'a': a, 'mode': mode, 'rows': rows, 'cols': cols}, out)
+
+class Matrix_convolution_real(ArrayGroup):
+    _specs = {'convolution_matrix': {'arguments': ['a', 'matrix', 'status', 'mode'],
+                            'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                            'definitions': {'cols': {'argument': 'matrix', 'axis': 2},
+                                            'm': {'argument': 'a', 'axis': 1},
+                                            'rows': {'argument': 'matrix', 'axis': 1}},
+                            'dimensions': ['m', 'rows', 'cols'],
+                            'inputs': ['a', 'mode'],
+                            'logical_inputs': {},
+                            'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                         'matrix': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                         'mode': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0}},
+                            'minimums': {'cols': 0, 'm': 0, 'rows': 0},
+                            'output_dimensions': {'cols': 0, 'rows': 0},
+                            'outputs': ['matrix'],
+                            'shapes': {'a': ['m'], 'matrix': ['rows', 'cols']},
+                            'status': 'status',
+                            'symbol': 'scifort_matrix_convolution_real_convolution_matrix_f64'}}
+
+    def convolution_matrix(self, a, mode='full', *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('convolution_matrix', {'a': a, 'mode': mode, 'rows': rows, 'cols': cols}, out)
+
+class Matrix_convolution_real_batch(ArrayGroup):
+    _specs = {'convolution_matrix': {'arguments': ['a', 'matrix', 'status', 'mode'],
+                            'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                            'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                            'cols': {'argument': 'matrix', 'axis': 3},
+                                            'm': {'argument': 'a', 'axis': 2},
+                                            'rows': {'argument': 'matrix', 'axis': 2}},
+                            'dimensions': ['batch', 'm', 'rows', 'cols'],
+                            'inputs': ['a', 'mode'],
+                            'logical_inputs': {},
+                            'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                         'matrix': {'category': 'real', 'intent': 'out', 'rank': 3},
+                                         'mode': {'category': 'integer',
+                                                  'intent': 'in',
+                                                  'optional': True,
+                                                  'rank': 0}},
+                            'minimums': {'batch': 0, 'cols': 0, 'm': 0, 'rows': 0},
+                            'output_dimensions': {'cols': 0, 'rows': 0},
+                            'outputs': ['matrix'],
+                            'shapes': {'a': ['batch', 'm'], 'matrix': ['batch', 'rows', 'cols']},
+                            'status': 'status',
+                            'symbol': 'scifort_matrix_convolution_real_batch_convolution_matrix_f64'}}
+
+    def convolution_matrix(self, a, mode='full', *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('convolution_matrix', {'a': a, 'mode': mode, 'rows': rows, 'cols': cols}, out)
+
+class Matrix_dft(ArrayGroup):
+    _specs = {'dft': {'arguments': ['n', 'a', 'status', 'scale'],
+             'character_inputs': {'scale': {'n': 2, 'none': 0, 'sqrtn': 1}},
+             'definitions': {'order': {'argument': 'a', 'axis': 1}},
+             'dimension_inputs': {'order': 'n'},
+             'dimensions': ['order'],
+             'inputs': ['n', 'scale'],
+             'logical_inputs': {},
+             'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                          'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'scale': {'category': 'integer',
+                                    'intent': 'in',
+                                    'optional': True,
+                                    'rank': 0}},
+             'minimums': {'order': 0},
+             'outputs': ['a'],
+             'shapes': {'a': ['order', 'order']},
+             'status': 'status',
+             'symbol': 'scifort_matrix_dft_dft_f64'}}
+
+    def dft(self, n, scale='none', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('dft', {'n': n, 'scale': scale}, out)
+
+class Matrix_fiedler_complex(ArrayGroup):
+    _specs = {'fiedler': {'arguments': ['a', 'f', 'status'],
+                 'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                 'dimensions': ['n'],
+                 'inputs': ['a'],
+                 'logical_inputs': {},
+                 'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                              'f': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                 'minimums': {'n': 0},
+                 'outputs': ['f'],
+                 'shapes': {'a': ['n'], 'f': ['n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_matrix_fiedler_complex_fiedler_f64'}}
+
+    def fiedler(self, a, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler', {'a': a}, out)
+
+class Matrix_fiedler_complex_batch(ArrayGroup):
+    _specs = {'fiedler': {'arguments': ['a', 'f', 'status'],
+                 'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                 'n': {'argument': 'a', 'axis': 2}},
+                 'dimensions': ['batch', 'n'],
+                 'inputs': ['a'],
+                 'logical_inputs': {},
+                 'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                              'f': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                 'minimums': {'batch': 0, 'n': 0},
+                 'outputs': ['f'],
+                 'shapes': {'a': ['batch', 'n'], 'f': ['batch', 'n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_matrix_fiedler_complex_batch_fiedler_f64'}}
+
+    def fiedler(self, a, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler', {'a': a}, out)
+
+class Matrix_fiedler_integer(ArrayGroup):
+    _specs = {'fiedler': {'arguments': ['a', 'f', 'status'],
+                 'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                 'dimensions': ['n'],
+                 'inputs': ['a'],
+                 'logical_inputs': {},
+                 'metadata': {'a': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                              'f': {'category': 'integer', 'intent': 'out', 'rank': 2}},
+                 'minimums': {'n': 0},
+                 'outputs': ['f'],
+                 'shapes': {'a': ['n'], 'f': ['n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_matrix_fiedler_integer_fiedler_i32'}}
+
+    def fiedler(self, a, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler', {'a': a}, out)
+
+class Matrix_fiedler_integer_batch(ArrayGroup):
+    _specs = {'fiedler': {'arguments': ['a', 'f', 'status'],
+                 'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                 'n': {'argument': 'a', 'axis': 2}},
+                 'dimensions': ['batch', 'n'],
+                 'inputs': ['a'],
+                 'logical_inputs': {},
+                 'metadata': {'a': {'category': 'integer', 'intent': 'in', 'rank': 2},
+                              'f': {'category': 'integer', 'intent': 'out', 'rank': 3}},
+                 'minimums': {'batch': 0, 'n': 0},
+                 'outputs': ['f'],
+                 'shapes': {'a': ['batch', 'n'], 'f': ['batch', 'n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_matrix_fiedler_integer_batch_fiedler_i32'}}
+
+    def fiedler(self, a, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler', {'a': a}, out)
+
+class Matrix_fiedler_real(ArrayGroup):
+    _specs = {'fiedler': {'arguments': ['a', 'f', 'status'],
+                 'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                 'dimensions': ['n'],
+                 'inputs': ['a'],
+                 'logical_inputs': {},
+                 'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                              'f': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                 'minimums': {'n': 0},
+                 'outputs': ['f'],
+                 'shapes': {'a': ['n'], 'f': ['n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_matrix_fiedler_real_fiedler_f64'}}
+
+    def fiedler(self, a, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler', {'a': a}, out)
+
+class Matrix_fiedler_real_batch(ArrayGroup):
+    _specs = {'fiedler': {'arguments': ['a', 'f', 'status'],
+                 'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                 'n': {'argument': 'a', 'axis': 2}},
+                 'dimensions': ['batch', 'n'],
+                 'inputs': ['a'],
+                 'logical_inputs': {},
+                 'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                              'f': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                 'minimums': {'batch': 0, 'n': 0},
+                 'outputs': ['f'],
+                 'shapes': {'a': ['batch', 'n'], 'f': ['batch', 'n', 'n']},
+                 'status': 'status',
+                 'symbol': 'scifort_matrix_fiedler_real_batch_fiedler_f64'}}
+
+    def fiedler(self, a, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fiedler', {'a': a}, out)
+
+class Matrix_hadamard_complex(ArrayGroup):
+    _specs = {'hadamard': {'arguments': ['n', 'h', 'status'],
+                  'definitions': {'order': {'argument': 'h', 'axis': 1}},
+                  'dimension_inputs': {'order': 'n'},
+                  'dimensions': ['order'],
+                  'inputs': ['n'],
+                  'logical_inputs': {},
+                  'metadata': {'h': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                               'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'order': 0},
+                  'outputs': ['h'],
+                  'shapes': {'h': ['order', 'order']},
+                  'status': 'status',
+                  'symbol': 'scifort_matrix_hadamard_complex_hadamard_f64'}}
+
+    def hadamard(self, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hadamard', {'n': n}, out)
+
+class Matrix_hadamard_i32(ArrayGroup):
+    _specs = {'hadamard': {'arguments': ['n', 'h', 'status'],
+                  'definitions': {'order': {'argument': 'h', 'axis': 1}},
+                  'dimension_inputs': {'order': 'n'},
+                  'dimensions': ['order'],
+                  'inputs': ['n'],
+                  'logical_inputs': {},
+                  'metadata': {'h': {'category': 'integer',
+                                     'integer_bits': 32,
+                                     'intent': 'out',
+                                     'rank': 2},
+                               'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'order': 0},
+                  'outputs': ['h'],
+                  'shapes': {'h': ['order', 'order']},
+                  'status': 'status',
+                  'symbol': 'scifort_matrix_hadamard_i32_hadamard_i32'}}
+
+    def hadamard(self, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hadamard', {'n': n}, out)
+
+class Matrix_hadamard_i64(ArrayGroup):
+    _specs = {'hadamard': {'arguments': ['n', 'h', 'status'],
+                  'definitions': {'order': {'argument': 'h', 'axis': 1}},
+                  'dimension_inputs': {'order': 'n'},
+                  'dimensions': ['order'],
+                  'inputs': ['n'],
+                  'logical_inputs': {},
+                  'metadata': {'h': {'category': 'integer',
+                                     'integer_bits': 64,
+                                     'intent': 'out',
+                                     'rank': 2},
+                               'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'order': 0},
+                  'outputs': ['h'],
+                  'shapes': {'h': ['order', 'order']},
+                  'status': 'status',
+                  'symbol': 'scifort_matrix_hadamard_i64_hadamard_i64'}}
+
+    def hadamard(self, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hadamard', {'n': n}, out)
+
+class Matrix_hadamard_real(ArrayGroup):
+    _specs = {'hadamard': {'arguments': ['n', 'h', 'status'],
+                  'definitions': {'order': {'argument': 'h', 'axis': 1}},
+                  'dimension_inputs': {'order': 'n'},
+                  'dimensions': ['order'],
+                  'inputs': ['n'],
+                  'logical_inputs': {},
+                  'metadata': {'h': {'category': 'real', 'intent': 'out', 'rank': 2},
+                               'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'order': 0},
+                  'outputs': ['h'],
+                  'shapes': {'h': ['order', 'order']},
+                  'status': 'status',
+                  'symbol': 'scifort_matrix_hadamard_real_hadamard_f64'}}
+
+    def hadamard(self, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hadamard', {'n': n}, out)
+
+class Matrix_hankel_cc(ArrayGroup):
+    _specs = {'hankel': {'arguments': ['c', 'h', 'status', 'has_row', 'r'],
+                'definitions': {'m': {'argument': 'h', 'axis': 2},
+                                'n': {'argument': 'c', 'axis': 1}},
+                'dimensions': ['n', 'm'],
+                'inputs': ['c', 'r'],
+                'logical_inputs': {},
+                'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                             'h': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                             'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'r': {'category': 'complex',
+                                   'intent': 'in',
+                                   'optional': True,
+                                   'rank': 1}},
+                'minimums': {'m': 0, 'n': 0},
+                'optional_arrays': {'r': 'has_row'},
+                'output_dimensions': {'m': 0},
+                'outputs': ['h'],
+                'shapes': {'c': ['n'], 'h': ['n', 'm'], 'r': ['m']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_hankel_cc_hankel_f64'}}
+
+    def hankel(self, c, r=None, *, m=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel', {'c': c, 'r': r, 'm': m}, out)
+
+class Matrix_hankel_cr(ArrayGroup):
+    _specs = {'hankel': {'arguments': ['c', 'h', 'status', 'r'],
+                'definitions': {'m': {'argument': 'h', 'axis': 2},
+                                'n': {'argument': 'c', 'axis': 1}},
+                'dimensions': ['n', 'm'],
+                'inputs': ['c', 'r'],
+                'logical_inputs': {},
+                'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                             'h': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                             'r': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                'minimums': {'m': 0, 'n': 0},
+                'output_dimensions': {'m': 0},
+                'outputs': ['h'],
+                'shapes': {'c': ['n'], 'h': ['n', 'm'], 'r': ['m']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_hankel_cr_hankel_f64'}}
+
+    def hankel(self, c, r, *, m=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel', {'c': c, 'r': r, 'm': m}, out)
+
+class Matrix_hankel_rc(ArrayGroup):
+    _specs = {'hankel': {'arguments': ['c', 'h', 'status', 'r'],
+                'definitions': {'m': {'argument': 'h', 'axis': 2},
+                                'n': {'argument': 'c', 'axis': 1}},
+                'dimensions': ['n', 'm'],
+                'inputs': ['c', 'r'],
+                'logical_inputs': {},
+                'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                             'h': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                             'r': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'m': 0, 'n': 0},
+                'output_dimensions': {'m': 0},
+                'outputs': ['h'],
+                'shapes': {'c': ['n'], 'h': ['n', 'm'], 'r': ['m']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_hankel_rc_hankel_f64'}}
+
+    def hankel(self, c, r, *, m=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel', {'c': c, 'r': r, 'm': m}, out)
+
+class Matrix_hankel_rr(ArrayGroup):
+    _specs = {'hankel': {'arguments': ['c', 'h', 'status', 'has_row', 'r'],
+                'definitions': {'m': {'argument': 'h', 'axis': 2},
+                                'n': {'argument': 'c', 'axis': 1}},
+                'dimensions': ['n', 'm'],
+                'inputs': ['c', 'r'],
+                'logical_inputs': {},
+                'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                             'h': {'category': 'real', 'intent': 'out', 'rank': 2},
+                             'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'r': {'category': 'real',
+                                   'intent': 'in',
+                                   'optional': True,
+                                   'rank': 1}},
+                'minimums': {'m': 0, 'n': 0},
+                'optional_arrays': {'r': 'has_row'},
+                'output_dimensions': {'m': 0},
+                'outputs': ['h'],
+                'shapes': {'c': ['n'], 'h': ['n', 'm'], 'r': ['m']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_hankel_rr_hankel_f64'}}
+
+    def hankel(self, c, r=None, *, m=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel', {'c': c, 'r': r, 'm': m}, out)
+
+class Matrix_helmert(ArrayGroup):
+    _specs = {'helmert': {'arguments': ['n', 'h', 'status', 'full'],
+                 'definitions': {'order': {'argument': 'h', 'axis': 2},
+                                 'rows': {'argument': 'h', 'axis': 1}},
+                 'dimension_inputs': {'order': 'n'},
+                 'dimensions': ['rows', 'order'],
+                 'inputs': ['n', 'full'],
+                 'logical_inputs': {'full': {'false': 0, 'true': 1}},
+                 'metadata': {'full': {'category': 'logical',
+                                       'intent': 'in',
+                                       'optional': True,
+                                       'rank': 0},
+                              'h': {'category': 'real', 'intent': 'out', 'rank': 2},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                 'minimums': {'order': 0, 'rows': 0},
+                 'output_dimensions': {'rows': 0},
+                 'outputs': ['h'],
+                 'shapes': {'h': ['rows', 'order']},
+                 'status': 'status',
+                 'symbol': 'scifort_matrix_helmert_helmert_f64'}}
+
+    def helmert(self, n, full=False, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('helmert', {'n': n, 'full': full, 'rows': rows}, out)
+
+class Matrix_hilbert_i64(ArrayGroup):
+    _specs = {'invhilbert': {'arguments': ['n', 'h', 'status'],
+                    'definitions': {'order': {'argument': 'h', 'axis': 1}},
+                    'dimension_inputs': {'order': 'n'},
+                    'dimensions': ['order'],
+                    'inputs': ['n'],
+                    'logical_inputs': {},
+                    'metadata': {'h': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 2},
+                                 'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                    'minimums': {'order': 0},
+                    'outputs': ['h'],
+                    'shapes': {'h': ['order', 'order']},
+                    'status': 'status',
+                    'symbol': 'scifort_matrix_hilbert_i64_invhilbert_i64'}}
+
+    def invhilbert(self, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('invhilbert', {'n': n}, out)
+
+class Matrix_hilbert_real(ArrayGroup):
+    _specs = {'hilbert': {'arguments': ['n', 'h', 'status'],
+                 'definitions': {'order': {'argument': 'h', 'axis': 1}},
+                 'dimension_inputs': {'order': 'n'},
+                 'dimensions': ['order'],
+                 'inputs': ['n'],
+                 'logical_inputs': {},
+                 'metadata': {'h': {'category': 'real', 'intent': 'out', 'rank': 2},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                 'minimums': {'order': 0},
+                 'outputs': ['h'],
+                 'shapes': {'h': ['order', 'order']},
+                 'status': 'status',
+                 'symbol': 'scifort_matrix_hilbert_real_hilbert_f64'},
+     'invhilbert': {'arguments': ['n', 'h', 'status'],
+                    'definitions': {'order': {'argument': 'h', 'axis': 1}},
+                    'dimension_inputs': {'order': 'n'},
+                    'dimensions': ['order'],
+                    'inputs': ['n'],
+                    'logical_inputs': {},
+                    'metadata': {'h': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                 'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                    'minimums': {'order': 0},
+                    'outputs': ['h'],
+                    'shapes': {'h': ['order', 'order']},
+                    'status': 'status',
+                    'symbol': 'scifort_matrix_hilbert_real_invhilbert_f64'}}
+
+    def hilbert(self, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hilbert', {'n': n}, out)
+
+    def invhilbert(self, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('invhilbert', {'n': n}, out)
+
+class Matrix_leslie_cc(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'n': {'argument': 'f', 'axis': 1},
+                                'survivors': {'argument': 's', 'axis': 1}},
+                'dimensions': ['n', 'survivors'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                             'f': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                             's': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'n': 0, 'survivors': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['n', 'n'], 'f': ['n'], 's': ['survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_cc_leslie_f64'}}
+
+    def leslie(self, f, s, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s}, out)
+
+class Matrix_leslie_cc_batch(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                'bf': {'argument': 'f', 'axis': 1},
+                                'bs': {'argument': 's', 'axis': 1},
+                                'n': {'argument': 'f', 'axis': 2},
+                                'survivors': {'argument': 's', 'axis': 2}},
+                'dimensions': ['bf', 'n', 'bs', 'survivors', 'batch'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 3},
+                             'f': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                             's': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                'minimums': {'batch': 0, 'bf': 0, 'bs': 0, 'n': 0, 'survivors': 0},
+                'output_dimensions': {'batch': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['batch', 'n', 'n'], 'f': ['bf', 'n'], 's': ['bs', 'survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_cc_batch_leslie_f64'}}
+
+    def leslie(self, f, s, *, batch=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s, 'batch': batch}, out)
+
+class Matrix_leslie_cr(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'n': {'argument': 'f', 'axis': 1},
+                                'survivors': {'argument': 's', 'axis': 1}},
+                'dimensions': ['n', 'survivors'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                             'f': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                             's': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                'minimums': {'n': 0, 'survivors': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['n', 'n'], 'f': ['n'], 's': ['survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_cr_leslie_f64'}}
+
+    def leslie(self, f, s, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s}, out)
+
+class Matrix_leslie_cr_batch(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                'bf': {'argument': 'f', 'axis': 1},
+                                'bs': {'argument': 's', 'axis': 1},
+                                'n': {'argument': 'f', 'axis': 2},
+                                'survivors': {'argument': 's', 'axis': 2}},
+                'dimensions': ['bf', 'n', 'bs', 'survivors', 'batch'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 3},
+                             'f': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                             's': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                'minimums': {'batch': 0, 'bf': 0, 'bs': 0, 'n': 0, 'survivors': 0},
+                'output_dimensions': {'batch': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['batch', 'n', 'n'], 'f': ['bf', 'n'], 's': ['bs', 'survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_cr_batch_leslie_f64'}}
+
+    def leslie(self, f, s, *, batch=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s, 'batch': batch}, out)
+
+class Matrix_leslie_i32(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'n': {'argument': 'f', 'axis': 1},
+                                'survivors': {'argument': 's', 'axis': 1}},
+                'dimensions': ['n', 'survivors'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'integer',
+                                   'integer_bits': 32,
+                                   'intent': 'out',
+                                   'rank': 2},
+                             'f': {'category': 'integer',
+                                   'integer_bits': 32,
+                                   'intent': 'in',
+                                   'rank': 1},
+                             's': {'category': 'integer',
+                                   'integer_bits': 32,
+                                   'intent': 'in',
+                                   'rank': 1}},
+                'minimums': {'n': 0, 'survivors': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['n', 'n'], 'f': ['n'], 's': ['survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_i32_leslie_i32'}}
+
+    def leslie(self, f, s, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s}, out)
+
+class Matrix_leslie_i64(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'n': {'argument': 'f', 'axis': 1},
+                                'survivors': {'argument': 's', 'axis': 1}},
+                'dimensions': ['n', 'survivors'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'integer',
+                                   'integer_bits': 64,
+                                   'intent': 'out',
+                                   'rank': 2},
+                             'f': {'category': 'integer',
+                                   'integer_bits': 64,
+                                   'intent': 'in',
+                                   'rank': 1},
+                             's': {'category': 'integer',
+                                   'integer_bits': 64,
+                                   'intent': 'in',
+                                   'rank': 1}},
+                'minimums': {'n': 0, 'survivors': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['n', 'n'], 'f': ['n'], 's': ['survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_i64_leslie_i64'}}
+
+    def leslie(self, f, s, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s}, out)
+
+class Matrix_leslie_rc(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'n': {'argument': 'f', 'axis': 1},
+                                'survivors': {'argument': 's', 'axis': 1}},
+                'dimensions': ['n', 'survivors'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                             'f': {'category': 'real', 'intent': 'in', 'rank': 1},
+                             's': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'n': 0, 'survivors': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['n', 'n'], 'f': ['n'], 's': ['survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_rc_leslie_f64'}}
+
+    def leslie(self, f, s, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s}, out)
+
+class Matrix_leslie_rc_batch(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                'bf': {'argument': 'f', 'axis': 1},
+                                'bs': {'argument': 's', 'axis': 1},
+                                'n': {'argument': 'f', 'axis': 2},
+                                'survivors': {'argument': 's', 'axis': 2}},
+                'dimensions': ['bf', 'n', 'bs', 'survivors', 'batch'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 3},
+                             'f': {'category': 'real', 'intent': 'in', 'rank': 2},
+                             's': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                'minimums': {'batch': 0, 'bf': 0, 'bs': 0, 'n': 0, 'survivors': 0},
+                'output_dimensions': {'batch': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['batch', 'n', 'n'], 'f': ['bf', 'n'], 's': ['bs', 'survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_rc_batch_leslie_f64'}}
+
+    def leslie(self, f, s, *, batch=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s, 'batch': batch}, out)
+
+class Matrix_leslie_rr(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'n': {'argument': 'f', 'axis': 1},
+                                'survivors': {'argument': 's', 'axis': 1}},
+                'dimensions': ['n', 'survivors'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'real', 'intent': 'out', 'rank': 2},
+                             'f': {'category': 'real', 'intent': 'in', 'rank': 1},
+                             's': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                'minimums': {'n': 0, 'survivors': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['n', 'n'], 'f': ['n'], 's': ['survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_rr_leslie_f64'}}
+
+    def leslie(self, f, s, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s}, out)
+
+class Matrix_leslie_rr_batch(ArrayGroup):
+    _specs = {'leslie': {'arguments': ['f', 's', 'a', 'status'],
+                'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                'bf': {'argument': 'f', 'axis': 1},
+                                'bs': {'argument': 's', 'axis': 1},
+                                'n': {'argument': 'f', 'axis': 2},
+                                'survivors': {'argument': 's', 'axis': 2}},
+                'dimensions': ['bf', 'n', 'bs', 'survivors', 'batch'],
+                'inputs': ['f', 's'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'real', 'intent': 'out', 'rank': 3},
+                             'f': {'category': 'real', 'intent': 'in', 'rank': 2},
+                             's': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                'minimums': {'batch': 0, 'bf': 0, 'bs': 0, 'n': 0, 'survivors': 0},
+                'output_dimensions': {'batch': 0},
+                'outputs': ['a'],
+                'shapes': {'a': ['batch', 'n', 'n'], 'f': ['bf', 'n'], 's': ['bs', 'survivors']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_leslie_rr_batch_leslie_f64'}}
+
+    def leslie(self, f, s, *, batch=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('leslie', {'f': f, 's': s, 'batch': batch}, out)
+
 class Matrix_limits(ArrayGroup):
     _specs = {'expm_frechet_max_order': {'arguments': ['value', 'status'],
                                 'definitions': {},
@@ -134989,6 +136529,802 @@ class Matrix_methods_real_batch(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('expm', {'a': a}, out)
 
+class Matrix_mm_conv_cc(ArrayGroup):
+    _specs = {'matmul_convolution_matrix': {'arguments': ['a', 'x', 'y', 'status', 'mode', 'check_finite'],
+                                   'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                                   'definitions': {'m': {'argument': 'a', 'axis': 1},
+                                                   'n': {'argument': 'x', 'axis': 1},
+                                                   'rows': {'argument': 'y', 'axis': 1}},
+                                   'dimensions': ['m', 'n', 'rows'],
+                                   'inputs': ['a', 'x', 'mode', 'check_finite'],
+                                   'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                                   'metadata': {'a': {'category': 'complex',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'check_finite': {'category': 'logical',
+                                                                 'intent': 'in',
+                                                                 'optional': True,
+                                                                 'rank': 0},
+                                                'mode': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                                'x': {'category': 'complex',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'y': {'category': 'complex',
+                                                      'intent': 'out',
+                                                      'rank': 1}},
+                                   'minimums': {'m': 0, 'n': 0, 'rows': 0},
+                                   'output_dimensions': {'rows': 0},
+                                   'outputs': ['y'],
+                                   'shapes': {'a': ['m'], 'x': ['n'], 'y': ['rows']},
+                                   'status': 'status',
+                                   'symbol': 'scifort_matrix_mm_conv_cc_matmul_convolution_matrix_f64'}}
+
+    def matmul_convolution_matrix(self, a, x, mode='full', check_finite=True, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_convolution_matrix', {'a': a, 'x': x, 'mode': mode, 'check_finite': check_finite, 'rows': rows}, out)
+
+class Matrix_mm_conv_cc_matrix(ArrayGroup):
+    _specs = {'matmul_convolution_matrix': {'arguments': ['a', 'x', 'y', 'status', 'mode', 'check_finite'],
+                                   'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                                   'definitions': {'m': {'argument': 'a', 'axis': 1},
+                                                   'n': {'argument': 'x', 'axis': 1},
+                                                   'nrhs': {'argument': 'x', 'axis': 2},
+                                                   'rows': {'argument': 'y', 'axis': 1}},
+                                   'dimensions': ['m', 'n', 'nrhs', 'rows'],
+                                   'inputs': ['a', 'x', 'mode', 'check_finite'],
+                                   'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                                   'metadata': {'a': {'category': 'complex',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'check_finite': {'category': 'logical',
+                                                                 'intent': 'in',
+                                                                 'optional': True,
+                                                                 'rank': 0},
+                                                'mode': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                                'x': {'category': 'complex',
+                                                      'intent': 'in',
+                                                      'rank': 2},
+                                                'y': {'category': 'complex',
+                                                      'intent': 'out',
+                                                      'rank': 2}},
+                                   'minimums': {'m': 0, 'n': 0, 'nrhs': 0, 'rows': 0},
+                                   'output_dimensions': {'rows': 0},
+                                   'outputs': ['y'],
+                                   'shapes': {'a': ['m'],
+                                              'x': ['n', 'nrhs'],
+                                              'y': ['rows', 'nrhs']},
+                                   'status': 'status',
+                                   'symbol': 'scifort_matrix_mm_conv_cc_matrix_matmul_convolution_matrix_f64'}}
+
+    def matmul_convolution_matrix(self, a, x, mode='full', check_finite=True, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_convolution_matrix', {'a': a, 'x': x, 'mode': mode, 'check_finite': check_finite, 'rows': rows}, out)
+
+class Matrix_mm_conv_cr(ArrayGroup):
+    _specs = {'matmul_convolution_matrix': {'arguments': ['a', 'x', 'y', 'status', 'mode', 'check_finite'],
+                                   'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                                   'definitions': {'m': {'argument': 'a', 'axis': 1},
+                                                   'n': {'argument': 'x', 'axis': 1},
+                                                   'rows': {'argument': 'y', 'axis': 1}},
+                                   'dimensions': ['m', 'n', 'rows'],
+                                   'inputs': ['a', 'x', 'mode', 'check_finite'],
+                                   'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                                   'metadata': {'a': {'category': 'complex',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'check_finite': {'category': 'logical',
+                                                                 'intent': 'in',
+                                                                 'optional': True,
+                                                                 'rank': 0},
+                                                'mode': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                                'x': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'y': {'category': 'complex',
+                                                      'intent': 'out',
+                                                      'rank': 1}},
+                                   'minimums': {'m': 0, 'n': 0, 'rows': 0},
+                                   'output_dimensions': {'rows': 0},
+                                   'outputs': ['y'],
+                                   'shapes': {'a': ['m'], 'x': ['n'], 'y': ['rows']},
+                                   'status': 'status',
+                                   'symbol': 'scifort_matrix_mm_conv_cr_matmul_convolution_matrix_f64'}}
+
+    def matmul_convolution_matrix(self, a, x, mode='full', check_finite=True, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_convolution_matrix', {'a': a, 'x': x, 'mode': mode, 'check_finite': check_finite, 'rows': rows}, out)
+
+class Matrix_mm_conv_cr_matrix(ArrayGroup):
+    _specs = {'matmul_convolution_matrix': {'arguments': ['a', 'x', 'y', 'status', 'mode', 'check_finite'],
+                                   'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                                   'definitions': {'m': {'argument': 'a', 'axis': 1},
+                                                   'n': {'argument': 'x', 'axis': 1},
+                                                   'nrhs': {'argument': 'x', 'axis': 2},
+                                                   'rows': {'argument': 'y', 'axis': 1}},
+                                   'dimensions': ['m', 'n', 'nrhs', 'rows'],
+                                   'inputs': ['a', 'x', 'mode', 'check_finite'],
+                                   'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                                   'metadata': {'a': {'category': 'complex',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'check_finite': {'category': 'logical',
+                                                                 'intent': 'in',
+                                                                 'optional': True,
+                                                                 'rank': 0},
+                                                'mode': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                                'x': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 2},
+                                                'y': {'category': 'complex',
+                                                      'intent': 'out',
+                                                      'rank': 2}},
+                                   'minimums': {'m': 0, 'n': 0, 'nrhs': 0, 'rows': 0},
+                                   'output_dimensions': {'rows': 0},
+                                   'outputs': ['y'],
+                                   'shapes': {'a': ['m'],
+                                              'x': ['n', 'nrhs'],
+                                              'y': ['rows', 'nrhs']},
+                                   'status': 'status',
+                                   'symbol': 'scifort_matrix_mm_conv_cr_matrix_matmul_convolution_matrix_f64'}}
+
+    def matmul_convolution_matrix(self, a, x, mode='full', check_finite=True, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_convolution_matrix', {'a': a, 'x': x, 'mode': mode, 'check_finite': check_finite, 'rows': rows}, out)
+
+class Matrix_mm_conv_rc(ArrayGroup):
+    _specs = {'matmul_convolution_matrix': {'arguments': ['a', 'x', 'y', 'status', 'mode', 'check_finite'],
+                                   'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                                   'definitions': {'m': {'argument': 'a', 'axis': 1},
+                                                   'n': {'argument': 'x', 'axis': 1},
+                                                   'rows': {'argument': 'y', 'axis': 1}},
+                                   'dimensions': ['m', 'n', 'rows'],
+                                   'inputs': ['a', 'x', 'mode', 'check_finite'],
+                                   'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                                   'metadata': {'a': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'check_finite': {'category': 'logical',
+                                                                 'intent': 'in',
+                                                                 'optional': True,
+                                                                 'rank': 0},
+                                                'mode': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                                'x': {'category': 'complex',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'y': {'category': 'complex',
+                                                      'intent': 'out',
+                                                      'rank': 1}},
+                                   'minimums': {'m': 0, 'n': 0, 'rows': 0},
+                                   'output_dimensions': {'rows': 0},
+                                   'outputs': ['y'],
+                                   'shapes': {'a': ['m'], 'x': ['n'], 'y': ['rows']},
+                                   'status': 'status',
+                                   'symbol': 'scifort_matrix_mm_conv_rc_matmul_convolution_matrix_f64'}}
+
+    def matmul_convolution_matrix(self, a, x, mode='full', check_finite=True, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_convolution_matrix', {'a': a, 'x': x, 'mode': mode, 'check_finite': check_finite, 'rows': rows}, out)
+
+class Matrix_mm_conv_rc_matrix(ArrayGroup):
+    _specs = {'matmul_convolution_matrix': {'arguments': ['a', 'x', 'y', 'status', 'mode', 'check_finite'],
+                                   'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                                   'definitions': {'m': {'argument': 'a', 'axis': 1},
+                                                   'n': {'argument': 'x', 'axis': 1},
+                                                   'nrhs': {'argument': 'x', 'axis': 2},
+                                                   'rows': {'argument': 'y', 'axis': 1}},
+                                   'dimensions': ['m', 'n', 'nrhs', 'rows'],
+                                   'inputs': ['a', 'x', 'mode', 'check_finite'],
+                                   'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                                   'metadata': {'a': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'check_finite': {'category': 'logical',
+                                                                 'intent': 'in',
+                                                                 'optional': True,
+                                                                 'rank': 0},
+                                                'mode': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                                'x': {'category': 'complex',
+                                                      'intent': 'in',
+                                                      'rank': 2},
+                                                'y': {'category': 'complex',
+                                                      'intent': 'out',
+                                                      'rank': 2}},
+                                   'minimums': {'m': 0, 'n': 0, 'nrhs': 0, 'rows': 0},
+                                   'output_dimensions': {'rows': 0},
+                                   'outputs': ['y'],
+                                   'shapes': {'a': ['m'],
+                                              'x': ['n', 'nrhs'],
+                                              'y': ['rows', 'nrhs']},
+                                   'status': 'status',
+                                   'symbol': 'scifort_matrix_mm_conv_rc_matrix_matmul_convolution_matrix_f64'}}
+
+    def matmul_convolution_matrix(self, a, x, mode='full', check_finite=True, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_convolution_matrix', {'a': a, 'x': x, 'mode': mode, 'check_finite': check_finite, 'rows': rows}, out)
+
+class Matrix_mm_conv_rr(ArrayGroup):
+    _specs = {'matmul_convolution_matrix': {'arguments': ['a', 'x', 'y', 'status', 'mode', 'check_finite'],
+                                   'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                                   'definitions': {'m': {'argument': 'a', 'axis': 1},
+                                                   'n': {'argument': 'x', 'axis': 1},
+                                                   'rows': {'argument': 'y', 'axis': 1}},
+                                   'dimensions': ['m', 'n', 'rows'],
+                                   'inputs': ['a', 'x', 'mode', 'check_finite'],
+                                   'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                                   'metadata': {'a': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'check_finite': {'category': 'logical',
+                                                                 'intent': 'in',
+                                                                 'optional': True,
+                                                                 'rank': 0},
+                                                'mode': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                                'x': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'y': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 1}},
+                                   'minimums': {'m': 0, 'n': 0, 'rows': 0},
+                                   'output_dimensions': {'rows': 0},
+                                   'outputs': ['y'],
+                                   'shapes': {'a': ['m'], 'x': ['n'], 'y': ['rows']},
+                                   'status': 'status',
+                                   'symbol': 'scifort_matrix_mm_conv_rr_matmul_convolution_matrix_f64'}}
+
+    def matmul_convolution_matrix(self, a, x, mode='full', check_finite=True, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_convolution_matrix', {'a': a, 'x': x, 'mode': mode, 'check_finite': check_finite, 'rows': rows}, out)
+
+class Matrix_mm_conv_rr_matrix(ArrayGroup):
+    _specs = {'matmul_convolution_matrix': {'arguments': ['a', 'x', 'y', 'status', 'mode', 'check_finite'],
+                                   'character_inputs': {'mode': {'full': 0, 'same': 1, 'valid': 2}},
+                                   'definitions': {'m': {'argument': 'a', 'axis': 1},
+                                                   'n': {'argument': 'x', 'axis': 1},
+                                                   'nrhs': {'argument': 'x', 'axis': 2},
+                                                   'rows': {'argument': 'y', 'axis': 1}},
+                                   'dimensions': ['m', 'n', 'nrhs', 'rows'],
+                                   'inputs': ['a', 'x', 'mode', 'check_finite'],
+                                   'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                                   'metadata': {'a': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                                'check_finite': {'category': 'logical',
+                                                                 'intent': 'in',
+                                                                 'optional': True,
+                                                                 'rank': 0},
+                                                'mode': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                                'x': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 2},
+                                                'y': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 2}},
+                                   'minimums': {'m': 0, 'n': 0, 'nrhs': 0, 'rows': 0},
+                                   'output_dimensions': {'rows': 0},
+                                   'outputs': ['y'],
+                                   'shapes': {'a': ['m'],
+                                              'x': ['n', 'nrhs'],
+                                              'y': ['rows', 'nrhs']},
+                                   'status': 'status',
+                                   'symbol': 'scifort_matrix_mm_conv_rr_matrix_matmul_convolution_matrix_f64'}}
+
+    def matmul_convolution_matrix(self, a, x, mode='full', check_finite=True, *, rows=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_convolution_matrix', {'a': a, 'x': x, 'mode': mode, 'check_finite': check_finite, 'rows': rows}, out)
+
+class Matrix_mm_hankel_cc(ArrayGroup):
+    _specs = {'matmul_hankel': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                       'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                       'n': {'argument': 'c', 'axis': 1}},
+                       'dimensions': ['n', 'm'],
+                       'inputs': ['c', 'x', 'r', 'check_finite'],
+                       'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                       'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'check_finite': {'category': 'logical',
+                                                     'intent': 'in',
+                                                     'optional': True,
+                                                     'rank': 0},
+                                    'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'r': {'category': 'complex',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                       'minimums': {'m': 0, 'n': 0},
+                       'optional_arrays': {'r': 'has_row'},
+                       'outputs': ['y'],
+                       'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m'], 'y': ['n']},
+                       'status': 'status',
+                       'symbol': 'scifort_matrix_mm_hankel_cc_matmul_hankel_f64'}}
+
+    def matmul_hankel(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_hankel', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_hankel_cc_matrix(ArrayGroup):
+    _specs = {'matmul_hankel': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                       'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                       'n': {'argument': 'c', 'axis': 1},
+                                       'nrhs': {'argument': 'x', 'axis': 2}},
+                       'dimensions': ['n', 'm', 'nrhs'],
+                       'inputs': ['c', 'x', 'r', 'check_finite'],
+                       'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                       'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'check_finite': {'category': 'logical',
+                                                     'intent': 'in',
+                                                     'optional': True,
+                                                     'rank': 0},
+                                    'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'r': {'category': 'complex',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                    'y': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                       'minimums': {'m': 0, 'n': 0, 'nrhs': 0},
+                       'optional_arrays': {'r': 'has_row'},
+                       'outputs': ['y'],
+                       'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m', 'nrhs'], 'y': ['n', 'nrhs']},
+                       'status': 'status',
+                       'symbol': 'scifort_matrix_mm_hankel_cc_matrix_matmul_hankel_f64'}}
+
+    def matmul_hankel(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_hankel', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_hankel_cr(ArrayGroup):
+    _specs = {'matmul_hankel': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                       'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                       'n': {'argument': 'c', 'axis': 1}},
+                       'dimensions': ['n', 'm'],
+                       'inputs': ['c', 'x', 'r', 'check_finite'],
+                       'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                       'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'check_finite': {'category': 'logical',
+                                                     'intent': 'in',
+                                                     'optional': True,
+                                                     'rank': 0},
+                                    'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'r': {'category': 'complex',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                       'minimums': {'m': 0, 'n': 0},
+                       'optional_arrays': {'r': 'has_row'},
+                       'outputs': ['y'],
+                       'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m'], 'y': ['n']},
+                       'status': 'status',
+                       'symbol': 'scifort_matrix_mm_hankel_cr_matmul_hankel_f64'}}
+
+    def matmul_hankel(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_hankel', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_hankel_cr_matrix(ArrayGroup):
+    _specs = {'matmul_hankel': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                       'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                       'n': {'argument': 'c', 'axis': 1},
+                                       'nrhs': {'argument': 'x', 'axis': 2}},
+                       'dimensions': ['n', 'm', 'nrhs'],
+                       'inputs': ['c', 'x', 'r', 'check_finite'],
+                       'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                       'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'check_finite': {'category': 'logical',
+                                                     'intent': 'in',
+                                                     'optional': True,
+                                                     'rank': 0},
+                                    'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'r': {'category': 'complex',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                    'y': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                       'minimums': {'m': 0, 'n': 0, 'nrhs': 0},
+                       'optional_arrays': {'r': 'has_row'},
+                       'outputs': ['y'],
+                       'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m', 'nrhs'], 'y': ['n', 'nrhs']},
+                       'status': 'status',
+                       'symbol': 'scifort_matrix_mm_hankel_cr_matrix_matmul_hankel_f64'}}
+
+    def matmul_hankel(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_hankel', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_hankel_rc(ArrayGroup):
+    _specs = {'matmul_hankel': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                       'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                       'n': {'argument': 'c', 'axis': 1}},
+                       'dimensions': ['n', 'm'],
+                       'inputs': ['c', 'x', 'r', 'check_finite'],
+                       'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                       'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'check_finite': {'category': 'logical',
+                                                     'intent': 'in',
+                                                     'optional': True,
+                                                     'rank': 0},
+                                    'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'r': {'category': 'real',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                       'minimums': {'m': 0, 'n': 0},
+                       'optional_arrays': {'r': 'has_row'},
+                       'outputs': ['y'],
+                       'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m'], 'y': ['n']},
+                       'status': 'status',
+                       'symbol': 'scifort_matrix_mm_hankel_rc_matmul_hankel_f64'}}
+
+    def matmul_hankel(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_hankel', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_hankel_rc_matrix(ArrayGroup):
+    _specs = {'matmul_hankel': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                       'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                       'n': {'argument': 'c', 'axis': 1},
+                                       'nrhs': {'argument': 'x', 'axis': 2}},
+                       'dimensions': ['n', 'm', 'nrhs'],
+                       'inputs': ['c', 'x', 'r', 'check_finite'],
+                       'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                       'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'check_finite': {'category': 'logical',
+                                                     'intent': 'in',
+                                                     'optional': True,
+                                                     'rank': 0},
+                                    'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'r': {'category': 'real',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                    'y': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                       'minimums': {'m': 0, 'n': 0, 'nrhs': 0},
+                       'optional_arrays': {'r': 'has_row'},
+                       'outputs': ['y'],
+                       'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m', 'nrhs'], 'y': ['n', 'nrhs']},
+                       'status': 'status',
+                       'symbol': 'scifort_matrix_mm_hankel_rc_matrix_matmul_hankel_f64'}}
+
+    def matmul_hankel(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_hankel', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_hankel_rr(ArrayGroup):
+    _specs = {'matmul_hankel': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                       'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                       'n': {'argument': 'c', 'axis': 1}},
+                       'dimensions': ['n', 'm'],
+                       'inputs': ['c', 'x', 'r', 'check_finite'],
+                       'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                       'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'check_finite': {'category': 'logical',
+                                                     'intent': 'in',
+                                                     'optional': True,
+                                                     'rank': 0},
+                                    'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'r': {'category': 'real',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                       'minimums': {'m': 0, 'n': 0},
+                       'optional_arrays': {'r': 'has_row'},
+                       'outputs': ['y'],
+                       'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m'], 'y': ['n']},
+                       'status': 'status',
+                       'symbol': 'scifort_matrix_mm_hankel_rr_matmul_hankel_f64'}}
+
+    def matmul_hankel(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_hankel', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_hankel_rr_matrix(ArrayGroup):
+    _specs = {'matmul_hankel': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                       'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                       'n': {'argument': 'c', 'axis': 1},
+                                       'nrhs': {'argument': 'x', 'axis': 2}},
+                       'dimensions': ['n', 'm', 'nrhs'],
+                       'inputs': ['c', 'x', 'r', 'check_finite'],
+                       'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                       'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'check_finite': {'category': 'logical',
+                                                     'intent': 'in',
+                                                     'optional': True,
+                                                     'rank': 0},
+                                    'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'r': {'category': 'real',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                    'y': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                       'minimums': {'m': 0, 'n': 0, 'nrhs': 0},
+                       'optional_arrays': {'r': 'has_row'},
+                       'outputs': ['y'],
+                       'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m', 'nrhs'], 'y': ['n', 'nrhs']},
+                       'status': 'status',
+                       'symbol': 'scifort_matrix_mm_hankel_rr_matrix_matmul_hankel_f64'}}
+
+    def matmul_hankel(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_hankel', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_toeplitz_cc(ArrayGroup):
+    _specs = {'matmul_toeplitz': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                         'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                         'n': {'argument': 'c', 'axis': 1}},
+                         'dimensions': ['n', 'm'],
+                         'inputs': ['c', 'x', 'r', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'r': {'category': 'complex',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 1},
+                                      'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'y': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'m': 0, 'n': 0},
+                         'optional_arrays': {'r': 'has_row'},
+                         'outputs': ['y'],
+                         'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m'], 'y': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_mm_toeplitz_cc_matmul_toeplitz_f64'}}
+
+    def matmul_toeplitz(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_toeplitz', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_toeplitz_cc_matrix(ArrayGroup):
+    _specs = {'matmul_toeplitz': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                         'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                         'n': {'argument': 'c', 'axis': 1},
+                                         'nrhs': {'argument': 'x', 'axis': 2}},
+                         'dimensions': ['n', 'm', 'nrhs'],
+                         'inputs': ['c', 'x', 'r', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'r': {'category': 'complex',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 1},
+                                      'x': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                      'y': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'m': 0, 'n': 0, 'nrhs': 0},
+                         'optional_arrays': {'r': 'has_row'},
+                         'outputs': ['y'],
+                         'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m', 'nrhs'], 'y': ['n', 'nrhs']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_mm_toeplitz_cc_matrix_matmul_toeplitz_f64'}}
+
+    def matmul_toeplitz(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_toeplitz', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_toeplitz_cr(ArrayGroup):
+    _specs = {'matmul_toeplitz': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                         'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                         'n': {'argument': 'c', 'axis': 1}},
+                         'dimensions': ['n', 'm'],
+                         'inputs': ['c', 'x', 'r', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'r': {'category': 'complex',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 1},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'y': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'m': 0, 'n': 0},
+                         'optional_arrays': {'r': 'has_row'},
+                         'outputs': ['y'],
+                         'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m'], 'y': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_mm_toeplitz_cr_matmul_toeplitz_f64'}}
+
+    def matmul_toeplitz(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_toeplitz', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_toeplitz_cr_matrix(ArrayGroup):
+    _specs = {'matmul_toeplitz': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                         'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                         'n': {'argument': 'c', 'axis': 1},
+                                         'nrhs': {'argument': 'x', 'axis': 2}},
+                         'dimensions': ['n', 'm', 'nrhs'],
+                         'inputs': ['c', 'x', 'r', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'c': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'r': {'category': 'complex',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 1},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                      'y': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'m': 0, 'n': 0, 'nrhs': 0},
+                         'optional_arrays': {'r': 'has_row'},
+                         'outputs': ['y'],
+                         'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m', 'nrhs'], 'y': ['n', 'nrhs']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_mm_toeplitz_cr_matrix_matmul_toeplitz_f64'}}
+
+    def matmul_toeplitz(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_toeplitz', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_toeplitz_rc(ArrayGroup):
+    _specs = {'matmul_toeplitz': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                         'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                         'n': {'argument': 'c', 'axis': 1}},
+                         'dimensions': ['n', 'm'],
+                         'inputs': ['c', 'x', 'r', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'r': {'category': 'real',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 1},
+                                      'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'y': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'m': 0, 'n': 0},
+                         'optional_arrays': {'r': 'has_row'},
+                         'outputs': ['y'],
+                         'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m'], 'y': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_mm_toeplitz_rc_matmul_toeplitz_f64'}}
+
+    def matmul_toeplitz(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_toeplitz', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_toeplitz_rc_matrix(ArrayGroup):
+    _specs = {'matmul_toeplitz': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                         'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                         'n': {'argument': 'c', 'axis': 1},
+                                         'nrhs': {'argument': 'x', 'axis': 2}},
+                         'dimensions': ['n', 'm', 'nrhs'],
+                         'inputs': ['c', 'x', 'r', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'r': {'category': 'real',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 1},
+                                      'x': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                      'y': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'m': 0, 'n': 0, 'nrhs': 0},
+                         'optional_arrays': {'r': 'has_row'},
+                         'outputs': ['y'],
+                         'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m', 'nrhs'], 'y': ['n', 'nrhs']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_mm_toeplitz_rc_matrix_matmul_toeplitz_f64'}}
+
+    def matmul_toeplitz(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_toeplitz', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_toeplitz_rr(ArrayGroup):
+    _specs = {'matmul_toeplitz': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                         'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                         'n': {'argument': 'c', 'axis': 1}},
+                         'dimensions': ['n', 'm'],
+                         'inputs': ['c', 'x', 'r', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'r': {'category': 'real',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 1},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'y': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'m': 0, 'n': 0},
+                         'optional_arrays': {'r': 'has_row'},
+                         'outputs': ['y'],
+                         'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m'], 'y': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_mm_toeplitz_rr_matmul_toeplitz_f64'}}
+
+    def matmul_toeplitz(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_toeplitz', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
+class Matrix_mm_toeplitz_rr_matrix(ArrayGroup):
+    _specs = {'matmul_toeplitz': {'arguments': ['c', 'x', 'y', 'status', 'has_row', 'r', 'check_finite'],
+                         'definitions': {'m': {'argument': 'x', 'axis': 1},
+                                         'n': {'argument': 'c', 'axis': 1},
+                                         'nrhs': {'argument': 'x', 'axis': 2}},
+                         'dimensions': ['n', 'm', 'nrhs'],
+                         'inputs': ['c', 'x', 'r', 'check_finite'],
+                         'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+                         'metadata': {'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'check_finite': {'category': 'logical',
+                                                       'intent': 'in',
+                                                       'optional': True,
+                                                       'rank': 0},
+                                      'has_row': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'r': {'category': 'real',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 1},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                      'y': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'m': 0, 'n': 0, 'nrhs': 0},
+                         'optional_arrays': {'r': 'has_row'},
+                         'outputs': ['y'],
+                         'shapes': {'c': ['n'], 'r': ['m'], 'x': ['m', 'nrhs'], 'y': ['n', 'nrhs']},
+                         'status': 'status',
+                         'symbol': 'scifort_matrix_mm_toeplitz_rr_matrix_matmul_toeplitz_f64'}}
+
+    def matmul_toeplitz(self, c, x, r=None, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matmul_toeplitz', {'c': c, 'x': x, 'r': r, 'check_finite': check_finite}, out)
+
 class Matrix_normal(ArrayGroup):
     _specs = {'entropy': {'arguments': ['rowcov', 'colcov', 'value', 'status'],
                  'array_defaults': {'colcov': 'identity', 'rowcov': 'identity'},
@@ -135136,6 +137472,104 @@ class Matrix_normal(ArrayGroup):
     def rvs_array(self, state, mean=None, rowcov=None, colcov=None, *, m=1, n=1, n_samples=1, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('rvs_array', {'state': state, 'mean': mean, 'rowcov': rowcov, 'colcov': colcov, 'm': m, 'n': n, 'n_samples': n_samples}, out)
+
+class Matrix_pascal_i64(ArrayGroup):
+    _specs = {'invpascal': {'arguments': ['n', 'p', 'status', 'kind'],
+                   'character_inputs': {'kind': {'lower': 1, 'symmetric': 0, 'upper': 2}},
+                   'definitions': {'order': {'argument': 'p', 'axis': 1}},
+                   'dimension_inputs': {'order': 'n'},
+                   'dimensions': ['order'],
+                   'inputs': ['n', 'kind'],
+                   'logical_inputs': {},
+                   'metadata': {'kind': {'category': 'integer',
+                                         'intent': 'in',
+                                         'optional': True,
+                                         'rank': 0},
+                                'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'p': {'category': 'integer',
+                                      'integer_bits': 64,
+                                      'intent': 'out',
+                                      'rank': 2}},
+                   'minimums': {'order': 0},
+                   'outputs': ['p'],
+                   'shapes': {'p': ['order', 'order']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_pascal_i64_invpascal_i64'},
+     'pascal': {'arguments': ['n', 'p', 'status', 'kind'],
+                'character_inputs': {'kind': {'lower': 1, 'symmetric': 0, 'upper': 2}},
+                'definitions': {'order': {'argument': 'p', 'axis': 1}},
+                'dimension_inputs': {'order': 'n'},
+                'dimensions': ['order'],
+                'inputs': ['n', 'kind'],
+                'logical_inputs': {},
+                'metadata': {'kind': {'category': 'integer',
+                                      'intent': 'in',
+                                      'optional': True,
+                                      'rank': 0},
+                             'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'p': {'category': 'integer',
+                                   'integer_bits': 64,
+                                   'intent': 'out',
+                                   'rank': 2}},
+                'minimums': {'order': 0},
+                'outputs': ['p'],
+                'shapes': {'p': ['order', 'order']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_pascal_i64_pascal_i64'}}
+
+    def invpascal(self, n, kind='symmetric', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('invpascal', {'n': n, 'kind': kind}, out)
+
+    def pascal(self, n, kind='symmetric', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pascal', {'n': n, 'kind': kind}, out)
+
+class Matrix_pascal_real(ArrayGroup):
+    _specs = {'invpascal': {'arguments': ['n', 'p', 'status', 'kind'],
+                   'character_inputs': {'kind': {'lower': 1, 'symmetric': 0, 'upper': 2}},
+                   'definitions': {'order': {'argument': 'p', 'axis': 1}},
+                   'dimension_inputs': {'order': 'n'},
+                   'dimensions': ['order'],
+                   'inputs': ['n', 'kind'],
+                   'logical_inputs': {},
+                   'metadata': {'kind': {'category': 'integer',
+                                         'intent': 'in',
+                                         'optional': True,
+                                         'rank': 0},
+                                'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'p': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                   'minimums': {'order': 0},
+                   'outputs': ['p'],
+                   'shapes': {'p': ['order', 'order']},
+                   'status': 'status',
+                   'symbol': 'scifort_matrix_pascal_real_invpascal_f64'},
+     'pascal': {'arguments': ['n', 'p', 'status', 'kind'],
+                'character_inputs': {'kind': {'lower': 1, 'symmetric': 0, 'upper': 2}},
+                'definitions': {'order': {'argument': 'p', 'axis': 1}},
+                'dimension_inputs': {'order': 'n'},
+                'dimensions': ['order'],
+                'inputs': ['n', 'kind'],
+                'logical_inputs': {},
+                'metadata': {'kind': {'category': 'integer',
+                                      'intent': 'in',
+                                      'optional': True,
+                                      'rank': 0},
+                             'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'p': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                'minimums': {'order': 0},
+                'outputs': ['p'],
+                'shapes': {'p': ['order', 'order']},
+                'status': 'status',
+                'symbol': 'scifort_matrix_pascal_real_pascal_f64'}}
+
+    def invpascal(self, n, kind='symmetric', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('invpascal', {'n': n, 'kind': kind}, out)
+
+    def pascal(self, n, kind='symmetric', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pascal', {'n': n, 'kind': kind}, out)
 
 class Matrix_solvers_complex(ArrayGroup):
     _specs = {'solve_continuous_are': {'arguments': ['a',
@@ -163446,12 +165880,87 @@ class API(Library):
         self.mathieu_values = Mathieu_values(self._library)
         self.matrix_analysis_complex = Matrix_analysis_complex(self._library)
         self.matrix_analysis_real = Matrix_analysis_real(self._library)
+        self.matrix_circulant_complex = Matrix_circulant_complex(self._library)
+        self.matrix_circulant_complex_matrix = Matrix_circulant_complex_matrix(self._library)
+        self.matrix_circulant_cr = Matrix_circulant_cr(self._library)
+        self.matrix_circulant_cr_matrix = Matrix_circulant_cr_matrix(self._library)
+        self.matrix_circulant_rc = Matrix_circulant_rc(self._library)
+        self.matrix_circulant_rc_matrix = Matrix_circulant_rc_matrix(self._library)
+        self.matrix_circulant_real = Matrix_circulant_real(self._library)
+        self.matrix_circulant_real_matrix = Matrix_circulant_real_matrix(self._library)
+        self.matrix_companion_complex = Matrix_companion_complex(self._library)
+        self.matrix_companion_complex_batch = Matrix_companion_complex_batch(self._library)
+        self.matrix_companion_integer = Matrix_companion_integer(self._library)
+        self.matrix_companion_integer_batch = Matrix_companion_integer_batch(self._library)
+        self.matrix_companion_real = Matrix_companion_real(self._library)
+        self.matrix_companion_real_batch = Matrix_companion_real_batch(self._library)
+        self.matrix_convolution_complex = Matrix_convolution_complex(self._library)
+        self.matrix_convolution_complex_batch = Matrix_convolution_complex_batch(self._library)
+        self.matrix_convolution_geometry = Matrix_convolution_geometry(self._library)
+        self.matrix_convolution_integer = Matrix_convolution_integer(self._library)
+        self.matrix_convolution_integer_batch = Matrix_convolution_integer_batch(self._library)
+        self.matrix_convolution_real = Matrix_convolution_real(self._library)
+        self.matrix_convolution_real_batch = Matrix_convolution_real_batch(self._library)
+        self.matrix_dft = Matrix_dft(self._library)
+        self.matrix_fiedler_complex = Matrix_fiedler_complex(self._library)
+        self.matrix_fiedler_complex_batch = Matrix_fiedler_complex_batch(self._library)
+        self.matrix_fiedler_integer = Matrix_fiedler_integer(self._library)
+        self.matrix_fiedler_integer_batch = Matrix_fiedler_integer_batch(self._library)
+        self.matrix_fiedler_real = Matrix_fiedler_real(self._library)
+        self.matrix_fiedler_real_batch = Matrix_fiedler_real_batch(self._library)
+        self.matrix_hadamard_complex = Matrix_hadamard_complex(self._library)
+        self.matrix_hadamard_i32 = Matrix_hadamard_i32(self._library)
+        self.matrix_hadamard_i64 = Matrix_hadamard_i64(self._library)
+        self.matrix_hadamard_real = Matrix_hadamard_real(self._library)
+        self.matrix_hankel_cc = Matrix_hankel_cc(self._library)
+        self.matrix_hankel_cr = Matrix_hankel_cr(self._library)
+        self.matrix_hankel_rc = Matrix_hankel_rc(self._library)
+        self.matrix_hankel_rr = Matrix_hankel_rr(self._library)
+        self.matrix_helmert = Matrix_helmert(self._library)
+        self.matrix_hilbert_i64 = Matrix_hilbert_i64(self._library)
+        self.matrix_hilbert_real = Matrix_hilbert_real(self._library)
+        self.matrix_leslie_cc = Matrix_leslie_cc(self._library)
+        self.matrix_leslie_cc_batch = Matrix_leslie_cc_batch(self._library)
+        self.matrix_leslie_cr = Matrix_leslie_cr(self._library)
+        self.matrix_leslie_cr_batch = Matrix_leslie_cr_batch(self._library)
+        self.matrix_leslie_i32 = Matrix_leslie_i32(self._library)
+        self.matrix_leslie_i64 = Matrix_leslie_i64(self._library)
+        self.matrix_leslie_rc = Matrix_leslie_rc(self._library)
+        self.matrix_leslie_rc_batch = Matrix_leslie_rc_batch(self._library)
+        self.matrix_leslie_rr = Matrix_leslie_rr(self._library)
+        self.matrix_leslie_rr_batch = Matrix_leslie_rr_batch(self._library)
         self.matrix_limits = Matrix_limits(self._library)
         self.matrix_methods_complex = Matrix_methods_complex(self._library)
         self.matrix_methods_complex_batch = Matrix_methods_complex_batch(self._library)
         self.matrix_methods_real = Matrix_methods_real(self._library)
         self.matrix_methods_real_batch = Matrix_methods_real_batch(self._library)
+        self.matrix_mm_conv_cc = Matrix_mm_conv_cc(self._library)
+        self.matrix_mm_conv_cc_matrix = Matrix_mm_conv_cc_matrix(self._library)
+        self.matrix_mm_conv_cr = Matrix_mm_conv_cr(self._library)
+        self.matrix_mm_conv_cr_matrix = Matrix_mm_conv_cr_matrix(self._library)
+        self.matrix_mm_conv_rc = Matrix_mm_conv_rc(self._library)
+        self.matrix_mm_conv_rc_matrix = Matrix_mm_conv_rc_matrix(self._library)
+        self.matrix_mm_conv_rr = Matrix_mm_conv_rr(self._library)
+        self.matrix_mm_conv_rr_matrix = Matrix_mm_conv_rr_matrix(self._library)
+        self.matrix_mm_hankel_cc = Matrix_mm_hankel_cc(self._library)
+        self.matrix_mm_hankel_cc_matrix = Matrix_mm_hankel_cc_matrix(self._library)
+        self.matrix_mm_hankel_cr = Matrix_mm_hankel_cr(self._library)
+        self.matrix_mm_hankel_cr_matrix = Matrix_mm_hankel_cr_matrix(self._library)
+        self.matrix_mm_hankel_rc = Matrix_mm_hankel_rc(self._library)
+        self.matrix_mm_hankel_rc_matrix = Matrix_mm_hankel_rc_matrix(self._library)
+        self.matrix_mm_hankel_rr = Matrix_mm_hankel_rr(self._library)
+        self.matrix_mm_hankel_rr_matrix = Matrix_mm_hankel_rr_matrix(self._library)
+        self.matrix_mm_toeplitz_cc = Matrix_mm_toeplitz_cc(self._library)
+        self.matrix_mm_toeplitz_cc_matrix = Matrix_mm_toeplitz_cc_matrix(self._library)
+        self.matrix_mm_toeplitz_cr = Matrix_mm_toeplitz_cr(self._library)
+        self.matrix_mm_toeplitz_cr_matrix = Matrix_mm_toeplitz_cr_matrix(self._library)
+        self.matrix_mm_toeplitz_rc = Matrix_mm_toeplitz_rc(self._library)
+        self.matrix_mm_toeplitz_rc_matrix = Matrix_mm_toeplitz_rc_matrix(self._library)
+        self.matrix_mm_toeplitz_rr = Matrix_mm_toeplitz_rr(self._library)
+        self.matrix_mm_toeplitz_rr_matrix = Matrix_mm_toeplitz_rr_matrix(self._library)
         self.matrix_normal = Matrix_normal(self._library)
+        self.matrix_pascal_i64 = Matrix_pascal_i64(self._library)
+        self.matrix_pascal_real = Matrix_pascal_real(self._library)
         self.matrix_solvers_complex = Matrix_solvers_complex(self._library)
         self.matrix_solvers_real = Matrix_solvers_real(self._library)
         self.matrix_t = Matrix_t(self._library)

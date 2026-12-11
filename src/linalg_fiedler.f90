@@ -24,7 +24,7 @@ module scifort_linalg_fiedler
 contains
 
     pure subroutine fiedler_real(a, f, status)
-        !! Native fiedler with reviewed array geometry.
+        !! Construct matrices of pairwise absolute differences.
         !! @dimension n = size(a,1)
         !! @require n >= 0
         !! n>=0; matching leading batches may be empty.
@@ -47,7 +47,7 @@ contains
     end subroutine fiedler_real
 
     pure subroutine fiedler_complex(a, f, status)
-        !! Native fiedler with reviewed array geometry.
+        !! Construct matrices of pairwise absolute differences.
         !! @dimension n = size(a,1)
         !! @require n >= 0
         !! n>=0; matching leading batches may be empty.
@@ -70,7 +70,7 @@ contains
     end subroutine fiedler_complex
 
     pure subroutine fiedler_integer(a, f, status)
-        !! Native fiedler with reviewed array geometry.
+        !! Construct matrices of pairwise absolute differences.
         !! @dimension n = size(a,1)
         !! @require n >= 0
         !! n>=0; matching leading batches may be empty.
@@ -122,7 +122,7 @@ contains
     end subroutine integer_distance
 
     pure subroutine fiedler_real_batch(a, f, status)
-        !! Native fiedler with reviewed array geometry.
+        !! Construct matrices of pairwise absolute differences.
         !! @dimension batch = size(a,1)
         !! @require batch >= 0
         !! @dimension n = size(a,2)
@@ -150,7 +150,7 @@ contains
     end subroutine fiedler_real_batch
 
     pure subroutine fiedler_complex_batch(a, f, status)
-        !! Native fiedler with reviewed array geometry.
+        !! Construct matrices of pairwise absolute differences.
         !! @dimension batch = size(a,1)
         !! @require batch >= 0
         !! @dimension n = size(a,2)
@@ -178,7 +178,7 @@ contains
     end subroutine fiedler_complex_batch
 
     pure subroutine fiedler_integer_batch(a, f, status)
-        !! Native fiedler with reviewed array geometry.
+        !! Construct matrices of pairwise absolute differences.
         !! @dimension batch = size(a,1)
         !! @require batch >= 0
         !! @dimension n = size(a,2)

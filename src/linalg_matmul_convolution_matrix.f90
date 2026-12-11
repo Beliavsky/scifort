@@ -26,9 +26,10 @@ module scifort_linalg_matmul_convolution_matrix
 contains
 
     pure subroutine real_to_toeplitz(a, col, row, shift)
-        real(dp), intent(in) :: a(:) !! convolution coefficients, size m
-        real(dp), intent(out) :: col(:) !! first column, length k
-        real(dp), intent(out) :: row(:) !! first row, length n
+        !! m=size(a)>=1; rows=size(col)>=0 and cols=size(row)>=0; shift selects native convolution mode.
+        real(dp), intent(in) :: a(:) !! shape (m); convolution coefficients, size m
+        real(dp), intent(out) :: col(:) !! shape (rows); first column, length k
+        real(dp), intent(out) :: row(:) !! shape (cols); first row, length n
         integer, intent(in) :: shift !! offset into full convolution
         integer :: i, coefficient
 
@@ -45,9 +46,10 @@ contains
     end subroutine real_to_toeplitz
 
     pure subroutine complex_to_toeplitz(a, col, row, shift)
-        complex(dp), intent(in) :: a(:) !! convolution coefficients, size m
-        complex(dp), intent(out) :: col(:) !! first column, length k
-        complex(dp), intent(out) :: row(:) !! first row, length n
+        !! m=size(a)>=1; rows=size(col)>=0 and cols=size(row)>=0; shift selects native convolution mode.
+        complex(dp), intent(in) :: a(:) !! shape (m); convolution coefficients, size m
+        complex(dp), intent(out) :: col(:) !! shape (rows); first column, length k
+        complex(dp), intent(out) :: row(:) !! shape (cols); first row, length n
         integer, intent(in) :: shift !! offset into full convolution
         integer :: i, coefficient
 
@@ -86,9 +88,17 @@ contains
     end subroutine get_geometry
 
     subroutine convmul_real_real_vector(a, x, y, status, mode, check_finite)
-        real(dp), intent(in) :: a(:) !! convolution kernel, length m
-        real(dp), intent(in) :: x(:) !! input vector, length n
-        real(dp), intent(out) :: y(:) !! output, length k, zero on failure
+        !! Apply discrete convolution by FFT without constructing its dense matrix.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(x,1)
+        !! @require n >= 0
+        !! @dimension rows = size(y,1)
+        !! @require rows >= 0
+        !! m>=1 and n>=1; rows=convolution_matrix_rows(m,n,mode); RHS counts match.
+        real(dp), intent(in) :: a(:) !! shape (m); convolution kernel, length m
+        real(dp), intent(in) :: x(:) !! shape (n); input vector, length n
+        real(dp), intent(out) :: y(:) !! shape (rows); output, length k, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         logical, intent(in), optional :: check_finite !! reject nonfinite, default true
@@ -102,9 +112,19 @@ contains
     end subroutine convmul_real_real_vector
 
     subroutine convmul_real_real_matrix(a, x, y, status, mode, check_finite)
-        real(dp), intent(in) :: a(:) !! convolution kernel, length m
-        real(dp), intent(in) :: x(:,:) !! inputs, shape (n,nrhs)
-        real(dp), intent(out) :: y(:,:) !! outputs, shape (k,nrhs); zero on failure
+        !! Apply discrete convolution by FFT without constructing its dense matrix.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(x,1)
+        !! @require n >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! @dimension rows = size(y,1)
+        !! @require rows >= 0
+        !! m>=1 and n>=1; rows=convolution_matrix_rows(m,n,mode); RHS counts match.
+        real(dp), intent(in) :: a(:) !! shape (m); convolution kernel, length m
+        real(dp), intent(in) :: x(:,:) !! shape (n,nrhs); inputs
+        real(dp), intent(out) :: y(:,:) !! shape (rows,nrhs); outputs; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         logical, intent(in), optional :: check_finite !! reject nonfinite, default true
@@ -125,9 +145,17 @@ contains
     end subroutine convmul_real_real_matrix
 
     subroutine convmul_real_complex_vector(a, x, y, status, mode, check_finite)
-        real(dp), intent(in) :: a(:) !! convolution kernel, length m
-        complex(dp), intent(in) :: x(:) !! input vector, length n
-        complex(dp), intent(out) :: y(:) !! output, length k, zero on failure
+        !! Apply discrete convolution by FFT without constructing its dense matrix.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(x,1)
+        !! @require n >= 0
+        !! @dimension rows = size(y,1)
+        !! @require rows >= 0
+        !! m>=1 and n>=1; rows=convolution_matrix_rows(m,n,mode); RHS counts match.
+        real(dp), intent(in) :: a(:) !! shape (m); convolution kernel, length m
+        complex(dp), intent(in) :: x(:) !! shape (n); input vector, length n
+        complex(dp), intent(out) :: y(:) !! shape (rows); output, length k, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         logical, intent(in), optional :: check_finite !! reject nonfinite, default true
@@ -141,9 +169,19 @@ contains
     end subroutine convmul_real_complex_vector
 
     subroutine convmul_real_complex_matrix(a, x, y, status, mode, check_finite)
-        real(dp), intent(in) :: a(:) !! convolution kernel, length m
-        complex(dp), intent(in) :: x(:,:) !! inputs, shape (n,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! outputs, shape (k,nrhs); zero on failure
+        !! Apply discrete convolution by FFT without constructing its dense matrix.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(x,1)
+        !! @require n >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! @dimension rows = size(y,1)
+        !! @require rows >= 0
+        !! m>=1 and n>=1; rows=convolution_matrix_rows(m,n,mode); RHS counts match.
+        real(dp), intent(in) :: a(:) !! shape (m); convolution kernel, length m
+        complex(dp), intent(in) :: x(:,:) !! shape (n,nrhs); inputs
+        complex(dp), intent(out) :: y(:,:) !! shape (rows,nrhs); outputs; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         logical, intent(in), optional :: check_finite !! reject nonfinite, default true
@@ -164,9 +202,17 @@ contains
     end subroutine convmul_real_complex_matrix
 
     subroutine convmul_complex_real_vector(a, x, y, status, mode, check_finite)
-        complex(dp), intent(in) :: a(:) !! convolution kernel, length m
-        real(dp), intent(in) :: x(:) !! input vector, length n
-        complex(dp), intent(out) :: y(:) !! output, length k, zero on failure
+        !! Apply discrete convolution by FFT without constructing its dense matrix.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(x,1)
+        !! @require n >= 0
+        !! @dimension rows = size(y,1)
+        !! @require rows >= 0
+        !! m>=1 and n>=1; rows=convolution_matrix_rows(m,n,mode); RHS counts match.
+        complex(dp), intent(in) :: a(:) !! shape (m); convolution kernel, length m
+        real(dp), intent(in) :: x(:) !! shape (n); input vector, length n
+        complex(dp), intent(out) :: y(:) !! shape (rows); output, length k, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         logical, intent(in), optional :: check_finite !! reject nonfinite, default true
@@ -180,9 +226,19 @@ contains
     end subroutine convmul_complex_real_vector
 
     subroutine convmul_complex_real_matrix(a, x, y, status, mode, check_finite)
-        complex(dp), intent(in) :: a(:) !! convolution kernel, length m
-        real(dp), intent(in) :: x(:,:) !! inputs, shape (n,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! outputs, shape (k,nrhs); zero on failure
+        !! Apply discrete convolution by FFT without constructing its dense matrix.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(x,1)
+        !! @require n >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! @dimension rows = size(y,1)
+        !! @require rows >= 0
+        !! m>=1 and n>=1; rows=convolution_matrix_rows(m,n,mode); RHS counts match.
+        complex(dp), intent(in) :: a(:) !! shape (m); convolution kernel, length m
+        real(dp), intent(in) :: x(:,:) !! shape (n,nrhs); inputs
+        complex(dp), intent(out) :: y(:,:) !! shape (rows,nrhs); outputs; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         logical, intent(in), optional :: check_finite !! reject nonfinite, default true
@@ -203,9 +259,17 @@ contains
     end subroutine convmul_complex_real_matrix
 
     subroutine convmul_complex_complex_vector(a, x, y, status, mode, check_finite)
-        complex(dp), intent(in) :: a(:) !! convolution kernel, length m
-        complex(dp), intent(in) :: x(:) !! input vector, length n
-        complex(dp), intent(out) :: y(:) !! output, length k, zero on failure
+        !! Apply discrete convolution by FFT without constructing its dense matrix.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(x,1)
+        !! @require n >= 0
+        !! @dimension rows = size(y,1)
+        !! @require rows >= 0
+        !! m>=1 and n>=1; rows=convolution_matrix_rows(m,n,mode); RHS counts match.
+        complex(dp), intent(in) :: a(:) !! shape (m); convolution kernel, length m
+        complex(dp), intent(in) :: x(:) !! shape (n); input vector, length n
+        complex(dp), intent(out) :: y(:) !! shape (rows); output, length k, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         logical, intent(in), optional :: check_finite !! reject nonfinite, default true
@@ -219,9 +283,19 @@ contains
     end subroutine convmul_complex_complex_vector
 
     subroutine convmul_complex_complex_matrix(a, x, y, status, mode, check_finite)
-        complex(dp), intent(in) :: a(:) !! convolution kernel, length m
-        complex(dp), intent(in) :: x(:,:) !! inputs, shape (n,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! outputs, shape (k,nrhs); zero on failure
+        !! Apply discrete convolution by FFT without constructing its dense matrix.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(x,1)
+        !! @require n >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! @dimension rows = size(y,1)
+        !! @require rows >= 0
+        !! m>=1 and n>=1; rows=convolution_matrix_rows(m,n,mode); RHS counts match.
+        complex(dp), intent(in) :: a(:) !! shape (m); convolution kernel, length m
+        complex(dp), intent(in) :: x(:,:) !! shape (n,nrhs); inputs
+        complex(dp), intent(out) :: y(:,:) !! shape (rows,nrhs); outputs; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         logical, intent(in), optional :: check_finite !! reject nonfinite, default true

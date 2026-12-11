@@ -1,0 +1,131 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "c",
+        "status"
+      ],
+      "dimension_order": [
+        "batch",
+        "coefficients",
+        "degree"
+      ],
+      "dimensions": {
+        "batch": 0,
+        "coefficients": 0,
+        "degree": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "companion_integer_batch",
+      "optional_promoted_to_required": [],
+      "procedure": "companion",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "a",
+            "axis": 1
+          },
+          "coefficients": {
+            "argument": "a",
+            "axis": 2
+          },
+          "degree": {
+            "argument": "c",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 0,
+          "coefficients": 0,
+          "degree": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "batch",
+          "coefficients"
+        ],
+        "c": [
+          "batch",
+          "degree",
+          "degree"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_companion_integer_batch_companion_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "c",
+        "status"
+      ],
+      "dimension_order": [
+        "batch",
+        "coefficients",
+        "degree"
+      ],
+      "dimensions": {
+        "batch": 0,
+        "coefficients": 0,
+        "degree": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "fiedler_companion_integer_batch",
+      "optional_promoted_to_required": [],
+      "procedure": "fiedler_companion",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "a",
+            "axis": 1
+          },
+          "coefficients": {
+            "argument": "a",
+            "axis": 2
+          },
+          "degree": {
+            "argument": "c",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 0,
+          "coefficients": 0,
+          "degree": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "batch",
+          "coefficients"
+        ],
+        "c": [
+          "batch",
+          "degree",
+          "degree"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_companion_integer_batch_fiedler_companion_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/linalg_companion.f90",
+  "source_sha256": "a08b7c5f887cc6787cedbc5273180208b044fb942e2ac65102d9b970f1e64536"
+}

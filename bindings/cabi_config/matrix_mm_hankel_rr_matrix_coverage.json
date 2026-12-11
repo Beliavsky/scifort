@@ -1,0 +1,90 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "c",
+        "x",
+        "y",
+        "status",
+        "has_row",
+        "r",
+        "check_finite"
+      ],
+      "dimension_order": [
+        "n",
+        "m",
+        "nrhs"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0,
+        "nrhs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "matmul_hankel_real_real_matrix",
+      "optional_arrays": {
+        "r": "has_row"
+      },
+      "optional_promoted_to_required": [
+        "check_finite"
+      ],
+      "procedure": "matmul_hankel",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n": {
+            "argument": "c",
+            "axis": 1
+          },
+          "nrhs": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0,
+          "nrhs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "r": [
+          "m"
+        ],
+        "x": [
+          "m",
+          "nrhs"
+        ],
+        "y": [
+          "n",
+          "nrhs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_mm_hankel_rr_matrix_matmul_hankel_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_matmul_hankel.f90",
+  "source_sha256": "059478ccf47573597ac2adf977774d324dd0a0a24ababd104e809622154491b9"
+}

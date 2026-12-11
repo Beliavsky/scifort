@@ -90,12 +90,87 @@
     "mathieu_values",
     "matrix_analysis_complex",
     "matrix_analysis_real",
+    "matrix_circulant_complex",
+    "matrix_circulant_complex_matrix",
+    "matrix_circulant_cr",
+    "matrix_circulant_cr_matrix",
+    "matrix_circulant_rc",
+    "matrix_circulant_rc_matrix",
+    "matrix_circulant_real",
+    "matrix_circulant_real_matrix",
+    "matrix_companion_complex",
+    "matrix_companion_complex_batch",
+    "matrix_companion_integer",
+    "matrix_companion_integer_batch",
+    "matrix_companion_real",
+    "matrix_companion_real_batch",
+    "matrix_convolution_complex",
+    "matrix_convolution_complex_batch",
+    "matrix_convolution_geometry",
+    "matrix_convolution_integer",
+    "matrix_convolution_integer_batch",
+    "matrix_convolution_real",
+    "matrix_convolution_real_batch",
+    "matrix_dft",
+    "matrix_fiedler_complex",
+    "matrix_fiedler_complex_batch",
+    "matrix_fiedler_integer",
+    "matrix_fiedler_integer_batch",
+    "matrix_fiedler_real",
+    "matrix_fiedler_real_batch",
+    "matrix_hadamard_complex",
+    "matrix_hadamard_i32",
+    "matrix_hadamard_i64",
+    "matrix_hadamard_real",
+    "matrix_hankel_cc",
+    "matrix_hankel_cr",
+    "matrix_hankel_rc",
+    "matrix_hankel_rr",
+    "matrix_helmert",
+    "matrix_hilbert_i64",
+    "matrix_hilbert_real",
+    "matrix_leslie_cc",
+    "matrix_leslie_cc_batch",
+    "matrix_leslie_cr",
+    "matrix_leslie_cr_batch",
+    "matrix_leslie_i32",
+    "matrix_leslie_i64",
+    "matrix_leslie_rc",
+    "matrix_leslie_rc_batch",
+    "matrix_leslie_rr",
+    "matrix_leslie_rr_batch",
     "matrix_limits",
     "matrix_methods_complex",
     "matrix_methods_complex_batch",
     "matrix_methods_real",
     "matrix_methods_real_batch",
+    "matrix_mm_conv_cc",
+    "matrix_mm_conv_cc_matrix",
+    "matrix_mm_conv_cr",
+    "matrix_mm_conv_cr_matrix",
+    "matrix_mm_conv_rc",
+    "matrix_mm_conv_rc_matrix",
+    "matrix_mm_conv_rr",
+    "matrix_mm_conv_rr_matrix",
+    "matrix_mm_hankel_cc",
+    "matrix_mm_hankel_cc_matrix",
+    "matrix_mm_hankel_cr",
+    "matrix_mm_hankel_cr_matrix",
+    "matrix_mm_hankel_rc",
+    "matrix_mm_hankel_rc_matrix",
+    "matrix_mm_hankel_rr",
+    "matrix_mm_hankel_rr_matrix",
+    "matrix_mm_toeplitz_cc",
+    "matrix_mm_toeplitz_cc_matrix",
+    "matrix_mm_toeplitz_cr",
+    "matrix_mm_toeplitz_cr_matrix",
+    "matrix_mm_toeplitz_rc",
+    "matrix_mm_toeplitz_rc_matrix",
+    "matrix_mm_toeplitz_rr",
+    "matrix_mm_toeplitz_rr_matrix",
     "matrix_normal",
+    "matrix_pascal_i64",
+    "matrix_pascal_real",
     "matrix_solvers_complex",
     "matrix_solvers_real",
     "matrix_t",
@@ -1897,6 +1972,94 @@
       "src/c_api/mathieu_values_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/matrix_circulant_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_circulant.f90"
+    ],
+    "src/c_api/generated/matrix_circulant_complex_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_circulant.f90"
+    ],
+    "src/c_api/generated/matrix_circulant_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_circulant.f90"
+    ],
+    "src/c_api/generated/matrix_circulant_cr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_circulant.f90"
+    ],
+    "src/c_api/generated/matrix_circulant_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_circulant.f90"
+    ],
+    "src/c_api/generated/matrix_circulant_rc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_circulant.f90"
+    ],
+    "src/c_api/generated/matrix_circulant_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_circulant.f90"
+    ],
+    "src/c_api/generated/matrix_circulant_real_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_circulant.f90"
+    ],
+    "src/c_api/generated/matrix_companion_complex_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_companion.f90"
+    ],
+    "src/c_api/generated/matrix_companion_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_companion.f90"
+    ],
+    "src/c_api/generated/matrix_companion_integer_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_companion.f90"
+    ],
+    "src/c_api/generated/matrix_companion_integer_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_companion.f90"
+    ],
+    "src/c_api/generated/matrix_companion_real_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_companion.f90"
+    ],
+    "src/c_api/generated/matrix_companion_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_companion.f90"
+    ],
+    "src/c_api/generated/matrix_convolution_complex_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_convolution_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_convolution_geometry_generated.f90": [
+      "src/c_api/structured_matrix_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/matrix_convolution_integer_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_convolution_integer_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_convolution_real_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_convolution_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_dft_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_dft.f90"
+    ],
     "src/c_api/generated/matrix_equation_limits_generated.f90": [
       "src/kinds.f90",
       "src/linalg_matrix_equations.f90"
@@ -1908,6 +2071,30 @@
     "src/c_api/generated/matrix_equations_real_generated.f90": [
       "src/kinds.f90",
       "src/linalg_matrix_equations.f90"
+    ],
+    "src/c_api/generated/matrix_fiedler_complex_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_fiedler.f90"
+    ],
+    "src/c_api/generated/matrix_fiedler_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_fiedler.f90"
+    ],
+    "src/c_api/generated/matrix_fiedler_integer_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_fiedler.f90"
+    ],
+    "src/c_api/generated/matrix_fiedler_integer_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_fiedler.f90"
+    ],
+    "src/c_api/generated/matrix_fiedler_real_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_fiedler.f90"
+    ],
+    "src/c_api/generated/matrix_fiedler_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_fiedler.f90"
     ],
     "src/c_api/generated/matrix_function_limits_generated.f90": [
       "src/kinds.f90",
@@ -1921,15 +2108,203 @@
       "src/kinds.f90",
       "src/linalg_matrix_functions.f90"
     ],
+    "src/c_api/generated/matrix_hadamard_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hadamard.f90"
+    ],
+    "src/c_api/generated/matrix_hadamard_i32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hadamard.f90"
+    ],
+    "src/c_api/generated/matrix_hadamard_i64_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hadamard.f90"
+    ],
+    "src/c_api/generated/matrix_hadamard_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hadamard.f90"
+    ],
+    "src/c_api/generated/matrix_hankel_cc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_hankel_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_hankel_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_hankel_rr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_helmert_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_helmert.f90"
+    ],
     "src/c_api/generated/matrix_helpers_generated.f90": [
       "src/kinds.f90",
       "src/stats/matrix_distribution_helpers.f90"
+    ],
+    "src/c_api/generated/matrix_hilbert_i64_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hilbert.f90"
+    ],
+    "src/c_api/generated/matrix_hilbert_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hilbert.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_cc_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_cc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_cr_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_i32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_i64_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_rc_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_rr_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_leslie_rr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_leslie.f90"
+    ],
+    "src/c_api/generated/matrix_mm_conv_cc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_mm_conv_cc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_mm_conv_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_mm_conv_cr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_mm_conv_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_mm_conv_rc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_mm_conv_rr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_mm_conv_rr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_convolution_matrix.f90"
+    ],
+    "src/c_api/generated/matrix_mm_hankel_cc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_mm_hankel_cc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_mm_hankel_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_mm_hankel_cr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_mm_hankel_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_mm_hankel_rc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_mm_hankel_rr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_mm_hankel_rr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_hankel.f90"
+    ],
+    "src/c_api/generated/matrix_mm_toeplitz_cc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/c_api/generated/matrix_mm_toeplitz_cc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/c_api/generated/matrix_mm_toeplitz_cr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/c_api/generated/matrix_mm_toeplitz_cr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/c_api/generated/matrix_mm_toeplitz_rc_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/c_api/generated/matrix_mm_toeplitz_rc_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/c_api/generated/matrix_mm_toeplitz_rr_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/c_api/generated/matrix_mm_toeplitz_rr_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matmul_toeplitz.f90"
     ],
     "src/c_api/generated/matrix_normal_generated.f90": [
       "src/c_api/rng_bridge.f90",
       "src/kinds.f90",
       "src/random.f90",
       "src/stats/matrix_normal.f90"
+    ],
+    "src/c_api/generated/matrix_pascal_i64_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_pascal.f90"
+    ],
+    "src/c_api/generated/matrix_pascal_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_pascal.f90"
     ],
     "src/c_api/generated/matrix_summary_batch_generated.f90": [
       "src/c_api/matrix_summary_batch_bridge.f90",
@@ -3159,6 +3534,9 @@
       "src/math.f90",
       "src/special/statistical_legacy.f90"
     ],
+    "src/c_api/structured_matrix_bridge.f90": [
+      "src/linalg_convolution_matrix.f90"
+    ],
     "src/c_api/struve_values_bridge.f90": [
       "src/kinds.f90",
       "src/math.f90",
@@ -3819,6 +4197,19 @@
       "src/kinds.f90",
       "src/linalg.f90"
     ],
+    "src/linalg_circulant.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/signal_spectral.f90"
+    ],
+    "src/linalg_companion.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_convolution_matrix.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_dense.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
@@ -3836,6 +4227,10 @@
       "src/linalg_dense.f90",
       "src/linalg_lu.f90"
     ],
+    "src/linalg_dft.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_expm.f90": [
       "src/kinds.f90",
       "src/linalg.f90",
@@ -3847,6 +4242,10 @@
       "src/linalg_expm_frechet.f90"
     ],
     "src/linalg_expm_frechet.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_fiedler.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
     ],
@@ -3866,7 +4265,27 @@
       "src/linalg_matrix_functions.f90",
       "src/linalg_qz.f90"
     ],
+    "src/linalg_hadamard.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_hankel.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_helmert.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_hessenberg.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_hilbert.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_leslie.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
     ],
@@ -3879,6 +4298,22 @@
     "src/linalg_lu.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
+    ],
+    "src/linalg_matmul_convolution_matrix.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_convolution_matrix.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/linalg_matmul_hankel.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_matmul_toeplitz.f90"
+    ],
+    "src/linalg_matmul_toeplitz.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/signal_spectral.f90"
     ],
     "src/linalg_matrix_equations.f90": [
       "src/kinds.f90",
@@ -3896,6 +4331,10 @@
       "src/linalg_qz.f90",
       "src/linalg_qz_lapack.f90",
       "src/linalg_real_qz.f90"
+    ],
+    "src/linalg_pascal.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
     ],
     "src/linalg_pinvh.f90": [
       "src/kinds.f90",
@@ -4120,6 +4559,17 @@
       "src/math.f90",
       "src/random.f90",
       "src/stats/normal.f90"
+    ],
+    "src/signal_dpss.f90": [
+      "src/kinds.f90"
+    ],
+    "src/signal_spectral.f90": [
+      "src/kinds.f90",
+      "src/signal_dpss.f90",
+      "src/signal_windows_extra.f90"
+    ],
+    "src/signal_windows_extra.f90": [
+      "src/kinds.f90"
     ],
     "src/special/airy.f90": [
       "src/constants.f90",
@@ -5944,14 +6394,89 @@
     "scifort_c_api_generated_lu_complex": "src/c_api/generated/lu_complex_generated.f90",
     "scifort_c_api_generated_lu_real": "src/c_api/generated/lu_real_generated.f90",
     "scifort_c_api_generated_mathieu_values": "src/c_api/generated/mathieu_values_generated.f90",
+    "scifort_c_api_generated_matrix_circulant_complex": "src/c_api/generated/matrix_circulant_complex_generated.f90",
+    "scifort_c_api_generated_matrix_circulant_complex_matrix": "src/c_api/generated/matrix_circulant_complex_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_circulant_cr": "src/c_api/generated/matrix_circulant_cr_generated.f90",
+    "scifort_c_api_generated_matrix_circulant_cr_matrix": "src/c_api/generated/matrix_circulant_cr_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_circulant_rc": "src/c_api/generated/matrix_circulant_rc_generated.f90",
+    "scifort_c_api_generated_matrix_circulant_rc_matrix": "src/c_api/generated/matrix_circulant_rc_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_circulant_real": "src/c_api/generated/matrix_circulant_real_generated.f90",
+    "scifort_c_api_generated_matrix_circulant_real_matrix": "src/c_api/generated/matrix_circulant_real_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_companion_complex": "src/c_api/generated/matrix_companion_complex_generated.f90",
+    "scifort_c_api_generated_matrix_companion_complex_batch": "src/c_api/generated/matrix_companion_complex_batch_generated.f90",
+    "scifort_c_api_generated_matrix_companion_integer": "src/c_api/generated/matrix_companion_integer_generated.f90",
+    "scifort_c_api_generated_matrix_companion_integer_batch": "src/c_api/generated/matrix_companion_integer_batch_generated.f90",
+    "scifort_c_api_generated_matrix_companion_real": "src/c_api/generated/matrix_companion_real_generated.f90",
+    "scifort_c_api_generated_matrix_companion_real_batch": "src/c_api/generated/matrix_companion_real_batch_generated.f90",
+    "scifort_c_api_generated_matrix_convolution_complex": "src/c_api/generated/matrix_convolution_complex_generated.f90",
+    "scifort_c_api_generated_matrix_convolution_complex_batch": "src/c_api/generated/matrix_convolution_complex_batch_generated.f90",
+    "scifort_c_api_generated_matrix_convolution_geometry": "src/c_api/generated/matrix_convolution_geometry_generated.f90",
+    "scifort_c_api_generated_matrix_convolution_integer": "src/c_api/generated/matrix_convolution_integer_generated.f90",
+    "scifort_c_api_generated_matrix_convolution_integer_batch": "src/c_api/generated/matrix_convolution_integer_batch_generated.f90",
+    "scifort_c_api_generated_matrix_convolution_real": "src/c_api/generated/matrix_convolution_real_generated.f90",
+    "scifort_c_api_generated_matrix_convolution_real_batch": "src/c_api/generated/matrix_convolution_real_batch_generated.f90",
+    "scifort_c_api_generated_matrix_dft": "src/c_api/generated/matrix_dft_generated.f90",
     "scifort_c_api_generated_matrix_equation_limits": "src/c_api/generated/matrix_equation_limits_generated.f90",
     "scifort_c_api_generated_matrix_equations_complex": "src/c_api/generated/matrix_equations_complex_generated.f90",
     "scifort_c_api_generated_matrix_equations_real": "src/c_api/generated/matrix_equations_real_generated.f90",
+    "scifort_c_api_generated_matrix_fiedler_complex": "src/c_api/generated/matrix_fiedler_complex_generated.f90",
+    "scifort_c_api_generated_matrix_fiedler_complex_batch": "src/c_api/generated/matrix_fiedler_complex_batch_generated.f90",
+    "scifort_c_api_generated_matrix_fiedler_integer": "src/c_api/generated/matrix_fiedler_integer_generated.f90",
+    "scifort_c_api_generated_matrix_fiedler_integer_batch": "src/c_api/generated/matrix_fiedler_integer_batch_generated.f90",
+    "scifort_c_api_generated_matrix_fiedler_real": "src/c_api/generated/matrix_fiedler_real_generated.f90",
+    "scifort_c_api_generated_matrix_fiedler_real_batch": "src/c_api/generated/matrix_fiedler_real_batch_generated.f90",
     "scifort_c_api_generated_matrix_function_limits": "src/c_api/generated/matrix_function_limits_generated.f90",
     "scifort_c_api_generated_matrix_functions_complex": "src/c_api/generated/matrix_functions_complex_generated.f90",
     "scifort_c_api_generated_matrix_functions_real": "src/c_api/generated/matrix_functions_real_generated.f90",
+    "scifort_c_api_generated_matrix_hadamard_complex": "src/c_api/generated/matrix_hadamard_complex_generated.f90",
+    "scifort_c_api_generated_matrix_hadamard_i32": "src/c_api/generated/matrix_hadamard_i32_generated.f90",
+    "scifort_c_api_generated_matrix_hadamard_i64": "src/c_api/generated/matrix_hadamard_i64_generated.f90",
+    "scifort_c_api_generated_matrix_hadamard_real": "src/c_api/generated/matrix_hadamard_real_generated.f90",
+    "scifort_c_api_generated_matrix_hankel_cc": "src/c_api/generated/matrix_hankel_cc_generated.f90",
+    "scifort_c_api_generated_matrix_hankel_cr": "src/c_api/generated/matrix_hankel_cr_generated.f90",
+    "scifort_c_api_generated_matrix_hankel_rc": "src/c_api/generated/matrix_hankel_rc_generated.f90",
+    "scifort_c_api_generated_matrix_hankel_rr": "src/c_api/generated/matrix_hankel_rr_generated.f90",
+    "scifort_c_api_generated_matrix_helmert": "src/c_api/generated/matrix_helmert_generated.f90",
     "scifort_c_api_generated_matrix_helpers": "src/c_api/generated/matrix_helpers_generated.f90",
+    "scifort_c_api_generated_matrix_hilbert_i64": "src/c_api/generated/matrix_hilbert_i64_generated.f90",
+    "scifort_c_api_generated_matrix_hilbert_real": "src/c_api/generated/matrix_hilbert_real_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_cc": "src/c_api/generated/matrix_leslie_cc_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_cc_batch": "src/c_api/generated/matrix_leslie_cc_batch_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_cr": "src/c_api/generated/matrix_leslie_cr_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_cr_batch": "src/c_api/generated/matrix_leslie_cr_batch_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_i32": "src/c_api/generated/matrix_leslie_i32_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_i64": "src/c_api/generated/matrix_leslie_i64_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_rc": "src/c_api/generated/matrix_leslie_rc_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_rc_batch": "src/c_api/generated/matrix_leslie_rc_batch_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_rr": "src/c_api/generated/matrix_leslie_rr_generated.f90",
+    "scifort_c_api_generated_matrix_leslie_rr_batch": "src/c_api/generated/matrix_leslie_rr_batch_generated.f90",
+    "scifort_c_api_generated_matrix_mm_conv_cc": "src/c_api/generated/matrix_mm_conv_cc_generated.f90",
+    "scifort_c_api_generated_matrix_mm_conv_cc_matrix": "src/c_api/generated/matrix_mm_conv_cc_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_conv_cr": "src/c_api/generated/matrix_mm_conv_cr_generated.f90",
+    "scifort_c_api_generated_matrix_mm_conv_cr_matrix": "src/c_api/generated/matrix_mm_conv_cr_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_conv_rc": "src/c_api/generated/matrix_mm_conv_rc_generated.f90",
+    "scifort_c_api_generated_matrix_mm_conv_rc_matrix": "src/c_api/generated/matrix_mm_conv_rc_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_conv_rr": "src/c_api/generated/matrix_mm_conv_rr_generated.f90",
+    "scifort_c_api_generated_matrix_mm_conv_rr_matrix": "src/c_api/generated/matrix_mm_conv_rr_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_hankel_cc": "src/c_api/generated/matrix_mm_hankel_cc_generated.f90",
+    "scifort_c_api_generated_matrix_mm_hankel_cc_matrix": "src/c_api/generated/matrix_mm_hankel_cc_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_hankel_cr": "src/c_api/generated/matrix_mm_hankel_cr_generated.f90",
+    "scifort_c_api_generated_matrix_mm_hankel_cr_matrix": "src/c_api/generated/matrix_mm_hankel_cr_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_hankel_rc": "src/c_api/generated/matrix_mm_hankel_rc_generated.f90",
+    "scifort_c_api_generated_matrix_mm_hankel_rc_matrix": "src/c_api/generated/matrix_mm_hankel_rc_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_hankel_rr": "src/c_api/generated/matrix_mm_hankel_rr_generated.f90",
+    "scifort_c_api_generated_matrix_mm_hankel_rr_matrix": "src/c_api/generated/matrix_mm_hankel_rr_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_toeplitz_cc": "src/c_api/generated/matrix_mm_toeplitz_cc_generated.f90",
+    "scifort_c_api_generated_matrix_mm_toeplitz_cc_matrix": "src/c_api/generated/matrix_mm_toeplitz_cc_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_toeplitz_cr": "src/c_api/generated/matrix_mm_toeplitz_cr_generated.f90",
+    "scifort_c_api_generated_matrix_mm_toeplitz_cr_matrix": "src/c_api/generated/matrix_mm_toeplitz_cr_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_toeplitz_rc": "src/c_api/generated/matrix_mm_toeplitz_rc_generated.f90",
+    "scifort_c_api_generated_matrix_mm_toeplitz_rc_matrix": "src/c_api/generated/matrix_mm_toeplitz_rc_matrix_generated.f90",
+    "scifort_c_api_generated_matrix_mm_toeplitz_rr": "src/c_api/generated/matrix_mm_toeplitz_rr_generated.f90",
+    "scifort_c_api_generated_matrix_mm_toeplitz_rr_matrix": "src/c_api/generated/matrix_mm_toeplitz_rr_matrix_generated.f90",
     "scifort_c_api_generated_matrix_normal": "src/c_api/generated/matrix_normal_generated.f90",
+    "scifort_c_api_generated_matrix_pascal_i64": "src/c_api/generated/matrix_pascal_i64_generated.f90",
+    "scifort_c_api_generated_matrix_pascal_real": "src/c_api/generated/matrix_pascal_real_generated.f90",
     "scifort_c_api_generated_matrix_summary_batch": "src/c_api/generated/matrix_summary_batch_generated.f90",
     "scifort_c_api_generated_matrix_t": "src/c_api/generated/matrix_t_generated.f90",
     "scifort_c_api_generated_maxwell": "src/c_api/generated/maxwell_generated.f90",
@@ -6378,21 +6903,35 @@
     "scifort_linalg_banded": "src/linalg_banded.f90",
     "scifort_linalg_banded_eigen": "src/linalg_banded_eigen.f90",
     "scifort_linalg_banded_tridiagonal": "src/linalg_banded_tridiagonal.f90",
+    "scifort_linalg_circulant": "src/linalg_circulant.f90",
+    "scifort_linalg_companion": "src/linalg_companion.f90",
+    "scifort_linalg_convolution_matrix": "src/linalg_convolution_matrix.f90",
     "scifort_linalg_dense": "src/linalg_dense.f90",
     "scifort_linalg_dense_eigen": "src/linalg_dense_eigen.f90",
     "scifort_linalg_det_inv": "src/linalg_det_inv.f90",
+    "scifort_linalg_dft": "src/linalg_dft.f90",
     "scifort_linalg_expm": "src/linalg_expm.f90",
     "scifort_linalg_expm_condition": "src/linalg_expm_condition.f90",
     "scifort_linalg_expm_frechet": "src/linalg_expm_frechet.f90",
+    "scifort_linalg_fiedler": "src/linalg_fiedler.f90",
     "scifort_linalg_funm": "src/linalg_funm.f90",
     "scifort_linalg_general_eigen": "src/linalg_general_eigen.f90",
     "scifort_linalg_generalized_eigen": "src/linalg_generalized_eigen.f90",
+    "scifort_linalg_hadamard": "src/linalg_hadamard.f90",
+    "scifort_linalg_hankel": "src/linalg_hankel.f90",
+    "scifort_linalg_helmert": "src/linalg_helmert.f90",
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
+    "scifort_linalg_hilbert": "src/linalg_hilbert.f90",
+    "scifort_linalg_leslie": "src/linalg_leslie.f90",
     "scifort_linalg_logarithm": "src/linalg_logarithm.f90",
     "scifort_linalg_lu": "src/linalg_lu.f90",
+    "scifort_linalg_matmul_convolution_matrix": "src/linalg_matmul_convolution_matrix.f90",
+    "scifort_linalg_matmul_hankel": "src/linalg_matmul_hankel.f90",
+    "scifort_linalg_matmul_toeplitz": "src/linalg_matmul_toeplitz.f90",
     "scifort_linalg_matrix_equations": "src/linalg_matrix_equations.f90",
     "scifort_linalg_matrix_functions": "src/linalg_matrix_functions.f90",
     "scifort_linalg_ordqz": "src/linalg_ordqz.f90",
+    "scifort_linalg_pascal": "src/linalg_pascal.f90",
     "scifort_linalg_pinvh": "src/linalg_pinvh.f90",
     "scifort_linalg_polar": "src/linalg_polar.f90",
     "scifort_linalg_procrustes": "src/linalg_procrustes.f90",
@@ -6537,6 +7076,9 @@
     "scifort_score_batch_bridge": "src/c_api/score_batch_bridge.f90",
     "scifort_semicircular": "src/stats/semicircular.f90",
     "scifort_semicircular_probability_bridge": "src/c_api/semicircular_probability_bridge.f90",
+    "scifort_signal_dpss": "src/signal_dpss.f90",
+    "scifort_signal_spectral": "src/signal_spectral.f90",
+    "scifort_signal_windows_extra": "src/signal_windows_extra.f90",
     "scifort_skellam": "src/stats/skellam.f90",
     "scifort_skellam_probability_bridge": "src/c_api/skellam_probability_bridge.f90",
     "scifort_skewcauchy": "src/stats/skewcauchy.f90",
@@ -6561,6 +7103,7 @@
     "scifort_spheroidal": "src/special/spheroidal.f90",
     "scifort_spheroidal_values_bridge": "src/c_api/spheroidal_values_bridge.f90",
     "scifort_statistical_legacy_bridge": "src/c_api/statistical_legacy_bridge.f90",
+    "scifort_structured_matrix_bridge": "src/c_api/structured_matrix_bridge.f90",
     "scifort_struve": "src/special/struve.f90",
     "scifort_struve_values_bridge": "src/c_api/struve_values_bridge.f90",
     "scifort_student_t": "src/stats/student_t.f90",
@@ -7041,14 +7584,89 @@
     "src/c_api/generated/lu_complex_generated.f90": "638eb018d458b6c691cc18281c4ce05acff8095436ecc6a3c08c16daaeb59ee5",
     "src/c_api/generated/lu_real_generated.f90": "77c73891a4cf110c8ff30e5bf6d1b80eb84bad07efb874ce2e29ba20f93fdda4",
     "src/c_api/generated/mathieu_values_generated.f90": "5bfaf45603e3121408c8191430127144dd4f3e053c94e65a17a5a5bb4e407e89",
+    "src/c_api/generated/matrix_circulant_complex_generated.f90": "eef0929dc5bc9873b50ea21e052878320e5cb0bc90c3ef2993f708b05e3e8cae",
+    "src/c_api/generated/matrix_circulant_complex_matrix_generated.f90": "181badc8ae2b06601afb8b91e36f6e5d430a44502e5b1760897a956c920bc4b6",
+    "src/c_api/generated/matrix_circulant_cr_generated.f90": "f729177841c705d0e4b06e29a7ca794e9f1f43221dc988d1f2123e1d0ed014a0",
+    "src/c_api/generated/matrix_circulant_cr_matrix_generated.f90": "58c4913c8f8a085567ebe347e8a30d987fcf4005224e74b7432a7bb38edd64be",
+    "src/c_api/generated/matrix_circulant_rc_generated.f90": "ef6a877dd8f2cadcde991dcb8b36fcc87f504ada3427544fe46edfd069734d79",
+    "src/c_api/generated/matrix_circulant_rc_matrix_generated.f90": "40ccd1d3d30a7470881f81fb6377b94e4adb4a7bdbf5b2919ecd1daf14837366",
+    "src/c_api/generated/matrix_circulant_real_generated.f90": "ef2d04614f3d08310708fa843b14eb27f69d111ea71a1aa590defcf7732d6921",
+    "src/c_api/generated/matrix_circulant_real_matrix_generated.f90": "58f55cdb525872f3c084ec21c1b3a644a1b918c77637a6af0e5cb0279421c920",
+    "src/c_api/generated/matrix_companion_complex_batch_generated.f90": "4363090760b57bc9ad08060280d8431b1a9d756872147501ead5693841136f0f",
+    "src/c_api/generated/matrix_companion_complex_generated.f90": "f7919acda4aad19ed9a4838e1f462a1af07161aecec47d0abcf82fa794e48479",
+    "src/c_api/generated/matrix_companion_integer_batch_generated.f90": "b9e5c656cde3319c6ccbf4ba7000af69525bb7a02540fb13160a74085b2dd406",
+    "src/c_api/generated/matrix_companion_integer_generated.f90": "5fcb8a0fa899529956e2b4d17992007e87db4ee1f824bad814988ead32e25c05",
+    "src/c_api/generated/matrix_companion_real_batch_generated.f90": "ee0b0409a306590963974a69dd062fcc9e21ad79a1849047bc3f9b86806aa4ec",
+    "src/c_api/generated/matrix_companion_real_generated.f90": "5dd9ca5e0bc4fd8acc95e323b093ded08486008d2e3a241f24f3f5e5f46b5e72",
+    "src/c_api/generated/matrix_convolution_complex_batch_generated.f90": "ed5049c66273ab1df045502efe33249cb1a452183bf99957f2a6691cdd70b639",
+    "src/c_api/generated/matrix_convolution_complex_generated.f90": "19df63d5e6678b70153e16fb68ab7d39c58a13d919d9e68d72ba1f086edcbcb7",
+    "src/c_api/generated/matrix_convolution_geometry_generated.f90": "5a5e5ba690cc369b4f8090cabb4fb266b32ed052fa2734c28c36e24d6f3f08b1",
+    "src/c_api/generated/matrix_convolution_integer_batch_generated.f90": "c6c12fecc9faeaf0e45313e89a34ac38d74f75c6199f39317c928a7dd784353b",
+    "src/c_api/generated/matrix_convolution_integer_generated.f90": "96a7fe885e659f46904bba83aa594d9106bfc7d20ac66797145c33e8542fac91",
+    "src/c_api/generated/matrix_convolution_real_batch_generated.f90": "e3190b3ddefb6eba6da869e04b3207c681e5fb3adf64c96333007ffa1f406953",
+    "src/c_api/generated/matrix_convolution_real_generated.f90": "0ecbc81f020112523b27823dfbc8a5abefc7297df2f6287dc7cc59c5c8e906bc",
+    "src/c_api/generated/matrix_dft_generated.f90": "79dd260a20bf773ac0911379d25948168c459593ce1bd40fe849725a319fc2d5",
     "src/c_api/generated/matrix_equation_limits_generated.f90": "9378d728f20aa8fbe4fd0c6dc5733890f20c28ec8bdd750c8ccca9a0b9a87f42",
     "src/c_api/generated/matrix_equations_complex_generated.f90": "22b31897a9867dd044ea4170ad1e85e95e0a40cbc048f6bf4913e6268b2e49a8",
     "src/c_api/generated/matrix_equations_real_generated.f90": "4e1aa6bc7407479efc5361c6e45534bcd4ca8287a8075e969555b52bb522b50e",
+    "src/c_api/generated/matrix_fiedler_complex_batch_generated.f90": "330abb8364b75e40c84286a9d4e6d20bb2f66f745690694184fc9c5803ab0134",
+    "src/c_api/generated/matrix_fiedler_complex_generated.f90": "32a58d7891f38c2b08f562d04050937644fa9d20f396d66588b01414a73190c6",
+    "src/c_api/generated/matrix_fiedler_integer_batch_generated.f90": "ca0b9ef23e65980f6b4724c444238d0142ac844d8305bfbfcf9dfe3fb51300b0",
+    "src/c_api/generated/matrix_fiedler_integer_generated.f90": "ed14f9ca0b32c05fe6866b876eecb64c39b1f6e575cfb07df6135d9b97fed6ac",
+    "src/c_api/generated/matrix_fiedler_real_batch_generated.f90": "fcc152f661a25ea1780f073f521b36ecafe03a1a44363907b49d53209eccfc9c",
+    "src/c_api/generated/matrix_fiedler_real_generated.f90": "a8d6770785148bd2729d910223cf1af610eafc50f3e5aee16035d3bbcc708033",
     "src/c_api/generated/matrix_function_limits_generated.f90": "9c1d341ee8a4dba7bb2a83a06f5a373be1a8b33bce581093a4a5ebe0f6509157",
     "src/c_api/generated/matrix_functions_complex_generated.f90": "b4406b54ed3f23bbd80e6f34219ef0c5d107e219518635d2bc6922fb9db8cbaf",
     "src/c_api/generated/matrix_functions_real_generated.f90": "5ed75bef40491e28578cda805609804b93dca23415c9de8122809835b68dc65a",
+    "src/c_api/generated/matrix_hadamard_complex_generated.f90": "1d23c3d83cb44e68494a5193a075149493500ec316e39d6056fbac79c3d159d7",
+    "src/c_api/generated/matrix_hadamard_i32_generated.f90": "355d6746bc37d69dfce4add23973272d39bcf49d049455390431a7a9b7560ed6",
+    "src/c_api/generated/matrix_hadamard_i64_generated.f90": "05b24829efaa84553480f96537bfcab7e6898c94d7d528be2b98835f67bdea15",
+    "src/c_api/generated/matrix_hadamard_real_generated.f90": "9c772b0a76a76d8bc84ba011a94f1f78558c3a39f66eeecf718202898a94115a",
+    "src/c_api/generated/matrix_hankel_cc_generated.f90": "7e266867c4868493f7c9b332d54782c6ad90c8a22592c8104d193b80b23a848f",
+    "src/c_api/generated/matrix_hankel_cr_generated.f90": "2744ff4feda40dd42b23b835a22dcbc17cee7f382c52531d8471487959234001",
+    "src/c_api/generated/matrix_hankel_rc_generated.f90": "760dbc0e5aa17b72518acea8b6904ba29bb475c41625a88474acc8c550a8189e",
+    "src/c_api/generated/matrix_hankel_rr_generated.f90": "2581aa5b9c2bb77058b5ca6b475eb1cb497a6fa2a6ceaf4bf69393bdfb3d91e8",
+    "src/c_api/generated/matrix_helmert_generated.f90": "ac1e7b097007b6f2f73b2a4744066a840fe736b49fac4e8ceb00e58ef24c0fd0",
     "src/c_api/generated/matrix_helpers_generated.f90": "44692a5f0358ff147b968a8d2b95cbf033d87ba02899c3f670c9ee1df0095eb5",
+    "src/c_api/generated/matrix_hilbert_i64_generated.f90": "0595c67e760101b6c7e6983f68c9add1f63186f88645a28907b57b5ce10de58f",
+    "src/c_api/generated/matrix_hilbert_real_generated.f90": "5ec48b53713c18bf62d3294754fe175f9553b85ae9b965fee24a28662973692b",
+    "src/c_api/generated/matrix_leslie_cc_batch_generated.f90": "5615e11b08ff42b25d0ce8fcb6da64a31ecdc99bd5e5c0d16d16e57d096fdbcb",
+    "src/c_api/generated/matrix_leslie_cc_generated.f90": "4a0197a24dde78b2cd1d7f8d0895a14dfabeace85a91bab72522f1f98d4bb04a",
+    "src/c_api/generated/matrix_leslie_cr_batch_generated.f90": "d3179fd424373291db5d78a4c1d971820aff886bec9887adc734fe373d1d87f9",
+    "src/c_api/generated/matrix_leslie_cr_generated.f90": "80a08c3217984dd41d7d5988762ca3edd80cb771293545fbeaaa00bf44b19685",
+    "src/c_api/generated/matrix_leslie_i32_generated.f90": "22b7ea1674cfba77131ea043fd70713a6143a839168d41dd6e8d03dd01850631",
+    "src/c_api/generated/matrix_leslie_i64_generated.f90": "6cda5e4d03f6883cb4bc9aae06f561a3468ebdd35321b67644d29fe5609887ef",
+    "src/c_api/generated/matrix_leslie_rc_batch_generated.f90": "73bb3c0d184cdb34720964d5d94740f73a33544500ecaed4addd8e6113b812c7",
+    "src/c_api/generated/matrix_leslie_rc_generated.f90": "1466cb8989719e3e0d41a71cc02d819f6c91e212086842b38c472f6817141545",
+    "src/c_api/generated/matrix_leslie_rr_batch_generated.f90": "af30901384b81d1d838525153b7b45296241c62b0e53deaab2c84be4e6fda517",
+    "src/c_api/generated/matrix_leslie_rr_generated.f90": "f09475302d17795d9e7a79822a021a3ae03405d9bdb17a661bb8ac6d38d71bf1",
+    "src/c_api/generated/matrix_mm_conv_cc_generated.f90": "3e1614118ff5d8ffb56e92147a8ed1cd4a899649b05260dac1ccd4c242e0ae81",
+    "src/c_api/generated/matrix_mm_conv_cc_matrix_generated.f90": "7f46ee5298a2b10e22afdaf875ef85b51149046ad07c0f2a5362724390c9f95e",
+    "src/c_api/generated/matrix_mm_conv_cr_generated.f90": "24907f41e579df0f57f65e65c5c29d3cd6d9d84b64bb72cb587a713f6deeac0a",
+    "src/c_api/generated/matrix_mm_conv_cr_matrix_generated.f90": "8750dc1fb3cbada546c79664af51dc73e4b1eef038efe4b5ba735f011cfa802a",
+    "src/c_api/generated/matrix_mm_conv_rc_generated.f90": "413b0af76f20d9429347dd4c409762128e68ae3c98adb46352e6f261dd4ca387",
+    "src/c_api/generated/matrix_mm_conv_rc_matrix_generated.f90": "68811647b5aff154379749871702dfcab9f67bb09f27402a99943163ce660f22",
+    "src/c_api/generated/matrix_mm_conv_rr_generated.f90": "b917a5dba80e3a2340e62dc3e629a80a39ca7e6f95bfa85f9e14e61049333a9d",
+    "src/c_api/generated/matrix_mm_conv_rr_matrix_generated.f90": "a2d8b8b3079a2236ee47eab65cbb163a6e382b38ffa99693f6458ffc501f2801",
+    "src/c_api/generated/matrix_mm_hankel_cc_generated.f90": "37f451640221e05c4eec601a9ebf01d322515b76b0e4385ae6e770058daab3ac",
+    "src/c_api/generated/matrix_mm_hankel_cc_matrix_generated.f90": "c7cdaec7e8f1beee1d1e051905fbf2434a1d00206f801d577093c7610e0466bf",
+    "src/c_api/generated/matrix_mm_hankel_cr_generated.f90": "839faf910954a1cd7a12c44ee30f0af133a962030c20b5c618d90eaeaa0ca288",
+    "src/c_api/generated/matrix_mm_hankel_cr_matrix_generated.f90": "cf79318b721c01ac438d82666d4ba27e3ebfd411217ae3aee09078e18edb1945",
+    "src/c_api/generated/matrix_mm_hankel_rc_generated.f90": "be4a711098dbee96fbf4405215ccb6b9f2d9fafe9d28ff2b56d3faadcfe6416f",
+    "src/c_api/generated/matrix_mm_hankel_rc_matrix_generated.f90": "9f899bac03b8188db799c2dcf522193786ebd68bf0dfbe4fba9218cc7697b327",
+    "src/c_api/generated/matrix_mm_hankel_rr_generated.f90": "20a85fad700bffd5c3cb09d1d8e6f4a892e537516339344a5ec13474ab629b92",
+    "src/c_api/generated/matrix_mm_hankel_rr_matrix_generated.f90": "28235533bb234b09763f9ad7d3503c818d6e6eab28660abf9629e4065bc28a20",
+    "src/c_api/generated/matrix_mm_toeplitz_cc_generated.f90": "f10f652ea441a3e2abc927340b28497172aa4a7eefc7d73472f7cb2dec97c260",
+    "src/c_api/generated/matrix_mm_toeplitz_cc_matrix_generated.f90": "e9f3fae0013e56eb581118797d74c116e6d9d2436ba766606b2eb1d2e93efa53",
+    "src/c_api/generated/matrix_mm_toeplitz_cr_generated.f90": "6690239759b5b884e484507e965deb9a255136e3c0f97ffa968058f7f907db78",
+    "src/c_api/generated/matrix_mm_toeplitz_cr_matrix_generated.f90": "23af7ccd7fc936e01b4de05d8caaff707a4b04c9be4e4381146a048beae6b30a",
+    "src/c_api/generated/matrix_mm_toeplitz_rc_generated.f90": "acb22a5e8255630fcb38c783a76cd583f9225855ce4462a496deedbb009065f4",
+    "src/c_api/generated/matrix_mm_toeplitz_rc_matrix_generated.f90": "13d35474580dbab896972df0309958283d99953ea54814697c16fc94d509c2dc",
+    "src/c_api/generated/matrix_mm_toeplitz_rr_generated.f90": "766f2a2d910463fef3362471b5c742adb87b4150b7cdc1603b7f4f8b25e27023",
+    "src/c_api/generated/matrix_mm_toeplitz_rr_matrix_generated.f90": "1f4a2d303ae7f88f46f5ca3405bfb973a8249aaeb388923829e34c7a38ab9ee9",
     "src/c_api/generated/matrix_normal_generated.f90": "c2ce9aee5194ba90ad4f698b538ff0c99847a1f480d34033df7f584d7ba08b28",
+    "src/c_api/generated/matrix_pascal_i64_generated.f90": "d9470ec56295af7f7b0c2041f0e9c2d8f12ada38985d3f988c5403257ff967af",
+    "src/c_api/generated/matrix_pascal_real_generated.f90": "b5b9e3ee89713ec31b989a75fa062d2b34786ce1002a8821417e0722f885ff03",
     "src/c_api/generated/matrix_summary_batch_generated.f90": "5248b5fbaf1c6afdfa0e6c9b638333b96dd07b0fcd8f6df2b6ae95f898bbe0a4",
     "src/c_api/generated/matrix_t_generated.f90": "d130808a974b8cc6737c3fa433cff9968c6180b7deeff39169d127c7de36f931",
     "src/c_api/generated/maxwell_generated.f90": "256a8fea7c72d751cbe62c648e28db926d8228782e7bd8495abfdf04ca309440",
@@ -7322,6 +7940,7 @@
     "src/c_api/spherical_bessel_values_bridge.f90": "f2e11c2064ca4e65c64d32529d49037bc71beb39a194864ba92477bb93ec2c90",
     "src/c_api/spheroidal_values_bridge.f90": "128b9b167ed6dd9e9f2939b5f0e64219b1417e72f06bf028757f3070f3ea7ab5",
     "src/c_api/statistical_legacy_bridge.f90": "3d50d17ad72e95bd465e4b2fc1089f04e6e79ea7d6800f83e47525a93cb295cc",
+    "src/c_api/structured_matrix_bridge.f90": "c6fc96a47a74780a646acc78ce9f8f46860259d8bfa8e04c5dec15b4d24813e3",
     "src/c_api/struve_values_bridge.f90": "999c4aea2f9a56552b197af619685404f0b7c8e94bca891a491a133b638053c9",
     "src/c_api/studentized_range_probability_bridge.f90": "f87ee7aa390105735ce59623401c7ceba845d4c14cfc0dee05b3cf20d979f6d6",
     "src/c_api/subspace_bridge.f90": "390af42dc7be625fa459e312308c62e7543bcf136871ed40211d10defda96b24",
@@ -7421,21 +8040,35 @@
     "src/linalg_banded.f90": "a98d587ce575c8f550292e35c17017e237b1e4c467e019e2f68b2d7da7e952e0",
     "src/linalg_banded_eigen.f90": "6e430ad8f6228156701b0f66ab9becdb7e78d78d44fca4f7a4a25ba87784052f",
     "src/linalg_banded_tridiagonal.f90": "b64bc5c37b533c259cfbc1e9b0101ccb3d05e5033b7d714b20ca50bfa98584ee",
+    "src/linalg_circulant.f90": "3f02d89dd5003cfedc909de459e194d3df6c04d9691babe1a23d68823145c228",
+    "src/linalg_companion.f90": "a08b7c5f887cc6787cedbc5273180208b044fb942e2ac65102d9b970f1e64536",
+    "src/linalg_convolution_matrix.f90": "2d0247a4c9f00571bdb603e135d4fe3e5b9201311dd2bccf95a8c36ed1e650a9",
     "src/linalg_dense.f90": "942cb612142afe8fab4e7b813c783397314e134e0bcc6d5b45fa15e0ec8b3ef7",
     "src/linalg_dense_eigen.f90": "145af155ec12a205486a36335216817940381c1303177dae3084aece6b14d0ea",
     "src/linalg_det_inv.f90": "622cc4e5b0ea785135021dbdc482ea9da971529b4e253a0d6ecdb30bd69254b9",
+    "src/linalg_dft.f90": "411827e1fbcbaeb4868bdef9efcf737cfa0db83ad99c5e1541c672621eaea0fb",
     "src/linalg_expm.f90": "05e847710eab2f207987b15ba3bbcb79dc13cebfcbf60d0fcac3dfaaf585c6ff",
     "src/linalg_expm_condition.f90": "410ef63f3df42b68ecdd21e7ae9e58a9ee000b133f06414d817fd23e97da66e6",
     "src/linalg_expm_frechet.f90": "65c12508b36d194a83406e703ddcc3d66df1c86962efd4394d0ce255ab62f705",
+    "src/linalg_fiedler.f90": "317453f732de3d348ebd47bdeb3864195d1942c65db0ded5a97a794ade1a0c9b",
     "src/linalg_funm.f90": "6143e28681aeea24c1ee0cd86d83c9494c5b2194dd75949d56391be7c04e8f94",
     "src/linalg_general_eigen.f90": "6305b2463886cbc40c1fc89ff17062bce8673c78a0c64524ea5e2b2e59d33282",
     "src/linalg_generalized_eigen.f90": "f7562265f587a84fe2138529c2c124df67125930de9484c5f69ddcb072c9c948",
+    "src/linalg_hadamard.f90": "3c1e78d34e5370614ebdb4458ee48aa7faee531575e50cbb3d3ad4a9635e1c87",
+    "src/linalg_hankel.f90": "b5cba5b8028055d39a53f0f3d747fffe5bbc22ad3329526b9bf7cb214dc44750",
+    "src/linalg_helmert.f90": "64508fe9abb6ee39211af604280c58458812efb532c3f988fb0bda37a2fc1923",
     "src/linalg_hessenberg.f90": "1fa8df45b2d34cb60a87d8871f63aa1b89abe8a34b7ca31313262d83032d47c2",
+    "src/linalg_hilbert.f90": "2c490a580484c1d24d0b70436fe66e8ae2bf9419c80c83e073e0809b8b766d74",
+    "src/linalg_leslie.f90": "0352b4b978d324d4f54e9f966dcc2cb2bf3a373073f49cdc27c50a2dccef02a4",
     "src/linalg_logarithm.f90": "d90215962f9c34f70aa2fb37ddf1c0eb1d6510e6320199e6c848c4cdb52b8759",
     "src/linalg_lu.f90": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6",
+    "src/linalg_matmul_convolution_matrix.f90": "ee6cde906392e2c99aff8138bee4062b6e5ebca61c761f43efda4b65298b206d",
+    "src/linalg_matmul_hankel.f90": "059478ccf47573597ac2adf977774d324dd0a0a24ababd104e809622154491b9",
+    "src/linalg_matmul_toeplitz.f90": "e9ad6049ba2d7a698201907401e03d81bca309b4e036bc4bb051c88691a39b2f",
     "src/linalg_matrix_equations.f90": "0720983ff1dda9388a35549fcbd0b2b956fa0da0850c076b09fe1997a15ce3d1",
     "src/linalg_matrix_functions.f90": "abcc507d32407245998d9d769c4d04fc1be0a4443d9a60af5af9ea8b8e8a1bbe",
     "src/linalg_ordqz.f90": "a775a8b8024d3c19437a25a701c5e488a230e02b14ba766255e2030d0b85212d",
+    "src/linalg_pascal.f90": "d383cd2c6e30ac60f2d9d50aea5d7228c51a6e9d19bb4ab8772da16fb60c335f",
     "src/linalg_pinvh.f90": "354b734c3d7558ba058bfaded4f5639f3f5179f260f39086159a7f0b2b294243",
     "src/linalg_polar.f90": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c",
     "src/linalg_procrustes.f90": "7a89a16cc790e5bf544dc11c943bc8120790ddb9707c3c71edcdb7c7aa2318de",
@@ -7454,6 +8087,9 @@
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
+    "src/signal_dpss.f90": "b1d6279df8cd8ca0032ae85b9205824a93c1f28867d2e55c31709808729cc167",
+    "src/signal_spectral.f90": "77283c0c5c14214e9a9c95c04ac9d737ee5153444a1027d38acd2f2d14f082a6",
+    "src/signal_windows_extra.f90": "312d90d785c6c653f0b7358fe2783265e9be0c6ea5a0ddef0abadc07cd388783",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
     "src/special/bessel_classic.f90": "f1c19c9df03960ddba259fe66ee6aaf8fa1879cbaa745e126eea10817a1fb2bd",
@@ -8479,15 +9115,108 @@
     "src/special/mathieu.f90",
     "src/c_api/mathieu_values_bridge.f90",
     "src/c_api/generated/mathieu_values_generated.f90",
+    "src/signal_dpss.f90",
+    "src/signal_windows_extra.f90",
+    "src/signal_spectral.f90",
+    "src/linalg_circulant.f90",
+    "src/c_api/generated/matrix_circulant_complex_generated.f90",
+    "src/c_api/generated/matrix_circulant_complex_matrix_generated.f90",
+    "src/c_api/generated/matrix_circulant_cr_generated.f90",
+    "src/c_api/generated/matrix_circulant_cr_matrix_generated.f90",
+    "src/c_api/generated/matrix_circulant_rc_generated.f90",
+    "src/c_api/generated/matrix_circulant_rc_matrix_generated.f90",
+    "src/c_api/generated/matrix_circulant_real_generated.f90",
+    "src/c_api/generated/matrix_circulant_real_matrix_generated.f90",
+    "src/linalg_companion.f90",
+    "src/c_api/generated/matrix_companion_complex_batch_generated.f90",
+    "src/c_api/generated/matrix_companion_complex_generated.f90",
+    "src/c_api/generated/matrix_companion_integer_batch_generated.f90",
+    "src/c_api/generated/matrix_companion_integer_generated.f90",
+    "src/c_api/generated/matrix_companion_real_batch_generated.f90",
+    "src/c_api/generated/matrix_companion_real_generated.f90",
+    "src/linalg_convolution_matrix.f90",
+    "src/c_api/generated/matrix_convolution_complex_batch_generated.f90",
+    "src/c_api/generated/matrix_convolution_complex_generated.f90",
+    "src/c_api/structured_matrix_bridge.f90",
+    "src/c_api/generated/matrix_convolution_geometry_generated.f90",
+    "src/c_api/generated/matrix_convolution_integer_batch_generated.f90",
+    "src/c_api/generated/matrix_convolution_integer_generated.f90",
+    "src/c_api/generated/matrix_convolution_real_batch_generated.f90",
+    "src/c_api/generated/matrix_convolution_real_generated.f90",
+    "src/linalg_dft.f90",
+    "src/c_api/generated/matrix_dft_generated.f90",
     "src/linalg_matrix_equations.f90",
     "src/c_api/generated/matrix_equation_limits_generated.f90",
     "src/c_api/generated/matrix_equations_complex_generated.f90",
     "src/c_api/generated/matrix_equations_real_generated.f90",
+    "src/linalg_fiedler.f90",
+    "src/c_api/generated/matrix_fiedler_complex_batch_generated.f90",
+    "src/c_api/generated/matrix_fiedler_complex_generated.f90",
+    "src/c_api/generated/matrix_fiedler_integer_batch_generated.f90",
+    "src/c_api/generated/matrix_fiedler_integer_generated.f90",
+    "src/c_api/generated/matrix_fiedler_real_batch_generated.f90",
+    "src/c_api/generated/matrix_fiedler_real_generated.f90",
     "src/c_api/generated/matrix_function_limits_generated.f90",
     "src/c_api/generated/matrix_functions_complex_generated.f90",
     "src/c_api/generated/matrix_functions_real_generated.f90",
+    "src/linalg_hadamard.f90",
+    "src/c_api/generated/matrix_hadamard_complex_generated.f90",
+    "src/c_api/generated/matrix_hadamard_i32_generated.f90",
+    "src/c_api/generated/matrix_hadamard_i64_generated.f90",
+    "src/c_api/generated/matrix_hadamard_real_generated.f90",
+    "src/linalg_hankel.f90",
+    "src/c_api/generated/matrix_hankel_cc_generated.f90",
+    "src/c_api/generated/matrix_hankel_cr_generated.f90",
+    "src/c_api/generated/matrix_hankel_rc_generated.f90",
+    "src/c_api/generated/matrix_hankel_rr_generated.f90",
+    "src/linalg_helmert.f90",
+    "src/c_api/generated/matrix_helmert_generated.f90",
     "src/c_api/generated/matrix_helpers_generated.f90",
+    "src/linalg_hilbert.f90",
+    "src/c_api/generated/matrix_hilbert_i64_generated.f90",
+    "src/c_api/generated/matrix_hilbert_real_generated.f90",
+    "src/linalg_leslie.f90",
+    "src/c_api/generated/matrix_leslie_cc_batch_generated.f90",
+    "src/c_api/generated/matrix_leslie_cc_generated.f90",
+    "src/c_api/generated/matrix_leslie_cr_batch_generated.f90",
+    "src/c_api/generated/matrix_leslie_cr_generated.f90",
+    "src/c_api/generated/matrix_leslie_i32_generated.f90",
+    "src/c_api/generated/matrix_leslie_i64_generated.f90",
+    "src/c_api/generated/matrix_leslie_rc_batch_generated.f90",
+    "src/c_api/generated/matrix_leslie_rc_generated.f90",
+    "src/c_api/generated/matrix_leslie_rr_batch_generated.f90",
+    "src/c_api/generated/matrix_leslie_rr_generated.f90",
+    "src/linalg_matmul_toeplitz.f90",
+    "src/linalg_matmul_convolution_matrix.f90",
+    "src/c_api/generated/matrix_mm_conv_cc_generated.f90",
+    "src/c_api/generated/matrix_mm_conv_cc_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_conv_cr_generated.f90",
+    "src/c_api/generated/matrix_mm_conv_cr_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_conv_rc_generated.f90",
+    "src/c_api/generated/matrix_mm_conv_rc_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_conv_rr_generated.f90",
+    "src/c_api/generated/matrix_mm_conv_rr_matrix_generated.f90",
+    "src/linalg_matmul_hankel.f90",
+    "src/c_api/generated/matrix_mm_hankel_cc_generated.f90",
+    "src/c_api/generated/matrix_mm_hankel_cc_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_hankel_cr_generated.f90",
+    "src/c_api/generated/matrix_mm_hankel_cr_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_hankel_rc_generated.f90",
+    "src/c_api/generated/matrix_mm_hankel_rc_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_hankel_rr_generated.f90",
+    "src/c_api/generated/matrix_mm_hankel_rr_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_toeplitz_cc_generated.f90",
+    "src/c_api/generated/matrix_mm_toeplitz_cc_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_toeplitz_cr_generated.f90",
+    "src/c_api/generated/matrix_mm_toeplitz_cr_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_toeplitz_rc_generated.f90",
+    "src/c_api/generated/matrix_mm_toeplitz_rc_matrix_generated.f90",
+    "src/c_api/generated/matrix_mm_toeplitz_rr_generated.f90",
+    "src/c_api/generated/matrix_mm_toeplitz_rr_matrix_generated.f90",
     "src/c_api/generated/matrix_normal_generated.f90",
+    "src/linalg_pascal.f90",
+    "src/c_api/generated/matrix_pascal_i64_generated.f90",
+    "src/c_api/generated/matrix_pascal_real_generated.f90",
     "src/c_api/matrix_summary_batch_bridge.f90",
     "src/c_api/generated/matrix_summary_batch_generated.f90",
     "src/c_api/generated/matrix_t_generated.f90",

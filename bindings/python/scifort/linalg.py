@@ -2,6 +2,7 @@
 """Python layouts and result conventions above generated native SVD/QR calls."""
 from typing import NamedTuple
 import numpy as np
+from ._structured_matrices import StructuredMatrices
 
 
 class LeastSquaresResult(NamedTuple):
@@ -126,12 +127,13 @@ def _numeric(value,name,rank):
     return array
 
 
-class LinearAlgebra:
+class LinearAlgebra(StructuredMatrices):
     """Native dense SVD/QR operations and unchanged access to earlier linalg helpers.
 
     New convenience methods return arrays/tuples and raise LinAlgError on native
     failure. The generated groups remain available for status and caller-buffer use.
     """
+    _matrix_numeric=staticmethod(_numeric)
     def __init__(self,raw,svd_real,svd_complex,qr_real,qr_complex,qr_real_matrix,qr_complex_matrix,
                  *,decompositions=None):
         self._raw=raw

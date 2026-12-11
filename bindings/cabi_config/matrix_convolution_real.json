@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_convolution_matrix.f90",
+  "module": "scifort_linalg_convolution_matrix",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_convolution_real",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_CONVOLUTION_REAL_H",
+  "functions": {},
+  "excluded": {
+    "convolution_matrix_rows": "Selected by another structured-matrix manifest or integration bridge."
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "rows": "candidate rows extent",
+    "cols": "candidate cols extent"
+  },
+  "subroutines": {
+    "convolution_matrix": {
+      "symbol": "scifort_matrix_convolution_real_convolution_matrix_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m"
+        ],
+        "matrix": [
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct matrices for full, same or valid discrete convolution.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "coefficients, length m >= 1",
+        "matrix": "matrix; k from convolution_matrix_rows",
+        "status": "linalg_status_* outcome",
+        "mode": "'full' (default), 'same', or 'valid'"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_convolution_real_generated.f90",
+    "header": "include/scifort_generated_matrix_convolution_real.h",
+    "coverage": "bindings/cabi_config/matrix_convolution_real_coverage.json",
+    "shape_documentation": "docs/matrix_convolution_real_shapes.md"
+  },
+  "generic_specifics": {
+    "convolution_matrix": "convolution_matrix_real"
+  }
+}

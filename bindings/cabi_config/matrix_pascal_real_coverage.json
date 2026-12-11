@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "n",
+        "p",
+        "status",
+        "kind"
+      ],
+      "character_inputs": {
+        "kind": {
+          "lower": 1,
+          "symmetric": 0,
+          "upper": 2
+        }
+      },
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "dimension_order": [
+        "order"
+      ],
+      "dimensions": {
+        "order": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "invpascal_real",
+      "optional_promoted_to_required": [
+        "kind"
+      ],
+      "procedure": "invpascal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "order": {
+            "argument": "p",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "order": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "p": [
+          "order",
+          "order"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_pascal_real_invpascal_f64"
+      ]
+    },
+    {
+      "procedure": "invpascal_exact_decimal",
+      "reason": "Exact decimal character storage needs a separately reviewed C string protocol.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "n",
+        "p",
+        "status",
+        "kind"
+      ],
+      "character_inputs": {
+        "kind": {
+          "lower": 1,
+          "symmetric": 0,
+          "upper": 2
+        }
+      },
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "dimension_order": [
+        "order"
+      ],
+      "dimensions": {
+        "order": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "pascal_real",
+      "optional_promoted_to_required": [
+        "kind"
+      ],
+      "procedure": "pascal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "order": {
+            "argument": "p",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "order": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "p": [
+          "order",
+          "order"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_pascal_real_pascal_f64"
+      ]
+    },
+    {
+      "procedure": "pascal_exact_decimal",
+      "reason": "Exact decimal character storage needs a separately reviewed C string protocol.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/linalg_pascal.f90",
+  "source_sha256": "d383cd2c6e30ac60f2d9d50aea5d7228c51a6e9d19bb4ab8772da16fb60c335f"
+}

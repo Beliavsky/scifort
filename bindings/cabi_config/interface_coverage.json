@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2880,
+    "array_adapters": 2899,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4170,
-    "python": 4072,
+    "exports": 4193,
+    "python": 4091,
     "scalar": 1192
   },
   "procedures": [
@@ -20041,6 +20041,43 @@
       "python": "tridiagonal_eigen.eigvalsh_tridiagonal"
     },
     {
+      "array_adapter": "scifort_matrix_circulant_complex_circulant_f64",
+      "module": "scifort_linalg_circulant",
+      "procedure": "circulant",
+      "python": "matrix_circulant_complex.circulant"
+    },
+    {
+      "array_adapter": "scifort_matrix_circulant_complex_matrix_solve_circulant_f64",
+      "module": "scifort_linalg_circulant",
+      "procedure": "solve_circulant",
+      "python": "matrix_circulant_complex_matrix.solve_circulant"
+    },
+    {
+      "array_adapter": "scifort_matrix_companion_integer_batch_companion_f64",
+      "module": "scifort_linalg_companion",
+      "procedure": "companion",
+      "python": "matrix_companion_integer_batch.companion"
+    },
+    {
+      "array_adapter": "scifort_matrix_companion_integer_batch_fiedler_companion_f64",
+      "module": "scifort_linalg_companion",
+      "procedure": "fiedler_companion",
+      "python": "matrix_companion_integer_batch.fiedler_companion"
+    },
+    {
+      "array_adapter": "scifort_matrix_convolution_integer_batch_convolution_matrix_i32",
+      "module": "scifort_linalg_convolution_matrix",
+      "procedure": "convolution_matrix",
+      "python": "matrix_convolution_integer_batch.convolution_matrix"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Selected by another structured-matrix manifest or integration bridge.",
+      "module": "scifort_linalg_convolution_matrix",
+      "procedure": "convolution_matrix_rows",
+      "scalar_generated": false
+    },
+    {
       "array_adapter": "scifort_complex_cho_factor_f64",
       "module": "scifort_linalg_dense",
       "procedure": "cho_factor",
@@ -20101,6 +20138,12 @@
       "python": "det_inv_complex.inv"
     },
     {
+      "array_adapter": "scifort_matrix_dft_dft_f64",
+      "module": "scifort_linalg_dft",
+      "procedure": "dft",
+      "python": "matrix_dft.dft"
+    },
+    {
       "array_adapter": "scifort_expm_complex_batch_f64",
       "module": "scifort_linalg_expm",
       "procedure": "expm",
@@ -20124,6 +20167,12 @@
       "native_constant": true,
       "procedure": "expm_frechet_max_order",
       "python": "matrix_limits.expm_frechet_max_order"
+    },
+    {
+      "array_adapter": "scifort_matrix_fiedler_integer_batch_fiedler_i32",
+      "module": "scifort_linalg_fiedler",
+      "procedure": "fiedler",
+      "python": "matrix_fiedler_integer_batch.fiedler"
     },
     {
       "array_adapter": "scifort_funm_complex_funm_f64",
@@ -20176,10 +20225,53 @@
       "python": "generalized_eig_cc.eigvals"
     },
     {
+      "array_adapter": "scifort_matrix_hadamard_complex_hadamard_f64",
+      "module": "scifort_linalg_hadamard",
+      "procedure": "hadamard",
+      "python": "matrix_hadamard_complex.hadamard"
+    },
+    {
+      "array_adapter": "scifort_matrix_hankel_cc_hankel_f64",
+      "module": "scifort_linalg_hankel",
+      "procedure": "hankel",
+      "python": "matrix_hankel_cc.hankel"
+    },
+    {
+      "array_adapter": "scifort_matrix_helmert_helmert_f64",
+      "module": "scifort_linalg_helmert",
+      "procedure": "helmert",
+      "python": "matrix_helmert.helmert"
+    },
+    {
       "array_adapter": "scifort_hessenberg_complex_f64",
       "module": "scifort_linalg_hessenberg",
       "procedure": "hessenberg",
       "python": "matrix_methods_complex.hessenberg"
+    },
+    {
+      "array_adapter": "scifort_matrix_hilbert_real_hilbert_f64",
+      "module": "scifort_linalg_hilbert",
+      "procedure": "hilbert",
+      "python": "matrix_hilbert_real.hilbert"
+    },
+    {
+      "array_adapter": "scifort_matrix_hilbert_i64_invhilbert_i64",
+      "module": "scifort_linalg_hilbert",
+      "procedure": "invhilbert",
+      "python": "matrix_hilbert_i64.invhilbert"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Exact decimal character storage needs a separately reviewed C string protocol.",
+      "module": "scifort_linalg_hilbert",
+      "procedure": "invhilbert_exact_decimal",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_matrix_leslie_cc_batch_leslie_f64",
+      "module": "scifort_linalg_leslie",
+      "procedure": "leslie",
+      "python": "matrix_leslie_cc_batch.leslie"
     },
     {
       "array_adapter": "scifort_logarithm_complex_fractional_matrix_power_f64",
@@ -20229,6 +20321,24 @@
       "module": "scifort_linalg_lu",
       "procedure": "lu_permuted",
       "python": "lu_complex.lu_permuted"
+    },
+    {
+      "array_adapter": "scifort_matrix_mm_conv_cc_matrix_matmul_convolution_matrix_f64",
+      "module": "scifort_linalg_matmul_convolution_matrix",
+      "procedure": "matmul_convolution_matrix",
+      "python": "matrix_mm_conv_cc_matrix.matmul_convolution_matrix"
+    },
+    {
+      "array_adapter": "scifort_matrix_mm_hankel_cc_matrix_matmul_hankel_f64",
+      "module": "scifort_linalg_matmul_hankel",
+      "procedure": "matmul_hankel",
+      "python": "matrix_mm_hankel_cc_matrix.matmul_hankel"
+    },
+    {
+      "array_adapter": "scifort_matrix_mm_toeplitz_cc_matrix_matmul_toeplitz_f64",
+      "module": "scifort_linalg_matmul_toeplitz",
+      "procedure": "matmul_toeplitz",
+      "python": "matrix_mm_toeplitz_cc_matrix.matmul_toeplitz"
     },
     {
       "array_adapter": "scifort_matrix_equation_max_unknowns_i32",
@@ -20317,6 +20427,32 @@
       "c_manifest_exclusion": "Callback interface or selected by another reviewed Schur/QZ manifest.",
       "module": "scifort_linalg_ordqz",
       "procedure": "ordqz_selector",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_matrix_pascal_i64_invpascal_i64",
+      "module": "scifort_linalg_pascal",
+      "procedure": "invpascal",
+      "python": "matrix_pascal_i64.invpascal"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Exact decimal character storage needs a separately reviewed C string protocol.",
+      "module": "scifort_linalg_pascal",
+      "procedure": "invpascal_exact_decimal",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_matrix_pascal_i64_pascal_i64",
+      "module": "scifort_linalg_pascal",
+      "procedure": "pascal",
+      "python": "matrix_pascal_i64.pascal"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Exact decimal character storage needs a separately reviewed C string protocol.",
+      "module": "scifort_linalg_pascal",
+      "procedure": "pascal_exact_decimal",
       "scalar_generated": false
     },
     {
@@ -27970,6 +28106,12 @@
       "python": "statistical_legacy.tklmbda",
       "scalar": "scifort_tklmbda_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_matrix_convolution_geometry_convolution_rows_f64",
+      "module": "scifort_structured_matrix_bridge",
+      "procedure": "convolution_rows",
+      "python": "matrix_convolution_geometry.convolution_rows"
     },
     {
       "array_adapter": "scifort_it2struve0_f64",

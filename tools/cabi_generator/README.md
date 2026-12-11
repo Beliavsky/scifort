@@ -1,5 +1,11 @@
 # C ABI generator prototype
 
+Native array-procedure arguments named `kind` are supported. The emitter obtains
+the default integer kind in module scope for these adapters, so the argument
+does not hide the intrinsic used by the native/C kind compatibility check.
+The character-enum fixture compiles this case in checked and optimized builds
+and exercises C11, C++11 and generated Python calls.
+
 ## Complex-valued scalar callbacks
 
 `complex_to_complex` and `complex_and_integer_to_complex` support reviewed

@@ -53,8 +53,12 @@ contains
     end function parse_kind
 
     pure subroutine pascal_real(n, p, status, kind)
+        !! Construct a symmetric, lower-triangular or upper-triangular Pascal matrix.
+        !! @dimension order = size(p,1)
+        !! @require order >= 0
+        !! order=n>=0; native kind selects symmetric, lower or upper structure.
         integer, intent(in) :: n !! order, nonnegative
-        real(dp), intent(out) :: p(:,:) !! output Pascal matrix, shape (n,n)
+        real(dp), intent(out) :: p(:,:) !! shape (order,order); output Pascal matrix
         integer, intent(out) :: status !! 0 success; 1 invalid shape/kind; 4 numeric overflow
         character(*), intent(in), optional :: kind !! 'symmetric' (default), 'lower', or 'upper'
         real(dp), allocatable :: work(:,:)
@@ -93,8 +97,12 @@ contains
     end subroutine pascal_real
 
     pure subroutine pascal_int64(n, p, status, kind)
+        !! Construct a symmetric, lower-triangular or upper-triangular Pascal matrix.
+        !! @dimension order = size(p,1)
+        !! @require order >= 0
+        !! order=n>=0; native kind selects symmetric, lower or upper structure.
         integer, intent(in) :: n !! order, nonnegative
-        integer(int64), intent(out) :: p(:,:) !! exact Pascal entries when representable, shape (n,n)
+        integer(int64), intent(out) :: p(:,:) !! shape (order,order); exact Pascal entries when representable
         integer, intent(out) :: status !! 0 success; 1 invalid shape/kind; 4 integer overflow
         character(*), intent(in), optional :: kind !! 'symmetric' (default), 'lower', or 'upper'
         integer(int64), allocatable :: work(:,:)
@@ -133,8 +141,12 @@ contains
     end subroutine pascal_int64
 
     pure subroutine invpascal_real(n, p, status, kind)
+        !! Construct the inverse of the selected Pascal matrix.
+        !! @dimension order = size(p,1)
+        !! @require order >= 0
+        !! order=n>=0; native kind selects symmetric, lower or upper structure.
         integer, intent(in) :: n !! order, nonnegative
-        real(dp), intent(out) :: p(:,:) !! inverse Pascal matrix, shape (n,n)
+        real(dp), intent(out) :: p(:,:) !! shape (order,order); inverse Pascal matrix
         integer, intent(out) :: status !! 0 success; 1 invalid shape/kind; 4 numeric overflow
         character(*), intent(in), optional :: kind !! 'symmetric' (default), 'lower', or 'upper'
         real(dp), allocatable :: lower(:,:), work(:,:)
@@ -185,8 +197,12 @@ contains
     end subroutine invpascal_real
 
     pure subroutine invpascal_int64(n, p, status, kind)
+        !! Construct the inverse of the selected Pascal matrix.
+        !! @dimension order = size(p,1)
+        !! @require order >= 0
+        !! order=n>=0; native kind selects symmetric, lower or upper structure.
         integer, intent(in) :: n !! order, nonnegative
-        integer(int64), intent(out) :: p(:,:) !! exact inverse Pascal matrix, shape (n,n)
+        integer(int64), intent(out) :: p(:,:) !! shape (order,order); exact inverse Pascal matrix
         integer, intent(out) :: status !! 0 success; 1 invalid shape/kind; 4 integer overflow
         character(*), intent(in), optional :: kind !! 'symmetric' (default), 'lower', or 'upper'
         integer(int64), allocatable :: lower(:,:), work(:,:)
@@ -237,8 +253,9 @@ contains
     end subroutine invpascal_int64
 
     pure subroutine build_lower_real(n, lower, status)
+        !! n>=0; all matrix extents equal n; decimal results retain native character storage.
         integer, intent(in) :: n !! nonnegative matrix order
-        real(dp), intent(out) :: lower(n,n) !! positive lower-triangular binomial matrix
+        real(dp), intent(out) :: lower(n,n) !! shape (n,n); positive lower-triangular binomial matrix
         integer, intent(out) :: status !! zero, or numeric overflow
         integer :: i, j
 
@@ -260,8 +277,9 @@ contains
     end subroutine build_lower_real
 
     pure subroutine build_lower_int64(n, lower, status)
+        !! n>=0; all matrix extents equal n; decimal results retain native character storage.
         integer, intent(in) :: n !! nonnegative matrix order
-        integer(int64), intent(out) :: lower(n,n) !! positive exact lower-triangular binomial matrix
+        integer(int64), intent(out) :: lower(n,n) !! shape (n,n); positive exact lower-triangular binomial matrix
         integer, intent(out) :: status !! zero, or integer overflow
         integer :: i, j
 
@@ -283,8 +301,9 @@ contains
     end subroutine build_lower_int64
 
     subroutine pascal_exact_decimal(n, p, status, kind)
+        !! n>=0; all matrix extents equal n; decimal results retain native character storage.
         integer, intent(in) :: n !! order, nonnegative
-        character(*), intent(out) :: p(:,:) !! exact decimal matrix entries, shape (n,n)
+        character(*), intent(out) :: p(:,:) !! shape (n,n); exact decimal matrix entries
         integer, intent(out) :: status !! 0 success; 1 bad shape/kind or insufficient string length
         character(*), intent(in), optional :: kind !! 'symmetric' (default), 'lower', or 'upper'
         type(positive_integer), allocatable :: matrix(:,:)
@@ -330,8 +349,9 @@ contains
     end subroutine pascal_exact_decimal
 
     subroutine invpascal_exact_decimal(n, p, status, kind)
+        !! n>=0; all matrix extents equal n; decimal results retain native character storage.
         integer, intent(in) :: n !! order, nonnegative
-        character(*), intent(out) :: p(:,:) !! exact signed decimal matrix entries, shape (n,n)
+        character(*), intent(out) :: p(:,:) !! shape (n,n); exact signed decimal matrix entries
         integer, intent(out) :: status !! 0 success; 1 bad shape/kind or insufficient string length
         character(*), intent(in), optional :: kind !! 'symmetric' (default), 'lower', or 'upper'
         type(positive_integer), allocatable :: lower(:,:)
@@ -388,8 +408,9 @@ contains
     end subroutine invpascal_exact_decimal
 
     pure subroutine build_lower_big(n, lower)
+        !! n>=0; all matrix extents equal n; decimal results retain native character storage.
         integer, intent(in) :: n !! nonnegative matrix order
-        type(positive_integer), intent(out) :: lower(n,n) !! lower binomial coefficients
+        type(positive_integer), intent(out) :: lower(n,n) !! shape (n,n); lower binomial coefficients
         integer :: i, j
 
         if (n == 0) return

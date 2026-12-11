@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_leslie.f90",
+  "module": "scifort_linalg_leslie",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_leslie_rc",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_LESLIE_RC_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "candidate n extent",
+    "survivors": "candidate survivors extent"
+  },
+  "subroutines": {
+    "leslie": {
+      "symbol": "scifort_matrix_leslie_rc_leslie_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "survivors",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "f": [
+          "n"
+        ],
+        "s": [
+          "survivors"
+        ],
+        "a": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct Leslie population-projection matrices from fecundity and survival values.",
+      "shape_contract": true,
+      "argument_docs": {
+        "f": "fecundities, length n >= 2",
+        "s": "survival coefficients, length n-1",
+        "a": "Leslie matrix",
+        "status": "success or invalid_shape"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_leslie_rc_generated.f90",
+    "header": "include/scifort_generated_matrix_leslie_rc.h",
+    "coverage": "bindings/cabi_config/matrix_leslie_rc_coverage.json",
+    "shape_documentation": "docs/matrix_leslie_rc_shapes.md"
+  },
+  "generic_specifics": {
+    "leslie": "leslie_rc"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_hankel.f90",
+  "module": "scifort_linalg_hankel",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_hankel_cr",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_HANKEL_CR_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "candidate n extent",
+    "m": "candidate m extent"
+  },
+  "subroutines": {
+    "hankel": {
+      "symbol": "scifort_matrix_hankel_cr_hankel_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "h": [
+          "n",
+          "m"
+        ],
+        "r": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct a Hankel matrix from its first column and optional last row.",
+      "shape_contract": true,
+      "argument_docs": {
+        "c": "complex first column",
+        "h": "complex Hankel matrix",
+        "status": "linalg_status_* outcome",
+        "r": "real last row; r(1) ignored"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_hankel_cr_generated.f90",
+    "header": "include/scifort_generated_matrix_hankel_cr.h",
+    "coverage": "bindings/cabi_config/matrix_hankel_cr_coverage.json",
+    "shape_documentation": "docs/matrix_hankel_cr_shapes.md"
+  },
+  "generic_specifics": {
+    "hankel": "hankel_complex_real"
+  }
+}

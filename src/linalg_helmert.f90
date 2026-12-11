@@ -13,8 +13,14 @@ module scifort_linalg_helmert
 contains
 
     pure subroutine helmert(n, h, status, full)
+        !! Construct orthonormal Helmert contrasts, optionally including the mean row.
+        !! @dimension rows = size(h,1)
+        !! @require rows >= 0
+        !! @dimension order = size(h,2)
+        !! @require order >= 0
+        !! order=n>=1; rows=order when full is true, otherwise rows=order-1.
         integer, intent(in) :: n !! order of the Helmert matrix; must be >= 1
-        real(dp), intent(out) :: h(:,:) !! shape (n,n) if full, otherwise (n-1,n)
+        real(dp), intent(out) :: h(:,:) !! shape (rows,order); if full, otherwise (n-1,n)
         integer, intent(out) :: status !! success or invalid_shape
         logical, intent(in), optional :: full !! include the normalized all-ones first row; default false
         logical :: include_mean

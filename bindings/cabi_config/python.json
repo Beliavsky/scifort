@@ -23803,6 +23803,918 @@
       ],
       "prefix": "",
       "defaults": {}
+    },
+    "matrix_hilbert_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hilbert_real.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_hilbert_i64": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hilbert_i64.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_pascal_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_pascal_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "pascal": {
+          "kind": "symmetric"
+        },
+        "invpascal": {
+          "kind": "symmetric"
+        }
+      }
+    },
+    "matrix_pascal_i64": {
+      "manifests": [
+        "bindings/cabi_config/matrix_pascal_i64.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "pascal": {
+          "kind": "symmetric"
+        },
+        "invpascal": {
+          "kind": "symmetric"
+        }
+      }
+    },
+    "matrix_hadamard_i32": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hadamard_i32.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_hadamard_i64": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hadamard_i64.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_hadamard_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hadamard_real.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_hadamard_complex": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hadamard_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_dft": {
+      "manifests": [
+        "bindings/cabi_config/matrix_dft.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "dft": {
+          "scale": "none"
+        }
+      }
+    },
+    "matrix_companion_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_companion_real.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "companion": {
+          "degree": 0
+        },
+        "fiedler_companion": {
+          "degree": 0
+        }
+      }
+    },
+    "matrix_fiedler_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_fiedler_real.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_companion_real_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_companion_real_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "companion": {
+          "degree": 0
+        },
+        "fiedler_companion": {
+          "degree": 0
+        }
+      }
+    },
+    "matrix_fiedler_real_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_fiedler_real_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_companion_complex": {
+      "manifests": [
+        "bindings/cabi_config/matrix_companion_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "companion": {
+          "degree": 0
+        },
+        "fiedler_companion": {
+          "degree": 0
+        }
+      }
+    },
+    "matrix_fiedler_complex": {
+      "manifests": [
+        "bindings/cabi_config/matrix_fiedler_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_companion_complex_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_companion_complex_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "companion": {
+          "degree": 0
+        },
+        "fiedler_companion": {
+          "degree": 0
+        }
+      }
+    },
+    "matrix_fiedler_complex_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_fiedler_complex_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_companion_integer": {
+      "manifests": [
+        "bindings/cabi_config/matrix_companion_integer.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "companion": {
+          "degree": 0
+        },
+        "fiedler_companion": {
+          "degree": 0
+        }
+      }
+    },
+    "matrix_fiedler_integer": {
+      "manifests": [
+        "bindings/cabi_config/matrix_fiedler_integer.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_companion_integer_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_companion_integer_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "companion": {
+          "degree": 0
+        },
+        "fiedler_companion": {
+          "degree": 0
+        }
+      }
+    },
+    "matrix_fiedler_integer_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_fiedler_integer_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_hankel_rr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hankel_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "hankel": {
+          "m": 0
+        }
+      }
+    },
+    "matrix_circulant_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_circulant_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_circulant": {
+          "singular": "raise",
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_circulant_real_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_circulant_real_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_circulant": {
+          "singular": "raise",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "solve_circulant": {
+          "x0": 0,
+          "x1": 0
+        }
+      }
+    },
+    "matrix_hankel_rc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hankel_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "hankel": {
+          "m": 0
+        }
+      }
+    },
+    "matrix_circulant_rc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_circulant_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_circulant": {
+          "singular": "raise",
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_circulant_rc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_circulant_rc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_circulant": {
+          "singular": "raise",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "solve_circulant": {
+          "x0": 0,
+          "x1": 0
+        }
+      }
+    },
+    "matrix_hankel_cr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hankel_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "hankel": {
+          "m": 0
+        }
+      }
+    },
+    "matrix_circulant_cr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_circulant_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_circulant": {
+          "singular": "raise",
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_circulant_cr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_circulant_cr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_circulant": {
+          "singular": "raise",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "solve_circulant": {
+          "x0": 0,
+          "x1": 0
+        }
+      }
+    },
+    "matrix_hankel_cc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_hankel_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "hankel": {
+          "m": 0
+        }
+      }
+    },
+    "matrix_circulant_complex": {
+      "manifests": [
+        "bindings/cabi_config/matrix_circulant_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_circulant": {
+          "singular": "raise",
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_circulant_complex_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_circulant_complex_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_circulant": {
+          "singular": "raise",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "solve_circulant": {
+          "x0": 0,
+          "x1": 0
+        }
+      }
+    },
+    "matrix_leslie_rr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_leslie_rc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_leslie_cr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_leslie_cc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_leslie_i32": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_i32.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_leslie_i64": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_i64.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_leslie_rr_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_rr_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "leslie": {
+          "batch": 0
+        }
+      }
+    },
+    "matrix_leslie_rc_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_rc_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "leslie": {
+          "batch": 0
+        }
+      }
+    },
+    "matrix_leslie_cr_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_cr_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "leslie": {
+          "batch": 0
+        }
+      }
+    },
+    "matrix_leslie_cc_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_leslie_cc_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "output_dimensions": {
+        "leslie": {
+          "batch": 0
+        }
+      }
+    },
+    "matrix_helmert": {
+      "manifests": [
+        "bindings/cabi_config/matrix_helmert.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "helmert": {
+          "full": false
+        }
+      },
+      "output_dimensions": {
+        "helmert": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_convolution_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_convolution_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "convolution_matrix": {
+          "mode": "full"
+        }
+      },
+      "output_dimensions": {
+        "convolution_matrix": {
+          "rows": 0,
+          "cols": 0
+        }
+      }
+    },
+    "matrix_convolution_real_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_convolution_real_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "convolution_matrix": {
+          "mode": "full"
+        }
+      },
+      "output_dimensions": {
+        "convolution_matrix": {
+          "rows": 0,
+          "cols": 0
+        }
+      }
+    },
+    "matrix_convolution_complex": {
+      "manifests": [
+        "bindings/cabi_config/matrix_convolution_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "convolution_matrix": {
+          "mode": "full"
+        }
+      },
+      "output_dimensions": {
+        "convolution_matrix": {
+          "rows": 0,
+          "cols": 0
+        }
+      }
+    },
+    "matrix_convolution_complex_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_convolution_complex_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "convolution_matrix": {
+          "mode": "full"
+        }
+      },
+      "output_dimensions": {
+        "convolution_matrix": {
+          "rows": 0,
+          "cols": 0
+        }
+      }
+    },
+    "matrix_convolution_integer": {
+      "manifests": [
+        "bindings/cabi_config/matrix_convolution_integer.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "convolution_matrix": {
+          "mode": "full"
+        }
+      },
+      "output_dimensions": {
+        "convolution_matrix": {
+          "rows": 0,
+          "cols": 0
+        }
+      }
+    },
+    "matrix_convolution_integer_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_convolution_integer_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "convolution_matrix": {
+          "mode": "full"
+        }
+      },
+      "output_dimensions": {
+        "convolution_matrix": {
+          "rows": 0,
+          "cols": 0
+        }
+      }
+    },
+    "matrix_mm_toeplitz_rr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_toeplitz_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_toeplitz_rr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_toeplitz_rr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_toeplitz_rc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_toeplitz_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_toeplitz_rc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_toeplitz_rc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_toeplitz_cr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_toeplitz_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_toeplitz_cr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_toeplitz_cr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_toeplitz_cc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_toeplitz_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_toeplitz_cc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_toeplitz_cc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_hankel_rr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_hankel_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_hankel": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_hankel_rr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_hankel_rr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_hankel": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_hankel_rc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_hankel_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_hankel": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_hankel_rc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_hankel_rc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_hankel": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_hankel_cr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_hankel_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_hankel": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_hankel_cr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_hankel_cr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_hankel": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_hankel_cc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_hankel_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_hankel": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_hankel_cc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_hankel_cc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_hankel": {
+          "check_finite": true
+        }
+      }
+    },
+    "matrix_mm_conv_rr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_conv_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_convolution_matrix": {
+          "mode": "full",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "matmul_convolution_matrix": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_mm_conv_rr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_conv_rr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_convolution_matrix": {
+          "mode": "full",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "matmul_convolution_matrix": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_mm_conv_rc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_conv_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_convolution_matrix": {
+          "mode": "full",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "matmul_convolution_matrix": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_mm_conv_rc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_conv_rc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_convolution_matrix": {
+          "mode": "full",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "matmul_convolution_matrix": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_mm_conv_cr": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_conv_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_convolution_matrix": {
+          "mode": "full",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "matmul_convolution_matrix": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_mm_conv_cr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_conv_cr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_convolution_matrix": {
+          "mode": "full",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "matmul_convolution_matrix": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_mm_conv_cc": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_conv_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_convolution_matrix": {
+          "mode": "full",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "matmul_convolution_matrix": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_mm_conv_cc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/matrix_mm_conv_cc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "matmul_convolution_matrix": {
+          "mode": "full",
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "matmul_convolution_matrix": {
+          "rows": 0
+        }
+      }
+    },
+    "matrix_convolution_geometry": {
+      "manifests": [
+        "bindings/cabi_config/matrix_convolution_geometry.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "convolution_rows": {
+          "mode": "full"
+        }
+      }
     }
   },
   "reduction_facades": {

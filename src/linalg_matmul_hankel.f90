@@ -33,10 +33,11 @@ contains
     ! The caller must pass tr explicitly because Toeplitz's default row
     ! is the CONJUGATE of the column, not the required Hankel anti-diagonal.
     pure subroutine hankel_to_toeplitz_real(c, tc, tr, r)
-        real(dp), intent(in) :: c(:) !! Hankel first column, length n
-        real(dp), intent(out) :: tc(:) !! Toeplitz first column, length n
-        real(dp), intent(out) :: tr(:) !! Toeplitz first row, length m
-        real(dp), intent(in), optional :: r(:) !! Hankel last row, length m
+        !! n=size(c)>=0; m=size(tr)>=0; optional r has length m; absent r uses a zero tail.
+        real(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        real(dp), intent(out) :: tc(:) !! shape (n); Toeplitz first column, length n
+        real(dp), intent(out) :: tr(:) !! shape (m); Toeplitz first row, length m
+        real(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row, length m
         integer :: i, n, m, k
 
         n = size(c)
@@ -63,10 +64,11 @@ contains
     end subroutine hankel_to_toeplitz_real
 
     pure subroutine hankel_to_toeplitz_complex(c, tc, tr, r)
-        complex(dp), intent(in) :: c(:) !! Hankel first column, length n
-        complex(dp), intent(out) :: tc(:) !! Toeplitz first column, length n
-        complex(dp), intent(out) :: tr(:) !! Toeplitz first row, length m
-        complex(dp), intent(in), optional :: r(:) !! Hankel last row, length m
+        !! n=size(c)>=0; m=size(tr)>=0; optional r has length m; absent r uses a zero tail.
+        complex(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        complex(dp), intent(out) :: tc(:) !! shape (n); Toeplitz first column, length n
+        complex(dp), intent(out) :: tr(:) !! shape (m); Toeplitz first row, length m
+        complex(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row, length m
         integer :: i, n, m, k
 
         n = size(c)
@@ -93,11 +95,18 @@ contains
     end subroutine hankel_to_toeplitz_complex
 
     subroutine matmul_hankel_real_real_vector(c, x, y, status, r, check_finite)
-        real(dp), intent(in) :: c(:) !! Hankel first column, length n
-        real(dp), intent(in) :: x(:) !! input vector, length m
-        real(dp), intent(out) :: y(:) !! output vector, length n; zero on failure
+        !! Apply a Hankel operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires m=n and uses a zero tail; rectangular products need explicit r.
+        real(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        real(dp), intent(in) :: x(:) !! shape (m); input vector, length m
+        real(dp), intent(out) :: y(:) !! shape (n); output vector, length n; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! Hankel last row; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row; r(1) ignored
         logical, intent(in), optional :: check_finite !! check inputs, default true
         real(dp), allocatable :: work(:,:)
 
@@ -111,11 +120,20 @@ contains
     end subroutine matmul_hankel_real_real_vector
 
     subroutine matmul_hankel_real_real_matrix(c, x, y, status, r, check_finite)
-        real(dp), intent(in) :: c(:) !! Hankel first column, length n
-        real(dp), intent(in) :: x(:,:) !! input matrix, shape (m,nrhs)
-        real(dp), intent(out) :: y(:,:) !! output matrix, shape (n,nrhs)
+        !! Apply a Hankel operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires m=n and uses a zero tail; rectangular products need explicit r.
+        real(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        real(dp), intent(in) :: x(:,:) !! shape (m,nrhs); input matrix
+        real(dp), intent(out) :: y(:,:) !! shape (n,nrhs); output matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! Hankel last row; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row; r(1) ignored
         logical, intent(in), optional :: check_finite !! check inputs, default true
         real(dp), allocatable :: tc(:), tr(:)
         integer :: n, m
@@ -147,11 +165,18 @@ contains
     end subroutine matmul_hankel_real_real_matrix
 
     subroutine matmul_hankel_complex_complex_vector(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! Hankel first column, length n
-        complex(dp), intent(in) :: x(:) !! input vector, length m
-        complex(dp), intent(out) :: y(:) !! output vector, length n; zero on failure
+        !! Apply a Hankel operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires m=n and uses a zero tail; rectangular products need explicit r.
+        complex(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        complex(dp), intent(in) :: x(:) !! shape (m); input vector, length m
+        complex(dp), intent(out) :: y(:) !! shape (n); output vector, length n; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! Hankel last row; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row; r(1) ignored
         logical, intent(in), optional :: check_finite !! check inputs, default true
         complex(dp), allocatable :: work(:,:)
 
@@ -165,11 +190,20 @@ contains
     end subroutine matmul_hankel_complex_complex_vector
 
     subroutine matmul_hankel_complex_complex_matrix(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! Hankel first column, length n
-        complex(dp), intent(in) :: x(:,:) !! input matrix, shape (m,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! output matrix, shape (n,nrhs)
+        !! Apply a Hankel operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires m=n and uses a zero tail; rectangular products need explicit r.
+        complex(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        complex(dp), intent(in) :: x(:,:) !! shape (m,nrhs); input matrix
+        complex(dp), intent(out) :: y(:,:) !! shape (n,nrhs); output matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! Hankel last row; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row; r(1) ignored
         logical, intent(in), optional :: check_finite !! check inputs, default true
         complex(dp), allocatable :: tc(:), tr(:)
         integer :: n, m
@@ -201,11 +235,18 @@ contains
     end subroutine matmul_hankel_complex_complex_matrix
 
     subroutine matmul_hankel_real_complex_vector(c, x, y, status, r, check_finite)
-        real(dp), intent(in) :: c(:) !! Hankel first column, length n
-        complex(dp), intent(in) :: x(:) !! input vector, length m
-        complex(dp), intent(out) :: y(:) !! output vector, length n; zero on failure
+        !! Apply a Hankel operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires m=n and uses a zero tail; rectangular products need explicit r.
+        real(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        complex(dp), intent(in) :: x(:) !! shape (m); input vector, length m
+        complex(dp), intent(out) :: y(:) !! shape (n); output vector, length n; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! Hankel last row; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row; r(1) ignored
         logical, intent(in), optional :: check_finite !! check inputs, default true
         complex(dp), allocatable :: work(:,:)
 
@@ -219,11 +260,20 @@ contains
     end subroutine matmul_hankel_real_complex_vector
 
     subroutine matmul_hankel_real_complex_matrix(c, x, y, status, r, check_finite)
-        real(dp), intent(in) :: c(:) !! Hankel first column, length n
-        complex(dp), intent(in) :: x(:,:) !! input matrix, shape (m,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! output matrix, shape (n,nrhs)
+        !! Apply a Hankel operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires m=n and uses a zero tail; rectangular products need explicit r.
+        real(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        complex(dp), intent(in) :: x(:,:) !! shape (m,nrhs); input matrix
+        complex(dp), intent(out) :: y(:,:) !! shape (n,nrhs); output matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! Hankel last row; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row; r(1) ignored
         logical, intent(in), optional :: check_finite !! check inputs, default true
         real(dp), allocatable :: tc(:), tr(:)
         integer :: n, m
@@ -255,11 +305,18 @@ contains
     end subroutine matmul_hankel_real_complex_matrix
 
     subroutine matmul_hankel_complex_real_vector(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! Hankel first column, length n
-        real(dp), intent(in) :: x(:) !! input vector, length m
-        complex(dp), intent(out) :: y(:) !! output vector, length n; zero on failure
+        !! Apply a Hankel operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires m=n and uses a zero tail; rectangular products need explicit r.
+        complex(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        real(dp), intent(in) :: x(:) !! shape (m); input vector, length m
+        complex(dp), intent(out) :: y(:) !! shape (n); output vector, length n; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! Hankel last row; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row; r(1) ignored
         logical, intent(in), optional :: check_finite !! check inputs, default true
         complex(dp), allocatable :: work(:,:)
 
@@ -273,11 +330,20 @@ contains
     end subroutine matmul_hankel_complex_real_vector
 
     subroutine matmul_hankel_complex_real_matrix(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! Hankel first column, length n
-        real(dp), intent(in) :: x(:,:) !! input matrix, shape (m,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! output matrix, shape (n,nrhs)
+        !! Apply a Hankel operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires m=n and uses a zero tail; rectangular products need explicit r.
+        complex(dp), intent(in) :: c(:) !! shape (n); Hankel first column, length n
+        real(dp), intent(in) :: x(:,:) !! shape (m,nrhs); input matrix
+        complex(dp), intent(out) :: y(:,:) !! shape (n,nrhs); output matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! Hankel last row; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); Hankel last row; r(1) ignored
         logical, intent(in), optional :: check_finite !! check inputs, default true
         complex(dp), allocatable :: tc(:), tr(:)
         integer :: n, m

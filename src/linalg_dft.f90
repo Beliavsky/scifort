@@ -16,8 +16,12 @@ module scifort_linalg_dft
 contains
 
     pure subroutine dft(n, a, status, scale)
+        !! Construct a complex discrete Fourier transform matrix with optional scaling.
+        !! @dimension order = size(a,1)
+        !! @require order >= 0
+        !! order=n>=0; native scale is none, sqrtn or n.
         integer, intent(in) :: n !! DFT order, nonnegative
-        complex(dp), intent(out) :: a(:,:) !! complex output matrix, shape (n,n)
+        complex(dp), intent(out) :: a(:,:) !! shape (order,order); complex output matrix
         integer, intent(out) :: status !! success or invalid_shape/scale
         character(*), intent(in), optional :: scale !! 'none' (default), 'sqrtn', 'n'
         integer(int64) :: frequency

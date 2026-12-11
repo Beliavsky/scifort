@@ -34,8 +34,12 @@ module scifort_linalg_circulant
 contains
 
     subroutine circulant_real(c, a, status)
-        real(dp), intent(in) :: c(:) !! first column, length n (can be empty)
-        real(dp), intent(out) :: a(:, :) !! circulant output, shape (n,n)
+        !! Construct a circulant matrix from its first column.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=0; the output is square, including empty order zero.
+        real(dp), intent(in) :: c(:) !! shape (n); first column, length n (can be empty)
+        real(dp), intent(out) :: a(:, :) !! shape (n,n); circulant output
         integer, intent(out) :: status !! linalg_status_* result
         integer :: i, j, n
 
@@ -54,8 +58,12 @@ contains
     end subroutine circulant_real
 
     subroutine circulant_complex(c, a, status)
-        complex(dp), intent(in) :: c(:) !! first column, length n (can be empty)
-        complex(dp), intent(out) :: a(:, :) !! circulant output, shape (n,n)
+        !! Construct a circulant matrix from its first column.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=0; the output is square, including empty order zero.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n (can be empty)
+        complex(dp), intent(out) :: a(:, :) !! shape (n,n); circulant output
         integer, intent(out) :: status !! linalg_status_* result
         integer :: i, j, n
 
@@ -74,9 +82,13 @@ contains
     end subroutine circulant_complex
 
     subroutine solve_circulant_real_vector(c, b, x, status, singular, tol, check_finite)
-        real(dp), intent(in) :: c(:) !! first column, length n
-        real(dp), intent(in) :: b(:) !! right-hand side, length n
-        real(dp), intent(out) :: x(:) !! real solution, zero on failure
+        !! Solve circulant systems using the native Fourier-domain solver.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=1 for native FFT solves; a zero-size RHS batch is permitted.
+        real(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side, length n
+        real(dp), intent(out) :: x(:) !! shape (n); real solution, zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! cutoff >= 0; default n*eps*max(abs(fft(c)))
@@ -95,9 +107,13 @@ contains
     end subroutine solve_circulant_real_vector
 
     subroutine solve_circulant_complex_vector(c, b, x, status, singular, tol, check_finite)
-        complex(dp), intent(in) :: c(:) !! first column, length n
-        complex(dp), intent(in) :: b(:) !! right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! complex solution, zero on failure
+        !! Solve circulant systems using the native Fourier-domain solver.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=1 for native FFT solves; a zero-size RHS batch is permitted.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side, length n
+        complex(dp), intent(out) :: x(:) !! shape (n); complex solution, zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! cutoff >= 0; default n*eps*max(abs(fft(c)))
@@ -115,9 +131,13 @@ contains
     end subroutine solve_circulant_complex_vector
 
     subroutine solve_circulant_real_complex_vector(c, b, x, status, singular, tol, check_finite)
-        real(dp), intent(in) :: c(:) !! real first column, length n
-        complex(dp), intent(in) :: b(:) !! complex right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! complex solution, zero on failure
+        !! Solve circulant systems using the native Fourier-domain solver.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=1 for native FFT solves; a zero-size RHS batch is permitted.
+        real(dp), intent(in) :: c(:) !! shape (n); real first column, length n
+        complex(dp), intent(in) :: b(:) !! shape (n); complex right-hand side, length n
+        complex(dp), intent(out) :: x(:) !! shape (n); complex solution, zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! cutoff >= 0; default n*eps*max(abs(fft(c)))
@@ -135,9 +155,13 @@ contains
     end subroutine solve_circulant_real_complex_vector
 
     subroutine solve_circulant_complex_real_vector(c, b, x, status, singular, tol, check_finite)
-        complex(dp), intent(in) :: c(:) !! complex first column, length n
-        real(dp), intent(in) :: b(:) !! real right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! complex solution, zero on failure
+        !! Solve circulant systems using the native Fourier-domain solver.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=1 for native FFT solves; a zero-size RHS batch is permitted.
+        complex(dp), intent(in) :: c(:) !! shape (n); complex first column, length n
+        real(dp), intent(in) :: b(:) !! shape (n); real right-hand side, length n
+        complex(dp), intent(out) :: x(:) !! shape (n); complex solution, zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! cutoff >= 0; default n*eps*max(abs(fft(c)))
@@ -157,9 +181,23 @@ contains
 
     subroutine solve_circulant_real_matrix(c, b, x, status, singular, tol, &
             check_finite, baxis, outaxis)
-        real(dp), intent(in) :: c(:) !! first column, length n
-        real(dp), intent(in) :: b(:,:) !! RHS; length n on selected baxis
-        real(dp), intent(out) :: x(:,:) !! solutions; length n on selected outaxis
+        !! Solve circulant systems using the native Fourier-domain solver.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension b0 = size(b,1)
+        !! @require b0 >= 0
+        !! @dimension b1 = size(b,2)
+        !! @require b1 >= 0
+        !! @dimension x0 = size(x,1)
+        !! @require x0 >= 0
+        !! @dimension x1 = size(x,2)
+        !! @require x1 >= 0
+        !! n=size(c)>=1 for native FFT solves; a zero-size RHS batch is permitted.
+        !! The selected baxis of B and outaxis of X have length n; the other extents match.
+        !! Axes 1/-2 select rows and 2/-1 select columns; absent axes select rows.
+        real(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        real(dp), intent(in) :: b(:,:) !! shape (b0,b1); RHS; length n on selected baxis
+        real(dp), intent(out) :: x(:,:) !! shape (x0,x1); solutions; length n on selected outaxis
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! cutoff >= 0; default n*eps*max(abs(fft(c)))
@@ -177,9 +215,23 @@ contains
 
     subroutine solve_circulant_complex_matrix(c, b, x, status, singular, tol, &
             check_finite, baxis, outaxis)
-        complex(dp), intent(in) :: c(:) !! first column, length n
-        complex(dp), intent(in) :: b(:,:) !! RHS; length n on selected baxis
-        complex(dp), intent(out) :: x(:,:) !! solutions; length n on selected outaxis
+        !! Solve circulant systems using the native Fourier-domain solver.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension b0 = size(b,1)
+        !! @require b0 >= 0
+        !! @dimension b1 = size(b,2)
+        !! @require b1 >= 0
+        !! @dimension x0 = size(x,1)
+        !! @require x0 >= 0
+        !! @dimension x1 = size(x,2)
+        !! @require x1 >= 0
+        !! n=size(c)>=1 for native FFT solves; a zero-size RHS batch is permitted.
+        !! The selected baxis of B and outaxis of X have length n; the other extents match.
+        !! Axes 1/-2 select rows and 2/-1 select columns; absent axes select rows.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        complex(dp), intent(in) :: b(:,:) !! shape (b0,b1); RHS; length n on selected baxis
+        complex(dp), intent(out) :: x(:,:) !! shape (x0,x1); solutions; length n on selected outaxis
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! cutoff >= 0; default n*eps*max(abs(fft(c)))
@@ -192,9 +244,23 @@ contains
 
     subroutine solve_circulant_real_complex_matrix(c, b, x, status, singular, tol, &
             check_finite, baxis, outaxis)
-        real(dp), intent(in) :: c(:) !! real first column, length n
-        complex(dp), intent(in) :: b(:,:) !! complex RHS; length n on selected baxis
-        complex(dp), intent(out) :: x(:,:) !! complex solution; length n on outaxis
+        !! Solve circulant systems using the native Fourier-domain solver.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension b0 = size(b,1)
+        !! @require b0 >= 0
+        !! @dimension b1 = size(b,2)
+        !! @require b1 >= 0
+        !! @dimension x0 = size(x,1)
+        !! @require x0 >= 0
+        !! @dimension x1 = size(x,2)
+        !! @require x1 >= 0
+        !! n=size(c)>=1 for native FFT solves; a zero-size RHS batch is permitted.
+        !! The selected baxis of B and outaxis of X have length n; the other extents match.
+        !! Axes 1/-2 select rows and 2/-1 select columns; absent axes select rows.
+        real(dp), intent(in) :: c(:) !! shape (n); real first column, length n
+        complex(dp), intent(in) :: b(:,:) !! shape (b0,b1); complex RHS; length n on selected baxis
+        complex(dp), intent(out) :: x(:,:) !! shape (x0,x1); complex solution; length n on outaxis
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! cutoff >= 0; default n*eps*max(abs(fft(c)))
@@ -207,9 +273,23 @@ contains
 
     subroutine solve_circulant_complex_real_matrix(c, b, x, status, singular, tol, &
             check_finite, baxis, outaxis)
-        complex(dp), intent(in) :: c(:) !! complex first column, length n
-        real(dp), intent(in) :: b(:,:) !! real RHS; length n on selected baxis
-        complex(dp), intent(out) :: x(:,:) !! complex solution; length n on outaxis
+        !! Solve circulant systems using the native Fourier-domain solver.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension b0 = size(b,1)
+        !! @require b0 >= 0
+        !! @dimension b1 = size(b,2)
+        !! @require b1 >= 0
+        !! @dimension x0 = size(x,1)
+        !! @require x0 >= 0
+        !! @dimension x1 = size(x,2)
+        !! @require x1 >= 0
+        !! n=size(c)>=1 for native FFT solves; a zero-size RHS batch is permitted.
+        !! The selected baxis of B and outaxis of X have length n; the other extents match.
+        !! Axes 1/-2 select rows and 2/-1 select columns; absent axes select rows.
+        complex(dp), intent(in) :: c(:) !! shape (n); complex first column, length n
+        real(dp), intent(in) :: b(:,:) !! shape (b0,b1); real RHS; length n on selected baxis
+        complex(dp), intent(out) :: x(:,:) !! shape (x0,x1); complex solution; length n on outaxis
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! cutoff >= 0; default n*eps*max(abs(fft(c)))
@@ -230,9 +310,10 @@ contains
     end function normalized_axis
 
     subroutine axis_solve(c, b, x, status, singular, tol, check_finite, baxis, outaxis)
-        complex(dp), intent(in) :: c(:) !! first column, length n
-        complex(dp), intent(in) :: b(:,:) !! RHS with vector axis selected by baxis
-        complex(dp), intent(out) :: x(:,:) !! output with vector axis selected by outaxis
+        !! n=size(c)>=1; selected axes have length n and unselected RHS extents match.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        complex(dp), intent(in) :: b(:,:) !! shape (b0,b1); RHS with vector axis selected by baxis
+        complex(dp), intent(out) :: x(:,:) !! shape (x0,x1); output with vector axis selected by outaxis
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! near singular handling
         real(dp), intent(in), optional :: tol !! FFT eigenvalue cutoff
@@ -269,9 +350,10 @@ contains
     end subroutine axis_solve
 
     subroutine fft_solve(c, b, x, status, singular, tol, check_finite)
-        complex(dp), intent(in) :: c(:) !! first column, length n
-        complex(dp), intent(in) :: b(:,:) !! n-by-nrhs right-hand sides
-        complex(dp), intent(out) :: x(:,:) !! n-by-nrhs solutions; zero on failure
+        !! n=size(c)>=1; nrhs=size(b,2)>=0; all row counts equal n.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); n-by-nrhs right-hand sides
+        complex(dp), intent(out) :: x(:,:) !! shape (n,nrhs); n-by-nrhs solutions; zero on failure
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: singular !! 'raise' (default) or 'lstsq'
         real(dp), intent(in), optional :: tol !! explicit absolute eigenvalue cutoff, >= 0

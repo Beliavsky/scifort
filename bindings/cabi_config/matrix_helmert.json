@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_helmert.f90",
+  "module": "scifort_linalg_helmert",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_helmert",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_HELMERT_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "rows": "candidate rows extent",
+    "order": "candidate order extent"
+  },
+  "subroutines": {
+    "helmert": {
+      "symbol": "scifort_matrix_helmert_helmert_f64",
+      "dimensions": [
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "order",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "rows",
+          "order"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct orthonormal Helmert contrasts, optionally including the mean row.",
+      "shape_contract": true,
+      "argument_docs": {
+        "n": "order of the Helmert matrix; must be >= 1",
+        "h": "if full, otherwise (n-1,n)",
+        "status": "success or invalid_shape",
+        "full": "include the normalized all-ones first row; default false"
+      },
+      "dimension_inputs": {
+        "order": "n"
+      },
+      "logical_inputs": {
+        "full": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_helmert_generated.f90",
+    "header": "include/scifort_generated_matrix_helmert.h",
+    "coverage": "bindings/cabi_config/matrix_helmert_coverage.json",
+    "shape_documentation": "docs/matrix_helmert_shapes.md"
+  }
+}

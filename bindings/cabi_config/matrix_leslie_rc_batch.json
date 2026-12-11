@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_leslie.f90",
+  "module": "scifort_linalg_leslie",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_leslie_rc_batch",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_LESLIE_RC_BATCH_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "bf": "candidate bf extent",
+    "n": "candidate n extent",
+    "bs": "candidate bs extent",
+    "survivors": "candidate survivors extent",
+    "batch": "candidate batch extent"
+  },
+  "subroutines": {
+    "leslie": {
+      "symbol": "scifort_matrix_leslie_rc_batch_leslie_f64",
+      "dimensions": [
+        {
+          "name": "bf",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "bs",
+          "minimum": 0
+        },
+        {
+          "name": "survivors",
+          "minimum": 0
+        },
+        {
+          "name": "batch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "f": [
+          "bf",
+          "n"
+        ],
+        "s": [
+          "bs",
+          "survivors"
+        ],
+        "a": [
+          "batch",
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct Leslie population-projection matrices from fecundity and survival values.",
+      "shape_contract": true,
+      "argument_docs": {
+        "f": "fecundities",
+        "s": "survival coefficients, shape (bs,n-1)",
+        "a": "Leslie matrices",
+        "status": "success or invalid_shape"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_leslie_rc_batch_generated.f90",
+    "header": "include/scifort_generated_matrix_leslie_rc_batch.h",
+    "coverage": "bindings/cabi_config/matrix_leslie_rc_batch_coverage.json",
+    "shape_documentation": "docs/matrix_leslie_rc_batch_shapes.md"
+  },
+  "generic_specifics": {
+    "leslie": "leslie_batch_rc"
+  }
+}

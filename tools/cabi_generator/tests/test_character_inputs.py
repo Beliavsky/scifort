@@ -103,6 +103,30 @@ class CharacterInputTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.python_outputs()
 
     @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'GNU compilers required')
+    def test_native_kind_argument_does_not_hide_internal_intrinsic(self):
+        self.source.write_text(self.source.read_text().replace(CHOICE,'kind'),encoding='ascii')
+        self.config=json.loads(json.dumps(self.config).replace(CHOICE,'kind'))
+        self.policy=json.loads(json.dumps(self.policy).replace(CHOICE,'kind'))
+        output=self.python_outputs();output.update(generate.generate(self.config,self.root))
+        for path,text in output.items():
+            path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8')
+        self.assertIn('cg_default_integer_kind=kind(0)',output[self.root/'adapter.f90'])
+        (self.root/'check.py').write_text(PYTHON,encoding='ascii')
+        (self.root/'choices.json').write_text(json.dumps(CHOICES))
+        (self.root/'client.c').write_text(CLIENT,encoding='ascii')
+        for index,flags in enumerate((['-O0','-g','-fcheck=all','-fbacktrace','-ftrapv'],['-O3'])):
+            folder=self.root/str(index);folder.mkdir()
+            lib=folder/('example.dll' if __import__('os').name=='nt' else 'example.so')
+            run(['gfortran',*flags,'-std=f2018','-fimplicit-none','-Werror=implicit-interface','-shared','-fPIC',
+                 self.source,self.root/'adapter.f90','-o',lib],folder)
+            for compiler,standard in (('gcc','c11'),('g++','c++11')):
+                if shutil.which(compiler):
+                    target=folder/(compiler+'.exe')
+                    run([compiler,'-std='+standard,'-Wall','-Wextra','-Werror','-I',self.root,
+                         self.root/'client.c',lib,'-o',target],folder);run([target],folder)
+            run(['python',self.root/'check.py',self.root/'python',lib,self.root/'choices.json','kind',DETAIL],folder)
+
+    @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'GNU compilers required')
     def test_checked_optimized_c_cpp_python_literals(self):
         output=self.python_outputs();output.update(generate.generate(self.config,self.root))
         for path,text in output.items():

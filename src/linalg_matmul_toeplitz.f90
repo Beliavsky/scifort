@@ -29,11 +29,18 @@ module scifort_linalg_matmul_toeplitz
 contains
 
     subroutine matmul_toeplitz_real_vector(c, x, y, status, r, check_finite)
-        real(dp), intent(in) :: c(:) !! first column of Toeplitz matrix; length n
-        real(dp), intent(in) :: x(:) !! vector to multiply; length m
-        real(dp), intent(out) :: y(:) !! product; length n, zero on failure
+        !! Apply a Toeplitz operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires the native square/default-row geometry; all RHS counts match.
+        real(dp), intent(in) :: c(:) !! shape (n); first column of Toeplitz matrix; length n
+        real(dp), intent(in) :: x(:) !! shape (m); vector to multiply; length m
+        real(dp), intent(out) :: y(:) !! shape (n); product; length n, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! first row, length m; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! check all inputs, default true
         real(dp), allocatable :: product(:,:)
 
@@ -47,11 +54,18 @@ contains
     end subroutine matmul_toeplitz_real_vector
 
     subroutine matmul_toeplitz_complex_vector(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! first column of Toeplitz matrix; length n
-        complex(dp), intent(in) :: x(:) !! vector to multiply; length m
-        complex(dp), intent(out) :: y(:) !! product; length n, zero on failure
+        !! Apply a Toeplitz operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires the native square/default-row geometry; all RHS counts match.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column of Toeplitz matrix; length n
+        complex(dp), intent(in) :: x(:) !! shape (m); vector to multiply; length m
+        complex(dp), intent(out) :: y(:) !! shape (n); product; length n, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! first row, length m; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! check all inputs, default true
         complex(dp), allocatable :: product(:,:)
 
@@ -65,11 +79,18 @@ contains
     end subroutine matmul_toeplitz_complex_vector
 
     subroutine matmul_toeplitz_real_complex_vector(c, x, y, status, r, check_finite)
-        real(dp), intent(in) :: c(:) !! real first column; length n
-        complex(dp), intent(in) :: x(:) !! complex multiplier; length m
-        complex(dp), intent(out) :: y(:) !! complex product; length n, zero on failure
+        !! Apply a Toeplitz operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires the native square/default-row geometry; all RHS counts match.
+        real(dp), intent(in) :: c(:) !! shape (n); real first column; length n
+        complex(dp), intent(in) :: x(:) !! shape (m); complex multiplier; length m
+        complex(dp), intent(out) :: y(:) !! shape (n); complex product; length n, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! real first row, length m; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); real first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! check all inputs, default true
         complex(dp), allocatable :: product(:,:)
 
@@ -83,11 +104,18 @@ contains
     end subroutine matmul_toeplitz_real_complex_vector
 
     subroutine matmul_toeplitz_complex_real_vector(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! complex first column; length n
-        real(dp), intent(in) :: x(:) !! real multiplier; length m
-        complex(dp), intent(out) :: y(:) !! complex product; length n, zero on failure
+        !! Apply a Toeplitz operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires the native square/default-row geometry; all RHS counts match.
+        complex(dp), intent(in) :: c(:) !! shape (n); complex first column; length n
+        real(dp), intent(in) :: x(:) !! shape (m); real multiplier; length m
+        complex(dp), intent(out) :: y(:) !! shape (n); complex product; length n, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! complex first row, length m; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); complex first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! check all inputs, default true
         complex(dp), allocatable :: product(:,:)
 
@@ -101,11 +129,20 @@ contains
     end subroutine matmul_toeplitz_complex_real_vector
 
     subroutine matmul_toeplitz_real_matrix(c, x, y, status, r, check_finite)
-        real(dp), intent(in) :: c(:) !! real first column, length n
-        real(dp), intent(in) :: x(:,:) !! multiplier, shape (m,nrhs)
-        real(dp), intent(out) :: y(:,:) !! product, shape (n,nrhs), zero on failure
+        !! Apply a Toeplitz operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires the native square/default-row geometry; all RHS counts match.
+        real(dp), intent(in) :: c(:) !! shape (n); real first column, length n
+        real(dp), intent(in) :: x(:,:) !! shape (m,nrhs); multiplier
+        real(dp), intent(out) :: y(:,:) !! shape (n,nrhs); product, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! real first row, length m; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); real first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! check all inputs, default true
         complex(dp), allocatable :: product(:,:)
 
@@ -122,22 +159,40 @@ contains
     end subroutine matmul_toeplitz_real_matrix
 
     subroutine matmul_toeplitz_complex_matrix(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! complex first column, length n
-        complex(dp), intent(in) :: x(:,:) !! complex multiplier, shape (m,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! complex product, shape (n,nrhs), zero on failure
+        !! Apply a Toeplitz operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires the native square/default-row geometry; all RHS counts match.
+        complex(dp), intent(in) :: c(:) !! shape (n); complex first column, length n
+        complex(dp), intent(in) :: x(:,:) !! shape (m,nrhs); complex multiplier
+        complex(dp), intent(out) :: y(:,:) !! shape (n,nrhs); complex product, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! complex first row, length m; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); complex first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! check all inputs, default true
 
         call fft_toeplitz_product(c,x,y,status,r,check_finite)
     end subroutine matmul_toeplitz_complex_matrix
 
     subroutine matmul_toeplitz_real_complex_matrix(c, x, y, status, r, check_finite)
-        real(dp), intent(in) :: c(:) !! real first column, length n
-        complex(dp), intent(in) :: x(:,:) !! complex multiplier, shape (m,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! complex product, shape (n,nrhs), zero on failure
+        !! Apply a Toeplitz operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires the native square/default-row geometry; all RHS counts match.
+        real(dp), intent(in) :: c(:) !! shape (n); real first column, length n
+        complex(dp), intent(in) :: x(:,:) !! shape (m,nrhs); complex multiplier
+        complex(dp), intent(out) :: y(:,:) !! shape (n,nrhs); complex product, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! real first row, length m; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); real first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! check all inputs, default true
 
         if (present(r)) then
@@ -150,22 +205,32 @@ contains
     end subroutine matmul_toeplitz_real_complex_matrix
 
     subroutine matmul_toeplitz_complex_real_matrix(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! complex first column, length n
-        real(dp), intent(in) :: x(:,:) !! real multiplier, shape (m,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! complex product, shape (n,nrhs), zero on failure
+        !! Apply a Toeplitz operator by FFT without constructing its dense matrix.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(x,1)
+        !! @require m >= 0
+        !! @dimension nrhs = size(x,2)
+        !! @require nrhs >= 0
+        !! n=size(c)>=0; m is the multiplier row count; optional r has length m.
+        !! Absent r requires the native square/default-row geometry; all RHS counts match.
+        complex(dp), intent(in) :: c(:) !! shape (n); complex first column, length n
+        real(dp), intent(in) :: x(:,:) !! shape (m,nrhs); real multiplier
+        complex(dp), intent(out) :: y(:,:) !! shape (n,nrhs); complex product, zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! complex first row, length m; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); complex first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! check all inputs, default true
 
         call fft_toeplitz_product(c,cmplx(x,kind=dp),y,status,r,check_finite)
     end subroutine matmul_toeplitz_complex_real_matrix
 
     subroutine fft_toeplitz_product(c, x, y, status, r, check_finite)
-        complex(dp), intent(in) :: c(:) !! Toeplitz first column, length n
-        complex(dp), intent(in) :: x(:,:) !! matrix to multiply, shape (m,nrhs)
-        complex(dp), intent(out) :: y(:,:) !! product, shape (n,nrhs); zero on failure
+        !! n=size(c)>=0; m=size(x,1)>=0; nrhs=size(x,2)>=0; absent r uses native square defaults.
+        complex(dp), intent(in) :: c(:) !! shape (n); Toeplitz first column, length n
+        complex(dp), intent(in) :: x(:,:) !! shape (m,nrhs); matrix to multiply
+        complex(dp), intent(out) :: y(:,:) !! shape (n,nrhs); product; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! first row, length m; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); first row, length m; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs, default true
         type(fft_plan) :: plan
         complex(dp), allocatable :: frequency(:)

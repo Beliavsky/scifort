@@ -34,8 +34,15 @@ module scifort_linalg_companion
 contains
 
     pure subroutine companion_real(a, c, status)
-        real(dp), intent(in) :: a(:) !! polynomial coefficients, descending powers; length >= 2
-        real(dp), intent(out) :: c(:,:) !! companion matrix, shape (size(a)-1,size(a)-1)
+        !! Construct companion matrices from polynomial coefficients.
+        !! @dimension coefficients = size(a,1)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,1)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        real(dp), intent(in) :: a(:) !! shape (coefficients); polynomial coefficients, descending powers; length >= 2
+        real(dp), intent(out) :: c(:,:) !! shape (degree,degree); companion matrix, shape (size(a)-1,size(a)-1)
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, i
 
@@ -52,8 +59,15 @@ contains
     end subroutine companion_real
 
     pure subroutine companion_complex(a, c, status)
-        complex(dp), intent(in) :: a(:) !! polynomial coefficients, descending powers; length >= 2
-        complex(dp), intent(out) :: c(:,:) !! companion matrix, shape (size(a)-1,size(a)-1)
+        !! Construct companion matrices from polynomial coefficients.
+        !! @dimension coefficients = size(a,1)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,1)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        complex(dp), intent(in) :: a(:) !! shape (coefficients); polynomial coefficients, descending powers; length >= 2
+        complex(dp), intent(out) :: c(:,:) !! shape (degree,degree); companion matrix, shape (size(a)-1,size(a)-1)
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, i
 
@@ -70,16 +84,32 @@ contains
     end subroutine companion_complex
 
     pure subroutine companion_integer(a, c, status)
-        integer, intent(in) :: a(:) !! integer polynomial coefficients, descending powers
-        real(dp), intent(out) :: c(:,:) !! real companion matrix, shape (degree,degree)
+        !! Construct companion matrices from polynomial coefficients.
+        !! @dimension coefficients = size(a,1)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,1)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        integer, intent(in) :: a(:) !! shape (coefficients); integer polynomial coefficients, descending powers
+        real(dp), intent(out) :: c(:,:) !! shape (degree,degree); real companion matrix
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
 
         call companion_real(real(a,dp),c,status)
     end subroutine companion_integer
 
     pure subroutine companion_real_batch(a, c, status)
-        real(dp), intent(in) :: a(:,:) !! polynomial batch, shape (batch,number of coefficients)
-        real(dp), intent(out) :: c(:,:,:) !! companion matrices, shape (batch,degree,degree)
+        !! Construct companion matrices from polynomial coefficients.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension coefficients = size(a,2)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,2)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        real(dp), intent(in) :: a(:,:) !! shape (batch,coefficients); polynomial batch, shape (batch,number of coefficients)
+        real(dp), intent(out) :: c(:,:,:) !! shape (batch,degree,degree); companion matrices
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, k, s
 
@@ -101,8 +131,17 @@ contains
     end subroutine companion_real_batch
 
     pure subroutine companion_complex_batch(a, c, status)
-        complex(dp), intent(in) :: a(:,:) !! polynomial batch, shape (batch,number of coefficients)
-        complex(dp), intent(out) :: c(:,:,:) !! companion matrices, shape (batch,degree,degree)
+        !! Construct companion matrices from polynomial coefficients.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension coefficients = size(a,2)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,2)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        complex(dp), intent(in) :: a(:,:) !! shape (batch,coefficients); polynomial batch, shape (batch,number of coefficients)
+        complex(dp), intent(out) :: c(:,:,:) !! shape (batch,degree,degree); companion matrices
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, k, s
 
@@ -124,8 +163,17 @@ contains
     end subroutine companion_complex_batch
 
     pure subroutine companion_integer_batch(a, c, status)
-        integer, intent(in) :: a(:,:) !! integer polynomial batch, shape (batch,coefficients)
-        real(dp), intent(out) :: c(:,:,:) !! companion matrices, shape (batch,degree,degree)
+        !! Construct companion matrices from polynomial coefficients.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension coefficients = size(a,2)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,2)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        integer, intent(in) :: a(:,:) !! shape (batch,coefficients); integer polynomial batch
+        real(dp), intent(out) :: c(:,:,:) !! shape (batch,degree,degree); companion matrices
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
 
         call companion_real_batch(real(a,dp),c,status)
@@ -135,8 +183,15 @@ contains
     ! companion, its coefficients are interleaved with identity entries.
     ! For degree one, the two companion forms are identical.
     pure subroutine fiedler_companion_real(a, c, status)
-        real(dp), intent(in) :: a(:) !! coefficients in descending order; nonzero leading term
-        real(dp), intent(out) :: c(:,:) !! Fiedler companion, shape (max(0,size(a)-1),same)
+        !! Construct Fiedler companion matrices from polynomial coefficients.
+        !! @dimension coefficients = size(a,1)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,1)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        real(dp), intent(in) :: a(:) !! shape (coefficients); coefficients in descending order; nonzero leading term
+        real(dp), intent(out) :: c(:,:) !! shape (degree,degree); Fiedler companion, shape (max(0,size(a)-1),same)
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, k, j
 
@@ -168,8 +223,15 @@ contains
     end subroutine fiedler_companion_real
 
     pure subroutine fiedler_companion_complex(a, c, status)
-        complex(dp), intent(in) :: a(:) !! coefficients in descending order; nonzero leading term
-        complex(dp), intent(out) :: c(:,:) !! Fiedler companion, shape (max(0,size(a)-1),same)
+        !! Construct Fiedler companion matrices from polynomial coefficients.
+        !! @dimension coefficients = size(a,1)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,1)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        complex(dp), intent(in) :: a(:) !! shape (coefficients); coefficients in descending order; nonzero leading term
+        complex(dp), intent(out) :: c(:,:) !! shape (degree,degree); Fiedler companion, shape (max(0,size(a)-1),same)
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, k, j
 
@@ -201,16 +263,32 @@ contains
     end subroutine fiedler_companion_complex
 
     pure subroutine fiedler_companion_integer(a, c, status)
-        integer, intent(in) :: a(:) !! integer polynomial coefficients in descending order
-        real(dp), intent(out) :: c(:,:) !! real Fiedler companion matrix
+        !! Construct Fiedler companion matrices from polynomial coefficients.
+        !! @dimension coefficients = size(a,1)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,1)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        integer, intent(in) :: a(:) !! shape (coefficients); integer polynomial coefficients in descending order
+        real(dp), intent(out) :: c(:,:) !! shape (degree,degree); real Fiedler companion matrix
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
 
         call fiedler_companion_real(real(a,dp),c,status)
     end subroutine fiedler_companion_integer
 
     pure subroutine fiedler_companion_real_batch(a, c, status)
-        real(dp), intent(in) :: a(:,:) !! polynomial batch, shape (batch,coefficients)
-        real(dp), intent(out) :: c(:,:,:) !! Fiedler companions, shape (batch,degree,degree)
+        !! Construct Fiedler companion matrices from polynomial coefficients.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension coefficients = size(a,2)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,2)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        real(dp), intent(in) :: a(:,:) !! shape (batch,coefficients); polynomial batch
+        real(dp), intent(out) :: c(:,:,:) !! shape (batch,degree,degree); Fiedler companions
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, k, s
 
@@ -234,8 +312,17 @@ contains
     end subroutine fiedler_companion_real_batch
 
     pure subroutine fiedler_companion_complex_batch(a, c, status)
-        complex(dp), intent(in) :: a(:,:) !! polynomial batch, shape (batch,coefficients)
-        complex(dp), intent(out) :: c(:,:,:) !! Fiedler companions, shape (batch,degree,degree)
+        !! Construct Fiedler companion matrices from polynomial coefficients.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension coefficients = size(a,2)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,2)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        complex(dp), intent(in) :: a(:,:) !! shape (batch,coefficients); polynomial batch
+        complex(dp), intent(out) :: c(:,:,:) !! shape (batch,degree,degree); Fiedler companions
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, k, s
 
@@ -259,8 +346,17 @@ contains
     end subroutine fiedler_companion_complex_batch
 
     pure subroutine fiedler_companion_integer_batch(a, c, status)
-        integer, intent(in) :: a(:,:) !! integer polynomial batch, shape (batch,coefficients)
-        real(dp), intent(out) :: c(:,:,:) !! Fiedler companions, shape (batch,degree,degree)
+        !! Construct Fiedler companion matrices from polynomial coefficients.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension coefficients = size(a,2)
+        !! @require coefficients >= 0
+        !! @dimension degree = size(c,2)
+        !! @require degree >= 0
+        !! coefficients>=2; degree=coefficients-1; the leading coefficient must be nonzero.
+        !! A batch may be empty; coefficient ordering is descending powers.
+        integer, intent(in) :: a(:,:) !! shape (batch,coefficients); integer polynomial batch
+        real(dp), intent(out) :: c(:,:,:) !! shape (batch,degree,degree); Fiedler companions
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
 
         call fiedler_companion_real_batch(real(a,dp),c,status)

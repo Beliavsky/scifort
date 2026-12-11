@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_hilbert.f90",
+  "module": "scifort_linalg_hilbert",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_hilbert_real",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_HILBERT_REAL_H",
+  "functions": {},
+  "excluded": {
+    "invhilbert_exact_decimal": "Exact decimal character storage needs a separately reviewed C string protocol."
+  },
+  "argument_docs": {
+    "order": "candidate order extent"
+  },
+  "subroutines": {
+    "hilbert": {
+      "symbol": "scifort_matrix_hilbert_real_hilbert_f64",
+      "dimensions": [
+        {
+          "name": "order",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "order",
+          "order"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct a Hilbert matrix with entries 1/(i+j-1).",
+      "shape_contract": true,
+      "argument_docs": {
+        "n": "order, nonnegative",
+        "h": "Hilbert matrix",
+        "status": "success or invalid_shape"
+      },
+      "dimension_inputs": {
+        "order": "n"
+      }
+    },
+    "invhilbert": {
+      "symbol": "scifort_matrix_hilbert_real_invhilbert_f64",
+      "dimensions": [
+        {
+          "name": "order",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "order",
+          "order"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct the inverse of a Hilbert matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "n": "order, nonnegative",
+        "h": "floating inverse Hilbert matrix",
+        "status": "success, invalid_shape, or no_convergence on overflow"
+      },
+      "dimension_inputs": {
+        "order": "n"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_hilbert_real_generated.f90",
+    "header": "include/scifort_generated_matrix_hilbert_real.h",
+    "coverage": "bindings/cabi_config/matrix_hilbert_real_coverage.json",
+    "shape_documentation": "docs/matrix_hilbert_real_shapes.md"
+  },
+  "generic_specifics": {
+    "invhilbert": "invhilbert_real"
+  }
+}

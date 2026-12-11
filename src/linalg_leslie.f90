@@ -29,9 +29,15 @@ module scifort_linalg_leslie
 contains
 
     pure subroutine leslie_rr(f, s, a, status)
-        real(dp), intent(in) :: f(:) !! fecundities, length n >= 2
-        real(dp), intent(in) :: s(:) !! survival coefficients, length n-1
-        real(dp), intent(out) :: a(:,:) !! Leslie matrix, shape (n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! @dimension survivors = size(s,1)
+        !! @require survivors >= 0
+        !! n=size(f)>=2; survivors=n-1.
+        real(dp), intent(in) :: f(:) !! shape (n); fecundities, length n >= 2
+        real(dp), intent(in) :: s(:) !! shape (survivors); survival coefficients, length n-1
+        real(dp), intent(out) :: a(:,:) !! shape (n,n); Leslie matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, n
 
@@ -48,9 +54,15 @@ contains
     end subroutine leslie_rr
 
     pure subroutine leslie_cc(f, s, a, status)
-        complex(dp), intent(in) :: f(:) !! fecundities, length n >= 2
-        complex(dp), intent(in) :: s(:) !! survival coefficients, length n-1
-        complex(dp), intent(out) :: a(:,:) !! Leslie matrix, shape (n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! @dimension survivors = size(s,1)
+        !! @require survivors >= 0
+        !! n=size(f)>=2; survivors=n-1.
+        complex(dp), intent(in) :: f(:) !! shape (n); fecundities, length n >= 2
+        complex(dp), intent(in) :: s(:) !! shape (survivors); survival coefficients, length n-1
+        complex(dp), intent(out) :: a(:,:) !! shape (n,n); Leslie matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, n
 
@@ -67,9 +79,15 @@ contains
     end subroutine leslie_cc
 
     pure subroutine leslie_rc(f, s, a, status)
-        real(dp), intent(in) :: f(:) !! fecundities, length n >= 2
-        complex(dp), intent(in) :: s(:) !! survival coefficients, length n-1
-        complex(dp), intent(out) :: a(:,:) !! Leslie matrix, shape (n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! @dimension survivors = size(s,1)
+        !! @require survivors >= 0
+        !! n=size(f)>=2; survivors=n-1.
+        real(dp), intent(in) :: f(:) !! shape (n); fecundities, length n >= 2
+        complex(dp), intent(in) :: s(:) !! shape (survivors); survival coefficients, length n-1
+        complex(dp), intent(out) :: a(:,:) !! shape (n,n); Leslie matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, n
 
@@ -86,9 +104,15 @@ contains
     end subroutine leslie_rc
 
     pure subroutine leslie_cr(f, s, a, status)
-        complex(dp), intent(in) :: f(:) !! fecundities, length n >= 2
-        real(dp), intent(in) :: s(:) !! survival coefficients, length n-1
-        complex(dp), intent(out) :: a(:,:) !! Leslie matrix, shape (n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! @dimension survivors = size(s,1)
+        !! @require survivors >= 0
+        !! n=size(f)>=2; survivors=n-1.
+        complex(dp), intent(in) :: f(:) !! shape (n); fecundities, length n >= 2
+        real(dp), intent(in) :: s(:) !! shape (survivors); survival coefficients, length n-1
+        complex(dp), intent(out) :: a(:,:) !! shape (n,n); Leslie matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, n
 
@@ -105,9 +129,15 @@ contains
     end subroutine leslie_cr
 
     pure subroutine leslie_i32(f, s, a, status)
-        integer(int32), intent(in) :: f(:) !! fecundities, length n >= 2
-        integer(int32), intent(in) :: s(:) !! survival coefficients, length n-1
-        integer(int32), intent(out) :: a(:,:) !! Leslie matrix, shape (n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! @dimension survivors = size(s,1)
+        !! @require survivors >= 0
+        !! n=size(f)>=2; survivors=n-1.
+        integer(int32), intent(in) :: f(:) !! shape (n); fecundities, length n >= 2
+        integer(int32), intent(in) :: s(:) !! shape (survivors); survival coefficients, length n-1
+        integer(int32), intent(out) :: a(:,:) !! shape (n,n); Leslie matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, n
 
@@ -124,9 +154,15 @@ contains
     end subroutine leslie_i32
 
     pure subroutine leslie_i64(f, s, a, status)
-        integer(int64), intent(in) :: f(:) !! fecundities, length n >= 2
-        integer(int64), intent(in) :: s(:) !! survival coefficients, length n-1
-        integer(int64), intent(out) :: a(:,:) !! Leslie matrix, shape (n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! @dimension survivors = size(s,1)
+        !! @require survivors >= 0
+        !! n=size(f)>=2; survivors=n-1.
+        integer(int64), intent(in) :: f(:) !! shape (n); fecundities, length n >= 2
+        integer(int64), intent(in) :: s(:) !! shape (survivors); survival coefficients, length n-1
+        integer(int64), intent(out) :: a(:,:) !! shape (n,n); Leslie matrix
         integer, intent(out) :: status !! success or invalid_shape
         integer :: i, n
 
@@ -143,9 +179,21 @@ contains
     end subroutine leslie_i64
 
     pure subroutine leslie_batch_rr(f, s, a, status)
-        real(dp), intent(in) :: f(:,:) !! fecundities, shape (bf,n)
-        real(dp), intent(in) :: s(:,:) !! survival coefficients, shape (bs,n-1)
-        real(dp), intent(out) :: a(:,:,:) !! Leslie matrices, shape (b,n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension bf = size(f,1)
+        !! @require bf >= 0
+        !! @dimension n = size(f,2)
+        !! @require n >= 0
+        !! @dimension bs = size(s,1)
+        !! @require bs >= 0
+        !! @dimension survivors = size(s,2)
+        !! @require survivors >= 0
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! n>=2; survivors=n-1; batch=max(bf,bs)>=1; bf and bs must each be one or batch.
+        real(dp), intent(in) :: f(:,:) !! shape (bf,n); fecundities
+        real(dp), intent(in) :: s(:,:) !! shape (bs,survivors); survival coefficients, shape (bs,n-1)
+        real(dp), intent(out) :: a(:,:,:) !! shape (batch,n,n); Leslie matrices
         integer, intent(out) :: status !! success or invalid_shape
         integer :: b, bf, bs, i, k, n, f_index, s_index
 
@@ -170,9 +218,21 @@ contains
     end subroutine leslie_batch_rr
 
     pure subroutine leslie_batch_cc(f, s, a, status)
-        complex(dp), intent(in) :: f(:,:) !! fecundities, shape (bf,n)
-        complex(dp), intent(in) :: s(:,:) !! survival coefficients, shape (bs,n-1)
-        complex(dp), intent(out) :: a(:,:,:) !! Leslie matrices, shape (b,n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension bf = size(f,1)
+        !! @require bf >= 0
+        !! @dimension n = size(f,2)
+        !! @require n >= 0
+        !! @dimension bs = size(s,1)
+        !! @require bs >= 0
+        !! @dimension survivors = size(s,2)
+        !! @require survivors >= 0
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! n>=2; survivors=n-1; batch=max(bf,bs)>=1; bf and bs must each be one or batch.
+        complex(dp), intent(in) :: f(:,:) !! shape (bf,n); fecundities
+        complex(dp), intent(in) :: s(:,:) !! shape (bs,survivors); survival coefficients, shape (bs,n-1)
+        complex(dp), intent(out) :: a(:,:,:) !! shape (batch,n,n); Leslie matrices
         integer, intent(out) :: status !! success or invalid_shape
         integer :: b, bf, bs, i, k, n, f_index, s_index
 
@@ -197,9 +257,21 @@ contains
     end subroutine leslie_batch_cc
 
     pure subroutine leslie_batch_rc(f, s, a, status)
-        real(dp), intent(in) :: f(:,:) !! fecundities, shape (bf,n)
-        complex(dp), intent(in) :: s(:,:) !! survival coefficients, shape (bs,n-1)
-        complex(dp), intent(out) :: a(:,:,:) !! Leslie matrices, shape (b,n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension bf = size(f,1)
+        !! @require bf >= 0
+        !! @dimension n = size(f,2)
+        !! @require n >= 0
+        !! @dimension bs = size(s,1)
+        !! @require bs >= 0
+        !! @dimension survivors = size(s,2)
+        !! @require survivors >= 0
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! n>=2; survivors=n-1; batch=max(bf,bs)>=1; bf and bs must each be one or batch.
+        real(dp), intent(in) :: f(:,:) !! shape (bf,n); fecundities
+        complex(dp), intent(in) :: s(:,:) !! shape (bs,survivors); survival coefficients, shape (bs,n-1)
+        complex(dp), intent(out) :: a(:,:,:) !! shape (batch,n,n); Leslie matrices
         integer, intent(out) :: status !! success or invalid_shape
         integer :: b, bf, bs, i, k, n, f_index, s_index
 
@@ -224,9 +296,21 @@ contains
     end subroutine leslie_batch_rc
 
     pure subroutine leslie_batch_cr(f, s, a, status)
-        complex(dp), intent(in) :: f(:,:) !! fecundities, shape (bf,n)
-        real(dp), intent(in) :: s(:,:) !! survival coefficients, shape (bs,n-1)
-        complex(dp), intent(out) :: a(:,:,:) !! Leslie matrices, shape (b,n,n)
+        !! Construct Leslie population-projection matrices from fecundity and survival values.
+        !! @dimension bf = size(f,1)
+        !! @require bf >= 0
+        !! @dimension n = size(f,2)
+        !! @require n >= 0
+        !! @dimension bs = size(s,1)
+        !! @require bs >= 0
+        !! @dimension survivors = size(s,2)
+        !! @require survivors >= 0
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! n>=2; survivors=n-1; batch=max(bf,bs)>=1; bf and bs must each be one or batch.
+        complex(dp), intent(in) :: f(:,:) !! shape (bf,n); fecundities
+        real(dp), intent(in) :: s(:,:) !! shape (bs,survivors); survival coefficients, shape (bs,n-1)
+        complex(dp), intent(out) :: a(:,:,:) !! shape (batch,n,n); Leslie matrices
         integer, intent(out) :: status !! success or invalid_shape
         integer :: b, bf, bs, i, k, n, f_index, s_index
 

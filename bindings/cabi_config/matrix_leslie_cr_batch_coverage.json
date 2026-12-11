@@ -1,0 +1,93 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "f",
+        "s",
+        "a",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "f": "interleaved_f64"
+      },
+      "dimension_order": [
+        "bf",
+        "n",
+        "bs",
+        "survivors",
+        "batch"
+      ],
+      "dimensions": {
+        "batch": 0,
+        "bf": 0,
+        "bs": 0,
+        "n": 0,
+        "survivors": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "leslie_batch_cr",
+      "optional_promoted_to_required": [],
+      "procedure": "leslie",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "a",
+            "axis": 1
+          },
+          "bf": {
+            "argument": "f",
+            "axis": 1
+          },
+          "bs": {
+            "argument": "s",
+            "axis": 1
+          },
+          "n": {
+            "argument": "f",
+            "axis": 2
+          },
+          "survivors": {
+            "argument": "s",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 0,
+          "bf": 0,
+          "bs": 0,
+          "n": 0,
+          "survivors": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "batch",
+          "n",
+          "n"
+        ],
+        "f": [
+          "bf",
+          "n"
+        ],
+        "s": [
+          "bs",
+          "survivors"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_leslie_cr_batch_leslie_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_leslie.f90",
+  "source_sha256": "0352b4b978d324d4f54e9f966dcc2cb2bf3a373073f49cdc27c50a2dccef02a4"
+}

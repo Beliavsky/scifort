@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [structured matrix interfaces](../../docs/structured_matrices_c_api.md)
+add 86 generated native methods for matrix constructors, circulant solves and
+FFT-based Toeplitz, Hankel and convolution products. Use `api.linalg`; integer
+widths, leading batch layouts and optional row/axis behavior are documented there.
+
 The [analytic matrix and subspace interfaces](../../docs/analytic_linalg_c_api.md)
 provide matrix balancing, real/complex Procrustes alignment, owning orthonormal
 range/null bases, principal angles and analytic matrix functions with optional

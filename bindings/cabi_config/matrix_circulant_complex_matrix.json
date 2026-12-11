@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_circulant.f90",
+  "module": "scifort_linalg_circulant",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_circulant_complex_matrix",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_CIRCULANT_COMPLEX_MATRIX_H",
+  "functions": {},
+  "excluded": {
+    "circulant": "Selected by another structured-matrix manifest or integration bridge."
+  },
+  "argument_docs": {
+    "n": "candidate n extent",
+    "b0": "candidate b0 extent",
+    "b1": "candidate b1 extent",
+    "x0": "candidate x0 extent",
+    "x1": "candidate x1 extent",
+    "has_tol": "0 absent; 1 present",
+    "has_baxis": "0 absent; 1 present",
+    "has_outaxis": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "solve_circulant": {
+      "symbol": "scifort_matrix_circulant_complex_matrix_solve_circulant_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "b0",
+          "minimum": 0
+        },
+        {
+          "name": "b1",
+          "minimum": 0
+        },
+        {
+          "name": "x0",
+          "minimum": 0
+        },
+        {
+          "name": "x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "b": [
+          "b0",
+          "b1"
+        ],
+        "x": [
+          "x0",
+          "x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve circulant linear systems using the native Fourier-domain solver.",
+      "shape_contract": true,
+      "argument_docs": {
+        "c": "first column",
+        "b": "RHS; length n on selected baxis",
+        "x": "solutions; length n on selected outaxis",
+        "status": "linalg_status_* result",
+        "singular": "'raise' (default) or 'lstsq'",
+        "tol": "cutoff >= 0; default n*eps*max(abs(fft(c)))",
+        "check_finite": "reject nonfinite operands, default true",
+        "baxis": "RHS sample axis (1/-2 or 2/-1); default 1",
+        "outaxis": "output sample axis (1/-2 or 2/-1); default 1"
+      },
+      "character_inputs": {
+        "singular": {
+          "raise": 0,
+          "lstsq": 1
+        }
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "baxis": "has_baxis",
+        "outaxis": "has_outaxis"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_circulant_complex_matrix_generated.f90",
+    "header": "include/scifort_generated_matrix_circulant_complex_matrix.h",
+    "coverage": "bindings/cabi_config/matrix_circulant_complex_matrix_coverage.json",
+    "shape_documentation": "docs/matrix_circulant_complex_matrix_shapes.md"
+  },
+  "generic_specifics": {
+    "solve_circulant": "solve_circulant_complex_matrix"
+  }
+}
