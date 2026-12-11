@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2850,
+    "array_adapters": 2864,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4135,
-    "python": 4042,
+    "exports": 4149,
+    "python": 4056,
     "scalar": 1192
   },
   "procedures": [
@@ -20199,6 +20199,38 @@
       "python": "lu_complex.lu_permuted"
     },
     {
+      "array_adapter": "scifort_matrix_equation_max_unknowns_i32",
+      "module": "scifort_linalg_matrix_equations",
+      "native_constant": true,
+      "procedure": "matrix_equation_max_unknowns",
+      "python": "matrix_limits.matrix_equation_max_unknowns"
+    },
+    {
+      "array_adapter": "scifort_matrix_equation_schur_max_order_i32",
+      "module": "scifort_linalg_matrix_equations",
+      "native_constant": true,
+      "procedure": "matrix_equation_schur_max_order",
+      "python": "matrix_limits.matrix_equation_schur_max_order"
+    },
+    {
+      "array_adapter": "scifort_matrix_equations_complex_solve_continuous_lyapunov_f64",
+      "module": "scifort_linalg_matrix_equations",
+      "procedure": "solve_continuous_lyapunov",
+      "python": "matrix_solvers_complex.solve_continuous_lyapunov"
+    },
+    {
+      "array_adapter": "scifort_matrix_equations_complex_solve_discrete_lyapunov_f64",
+      "module": "scifort_linalg_matrix_equations",
+      "procedure": "solve_discrete_lyapunov",
+      "python": "matrix_solvers_complex.solve_discrete_lyapunov"
+    },
+    {
+      "array_adapter": "scifort_matrix_equations_complex_solve_sylvester_f64",
+      "module": "scifort_linalg_matrix_equations",
+      "procedure": "solve_sylvester",
+      "python": "matrix_solvers_complex.solve_sylvester"
+    },
+    {
       "array_adapter": "scifort_matrix_functions_complex_dense_complex_schur_f64",
       "module": "scifort_linalg_matrix_functions",
       "procedure": "dense_complex_schur",
@@ -20292,6 +20324,25 @@
       "python": "qr_complex.qr_unpack"
     },
     {
+      "array_adapter": "scifort_riccati_max_states_i32",
+      "module": "scifort_linalg_riccati",
+      "native_constant": true,
+      "procedure": "riccati_max_states",
+      "python": "matrix_limits.riccati_max_states"
+    },
+    {
+      "array_adapter": "scifort_riccati_complex_solve_continuous_are_f64",
+      "module": "scifort_linalg_riccati",
+      "procedure": "solve_continuous_are",
+      "python": "matrix_solvers_complex.solve_continuous_are"
+    },
+    {
+      "array_adapter": "scifort_riccati_complex_solve_discrete_are_f64",
+      "module": "scifort_linalg_riccati",
+      "procedure": "solve_discrete_are",
+      "python": "matrix_solvers_complex.solve_discrete_are"
+    },
+    {
       "array_adapter": "scifort_complex_cond2_f64",
       "module": "scifort_linalg_svd",
       "procedure": "cond2",
@@ -20344,6 +20395,42 @@
       "module": "scifort_linalg_toeplitz",
       "procedure": "toeplitz",
       "python": "toeplitz_cc.toeplitz"
+    },
+    {
+      "array_adapter": "scifort_trigonometric_complex_coshm_f64",
+      "module": "scifort_linalg_trigonometric",
+      "procedure": "coshm",
+      "python": "matrix_trig_complex.coshm"
+    },
+    {
+      "array_adapter": "scifort_trigonometric_complex_cosm_f64",
+      "module": "scifort_linalg_trigonometric",
+      "procedure": "cosm",
+      "python": "matrix_trig_complex.cosm"
+    },
+    {
+      "array_adapter": "scifort_trigonometric_complex_sinhm_f64",
+      "module": "scifort_linalg_trigonometric",
+      "procedure": "sinhm",
+      "python": "matrix_trig_complex.sinhm"
+    },
+    {
+      "array_adapter": "scifort_trigonometric_complex_sinm_f64",
+      "module": "scifort_linalg_trigonometric",
+      "procedure": "sinm",
+      "python": "matrix_trig_complex.sinm"
+    },
+    {
+      "array_adapter": "scifort_trigonometric_complex_tanhm_f64",
+      "module": "scifort_linalg_trigonometric",
+      "procedure": "tanhm",
+      "python": "matrix_trig_complex.tanhm"
+    },
+    {
+      "array_adapter": "scifort_trigonometric_complex_tanm_f64",
+      "module": "scifort_linalg_trigonometric",
+      "procedure": "tanm",
+      "python": "matrix_trig_complex.tanm"
     },
     {
       "bulk": "scifort_loggamma_cdf_vec_f64",

@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_riccati.f90",
+  "module": "scifort_linalg_riccati",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_riccati_limits",
+  "header_guard": "SCIFORT_GENERATED_RICCATI_LIMITS_H",
+  "functions": {},
+  "excluded": {
+    "solve_continuous_are": "Covered by a numerical procedure manifest.",
+    "solve_discrete_are": "Covered by a numerical procedure manifest."
+  },
+  "argument_docs": {},
+  "constants": {
+    "riccati_max_states": {
+      "symbol": "scifort_riccati_max_states_i32",
+      "description": "Read the compiled native riccati_max_states limit."
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/riccati_limits_generated.f90",
+    "header": "include/scifort_generated_riccati_limits.h",
+    "coverage": "bindings/cabi_config/riccati_limits_coverage.json",
+    "shape_documentation": "docs/riccati_limits_shapes.md"
+  }
+}

@@ -59,6 +59,13 @@ class MatrixResidualResult(NamedTuple):
     residual: float
 
 
+class RiccatiResult(NamedTuple):
+    """SciFort extension: stabilizing solution and native convergence diagnostics."""
+    x: np.ndarray
+    iterations: int
+    residual: float
+
+
 class MatrixSignResult(NamedTuple):
     """SciFort extension: matrix sign and native Newton diagnostics."""
     x: np.ndarray
@@ -596,6 +603,83 @@ class LinearAlgebra:
 
     def _matrix_analysis_group(self,a):
         return self._decompositions['matrix_analysis_complex' if np.iscomplexobj(a) else 'matrix_analysis_real']
+
+    def _matrix_trig(self,name,a):
+        a=_numeric(a,'a',2)
+        group=self._decompositions['matrix_trig_complex' if np.iscomplexobj(a) else 'matrix_trig_real']
+        return self._checked(getattr(group,name)(a))['x']
+
+    def sinm(self,a):
+        """Return the native matrix sine."""
+        return self._matrix_trig('sinm',a)
+
+    def cosm(self,a):
+        """Return the native matrix cosine."""
+        return self._matrix_trig('cosm',a)
+
+    def tanm(self,a):
+        """Return the native matrix tangent when its cosine is nonsingular."""
+        return self._matrix_trig('tanm',a)
+
+    def sinhm(self,a):
+        """Return the native matrix hyperbolic sine."""
+        return self._matrix_trig('sinhm',a)
+
+    def coshm(self,a):
+        """Return the native matrix hyperbolic cosine."""
+        return self._matrix_trig('coshm',a)
+
+    def tanhm(self,a):
+        """Return the native matrix hyperbolic tangent when its cosh is nonsingular."""
+        return self._matrix_trig('tanhm',a)
+
+    @staticmethod
+    def _equation_inputs(**values):
+        """Separate overlapping read-only inputs for the raw nonaliasing contract."""
+        arrays={}
+        for name,value in values.items():
+            if value is None:
+                arrays[name]=None
+                continue
+            value=_numeric(value,name,2)
+            if any(previous is not None and np.shares_memory(value,previous)
+                   for previous in arrays.values()):
+                value=value.copy()
+            arrays[name]=value
+        return arrays
+
+    def _matrix_equation(self,name,method,**values):
+        arrays=self._equation_inputs(**values)
+        group=self._decompositions['matrix_solvers_complex' if any(np.iscomplexobj(a)
+                                   for a in arrays.values()) else 'matrix_solvers_real']
+        return self._checked(getattr(group,name)(**arrays,method=method))['x']
+
+    def solve_sylvester(self,a,b,q,*,method='auto'):
+        """Solve A X + X B = Q; native method selection is a SciFort extension."""
+        return self._matrix_equation('solve_sylvester',method,a=a,b=b,q=q)
+
+    def solve_continuous_lyapunov(self,a,q,*,method='auto'):
+        """Solve A X + X A^H = Q using the native auto/direct/Schur backend."""
+        return self._matrix_equation('solve_continuous_lyapunov',method,a=a,q=q)
+
+    def solve_discrete_lyapunov(self,a,q,method=None):
+        """Solve X - A X A^H = Q; None selects the native auto method."""
+        return self._matrix_equation('solve_discrete_lyapunov','auto' if method is None else method,a=a,q=q)
+
+    def _riccati(self,name,a,b,q,r,e,s,max_iter,tol,return_info):
+        arrays=self._equation_inputs(a=a,b=b,q=q,r=r,e=e,s=s)
+        group=self._decompositions['matrix_solvers_complex' if any(np.iscomplexobj(a)
+                                   for a in arrays.values()) else 'matrix_solvers_real']
+        out=self._checked(getattr(group,name)(**arrays,max_iter=max_iter,tol=tol))
+        return RiccatiResult(out['x'],out['iterations'],out['residual']) if return_info else out['x']
+
+    def solve_continuous_are(self,a,b,q,r,e=None,s=None,*,max_iter=None,tol=None,return_info=False):
+        """Solve the generalized CARE; iteration controls/diagnostics are SciFort extensions."""
+        return self._riccati('solve_continuous_are',a,b,q,r,e,s,max_iter,tol,return_info)
+
+    def solve_discrete_are(self,a,b,q,r,e=None,s=None,*,max_iter=None,tol=None,return_info=False):
+        """Solve the generalized DARE; iteration controls/diagnostics are SciFort extensions."""
+        return self._riccati('solve_discrete_are',a,b,q,r,e,s,max_iter,tol,return_info)
 
     @staticmethod
     def _real_matrix(a):

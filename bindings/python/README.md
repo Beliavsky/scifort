@@ -1,9 +1,13 @@
 # SciFort Python interface
 
+The [matrix trigonometric and equation-solver interfaces](../../docs/matrix_solvers_c_api.md)
+add sine/cosine/tangent and hyperbolic matrix functions, Sylvester/Lyapunov solves,
+and generalized algebraic Riccati solves with native options and diagnostics.
+`api.matrix_limits` now reads eight compiled native limits through generated getters.
+
 The [matrix-analysis interfaces](../../docs/matrix_analysis_c_api.md) add principal
 roots/logarithms/powers, matrix signs, exponential condition numbers and public
-dense helpers. `api.matrix_limits` reads five compiled native limits through
-generated zero-argument getters.
+dense helpers, with their compiled native limits available through `api.matrix_limits`.
 
 The [matrix-method interfaces](../../docs/matrix_methods_c_api.md) add real/complex
 Hessenberg and polar decompositions, Hermitian pseudoinverses, matrix exponentials

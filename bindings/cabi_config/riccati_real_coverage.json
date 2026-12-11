@@ -1,0 +1,216 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "riccati_max_states",
+      "reason": "Selected by another reviewed equation/function manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "q",
+        "r",
+        "x",
+        "status",
+        "has_e",
+        "e",
+        "has_s",
+        "s",
+        "has_max_iter",
+        "max_iter",
+        "has_tol",
+        "tol",
+        "iterations",
+        "residual"
+      ],
+      "dimension_order": [
+        "n",
+        "m"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "continuous_are_real",
+      "optional_arrays": {
+        "e": "has_e",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual"
+      ],
+      "optional_scalars": {
+        "max_iter": "has_max_iter",
+        "tol": "has_tol"
+      },
+      "procedure": "solve_continuous_are",
+      "required_optional_outputs": [
+        "iterations",
+        "residual"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "e": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "r": [
+          "m",
+          "m"
+        ],
+        "s": [
+          "n",
+          "m"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_riccati_real_solve_continuous_are_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "q",
+        "r",
+        "x",
+        "status",
+        "has_e",
+        "e",
+        "has_s",
+        "s",
+        "has_max_iter",
+        "max_iter",
+        "has_tol",
+        "tol",
+        "iterations",
+        "residual"
+      ],
+      "dimension_order": [
+        "n",
+        "m"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "discrete_are_real",
+      "optional_arrays": {
+        "e": "has_e",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual"
+      ],
+      "optional_scalars": {
+        "max_iter": "has_max_iter",
+        "tol": "has_tol"
+      },
+      "procedure": "solve_discrete_are",
+      "required_optional_outputs": [
+        "iterations",
+        "residual"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "e": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "r": [
+          "m",
+          "m"
+        ],
+        "s": [
+          "n",
+          "m"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_riccati_real_solve_discrete_are_f64"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_riccati.f90",
+  "source_sha256": "b3f1a7530678562767a7bfb8064ab0e3b95d2beafa7f94f8fdbff2ad2f9779fa"
+}

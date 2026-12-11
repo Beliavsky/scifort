@@ -19,7 +19,9 @@ GROUPS=('matrix_analysis_real','matrix_analysis_complex','matrix_methods_real','
 
 class MatrixAnalysisTests(unittest.TestCase):
     build_label='matrix-analysis-interface'
-    roots=('src/c_api/generated/quadrature_generated.f90',)+tuple(
+    roots=('src/c_api/generated/quadrature_generated.f90',
+           'src/c_api/generated/matrix_equation_limits_generated.f90',
+           'src/c_api/generated/riccati_limits_generated.f90')+tuple(
         'src/c_api/generated/'+g+'_generated.f90' for g in (*MANIFESTS,*(g for g in PREVIOUS if not g.endswith('_batch'))))
     setup_fixture=staticmethod(fixture.QuadratureTests.setUpClass.__func__)
 

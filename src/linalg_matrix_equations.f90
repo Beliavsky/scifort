@@ -39,10 +39,18 @@ module scifort_linalg_matrix_equations
 contains
 
     subroutine solve_sylvester_complex(a, b, q, x, status, method)
-        complex(dp), intent(in) :: a(:, :) !! leading square matrix (m,m)
-        complex(dp), intent(in) :: b(:, :) !! trailing square matrix (n,n)
-        complex(dp), intent(in) :: q(:, :) !! right-hand side (m,n)
-        complex(dp), intent(out) :: x(:, :) !! solution satisfying A*X + X*B = Q
+        !! Solve A*X+X*B=Q using native direct or Schur methods.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(b,1)
+        !! @require n >= 0
+        !! Matrix orders are positive; all input/output shapes must agree.
+        !! Direct calls require m*n<=400 (n*n for Lyapunov); Schur orders are at most 40.
+        !! Auto selects direct within the unknown-count bound, otherwise Schur.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,m); leading square matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); trailing square matrix
+        complex(dp), intent(in) :: q(:, :) !! shape (m,n); right-hand side
+        complex(dp), intent(out) :: x(:, :) !! shape (m,n); solution satisfying A*X + X*B = Q
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: method !! 'auto' (default), 'direct', or 'schur'
         character(len=8) :: chosen
@@ -59,9 +67,15 @@ contains
     end subroutine solve_sylvester_complex
 
     subroutine solve_discrete_lyapunov_complex(a, q, x, status, method)
-        complex(dp), intent(in) :: a(:, :) !! square dynamics matrix (n,n)
-        complex(dp), intent(in) :: q(:, :) !! right-hand side (n,n)
-        complex(dp), intent(out) :: x(:, :) !! solution X - A*X*A^H = Q
+        !! Solve X-A*X*A^H=Q using native direct or Schur methods.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Matrix orders are positive; all input/output shapes must agree.
+        !! Direct calls require m*n<=400 (n*n for Lyapunov); Schur orders are at most 40.
+        !! Auto selects direct within the unknown-count bound, otherwise Schur.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square dynamics matrix
+        complex(dp), intent(in) :: q(:, :) !! shape (n,n); right-hand side
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); solution X - A*X*A^H = Q
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: method !! 'auto' (default), 'direct', or 'schur'
         character(len=8) :: chosen
@@ -115,10 +129,13 @@ contains
     end subroutine choose_method
 
     subroutine solve_sylvester_direct_complex(a, b, q, x, status)
-        complex(dp), intent(in) :: a(:, :) !! leading square matrix (m,m)
-        complex(dp), intent(in) :: b(:, :) !! trailing square matrix (n,n)
-        complex(dp), intent(in) :: q(:, :) !! right-hand side (m,n)
-        complex(dp), intent(out) :: x(:, :) !! result satisfying A*X + X*B = Q
+        !! Solve a small Sylvester equation through a pivoted Kronecker system.
+        !! m=size(a,1)>=1; n=size(b,1)>=1; Q and X have m rows and n columns.
+        !! Direct storage requires m*n<=400; Schur calls require m,n<=40.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,m); leading square matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); trailing square matrix
+        complex(dp), intent(in) :: q(:, :) !! shape (m,n); right-hand side
+        complex(dp), intent(out) :: x(:, :) !! shape (m,n); result satisfying A*X + X*B = Q
         integer, intent(out) :: status !! success, invalid shape, singular, or nonconvergence
         complex(dp), allocatable :: k(:, :)
         complex(dp), allocatable :: rhs(:)
@@ -159,9 +176,15 @@ contains
     end subroutine solve_sylvester_direct_complex
 
     subroutine solve_continuous_lyapunov_complex(a, q, x, status, method)
-        complex(dp), intent(in) :: a(:, :) !! square dynamics matrix (n,n)
-        complex(dp), intent(in) :: q(:, :) !! right-hand side (n,n)
-        complex(dp), intent(out) :: x(:, :) !! solution A*X + X*A^H = Q
+        !! Solve A*X+X*A^H=Q using native direct or Schur methods.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Matrix orders are positive; all input/output shapes must agree.
+        !! Direct calls require m*n<=400 (n*n for Lyapunov); Schur orders are at most 40.
+        !! Auto selects direct within the unknown-count bound, otherwise Schur.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square dynamics matrix
+        complex(dp), intent(in) :: q(:, :) !! shape (n,n); right-hand side
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); solution A*X + X*A^H = Q
         integer, intent(out) :: status !! success, invalid shape, singular, or nonconvergence
         character(*), intent(in), optional :: method !! 'auto' (default), 'direct', or 'schur'
         character(len=8) :: chosen
@@ -178,9 +201,12 @@ contains
     end subroutine solve_continuous_lyapunov_complex
 
     subroutine solve_discrete_lyapunov_direct_complex(a, q, x, status)
-        complex(dp), intent(in) :: a(:, :) !! square dynamics matrix (n,n)
-        complex(dp), intent(in) :: q(:, :) !! right-hand side (n,n)
-        complex(dp), intent(out) :: x(:, :) !! solution X - A*X*A^H = Q
+        !! Solve a small discrete Lyapunov equation through a Kronecker system.
+        !! n=size(a,1)>=1; all arrays are square of matching order.
+        !! Direct storage requires n*n<=400; Schur calls require n<=40.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square dynamics matrix
+        complex(dp), intent(in) :: q(:, :) !! shape (n,n); right-hand side
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); solution X - A*X*A^H = Q
         integer, intent(out) :: status !! success, invalid shape, singular, or nonconvergence
         complex(dp), allocatable :: k(:, :)
         complex(dp), allocatable :: rhs(:)
@@ -222,10 +248,13 @@ contains
     ! equation. T and S are triangular, and the scalar recurrences require
     ! only O(m*n*(m+n)) workspace operations after the two Schur factorizations.
     subroutine solve_sylvester_schur_complex(a, b, q, x, status)
-        complex(dp), intent(in) :: a(:, :) !! square matrix of order m
-        complex(dp), intent(in) :: b(:, :) !! square matrix of order n
-        complex(dp), intent(in) :: q(:, :) !! right-hand side (m,n)
-        complex(dp), intent(out) :: x(:, :) !! solution A*X + X*B = Q
+        !! Solve a Sylvester equation by Schur reduction and triangular recurrences.
+        !! m=size(a,1)>=1; n=size(b,1)>=1; Q and X have m rows and n columns.
+        !! Direct storage requires m*n<=400; Schur calls require m,n<=40.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,m); square matrix of order m
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); square matrix of order n
+        complex(dp), intent(in) :: q(:, :) !! shape (m,n); right-hand side
+        complex(dp), intent(out) :: x(:, :) !! shape (m,n); solution A*X + X*B = Q
         integer, intent(out) :: status !! linalg_status_* result
         complex(dp), allocatable :: t(:, :), u(:, :), s(:, :), v(:, :)
         complex(dp), allocatable :: c(:, :), y(:, :)
@@ -295,9 +324,12 @@ contains
     ! Lyapunov equations. The upper-triangular recurrences visit columns and
     ! rows backwards; entries needed by each step have already been computed.
     subroutine solve_lyapunov_schur_complex(a, q, x, status, discrete)
-        complex(dp), intent(in) :: a(:, :) !! square matrix of order n
-        complex(dp), intent(in) :: q(:, :) !! right-hand side (n,n)
-        complex(dp), intent(out) :: x(:, :) !! Lyapunov solution (n,n)
+        !! Solve a continuous or discrete Lyapunov equation in Schur coordinates.
+        !! n=size(a,1)>=1; all arrays are square of matching order.
+        !! Direct storage requires n*n<=400; Schur calls require n<=40.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square matrix of order n
+        complex(dp), intent(in) :: q(:, :) !! shape (n,n); right-hand side
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); Lyapunov solution
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in) :: discrete !! true: X-A*X*A^H=Q; false: A*X+X*A^H=Q
         complex(dp), allocatable :: t(:, :), u(:, :), c(:, :), y(:, :)
@@ -392,10 +424,18 @@ contains
     end function singular_coefficient
 
     subroutine solve_sylvester_real(a, b, q, x, status, method)
-        real(dp), intent(in) :: a(:, :) !! leading square matrix (m,m)
-        real(dp), intent(in) :: b(:, :) !! trailing square matrix (n,n)
-        real(dp), intent(in) :: q(:, :) !! real right-hand side (m,n)
-        real(dp), intent(out) :: x(:, :) !! real solution (m,n)
+        !! Solve A*X+X*B=Q using native direct or Schur methods.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(b,1)
+        !! @require n >= 0
+        !! Matrix orders are positive; all input/output shapes must agree.
+        !! Direct calls require m*n<=400 (n*n for Lyapunov); Schur orders are at most 40.
+        !! Auto selects direct within the unknown-count bound, otherwise Schur.
+        real(dp), intent(in) :: a(:, :) !! shape (m,m); leading square matrix
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); trailing square matrix
+        real(dp), intent(in) :: q(:, :) !! shape (m,n); real right-hand side
+        real(dp), intent(out) :: x(:, :) !! shape (m,n); real solution
         integer, intent(out) :: status !! success, invalid shape, singular, or nonconvergence
         character(*), intent(in), optional :: method !! 'auto', 'direct', or 'schur'
         complex(dp), allocatable :: xc(:, :)
@@ -407,9 +447,15 @@ contains
     end subroutine solve_sylvester_real
 
     subroutine solve_continuous_lyapunov_real(a, q, x, status, method)
-        real(dp), intent(in) :: a(:, :) !! real square dynamics matrix (n,n)
-        real(dp), intent(in) :: q(:, :) !! real right-hand side (n,n)
-        real(dp), intent(out) :: x(:, :) !! solution A*X + X*A^T = Q
+        !! Solve A*X+X*A^H=Q using native direct or Schur methods.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Matrix orders are positive; all input/output shapes must agree.
+        !! Direct calls require m*n<=400 (n*n for Lyapunov); Schur orders are at most 40.
+        !! Auto selects direct within the unknown-count bound, otherwise Schur.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square dynamics matrix
+        real(dp), intent(in) :: q(:, :) !! shape (n,n); real right-hand side
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); solution A*X + X*A^T = Q
         integer, intent(out) :: status !! success, invalid shape, singular, or nonconvergence
         character(*), intent(in), optional :: method !! 'auto', 'direct', or 'schur'
         complex(dp), allocatable :: xc(:, :)
@@ -421,9 +467,15 @@ contains
     end subroutine solve_continuous_lyapunov_real
 
     subroutine solve_discrete_lyapunov_real(a, q, x, status, method)
-        real(dp), intent(in) :: a(:, :) !! real square dynamics matrix (n,n)
-        real(dp), intent(in) :: q(:, :) !! real right-hand side (n,n)
-        real(dp), intent(out) :: x(:, :) !! solution X - A*X*A^T = Q
+        !! Solve X-A*X*A^H=Q using native direct or Schur methods.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Matrix orders are positive; all input/output shapes must agree.
+        !! Direct calls require m*n<=400 (n*n for Lyapunov); Schur orders are at most 40.
+        !! Auto selects direct within the unknown-count bound, otherwise Schur.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square dynamics matrix
+        real(dp), intent(in) :: q(:, :) !! shape (n,n); real right-hand side
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); solution X - A*X*A^T = Q
         integer, intent(out) :: status !! success, invalid shape, singular, or nonconvergence
         character(*), intent(in), optional :: method !! 'auto', 'direct', or 'schur'
         complex(dp), allocatable :: xc(:, :)
@@ -464,9 +516,11 @@ contains
     end function finite_matrix
 
     subroutine solve_pivoted_complex(a, b, x, status)
-        complex(dp), intent(inout) :: a(:, :) !! nonsingular coefficient matrix, overwritten by elimination
-        complex(dp), intent(inout) :: b(:) !! right-hand side, overwritten by elimination
-        complex(dp), intent(out) :: x(:) !! solution vector
+        !! Eliminate a complex dense system with partial pivoting and back substitution.
+        !! n=size(b)>=1; A is square; RHS and result lengths match n.
+        complex(dp), intent(inout) :: a(:, :) !! shape (n,n); nonsingular coefficient matrix, overwritten by elimination
+        complex(dp), intent(inout) :: b(:) !! shape (n); right-hand side, overwritten by elimination
+        complex(dp), intent(out) :: x(:) !! shape (n); solution vector
         integer, intent(out) :: status !! zero if successful; singular/nonfinite otherwise
         complex(dp) :: factor, temp
         real(dp) :: scale, pivot_tol

@@ -1,3 +1,13 @@
+## 2026-12-11 - Matrix trigonometric and equation-solver interfaces
+
+- Generate 22 real/complex matrix trigonometric, Sylvester/Lyapunov and
+  generalized algebraic Riccati overloads, plus three compiled limit getters.
+- Preserve native method selection, optional descriptors/cross costs, iteration
+  controls, failure metadata and caller-owned buffer contracts in C and Python.
+- Document constrained public/private arrays without changing native algorithms.
+- Check native/C agreement, strict C/C++ clients, independent references,
+  original native assertions and the dependent matrix-analysis interfaces.
+
 ## 2026-12-11 - Matrix analysis and native-limit interfaces
 
 - Generate 15 principal root/sign/logarithm/power, exponential-condition and

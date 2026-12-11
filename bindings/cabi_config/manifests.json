@@ -314,5 +314,13 @@
   "polar_limits.json",
   "frechet_limits.json",
   "matrix_function_limits.json",
-  "logarithm_limits.json"
+  "logarithm_limits.json",
+  "trigonometric_real.json",
+  "matrix_equations_real.json",
+  "riccati_real.json",
+  "trigonometric_complex.json",
+  "matrix_equations_complex.json",
+  "riccati_complex.json",
+  "matrix_equation_limits.json",
+  "riccati_limits.json"
 ]

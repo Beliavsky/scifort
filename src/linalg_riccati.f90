@@ -35,14 +35,22 @@ module scifort_linalg_riccati
 contains
 
     subroutine continuous_are_real(a, b, q, r, x, status, e, s, max_iter, tol, iterations, residual)
-        real(dp), intent(in) :: a(:, :) !! system dynamics (states,states)
-        real(dp), intent(in) :: b(:, :) !! control matrix (states,controls)
-        real(dp), intent(in) :: q(:, :) !! Hermitian positive-semidefinite state cost (states,states)
-        real(dp), intent(in) :: r(:, :) !! positive-definite control cost (controls,controls)
-        real(dp), intent(out) :: x(:, :) !! stabilizing symmetric solution (states,states)
+        !! Compute a stabilizing continuous algebraic Riccati solution.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension m = size(b,2)
+        !! @require m >= 0
+        !! 1<=n<=20 states; m>=1 controls. Optional E defaults to I; S defaults to zero.
+        !! E is nonsingular; Q and R are Hermitian; R must be positive definite.
+        !! X has the original generalized-equation normalization.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); system dynamics
+        real(dp), intent(in) :: b(:, :) !! shape (n,m); control matrix
+        real(dp), intent(in) :: q(:, :) !! shape (n,n); Hermitian positive-semidefinite state cost
+        real(dp), intent(in) :: r(:, :) !! shape (m,m); positive-definite control cost
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); stabilizing symmetric solution
         integer, intent(out) :: status !! zero success, otherwise linalg status code
-        real(dp), intent(in), optional :: e(:, :) !! optional nonsingular descriptor matrix
-        real(dp), intent(in), optional :: s(:, :) !! optional state-control cross cost
+        real(dp), intent(in), optional :: e(:, :) !! shape (n,n); optional nonsingular descriptor matrix
+        real(dp), intent(in), optional :: s(:, :) !! shape (n,m); optional state-control cross cost
         integer, intent(in), optional :: max_iter !! maximum sign iterations, default 100
         real(dp), intent(in), optional :: tol !! relative tolerance, default 1e-11
         integer, intent(out), optional :: iterations !! matrix-sign iterations performed
@@ -82,14 +90,22 @@ contains
     end subroutine continuous_are_real
 
     subroutine discrete_are_real(a, b, q, r, x, status, e, s, max_iter, tol, iterations, residual)
-        real(dp), intent(in) :: a(:, :) !! system dynamics (states,states)
-        real(dp), intent(in) :: b(:, :) !! control matrix (states,controls)
-        real(dp), intent(in) :: q(:, :) !! Hermitian positive-semidefinite state cost (states,states)
-        real(dp), intent(in) :: r(:, :) !! positive-definite control cost (controls,controls)
-        real(dp), intent(out) :: x(:, :) !! stabilizing symmetric solution (states,states)
+        !! Compute a stabilizing discrete algebraic Riccati solution.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension m = size(b,2)
+        !! @require m >= 0
+        !! 1<=n<=20 states; m>=1 controls. Optional E defaults to I; S defaults to zero.
+        !! E is nonsingular; Q and R are Hermitian; R must be positive definite.
+        !! X has the original generalized-equation normalization.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); system dynamics
+        real(dp), intent(in) :: b(:, :) !! shape (n,m); control matrix
+        real(dp), intent(in) :: q(:, :) !! shape (n,n); Hermitian positive-semidefinite state cost
+        real(dp), intent(in) :: r(:, :) !! shape (m,m); positive-definite control cost
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); stabilizing symmetric solution
         integer, intent(out) :: status !! zero success, otherwise linalg status code
-        real(dp), intent(in), optional :: e(:, :) !! optional nonsingular descriptor matrix
-        real(dp), intent(in), optional :: s(:, :) !! optional state-control cross cost
+        real(dp), intent(in), optional :: e(:, :) !! shape (n,n); optional nonsingular descriptor matrix
+        real(dp), intent(in), optional :: s(:, :) !! shape (n,m); optional state-control cross cost
         integer, intent(in), optional :: max_iter !! maximum doubling iterations, default 100
         real(dp), intent(in), optional :: tol !! relative tolerance, default 1e-11
         integer, intent(out), optional :: iterations !! doubling iterations performed
@@ -129,14 +145,22 @@ contains
     end subroutine discrete_are_real
 
     subroutine continuous_are_complex(a, b, q, r, x, status, e, s, max_iter, tol, iterations, residual)
-        complex(dp), intent(in) :: a(:, :) !! complex system matrix (n,n)
-        complex(dp), intent(in) :: b(:, :) !! control matrix (n,m)
-        complex(dp), intent(in) :: q(:, :) !! Hermitian state cost (n,n)
-        complex(dp), intent(in) :: r(:, :) !! Hermitian positive-definite control cost (m,m)
-        complex(dp), intent(out) :: x(:, :) !! stabilizing Hermitian Riccati solution (n,n)
+        !! Compute a stabilizing continuous algebraic Riccati solution.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension m = size(b,2)
+        !! @require m >= 0
+        !! 1<=n<=20 states; m>=1 controls. Optional E defaults to I; S defaults to zero.
+        !! E is nonsingular; Q and R are Hermitian; R must be positive definite.
+        !! X has the original generalized-equation normalization.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex system matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,m); control matrix
+        complex(dp), intent(in) :: q(:, :) !! shape (n,n); Hermitian state cost
+        complex(dp), intent(in) :: r(:, :) !! shape (m,m); Hermitian positive-definite control cost
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); stabilizing Hermitian Riccati solution
         integer, intent(out) :: status !! zero success, otherwise linalg status
-        complex(dp), intent(in), optional :: e(:, :) !! descriptor matrix (n,n), identity by default
-        complex(dp), intent(in), optional :: s(:, :) !! cross cost (n,m), zero by default
+        complex(dp), intent(in), optional :: e(:, :) !! shape (n,n); descriptor matrix, identity by default
+        complex(dp), intent(in), optional :: s(:, :) !! shape (n,m); cross cost, zero by default
         integer, intent(in), optional :: max_iter !! maximum sign iterations, default 100
         real(dp), intent(in), optional :: tol !! relative tolerance, default 1e-11
         integer, intent(out), optional :: iterations !! sign iterations performed
@@ -243,14 +267,22 @@ contains
     end subroutine continuous_are_complex
 
     subroutine discrete_are_complex(a, b, q, r, x, status, e, s, max_iter, tol, iterations, residual)
-        complex(dp), intent(in) :: a(:, :) !! complex system matrix (n,n)
-        complex(dp), intent(in) :: b(:, :) !! control matrix (n,m)
-        complex(dp), intent(in) :: q(:, :) !! Hermitian state cost (n,n)
-        complex(dp), intent(in) :: r(:, :) !! Hermitian positive-definite control cost (m,m)
-        complex(dp), intent(out) :: x(:, :) !! stabilizing Hermitian Riccati solution (n,n)
+        !! Compute a stabilizing discrete algebraic Riccati solution.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension m = size(b,2)
+        !! @require m >= 0
+        !! 1<=n<=20 states; m>=1 controls. Optional E defaults to I; S defaults to zero.
+        !! E is nonsingular; Q and R are Hermitian; R must be positive definite.
+        !! X has the original generalized-equation normalization.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex system matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,m); control matrix
+        complex(dp), intent(in) :: q(:, :) !! shape (n,n); Hermitian state cost
+        complex(dp), intent(in) :: r(:, :) !! shape (m,m); Hermitian positive-definite control cost
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); stabilizing Hermitian Riccati solution
         integer, intent(out) :: status !! zero success, otherwise linalg status
-        complex(dp), intent(in), optional :: e(:, :) !! descriptor matrix (n,n), identity by default
-        complex(dp), intent(in), optional :: s(:, :) !! cross cost (n,m), zero by default
+        complex(dp), intent(in), optional :: e(:, :) !! shape (n,n); descriptor matrix, identity by default
+        complex(dp), intent(in), optional :: s(:, :) !! shape (n,m); cross cost, zero by default
         integer, intent(in), optional :: max_iter !! maximum doubling iterations, default 100
         real(dp), intent(in), optional :: tol !! relative tolerance, default 1e-11
         integer, intent(out), optional :: iterations !! doubling iterations performed
@@ -347,18 +379,21 @@ contains
     end subroutine discrete_are_complex
 
     subroutine prepare_equation(a,b,q,r,x,e,s,ab,bb,qb,g,einv,status)
-        complex(dp), intent(in) :: a(:, :) !! system matrix (n,n)
-        complex(dp), intent(in) :: b(:, :) !! input matrix (n,m)
-        complex(dp), intent(in) :: q(:, :) !! state cost (n,n)
-        complex(dp), intent(in) :: r(:, :) !! control cost (m,m)
-        complex(dp), intent(in) :: x(:, :) !! output shape template (n,n)
-        complex(dp), intent(in), optional :: e(:, :) !! descriptor matrix (n,n)
-        complex(dp), intent(in), optional :: s(:, :) !! cross cost (n,m)
-        complex(dp), allocatable, intent(out) :: ab(:, :) !! transformed dynamics (n,n)
-        complex(dp), allocatable, intent(out) :: bb(:, :) !! transformed control matrix (n,m)
-        complex(dp), allocatable, intent(out) :: qb(:, :) !! transformed state cost (n,n)
-        complex(dp), allocatable, intent(out) :: g(:, :) !! B R^-1 B^H (n,n)
-        complex(dp), allocatable, intent(out) :: einv(:, :) !! inverse descriptor matrix (n,n)
+        !! Validate and transform descriptor/cross-cost Riccati data.
+        !! 1<=n=size(a,1)<=20; m=size(b,2)>=1; all original matrix shapes must agree.
+        !! On success AB, BB, QB, G and EINV are allocated with the documented shapes.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); system matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,m); input matrix
+        complex(dp), intent(in) :: q(:, :) !! shape (n,n); state cost
+        complex(dp), intent(in) :: r(:, :) !! shape (m,m); control cost
+        complex(dp), intent(in) :: x(:, :) !! shape (n,n); output shape template
+        complex(dp), intent(in), optional :: e(:, :) !! shape (n,n); descriptor matrix
+        complex(dp), intent(in), optional :: s(:, :) !! shape (n,m); cross cost
+        complex(dp), allocatable, intent(out) :: ab(:, :) !! shape (n,n); transformed dynamics
+        complex(dp), allocatable, intent(out) :: bb(:, :) !! shape (n,m); transformed control matrix
+        complex(dp), allocatable, intent(out) :: qb(:, :) !! shape (n,n); transformed state cost
+        complex(dp), allocatable, intent(out) :: g(:, :) !! shape (n,n); B R^-1 B^H
+        complex(dp), allocatable, intent(out) :: einv(:, :) !! shape (n,n); inverse descriptor matrix
         integer, intent(out) :: status !! status of checks and factorizations
         complex(dp), allocatable :: rinv(:, :), smat(:, :)
         integer :: n, m
@@ -412,14 +447,16 @@ contains
     end subroutine prepare_equation
 
     subroutine verify_residual(a,b,q,r,x,continuous,e,s,residual,status)
-        complex(dp), intent(in) :: a(:, :) !! original dynamics (n,n)
-        complex(dp), intent(in) :: b(:, :) !! original controls (n,m)
-        complex(dp), intent(in) :: q(:, :) !! original state costs (n,n)
-        complex(dp), intent(in) :: r(:, :) !! original control costs (m,m)
-        complex(dp), intent(in) :: x(:, :) !! candidate solution (n,n)
+        !! Evaluate the normalized residual of the original generalized Riccati equation.
+        !! n=size(a,1)>=1; m=size(b,2)>=1; input shapes follow the original Riccati equation.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); original dynamics
+        complex(dp), intent(in) :: b(:, :) !! shape (n,m); original controls
+        complex(dp), intent(in) :: q(:, :) !! shape (n,n); original state costs
+        complex(dp), intent(in) :: r(:, :) !! shape (m,m); original control costs
+        complex(dp), intent(in) :: x(:, :) !! shape (n,n); candidate solution
         logical, intent(in) :: continuous !! continuous or discrete equation
-        complex(dp), intent(in), optional :: e(:, :) !! descriptor (n,n)
-        complex(dp), intent(in), optional :: s(:, :) !! cross costs (n,m)
+        complex(dp), intent(in), optional :: e(:, :) !! shape (n,n); descriptor
+        complex(dp), intent(in), optional :: s(:, :) !! shape (n,m); cross costs
         real(dp), intent(out) :: residual !! normalized equation residual
         integer, intent(out) :: status !! zero if solve completed
         complex(dp), allocatable :: ee(:, :), ss(:, :), left(:, :), right(:, :), rr(:, :)
@@ -452,9 +489,11 @@ contains
     end subroutine verify_residual
 
     subroutine solve_dense(a,b,x,status)
-        complex(dp), intent(in) :: a(:, :) !! square nonsingular coefficient (n,n)
-        complex(dp), intent(in) :: b(:, :) !! matrix right-hand side (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solution (n,nrhs)
+        !! Solve complex matrix right-hand sides by pivoted elimination.
+        !! n=size(a,1)>=1; h=size(b,2)>=0; zero RHS columns are permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square nonsingular coefficient
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); matrix right-hand side
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solution
         integer, intent(out) :: status !! success, invalid shape, singular, or nonfinite
         complex(dp), allocatable :: u(:, :), rhs(:, :)
         complex(dp) :: pivot_row, factor
@@ -525,7 +564,9 @@ contains
     end function is_discrete_stable
 
     pure logical function positive_definite(a)
-        complex(dp), intent(in) :: a(:, :) !! Hermitian matrix (n,n)
+        !! Test Hermitian positive definiteness through a Cholesky construction.
+        !! n=size(a,1)>=1; the input is Hermitian and square.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); Hermitian matrix
         complex(dp), allocatable :: l(:, :)
         complex(dp) :: val
         integer :: n, i, j
@@ -566,7 +607,9 @@ contains
     end function adjoint
 
     pure function hermitian_part(a) result(b)
-        complex(dp), intent(in) :: a(:, :) !! nearly Hermitian matrix
+        !! Symmetrize a square matrix with its conjugate transpose.
+        !! n=size(a,1)>=0; the input and result are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); nearly Hermitian matrix
         complex(dp) :: b(size(a,1),size(a,2)) !! symmetrized matrix
         b=0.5_dp*(a+adjoint(a))
     end function hermitian_part

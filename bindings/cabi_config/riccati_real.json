@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_riccati.f90",
+  "module": "scifort_linalg_riccati",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_riccati_real",
+  "header_guard": "SCIFORT_GENERATED_RICCATI_REAL_H",
+  "functions": {},
+  "excluded": {
+    "riccati_max_states": "Selected by another reviewed equation/function manifest."
+  },
+  "generic_specifics": {
+    "solve_continuous_are": "continuous_are_real",
+    "solve_discrete_are": "discrete_are_real"
+  },
+  "argument_docs": {
+    "has_e": "0 absent; 1 present",
+    "has_s": "0 absent; 1 present",
+    "has_max_iter": "0 absent; 1 present",
+    "has_tol": "0 absent; 1 present",
+    "n": "candidate n extent",
+    "m": "candidate m extent"
+  },
+  "subroutines": {
+    "solve_continuous_are": {
+      "symbol": "scifort_riccati_real_solve_continuous_are_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "r": [
+          "m",
+          "m"
+        ],
+        "x": [
+          "n",
+          "n"
+        ],
+        "e": [
+          "n",
+          "n"
+        ],
+        "s": [
+          "n",
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a stabilizing continuous algebraic Riccati solution.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "system dynamics",
+        "b": "control matrix",
+        "q": "Hermitian positive-semidefinite state cost",
+        "r": "positive-definite control cost",
+        "x": "stabilizing symmetric solution",
+        "status": "zero success, otherwise linalg status code",
+        "e": "optional nonsingular descriptor matrix",
+        "s": "optional state-control cross cost",
+        "max_iter": "maximum sign iterations, default 100",
+        "tol": "relative tolerance, default 1e-11",
+        "iterations": "matrix-sign iterations performed",
+        "residual": "normalized residual of original equation"
+      },
+      "optional_arrays": {
+        "e": "has_e",
+        "s": "has_s"
+      },
+      "optional_scalars": {
+        "max_iter": "has_max_iter",
+        "tol": "has_tol"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual"
+      ]
+    },
+    "solve_discrete_are": {
+      "symbol": "scifort_riccati_real_solve_discrete_are_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "r": [
+          "m",
+          "m"
+        ],
+        "x": [
+          "n",
+          "n"
+        ],
+        "e": [
+          "n",
+          "n"
+        ],
+        "s": [
+          "n",
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a stabilizing discrete algebraic Riccati solution.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "system dynamics",
+        "b": "control matrix",
+        "q": "Hermitian positive-semidefinite state cost",
+        "r": "positive-definite control cost",
+        "x": "stabilizing symmetric solution",
+        "status": "zero success, otherwise linalg status code",
+        "e": "optional nonsingular descriptor matrix",
+        "s": "optional state-control cross cost",
+        "max_iter": "maximum doubling iterations, default 100",
+        "tol": "relative tolerance, default 1e-11",
+        "iterations": "doubling iterations performed",
+        "residual": "normalized residual of original equation"
+      },
+      "optional_arrays": {
+        "e": "has_e",
+        "s": "has_s"
+      },
+      "optional_scalars": {
+        "max_iter": "has_max_iter",
+        "tol": "has_tol"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/riccati_real_generated.f90",
+    "header": "include/scifort_generated_riccati_real.h",
+    "coverage": "bindings/cabi_config/riccati_real_coverage.json",
+    "shape_documentation": "docs/riccati_real_shapes.md"
+  }
+}

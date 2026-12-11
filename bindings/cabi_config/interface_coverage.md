@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4135 |
+| exports | 4149 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2850 |
+| array_adapters | 2864 |
 | elementwise | 1192 |
-| python | 4042 |
+| python | 4056 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2881,6 +2881,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_lu | lu |  |  | scifort_complex_lu_f64 |  | lu_complex.lu |
 | scifort_linalg_lu | lu_indices |  |  | scifort_complex_lu_indices_f64 |  | lu_complex.lu_indices |
 | scifort_linalg_lu | lu_permuted |  |  | scifort_complex_lu_permuted_f64 |  | lu_complex.lu_permuted |
+| scifort_linalg_matrix_equations | matrix_equation_max_unknowns |  |  | scifort_matrix_equation_max_unknowns_i32 |  | matrix_limits.matrix_equation_max_unknowns |
+| scifort_linalg_matrix_equations | matrix_equation_schur_max_order |  |  | scifort_matrix_equation_schur_max_order_i32 |  | matrix_limits.matrix_equation_schur_max_order |
+| scifort_linalg_matrix_equations | solve_continuous_lyapunov |  |  | scifort_matrix_equations_complex_solve_continuous_lyapunov_f64 |  | matrix_solvers_complex.solve_continuous_lyapunov |
+| scifort_linalg_matrix_equations | solve_discrete_lyapunov |  |  | scifort_matrix_equations_complex_solve_discrete_lyapunov_f64 |  | matrix_solvers_complex.solve_discrete_lyapunov |
+| scifort_linalg_matrix_equations | solve_sylvester |  |  | scifort_matrix_equations_complex_solve_sylvester_f64 |  | matrix_solvers_complex.solve_sylvester |
 | scifort_linalg_matrix_functions | dense_complex_schur |  |  | scifort_matrix_functions_complex_dense_complex_schur_f64 |  | matrix_analysis_complex.dense_complex_schur |
 | scifort_linalg_matrix_functions | dense_inverse |  |  | scifort_matrix_functions_complex_dense_inverse_f64 |  | matrix_analysis_complex.dense_inverse |
 | scifort_linalg_matrix_functions | matrix_function_max_order |  |  | scifort_matrix_function_max_order_i32 |  | matrix_limits.matrix_function_max_order |
@@ -2896,6 +2901,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_qr | qr_factor |  |  | scifort_complex_qr_factor_f64 |  | qr_complex.qr_factor |
 | scifort_linalg_qr | qr_solve |  |  | scifort_complex_qr_solve_matrix_f64 |  | qr_complex_matrix.qr_solve |
 | scifort_linalg_qr | qr_unpack |  |  | scifort_complex_qr_unpack_f64 |  | qr_complex.qr_unpack |
+| scifort_linalg_riccati | riccati_max_states |  |  | scifort_riccati_max_states_i32 |  | matrix_limits.riccati_max_states |
+| scifort_linalg_riccati | solve_continuous_are |  |  | scifort_riccati_complex_solve_continuous_are_f64 |  | matrix_solvers_complex.solve_continuous_are |
+| scifort_linalg_riccati | solve_discrete_are |  |  | scifort_riccati_complex_solve_discrete_are_f64 |  | matrix_solvers_complex.solve_discrete_are |
 | scifort_linalg_svd | cond2 |  |  | scifort_complex_cond2_f64 |  | svd_complex.cond2 |
 | scifort_linalg_svd | diagsvd |  |  | scifort_diagsvd_f64 |  | svd_real.diagsvd |
 | scifort_linalg_svd | matrix_rank |  |  | scifort_complex_matrix_rank_f64 |  | svd_complex.matrix_rank |
@@ -2905,6 +2913,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_svd | svdvals |  |  | scifort_complex_svdvals_f64 |  | svd_complex.svdvals |
 | scifort_linalg_toeplitz | solve_toeplitz |  |  | scifort_toeplitz_cc_matrix_solve_toeplitz_f64 |  | toeplitz_cc_matrix.solve_toeplitz |
 | scifort_linalg_toeplitz | toeplitz |  |  | scifort_toeplitz_cc_toeplitz_f64 |  | toeplitz_cc.toeplitz |
+| scifort_linalg_trigonometric | coshm |  |  | scifort_trigonometric_complex_coshm_f64 |  | matrix_trig_complex.coshm |
+| scifort_linalg_trigonometric | cosm |  |  | scifort_trigonometric_complex_cosm_f64 |  | matrix_trig_complex.cosm |
+| scifort_linalg_trigonometric | sinhm |  |  | scifort_trigonometric_complex_sinhm_f64 |  | matrix_trig_complex.sinhm |
+| scifort_linalg_trigonometric | sinm |  |  | scifort_trigonometric_complex_sinm_f64 |  | matrix_trig_complex.sinm |
+| scifort_linalg_trigonometric | tanhm |  |  | scifort_trigonometric_complex_tanhm_f64 |  | matrix_trig_complex.tanhm |
+| scifort_linalg_trigonometric | tanm |  |  | scifort_trigonometric_complex_tanm_f64 |  | matrix_trig_complex.tanm |
 | scifort_loggamma_probability_bridge | loggamma_cdf | scifort_loggamma_cdf_f64 | scifort_loggamma_cdf_vec_f64 |  | scifort_loggamma_cdf_elementwise_f64 | loggamma.cdf |
 | scifort_loggamma_probability_bridge | loggamma_isf | scifort_loggamma_isf_f64 | scifort_loggamma_isf_vec_f64 |  | scifort_loggamma_isf_elementwise_f64 | loggamma.isf |
 | scifort_loggamma_probability_bridge | loggamma_logcdf | scifort_loggamma_logcdf_f64 | scifort_loggamma_logcdf_vec_f64 |  | scifort_loggamma_logcdf_elementwise_f64 | loggamma.logcdf |

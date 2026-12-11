@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_matrix_equations.f90",
+  "module": "scifort_linalg_matrix_equations",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_equation_limits",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_EQUATION_LIMITS_H",
+  "functions": {},
+  "excluded": {
+    "solve_continuous_lyapunov": "Covered by a numerical procedure manifest.",
+    "solve_discrete_lyapunov": "Covered by a numerical procedure manifest.",
+    "solve_sylvester": "Covered by a numerical procedure manifest."
+  },
+  "argument_docs": {},
+  "constants": {
+    "matrix_equation_max_unknowns": {
+      "symbol": "scifort_matrix_equation_max_unknowns_i32",
+      "description": "Read the compiled native matrix_equation_max_unknowns limit."
+    },
+    "matrix_equation_schur_max_order": {
+      "symbol": "scifort_matrix_equation_schur_max_order_i32",
+      "description": "Read the compiled native matrix_equation_schur_max_order limit."
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_equation_limits_generated.f90",
+    "header": "include/scifort_generated_matrix_equation_limits.h",
+    "coverage": "bindings/cabi_config/matrix_equation_limits_coverage.json",
+    "shape_documentation": "docs/matrix_equation_limits_shapes.md"
+  }
+}

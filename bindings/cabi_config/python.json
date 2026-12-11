@@ -23426,10 +23426,62 @@
         "bindings/cabi_config/polar_limits.json",
         "bindings/cabi_config/frechet_limits.json",
         "bindings/cabi_config/matrix_function_limits.json",
-        "bindings/cabi_config/logarithm_limits.json"
+        "bindings/cabi_config/logarithm_limits.json",
+        "bindings/cabi_config/matrix_equation_limits.json",
+        "bindings/cabi_config/riccati_limits.json"
       ],
       "prefix": "",
       "defaults": {}
+    },
+    "matrix_trig_real": {
+      "manifests": [
+        "bindings/cabi_config/trigonometric_real.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_solvers_real": {
+      "manifests": [
+        "bindings/cabi_config/matrix_equations_real.json",
+        "bindings/cabi_config/riccati_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_sylvester": {
+          "method": "auto"
+        },
+        "solve_continuous_lyapunov": {
+          "method": "auto"
+        },
+        "solve_discrete_lyapunov": {
+          "method": "auto"
+        }
+      }
+    },
+    "matrix_trig_complex": {
+      "manifests": [
+        "bindings/cabi_config/trigonometric_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "matrix_solvers_complex": {
+      "manifests": [
+        "bindings/cabi_config/matrix_equations_complex.json",
+        "bindings/cabi_config/riccati_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_sylvester": {
+          "method": "auto"
+        },
+        "solve_continuous_lyapunov": {
+          "method": "auto"
+        },
+        "solve_discrete_lyapunov": {
+          "method": "auto"
+        }
+      }
     }
   },
   "reduction_facades": {

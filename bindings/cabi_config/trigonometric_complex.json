@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_trigonometric.f90",
+  "module": "scifort_linalg_trigonometric",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_trigonometric_complex",
+  "header_guard": "SCIFORT_GENERATED_TRIGONOMETRIC_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "sinm": "sinm_complex",
+    "cosm": "cosm_complex",
+    "tanm": "tanm_complex",
+    "sinhm": "sinhm_complex",
+    "coshm": "coshm_complex",
+    "tanhm": "tanhm_complex"
+  },
+  "argument_docs": {
+    "n": "candidate n extent"
+  },
+  "subroutines": {
+    "sinm": {
+      "symbol": "scifort_trigonometric_complex_sinm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix sinm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex square matrix",
+        "x": "sine of the input matrix",
+        "status": "linalg_status_* result"
+      }
+    },
+    "cosm": {
+      "symbol": "scifort_trigonometric_complex_cosm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix cosm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex square matrix",
+        "x": "cosine of the input matrix",
+        "status": "linalg_status_* result"
+      }
+    },
+    "tanm": {
+      "symbol": "scifort_trigonometric_complex_tanm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix tanm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex square matrix",
+        "x": "tangent of the input matrix",
+        "status": "linalg_status_* result; singular at cosine poles"
+      }
+    },
+    "sinhm": {
+      "symbol": "scifort_trigonometric_complex_sinhm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix sinhm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex square matrix",
+        "x": "hyperbolic sine of the matrix",
+        "status": "linalg_status_* result"
+      }
+    },
+    "coshm": {
+      "symbol": "scifort_trigonometric_complex_coshm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix coshm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex square matrix",
+        "x": "hyperbolic cosine of the matrix",
+        "status": "linalg_status_* result"
+      }
+    },
+    "tanhm": {
+      "symbol": "scifort_trigonometric_complex_tanhm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix tanhm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex square matrix",
+        "x": "hyperbolic tangent of the matrix",
+        "status": "linalg_status_* result; singular at cosh poles"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/trigonometric_complex_generated.f90",
+    "header": "include/scifort_generated_trigonometric_complex.h",
+    "coverage": "bindings/cabi_config/trigonometric_complex_coverage.json",
+    "shape_documentation": "docs/trigonometric_complex_shapes.md"
+  }
+}

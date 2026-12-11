@@ -1,0 +1,214 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "matrix_equation_max_unknowns",
+      "reason": "Selected by another reviewed equation/function manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "matrix_equation_schur_max_order",
+      "reason": "Selected by another reviewed equation/function manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "a",
+        "q",
+        "x",
+        "status",
+        "method"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "schur": 2
+        }
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "solve_continuous_lyapunov_real",
+      "optional_promoted_to_required": [
+        "method"
+      ],
+      "procedure": "solve_continuous_lyapunov",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_equations_real_solve_continuous_lyapunov_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "q",
+        "x",
+        "status",
+        "method"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "schur": 2
+        }
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "solve_discrete_lyapunov_real",
+      "optional_promoted_to_required": [
+        "method"
+      ],
+      "procedure": "solve_discrete_lyapunov",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_equations_real_solve_discrete_lyapunov_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "q",
+        "x",
+        "status",
+        "method"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "schur": 2
+        }
+      },
+      "dimension_order": [
+        "m",
+        "n"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "solve_sylvester_real",
+      "optional_promoted_to_required": [
+        "method"
+      ],
+      "procedure": "solve_sylvester",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "b",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "m"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "m",
+          "n"
+        ],
+        "x": [
+          "m",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_equations_real_solve_sylvester_f64"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/linalg_matrix_equations.f90",
+  "source_sha256": "0720983ff1dda9388a35549fcbd0b2b956fa0da0850c076b09fe1997a15ce3d1"
+}

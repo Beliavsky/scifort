@@ -1,3 +1,18 @@
+## Matrix trigonometric and equation-solver language interfaces
+
+The eight consuming manifests, generated adapters and headers, Python layout
+facade and native/C/C++/Python fixtures are original MIT code. They call existing
+native trigonometric, Sylvester/Lyapunov and generalized Riccati APIs and read
+compiled native parameters. No numerical implementation, coefficient, dependency
+or license text is imported. Existing native references, notices and provenance
+remain authoritative.
+
+Native edits document purposes and constrained public/private array shapes.
+AST comparison preserves executable statements, imports, signatures and expanded
+declarations. SciPy is used as a test reference, without translating its source.
+See `docs/matrix_solvers_c_api.md` for equations, compatibility, limits, transport
+and validation scope.
+
 ## Matrix analysis and native-limit language interfaces
 
 The six numerical manifests, four constant manifests, generated adapters, Python

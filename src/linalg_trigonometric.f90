@@ -51,92 +51,142 @@ module scifort_linalg_trigonometric
 contains
 
     subroutine sinm_real(a, x, status)
-        real(dp), intent(in) :: a(:, :) !! real square matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! sine of the input matrix (n,n)
+        !! Evaluate the native matrix sinm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); sine of the input matrix
         integer, intent(out) :: status !! linalg_status_* result
         call trig_real(a, x, status, .false., operation_sine)
     end subroutine sinm_real
 
     subroutine sinm_complex(a, x, status)
-        complex(dp), intent(in) :: a(:, :) !! complex square matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! sine of the input matrix (n,n)
+        !! Evaluate the native matrix sinm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); sine of the input matrix
         integer, intent(out) :: status !! linalg_status_* result
         call trig_complex(a, x, status, .false., operation_sine)
     end subroutine sinm_complex
 
     subroutine cosm_real(a, x, status)
-        real(dp), intent(in) :: a(:, :) !! real square matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! cosine of the input matrix (n,n)
+        !! Evaluate the native matrix cosm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); cosine of the input matrix
         integer, intent(out) :: status !! linalg_status_* result
         call trig_real(a, x, status, .false., operation_cosine)
     end subroutine cosm_real
 
     subroutine cosm_complex(a, x, status)
-        complex(dp), intent(in) :: a(:, :) !! complex square matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! cosine of the input matrix (n,n)
+        !! Evaluate the native matrix cosm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); cosine of the input matrix
         integer, intent(out) :: status !! linalg_status_* result
         call trig_complex(a, x, status, .false., operation_cosine)
     end subroutine cosm_complex
 
     subroutine tanm_real(a, x, status)
-        real(dp), intent(in) :: a(:, :) !! real square matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! tangent of the input matrix (n,n)
+        !! Evaluate the native matrix tanm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); tangent of the input matrix
         integer, intent(out) :: status !! linalg_status_* result; singular at cosine poles
         call trig_real(a, x, status, .false., operation_tangent)
     end subroutine tanm_real
 
     subroutine tanm_complex(a, x, status)
-        complex(dp), intent(in) :: a(:, :) !! complex square matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! tangent of the input matrix (n,n)
+        !! Evaluate the native matrix tanm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); tangent of the input matrix
         integer, intent(out) :: status !! linalg_status_* result; singular at cosine poles
         call trig_complex(a, x, status, .false., operation_tangent)
     end subroutine tanm_complex
 
     subroutine sinhm_real(a, x, status)
-        real(dp), intent(in) :: a(:, :) !! real square matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! hyperbolic sine of the matrix (n,n)
+        !! Evaluate the native matrix sinhm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); hyperbolic sine of the matrix
         integer, intent(out) :: status !! linalg_status_* result
         call trig_real(a, x, status, .true., operation_sine)
     end subroutine sinhm_real
 
     subroutine sinhm_complex(a, x, status)
-        complex(dp), intent(in) :: a(:, :) !! complex square matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! hyperbolic sine of the matrix (n,n)
+        !! Evaluate the native matrix sinhm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); hyperbolic sine of the matrix
         integer, intent(out) :: status !! linalg_status_* result
         call trig_complex(a, x, status, .true., operation_sine)
     end subroutine sinhm_complex
 
     subroutine coshm_real(a, x, status)
-        real(dp), intent(in) :: a(:, :) !! real square matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! hyperbolic cosine of the matrix (n,n)
+        !! Evaluate the native matrix coshm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); hyperbolic cosine of the matrix
         integer, intent(out) :: status !! linalg_status_* result
         call trig_real(a, x, status, .true., operation_cosine)
     end subroutine coshm_real
 
     subroutine coshm_complex(a, x, status)
-        complex(dp), intent(in) :: a(:, :) !! complex square matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! hyperbolic cosine of the matrix (n,n)
+        !! Evaluate the native matrix coshm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); hyperbolic cosine of the matrix
         integer, intent(out) :: status !! linalg_status_* result
         call trig_complex(a, x, status, .true., operation_cosine)
     end subroutine coshm_complex
 
     subroutine tanhm_real(a, x, status)
-        real(dp), intent(in) :: a(:, :) !! real square matrix (n,n)
-        real(dp), intent(out) :: x(:, :) !! hyperbolic tangent of the matrix (n,n)
+        !! Evaluate the native matrix tanhm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); hyperbolic tangent of the matrix
         integer, intent(out) :: status !! linalg_status_* result; singular at cosh poles
         call trig_real(a, x, status, .true., operation_tangent)
     end subroutine tanhm_real
 
     subroutine tanhm_complex(a, x, status)
-        complex(dp), intent(in) :: a(:, :) !! complex square matrix (n,n)
-        complex(dp), intent(out) :: x(:, :) !! hyperbolic tangent of the matrix (n,n)
+        !! Evaluate the native matrix tanhm function.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid 1<=n<=40; input and output are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); hyperbolic tangent of the matrix
         integer, intent(out) :: status !! linalg_status_* result; singular at cosh poles
         call trig_complex(a, x, status, .true., operation_tangent)
     end subroutine tanhm_complex
 
     subroutine trig_real(a, x, status, hyperbolic, operation)
-        real(dp), intent(in) :: a(:, :) !! real square argument (n,n)
-        real(dp), intent(out) :: x(:, :) !! real matrix function (n,n)
+        !! Evaluate a real matrix trigonometric function through the complex paired kernel.
+        !! 1<=n=size(a,1)<=40; A and X are square of matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); real square argument
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); real matrix function
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in) :: hyperbolic !! true for hyperbolic rather than circular functions
         integer, intent(in) :: operation !! sine=1, cosine=2, tangent=3
@@ -156,8 +206,10 @@ contains
     end subroutine trig_real
 
     subroutine trig_complex(a, x, status, hyperbolic, operation)
-        complex(dp), intent(in) :: a(:, :) !! complex square argument (n,n)
-        complex(dp), intent(out) :: x(:, :) !! matrix function (n,n)
+        !! Select a paired matrix sine/cosine result or form their quotient.
+        !! 1<=n=size(a,1)<=40; A and X are square of matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); complex square argument
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); matrix function
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in) :: hyperbolic !! true for hyperbolic rather than circular functions
         integer, intent(in) :: operation !! sine=1, cosine=2, tangent=3
@@ -208,9 +260,11 @@ contains
     end subroutine trig_complex
 
     subroutine scaled_pair(a, s, c, status, hyperbolic)
-        complex(dp), intent(in) :: a(:, :) !! finite square matrix, order <= 40
-        complex(dp), intent(out) :: s(:, :) !! sine or hyperbolic sine
-        complex(dp), intent(out) :: c(:, :) !! cosine or hyperbolic cosine
+        !! Evaluate paired sine/cosine series with halving and double-angle reconstruction.
+        !! 1<=n=size(a,1)<=40; the two results share the input square shape.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); finite square matrix, order <= 40
+        complex(dp), intent(out) :: s(:, :) !! shape (n,n); sine or hyperbolic sine
+        complex(dp), intent(out) :: c(:, :) !! shape (n,n); cosine or hyperbolic cosine
         integer, intent(out) :: status !! success, overflow or nonconvergence
         logical, intent(in) :: hyperbolic !! selects sign in Taylor and doubling formulas
         complex(dp), allocatable :: b(:, :), b2(:, :), st(:, :), ct(:, :), sn(:, :), cn(:, :)

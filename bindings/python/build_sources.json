@@ -91,7 +91,11 @@
     "matrix_methods_real",
     "matrix_methods_real_batch",
     "matrix_normal",
+    "matrix_solvers_complex",
+    "matrix_solvers_real",
     "matrix_t",
+    "matrix_trig_complex",
+    "matrix_trig_real",
     "multidimensional_integration",
     "multinomial",
     "multiple_comparisons_slices",
@@ -1843,6 +1847,18 @@
       "src/c_api/mathieu_values_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/matrix_equation_limits_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matrix_equations.f90"
+    ],
+    "src/c_api/generated/matrix_equations_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matrix_equations.f90"
+    ],
+    "src/c_api/generated/matrix_equations_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_matrix_equations.f90"
+    ],
     "src/c_api/generated/matrix_function_limits_generated.f90": [
       "src/kinds.f90",
       "src/linalg_matrix_functions.f90"
@@ -2195,6 +2211,18 @@
       "src/kinds.f90",
       "src/special/spherical_bessel.f90"
     ],
+    "src/c_api/generated/riccati_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_riccati.f90"
+    ],
+    "src/c_api/generated/riccati_limits_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_riccati.f90"
+    ],
+    "src/c_api/generated/riccati_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_riccati.f90"
+    ],
     "src/c_api/generated/rice_generated.f90": [
       "src/c_api/rice_probability_bridge.f90",
       "src/kinds.f90"
@@ -2320,6 +2348,14 @@
     "src/c_api/generated/tridiagonal_eigen_generated.f90": [
       "src/kinds.f90",
       "src/linalg_banded_eigen.f90"
+    ],
+    "src/c_api/generated/trigonometric_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_trigonometric.f90"
+    ],
+    "src/c_api/generated/trigonometric_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_trigonometric.f90"
     ],
     "src/c_api/generated/truncexpon_generated.f90": [
       "src/c_api/truncexpon_probability_bridge.f90",
@@ -3676,6 +3712,11 @@
       "src/kinds.f90",
       "src/linalg.f90"
     ],
+    "src/linalg_matrix_equations.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_matrix_functions.f90"
+    ],
     "src/linalg_matrix_functions.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
@@ -3713,6 +3754,11 @@
       "src/linalg_qr.f90",
       "src/linalg_qz_lapack.f90"
     ],
+    "src/linalg_riccati.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_matrix_equations.f90"
+    ],
     "src/linalg_schur.f90": [
       "src/kinds.f90",
       "src/linalg.f90",
@@ -3726,6 +3772,11 @@
       "src/kinds.f90",
       "src/linalg.f90",
       "src/linalg_dense.f90"
+    ],
+    "src/linalg_trigonometric.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_matrix_functions.f90"
     ],
     "src/math.f90": [
       "src/kinds.f90"
@@ -5702,6 +5753,9 @@
     "scifort_c_api_generated_lu_complex": "src/c_api/generated/lu_complex_generated.f90",
     "scifort_c_api_generated_lu_real": "src/c_api/generated/lu_real_generated.f90",
     "scifort_c_api_generated_mathieu_values": "src/c_api/generated/mathieu_values_generated.f90",
+    "scifort_c_api_generated_matrix_equation_limits": "src/c_api/generated/matrix_equation_limits_generated.f90",
+    "scifort_c_api_generated_matrix_equations_complex": "src/c_api/generated/matrix_equations_complex_generated.f90",
+    "scifort_c_api_generated_matrix_equations_real": "src/c_api/generated/matrix_equations_real_generated.f90",
     "scifort_c_api_generated_matrix_function_limits": "src/c_api/generated/matrix_function_limits_generated.f90",
     "scifort_c_api_generated_matrix_functions_complex": "src/c_api/generated/matrix_functions_complex_generated.f90",
     "scifort_c_api_generated_matrix_functions_real": "src/c_api/generated/matrix_functions_real_generated.f90",
@@ -5780,6 +5834,9 @@
     "scifort_c_api_generated_resampling_helpers": "src/c_api/generated/resampling_helpers_generated.f90",
     "scifort_c_api_generated_resampling_simulation": "src/c_api/generated/resampling_simulation_generated.f90",
     "scifort_c_api_generated_riccati_bessel": "src/c_api/generated/riccati_bessel_generated.f90",
+    "scifort_c_api_generated_riccati_complex": "src/c_api/generated/riccati_complex_generated.f90",
+    "scifort_c_api_generated_riccati_limits": "src/c_api/generated/riccati_limits_generated.f90",
+    "scifort_c_api_generated_riccati_real": "src/c_api/generated/riccati_real_generated.f90",
     "scifort_c_api_generated_rice": "src/c_api/generated/rice_generated.f90",
     "scifort_c_api_generated_sampling": "src/c_api/generated/sampling_generated.f90",
     "scifort_c_api_generated_sampling_nd": "src/c_api/generated/sampling_nd_generated.f90",
@@ -5810,6 +5867,8 @@
     "scifort_c_api_generated_trapezoid": "src/c_api/generated/trapezoid_generated.f90",
     "scifort_c_api_generated_triang": "src/c_api/generated/triang_generated.f90",
     "scifort_c_api_generated_tridiagonal_eigen": "src/c_api/generated/tridiagonal_eigen_generated.f90",
+    "scifort_c_api_generated_trigonometric_complex": "src/c_api/generated/trigonometric_complex_generated.f90",
+    "scifort_c_api_generated_trigonometric_real": "src/c_api/generated/trigonometric_real_generated.f90",
     "scifort_c_api_generated_truncexpon": "src/c_api/generated/truncexpon_generated.f90",
     "scifort_c_api_generated_truncnorm": "src/c_api/generated/truncnorm_generated.f90",
     "scifort_c_api_generated_truncpareto": "src/c_api/generated/truncpareto_generated.f90",
@@ -6113,6 +6172,7 @@
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
     "scifort_linalg_logarithm": "src/linalg_logarithm.f90",
     "scifort_linalg_lu": "src/linalg_lu.f90",
+    "scifort_linalg_matrix_equations": "src/linalg_matrix_equations.f90",
     "scifort_linalg_matrix_functions": "src/linalg_matrix_functions.f90",
     "scifort_linalg_pinvh": "src/linalg_pinvh.f90",
     "scifort_linalg_polar": "src/linalg_polar.f90",
@@ -6120,9 +6180,11 @@
     "scifort_linalg_qz": "src/linalg_qz.f90",
     "scifort_linalg_qz_lapack": "src/linalg_qz_lapack.f90",
     "scifort_linalg_real_qz": "src/linalg_real_qz.f90",
+    "scifort_linalg_riccati": "src/linalg_riccati.f90",
     "scifort_linalg_schur": "src/linalg_schur.f90",
     "scifort_linalg_svd": "src/linalg_svd.f90",
     "scifort_linalg_toeplitz": "src/linalg_toeplitz.f90",
+    "scifort_linalg_trigonometric": "src/linalg_trigonometric.f90",
     "scifort_log_gamma": "src/special/log_gamma.f90",
     "scifort_loggamma": "src/stats/loggamma.f90",
     "scifort_loggamma_probability_bridge": "src/c_api/loggamma_probability_bridge.f90",
@@ -6751,6 +6813,9 @@
     "src/c_api/generated/lu_complex_generated.f90": "638eb018d458b6c691cc18281c4ce05acff8095436ecc6a3c08c16daaeb59ee5",
     "src/c_api/generated/lu_real_generated.f90": "77c73891a4cf110c8ff30e5bf6d1b80eb84bad07efb874ce2e29ba20f93fdda4",
     "src/c_api/generated/mathieu_values_generated.f90": "5bfaf45603e3121408c8191430127144dd4f3e053c94e65a17a5a5bb4e407e89",
+    "src/c_api/generated/matrix_equation_limits_generated.f90": "9378d728f20aa8fbe4fd0c6dc5733890f20c28ec8bdd750c8ccca9a0b9a87f42",
+    "src/c_api/generated/matrix_equations_complex_generated.f90": "22b31897a9867dd044ea4170ad1e85e95e0a40cbc048f6bf4913e6268b2e49a8",
+    "src/c_api/generated/matrix_equations_real_generated.f90": "4e1aa6bc7407479efc5361c6e45534bcd4ca8287a8075e969555b52bb522b50e",
     "src/c_api/generated/matrix_function_limits_generated.f90": "9c1d341ee8a4dba7bb2a83a06f5a373be1a8b33bce581093a4a5ebe0f6509157",
     "src/c_api/generated/matrix_functions_complex_generated.f90": "b4406b54ed3f23bbd80e6f34219ef0c5d107e219518635d2bc6922fb9db8cbaf",
     "src/c_api/generated/matrix_functions_real_generated.f90": "5ed75bef40491e28578cda805609804b93dca23415c9de8122809835b68dc65a",
@@ -6829,6 +6894,9 @@
     "src/c_api/generated/resampling_helpers_generated.f90": "71945942f8dc74c03c1e612927db3a5d0bc5fcd14243d5c960e1e665df9555b0",
     "src/c_api/generated/resampling_simulation_generated.f90": "204d03bdd27b409a7491de2abe00150ec96256163832413d9ce2e24968e92d16",
     "src/c_api/generated/riccati_bessel_generated.f90": "dc819f74b64a78cb5b29fe40f20d5bfd3a5a05f911f6aa6a30870f24eb192acb",
+    "src/c_api/generated/riccati_complex_generated.f90": "4778252b812fe3eb9a0ea6f6193dcde6d6d54d26cc87f3bd6208f5ad65bc9e39",
+    "src/c_api/generated/riccati_limits_generated.f90": "c10edb109bea3a66a9c97dd26608a47d5fcbb0b5d05b08531a2e94af8b2bb99b",
+    "src/c_api/generated/riccati_real_generated.f90": "f7c9fc8d0461c302aadb83d859c2010d152e6a59e235f5cbdcbccc840446f6c6",
     "src/c_api/generated/rice_generated.f90": "40aa5c6159d17fb35b397b90329eb968f8d8aa4fb0992e2156b6a59c443c9a8e",
     "src/c_api/generated/sampling_generated.f90": "91236bc734ce318d95382f987453a8fd2d1188377b2f5c31b926ab5e5e1cc604",
     "src/c_api/generated/sampling_nd_generated.f90": "06dccbdc5e655f0d3da882e00416ef2b2308cb932961c508aba45c13444fc97c",
@@ -6859,6 +6927,8 @@
     "src/c_api/generated/trapezoid_generated.f90": "ffca20d3d5399f19c4ae2ba6206e7e1107cc484dbb7f06ae433e9cd81db3fa98",
     "src/c_api/generated/triang_generated.f90": "f9755e8ece39850bcd282945fa7783c98fc1fc71633dacbd92bec3fc035090d8",
     "src/c_api/generated/tridiagonal_eigen_generated.f90": "433c2c0145ed3f9684a10cae000bbda5c727c0bd73dfd3e05a03ed19d8cb4005",
+    "src/c_api/generated/trigonometric_complex_generated.f90": "36ff12664b7f54ee6a21d7e8130e89d73d9b4724b6c5e050a2f8806185168078",
+    "src/c_api/generated/trigonometric_real_generated.f90": "e1a7f796fa631a44076eb38829d4ddb2994a070744e0913210b6dbf6662d74b8",
     "src/c_api/generated/truncexpon_generated.f90": "7a4f779881853e3642f0a6a68faa3204b97daacd16191c1112258a091a2bf4cd",
     "src/c_api/generated/truncnorm_generated.f90": "35df4ecd6005a12b05692f82176ecbde25d92288e1b196c5134083bc9c7e2871",
     "src/c_api/generated/truncpareto_generated.f90": "3a9345bb40a079319d2bef771cf599bdc292ef80ef1dd6b3124285adaa6c1633",
@@ -7106,6 +7176,7 @@
     "src/linalg_hessenberg.f90": "1fa8df45b2d34cb60a87d8871f63aa1b89abe8a34b7ca31313262d83032d47c2",
     "src/linalg_logarithm.f90": "d90215962f9c34f70aa2fb37ddf1c0eb1d6510e6320199e6c848c4cdb52b8759",
     "src/linalg_lu.f90": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6",
+    "src/linalg_matrix_equations.f90": "0720983ff1dda9388a35549fcbd0b2b956fa0da0850c076b09fe1997a15ce3d1",
     "src/linalg_matrix_functions.f90": "abcc507d32407245998d9d769c4d04fc1be0a4443d9a60af5af9ea8b8e8a1bbe",
     "src/linalg_pinvh.f90": "354b734c3d7558ba058bfaded4f5639f3f5179f260f39086159a7f0b2b294243",
     "src/linalg_polar.f90": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c",
@@ -7113,9 +7184,11 @@
     "src/linalg_qz.f90": "4d5910524d69665e8218c18842296e1f830ddd6923dd4c94af8daa3c47481d05",
     "src/linalg_qz_lapack.f90": "2639088eb90059e442d2315eb02090b1f215cad7dfdee77d62c3c5a1d6dba2fd",
     "src/linalg_real_qz.f90": "d32d15a051548e33f70d803119f9e86a7a948afb43f225e61ed66873add8e2ea",
+    "src/linalg_riccati.f90": "b3f1a7530678562767a7bfb8064ab0e3b95d2beafa7f94f8fdbff2ad2f9779fa",
     "src/linalg_schur.f90": "026a47d555caa7f725b646aa81f75e0d20243973098d209d3759aaae2d0918e6",
     "src/linalg_svd.f90": "bc44fa7886c930c233ac2c7580b9d92a96d3afaaf73e20370494451da611fb95",
     "src/linalg_toeplitz.f90": "2dbfbbdfd6e61d2625f4f9a6e45e35eee8377bb62c8527a41c232cafe61f71f1",
+    "src/linalg_trigonometric.f90": "0ecd083cdbd371d3f8e48d7e37ac39d7626ea43bd6615e0120641f208625fb49",
     "src/math.f90": "1dfdd6e012e1c6e7ad63e6744b0b57b8beee8700d2a2e51f0e8eb89caf8185db",
     "src/multiple_comparisons.f90": "881f1bc2645b7ca990c9727398963800de564e670226afe3e083ecd447dfd6c8",
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
@@ -8139,6 +8212,10 @@
     "src/special/mathieu.f90",
     "src/c_api/mathieu_values_bridge.f90",
     "src/c_api/generated/mathieu_values_generated.f90",
+    "src/linalg_matrix_equations.f90",
+    "src/c_api/generated/matrix_equation_limits_generated.f90",
+    "src/c_api/generated/matrix_equations_complex_generated.f90",
+    "src/c_api/generated/matrix_equations_real_generated.f90",
     "src/c_api/generated/matrix_function_limits_generated.f90",
     "src/c_api/generated/matrix_functions_complex_generated.f90",
     "src/c_api/generated/matrix_functions_real_generated.f90",
@@ -8272,6 +8349,10 @@
     "src/c_api/resampling_simulation_bridge.f90",
     "src/c_api/generated/resampling_simulation_generated.f90",
     "src/c_api/generated/riccati_bessel_generated.f90",
+    "src/linalg_riccati.f90",
+    "src/c_api/generated/riccati_complex_generated.f90",
+    "src/c_api/generated/riccati_limits_generated.f90",
+    "src/c_api/generated/riccati_real_generated.f90",
     "src/c_api/generated/rice_generated.f90",
     "src/c_api/sampling_bridge.f90",
     "src/c_api/generated/sampling_generated.f90",
@@ -8316,6 +8397,9 @@
     "src/c_api/generated/trapezoid_generated.f90",
     "src/c_api/generated/triang_generated.f90",
     "src/c_api/generated/tridiagonal_eigen_generated.f90",
+    "src/linalg_trigonometric.f90",
+    "src/c_api/generated/trigonometric_complex_generated.f90",
+    "src/c_api/generated/trigonometric_real_generated.f90",
     "src/c_api/generated/truncexpon_generated.f90",
     "src/c_api/generated/truncnorm_generated.f90",
     "src/c_api/generated/truncpareto_generated.f90",

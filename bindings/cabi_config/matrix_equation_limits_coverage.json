@@ -1,0 +1,54 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "value",
+        "status"
+      ],
+      "native_constant": true,
+      "native_constant_type": "integer",
+      "optional_promoted_to_required": [],
+      "procedure": "matrix_equation_max_unknowns",
+      "result_argument": "value",
+      "state": "generated",
+      "symbols": [
+        "scifort_matrix_equation_max_unknowns_i32"
+      ]
+    },
+    {
+      "arguments": [
+        "value",
+        "status"
+      ],
+      "native_constant": true,
+      "native_constant_type": "integer",
+      "optional_promoted_to_required": [],
+      "procedure": "matrix_equation_schur_max_order",
+      "result_argument": "value",
+      "state": "generated",
+      "symbols": [
+        "scifort_matrix_equation_schur_max_order_i32"
+      ]
+    },
+    {
+      "procedure": "solve_continuous_lyapunov",
+      "reason": "Covered by a numerical procedure manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "solve_discrete_lyapunov",
+      "reason": "Covered by a numerical procedure manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "solve_sylvester",
+      "reason": "Covered by a numerical procedure manifest.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/linalg_matrix_equations.f90",
+  "source_sha256": "0720983ff1dda9388a35549fcbd0b2b956fa0da0850c076b09fe1997a15ce3d1"
+}

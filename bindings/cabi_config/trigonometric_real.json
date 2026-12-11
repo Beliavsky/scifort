@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_trigonometric.f90",
+  "module": "scifort_linalg_trigonometric",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_trigonometric_real",
+  "header_guard": "SCIFORT_GENERATED_TRIGONOMETRIC_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "sinm": "sinm_real",
+    "cosm": "cosm_real",
+    "tanm": "tanm_real",
+    "sinhm": "sinhm_real",
+    "coshm": "coshm_real",
+    "tanhm": "tanhm_real"
+  },
+  "argument_docs": {
+    "n": "candidate n extent"
+  },
+  "subroutines": {
+    "sinm": {
+      "symbol": "scifort_trigonometric_real_sinm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix sinm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square matrix",
+        "x": "sine of the input matrix",
+        "status": "linalg_status_* result"
+      }
+    },
+    "cosm": {
+      "symbol": "scifort_trigonometric_real_cosm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix cosm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square matrix",
+        "x": "cosine of the input matrix",
+        "status": "linalg_status_* result"
+      }
+    },
+    "tanm": {
+      "symbol": "scifort_trigonometric_real_tanm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix tanm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square matrix",
+        "x": "tangent of the input matrix",
+        "status": "linalg_status_* result; singular at cosine poles"
+      }
+    },
+    "sinhm": {
+      "symbol": "scifort_trigonometric_real_sinhm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix sinhm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square matrix",
+        "x": "hyperbolic sine of the matrix",
+        "status": "linalg_status_* result"
+      }
+    },
+    "coshm": {
+      "symbol": "scifort_trigonometric_real_coshm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix coshm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square matrix",
+        "x": "hyperbolic cosine of the matrix",
+        "status": "linalg_status_* result"
+      }
+    },
+    "tanhm": {
+      "symbol": "scifort_trigonometric_real_tanhm_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate the native matrix tanhm function.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square matrix",
+        "x": "hyperbolic tangent of the matrix",
+        "status": "linalg_status_* result; singular at cosh poles"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/trigonometric_real_generated.f90",
+    "header": "include/scifort_generated_trigonometric_real.h",
+    "coverage": "bindings/cabi_config/trigonometric_real_coverage.json",
+    "shape_documentation": "docs/trigonometric_real_shapes.md"
+  }
+}

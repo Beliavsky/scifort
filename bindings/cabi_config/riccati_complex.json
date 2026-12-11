@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_riccati.f90",
+  "module": "scifort_linalg_riccati",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_riccati_complex",
+  "header_guard": "SCIFORT_GENERATED_RICCATI_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "riccati_max_states": "Selected by another reviewed equation/function manifest."
+  },
+  "generic_specifics": {
+    "solve_continuous_are": "continuous_are_complex",
+    "solve_discrete_are": "discrete_are_complex"
+  },
+  "argument_docs": {
+    "has_e": "0 absent; 1 present",
+    "has_s": "0 absent; 1 present",
+    "has_max_iter": "0 absent; 1 present",
+    "has_tol": "0 absent; 1 present",
+    "n": "candidate n extent",
+    "m": "candidate m extent"
+  },
+  "subroutines": {
+    "solve_continuous_are": {
+      "symbol": "scifort_riccati_complex_solve_continuous_are_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "r": [
+          "m",
+          "m"
+        ],
+        "x": [
+          "n",
+          "n"
+        ],
+        "e": [
+          "n",
+          "n"
+        ],
+        "s": [
+          "n",
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a stabilizing continuous algebraic Riccati solution.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex system matrix",
+        "b": "control matrix",
+        "q": "Hermitian state cost",
+        "r": "Hermitian positive-definite control cost",
+        "x": "stabilizing Hermitian Riccati solution",
+        "status": "zero success, otherwise linalg status",
+        "e": "descriptor matrix, identity by default",
+        "s": "cross cost, zero by default",
+        "max_iter": "maximum sign iterations, default 100",
+        "tol": "relative tolerance, default 1e-11",
+        "iterations": "sign iterations performed",
+        "residual": "normalized CARE residual"
+      },
+      "optional_arrays": {
+        "e": "has_e",
+        "s": "has_s"
+      },
+      "optional_scalars": {
+        "max_iter": "has_max_iter",
+        "tol": "has_tol"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual"
+      ]
+    },
+    "solve_discrete_are": {
+      "symbol": "scifort_riccati_complex_solve_discrete_are_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "r": [
+          "m",
+          "m"
+        ],
+        "x": [
+          "n",
+          "n"
+        ],
+        "e": [
+          "n",
+          "n"
+        ],
+        "s": [
+          "n",
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a stabilizing discrete algebraic Riccati solution.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "complex system matrix",
+        "b": "control matrix",
+        "q": "Hermitian state cost",
+        "r": "Hermitian positive-definite control cost",
+        "x": "stabilizing Hermitian Riccati solution",
+        "status": "zero success, otherwise linalg status",
+        "e": "descriptor matrix, identity by default",
+        "s": "cross cost, zero by default",
+        "max_iter": "maximum doubling iterations, default 100",
+        "tol": "relative tolerance, default 1e-11",
+        "iterations": "doubling iterations performed",
+        "residual": "normalized DARE residual"
+      },
+      "optional_arrays": {
+        "e": "has_e",
+        "s": "has_s"
+      },
+      "optional_scalars": {
+        "max_iter": "has_max_iter",
+        "tol": "has_tol"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/riccati_complex_generated.f90",
+    "header": "include/scifort_generated_riccati_complex.h",
+    "coverage": "bindings/cabi_config/riccati_complex_coverage.json",
+    "shape_documentation": "docs/riccati_complex_shapes.md"
+  }
+}

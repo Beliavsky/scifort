@@ -85,7 +85,9 @@ class Scifort(API):
                     'tridiagonal_eigen','banded_eigen_real','banded_eigen_complex',
                     'matrix_methods_real','matrix_methods_complex',
                     'matrix_methods_real_batch','matrix_methods_complex_batch',
-                    'matrix_analysis_real','matrix_analysis_complex')})
+                    'matrix_analysis_real','matrix_analysis_complex',
+                    'matrix_trig_real','matrix_trig_complex',
+                    'matrix_solvers_real','matrix_solvers_complex')})
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

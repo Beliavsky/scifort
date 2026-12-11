@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_matrix_equations.f90",
+  "module": "scifort_linalg_matrix_equations",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_equations_real",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_EQUATIONS_REAL_H",
+  "functions": {},
+  "excluded": {
+    "matrix_equation_max_unknowns": "Selected by another reviewed equation/function manifest.",
+    "matrix_equation_schur_max_order": "Selected by another reviewed equation/function manifest."
+  },
+  "generic_specifics": {
+    "solve_sylvester": "solve_sylvester_real",
+    "solve_continuous_lyapunov": "solve_continuous_lyapunov_real",
+    "solve_discrete_lyapunov": "solve_discrete_lyapunov_real"
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent"
+  },
+  "subroutines": {
+    "solve_sylvester": {
+      "symbol": "scifort_matrix_equations_real_solve_sylvester_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "m"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "m",
+          "n"
+        ],
+        "x": [
+          "m",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve A*X+X*B=Q using native direct or Schur methods.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "leading square matrix",
+        "b": "trailing square matrix",
+        "q": "real right-hand side",
+        "x": "real solution",
+        "status": "success, invalid shape, singular, or nonconvergence",
+        "method": "'auto', 'direct', or 'schur'"
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "schur": 2
+        }
+      }
+    },
+    "solve_continuous_lyapunov": {
+      "symbol": "scifort_matrix_equations_real_solve_continuous_lyapunov_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve A*X+X*A^H=Q using native direct or Schur methods.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square dynamics matrix",
+        "q": "real right-hand side",
+        "x": "solution A*X + X*A^T = Q",
+        "status": "success, invalid shape, singular, or nonconvergence",
+        "method": "'auto', 'direct', or 'schur'"
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "schur": 2
+        }
+      }
+    },
+    "solve_discrete_lyapunov": {
+      "symbol": "scifort_matrix_equations_real_solve_discrete_lyapunov_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve X-A*X*A^H=Q using native direct or Schur methods.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "real square dynamics matrix",
+        "q": "real right-hand side",
+        "x": "solution X - A*X*A^T = Q",
+        "status": "success, invalid shape, singular, or nonconvergence",
+        "method": "'auto', 'direct', or 'schur'"
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "schur": 2
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_equations_real_generated.f90",
+    "header": "include/scifort_generated_matrix_equations_real.h",
+    "coverage": "bindings/cabi_config/matrix_equations_real_coverage.json",
+    "shape_documentation": "docs/matrix_equations_real_shapes.md"
+  }
+}
