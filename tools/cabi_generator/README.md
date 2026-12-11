@@ -2537,9 +2537,8 @@ build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_
 ```
 
 The new fixtures use checked and optimized GNU Fortran, strict C11/C++11 and
-Python clients. They test generic transport and ownership; consuming-project
-complex ODE solvers still need their own bridge/configuration and numerical
-integration tests.
+Python clients. They test generic transport and ownership. Solver bridges,
+configuration and numerical integration tests remain consuming-project work.
 
 Local Windows validation passed all three focused complex-callback tests and
 all 12 existing real ODE interface regressions. Compilers were GNU
@@ -2562,3 +2561,7 @@ The artifact refresh generated 1283 outputs. Comparison across 506 generated
 Fortran/header and bridge files preserved executable Fortran tokens and header
 bytes. Existing generated Fortran source and C declarations are unchanged.
 Read-only verification checked all 1283 artifacts with zero cache misses/parses.
+The broader generator run completed 211 tests successfully; the final focused
+complex-callback run also covered malformed-signature validation and owned
+callback results. SciFort now supplies a separate
+[complex ODE integration](../../docs/complex_ode_c_api.md) for this protocol.

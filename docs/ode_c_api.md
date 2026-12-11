@@ -167,8 +167,9 @@ to stop at the first event, and zero for unlimited occurrences.
 
 ## Scope and verification
 
-Complex states, state-dependent CSC Jacobian callbacks, direct backend stepper
-state objects, and boundary-value solvers are not exposed by this batch.
+Complex states are available through the [complex ODE interfaces](complex_ode_c_api.md).
+State-dependent CSC Jacobian callbacks, direct backend stepper state objects,
+and boundary-value solvers remain interface gaps.
 Python solver-class objects and parallel workers are not supported. These are
 remaining interface gaps, not claims of complete SciFort coverage.
 

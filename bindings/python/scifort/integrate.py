@@ -7,21 +7,21 @@ from .ode import ODESolvers
 
 
 class Integration:
-    """Sampled/adaptive integration, sphere rules and real ODE solvers.
+    """Sampled/adaptive integration, sphere rules and real/complex ODE solvers.
 
     Quadrature methods return ArrayResult with native integer status codes.
     ODE methods return owned results or copied legacy arrays as documented.
     Sample axes and broadcasting are not implemented by this initial facade.
     """
-    def __init__(self, raw, adaptive=None, multidimensional=None, nested=None, ode=None):
+    def __init__(self, raw, adaptive=None, multidimensional=None, nested=None, ode=None, complex_ode=None):
         self._raw = raw
         self._adaptive = adaptive
         self._multidimensional = multidimensional
         self._nested = nested
-        self._ode = ODESolvers(ode) if ode is not None else None
+        self._ode = ODESolvers(ode,complex_ode) if ode is not None or complex_ode is not None else None
 
     def solve_ivp(self, *args, **kwargs):
-        """Solve a native real initial-value problem; return an owned result."""
+        """Solve a native real/complex initial-value problem; return an owned result."""
         return self._ode.solve_ivp(*args,**kwargs)
 
     def odeint(self, *args, **kwargs):

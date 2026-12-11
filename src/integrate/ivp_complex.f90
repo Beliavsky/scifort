@@ -42,51 +42,57 @@ module scifort_integrate_ivp_complex
 
     abstract interface
         subroutine ode_rhs_complex(t, y, dydt)
+            !! n=size(y)>=1.
             import :: dp
             implicit none
             real(dp), intent(in) :: t !! independent variable
-            complex(dp), intent(in) :: y(:) !! complex state at t
-            complex(dp), intent(out) :: dydt(:) !! derivative dy/dt at t
+            complex(dp), intent(in) :: y(:) !! shape (n); complex state at t
+            complex(dp), intent(out) :: dydt(:) !! shape (n); derivative dy/dt at t
         end subroutine ode_rhs_complex
 
         subroutine ode_rhs_vectorized_complex(t, y, dydt)
+            !! n=size(y,1)>=1; k=size(y,2)>=0; matching derivative columns.
             import :: dp
             implicit none
             real(dp), intent(in) :: t !! independent variable shared by all state columns
-            complex(dp), intent(in) :: y(:, :) !! complex state columns, shape (n,k)
-            complex(dp), intent(out) :: dydt(:, :) !! derivatives for each state column
+            complex(dp), intent(in) :: y(:, :) !! shape (n,k); complex state columns
+            complex(dp), intent(out) :: dydt(:, :) !! shape (n,k); derivatives for each state column
         end subroutine ode_rhs_vectorized_complex
 
         subroutine ode_jacobian_complex(t, y, jac)
+            !! n=size(y)>=1.
             import :: dp
             implicit none
             real(dp), intent(in) :: t !! independent variable
-            complex(dp), intent(in) :: y(:) !! complex state at t
-            complex(dp), intent(out) :: jac(:, :) !! complex Jacobian d fun / d y
+            complex(dp), intent(in) :: y(:) !! shape (n); complex state at t
+            complex(dp), intent(out) :: jac(:, :) !! shape (n,n); complex Jacobian d fun / d y
         end subroutine ode_jacobian_complex
 
         subroutine ode_sparse_jacobian_complex(t, y, jac)
+            !! n=size(y)>=1.
             import :: dp, ivp_complex_sparse_matrix
             implicit none
             real(dp), intent(in) :: t !! independent variable
-            complex(dp), intent(in) :: y(:) !! complex state at t
+            complex(dp), intent(in) :: y(:) !! shape (n); complex state at t
             type(ivp_complex_sparse_matrix), intent(out) :: jac !! one-based CSC Jacobian
         end subroutine ode_sparse_jacobian_complex
 
         function ode_event_complex(t, y) result(value)
+            !! n=size(y)>=1.
             import :: dp
             implicit none
             real(dp), intent(in) :: t !! independent variable
-            complex(dp), intent(in) :: y(:) !! complex state at t
+            complex(dp), intent(in) :: y(:) !! shape (n); complex state at t
             real(dp) :: value
         end function ode_event_complex
 
         subroutine ode_events_vector_complex(t, y, values)
+            !! n=size(y)>=1; k=size(values)>=1 is the event-function count.
             import :: dp
             implicit none
             real(dp), intent(in) :: t !! independent variable
-            complex(dp), intent(in) :: y(:) !! complex state at t
-            real(dp), intent(out) :: values(:) !! event-function values at t
+            complex(dp), intent(in) :: y(:) !! shape (n); complex state at t
+            real(dp), intent(out) :: values(:) !! shape (k); event-function values at t
         end subroutine ode_events_vector_complex
     end interface
 
@@ -145,32 +151,33 @@ module scifort_integrate_ivp_complex
 
 contains
 
-    function solve_ivp_complex(fun, t_span, y0, method, t_eval, dense_output, events, &
+    recursive function solve_ivp_complex(fun, t_span, y0, method, t_eval, dense_output, events, &
             event_terminal, event_direction, rtol, atol, first_step, max_step, &
             max_steps, event_set, event_max_occurrences, jac, jac_matrix, &
             jac_sparsity, fun_vectorized, jac_sparse_matrix, jac_sparse) result(res)
+                !! n=size(y0)>=1 for valid requests; m=size(t_eval)>=0 when supplied.
         procedure(ode_rhs_complex) :: fun !! right-hand side callback dy/dt = fun(t,y)
         real(dp), intent(in) :: t_span(2) !! initial and final independent-variable values
-        complex(dp), intent(in) :: y0(:) !! initial complex state at t_span(1)
+        complex(dp), intent(in) :: y0(:) !! shape (n); initial complex state at t_span(1)
         character(len=*), intent(in), optional :: &
             method !! RK23, RK45, DOP853, or BDF; default RK45
-        real(dp), intent(in), optional :: t_eval(:) !! sorted output points inside t_span
+        real(dp), intent(in), optional :: t_eval(:) !! shape (m); sorted output points inside t_span
         logical, intent(in), optional :: dense_output !! retain continuous solution; default false
         procedure(ode_event_complex), optional :: events !! one scalar zero-crossing event callback
         logical, intent(in), optional :: event_terminal !! stop at scalar event; default false
         real(dp), intent(in), optional :: event_direction !! scalar event direction; default 0
         real(dp), intent(in), optional :: &
-            rtol(..) !! scalar or length-n relative tolerance; default 1e-3
+            rtol(..) !! scalar or shape (n); relative tolerances; default 1e-3
         real(dp), intent(in), optional :: &
-            atol(..) !! scalar or length-n absolute tolerance; default 1e-6
+            atol(..) !! scalar or shape (n); absolute tolerances; default 1e-6
         real(dp), intent(in), optional :: first_step !! positive initial step magnitude
         real(dp), intent(in), optional :: max_step !! positive maximum step magnitude
         integer, intent(in), optional :: max_steps !! accepted/rejected step limit; default 100000
         type(ivp_complex_event_set), intent(in), optional :: event_set !! complex-state vector events
         integer, intent(in), optional :: event_max_occurrences !! scalar event limit; 0 means unlimited
         procedure(ode_jacobian_complex), optional :: jac !! analytic complex Jacobian for BDF
-        complex(dp), intent(in), optional :: jac_matrix(:, :) !! constant complex Jacobian for BDF
-        logical, intent(in), optional :: jac_sparsity(:, :) !! finite-difference Jacobian pattern
+        complex(dp), intent(in), optional :: jac_matrix(:, :) !! shape (n,n); constant complex Jacobian for BDF
+        logical, intent(in), optional :: jac_sparsity(:, :) !! shape (n,n); finite-difference Jacobian pattern
         procedure(ode_rhs_vectorized_complex), optional :: &
             fun_vectorized !! batched complex RHS for BDF finite-difference Jacobians
         type(ivp_complex_sparse_matrix), intent(in), optional :: &
@@ -924,9 +931,10 @@ contains
 
     contains
 
-        function selected_event(tq, yq) result(value)
+        recursive function selected_event(tq, yq) result(value)
+            !! n=size(y0)>=1, fixed by this integration call.
             real(dp), intent(in) :: tq !! event-root trial time
-            complex(dp), intent(in) :: yq(:) !! interpolated complex trial state
+            complex(dp), intent(in) :: yq(:) !! shape (n); interpolated complex trial state
             real(dp) :: value
             real(dp) :: values(max(1, n_event_functions))
 
@@ -940,15 +948,16 @@ contains
 
     end function solve_ivp_complex
 
-    subroutine rk23_step(fun, t, y, f0, h, ynew, fnew, err, nfev)
+    recursive subroutine rk23_step(fun, t, y, f0, h, ynew, fnew, err, nfev)
+        !! n=size(y)>=1; all state/derivative/error vectors have the same length.
         procedure(ode_rhs_complex) :: fun !! right-hand side callback
         real(dp), intent(in) :: t !! start time
-        complex(dp), intent(in) :: y(:) !! state at start time
-        complex(dp), intent(in) :: f0(:) !! derivative at start time
+        complex(dp), intent(in) :: y(:) !! shape (n); state at start time
+        complex(dp), intent(in) :: f0(:) !! shape (n); derivative at start time
         real(dp), intent(in) :: h !! signed step size
-        complex(dp), intent(out) :: ynew(:) !! third-order state estimate
-        complex(dp), intent(out) :: fnew(:) !! derivative at the new state
-        complex(dp), intent(out) :: err(:) !! third-minus-second-order estimate
+        complex(dp), intent(out) :: ynew(:) !! shape (n); third-order state estimate
+        complex(dp), intent(out) :: fnew(:) !! shape (n); derivative at the new state
+        complex(dp), intent(out) :: err(:) !! shape (n); third-minus-second-order estimate
         integer, intent(inout) :: nfev !! accumulated right-hand-side evaluations
 
         complex(dp) :: k2(size(y))
@@ -966,16 +975,17 @@ contains
         nfev = nfev + 3
     end subroutine rk23_step
 
-    subroutine rk45_step(fun, t, y, f0, h, ynew, fnew, err, dense_coeff, nfev)
+    recursive subroutine rk45_step(fun, t, y, f0, h, ynew, fnew, err, dense_coeff, nfev)
+        !! n=size(y)>=1; all state/derivative/error vectors have the same length.
         procedure(ode_rhs_complex) :: fun !! right-hand side callback
         real(dp), intent(in) :: t !! start time
-        complex(dp), intent(in) :: y(:) !! state at start time
-        complex(dp), intent(in) :: f0(:) !! derivative at start time
+        complex(dp), intent(in) :: y(:) !! shape (n); state at start time
+        complex(dp), intent(in) :: f0(:) !! shape (n); derivative at start time
         real(dp), intent(in) :: h !! signed step size
-        complex(dp), intent(out) :: ynew(:) !! fifth-order state estimate
-        complex(dp), intent(out) :: fnew(:) !! derivative at the new state
-        complex(dp), intent(out) :: err(:) !! fifth-minus-fourth-order estimate
-        complex(dp), intent(out) :: dense_coeff(:, :) !! quartic coefficients; shape (n,>=4)
+        complex(dp), intent(out) :: ynew(:) !! shape (n); fifth-order state estimate
+        complex(dp), intent(out) :: fnew(:) !! shape (n); derivative at the new state
+        complex(dp), intent(out) :: err(:) !! shape (n); fifth-minus-fourth-order estimate
+        complex(dp), intent(out) :: dense_coeff(:, :) !! shape (n,4); quartic coefficients;
         integer, intent(inout) :: nfev !! accumulated right-hand-side evaluations
 
         complex(dp) :: k2(size(y))
@@ -1033,17 +1043,18 @@ contains
         nfev = nfev + 6
     end subroutine rk45_step
 
-    subroutine select_initial_step(fun, t0, y0, f0, direction, t_bound, order, &
+    recursive subroutine select_initial_step(fun, t0, y0, f0, direction, t_bound, order, &
             rtol, atol, max_step, h_abs, nfev)
+                !! n=size(y0)>=1; state, derivatives and component tolerances have equal lengths.
         procedure(ode_rhs_complex) :: fun !! right-hand side callback
         real(dp), intent(in) :: t0 !! initial independent-variable value
-        complex(dp), intent(in) :: y0(:) !! initial state
-        complex(dp), intent(in) :: f0(:) !! derivative at the initial state
+        complex(dp), intent(in) :: y0(:) !! shape (n); initial state
+        complex(dp), intent(in) :: f0(:) !! shape (n); derivative at the initial state
         real(dp), intent(in) :: direction !! integration direction, +1 or -1
         real(dp), intent(in) :: t_bound !! final independent-variable value
         integer, intent(in) :: order !! embedded error-estimator order
-        real(dp), intent(in) :: rtol(:) !! componentwise relative tolerances
-        real(dp), intent(in) :: atol(:) !! componentwise absolute tolerances
+        real(dp), intent(in) :: rtol(:) !! shape (n); componentwise relative tolerances
+        real(dp), intent(in) :: atol(:) !! shape (n); componentwise absolute tolerances
         real(dp), intent(in) :: max_step !! maximum permitted step magnitude
         real(dp), intent(out) :: h_abs !! selected initial step magnitude
         integer, intent(inout) :: nfev !! accumulated right-hand-side evaluations
@@ -1085,15 +1096,17 @@ contains
         h_abs = min(100.0_dp * h0, h1, interval, max_step)
     end subroutine select_initial_step
 
-    pure real(dp) function rms_norm(x) result(value)
-        complex(dp), intent(in) :: x(:) !! scaled vector whose RMS norm is requested
+    pure recursive real(dp) function rms_norm(x) result(value)
+        !! n=size(x)>=1 for the RMS of a nonempty vector.
+        complex(dp), intent(in) :: x(:) !! shape (n); scaled vector whose RMS norm is requested
         value = sqrt(sum(abs(x)**2) / real(size(x), dp))
     end function rms_norm
 
-    pure real(dp) function dop853_error_norm(err5, err3, scale, h) result(value)
-        complex(dp), intent(in) :: err5(:) !! fifth-order embedded error derivative
-        complex(dp), intent(in) :: err3(:) !! third-order embedded error derivative
-        real(dp), intent(in) :: scale(:) !! component error scales
+    pure recursive real(dp) function dop853_error_norm(err5, err3, scale, h) result(value)
+        !! n=size(scale)>=0; zero-length inputs return zero.
+        complex(dp), intent(in) :: err5(:) !! shape (n); fifth-order embedded error derivative
+        complex(dp), intent(in) :: err3(:) !! shape (n); third-order embedded error derivative
+        real(dp), intent(in) :: scale(:) !! shape (n); component error scales
         real(dp), intent(in) :: h !! signed step size
 
         real(dp) :: err5_norm2
@@ -1110,7 +1123,7 @@ contains
         value = abs(h) * err5_norm2 / sqrt(denom * real(size(scale), dp))
     end function dop853_error_norm
 
-    pure integer function parse_method(method) result(method_id)
+    pure recursive integer function parse_method(method) result(method_id)
         character(len=*), intent(in), optional :: method !! requested solver name
         character(len=:), allocatable :: name
 
@@ -1133,7 +1146,7 @@ contains
         end select
     end function parse_method
 
-    pure function lowercase(text) result(out)
+    pure recursive function lowercase(text) result(out)
         character(len=*), intent(in) :: text !! input ASCII text
         character(len=len(text)) :: out
         integer :: i
@@ -1148,8 +1161,8 @@ contains
         end do
     end function lowercase
 
-    pure logical function valid_t_eval(values, t0, t1, direction) result(valid)
-        real(dp), intent(in) :: values(:) !! requested output points
+    pure recursive logical function valid_t_eval(values, t0, t1, direction) result(valid)
+        real(dp), intent(in) :: values(:) !! requested output points; unrestricted length, including zero
         real(dp), intent(in) :: t0 !! interval start
         real(dp), intent(in) :: t1 !! interval end
         real(dp), intent(in) :: direction !! integration direction
@@ -1173,7 +1186,7 @@ contains
         end if
     end function valid_t_eval
 
-    pure logical function crossing_detected(g0, g1, direction) result(hit)
+    pure recursive logical function crossing_detected(g0, g1, direction) result(hit)
         real(dp), intent(in) :: g0 !! event value at step start
         real(dp), intent(in) :: g1 !! event value at step end
         real(dp), intent(in) :: direction !! requested crossing direction
@@ -1188,18 +1201,19 @@ contains
         end if
     end function crossing_detected
 
-    subroutine locate_event(event, method_id, ta, ya, fa, tb, yb, fb, &
+    recursive subroutine locate_event(event, method_id, ta, ya, fa, tb, yb, fb, &
             dense_coeff, dense_h, dense_anchor, dense_order, dense_valid, ga, gb, &
             root_t, root_y, ok)
+                !! n=size(ya)>=1. Dense coefficients have n rows when used; k=size(dense_coeff,2).
         procedure(ode_event_complex) :: event !! event callback whose zero is sought
         integer, intent(in) :: method_id !! active solver identifier
         real(dp), intent(in) :: ta !! left step endpoint
-        complex(dp), intent(in) :: ya(:) !! state at left endpoint
-        complex(dp), intent(in) :: fa(:) !! derivative at left endpoint
+        complex(dp), intent(in) :: ya(:) !! shape (n); state at left endpoint
+        complex(dp), intent(in) :: fa(:) !! shape (n); derivative at left endpoint
         real(dp), intent(in) :: tb !! right step endpoint
-        complex(dp), intent(in) :: yb(:) !! state at right endpoint
-        complex(dp), intent(in) :: fb(:) !! derivative at right endpoint
-        complex(dp), intent(in) :: dense_coeff(:, :) !! method-native dense coefficients
+        complex(dp), intent(in) :: yb(:) !! shape (n); state at right endpoint
+        complex(dp), intent(in) :: fb(:) !! shape (n); derivative at right endpoint
+        complex(dp), intent(in) :: dense_coeff(:, :) !! shape (n,k) when used; RK45 k>=4, DOP853 k>=7, BDF k>=dense_order+1
         real(dp), intent(in) :: dense_h !! full step size or BDF difference spacing
         real(dp), intent(in) :: dense_anchor !! full accepted endpoint for BDF dense output
         integer, intent(in) :: dense_order !! BDF dense polynomial order; zero otherwise
@@ -1207,7 +1221,7 @@ contains
         real(dp), intent(in) :: ga !! event value at left endpoint
         real(dp), intent(in) :: gb !! event value at right endpoint
         real(dp), intent(out) :: root_t !! located event time
-        complex(dp), intent(out) :: root_y(:) !! interpolated state at event time
+        complex(dp), intent(out) :: root_y(:) !! shape (n); interpolated state at event time
         logical, intent(out) :: ok !! false if an event evaluation becomes nonfinite
 
         real(dp) :: left
@@ -1262,22 +1276,23 @@ contains
         root_y = ymid
     end subroutine locate_event
 
-    subroutine step_state(method_id, t0, y0, f0, t1, y1, f1, dense_coeff, dense_h, &
+    recursive subroutine step_state(method_id, t0, y0, f0, t1, y1, f1, dense_coeff, dense_h, &
             dense_anchor, dense_order, dense_valid, tq, yq)
+                !! n=size(y0)>=1. Dense coefficients are ignored when dense_valid is false.
         integer, intent(in) :: method_id !! active solver identifier
         real(dp), intent(in) :: t0 !! step start
-        complex(dp), intent(in) :: y0(:) !! state at step start
-        complex(dp), intent(in) :: f0(:) !! derivative at step start
+        complex(dp), intent(in) :: y0(:) !! shape (n); state at step start
+        complex(dp), intent(in) :: f0(:) !! shape (n); derivative at step start
         real(dp), intent(in) :: t1 !! stored step end
-        complex(dp), intent(in) :: y1(:) !! state at stored step end
-        complex(dp), intent(in) :: f1(:) !! derivative at stored step end
-        complex(dp), intent(in) :: dense_coeff(:, :) !! method-native dense coefficients
+        complex(dp), intent(in) :: y1(:) !! shape (n); state at stored step end
+        complex(dp), intent(in) :: f1(:) !! shape (n); derivative at stored step end
+        complex(dp), intent(in) :: dense_coeff(:, :) !! shape (n,k) when used; RK45 k>=4, DOP853 k>=7, BDF k>=dense_order+1
         real(dp), intent(in) :: dense_h !! full step size or BDF difference spacing
         real(dp), intent(in) :: dense_anchor !! full accepted endpoint for BDF dense output
         integer, intent(in) :: dense_order !! BDF dense polynomial order; zero otherwise
         logical, intent(in) :: dense_valid !! whether dense coefficients are valid
         real(dp), intent(in) :: tq !! interpolation point
-        complex(dp), intent(out) :: yq(:) !! interpolated state
+        complex(dp), intent(out) :: yq(:) !! shape (n); interpolated state
 
         if (method_id == 45 .and. dense_valid) then
             call rk45_dense_state(t0, y0, dense_h, dense_coeff(:, 1:4), tq, yq)
@@ -1291,13 +1306,14 @@ contains
         end if
     end subroutine step_state
 
-    subroutine rk45_dense_state(t0, y0, h, coeff, tq, yq)
+    recursive subroutine rk45_dense_state(t0, y0, h, coeff, tq, yq)
+        !! n=size(y0)>=1; only the first four coefficient columns are read.
         real(dp), intent(in) :: t0 !! full step start
-        complex(dp), intent(in) :: y0(:) !! state at full step start
+        complex(dp), intent(in) :: y0(:) !! shape (n); state at full step start
         real(dp), intent(in) :: h !! signed full RK45 step size
-        complex(dp), intent(in) :: coeff(:, :) !! quartic derivative coefficients, shape (n,4)
+        complex(dp), intent(in) :: coeff(:, :) !! shape (n,k), k>=4; quartic derivative coefficients
         real(dp), intent(in) :: tq !! interpolation point inside the accepted step
-        complex(dp), intent(out) :: yq(:) !! quartic-interpolated state
+        complex(dp), intent(out) :: yq(:) !! shape (n); quartic-interpolated state
 
         real(dp) :: x
 
@@ -1310,15 +1326,16 @@ contains
             x * (coeff(:, 3) + x * coeff(:, 4))))
     end subroutine rk45_dense_state
 
-    subroutine hermite_state(t0, y0, f0, t1, y1, f1, tq, yq)
+    recursive subroutine hermite_state(t0, y0, f0, t1, y1, f1, tq, yq)
+        !! n=size(y0)>=1; all state and derivative vectors have equal lengths.
         real(dp), intent(in) :: t0 !! step start
-        complex(dp), intent(in) :: y0(:) !! state at step start
-        complex(dp), intent(in) :: f0(:) !! derivative at step start
+        complex(dp), intent(in) :: y0(:) !! shape (n); state at step start
+        complex(dp), intent(in) :: f0(:) !! shape (n); derivative at step start
         real(dp), intent(in) :: t1 !! step end
-        complex(dp), intent(in) :: y1(:) !! state at step end
-        complex(dp), intent(in) :: f1(:) !! derivative at step end
+        complex(dp), intent(in) :: y1(:) !! shape (n); state at step end
+        complex(dp), intent(in) :: f1(:) !! shape (n); derivative at step end
         real(dp), intent(in) :: tq !! interpolation point inside the step
-        complex(dp), intent(out) :: yq(:) !! cubic-Hermite interpolated state
+        complex(dp), intent(out) :: yq(:) !! shape (n); cubic-Hermite interpolated state
 
         real(dp) :: h
         real(dp) :: s
@@ -1340,10 +1357,12 @@ contains
         yq = h00 * y0 + h10 * h * f0 + h01 * y1 + h11 * h * f1
     end subroutine hermite_state
 
-    subroutine ivp_complex_dense_evaluate(self, t_eval, y_eval, status)
+    recursive subroutine ivp_complex_dense_evaluate(self, t_eval, y_eval, status)
+        !! nt=size(t_eval)>=0; n=size(self%y,1) for initialized storage.
         class(ivp_complex_dense_solution), intent(in) :: self !! stored complex dense solution
-        real(dp), intent(in) :: t_eval(:) !! points at which to evaluate the stored solution
-        complex(dp), allocatable, intent(out) :: y_eval(:, :) !! interpolated states, shape (n,nt)
+        real(dp), intent(in) :: t_eval(:) !! shape (nt); points at which to evaluate the stored solution
+        complex(dp), allocatable, intent(out) :: &
+            y_eval(:, :) !! shape (n,nt); interpolated states; (0,0) if storage is uninitialized
         integer, intent(out), optional :: status !! 0 on success, invalid-argument otherwise
 
         integer :: i
@@ -1421,15 +1440,16 @@ contains
         end do
     end subroutine ivp_complex_dense_evaluate
 
-    pure logical function point_in_interval(t, a, b) result(inside)
+    pure recursive logical function point_in_interval(t, a, b) result(inside)
         real(dp), intent(in) :: t !! point to test
         real(dp), intent(in) :: a !! first endpoint
         real(dp), intent(in) :: b !! second endpoint
         inside = t >= min(a, b) .and. t <= max(a, b)
     end function point_in_interval
 
-    pure integer function locate_interval(t, value, increasing) result(index)
-        real(dp), intent(in) :: t(:) !! monotone solution nodes
+    pure recursive integer function locate_interval(t, value, increasing) result(index)
+        !! m=size(t)>=2 for valid interval queries; singleton grids are handled by the caller.
+        real(dp), intent(in) :: t(:) !! shape (m); monotone solution nodes
         real(dp), intent(in) :: value !! interpolation point
         logical, intent(in) :: increasing !! true for increasing node order
         integer :: lo
@@ -1457,24 +1477,31 @@ contains
         index = lo
     end function locate_interval
 
-    subroutine append_state(t_store, y_store, f_store, dense_store, dense_h_store, &
+    recursive subroutine append_state(t_store, y_store, f_store, dense_store, dense_h_store, &
             dense_anchor_store, dense_order_store, dense_valid_store, capacity, used, &
             t, y, f, dense_coeff, dense_h, dense_anchor, dense_order, dense_valid, &
             store_dense)
-        real(dp), allocatable, intent(inout) :: t_store(:) !! stored solution times
-        complex(dp), allocatable, intent(inout) :: y_store(:, :) !! stored solution states
-        complex(dp), allocatable, intent(inout) :: f_store(:, :) !! stored derivatives
-        complex(dp), allocatable, intent(inout) :: dense_store(:, :, :) !! method dense coefficients
-        real(dp), allocatable, intent(inout) :: dense_h_store(:) !! dense-output step spacings
-        real(dp), allocatable, intent(inout) :: dense_anchor_store(:) !! reserved dense-output anchors
-        integer, allocatable, intent(inout) :: dense_order_store(:) !! reserved dense-output orders
-        logical, allocatable, intent(inout) :: dense_valid_store(:) !! native-dense validity flags
+                !! n=size(y)>=0; f has length n. 0<=used<=capacity, capacity>=1.
+                !! Point stores have the current capacity; growth doubles it. Dense stores are accessed only if store_dense.
+                !! k=size(dense_coeff,2); when retained, dense stores have the same rows/columns and current capacity.
+        real(dp), allocatable, intent(inout) :: t_store(:) !! shape (capacity); stored solution times
+        complex(dp), allocatable, intent(inout) :: y_store(:, :) !! shape (n,capacity); stored solution states
+        complex(dp), allocatable, intent(inout) :: f_store(:, :) !! shape (n,capacity); stored derivatives
+        complex(dp), allocatable, intent(inout) :: &
+            dense_store(:, :, :) !! shape (n,k,capacity) when store_dense; method dense coefficients
+        real(dp), allocatable, intent(inout) :: dense_h_store(:) !! shape (capacity) when store_dense; dense-output step spacings
+        real(dp), allocatable, intent(inout) :: &
+            dense_anchor_store(:) !! shape (capacity) when store_dense; reserved dense-output anchors
+        integer, allocatable, intent(inout) :: &
+            dense_order_store(:) !! shape (capacity) when store_dense; reserved dense-output orders
+        logical, allocatable, intent(inout) :: &
+            dense_valid_store(:) !! shape (capacity) when store_dense; native-dense validity flags
         integer, intent(inout) :: capacity !! current allocated point capacity
         integer, intent(inout) :: used !! number of occupied point slots
         real(dp), intent(in) :: t !! time to append
-        complex(dp), intent(in) :: y(:) !! state to append
-        complex(dp), intent(in) :: f(:) !! derivative to append
-        complex(dp), intent(in) :: dense_coeff(:, :) !! dense coefficients for preceding interval
+        complex(dp), intent(in) :: y(:) !! shape (n); state to append
+        complex(dp), intent(in) :: f(:) !! shape (n); derivative to append
+        complex(dp), intent(in) :: dense_coeff(:, :) !! shape (n,k); dense coefficients for preceding interval
         real(dp), intent(in) :: dense_h !! dense step spacing for preceding interval
         real(dp), intent(in) :: dense_anchor !! BDF full-step endpoint anchor
         integer, intent(in) :: dense_order !! BDF polynomial order; zero otherwise
@@ -1540,14 +1567,15 @@ contains
         f_store(:, used) = f
     end subroutine append_state
 
-    subroutine append_event(times, states, indices, capacity, used, t, y, event_index)
-        real(dp), allocatable, intent(inout) :: times(:) !! stored event times
-        complex(dp), allocatable, intent(inout) :: states(:, :) !! stored event states
-        integer, allocatable, intent(inout) :: indices(:) !! event-function indices
+    recursive subroutine append_event(times, states, indices, capacity, used, t, y, event_index)
+        !! n=size(y)>=0; 0<=used<=capacity, capacity>=1; growth doubles the capacity.
+        real(dp), allocatable, intent(inout) :: times(:) !! shape (capacity); stored event times
+        complex(dp), allocatable, intent(inout) :: states(:, :) !! shape (n,capacity); stored event states
+        integer, allocatable, intent(inout) :: indices(:) !! shape (capacity); event-function indices
         integer, intent(inout) :: capacity !! event storage capacity
         integer, intent(inout) :: used !! number of stored events
         real(dp), intent(in) :: t !! event time to append
-        complex(dp), intent(in) :: y(:) !! event state to append
+        complex(dp), intent(in) :: y(:) !! shape (n); event state to append
         integer, intent(in) :: event_index !! one-based event-function index
 
         real(dp), allocatable :: times_new(:)
@@ -1573,10 +1601,12 @@ contains
         indices(used) = event_index
     end subroutine append_event
 
-    subroutine sort_event_roots(times, states, indices, nroots, direction)
-        real(dp), intent(inout) :: times(:) !! root times to sort
-        complex(dp), intent(inout) :: states(:, :) !! root states paired with times
-        integer, intent(inout) :: indices(:) !! event indices paired with times
+    recursive subroutine sort_event_roots(times, states, indices, nroots, direction)
+        !! nt=size(times), ns=size(states,2), ni=size(indices); n=size(states,1)>=0.
+        !! nroots>=0; nt,ns,ni each >=nroots. Only their occupied prefixes are sorted.
+        real(dp), intent(inout) :: times(:) !! shape (nt); root times to sort
+        complex(dp), intent(inout) :: states(:, :) !! shape (n,ns); root states paired with times
+        integer, intent(inout) :: indices(:) !! shape (ni); event indices paired with times
         integer, intent(in) :: nroots !! number of valid roots in arrays
         real(dp), intent(in) :: direction !! integration direction, +1 or -1
 
@@ -1610,27 +1640,35 @@ contains
         end do
     end subroutine sort_event_roots
 
-    subroutine finish_result(res, t_store, y_store, f_store, dense_store, &
+    recursive subroutine finish_result(res, t_store, y_store, f_store, dense_store, &
             dense_h_store, dense_anchor_store, dense_order_store, dense_valid_store, &
             method_id, used, t_eval, keep_dense, &
             event_times, event_states, event_indices_store, nevents, &
             n_event_functions, direction)
+                !! n=size(y_store,1)>=1; used>=1; time, state and derivative stores each cover used points.
+                !! nt=size(t_store), ny=size(y_store,2), nf=size(f_store,2); nt,ny,nf each >=used.
+                !! q=size(t_eval)>=0 when present; nevents>=0. Event stores independently cover nevents entries.
+                !! et=size(event_times), es=size(event_states,2), ei=size(event_indices_store); et,es,ei each >=nevents.
+                !! Dense data are read for used>1 when dv=size(dense_valid_store)>=used-1.
+                !! Then dc=size(dense_store,3), dh=size(dense_h_store) each >=used-1; RK45 k>=4, DOP853/BDF k=7.
+                !! For BDF, da=size(dense_anchor_store), do_cap=size(dense_order_store) each >=used-1.
+                !! When dense data are inactive their extents are unrestricted, including zero.
         type(solve_ivp_complex_result), intent(inout) :: res !! result receiving stored output
-        real(dp), intent(in) :: t_store(:) !! accepted solution times
-        complex(dp), intent(in) :: y_store(:, :) !! accepted solution states
-        complex(dp), intent(in) :: f_store(:, :) !! accepted derivatives
-        complex(dp), intent(in) :: dense_store(:, :, :) !! stored DOP853 dense coefficients
-        real(dp), intent(in) :: dense_h_store(:) !! stored dense-output step spacings
-        real(dp), intent(in) :: dense_anchor_store(:) !! reserved dense-output anchors
-        integer, intent(in) :: dense_order_store(:) !! reserved dense-output orders
-        logical, intent(in) :: dense_valid_store(:) !! dense-coefficient validity flags
+        real(dp), intent(in) :: t_store(:) !! shape (nt); accepted solution times
+        complex(dp), intent(in) :: y_store(:, :) !! shape (n,ny); accepted solution states
+        complex(dp), intent(in) :: f_store(:, :) !! shape (n,nf); accepted derivatives
+        complex(dp), intent(in) :: dense_store(:, :, :) !! shape (n,k,dc) when used; stored DOP853 dense coefficients
+        real(dp), intent(in) :: dense_h_store(:) !! shape (dh) when used; stored dense-output step spacings
+        real(dp), intent(in) :: dense_anchor_store(:) !! shape (da) when used; reserved dense-output anchors
+        integer, intent(in) :: dense_order_store(:) !! shape (do_cap) when used; reserved dense-output orders
+        logical, intent(in) :: dense_valid_store(:) !! shape (dv); dense-coefficient validity flags
         integer, intent(in) :: method_id !! active solver identifier
         integer, intent(in) :: used !! number of accepted stored points
-        real(dp), intent(in), optional :: t_eval(:) !! requested output points
+        real(dp), intent(in), optional :: t_eval(:) !! shape (q); requested output points
         logical, intent(in) :: keep_dense !! retain dense solution object
-        real(dp), intent(in) :: event_times(:) !! located event times
-        complex(dp), intent(in) :: event_states(:, :) !! located event states
-        integer, intent(in) :: event_indices_store(:) !! event-function indices
+        real(dp), intent(in) :: event_times(:) !! shape (et); located event times
+        complex(dp), intent(in) :: event_states(:, :) !! shape (n,es); located event states
+        integer, intent(in) :: event_indices_store(:) !! shape (ei); event-function indices
         integer, intent(in) :: nevents !! number of located events
         integer, intent(in) :: n_event_functions !! number of event callbacks in the call
         real(dp), intent(in) :: direction !! integration direction
@@ -1717,7 +1755,7 @@ contains
         end if
     end subroutine finish_result
 
-    function solve_ivp_complex_event_times_for(self, event_index) result(times)
+    recursive function solve_ivp_complex_event_times_for(self, event_index) result(times)
         class(solve_ivp_complex_result), intent(in) :: self !! completed integration result
         integer, intent(in) :: event_index !! one-based event-function index
         real(dp), allocatable :: times(:)
@@ -1743,7 +1781,7 @@ contains
         end do
     end function solve_ivp_complex_event_times_for
 
-    function solve_ivp_complex_event_states_for(self, event_index) result(states)
+    recursive function solve_ivp_complex_event_states_for(self, event_index) result(states)
         class(solve_ivp_complex_result), intent(in) :: self !! completed integration result
         integer, intent(in) :: event_index !! one-based event-function index
         complex(dp), allocatable :: states(:, :)
@@ -1773,19 +1811,19 @@ contains
     end function solve_ivp_complex_event_states_for
 
 
-    pure elemental logical function complex_is_finite(z) result(finite)
+    pure elemental recursive logical function complex_is_finite(z) result(finite)
         complex(dp), intent(in) :: z !! complex value to test for finite parts
         finite = ieee_is_finite(real(z, dp)) .and. ieee_is_finite(aimag(z))
     end function complex_is_finite
 
-    pure complex(dp) function complex_quiet_nan() result(value)
+    pure recursive complex(dp) function complex_quiet_nan() result(value)
         real(dp) :: nan_value
 
         nan_value = quiet_nan(0.0_dp)
         value = cmplx(nan_value, nan_value, kind=dp)
     end function complex_quiet_nan
 
-    subroutine initialize_result(res)
+    recursive subroutine initialize_result(res)
         type(solve_ivp_complex_result), intent(out) :: res !! result object to initialize
         res%status = ivp_status_failure
         res%success = .false.
@@ -1797,7 +1835,7 @@ contains
         res%nrejected = 0
     end subroutine initialize_result
 
-    subroutine set_failure(res, status, message)
+    recursive subroutine set_failure(res, status, message)
         type(solve_ivp_complex_result), intent(inout) :: res !! result receiving failure state
         integer, intent(in) :: status !! failure status code
         character(len=*), intent(in) :: message !! human-readable failure description

@@ -26,6 +26,7 @@
     "complex_gamma_values",
     "complex_hankel_values",
     "complex_hypergeometric_values",
+    "complex_ode",
     "complex_polynomial_values",
     "complex_reductions",
     "complex_sine_values",
@@ -821,6 +822,12 @@
       "src/kinds.f90",
       "src/special/hypergeometric.f90"
     ],
+    "src/c_api/complex_ode_bridge.f90": [
+      "src/integrate/ivp_complex.f90",
+      "src/integrate/sparse_jacobian.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/c_api/complex_polynomial_values_bridge.f90": [
       "src/kinds.f90",
       "src/special/orthogonal_polynomials.f90"
@@ -1194,6 +1201,10 @@
     ],
     "src/c_api/generated/complex_hypergeometric_values_generated.f90": [
       "src/c_api/complex_hypergeometric_values_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/complex_ode_generated.f90": [
+      "src/c_api/complex_ode_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/complex_polynomial_values_generated.f90": [
@@ -3053,6 +3064,12 @@
       "src/integrate/sparse_lu.f90",
       "src/kinds.f90"
     ],
+    "src/integrate/bdf_complex.f90": [
+      "src/integrate/jacobian_fd.f90",
+      "src/integrate/sparse_jacobian.f90",
+      "src/integrate/sparse_lu.f90",
+      "src/kinds.f90"
+    ],
     "src/integrate/cubature.f90": [
       "src/integrate/quadrature.f90",
       "src/kinds.f90",
@@ -3062,11 +3079,21 @@
     "src/integrate/dop853.f90": [
       "src/kinds.f90"
     ],
+    "src/integrate/dop853_complex.f90": [
+      "src/kinds.f90"
+    ],
     "src/integrate/ivp.f90": [
       "src/integrate/bdf.f90",
       "src/integrate/dop853.f90",
       "src/integrate/lsoda.f90",
       "src/integrate/radau.f90",
+      "src/integrate/sparse_jacobian.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/integrate/ivp_complex.f90": [
+      "src/integrate/bdf_complex.f90",
+      "src/integrate/dop853_complex.f90",
       "src/integrate/sparse_jacobian.f90",
       "src/kinds.f90",
       "src/math.f90"
@@ -5096,6 +5123,7 @@
     "scifort_c_api_generated_complex_gamma_values": "src/c_api/generated/complex_gamma_values_generated.f90",
     "scifort_c_api_generated_complex_hankel_values": "src/c_api/generated/complex_hankel_values_generated.f90",
     "scifort_c_api_generated_complex_hypergeometric_values": "src/c_api/generated/complex_hypergeometric_values_generated.f90",
+    "scifort_c_api_generated_complex_ode": "src/c_api/generated/complex_ode_generated.f90",
     "scifort_c_api_generated_complex_polynomial_values": "src/c_api/generated/complex_polynomial_values_generated.f90",
     "scifort_c_api_generated_complex_reductions": "src/c_api/generated/complex_reductions_generated.f90",
     "scifort_c_api_generated_complex_sine_values": "src/c_api/generated/complex_sine_values_generated.f90",
@@ -5328,6 +5356,7 @@
     "scifort_complex_gamma_values_bridge": "src/c_api/complex_gamma_values_bridge.f90",
     "scifort_complex_hankel_values_bridge": "src/c_api/complex_hankel_values_bridge.f90",
     "scifort_complex_hypergeometric_values_bridge": "src/c_api/complex_hypergeometric_values_bridge.f90",
+    "scifort_complex_ode_bridge": "src/c_api/complex_ode_bridge.f90",
     "scifort_complex_polynomial_values_bridge": "src/c_api/complex_polynomial_values_bridge.f90",
     "scifort_complex_reductions_bridge": "src/c_api/complex_reductions_bridge.f90",
     "scifort_complex_sine_integrals": "src/special/complex_sine_integrals.f90",
@@ -5504,9 +5533,12 @@
     "scifort_integer_sequences_bridge": "src/c_api/integer_sequences_bridge.f90",
     "scifort_integrals_bridge": "src/c_api/integrals_bridge.f90",
     "scifort_integrate_bdf": "src/integrate/bdf.f90",
+    "scifort_integrate_bdf_complex": "src/integrate/bdf_complex.f90",
     "scifort_integrate_cubature": "src/integrate/cubature.f90",
     "scifort_integrate_dop853": "src/integrate/dop853.f90",
+    "scifort_integrate_dop853_complex": "src/integrate/dop853_complex.f90",
     "scifort_integrate_ivp": "src/integrate/ivp.f90",
+    "scifort_integrate_ivp_complex": "src/integrate/ivp_complex.f90",
     "scifort_integrate_jacobian_fd": "src/integrate/jacobian_fd.f90",
     "scifort_integrate_lebedev": "src/integrate/lebedev.f90",
     "scifort_integrate_lsoda": "src/integrate/lsoda.f90",
@@ -5965,6 +5997,7 @@
     "src/c_api/complex_gamma_values_bridge.f90": "19fee0275df396e32aee7abaec4218ec5acec7e2ef42bbf105711ff9450638e3",
     "src/c_api/complex_hankel_values_bridge.f90": "fffb2fb2540f57a7873227018d4bbe11c753efbc17558fbca78c113b9b4c937a",
     "src/c_api/complex_hypergeometric_values_bridge.f90": "5fb1e31b9d81215a33da5214d47e177a36d1e87140edbe9dab22972fa2a93355",
+    "src/c_api/complex_ode_bridge.f90": "45b8a72e56f454a718bf3533605eb8a08bdd94e6e3146c510f65915b827617c3",
     "src/c_api/complex_polynomial_values_bridge.f90": "a81ab4ed9b6dae85b8531dd1c4366fc376c63eaa4d915b58fb011c0839ee9764",
     "src/c_api/complex_reductions_bridge.f90": "39054170e8e30f3dc85244e43f28a885778222c1f8b7c645734552801f5ac92e",
     "src/c_api/complex_sine_values_bridge.f90": "646e29d48efce6c92291853cb6a48940c011f0043339f99dfa1f245ece9600c7",
@@ -6048,6 +6081,7 @@
     "src/c_api/generated/complex_gamma_values_generated.f90": "6379387e17024fd655e30e4decbd200874c129c380bd8043901303d632373414",
     "src/c_api/generated/complex_hankel_values_generated.f90": "4722f1d73c1b5e3b80d3dd9f280f7f1fb4bfdc2be613cfb0896f57193c5fc734",
     "src/c_api/generated/complex_hypergeometric_values_generated.f90": "70a8f7041c3bc09d921bd41ffe7bd3b459f09dfaed43603aa26c3eef7ba080be",
+    "src/c_api/generated/complex_ode_generated.f90": "748866693b68cfe39eb8cffa96bd99ae71aca63cfa100e3721cc1784577c4eea",
     "src/c_api/generated/complex_polynomial_values_generated.f90": "788bbe353a46515e23f880d2a83c7f0659171c2e9977da8cab95080a926119f5",
     "src/c_api/generated/complex_reductions_generated.f90": "35e607452cf85b3989eaa489e81b55fdf0b8fd0851476f3f49449a48bb4b7887",
     "src/c_api/generated/complex_sine_values_generated.f90": "5af5cf762730797367c7bbaa09321cb65dfd9a03be135e998976cb17e6707903",
@@ -6446,10 +6480,13 @@
     "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
     "src/hypothesis_extended.f90": "2b97bae1cdafaca5b680f3433331c6107452ae1f6f4210abd2c82a5bcabfcc85",
     "src/integrate/bdf.f90": "9130c14ab5e07676947257d05d8d6e4079b232f91ca881174c8227f7d54b3eb3",
+    "src/integrate/bdf_complex.f90": "cd52eacd3d6946427cc263c2c444f62b065554280dab940686d949e3a7c6b45d",
     "src/integrate/cubature.f90": "2c133d8483fc9503b1cc6b020f2db31650052b16411060faf01b93fc06fa4f27",
     "src/integrate/dop853.f90": "720c36bc6639a3b7030bf727d977dddb710b163f641ffc57f751e07352c963eb",
+    "src/integrate/dop853_complex.f90": "6bde04d07f281b4362d82672bcac746c64be71883526a9d8452774f40bbe94ff",
     "src/integrate/ivp.f90": "9b667e78510b599d02ab1f96e026108d6797df4701a6cdb037754a21f202932a",
-    "src/integrate/jacobian_fd.f90": "232b798f0bd8970e6b9f4e7f306780151e8f2a505a50cd5132c9e99a63c264a4",
+    "src/integrate/ivp_complex.f90": "c02f56d2804a7ecb8ceafc172f0e80fb7cc9239ce855b3585fc23292c26ee0ba",
+    "src/integrate/jacobian_fd.f90": "24617ef997706003bff0c61643dc0637b6966ac9443855d2824fc39acdab7a33",
     "src/integrate/lebedev.f90": "1a7eb58c9f2bfed39d4d6e35ab4f914176872ada0cb1972f7ad24eb720282818",
     "src/integrate/lsoda.f90": "abf940f84cbfa94f270fbb531771a524c01a2ccc02572d318292c9a60c077763",
     "src/integrate/nested.f90": "1f65eeedccc6de2f4743872d6c696c8fc6ea052fa08288cb6d0d410b64737caa",
@@ -6459,8 +6496,8 @@
     "src/integrate/quadpack_wrapper.f90": "1d7e2d7fe87dd5bf7762a747e1f2cff099a441f1b293acecdc120edb0a70ea9d",
     "src/integrate/quadrature.f90": "01b60e65a00b7bf7188173e680f910818f946dc4199b84406db263301188a7aa",
     "src/integrate/radau.f90": "61cb99a86ae13bdde916f799a1d09820321731cfa062f8480859cda8ad0dd510",
-    "src/integrate/sparse_jacobian.f90": "3da68f9b92b2daeb9575926d5d138ec11649c9d25f41b7ba5a0d6fe7c8288b6c",
-    "src/integrate/sparse_lu.f90": "ebed2da88d58c59f53ba152ba13a9ff26c1e9c4556fb7f8744e6f5e9bbdfe356",
+    "src/integrate/sparse_jacobian.f90": "54bb752bdaa2264d8f9295feadff9bca28213b87ec03e14d9022b620b2ae2f34",
+    "src/integrate/sparse_lu.f90": "cf1866865d8ec71222049be5894dbdc5a89db4d6ebdf4b2e4869f9012a6da4ae",
     "src/integrate/tanhsinh.f90": "5313534ee799928436d87a13963a18a7f5fcbaaf652fb361b9ac43e34730e5b3",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
@@ -7235,6 +7272,14 @@
     "src/c_api/generated/complex_hankel_values_generated.f90",
     "src/c_api/complex_hypergeometric_values_bridge.f90",
     "src/c_api/generated/complex_hypergeometric_values_generated.f90",
+    "src/integrate/jacobian_fd.f90",
+    "src/integrate/sparse_jacobian.f90",
+    "src/integrate/sparse_lu.f90",
+    "src/integrate/bdf_complex.f90",
+    "src/integrate/dop853_complex.f90",
+    "src/integrate/ivp_complex.f90",
+    "src/c_api/complex_ode_bridge.f90",
+    "src/c_api/generated/complex_ode_generated.f90",
     "src/special/orthogonal_polynomials.f90",
     "src/c_api/complex_polynomial_values_bridge.f90",
     "src/c_api/generated/complex_polynomial_values_generated.f90",
@@ -7464,9 +7509,6 @@
     "src/c_api/generated/normal_generated.f90",
     "src/c_api/generated/normal_inverse_gamma_generated.f90",
     "src/c_api/generated/norminvgauss_generated.f90",
-    "src/integrate/jacobian_fd.f90",
-    "src/integrate/sparse_jacobian.f90",
-    "src/integrate/sparse_lu.f90",
     "src/integrate/bdf.f90",
     "src/integrate/dop853.f90",
     "src/integrate/lsoda.f90",

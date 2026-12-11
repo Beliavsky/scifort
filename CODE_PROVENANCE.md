@@ -1,3 +1,30 @@
+## Complex ODE interfaces
+
+The complex ODE bridge, consuming configuration, Python facade integration and
+interface fixtures are original MIT code. They call existing complex solve_ivp,
+BDF/DOP853 steppers and native dense/grouped-event methods. No integration
+algorithm, coefficients, third-party implementation or dependency is imported.
+Existing Jacob Williams/rklib/DOP853, Hairer/Wanner and SciPy complex-IVP/BDF
+provenance and all native copyright/license notices remain authoritative.
+
+Native modifications add recursion declarations and reviewed constrained-array
+documentation in complex IVP orchestration; backend edits add recursion only.
+Checked concurrent CSC/pattern regressions also require recursion declarations
+in shared sparse factorization, structure and finite-difference grouping helpers,
+including complex elemental finite-value predicates. Shared helper array/capacity
+comments are clarified; no numerical statements or constants are changed.
+Token comparisons preserve numerical statements and constants. The generated
+adapters use the project-independent real/complex callback and owned-result
+protocols. Solver enums, option presence, complex result ownership and Python
+conventions stay in SciFort. No native complex representation crosses the ABI.
+
+Analytic exponential/rotation identities and installed SciPy 1.15.3 public calls
+provide numerical comparisons. Exact direct-native/C fixtures cover all seven
+entries, all four methods, work counts, messages, arrays and interpolation.
+The original complex solver regression keeps its assertions with narrowed build
+imports. See `docs/complex_ode_c_api.md` for contracts and validation. Dynamic
+CSC Jacobian callbacks and direct backend state objects remain interface gaps.
+
 ## Portable real/complex callback transport
 
 The complex callback validation, explicit real/imaginary packing, Python
@@ -10,8 +37,8 @@ logical C-int extents. It does not assume a native Fortran/C/C++ complex layout.
 Allocation failures and foreign callback failures reuse the configured call-level
 status and existing staged-output/owned-result cleanup. Test-only allocation
 instrumentation verifies independent owner cleanup; no runtime object registry
-or mutable numerical global state is added. Complex ODE integration remains
-consuming-project work and is not claimed by these generic transport fixtures.
+or mutable numerical global state is added. Complex ODE integration is separate
+consuming-project work, described in the complex ODE interface record above.
 
 ## Scoped interface argument documentation
 
@@ -52,7 +79,7 @@ not compiler-dependent Fortran character descriptors.
 SciPy 1.15.3 public results and analytic exponential/harmonic identities supply
 numerical comparisons. Exact native/C fixtures cover all new symbols and the
 returned arrays/work counts/messages. Original real ODE regression programs
-retain their assertions in build copies with narrowed imports. Complex states,
+retain their assertions in build copies with narrowed imports. Complex-state interfaces are now described in the complex ODE record above;
 state-dependent sparse Jacobian callbacks and direct stepper/BVP objects remain
 interface gaps. See `docs/ode_c_api.md` for contracts and validation scope.
 

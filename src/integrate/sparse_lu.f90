@@ -50,7 +50,7 @@ module scifort_integrate_sparse_lu
 
 contains
 
-    subroutine factor_real_csc_real(jac, diagonal, jac_scale, lu, info)
+    recursive subroutine factor_real_csc_real(jac, diagonal, jac_scale, lu, info)
         type(ivp_sparse_matrix), intent(in) :: jac !! square real CSC matrix to factor
         real(dp), intent(in) :: diagonal !! scalar diagonal contribution to the matrix
         real(dp), intent(in) :: jac_scale !! multiplier applied to every stored Jacobian entry
@@ -74,7 +74,7 @@ contains
         call factor_real_rows(lu, info)
     end subroutine factor_real_csc_real
 
-    subroutine factor_real_csc_complex(jac, diagonal, jac_scale, lu, info)
+    recursive subroutine factor_real_csc_complex(jac, diagonal, jac_scale, lu, info)
         type(ivp_sparse_matrix), intent(in) :: jac !! square real CSC matrix to factor
         complex(dp), intent(in) :: diagonal !! complex diagonal contribution to the matrix
         complex(dp), intent(in) :: jac_scale !! multiplier applied to Jacobian entries
@@ -98,7 +98,7 @@ contains
         call factor_complex_rows(lu, info)
     end subroutine factor_real_csc_complex
 
-    subroutine factor_complex_csc_complex(jac, diagonal, jac_scale, lu, info)
+    recursive subroutine factor_complex_csc_complex(jac, diagonal, jac_scale, lu, info)
         type(ivp_complex_sparse_matrix), intent(in) :: jac !! square complex CSC matrix to factor
         complex(dp), intent(in) :: diagonal !! complex diagonal contribution to the matrix
         complex(dp), intent(in) :: jac_scale !! multiplier applied to Jacobian entries
@@ -122,7 +122,7 @@ contains
         call factor_complex_rows(lu, info)
     end subroutine factor_complex_csc_complex
 
-    subroutine initialize_real_lu(lu, n)
+    recursive subroutine initialize_real_lu(lu, n)
         type(ivp_sparse_lu_real), intent(out) :: lu !! sparse factor object to initialize
         integer, intent(in) :: n !! square matrix order, nonnegative
 
@@ -136,7 +136,7 @@ contains
         end do
     end subroutine initialize_real_lu
 
-    subroutine initialize_complex_lu(lu, n)
+    recursive subroutine initialize_complex_lu(lu, n)
         type(ivp_sparse_lu_complex), intent(out) :: lu !! sparse complex factor to initialize
         integer, intent(in) :: n !! square matrix order, nonnegative
 
@@ -150,7 +150,7 @@ contains
         end do
     end subroutine initialize_complex_lu
 
-    subroutine factor_real_rows(lu, info)
+    recursive subroutine factor_real_rows(lu, info)
         type(ivp_sparse_lu_real), intent(inout) :: lu !! sparse matrix overwritten by LU factors
         integer, intent(out) :: info !! zero on success; pivot column on numerical singularity
 
@@ -198,7 +198,7 @@ contains
         end do
     end subroutine factor_real_rows
 
-    subroutine factor_complex_rows(lu, info)
+    recursive subroutine factor_complex_rows(lu, info)
         type(ivp_sparse_lu_complex), intent(inout) :: lu !! sparse matrix overwritten by LU factors
         integer, intent(out) :: info !! zero on success; pivot column on numerical singularity
 
@@ -246,10 +246,11 @@ contains
         end do
     end subroutine factor_complex_rows
 
-    subroutine real_sparse_lu_solve(self, b, x, info)
+    recursive subroutine real_sparse_lu_solve(self, b, x, info)
+        !! n=self%n>=0; length mismatches return info=-1 without solving.
         class(ivp_sparse_lu_real), intent(in) :: self !! factored sparse real matrix
-        real(dp), intent(in) :: b(:) !! right-hand side, length n
-        real(dp), intent(out) :: x(:) !! solution, length n
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side
+        real(dp), intent(out) :: x(:) !! shape (n); solution
         integer, intent(out) :: info !! zero on success; diagonal index on singularity
 
         real(dp) :: diagonal
@@ -297,10 +298,11 @@ contains
         end do
     end subroutine real_sparse_lu_solve
 
-    subroutine complex_sparse_lu_solve(self, b, x, info)
+    recursive subroutine complex_sparse_lu_solve(self, b, x, info)
+        !! n=self%n>=0; length mismatches return info=-1 without solving.
         class(ivp_sparse_lu_complex), intent(in) :: self !! factored sparse complex matrix
-        complex(dp), intent(in) :: b(:) !! complex right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! complex solution, length n
+        complex(dp), intent(in) :: b(:) !! shape (n); complex right-hand side
+        complex(dp), intent(out) :: x(:) !! shape (n); complex solution
         integer, intent(out) :: info !! zero on success; diagonal index on singularity
 
         complex(dp) :: diagonal
@@ -348,7 +350,7 @@ contains
         end do
     end subroutine complex_sparse_lu_solve
 
-    integer function real_sparse_lu_nnz(self) result(value)
+    recursive integer function real_sparse_lu_nnz(self) result(value)
         class(ivp_sparse_lu_real), intent(in) :: self !! sparse real LU factor object
         integer :: i
 
@@ -358,7 +360,7 @@ contains
         end do
     end function real_sparse_lu_nnz
 
-    integer function complex_sparse_lu_nnz(self) result(value)
+    recursive integer function complex_sparse_lu_nnz(self) result(value)
         class(ivp_sparse_lu_complex), intent(in) :: self !! sparse complex LU factor object
         integer :: i
 
@@ -368,7 +370,7 @@ contains
         end do
     end function complex_sparse_lu_nnz
 
-    real(dp) function real_row_get(row, column) result(value)
+    recursive real(dp) function real_row_get(row, column) result(value)
         type(real_sparse_row), intent(in) :: row !! sorted sparse row to query
         integer, intent(in) :: column !! one-based column index to query
         integer :: p
@@ -383,7 +385,7 @@ contains
         end do
     end function real_row_get
 
-    complex(dp) function complex_row_get(row, column) result(value)
+    recursive complex(dp) function complex_row_get(row, column) result(value)
         type(complex_sparse_row), intent(in) :: row !! sorted sparse complex row to query
         integer, intent(in) :: column !! one-based column index to query
         integer :: p
@@ -398,7 +400,7 @@ contains
         end do
     end function complex_row_get
 
-    subroutine real_row_set(row, column, value)
+    recursive subroutine real_row_set(row, column, value)
         type(real_sparse_row), intent(inout) :: row !! sparse row to update
         integer, intent(in) :: column !! one-based column index to set
         real(dp), intent(in) :: value !! replacement value at the requested column
@@ -415,7 +417,7 @@ contains
         call real_row_insert(row, column, value)
     end subroutine real_row_set
 
-    subroutine complex_row_set(row, column, value)
+    recursive subroutine complex_row_set(row, column, value)
         type(complex_sparse_row), intent(inout) :: row !! sparse complex row to update
         integer, intent(in) :: column !! one-based column index to set
         complex(dp), intent(in) :: value !! replacement value at the requested column
@@ -432,7 +434,7 @@ contains
         call complex_row_insert(row, column, value)
     end subroutine complex_row_set
 
-    subroutine real_row_add(row, column, delta)
+    recursive subroutine real_row_add(row, column, delta)
         type(real_sparse_row), intent(inout) :: row !! sparse row receiving an increment
         integer, intent(in) :: column !! one-based column index to update
         real(dp), intent(in) :: delta !! value added to the requested entry
@@ -450,7 +452,7 @@ contains
         call real_row_insert(row, column, delta)
     end subroutine real_row_add
 
-    subroutine complex_row_add(row, column, delta)
+    recursive subroutine complex_row_add(row, column, delta)
         type(complex_sparse_row), intent(inout) :: row !! sparse complex row receiving increment
         integer, intent(in) :: column !! one-based column index to update
         complex(dp), intent(in) :: delta !! complex value added to the requested entry
@@ -468,7 +470,7 @@ contains
         call complex_row_insert(row, column, delta)
     end subroutine complex_row_add
 
-    subroutine real_row_insert(row, column, value)
+    recursive subroutine real_row_insert(row, column, value)
         type(real_sparse_row), intent(inout) :: row !! sorted sparse row receiving a new entry
         integer, intent(in) :: column !! one-based column index to insert
         real(dp), intent(in) :: value !! value of the new entry
@@ -499,7 +501,7 @@ contains
         call move_alloc(new_value, row%value)
     end subroutine real_row_insert
 
-    subroutine complex_row_insert(row, column, value)
+    recursive subroutine complex_row_insert(row, column, value)
         type(complex_sparse_row), intent(inout) :: row !! sorted sparse row receiving a new entry
         integer, intent(in) :: column !! one-based column index to insert
         complex(dp), intent(in) :: value !! complex value of the new entry
@@ -530,7 +532,7 @@ contains
         call move_alloc(new_value, row%value)
     end subroutine complex_row_insert
 
-    subroutine swap_real_rows(a, b)
+    recursive subroutine swap_real_rows(a, b)
         type(real_sparse_row), intent(inout) :: a !! first sparse row exchanged with b
         type(real_sparse_row), intent(inout) :: b !! second sparse row exchanged with a
 
@@ -545,7 +547,7 @@ contains
         call move_alloc(value_tmp, b%value)
     end subroutine swap_real_rows
 
-    subroutine swap_complex_rows(a, b)
+    recursive subroutine swap_complex_rows(a, b)
         type(complex_sparse_row), intent(inout) :: a !! first sparse complex row exchanged with b
         type(complex_sparse_row), intent(inout) :: b !! second sparse complex row exchanged with a
 

@@ -46,6 +46,7 @@
 #include "scifort_generated_complex_gamma_values.h"
 #include "scifort_generated_complex_hankel_values.h"
 #include "scifort_generated_complex_hypergeometric_values.h"
+#include "scifort_generated_complex_ode.h"
 #include "scifort_generated_complex_polynomial_values.h"
 #include "scifort_generated_complex_reductions.h"
 #include "scifort_generated_complex_sine_values.h"

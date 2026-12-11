@@ -95,7 +95,7 @@ module scifort_integrate_bdf_complex
 
 contains
 
-    subroutine bdf_complex_initialize(state, fun, t, y, f, direction, h_abs, rtol, atol, &
+    recursive subroutine bdf_complex_initialize(state, fun, t, y, f, direction, h_abs, rtol, atol, &
             njev, jac, atol_vector, jac_matrix, jac_sparsity, fun_vectorized, &
             jac_sparse_matrix, jac_sparse, rtol_vector)
         type(bdf_complex_state), intent(out) :: state !! initialized BDF recurrence and Jacobian state
@@ -172,7 +172,7 @@ contains
         end if
     end subroutine bdf_complex_initialize
 
-    subroutine bdf_complex_advance(state, fun, t, t_bound, direction, rtol, atol, max_step, &
+    recursive subroutine bdf_complex_advance(state, fun, t, t_bound, direction, rtol, atol, max_step, &
             y_new, t_new, dense_d, dense_h, dense_order, dense_anchor, nfev, njev, &
             nlu, attempt_limit, attempts, rejected, status, jac, atol_vector, jac_sparsity, &
             fun_vectorized, jac_sparse, rtol_vector)
@@ -434,7 +434,7 @@ contains
         dense_d(:, 1:dense_order + 1) = state%d(:, 1:dense_order + 1)
     end subroutine bdf_complex_advance
 
-    subroutine solve_bdf_complex_system(fun, t_new, y_predict, c, psi, lu, piv, scale, tol, &
+    recursive subroutine solve_bdf_complex_system(fun, t_new, y_predict, c, psi, lu, piv, scale, tol, &
             y, d, converged, n_iter, nfev, status, sparse_lu)
         procedure(bdf_complex_rhs) :: fun !! right-hand side callback
         real(dp), intent(in) :: t_new !! trial-step endpoint
@@ -522,7 +522,7 @@ contains
         end do
     end subroutine solve_bdf_complex_system
 
-    subroutine bdf_complex_dense_state(t_anchor, h, order, d, tq, yq)
+    recursive subroutine bdf_complex_dense_state(t_anchor, h, order, d, tq, yq)
         real(dp), intent(in) :: t_anchor !! full accepted BDF endpoint anchoring the polynomial
         real(dp), intent(in) :: h !! signed BDF difference spacing used by the dense polynomial
         integer, intent(in) :: order !! BDF dense polynomial order, 1 through 5
@@ -544,7 +544,7 @@ contains
         end do
     end subroutine bdf_complex_dense_state
 
-    subroutine numerical_jacobian(fun, t, y, f, atol, factor, jac, jac_sparsity, &
+    recursive subroutine numerical_jacobian(fun, t, y, f, atol, factor, jac, jac_sparsity, &
             fun_vectorized)
         procedure(bdf_complex_rhs) :: fun !! scalar complex RHS used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -688,7 +688,7 @@ contains
         end do
     end subroutine numerical_jacobian
 
-    subroutine numerical_jacobian_at_point(fun, t, y, atol, factor, jac, jac_sparsity, &
+    recursive subroutine numerical_jacobian_at_point(fun, t, y, atol, factor, jac, jac_sparsity, &
             fun_vectorized)
         procedure(bdf_complex_rhs) :: fun !! scalar complex RHS used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -716,7 +716,7 @@ contains
     end subroutine numerical_jacobian_at_point
 
 
-    subroutine numerical_sparse_jacobian(fun, t, y, f, atol, factor, jac, sparsity, &
+    recursive subroutine numerical_sparse_jacobian(fun, t, y, f, atol, factor, jac, sparsity, &
             fun_vectorized)
         procedure(bdf_complex_rhs) :: fun !! scalar complex RHS used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -833,7 +833,7 @@ contains
         end do
     end subroutine numerical_sparse_jacobian
 
-    subroutine numerical_sparse_jacobian_at_point(fun, t, y, atol, factor, jac, sparsity, &
+    recursive subroutine numerical_sparse_jacobian_at_point(fun, t, y, atol, factor, jac, sparsity, &
             fun_vectorized)
         procedure(bdf_complex_rhs) :: fun !! scalar complex RHS used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -861,7 +861,7 @@ contains
             fun_vectorized)
     end subroutine numerical_sparse_jacobian_at_point
 
-    logical function sparse_jacobian_is_valid(jac, n) result(valid)
+    recursive logical function sparse_jacobian_is_valid(jac, n) result(valid)
         type(ivp_complex_sparse_matrix), intent(in) :: jac !! sparse Jacobian returned by callback
         integer, intent(in) :: n !! required square matrix order
 
@@ -871,7 +871,7 @@ contains
     end function sparse_jacobian_is_valid
 
 
-    subroutine factor_newton_matrix(jac, c, lu, piv, info)
+    recursive subroutine factor_newton_matrix(jac, c, lu, piv, info)
         complex(dp), intent(in) :: jac(:, :) !! complex Jacobian matrix
         real(dp), intent(in) :: c !! BDF nonlinear-system scale h/alpha(order)
         complex(dp), intent(out) :: lu(:, :) !! complex LU factors of I-cJ
@@ -887,7 +887,7 @@ contains
         call lu_factor(lu, piv, info)
     end subroutine factor_newton_matrix
 
-    subroutine lu_factor(a, piv, info)
+    recursive subroutine lu_factor(a, piv, info)
         complex(dp), intent(inout) :: a(:, :) !! complex square matrix, overwritten by compact LU factors
         integer, intent(out) :: piv(:) !! row pivot selected at each elimination column
         integer, intent(out) :: info !! zero on success; nonzero for numerical singularity
@@ -924,7 +924,7 @@ contains
         end do
     end subroutine lu_factor
 
-    subroutine lu_solve(lu, piv, b, x, info)
+    recursive subroutine lu_solve(lu, piv, b, x, info)
         complex(dp), intent(in) :: lu(:, :) !! compact complex LU factors
         integer, intent(in) :: piv(:) !! row pivots from lu_factor
         complex(dp), intent(in) :: b(:) !! complex right-hand side
@@ -959,7 +959,7 @@ contains
         end do
     end subroutine lu_solve
 
-    subroutine change_d(d, order, factor)
+    recursive subroutine change_d(d, order, factor)
         complex(dp), intent(inout) :: d(:, :) !! complex backward-difference table to transform
         integer, intent(in) :: order !! current BDF order
         real(dp), intent(in) :: factor !! new step size divided by old step size
@@ -988,19 +988,19 @@ contains
             cmplx(ru(0:order, 0:order), 0.0_dp, kind=dp))
     end subroutine change_d
 
-    pure real(dp) function rms_norm(x) result(value)
+    pure recursive real(dp) function rms_norm(x) result(value)
         complex(dp), intent(in) :: x(:) !! scaled complex vector whose RMS norm is requested
 
         value = sqrt(sum(abs(x)**2) / real(size(x), dp))
     end function rms_norm
 
-    elemental logical function complex_is_finite(z) result(is_finite)
+    elemental recursive logical function complex_is_finite(z) result(is_finite)
         complex(dp), intent(in) :: z !! complex value to test for finite components
 
         is_finite = ieee_is_finite(real(z, dp)) .and. ieee_is_finite(aimag(z))
     end function complex_is_finite
 
-    pure real(dp) function error_factor(error_norm, exponent_denominator) result(value)
+    pure recursive real(dp) function error_factor(error_norm, exponent_denominator) result(value)
         real(dp), intent(in) :: error_norm !! normalized local-error estimate
         integer, intent(in) :: exponent_denominator !! positive denominator for adaptation exponent
 

@@ -22498,6 +22498,31 @@
           "p": 0
         }
       }
+    },
+    "complex_ode": {
+      "manifests": [
+        "bindings/cabi_config/complex_ode.json"
+      ],
+      "prefix": "complex_ode_",
+      "defaults": {},
+      "output_dimensions": {
+        "complex_ode_arrays": {
+          "n": 0,
+          "m": 0,
+          "e": 0,
+          "k": 0
+        },
+        "complex_ode_message": {
+          "l": 0
+        },
+        "complex_ode_dense": {
+          "n": 0
+        },
+        "complex_ode_event": {
+          "n": 0,
+          "p": 0
+        }
+      }
     }
   },
   "reduction_facades": {

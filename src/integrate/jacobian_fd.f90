@@ -11,9 +11,11 @@ module scifort_integrate_jacobian_fd
 
 contains
 
-    pure subroutine group_fd_columns(sparsity, groups, n_groups)
-        logical, intent(in) :: sparsity(:, :) !! nonzero Jacobian pattern, shape (n,n)
-        integer, intent(out) :: groups(:) !! greedy perturbation group for each column; 0 if empty
+    pure recursive subroutine group_fd_columns(sparsity, groups, n_groups)
+        !! nr=size(sparsity,1)>=0; nc=size(sparsity,2)>=0; ng=size(groups)>=nc.
+        !! Empty extents are permitted; unused group capacity is set to zero.
+        logical, intent(in) :: sparsity(:, :) !! shape (nr,nc); nonzero Jacobian pattern
+        integer, intent(out) :: groups(:) !! shape (ng); perturbation groups per column; 0 if empty
         integer, intent(out) :: n_groups !! number of nonempty perturbation groups
 
         logical :: group_rows(size(sparsity, 1), size(sparsity, 2))

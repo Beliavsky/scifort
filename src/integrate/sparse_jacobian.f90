@@ -48,7 +48,7 @@ module scifort_integrate_sparse_jacobian
 
 contains
 
-    function make_real_sparse_matrix(nrows, ncols, indptr, indices, data) result(matrix)
+    recursive function make_real_sparse_matrix(nrows, ncols, indptr, indices, data) result(matrix)
         integer, intent(in) :: nrows !! number of matrix rows, nonnegative
         integer, intent(in) :: ncols !! number of matrix columns, nonnegative
         integer, intent(in) :: indptr(:) !! one-based CSC column pointers, length ncols+1
@@ -66,7 +66,7 @@ contains
         matrix%data = data
     end function make_real_sparse_matrix
 
-    function make_complex_sparse_matrix(nrows, ncols, indptr, indices, data) result(matrix)
+    recursive function make_complex_sparse_matrix(nrows, ncols, indptr, indices, data) result(matrix)
         integer, intent(in) :: nrows !! number of matrix rows, nonnegative
         integer, intent(in) :: ncols !! number of matrix columns, nonnegative
         integer, intent(in) :: indptr(:) !! one-based CSC column pointers, length ncols+1
@@ -85,7 +85,7 @@ contains
     end function make_complex_sparse_matrix
 
 
-    subroutine initialize_real_sparse_pattern(sparsity, matrix)
+    recursive subroutine initialize_real_sparse_pattern(sparsity, matrix)
         logical, intent(in) :: sparsity(:, :) !! structural nonzero pattern, shape (nrows,ncols)
         type(ivp_sparse_matrix), intent(out) :: matrix !! zero-valued one-based CSC matrix
 
@@ -106,7 +106,7 @@ contains
         matrix%data = 0.0_dp
     end subroutine initialize_real_sparse_pattern
 
-    subroutine initialize_complex_sparse_pattern(sparsity, matrix)
+    recursive subroutine initialize_complex_sparse_pattern(sparsity, matrix)
         logical, intent(in) :: sparsity(:, :) !! structural nonzero pattern, shape (nrows,ncols)
         type(ivp_complex_sparse_matrix), intent(out) :: matrix !! zero-valued one-based CSC matrix
 
@@ -127,9 +127,11 @@ contains
         matrix%data = cmplx(0.0_dp, 0.0_dp, kind=dp)
     end subroutine initialize_complex_sparse_pattern
 
-    pure subroutine append_pattern_column(column, indices, k)
-        logical, intent(in) :: column(:) !! structural nonzeros for one matrix column
-        integer, intent(inout) :: indices(:) !! CSC row-index storage being filled
+    pure recursive subroutine append_pattern_column(column, indices, k)
+        !! nr=size(column)>=0; capacity=size(indices)>=0; k>=1 on entry.
+        !! capacity>=k+count(column)-1; k advances by count(column).
+        logical, intent(in) :: column(:) !! shape (nr); structural nonzeros for one matrix column
+        integer, intent(inout) :: indices(:) !! shape (capacity); CSC row-index storage being filled
         integer, intent(inout) :: k !! next one-based position in indices
 
         integer :: i
@@ -141,7 +143,7 @@ contains
         end do
     end subroutine append_pattern_column
 
-    logical function real_sparse_is_valid(self) result(valid)
+    recursive logical function real_sparse_is_valid(self) result(valid)
         class(ivp_sparse_matrix), intent(in) :: self !! CSC matrix to validate
 
         valid = sparse_structure_is_valid(self%nrows, self%ncols, self%indptr, self%indices)
@@ -153,7 +155,7 @@ contains
         valid = all(ieee_is_finite(self%data))
     end function real_sparse_is_valid
 
-    logical function complex_sparse_is_valid(self) result(valid)
+    recursive logical function complex_sparse_is_valid(self) result(valid)
         class(ivp_complex_sparse_matrix), intent(in) :: self !! complex CSC matrix to validate
 
         valid = sparse_structure_is_valid(self%nrows, self%ncols, self%indptr, self%indices)
@@ -166,7 +168,7 @@ contains
             all(ieee_is_finite(aimag(self%data)))
     end function complex_sparse_is_valid
 
-    integer function real_sparse_nnz(self) result(value)
+    recursive integer function real_sparse_nnz(self) result(value)
         class(ivp_sparse_matrix), intent(in) :: self !! CSC matrix whose stored count is requested
 
         if (allocated(self%data)) then
@@ -176,7 +178,7 @@ contains
         end if
     end function real_sparse_nnz
 
-    integer function complex_sparse_nnz(self) result(value)
+    recursive integer function complex_sparse_nnz(self) result(value)
         class(ivp_complex_sparse_matrix), intent(in) :: &
             self !! complex CSC matrix whose stored count is requested
 
@@ -187,7 +189,7 @@ contains
         end if
     end function complex_sparse_nnz
 
-    logical function sparse_structure_is_valid(nrows, ncols, indptr, indices) result(valid)
+    recursive logical function sparse_structure_is_valid(nrows, ncols, indptr, indices) result(valid)
         integer, intent(in) :: nrows !! declared row count, nonnegative
         integer, intent(in) :: ncols !! declared column count, nonnegative
         integer, allocatable, intent(in) :: indptr(:) !! one-based CSC column pointers

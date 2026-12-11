@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4045 |
+| exports | 4052 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2747 |
+| array_adapters | 2754 |
 | elementwise | 1192 |
-| python | 3952 |
+| python | 3959 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -776,6 +776,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_hypergeometric_values_bridge | values_hyp1f1_array |  |  | scifort_complex_hyp1f1_array_f64 |  | complex_hypergeometric_values.hyp1f1_array |
 | scifort_complex_hypergeometric_values_bridge | values_hyp2f1 |  |  | scifort_complex_hyp2f1_f64 |  | complex_hypergeometric_values.hyp2f1 |
 | scifort_complex_hypergeometric_values_bridge | values_hyp2f1_array |  |  | scifort_complex_hyp2f1_array_f64 |  | complex_hypergeometric_values.hyp2f1_array |
+| scifort_complex_ode_bridge | complex_ode_arrays |  |  | scifort_complex_ode_arrays_f64 |  | complex_ode.arrays |
+| scifort_complex_ode_bridge | complex_ode_dense |  |  | scifort_complex_ode_dense_f64 |  | complex_ode.dense |
+| scifort_complex_ode_bridge | complex_ode_destroy |  |  | scifort_complex_ode_destroy_f64 |  | complex_ode.destroy |
+| scifort_complex_ode_bridge | complex_ode_event |  |  | scifort_complex_ode_event_f64 |  | complex_ode.event |
+| scifort_complex_ode_bridge | complex_ode_info |  |  | scifort_complex_ode_info_f64 |  | complex_ode.info |
+| scifort_complex_ode_bridge | complex_ode_message |  |  | scifort_complex_ode_message_f64 |  | complex_ode.message |
+| scifort_complex_ode_bridge | complex_ode_solve |  |  | scifort_complex_ode_solve_f64 |  | complex_ode.solve |
 | scifort_complex_polynomial_values_bridge | values_assoc_laguerre_array |  |  | scifort_complex_assoc_laguerre_array_f64 |  | complex_polynomial_values.assoc_laguerre_array |
 | scifort_complex_polynomial_values_bridge | values_eval_chebyc_array |  |  | scifort_complex_eval_chebyc_array_f64 |  | complex_polynomial_values.eval_chebyc_array |
 | scifort_complex_polynomial_values_bridge | values_eval_chebys_array |  |  | scifort_complex_eval_chebys_array_f64 |  | complex_polynomial_values.eval_chebys_array |

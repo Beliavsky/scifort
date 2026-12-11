@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2747,
+    "array_adapters": 2754,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4045,
-    "python": 3952,
+    "exports": 4052,
+    "python": 3959,
     "scalar": 1192
   },
   "procedures": [
@@ -5150,6 +5150,48 @@
       "module": "scifort_complex_hypergeometric_values_bridge",
       "procedure": "values_hyp2f1_array",
       "python": "complex_hypergeometric_values.hyp2f1_array"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_arrays_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_arrays",
+      "python": "complex_ode.arrays"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_dense_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_dense",
+      "python": "complex_ode.dense"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_destroy_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_destroy",
+      "python": "complex_ode.destroy"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_event_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_event",
+      "python": "complex_ode.event"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_info_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_info",
+      "python": "complex_ode.info"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_message_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_message",
+      "python": "complex_ode.message"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_solve_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_solve",
+      "python": "complex_ode.solve"
     },
     {
       "array_adapter": "scifort_complex_assoc_laguerre_array_f64",

@@ -1,3 +1,16 @@
+## 2026-12-10 - Complex ODE solver interfaces
+
+- Generate seven C/Python entry points for owned complex RK23/RK45/DOP853/BDF
+  solutions, exact result queries, dense evaluation, grouped events and release.
+- Select complex integration from the Python initial-state dtype; support dense
+  and constant CSC Jacobians, vectorized RHS, occurrence limits and native errors.
+- Document constrained complex IVP arrays and permit checked reentry in the
+  complex orchestration/backend chain, preserving numerical code and notices.
+- Fix checked concurrent CSC/pattern calls through shared sparse factorization,
+  structure, grouping and complex finite-value predicate declarations.
+- Add exact native/C agreement for all methods, strict C/C++ clients, original
+  native assertions, callback-failure ownership and checked/optimized regressions.
+
 ## 2026-12-10 - Portable complex callback transport
 
 - Extend scalar/array callbacks to real/complex inputs and outputs, supporting

@@ -250,5 +250,6 @@
   "adaptive_quadrature.json",
   "multidimensional_integration.json",
   "nested_integration.json",
-  "ode.json"
+  "ode.json",
+  "complex_ode.json"
 ]

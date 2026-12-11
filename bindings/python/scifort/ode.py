@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Python solver conventions above generated real ODE transports."""
+"""Python solver conventions above generated real and complex ODE transports."""
 import operator
 import warnings
 import numpy as np
@@ -21,6 +21,15 @@ def _tolerance(value, name):
     if value.ndim > 1:
         raise ValueError(f'{name} must be scalar or a vector')
     return value.reshape(-1)
+
+
+def _complex(value, name, rank):
+    result=np.asarray(value)
+    if result.dtype.kind not in 'biufc':
+        raise TypeError(f'{name} must contain numeric values')
+    if result.ndim!=rank:
+        raise ValueError(f'{name} must have rank {rank}')
+    return result
 
 
 class DenseSolution:
@@ -49,18 +58,21 @@ class ODEResult:
     valid after closing. Dense and grouped-event calls require a live owner.
     Native numerical failures return this object with success=False.
     """
-    def __init__(self, raw, handle):
+    def __init__(self, raw, handle, *, complex_state=False):
         self._raw, self._handle = raw, handle
         try:
             with handle._lock:
                 info = self._checked(raw.info(handle)).outputs
+                if complex_state:
+                    info=dict(info,family=3,d=0,imxer=-1,lenrw=0,leniw=0)
                 self._info = info
                 arrays = self._checked(raw.arrays(handle,n=info['n'],m=info['m'],
                     e=info['e'],k=info['k'])).outputs
                 codes = self._checked(raw.message(handle,l=info['message_size'])).outputs['codes']
-                tables = self._checked(raw.diagnostics(handle,d=info['d'])).outputs
+                tables = (dict(real_info=np.empty((4,0)),integer_info=np.empty((5,0),dtype=np.intc))
+                          if complex_state else self._checked(raw.diagnostics(handle,d=info['d'])).outputs)
             self.t = arrays['times']
-            self.y = arrays['states'] if info['family']==1 else arrays['states'].T.copy()
+            self.y = arrays['states'] if info['family'] in (1,3) else arrays['states'].T.copy()
             self.status, self.success = info['native_status'], bool(info['success'])
             self.message = ''.join(chr(int(code)) for code in codes)
             for name in ('nfev','njev','nlu','nsteps','naccepted','nrejected','imxer','lenrw','leniw'):
@@ -131,16 +143,17 @@ class ODEResult:
 class ODESolvers:
     _methods = {'RK23':0,'RK45':1,'DOP853':2,'Radau':3,'BDF':4,'LSODA':5}
 
-    def __init__(self, raw):
+    def __init__(self, raw, complex_raw=None):
         self.raw = raw
+        self.complex_raw = complex_raw
 
-    def _result(self, value):
+    def _result(self, value, complex_state=False):
         handle = value.outputs.get('handle')
         if value.status or handle is None:
             if handle is not None:
                 handle.close()
             raise ValueError(f'ODE construction failed: transport status {value.status}')
-        return ODEResult(self.raw,handle)
+        return ODEResult(self.complex_raw if complex_state else self.raw,handle,complex_state=complex_state)
 
     @staticmethod
     def _events(events, arguments):
@@ -173,18 +186,30 @@ class ODESolvers:
                   jac_sparsity=None, lband=None, uband=None, min_step=0., tcrit=None,
                   max_order_adams=None, max_order_bdf=None, print_switches=None,
                   max_hnil=None, output_limit=None, collect_output=False):
-        """Native real solve_ivp; numerical failures retain native result statuses.
+        """Native solve_ivp; numerical failures retain native result statuses.
 
         max_steps and LSODA diagnostic/order/message controls are SciFort
         extensions. State-dependent sparse Jacobian callbacks are not yet
         exposed; constant CSC Jacobians and structural patterns are supported.
+        Complex initial states select RK23, RK45, DOP853 or BDF complex solvers.
         """
         if not callable(fun):
             raise TypeError('fun must be callable')
+        initial_input=np.asarray(y0)
+        if initial_input.dtype.kind=='c':
+            if self.complex_raw is None:
+                raise TypeError('complex ODE transport is unavailable in this interface instance')
+            if (lband is not None or uband is not None or min_step!=0 or tcrit is not None
+                    or any(value is not None for value in
+                           (max_order_adams,max_order_bdf,print_switches,max_hnil,output_limit))
+                    or collect_output):
+                raise ValueError('LSODA controls are unavailable for complex ODEs')
+            return self._solve_complex(fun,t_span,initial_input,method,t_eval,dense_output,events,vectorized,args,
+                rtol,atol,first_step,max_step,max_steps,jac,jac_sparsity)
         if method not in self._methods:
             raise ValueError('unknown real ODE method')
         arguments = () if args is None else tuple(args)
-        initial = _real(y0,'y0',1)
+        initial = _real(initial_input,'y0',1)
         span = _real(t_span,'t_span',1)
         if span.size != 2:
             raise ValueError('t_span must have two entries')
@@ -241,6 +266,60 @@ class ODESolvers:
             print_switches=int(bool(print_switches)),max_hnil=0 if max_hnil is None else max_hnil,
             has_output_limit=int(output_limit is not None),output_limit=1 if output_limit is None else output_limit,
             collect_output=int(bool(collect_output))))
+
+    def _solve_complex(self,fun,t_span,y0,method,t_eval,dense_output,events,vectorized,args,
+                       rtol,atol,first_step,max_step,max_steps,jac,jac_sparsity):
+        methods={'RK23':0,'RK45':1,'DOP853':2,'BDF':3}
+        if method not in methods:
+            raise ValueError('complex states require RK23, RK45, DOP853 or BDF')
+        arguments=() if args is None else tuple(args)
+        initial=_complex(y0,'y0',1)
+        span=_real(t_span,'t_span',1)
+        if span.size!=2:
+            raise ValueError('t_span must have two entries')
+        def columns(t,y):
+            return fun(t,y,*arguments)
+        def rhs(t,y):
+            if vectorized:
+                value=_complex(columns(t,y[:,None]),'vectorized RHS',2)
+                if value.shape!=(y.size,1):
+                    raise ValueError('vectorized RHS must preserve state column shape')
+                return value[:,0]
+            return fun(t,y,*arguments)
+        mode,terminal,directions,limits,event_callback=self._events(events,arguments)
+        jac_mode,matrix=0,np.empty((0,0),dtype=complex)
+        indptr,indices,data=np.empty(0,dtype=np.intc),np.empty(0,dtype=np.intc),np.empty(0,dtype=complex)
+        def jac_callback(t,y):
+            return jac(t,y,*arguments)
+        if jac is not None:
+            if callable(jac):
+                jac_mode=1
+            elif hasattr(jac,'tocsc'):
+                source=jac.tocsc(copy=True)
+                if source.shape!=(initial.size,initial.size):
+                    raise ValueError('constant CSC Jacobian must have shape (n,n)')
+                jac_mode=3
+                indptr=np.asarray(source.indptr,dtype=np.int64)+1
+                indices=np.asarray(source.indices,dtype=np.int64)+1
+                data=source.data
+            else:
+                jac_mode,matrix=2,_complex(jac,'jac',2)
+        pattern=np.empty((0,0),dtype=np.intc)
+        if jac_sparsity is not None:
+            source=jac_sparsity.toarray() if hasattr(jac_sparsity,'toarray') else jac_sparsity
+            pattern=np.asarray(_real(source,'jac_sparsity',2)!=0,dtype=np.intc)
+        value=self.complex_raw.solve(fun=rhs,jac=jac_callback,vectorized_fun=columns,
+            events_fun=event_callback,t_span=span,y0=initial,
+            t_eval=() if t_eval is None else _real(t_eval,'t_eval',1),
+            rtol=_tolerance(rtol,'rtol'),atol=_tolerance(atol,'atol'),
+            event_terminal=np.asarray(terminal,dtype=np.int64),event_direction=directions,
+            event_limit=np.asarray(limits,dtype=np.int64),jac_matrix=matrix,jac_pattern=pattern,
+            indptr=indptr,indices=indices,data=data,method=methods[method],
+            has_t_eval=int(t_eval is not None),dense_output=int(bool(dense_output)),
+            vectorized=int(bool(vectorized)),event_mode=mode,jac_mode=jac_mode,
+            has_pattern=int(jac_sparsity is not None),has_first_step=int(first_step is not None),
+            first_step=0. if first_step is None else first_step,max_step=max_step,max_steps=max_steps)
+        return self._result(value,complex_state=True)
 
     def odeint_result(self, func, y0, t, args=(), Dfun=None, col_deriv=False,
                       full_output=False, ml=None, mu=None, rtol=None, atol=None,
