@@ -117,6 +117,8 @@
 #include "scifort_generated_halflogistic.h"
 #include "scifort_generated_halfnorm.h"
 #include "scifort_generated_hankel_values.h"
+#include "scifort_generated_hermitian_complex.h"
+#include "scifort_generated_hermitian_real.h"
 #include "scifort_generated_hypergeom.h"
 #include "scifort_generated_hypothesis.h"
 #include "scifort_generated_hypothesis_cdf.h"

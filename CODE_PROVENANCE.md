@@ -1,3 +1,25 @@
+## Fixed native buffers and Hermitian eigenvalue interfaces
+
+The generator's literal-input-shape, broadened optional numeric-array and promoted
+optional-output policies, independent fixtures, consuming configuration, Python
+layout facade and interface tests are original MIT code. No external
+implementation, coefficient, dependency or license text is imported. The core
+validates native type/shape/intent and transports data; project-specific matrix
+requirements, selector conventions and numerical defaults stay in consuming
+configuration and the Python facade.
+
+Four generated adapters call existing symmetric/Hermitian `eigh` and `eigvalsh`
+generics directly. Native generalized reduction, Cholesky, Hessenberg and
+tridiagonal QL provenance and notices remain authoritative. Native changes
+document shapes, selectors, equations and capacities; AST review preserves
+numerical statements, imports, argument lists and expanded declarations.
+
+SciPy public results, eigenvector residuals and the correct generalized mass
+normalizations provide independent references. Native/C checks compare values,
+selected counts and vectors exactly, including native capacity-error metadata
+with the documented C vector-publication difference. See
+`docs/hermitian_c_api.md` for compatibility, buffers and validation scope.
+
 ## Rectangular LU and ordinary/generalized eigenvalue interfaces
 
 The generator's explicit recursive-adapter opt-in and independent deterministic

@@ -1,0 +1,213 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_dense_eigen.f90",
+  "module": "scifort_linalg_dense_eigen",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_hermitian_complex",
+  "header_guard": "SCIFORT_GENERATED_HERMITIAN_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "eigh": "eigh_complex",
+    "eigvalsh": "eigvalsh_complex"
+  },
+  "argument_docs": {
+    "n": "candidate matrix order",
+    "k": "eigenvalue output capacity",
+    "j": "eigenvector column capacity",
+    "p": "fixed index-selector extent",
+    "q": "fixed value-selector extent",
+    "has_b": "0 absent; 1 present",
+    "has_subset_index": "0 absent; 1 present",
+    "has_subset_value": "0 absent; 1 present",
+    "has_max_iterations": "0 absent; 1 present",
+    "has_problem_type": "0 absent; 1 present",
+    "want_z": "0 absent; 1 present; publish on success"
+  },
+  "subroutines": {
+    "eigh": {
+      "symbol": "scifort_complex_eigh_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "j",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 2
+        },
+        {
+          "name": "q",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "w": [
+          "k"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "subset_by_value": [
+          "q"
+        ],
+        "z": [
+          "n",
+          "j"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute selected symmetric/Hermitian eigenpairs with optional positive-definite mass matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square Hermitian matrix; unused triangle ignored",
+        "w": "ascending eigenvalues, capacity in value mode",
+        "status": "success, invalid shape, or numerical failure",
+        "z": "eigenvectors by column on native success",
+        "lower": "use lower input triangle; default true",
+        "subset_by_index": "inclusive 1-based [first,last]",
+        "max_iterations": "QL iteration limit, >=1 (default 120)",
+        "b": "positive-definite mass matrix, default I",
+        "problem_type": "generalized type 1, 2, or 3; default 1",
+        "subset_by_value": "(low, high] eigenvalue interval",
+        "num_selected": "number selected, also reported on native insufficient-capacity errors"
+      },
+      "optional_arrays": {
+        "subset_by_index": "has_subset_index",
+        "b": "has_b",
+        "subset_by_value": "has_subset_value"
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "problem_type": "has_problem_type"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_outputs": {
+        "z": "want_z"
+      },
+      "output_error_status": 6
+    },
+    "eigvalsh": {
+      "symbol": "scifort_complex_eigvalsh_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 2
+        },
+        {
+          "name": "q",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "w": [
+          "k"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "subset_by_value": [
+          "q"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute selected symmetric/Hermitian eigenvalues with optional positive-definite mass matrix.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "Hermitian matrix",
+        "w": "eigenvalues of selected spectrum",
+        "status": "linalg_status_* outcome",
+        "lower": "use lower triangle; default true",
+        "subset_by_index": "inclusive 1-based [first,last]",
+        "max_iterations": "QL iteration limit, >=1 (default 120)",
+        "b": "positive-definite mass matrix, default I",
+        "problem_type": "generalized type 1, 2, or 3; default 1",
+        "subset_by_value": "(low, high] eigenvalue interval",
+        "num_selected": "number selected, also reported on native insufficient-capacity errors"
+      },
+      "optional_arrays": {
+        "subset_by_index": "has_subset_index",
+        "b": "has_b",
+        "subset_by_value": "has_subset_value"
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "problem_type": "has_problem_type"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/hermitian_complex_generated.f90",
+    "header": "include/scifort_generated_hermitian_complex.h",
+    "coverage": "bindings/cabi_config/hermitian_complex_coverage.json",
+    "shape_documentation": "docs/hermitian_complex_shapes.md"
+  }
+}

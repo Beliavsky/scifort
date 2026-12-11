@@ -53,6 +53,8 @@
     "generalized_eig_rc",
     "generalized_eig_rr",
     "hankel_values",
+    "hermitian_complex",
+    "hermitian_real",
     "hypothesis_cdf_callbacks",
     "hypothesis_slices",
     "integer_sequences",
@@ -1516,6 +1518,14 @@
     "src/c_api/generated/hankel_values_generated.f90": [
       "src/c_api/hankel_values_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/generated/hermitian_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_dense_eigen.f90"
+    ],
+    "src/c_api/generated/hermitian_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_dense_eigen.f90"
     ],
     "src/c_api/generated/hypergeom_generated.f90": [
       "src/c_api/hypergeom_probability_bridge.f90",
@@ -3387,9 +3397,31 @@
     "src/linalg.f90": [
       "src/kinds.f90"
     ],
+    "src/linalg_banded.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_banded_eigen.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_banded.f90",
+      "src/linalg_banded_tridiagonal.f90",
+      "src/linalg_hessenberg.f90"
+    ],
+    "src/linalg_banded_tridiagonal.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_dense.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
+    ],
+    "src/linalg_dense_eigen.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_banded_eigen.f90",
+      "src/linalg_dense.f90",
+      "src/linalg_hessenberg.f90"
     ],
     "src/linalg_general_eigen.f90": [
       "src/kinds.f90",
@@ -3401,6 +3433,10 @@
       "src/linalg.f90",
       "src/linalg_matrix_functions.f90",
       "src/linalg_qz.f90"
+    ],
+    "src/linalg_hessenberg.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
     ],
     "src/linalg_lu.f90": [
       "src/kinds.f90",
@@ -5345,6 +5381,8 @@
     "scifort_c_api_generated_halflogistic": "src/c_api/generated/halflogistic_generated.f90",
     "scifort_c_api_generated_halfnorm": "src/c_api/generated/halfnorm_generated.f90",
     "scifort_c_api_generated_hankel_values": "src/c_api/generated/hankel_values_generated.f90",
+    "scifort_c_api_generated_hermitian_complex": "src/c_api/generated/hermitian_complex_generated.f90",
+    "scifort_c_api_generated_hermitian_real": "src/c_api/generated/hermitian_real_generated.f90",
     "scifort_c_api_generated_hypergeom": "src/c_api/generated/hypergeom_generated.f90",
     "scifort_c_api_generated_hypothesis": "src/c_api/generated/hypothesis_generated.f90",
     "scifort_c_api_generated_hypothesis_cdf": "src/c_api/generated/hypothesis_cdf_generated.f90",
@@ -5768,9 +5806,14 @@
     "scifort_levy_stable_probability_bridge": "src/c_api/levy_stable_probability_bridge.f90",
     "scifort_likelihood": "src/likelihood.f90",
     "scifort_linalg": "src/linalg.f90",
+    "scifort_linalg_banded": "src/linalg_banded.f90",
+    "scifort_linalg_banded_eigen": "src/linalg_banded_eigen.f90",
+    "scifort_linalg_banded_tridiagonal": "src/linalg_banded_tridiagonal.f90",
     "scifort_linalg_dense": "src/linalg_dense.f90",
+    "scifort_linalg_dense_eigen": "src/linalg_dense_eigen.f90",
     "scifort_linalg_general_eigen": "src/linalg_general_eigen.f90",
     "scifort_linalg_generalized_eigen": "src/linalg_generalized_eigen.f90",
+    "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
     "scifort_linalg_lu": "src/linalg_lu.f90",
     "scifort_linalg_matrix_functions": "src/linalg_matrix_functions.f90",
     "scifort_linalg_qr": "src/linalg_qr.f90",
@@ -6334,6 +6377,8 @@
     "src/c_api/generated/halflogistic_generated.f90": "395b61a9513156a552eeb462b267aa13ea3e84479be5a0e09c1f8a2e25afb256",
     "src/c_api/generated/halfnorm_generated.f90": "6f3502afc872b74e744ad2bc8d96bfaed9c41b656e85e7a02339956545d07fdf",
     "src/c_api/generated/hankel_values_generated.f90": "724bb22a14e865d3a3ef6a8e587fdeb253f300c16822b31542458d261e742d87",
+    "src/c_api/generated/hermitian_complex_generated.f90": "0c2b349d851651eeb2fb162ec1b1f3cbf1f528b979947afd273942f966cf0978",
+    "src/c_api/generated/hermitian_real_generated.f90": "a969d32e3d1891ecd49b9423a45dce9295916035cf6b64a2ce62392cb212ce0e",
     "src/c_api/generated/hypergeom_generated.f90": "b78806d449d49b0a7ea186d21bcb84a9a3ecfdd287a10598ce3cf1aca065c2af",
     "src/c_api/generated/hypothesis_cdf_generated.f90": "9aba1dfadc20235e918ddb403c1595e93a9fa9e9718e75c78059aa6461493cda",
     "src/c_api/generated/hypothesis_edf_generated.f90": "23a28af46f448b3341061b9060741f6eb3ac6913bd84c73b81b67bb16b869c29",
@@ -6701,9 +6746,14 @@
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
     "src/linalg.f90": "126e3f1db743fe9f8e4bdf9e06d2f181a40d499a76b22062792c512013bd6b49",
+    "src/linalg_banded.f90": "314949ff1c4d6bf910529255f3458153ffdbfc3ffa2922427f93003856ae97e6",
+    "src/linalg_banded_eigen.f90": "4647e106154de5a4f3304969fe5c6ddbb142d1ff8f5c5635c2daabe2a9f1a618",
+    "src/linalg_banded_tridiagonal.f90": "b64bc5c37b533c259cfbc1e9b0101ccb3d05e5033b7d714b20ca50bfa98584ee",
     "src/linalg_dense.f90": "4bef0330acc931901fd9fe67d833732aaac0e46108e6c4e5c387073581d62ed4",
+    "src/linalg_dense_eigen.f90": "145af155ec12a205486a36335216817940381c1303177dae3084aece6b14d0ea",
     "src/linalg_general_eigen.f90": "6305b2463886cbc40c1fc89ff17062bce8673c78a0c64524ea5e2b2e59d33282",
     "src/linalg_generalized_eigen.f90": "f7562265f587a84fe2138529c2c124df67125930de9484c5f69ddcb072c9c948",
+    "src/linalg_hessenberg.f90": "0b45615332cd59d19eb0b9586d1d5bb1af992f1c717e82d9e4c7b52cba151373",
     "src/linalg_lu.f90": "49c2f4e8b33f4150553c50d8517b600dc8637190915f36189c279a041e70184f",
     "src/linalg_matrix_functions.f90": "1ce32711714227a592616e34173624f7d0383595cc274f141102a6ce3afd465b",
     "src/linalg_qr.f90": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6",
@@ -7629,6 +7679,13 @@
     "src/c_api/generated/halfnorm_generated.f90",
     "src/c_api/hankel_values_bridge.f90",
     "src/c_api/generated/hankel_values_generated.f90",
+    "src/linalg_banded.f90",
+    "src/linalg_banded_tridiagonal.f90",
+    "src/linalg_hessenberg.f90",
+    "src/linalg_banded_eigen.f90",
+    "src/linalg_dense_eigen.f90",
+    "src/c_api/generated/hermitian_complex_generated.f90",
+    "src/c_api/generated/hermitian_real_generated.f90",
     "src/c_api/generated/hypergeom_generated.f90",
     "src/goodness_of_fit.f90",
     "src/c_api/hypothesis_cdf_bridge.f90",

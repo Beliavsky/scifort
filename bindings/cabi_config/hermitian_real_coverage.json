@@ -1,0 +1,268 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "w",
+        "status",
+        "want_z",
+        "z",
+        "lower",
+        "has_subset_index",
+        "subset_by_index",
+        "has_max_iterations",
+        "max_iterations",
+        "has_b",
+        "b",
+        "has_problem_type",
+        "problem_type",
+        "has_subset_value",
+        "subset_by_value",
+        "num_selected"
+      ],
+      "dimension_order": [
+        "n",
+        "k",
+        "j",
+        "p",
+        "q"
+      ],
+      "dimensions": {
+        "j": 0,
+        "k": 0,
+        "n": 0,
+        "p": 2,
+        "q": 2
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "fixed_dimensions": {
+        "p": 2,
+        "q": 2
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "eigh_real",
+      "optional_arrays": {
+        "b": "has_b",
+        "subset_by_index": "has_subset_index",
+        "subset_by_value": "has_subset_value"
+      },
+      "optional_outputs": {
+        "z": "want_z"
+      },
+      "optional_promoted_to_required": [
+        "lower",
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "problem_type": "has_problem_type"
+      },
+      "output_error_status": 6,
+      "procedure": "eigh",
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "j": {
+            "argument": "z",
+            "axis": 2
+          },
+          "k": {
+            "argument": "w",
+            "axis": null
+          },
+          "n": {
+            "argument": "a",
+            "axis": 1
+          },
+          "p": {
+            "argument": "subset_by_index",
+            "axis": null
+          },
+          "q": {
+            "argument": "subset_by_value",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "j": 0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 2
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "subset_by_value": [
+          "q"
+        ],
+        "w": [
+          "k"
+        ],
+        "z": [
+          "n",
+          "j"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_eigh_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "w",
+        "status",
+        "lower",
+        "has_subset_index",
+        "subset_by_index",
+        "has_max_iterations",
+        "max_iterations",
+        "has_b",
+        "b",
+        "has_problem_type",
+        "problem_type",
+        "has_subset_value",
+        "subset_by_value",
+        "num_selected"
+      ],
+      "dimension_order": [
+        "n",
+        "k",
+        "p",
+        "q"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0,
+        "p": 2,
+        "q": 2
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "fixed_dimensions": {
+        "p": 2,
+        "q": 2
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "eigvalsh_real",
+      "optional_arrays": {
+        "b": "has_b",
+        "subset_by_index": "has_subset_index",
+        "subset_by_value": "has_subset_value"
+      },
+      "optional_promoted_to_required": [
+        "lower",
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "problem_type": "has_problem_type"
+      },
+      "procedure": "eigvalsh",
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "w",
+            "axis": null
+          },
+          "n": {
+            "argument": "a",
+            "axis": 1
+          },
+          "p": {
+            "argument": "subset_by_index",
+            "axis": null
+          },
+          "q": {
+            "argument": "subset_by_value",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 2
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "n"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "subset_by_value": [
+          "q"
+        ],
+        "w": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_eigvalsh_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/linalg_dense_eigen.f90",
+  "source_sha256": "145af155ec12a205486a36335216817940381c1303177dae3084aece6b14d0ea"
+}

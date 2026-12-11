@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4093 |
+| exports | 4095 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2791 |
+| array_adapters | 2793 |
 | elementwise | 1192 |
-| python | 4000 |
+| python | 4002 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2844,6 +2844,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg | psd_decompose |  |  | scifort_psd_decompose_f64 |  | linalg.psd_decompose |
 | scifort_linalg | solve_lower |  |  | scifort_solve_lower_f64 |  | linalg.solve_lower |
 | scifort_linalg | symmetric_eigen_jacobi |  |  | scifort_symmetric_eigen_jacobi_f64 |  | linalg.symmetric_eigen_jacobi |
+| scifort_linalg_dense_eigen | eigh |  |  | scifort_complex_eigh_f64 |  | hermitian_complex.eigh |
+| scifort_linalg_dense_eigen | eigvalsh |  |  | scifort_complex_eigvalsh_f64 |  | hermitian_complex.eigvalsh |
 | scifort_linalg_general_eigen | eig |  |  | scifort_complex_eig_f64 |  | eig_complex.eig |
 | scifort_linalg_general_eigen | eigvals |  |  | scifort_complex_eigvals_f64 |  | eig_complex.eigvals |
 | scifort_linalg_generalized_eigen | eig |  |  | scifort_generalized_eig_cc_f64 |  | generalized_eig_cc.eig |

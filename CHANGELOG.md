@@ -1,3 +1,17 @@
+## 2026-12-11 - Generated Hermitian eigenvalue interfaces
+
+- Extend the reusable generator with reviewed literal explicit-shape input
+  buffers, optional numeric arrays through rank fifteen and always-present
+  promoted native optional outputs retaining scalar failure metadata.
+- Add four real/complex `eigh`/`eigvalsh` C adapters and Python methods covering
+  generalized definite types 1-3, index/value selections and independent result
+  capacities without duplicating numerical algorithms.
+- Preserve native selected counts on capacity errors, distinguish absent and
+  present-empty arrays, and keep literal selector extents out of redundant comments.
+- Validate checked/optimized independent generator fixtures, including flat
+  rank-fifteen complex inputs, native/C exact checks, strict C/C++ clients,
+  SciPy references, empty spectra, triangle semantics and failure canaries.
+
 ## 2026-12-11 - Hermitian eigenvalue shape documentation
 
 - Document standard/generalized definite symmetric/Hermitian eigenvalue

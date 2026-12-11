@@ -45,6 +45,8 @@ contains
         !! @dimension q = size(subset_by_value)
         !! @require q >= 2
         !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Generalized types: 1 gives A Z=lambda B Z; 2 gives A B Z=lambda Z;
+        !! type 3 gives B A Z=lambda Z. Only the selected triangle is referenced.
         !! Selector arrays have exactly two entries; index and value selections are exclusive.
         !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
         !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
@@ -57,7 +59,7 @@ contains
         real(dp), intent(out), optional :: z(:, :) !! shape (n,j); eigenvectors, capacity in value mode
         logical, intent(in), optional :: lower !! use lower input triangle; default true
         integer, intent(in), optional :: subset_by_index(2) !! inclusive 1-based [first,last]
-        integer, intent(in), optional :: max_iterations !! QL iteration limit; default 120
+        integer, intent(in), optional :: max_iterations !! QL iteration limit, >=1 (default 120)
         real(dp), intent(in), optional :: b(:, :) !! shape (n,n); positive-definite mass matrix, default I
         integer, intent(in), optional :: problem_type !! generalized type 1, 2, or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
@@ -174,6 +176,8 @@ contains
         !! @dimension q = size(subset_by_value)
         !! @require q >= 2
         !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Generalized types: 1 gives A Z=lambda B Z; 2 gives A B Z=lambda Z;
+        !! type 3 gives B A Z=lambda Z. Only the selected triangle is referenced.
         !! Selector arrays have exactly two entries; index and value selections are exclusive.
         !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
         !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
@@ -186,7 +190,7 @@ contains
         complex(dp), intent(out), optional :: z(:, :) !! shape (n,j); unitary eigenvectors, capacity in value mode
         logical, intent(in), optional :: lower !! use lower input triangle; default true
         integer, intent(in), optional :: subset_by_index(2) !! inclusive 1-based [first,last]
-        integer, intent(in), optional :: max_iterations !! QL iteration limit; default 120
+        integer, intent(in), optional :: max_iterations !! QL iteration limit, >=1 (default 120)
         complex(dp), intent(in), optional :: b(:, :) !! shape (n,n); positive-definite mass matrix, default I
         integer, intent(in), optional :: problem_type !! generalized type 1, 2, or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
@@ -323,6 +327,8 @@ contains
         !! @dimension q = size(subset_by_value)
         !! @require q >= 2
         !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Generalized types: 1 gives A Z=lambda B Z; 2 gives A B Z=lambda Z;
+        !! type 3 gives B A Z=lambda Z. Only the selected triangle is referenced.
         !! Selector arrays have exactly two entries; index and value selections are exclusive.
         !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
         !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
@@ -334,7 +340,7 @@ contains
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! use lower triangle; default true
         integer, intent(in), optional :: subset_by_index(2) !! inclusive 1-based [first,last]
-        integer, intent(in), optional :: max_iterations !! QL iteration limit; default 120
+        integer, intent(in), optional :: max_iterations !! QL iteration limit, >=1 (default 120)
         real(dp), intent(in), optional :: b(:, :) !! shape (n,n); positive-definite mass matrix, default I
         integer, intent(in), optional :: problem_type !! generalized type 1, 2, or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
@@ -356,6 +362,8 @@ contains
         !! @dimension q = size(subset_by_value)
         !! @require q >= 2
         !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Generalized types: 1 gives A Z=lambda B Z; 2 gives A B Z=lambda Z;
+        !! type 3 gives B A Z=lambda Z. Only the selected triangle is referenced.
         !! Selector arrays have exactly two entries; index and value selections are exclusive.
         !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
         !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
@@ -367,7 +375,7 @@ contains
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! use lower triangle; default true
         integer, intent(in), optional :: subset_by_index(2) !! inclusive 1-based [first,last]
-        integer, intent(in), optional :: max_iterations !! QL iteration limit; default 120
+        integer, intent(in), optional :: max_iterations !! QL iteration limit, >=1 (default 120)
         complex(dp), intent(in), optional :: b(:, :) !! shape (n,n); positive-definite mass matrix, default I
         integer, intent(in), optional :: problem_type !! generalized type 1, 2, or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
@@ -386,6 +394,8 @@ contains
         !! Compute selected symmetric/Hermitian eigenpairs or values using native solvers.
         !! n=size(a,1)>=0; k=size(w)>=0; j=size(z,2)>=0 when Z is present.
         !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Generalized types: 1 gives A Z=lambda B Z; 2 gives A B Z=lambda Z;
+        !! type 3 gives B A Z=lambda Z. Only the selected triangle is referenced.
         !! Selector arrays have exactly two entries; index and value selections are exclusive.
         !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
         !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
@@ -399,7 +409,7 @@ contains
         real(dp), intent(out), optional :: z(:, :) !! shape (n,j); generalized vectors; capacity in value mode
         logical, intent(in), optional :: lower !! triangle to read in A and B; default true
         integer, intent(in), optional :: subset(2) !! inclusive one-based interval
-        integer, intent(in), optional :: max_iterations !! tridiagonal QL iteration limit
+        integer, intent(in), optional :: max_iterations !! tridiagonal QL iteration limit, >=1 (default 120)
         integer, intent(in), optional :: problem_type !! eigenproblem type 1, 2 or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
         integer, intent(out), optional :: num_selected !! number returned, including on capacity errors
@@ -518,6 +528,8 @@ contains
         !! Compute selected symmetric/Hermitian eigenpairs or values using native solvers.
         !! n=size(a,1)>=0; k=size(w)>=0; j=size(z,2)>=0 when Z is present.
         !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Generalized types: 1 gives A Z=lambda B Z; 2 gives A B Z=lambda Z;
+        !! type 3 gives B A Z=lambda Z. Only the selected triangle is referenced.
         !! Selector arrays have exactly two entries; index and value selections are exclusive.
         !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
         !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
@@ -531,7 +543,7 @@ contains
         complex(dp), intent(out), optional :: z(:, :) !! shape (n,j); generalized vectors; capacity in value mode
         logical, intent(in), optional :: lower !! triangle to read in A and B; default true
         integer, intent(in), optional :: subset(2) !! inclusive one-based interval
-        integer, intent(in), optional :: max_iterations !! tridiagonal QL iteration limit
+        integer, intent(in), optional :: max_iterations !! tridiagonal QL iteration limit, >=1 (default 120)
         integer, intent(in), optional :: problem_type !! eigenproblem type 1, 2 or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
         integer, intent(out), optional :: num_selected !! number returned, including on capacity errors

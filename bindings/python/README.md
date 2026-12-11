@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [symmetric/Hermitian eigenvalue interface](../../docs/hermitian_c_api.md)
+adds `api.linalg.eigh` and `eigvalsh`, with generalized definite problems,
+zero-based index selection and `(low,high]` value selection. Raw generated
+groups retain independent capacities and native selected-count failure metadata.
+
 The [LU and general eigenvalue interfaces](../../docs/lu_eigen_c_api.md) expose
 rectangular real/complex LU and ordinary/generalized eigenproblems through
 `api.linalg.lu`, `eig` and `eigvals`. Generalized problems support mixed input

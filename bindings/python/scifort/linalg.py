@@ -205,3 +205,55 @@ class LinearAlgebra:
     def eigvals(self,a,b=None,homogeneous_eigvals=False,*,method='auto'):
         """Return native eigenvalues without requesting eigenvectors; order 0..40."""
         return self._eigen(a,b,False,False,homogeneous_eigvals,method,True)
+
+    def _hermitian(self,a,b,lower,values_only,subset_by_index,subset_by_value,problem_type,max_iterations):
+        a=_numeric(a,'a',2)
+        if b is not None:b=_numeric(b,'b',2)
+        if isinstance(problem_type,(bool,np.bool_)) or not isinstance(problem_type,(int,np.integer)):
+            raise TypeError('type must be 1, 2 or 3')
+        if problem_type not in (1,2,3):raise ValueError('type must be 1, 2 or 3')
+        if subset_by_index is not None and subset_by_value is not None:
+            raise ValueError('index and value selections are mutually exclusive')
+        n=a.shape[0];capacity=n;indices=None;interval=None
+        if subset_by_index is not None:
+            indices=np.asarray(subset_by_index)
+            if indices.shape!=(2,):raise ValueError('subset_by_index must contain two endpoints')
+            if indices.dtype.kind not in 'iu':raise TypeError('index endpoints must be integers')
+            first,last=map(int,indices)
+            if not 0<=first<=last<n:raise ValueError('index selection requires 0 <= first <= last < n')
+            capacity=last-first+1
+            indices=np.array([first+1,last+1],dtype=np.int64)
+        if subset_by_value is not None:
+            interval=_numeric(subset_by_value,'subset_by_value',1)
+            if interval.shape!=(2,) or np.iscomplexobj(interval):
+                raise ValueError('subset_by_value must contain two real endpoints')
+            if np.isnan(interval).any() or not interval[0]<interval[1]:
+                raise ValueError('value selection requires low < high without NaNs')
+        group=self._decompositions['hermitian_complex' if np.iscomplexobj(a) or np.iscomplexobj(b)
+                                   else 'hermitian_real']
+        options=dict(lower=lower,subset_by_index=indices,subset_by_value=interval,b=b,
+                     problem_type=int(problem_type),max_iterations=max_iterations,k=capacity)
+        if values_only:out=self._checked(group.eigvalsh(a,**options))
+        else:out=self._checked(group.eigh(a,want_z=1,j=capacity,**options))
+        count=out['num_selected']
+        # Value selection uses a safe native capacity; expose exactly the selected spectrum.
+        w=out['w'] if count==capacity else out['w'][:count].copy()
+        if values_only:return w
+        z=out['z'] if count==capacity else out['z'][:,:count].copy(order='F')
+        return w,z
+
+    def eigh(self,a,b=None,*,lower=True,eigvals_only=False,subset_by_index=None,
+             subset_by_value=None,type=1,max_iterations=None):
+        """Return selected native symmetric/Hermitian eigenpairs or values.
+
+        Index endpoints are inclusive and zero-based; value selection is (low,high].
+        Optional B must be positive definite. type selects generalized problem 1,
+        2 or 3. max_iterations is a SciFort extension preserving the native default
+        when omitted. Only the selected matrix triangle is read by native code.
+        """
+        return self._hermitian(a,b,lower,eigvals_only,subset_by_index,subset_by_value,type,max_iterations)
+
+    def eigvalsh(self,a,b=None,*,lower=True,subset_by_index=None,subset_by_value=None,
+                 type=1,max_iterations=None):
+        """Return selected native symmetric/Hermitian eigenvalues without eigenvectors."""
+        return self._hermitian(a,b,lower,True,subset_by_index,subset_by_value,type,max_iterations)

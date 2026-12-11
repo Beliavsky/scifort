@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2791,
+    "array_adapters": 2793,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4093,
-    "python": 4000,
+    "exports": 4095,
+    "python": 4002,
     "scalar": 1192
   },
   "procedures": [
@@ -19985,6 +19985,18 @@
       "module": "scifort_linalg",
       "procedure": "symmetric_eigen_jacobi",
       "python": "linalg.symmetric_eigen_jacobi"
+    },
+    {
+      "array_adapter": "scifort_complex_eigh_f64",
+      "module": "scifort_linalg_dense_eigen",
+      "procedure": "eigh",
+      "python": "hermitian_complex.eigh"
+    },
+    {
+      "array_adapter": "scifort_complex_eigvalsh_f64",
+      "module": "scifort_linalg_dense_eigen",
+      "procedure": "eigvalsh",
+      "python": "hermitian_complex.eigvalsh"
     },
     {
       "array_adapter": "scifort_complex_eig_f64",

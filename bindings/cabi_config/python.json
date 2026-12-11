@@ -22887,6 +22887,54 @@
           "method": "auto"
         }
       }
+    },
+    "hermitian_real": {
+      "manifests": [
+        "bindings/cabi_config/hermitian_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eigh": {
+          "lower": true,
+          "want_z": 1
+        },
+        "eigvalsh": {
+          "lower": true
+        }
+      },
+      "output_dimensions": {
+        "eigh": {
+          "k": 0,
+          "j": 0
+        },
+        "eigvalsh": {
+          "k": 0
+        }
+      }
+    },
+    "hermitian_complex": {
+      "manifests": [
+        "bindings/cabi_config/hermitian_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eigh": {
+          "lower": true,
+          "want_z": 1
+        },
+        "eigvalsh": {
+          "lower": true
+        }
+      },
+      "output_dimensions": {
+        "eigh": {
+          "k": 0,
+          "j": 0
+        },
+        "eigvalsh": {
+          "k": 0
+        }
+      }
     }
   },
   "reduction_facades": {

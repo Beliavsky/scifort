@@ -115,11 +115,10 @@ this new build state. A full final-state run remains required before merge or
 release. The generator's 224-test checkpoint and refreshed 1,351-artifact
 freshness check also passed before the Hermitian input-array extensions.
 
-The next part of the dense eigenvalue batch is symmetric/Hermitian `eigh` and
-`eigvalsh`, including generalized definite problems and index/value selections.
-That requires reusable optional numeric input-array and fixed-shape selector
-support in the generator. Checked concurrent general eigensolver dependencies
-also remain to be reviewed.
+Symmetric/Hermitian `eigh` and `eigvalsh`, including generalized definite
+problems and index/value selections, are now covered by the
+[Hermitian interfaces](hermitian_c_api.md). Checked concurrent general
+eigensolver dependencies remain to be reviewed.
 
 Run the interface tests in CMD:
 

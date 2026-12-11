@@ -267,5 +267,7 @@
   "generalized_eig_rr.json",
   "generalized_eig_rc.json",
   "generalized_eig_cr.json",
-  "generalized_eig_cc.json"
+  "generalized_eig_cc.json",
+  "hermitian_real.json",
+  "hermitian_complex.json"
 ]
