@@ -1,3 +1,10 @@
+## 2026-12-11 - Checked Khatri-Rao integer products
+
+- Detect nonrepresentable products in all 16 integer overloads, including mixed
+  widths and singleton-broadcast batches, returning status 4 and zero output.
+- Cover integer extrema, sign quadrants, widened results, ordinary values and
+  rollback after a later product fails, without overflowing the check itself.
+
 ## 2026-12-11 - Generated structured matrix interfaces
 
 - Generate 86 numeric methods from 75 reviewed manifests for structured matrix

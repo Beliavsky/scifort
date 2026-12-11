@@ -1,3 +1,14 @@
+## Checked Khatri-Rao integer products
+
+The private integer-product bounds checks and boundary tests are original MIT
+code. Int32 products are checked in exact int64 arithmetic. Int64 products use
+sign-separated comparisons with quotients of the representable extrema, avoiding
+overflowing multiplication and the minimum-integer/-1 division. No external
+implementation, coefficient or dependency is imported. The existing native
+columnwise product definition and references remain authoritative. Public
+signatures and ordinary arithmetic are preserved; nonrepresentable integer
+products now return existing status 4 and zero the whole output.
+
 ## Structured matrix language interfaces
 
 The seventy-five consuming manifests, generated adapters and headers, Python
