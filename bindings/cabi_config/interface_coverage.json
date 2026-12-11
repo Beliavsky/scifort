@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2802,
+    "array_adapters": 2805,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4109,
-    "python": 4016,
+    "exports": 4115,
+    "python": 4022,
     "scalar": 1192
   },
   "procedures": [
@@ -20027,6 +20027,34 @@
       "python": "banded_complex_matrix.solveh_banded"
     },
     {
+      "array_adapter": "scifort_banded_eigen_complex_eig_banded_f64",
+      "module": "scifort_linalg_banded_eigen",
+      "procedure": "eig_banded",
+      "python": "banded_eigen_complex.eig_banded"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed structured-matrix manifest.",
+      "module": "scifort_linalg_banded_eigen",
+      "procedure": "eigh_tridiagonal",
+      "python": "tridiagonal_eigen.eigh_tridiagonal",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_banded_eigen_complex_eigvals_banded_f64",
+      "module": "scifort_linalg_banded_eigen",
+      "procedure": "eigvals_banded",
+      "python": "banded_eigen_complex.eigvals_banded"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed structured-matrix manifest.",
+      "module": "scifort_linalg_banded_eigen",
+      "procedure": "eigvalsh_tridiagonal",
+      "python": "tridiagonal_eigen.eigvalsh_tridiagonal",
+      "scalar_generated": false
+    },
+    {
       "bulk_generated": false,
       "c_manifest_exclusion": "Covered by another reviewed dense-solver manifest.",
       "module": "scifort_linalg_dense",
@@ -20213,6 +20241,20 @@
       "module": "scifort_linalg_svd",
       "procedure": "svdvals",
       "python": "svd_complex.svdvals"
+    },
+    {
+      "array_adapter": "scifort_toeplitz_cc_matrix_solve_toeplitz_f64",
+      "module": "scifort_linalg_toeplitz",
+      "procedure": "solve_toeplitz",
+      "python": "toeplitz_cc_matrix.solve_toeplitz"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed structured-matrix manifest.",
+      "module": "scifort_linalg_toeplitz",
+      "procedure": "toeplitz",
+      "python": "toeplitz_cc.toeplitz",
+      "scalar_generated": false
     },
     {
       "bulk": "scifort_loggamma_cdf_vec_f64",

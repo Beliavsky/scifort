@@ -23,6 +23,9 @@ The independent `test_logical_outputs.py` fixtures cover nonstandard mappings,
 required/promoted/optional outputs, native failure metadata, empty arrays,
 invalid flags/extents, strict C11/C++11 clients, Python booleans, callback exception
 identity and concurrent calls in checked/optimized builds.
+The complete generator suite passed 235 tests on December 11, 2026, using
+GNU Fortran/GCC/G++ 17.0.0 20261129 (experimental) on Windows with Python 3.13.3
+and fparser 0.2.5. This does not establish another project's compiled integration.
 
 ## Complex scalar values and fixed character inputs
 

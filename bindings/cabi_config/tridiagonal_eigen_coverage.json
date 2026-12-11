@@ -1,0 +1,275 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "eig_banded",
+      "reason": "Covered by another reviewed structured-matrix manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "d",
+        "e",
+        "w",
+        "status",
+        "want_z",
+        "z",
+        "has_max_iterations",
+        "max_iterations",
+        "has_subset_index",
+        "subset_by_index",
+        "has_subset_value",
+        "subset_by_value",
+        "num_selected",
+        "has_tol",
+        "tol",
+        "eigenvector_method"
+      ],
+      "character_inputs": {
+        "eigenvector_method": {
+          "auto": 0,
+          "inverse": 1,
+          "ql": 2
+        }
+      },
+      "dimension_order": [
+        "n",
+        "ne",
+        "k",
+        "j",
+        "p",
+        "q"
+      ],
+      "dimensions": {
+        "j": 0,
+        "k": 0,
+        "n": 0,
+        "ne": 0,
+        "p": 2,
+        "q": 2
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "fixed_dimensions": {
+        "p": 2,
+        "q": 2
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "subset_by_index": "has_subset_index",
+        "subset_by_value": "has_subset_value"
+      },
+      "optional_outputs": {
+        "z": "want_z"
+      },
+      "optional_promoted_to_required": [
+        "num_selected",
+        "eigenvector_method"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "tol": "has_tol"
+      },
+      "output_error_status": 6,
+      "procedure": "eigh_tridiagonal",
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "j": {
+            "argument": "z",
+            "axis": 2
+          },
+          "k": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n": {
+            "argument": "d",
+            "axis": 1
+          },
+          "ne": {
+            "argument": "e",
+            "axis": 1
+          },
+          "p": {
+            "argument": "subset_by_index",
+            "axis": 1
+          },
+          "q": {
+            "argument": "subset_by_value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "j": 0,
+          "k": 0,
+          "n": 0,
+          "ne": 0,
+          "p": 2,
+          "q": 2
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "d": [
+          "n"
+        ],
+        "e": [
+          "ne"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "subset_by_value": [
+          "q"
+        ],
+        "w": [
+          "k"
+        ],
+        "z": [
+          "n",
+          "j"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_tridiagonal_eigen_eigh_tridiagonal_f64"
+      ]
+    },
+    {
+      "procedure": "eigvals_banded",
+      "reason": "Covered by another reviewed structured-matrix manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "d",
+        "e",
+        "w",
+        "status",
+        "has_max_iterations",
+        "max_iterations",
+        "has_subset_index",
+        "subset_by_index",
+        "has_subset_value",
+        "subset_by_value",
+        "num_selected",
+        "has_tol",
+        "tol"
+      ],
+      "dimension_order": [
+        "n",
+        "ne",
+        "k",
+        "p",
+        "q"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0,
+        "ne": 0,
+        "p": 2,
+        "q": 2
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "fixed_dimensions": {
+        "p": 2,
+        "q": 2
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "subset_by_index": "has_subset_index",
+        "subset_by_value": "has_subset_value"
+      },
+      "optional_promoted_to_required": [
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "tol": "has_tol"
+      },
+      "procedure": "eigvalsh_tridiagonal",
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n": {
+            "argument": "d",
+            "axis": 1
+          },
+          "ne": {
+            "argument": "e",
+            "axis": 1
+          },
+          "p": {
+            "argument": "subset_by_index",
+            "axis": 1
+          },
+          "q": {
+            "argument": "subset_by_value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0,
+          "ne": 0,
+          "p": 2,
+          "q": 2
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "d": [
+          "n"
+        ],
+        "e": [
+          "ne"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "subset_by_value": [
+          "q"
+        ],
+        "w": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_tridiagonal_eigen_eigvalsh_tridiagonal_f64"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/linalg_banded_eigen.f90",
+  "source_sha256": "6e430ad8f6228156701b0f66ab9becdb7e78d78d44fca4f7a4a25ba87784052f"
+}

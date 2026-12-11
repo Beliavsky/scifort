@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_toeplitz.f90",
+  "module": "scifort_linalg_toeplitz",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_toeplitz_rr_matrix",
+  "header_guard": "SCIFORT_GENERATED_TOEPLITZ_RR_MATRIX_H",
+  "functions": {},
+  "excluded": {
+    "toeplitz": "Covered by another reviewed structured-matrix manifest."
+  },
+  "generic_specifics": {
+    "solve_toeplitz": "solve_toeplitz_real_matrix"
+  },
+  "argument_docs": {
+    "n": "reviewed n extent or capacity",
+    "h": "reviewed h extent or capacity",
+    "has_row": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "solve_toeplitz": {
+      "symbol": "scifort_toeplitz_rr_matrix_solve_toeplitz_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "r": [
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.",
+      "shape_contract": true,
+      "argument_docs": {
+        "c": "first column, length n",
+        "b": "right-hand sides, shape (n,nrhs)",
+        "x": "solutions, shape (n,nrhs); zero on failure",
+        "status": "linalg_status_* outcome",
+        "r": "first row, length n; r(1) ignored",
+        "check_finite": "reject nonfinite inputs (default true)",
+        "used_dense": "true if pivoted LU was used"
+      },
+      "recursive_adapter": true,
+      "optional_arrays": {
+        "r": "has_row"
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "used_dense": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "required_optional_outputs": [
+        "used_dense"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/toeplitz_rr_matrix_generated.f90",
+    "header": "include/scifort_generated_toeplitz_rr_matrix.h",
+    "coverage": "bindings/cabi_config/toeplitz_rr_matrix_coverage.json",
+    "shape_documentation": "docs/toeplitz_rr_matrix_shapes.md"
+  }
+}

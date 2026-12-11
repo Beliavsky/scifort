@@ -37,6 +37,7 @@ module scifort_linalg_banded_eigen
 contains
 
     pure logical function auto_bulge_full_values(n, kd) result(use_bulge)
+        !! Choose the deterministic narrow-band crossover for a full eigenvalue-only request.
         integer, intent(in) :: n !! matrix order
         integer, intent(in) :: kd !! number of stored offdiagonals
 
@@ -47,14 +48,32 @@ contains
 
     subroutine eigh_tridiagonal(d, e, w, status, z, max_iterations, &
         subset_by_index, subset_by_value, num_selected, tol, eigenvector_method)
-        real(dp), intent(in) :: d(:) !! finite diagonal of symmetric tridiagonal matrix, order n
-        real(dp), intent(in) :: e(:) !! finite offdiagonal, length max(0,n-1)
-        real(dp), intent(out) :: w(:) !! ascending eigenvalues, capacity in selection modes
+        !! Compute full or selected symmetric tridiagonal eigenpairs.
+        !! @dimension n = size(d,1)
+        !! @require n >= 0
+        !! @dimension ne = size(e,1)
+        !! @require ne >= 0
+        !! @dimension k = size(w,1)
+        !! @require k >= 0
+        !! @dimension j = size(z,2)
+        !! @require j >= 0
+        !! @dimension p = size(subset_by_index,1)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value,1)
+        !! @require q >= 2
+        !! n>=0; k=size(w) is the eigenvalue capacity; m is the selected count.
+        !! Unselected calls require k=n; selections require k>=m.
+        !! Index/value selectors are mutually exclusive; indices are one-based inclusive.
+        !! ne=max(0,n-1); the offdiagonal is empty for n=0 or n=1.
+        !! When present, z has n rows; j=n without selection, otherwise j>=m.
+        real(dp), intent(in) :: d(:) !! shape (n); finite diagonal of symmetric tridiagonal matrix, order n
+        real(dp), intent(in) :: e(:) !! shape (ne); finite offdiagonal, length max(0,n-1)
+        real(dp), intent(out) :: w(:) !! shape (k); ascending eigenvalues, capacity in selection modes
         integer, intent(out) :: status !! success, invalid shape or nonconvergence
-        real(dp), intent(out), optional :: z(:, :) !! selected eigenvectors, shape (n,capacity)
+        real(dp), intent(out), optional :: z(:, :) !! shape (n,j); selected eigenvectors, shape (n,capacity)
         integer, intent(in), optional :: max_iterations !! QL steps or bisection steps, default 120
-        integer, intent(in), optional :: subset_by_index(2) !! inclusive one-based [first,last]
-        real(dp), intent(in), optional :: subset_by_value(2) !! select (low,high], infinities allowed
+        integer, intent(in), optional :: subset_by_index(2) !! shape (p); inclusive one-based [first,last]
+        real(dp), intent(in), optional :: subset_by_value(2) !! shape (q); select (low,high], infinities allowed
         integer, intent(out), optional :: num_selected !! count, even if outputs have insufficient space
         real(dp), intent(in), optional :: tol !! absolute eigenvalue tolerance for bisection, >=0
         character(len=*), intent(in), optional :: eigenvector_method !! auto, inverse, or ql
@@ -172,13 +191,15 @@ contains
     end subroutine eigh_tridiagonal
 
     subroutine selected_tridiagonal_vectors(d, e, w, z, status)
+        !! Compute selected eigenvectors by inverse iteration and reorthogonalization.
+        !! n=size(d)>=0; ne=max(0,n-1); m=size(w), 0<=m<=n; empty selections are permitted.
         ! Inverse iteration after Sturm bisection, with two-pass reorthogonalization.
         ! The factorization is an independent tridiagonal partial-pivot solve.
         ! It stores O(n) work arrays; the output matrix has n*m elements.
-        real(dp), intent(in) :: d(:) !! tridiagonal diagonal, length n
-        real(dp), intent(in) :: e(:) !! offdiagonal, length n-1
-        real(dp), intent(in) :: w(:) !! selected eigenvalues in ascending order
-        real(dp), intent(out) :: z(:, :) !! normalized eigenvectors, shape (n,m)
+        real(dp), intent(in) :: d(:) !! shape (n); tridiagonal diagonal, length n
+        real(dp), intent(in) :: e(:) !! shape (ne); offdiagonal, length n-1
+        real(dp), intent(in) :: w(:) !! shape (m); selected eigenvalues in ascending order
+        real(dp), intent(out) :: z(:, :) !! shape (n,m); normalized eigenvectors
         integer, intent(out) :: status !! success or inverse-iteration failure
 
         real(dp), allocatable :: dn(:), en(:), diag(:), sub(:), sup(:), sup2(:)
@@ -276,9 +297,11 @@ contains
     end subroutine selected_tridiagonal_vectors
 
     subroutine stable_diagonal_order(d, order, work)
-        real(dp), intent(in) :: d(:) !! diagonal values to sort
-        integer, intent(out) :: order(:) !! positions in nondecreasing stable order
-        integer, intent(out) :: work(:) !! scratch space, same length as order
+        !! Build a stable ascending permutation using merge-sort scratch storage.
+        !! n=size(d)>=0; empty inputs are permitted.
+        real(dp), intent(in) :: d(:) !! shape (n); diagonal values to sort
+        integer, intent(out) :: order(:) !! shape (n); positions in nondecreasing stable order
+        integer, intent(out) :: work(:) !! shape (n); scratch space, same length as order
         integer :: width, lo, mid, hi, left, right, out, n, i
 
         n = size(d)
@@ -317,15 +340,17 @@ contains
     end subroutine stable_diagonal_order
 
     subroutine shifted_tridiagonal_factor(d, e, shift, diag, sub, sup, sup2, piv)
+        !! Factor a regularized shifted tridiagonal matrix with partial pivoting.
+        !! n=size(d)>=1; ne=n-1; ns=max(0,n-2); piv(i) is i or i+1.
         ! Partial-pivoted LU of T-shift*I, retaining two superdiagonals.
-        real(dp), intent(in) :: d(:) !! scaled diagonal, length n
-        real(dp), intent(in) :: e(:) !! scaled offdiagonal, length n-1
+        real(dp), intent(in) :: d(:) !! shape (n); scaled diagonal, length n
+        real(dp), intent(in) :: e(:) !! shape (ne); scaled offdiagonal, length n-1
         real(dp), intent(in) :: shift !! regularized shift
-        real(dp), intent(out) :: diag(:) !! pivots of U, length n
-        real(dp), intent(out) :: sub(:) !! multipliers of L, length n-1
-        real(dp), intent(out) :: sup(:) !! first superdiagonal of U, length n-1
-        real(dp), intent(out) :: sup2(:) !! second superdiagonal of U, length n-2
-        integer, intent(out) :: piv(:) !! row pivot indices, length n-1
+        real(dp), intent(out) :: diag(:) !! shape (n); pivots of U, length n
+        real(dp), intent(out) :: sub(:) !! shape (ne); multipliers of L, length n-1
+        real(dp), intent(out) :: sup(:) !! shape (ne); first superdiagonal of U, length n-1
+        real(dp), intent(out) :: sup2(:) !! shape (ns); second superdiagonal of U, length n-2
+        integer, intent(out) :: piv(:) !! shape (ne); row pivot indices, length n-1
 
         real(dp) :: factor, swap, floor_pivot
         integer :: n, i
@@ -363,13 +388,15 @@ contains
     end subroutine shifted_tridiagonal_factor
 
     subroutine shifted_tridiagonal_solve(diag, sub, sup, sup2, piv, rhs, x)
-        real(dp), intent(in) :: diag(:) !! nonzero diagonal of U
-        real(dp), intent(in) :: sub(:) !! multipliers of L
-        real(dp), intent(in) :: sup(:) !! first superdiagonal of U
-        real(dp), intent(in) :: sup2(:) !! second superdiagonal of U
-        integer, intent(in) :: piv(:) !! pivot positions i or i+1
-        real(dp), intent(in) :: rhs(:) !! solve right-hand side
-        real(dp), intent(out) :: x(:) !! approximate inverse-iteration vector
+        !! Apply shifted tridiagonal factors during inverse iteration.
+        !! n=size(diag)>=1; ne=n-1; ns=max(0,n-2); piv(i) is i or i+1.
+        real(dp), intent(in) :: diag(:) !! shape (n); nonzero diagonal of U
+        real(dp), intent(in) :: sub(:) !! shape (ne); multipliers of L
+        real(dp), intent(in) :: sup(:) !! shape (ne); first superdiagonal of U
+        real(dp), intent(in) :: sup2(:) !! shape (ns); second superdiagonal of U
+        integer, intent(in) :: piv(:) !! shape (ne); pivot positions i or i+1
+        real(dp), intent(in) :: rhs(:) !! shape (n); solve right-hand side
+        real(dp), intent(out) :: x(:) !! shape (n); approximate inverse-iteration vector
 
         integer :: n, i
         real(dp) :: temp
@@ -394,9 +421,11 @@ contains
 
     subroutine selected_tridiagonal_bisection(d, e, w, status, max_steps, &
         subset_by_index, subset_by_value, num_selected, tol)
-        real(dp), intent(in) :: d(:) !! finite tridiagonal diagonal, length n
-        real(dp), intent(in) :: e(:) !! finite tridiagonal offdiagonal, length n-1
-        real(dp), intent(out) :: w(:) !! output capacity for selected ascending eigenvalues
+        !! Locate selected tridiagonal eigenvalues using Sturm counts and bisection.
+        !! n=size(d)>=0; ne=max(0,n-1); k=size(w)>=m, where m is the selected count.
+        real(dp), intent(in) :: d(:) !! shape (n); finite tridiagonal diagonal, length n
+        real(dp), intent(in) :: e(:) !! shape (ne); finite tridiagonal offdiagonal, length n-1
+        real(dp), intent(out) :: w(:) !! shape (k); output capacity for selected ascending eigenvalues
         integer, intent(out) :: status !! success, shape error, or failure to converge
         integer, intent(in) :: max_steps !! upper bound on bisection iterations, >=1
         integer, intent(in), optional :: subset_by_index(2) !! inclusive one-based range
@@ -521,6 +550,7 @@ contains
     end subroutine selected_tridiagonal_bisection
 
     subroutine sort_ascending(x)
+        !! Sort an unrestricted real vector in ascending order using the native sorting path.
         real(dp), intent(inout) :: x(:) !! finite array sorted in ascending order
         real(dp), allocatable :: tmp(:)
         integer :: n, width, lo, mid, hi, left, right, out
@@ -560,8 +590,10 @@ contains
     end subroutine sort_ascending
 
     pure integer function sturm_count(d, e, x, pivmin) result(count)
-        real(dp), intent(in) :: d(:) !! normalized tridiagonal diagonal
-        real(dp), intent(in) :: e(:) !! normalized offdiagonal
+        !! Count tridiagonal eigenvalues at or below a scaled spectral boundary.
+        !! n=size(d)>=0; ne=max(0,n-1); an empty spectrum has count zero.
+        real(dp), intent(in) :: d(:) !! shape (n); normalized tridiagonal diagonal
+        real(dp), intent(in) :: e(:) !! shape (ne); normalized offdiagonal
         real(dp), intent(in) :: x !! normalized spectral boundary
         real(dp), intent(in) :: pivmin !! positive minimum magnitude of Sturm pivots
         real(dp) :: pivot, term
@@ -589,6 +621,7 @@ contains
     end function sturm_count
 
     pure real(dp) function bound_scaled(bound, sigma) result(x)
+        !! Scale a spectral interval endpoint while preserving signed infinite bounds.
         real(dp), intent(in) :: bound !! physical eigenvalue interval endpoint
         real(dp), intent(in) :: sigma !! strictly positive input scaling
 
@@ -603,11 +636,13 @@ contains
     end function bound_scaled
 
     subroutine eigh_tridiagonal_all(d, e, w, status, z, max_iterations)
-        real(dp), intent(in) :: d(:) !! finite diagonal of a symmetric tridiagonal matrix, length n
-        real(dp), intent(in) :: e(:) !! finite first subdiagonal, length max(0,n-1)
-        real(dp), intent(out) :: w(:) !! eigenvalues sorted ascending, length n
+        !! Compute the complete tridiagonal spectrum using implicit-shift QL iteration.
+        !! n=size(d)>=0; ne=max(0,n-1); empty spectra and n=1 are permitted.
+        real(dp), intent(in) :: d(:) !! shape (n); finite diagonal of a symmetric tridiagonal matrix, length n
+        real(dp), intent(in) :: e(:) !! shape (ne); finite first subdiagonal, length max(0,n-1)
+        real(dp), intent(out) :: w(:) !! shape (n); eigenvalues sorted ascending, length n
         integer, intent(out) :: status !! zero on success, shape or iteration error otherwise
-        real(dp), intent(out), optional :: z(:, :) !! orthonormal eigenvectors, shape (n,n)
+        real(dp), intent(out), optional :: z(:, :) !! shape (n,n); orthonormal eigenvectors
         integer, intent(in), optional :: max_iterations !! QL iterations per eigenvalue, default 120
 
         real(dp), allocatable :: dd(:), ee(:), column(:)
@@ -729,13 +764,28 @@ contains
 
     subroutine eigvalsh_tridiagonal(d, e, w, status, max_iterations, &
         subset_by_index, subset_by_value, num_selected, tol)
-        real(dp), intent(in) :: d(:) !! finite diagonal of tridiagonal matrix, order n
-        real(dp), intent(in) :: e(:) !! finite offdiagonal, length max(0,n-1)
-        real(dp), intent(out) :: w(:) !! ascending eigenvalues; capacity for value selection
+        !! Compute full or selected symmetric tridiagonal eigenvalues.
+        !! @dimension n = size(d,1)
+        !! @require n >= 0
+        !! @dimension ne = size(e,1)
+        !! @require ne >= 0
+        !! @dimension k = size(w,1)
+        !! @require k >= 0
+        !! @dimension p = size(subset_by_index,1)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value,1)
+        !! @require q >= 2
+        !! n>=0; k=size(w) is the eigenvalue capacity; m is the selected count.
+        !! Unselected calls require k=n; selections require k>=m.
+        !! Index/value selectors are mutually exclusive; indices are one-based inclusive.
+        !! ne=max(0,n-1); the offdiagonal is empty for n=0 or n=1.
+        real(dp), intent(in) :: d(:) !! shape (n); finite diagonal of tridiagonal matrix, order n
+        real(dp), intent(in) :: e(:) !! shape (ne); finite offdiagonal, length max(0,n-1)
+        real(dp), intent(out) :: w(:) !! shape (k); ascending eigenvalues; capacity for value selection
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_iterations !! QL or bisection steps, default 120
-        integer, intent(in), optional :: subset_by_index(2) !! inclusive, one-based index limits
-        real(dp), intent(in), optional :: subset_by_value(2) !! lower-exclusive, upper-inclusive bounds
+        integer, intent(in), optional :: subset_by_index(2) !! shape (p); inclusive, one-based index limits
+        real(dp), intent(in), optional :: subset_by_value(2) !! shape (q); lower-exclusive, upper-inclusive bounds
         integer, intent(out), optional :: num_selected !! number selected, even if output is too small
         real(dp), intent(in), optional :: tol !! nonnegative absolute bisection tolerance, default automatic
 
@@ -746,14 +796,32 @@ contains
 
     subroutine eig_banded_real(ab, w, status, z, lower, max_iterations, &
         subset_by_index, subset_by_value, num_selected, tol, method)
-        real(dp), intent(in) :: ab(:, :) !! SciPy-packed symmetric bands, (kd+1,n)
-        real(dp), intent(out) :: w(:) !! selected ascending eigenvalues, capacity >= count
+        !! Compute full or selected symmetric/Hermitian packed-band eigenpairs.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension k = size(w,1)
+        !! @require k >= 0
+        !! @dimension j = size(z,2)
+        !! @require j >= 0
+        !! @dimension p = size(subset_by_index,1)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value,1)
+        !! @require q >= 2
+        !! n>=0; k=size(w) is the eigenvalue capacity; m is the selected count.
+        !! Unselected calls require k=n; selections require k>=m.
+        !! Index/value selectors are mutually exclusive; indices are one-based inclusive.
+        !! r=size(ab,1)>=1; lower/upper packed storage selects the authoritative triangle.
+        !! When present, z has n rows; j=n without selection, otherwise j>=m.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); SciPy-packed symmetric bands, (kd+1,n)
+        real(dp), intent(out) :: w(:) !! shape (k); selected ascending eigenvalues, capacity >= count
         integer, intent(out) :: status !! success, invalid shape, or failed convergence
-        real(dp), intent(out), optional :: z(:, :) !! eigenvectors (n,capacity)
+        real(dp), intent(out), optional :: z(:, :) !! shape (n,j); eigenvectors (n,capacity)
         logical, intent(in), optional :: lower !! lower-band storage, default false
         integer, intent(in), optional :: max_iterations !! QL or bisection limit
-        integer, intent(in), optional :: subset_by_index(2) !! one-based inclusive indices
-        real(dp), intent(in), optional :: subset_by_value(2) !! half-open interval (low,high]
+        integer, intent(in), optional :: subset_by_index(2) !! shape (p); one-based inclusive indices
+        real(dp), intent(in), optional :: subset_by_value(2) !! shape (q); half-open interval (low,high]
         integer, intent(out), optional :: num_selected !! number of selected eigenpairs
         real(dp), intent(in), optional :: tol !! absolute bisection tolerance, >=0
         character(len=*), intent(in), optional :: method !! auto, inverse, bulge, or dense
@@ -861,12 +929,15 @@ contains
 
     subroutine selected_banded_real_vectors(ab,w,status,z,lower,max_iterations, &
         subset_by_index,subset_by_value,num_selected,tol)
+        !! Compute selected real band eigenvectors by inverse iteration and reorthogonalization.
+        !! n=size(ab,2)>=0; r=size(ab,1)>=1; k=size(w)>=m for selected count m.
+        !! j=size(z,2)>=m; the row extent is n; empty selections are permitted.
         ! Real inverse iteration uses the caller's real output directly;
         ! it never builds a complex n-by-k eigenvector scratch array.
-        real(dp), intent(in) :: ab(:, :) !! SciPy-packed real symmetric bands
-        real(dp), intent(out) :: w(:) !! selected eigenvalues in ascending order
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); SciPy-packed real symmetric bands
+        real(dp), intent(out) :: w(:) !! shape (k); selected eigenvalues in ascending order
         integer, intent(out) :: status !! success, invalid shape, or no convergence
-        real(dp), intent(out) :: z(:, :) !! eigenvectors, shape (n,capacity)
+        real(dp), intent(out) :: z(:, :) !! shape (n,j); eigenvectors, shape (n,capacity)
         logical, intent(in), optional :: lower !! lower-packed if true
         integer, intent(in), optional :: max_iterations !! Sturm bisection limit
         integer, intent(in), optional :: subset_by_index(2) !! inclusive one-based limits
@@ -1022,10 +1093,12 @@ contains
     end subroutine selected_banded_real_vectors
 
     subroutine banded_symmetric_matvec(packed,kd,x,y)
-        real(dp), intent(in) :: packed(:, :) !! diagonal-centered symmetric band
+        !! Multiply a real symmetric compact band by a vector.
+        !! n=size(x)>=0; kd>=0; r=2*kd+1.
+        real(dp), intent(in) :: packed(:, :) !! shape (r,n); diagonal-centered symmetric band
         integer, intent(in) :: kd !! number of subdiagonals
-        real(dp), intent(in) :: x(:) !! matrix-vector operand
-        real(dp), intent(out) :: y(:) !! matrix-vector product
+        real(dp), intent(in) :: x(:) !! shape (n); matrix-vector operand
+        real(dp), intent(out) :: y(:) !! shape (n); matrix-vector product
         integer :: n, j, k
         real(dp) :: value
 
@@ -1043,14 +1116,32 @@ contains
 
     subroutine eig_banded_complex(ab, w, status, z, lower, max_iterations, &
         subset_by_index, subset_by_value, num_selected, tol, method)
-        complex(dp), intent(in) :: ab(:, :) !! SciPy-packed Hermitian bands, (kd+1,n)
-        real(dp), intent(out) :: w(:) !! selected ascending eigenvalues, capacity >= count
+        !! Compute full or selected symmetric/Hermitian packed-band eigenpairs.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension k = size(w,1)
+        !! @require k >= 0
+        !! @dimension j = size(z,2)
+        !! @require j >= 0
+        !! @dimension p = size(subset_by_index,1)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value,1)
+        !! @require q >= 2
+        !! n>=0; k=size(w) is the eigenvalue capacity; m is the selected count.
+        !! Unselected calls require k=n; selections require k>=m.
+        !! Index/value selectors are mutually exclusive; indices are one-based inclusive.
+        !! r=size(ab,1)>=1; lower/upper packed storage selects the authoritative triangle.
+        !! When present, z has n rows; j=n without selection, otherwise j>=m.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); SciPy-packed Hermitian bands, (kd+1,n)
+        real(dp), intent(out) :: w(:) !! shape (k); selected ascending eigenvalues, capacity >= count
         integer, intent(out) :: status !! success, invalid shape, or failed convergence
-        complex(dp), intent(out), optional :: z(:, :) !! eigenvectors (n,capacity)
+        complex(dp), intent(out), optional :: z(:, :) !! shape (n,j); eigenvectors (n,capacity)
         logical, intent(in), optional :: lower !! lower-band storage, default false
         integer, intent(in), optional :: max_iterations !! QL or bisection limit
-        integer, intent(in), optional :: subset_by_index(2) !! one-based inclusive indices
-        real(dp), intent(in), optional :: subset_by_value(2) !! half-open interval (low,high]
+        integer, intent(in), optional :: subset_by_index(2) !! shape (p); one-based inclusive indices
+        real(dp), intent(in), optional :: subset_by_value(2) !! shape (q); half-open interval (low,high]
         integer, intent(out), optional :: num_selected !! number of selected eigenpairs
         real(dp), intent(in), optional :: tol !! absolute bisection tolerance, >=0
         character(len=*), intent(in), optional :: method !! auto, inverse, bulge, or dense
@@ -1194,12 +1285,15 @@ contains
 
     subroutine selected_banded_eigenvectors(ab,w,status,z,lower,max_iterations, &
         subset_by_index,subset_by_value,num_selected,tol,real_input)
+        !! Compute selected Hermitian band eigenvectors by inverse iteration and reorthogonalization.
+        !! n=size(ab,2)>=0; r=size(ab,1)>=1; k=size(w)>=m for selected count m.
+        !! j=size(z,2)>=m; the row extent is n; empty selections are permitted.
         ! Sturm eigenvalues and shifted partial-pivoted band LU inverse iteration.
         ! Workspace: O(n*kd + n*m) for m requested eigenvectors.
-        complex(dp), intent(in) :: ab(:, :) !! SciPy-packed Hermitian matrix
-        real(dp), intent(out) :: w(:) !! sorted eigenvalues, capacity >= m
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); SciPy-packed Hermitian matrix
+        real(dp), intent(out) :: w(:) !! shape (k); sorted eigenvalues, capacity >= m
         integer, intent(out) :: status !! success, invalid shape, or no convergence
-        complex(dp), intent(out) :: z(:, :) !! selected orthonormal eigenvectors, (n,capacity)
+        complex(dp), intent(out) :: z(:, :) !! shape (n,j); selected orthonormal eigenvectors, (n,capacity)
         logical, intent(in), optional :: lower !! lower diagonal packing
         integer, intent(in), optional :: max_iterations !! Sturm bisection budget
         integer, intent(in), optional :: subset_by_index(2) !! inclusive one-based limits
@@ -1388,10 +1482,12 @@ contains
     end subroutine selected_banded_eigenvectors
 
     subroutine banded_hermitian_matvec(packed,kd,x,y)
-        complex(dp), intent(in) :: packed(:, :) !! compact symmetric (2*kd+1,n) band
+        !! Multiply a complex Hermitian compact band by a vector.
+        !! n=size(x)>=0; kd>=0; r=2*kd+1.
+        complex(dp), intent(in) :: packed(:, :) !! shape (r,n); compact symmetric (2*kd+1,n) band
         integer, intent(in) :: kd !! half-bandwidth
-        complex(dp), intent(in) :: x(:) !! vector length n
-        complex(dp), intent(out) :: y(:) !! matrix product of length n
+        complex(dp), intent(in) :: x(:) !! shape (n); vector length n
+        complex(dp), intent(out) :: y(:) !! shape (n); matrix product of length n
         integer :: n,j,k
         complex(dp) :: value
 
@@ -1408,10 +1504,12 @@ contains
     end subroutine banded_hermitian_matvec
 
     subroutine eig_banded_real_bulge(ab, w, status, z, lower, max_iterations)
-        real(dp), intent(in) :: ab(:, :) !! symmetric band, SciPy packing
-        real(dp), intent(out) :: w(:) !! ascending eigenvalues, length n
+        !! Reduce a symmetric band by bulge chasing, then solve the tridiagonal eigenproblem.
+        !! n=size(ab,2)>=0; r=size(ab,1)>=1; full eigenvectors use a square n-by-n buffer.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); symmetric band, SciPy packing
+        real(dp), intent(out) :: w(:) !! shape (n); ascending eigenvalues, length n
         integer, intent(out) :: status !! success or numerical failure
-        real(dp), intent(out), optional :: z(:, :) !! eigenvectors, shape (n,n)
+        real(dp), intent(out), optional :: z(:, :) !! shape (n,n); eigenvectors
         logical, intent(in), optional :: lower !! lower triangle, default false
         integer, intent(in), optional :: max_iterations !! QL step limit
 
@@ -1441,10 +1539,12 @@ contains
     end subroutine eig_banded_real_bulge
 
     subroutine eig_banded_complex_bulge(ab, w, status, z, lower, max_iterations)
-        complex(dp), intent(in) :: ab(:, :) !! Hermitian band, SciPy packing
-        real(dp), intent(out) :: w(:) !! ascending eigenvalues, length n
+        !! Reduce a Hermitian band by bulge chasing, then solve the real tridiagonal eigenproblem.
+        !! n=size(ab,2)>=0; r=size(ab,1)>=1; full eigenvectors use a square n-by-n buffer.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); Hermitian band, SciPy packing
+        real(dp), intent(out) :: w(:) !! shape (n); ascending eigenvalues, length n
         integer, intent(out) :: status !! success or numerical failure
-        complex(dp), intent(out), optional :: z(:, :) !! eigenvectors, shape (n,n)
+        complex(dp), intent(out), optional :: z(:, :) !! shape (n,n); eigenvectors
         logical, intent(in), optional :: lower !! lower triangle, default false
         integer, intent(in), optional :: max_iterations !! QL step limit
 
@@ -1475,10 +1575,12 @@ contains
     end subroutine eig_banded_complex_bulge
 
     subroutine eig_banded_real_dense(ab, w, status, z, lower, max_iterations)
-        real(dp), intent(in) :: ab(:, :) !! upper/lower diagonal-order bands, shape (kd+1,n)
-        real(dp), intent(out) :: w(:) !! sorted ascending eigenvalues, length n
+        !! Expand a symmetric band and reduce it with dense Householder transformations.
+        !! n=size(ab,2)>=0; r=size(ab,1)>=1; full eigenvectors use a square n-by-n buffer.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); upper/lower diagonal-order bands, shape (kd+1,n)
+        real(dp), intent(out) :: w(:) !! shape (n); sorted ascending eigenvalues, length n
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(out), optional :: z(:, :) !! orthonormal eigenvectors, (n,n)
+        real(dp), intent(out), optional :: z(:, :) !! shape (n,n); orthonormal eigenvectors, (n,n)
         logical, intent(in), optional :: lower !! lower packed form, default false (upper)
         integer, intent(in), optional :: max_iterations !! tridiagonal QL limit, default 120
 
@@ -1537,10 +1639,12 @@ contains
     end subroutine eig_banded_real_dense
 
     subroutine eig_banded_complex_dense(ab, w, status, z, lower, max_iterations)
-        complex(dp), intent(in) :: ab(:, :) !! Hermitian bands, shape (kd+1,n)
-        real(dp), intent(out) :: w(:) !! sorted ascending eigenvalues, length n
+        !! Expand a Hermitian band and reduce it with dense Householder transformations.
+        !! n=size(ab,2)>=0; r=size(ab,1)>=1; full eigenvectors use a square n-by-n buffer.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); Hermitian bands, shape (kd+1,n)
+        real(dp), intent(out) :: w(:) !! shape (n); sorted ascending eigenvalues, length n
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(out), optional :: z(:, :) !! unitary eigenvectors, shape (n,n)
+        complex(dp), intent(out), optional :: z(:, :) !! shape (n,n); unitary eigenvectors
         logical, intent(in), optional :: lower !! lower packed form, default false
         integer, intent(in), optional :: max_iterations !! tridiagonal QL limit, default 120
 
@@ -1621,13 +1725,28 @@ contains
 
     subroutine eigvals_banded_real(ab, w, status, lower, max_iterations, &
         subset_by_index, subset_by_value, num_selected, tol, method)
-        real(dp), intent(in) :: ab(:, :) !! diagonal-ordered real symmetric bands
-        real(dp), intent(out) :: w(:) !! eigenvalues; selected-capacity array for subsets
+        !! Compute full or selected symmetric/Hermitian packed-band eigenvalues.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension k = size(w,1)
+        !! @require k >= 0
+        !! @dimension p = size(subset_by_index,1)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value,1)
+        !! @require q >= 2
+        !! n>=0; k=size(w) is the eigenvalue capacity; m is the selected count.
+        !! Unselected calls require k=n; selections require k>=m.
+        !! Index/value selectors are mutually exclusive; indices are one-based inclusive.
+        !! r=size(ab,1)>=1; lower/upper packed storage selects the authoritative triangle.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); diagonal-ordered real symmetric bands
+        real(dp), intent(out) :: w(:) !! shape (k); eigenvalues; selected-capacity array for subsets
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! lower packing, default false
         integer, intent(in), optional :: max_iterations !! iteration limit, default automatic
-        integer, intent(in), optional :: subset_by_index(2) !! one-based inclusive index selection
-        real(dp), intent(in), optional :: subset_by_value(2) !! half-open (low,high] interval
+        integer, intent(in), optional :: subset_by_index(2) !! shape (p); one-based inclusive index selection
+        real(dp), intent(in), optional :: subset_by_value(2) !! shape (q); half-open (low,high] interval
         integer, intent(out), optional :: num_selected !! selected eigenvalue count
         real(dp), intent(in), optional :: tol !! bisection absolute tolerance, >=0
         character(len=*), intent(in), optional :: method !! auto (default), sturm, bulge, dense
@@ -1675,13 +1794,28 @@ contains
 
     subroutine eigvals_banded_complex(ab, w, status, lower, max_iterations, &
         subset_by_index, subset_by_value, num_selected, tol, method)
-        complex(dp), intent(in) :: ab(:, :) !! diagonal-ordered Hermitian bands
-        real(dp), intent(out) :: w(:) !! eigenvalues; selected-capacity array for subsets
+        !! Compute full or selected symmetric/Hermitian packed-band eigenvalues.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension k = size(w,1)
+        !! @require k >= 0
+        !! @dimension p = size(subset_by_index,1)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value,1)
+        !! @require q >= 2
+        !! n>=0; k=size(w) is the eigenvalue capacity; m is the selected count.
+        !! Unselected calls require k=n; selections require k>=m.
+        !! Index/value selectors are mutually exclusive; indices are one-based inclusive.
+        !! r=size(ab,1)>=1; lower/upper packed storage selects the authoritative triangle.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); diagonal-ordered Hermitian bands
+        real(dp), intent(out) :: w(:) !! shape (k); eigenvalues; selected-capacity array for subsets
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! lower packing, default false
         integer, intent(in), optional :: max_iterations !! iteration limit, default automatic
-        integer, intent(in), optional :: subset_by_index(2) !! one-based inclusive index selection
-        real(dp), intent(in), optional :: subset_by_value(2) !! half-open (low,high] interval
+        integer, intent(in), optional :: subset_by_index(2) !! shape (p); one-based inclusive index selection
+        real(dp), intent(in), optional :: subset_by_value(2) !! shape (q); half-open (low,high] interval
         integer, intent(out), optional :: num_selected !! selected eigenvalue count
         real(dp), intent(in), optional :: tol !! bisection absolute tolerance, >=0
         character(len=*), intent(in), optional :: method !! auto (default), sturm, bulge, dense
@@ -1726,10 +1860,12 @@ contains
 
     subroutine selected_banded_sturm(ab, w, status, lower, max_iterations, &
         subset_by_index, subset_by_value, num_selected, tol)
+        !! Locate selected Hermitian band eigenvalues using LDL inertia and Sturm bisection.
+        !! n=size(ab,2)>=0; r=size(ab,1)>=1; k=size(w)>=m for selected count m.
         ! Inertia of a Hermitian band via unpivoted LDL^H, followed by bisection.
         ! Only (kd+1)*n storage is needed. No eigenvectors are constructed.
-        complex(dp), intent(in) :: ab(:, :) !! SciPy diagonal-ordered Hermitian bands
-        real(dp), intent(out) :: w(:) !! sorted selected eigenvalues, capacity >= selection
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); SciPy diagonal-ordered Hermitian bands
+        real(dp), intent(out) :: w(:) !! shape (k); sorted selected eigenvalues, capacity >= selection
         integer, intent(out) :: status !! success, invalid shape or nonconvergence
         logical, intent(in), optional :: lower !! lower packed bands if true
         integer, intent(in), optional :: max_iterations !! maximum bisection steps, default 140
@@ -1955,10 +2091,12 @@ contains
     end subroutine selected_banded_sturm
 
     subroutine banded_inertia(band, work, x, pivmin, count, good)
+        !! Count negative pivots of a regularized shifted Hermitian band LDL factorization.
+        !! n=size(band,2)>=0; r=size(band,1)>=1; work matches band exactly.
         ! Negative inertia of band-x*I via unpivoted Hermitian LDL^H.
         ! Schur updates of a bandwidth-kd matrix retain the same bandwidth.
-        complex(dp), intent(in) :: band(:, :) !! normalized lower band, (kd+1,n)
-        complex(dp), intent(inout) :: work(:, :) !! LDL scratch of the same shape
+        complex(dp), intent(in) :: band(:, :) !! shape (r,n); normalized lower band, (kd+1,n)
+        complex(dp), intent(inout) :: work(:, :) !! shape (r,n); LDL scratch of the same shape
         real(dp), intent(in) :: x !! normalized real spectral shift
         real(dp), intent(in) :: pivmin !! regularizer for near-zero 1x1 pivots
         integer, intent(out) :: count !! approximate count of eigenvalues <= x
@@ -2006,8 +2144,10 @@ contains
 
     subroutine select_dense_band_values(full, w, status, subset_by_index, &
         subset_by_value, num_selected)
-        real(dp), intent(in) :: full(:) !! ascending eigenvalues from dense reduction
-        real(dp), intent(out) :: w(:) !! selected values; capacity >= selection
+        !! Copy an index or value selection from an already computed dense spectrum.
+        !! n=size(full)>=0; k=size(w)>=m, where m is the selected count.
+        real(dp), intent(in) :: full(:) !! shape (n); ascending eigenvalues from dense reduction
+        real(dp), intent(out) :: w(:) !! shape (k); selected values; capacity >= selection
         integer, intent(out) :: status !! success or invalid shape
         integer, intent(in), optional :: subset_by_index(2) !! inclusive one-based slice
         real(dp), intent(in), optional :: subset_by_value(2) !! half-open interval
@@ -2050,6 +2190,7 @@ contains
         status = linalg_status_success
     end subroutine select_dense_band_values
     pure logical function finite_complex_scalar(x) result(ok)
+        !! Check both components of a complex scalar for finiteness.
         complex(dp), intent(in) :: x !! tested value
         ok = ieee_is_finite(real(x,dp)) .and. ieee_is_finite(aimag(x))
     end function finite_complex_scalar

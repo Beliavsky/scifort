@@ -1,0 +1,209 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_banded_eigen.f90",
+  "module": "scifort_linalg_banded_eigen",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_tridiagonal_eigen",
+  "header_guard": "SCIFORT_GENERATED_TRIDIAGONAL_EIGEN_H",
+  "functions": {},
+  "excluded": {
+    "eig_banded": "Covered by another reviewed structured-matrix manifest.",
+    "eigvals_banded": "Covered by another reviewed structured-matrix manifest."
+  },
+  "generic_specifics": {},
+  "argument_docs": {
+    "n": "reviewed n extent or capacity",
+    "ne": "reviewed ne extent or capacity",
+    "k": "reviewed k extent or capacity",
+    "j": "reviewed j extent or capacity",
+    "p": "reviewed p extent or capacity",
+    "q": "reviewed q extent or capacity",
+    "has_subset_index": "0 absent; 1 present",
+    "has_subset_value": "0 absent; 1 present",
+    "want_z": "0 absent; 1 present",
+    "has_max_iterations": "0 absent; 1 present",
+    "has_tol": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "eigh_tridiagonal": {
+      "symbol": "scifort_tridiagonal_eigen_eigh_tridiagonal_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "ne",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "j",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 2
+        },
+        {
+          "name": "q",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "d": [
+          "n"
+        ],
+        "e": [
+          "ne"
+        ],
+        "w": [
+          "k"
+        ],
+        "z": [
+          "n",
+          "j"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "subset_by_value": [
+          "q"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute full or selected symmetric tridiagonal eigenpairs.",
+      "shape_contract": true,
+      "argument_docs": {
+        "d": "finite diagonal of symmetric tridiagonal matrix, order n",
+        "e": "finite offdiagonal, length max(0,n-1)",
+        "w": "ascending eigenvalues, capacity in selection modes",
+        "status": "success, invalid shape or nonconvergence",
+        "z": "selected eigenvectors, shape (n,capacity)",
+        "max_iterations": "QL steps or bisection steps, default 120",
+        "subset_by_index": "inclusive one-based [first,last]",
+        "subset_by_value": "select (low,high], infinities allowed",
+        "num_selected": "count, even if outputs have insufficient space",
+        "tol": "absolute eigenvalue tolerance for bisection, >=0",
+        "eigenvector_method": "auto, inverse, or ql"
+      },
+      "optional_arrays": {
+        "subset_by_index": "has_subset_index",
+        "subset_by_value": "has_subset_value"
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "tol": "has_tol"
+      },
+      "optional_outputs": {
+        "z": "want_z"
+      },
+      "output_error_status": 6,
+      "character_inputs": {
+        "eigenvector_method": {
+          "auto": 0,
+          "inverse": 1,
+          "ql": 2
+        }
+      }
+    },
+    "eigvalsh_tridiagonal": {
+      "symbol": "scifort_tridiagonal_eigen_eigvalsh_tridiagonal_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "ne",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 2
+        },
+        {
+          "name": "q",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "d": [
+          "n"
+        ],
+        "e": [
+          "ne"
+        ],
+        "w": [
+          "k"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "subset_by_value": [
+          "q"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute full or selected symmetric tridiagonal eigenvalues.",
+      "shape_contract": true,
+      "argument_docs": {
+        "d": "finite diagonal of tridiagonal matrix, order n",
+        "e": "finite offdiagonal, length max(0,n-1)",
+        "w": "ascending eigenvalues; capacity for value selection",
+        "status": "linalg_status_* outcome",
+        "max_iterations": "QL or bisection steps, default 120",
+        "subset_by_index": "inclusive, one-based index limits",
+        "subset_by_value": "lower-exclusive, upper-inclusive bounds",
+        "num_selected": "number selected, even if output is too small",
+        "tol": "nonnegative absolute bisection tolerance, default automatic"
+      },
+      "optional_arrays": {
+        "subset_by_index": "has_subset_index",
+        "subset_by_value": "has_subset_value"
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "tol": "has_tol"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/tridiagonal_eigen_generated.f90",
+    "header": "include/scifort_generated_tridiagonal_eigen.h",
+    "coverage": "bindings/cabi_config/tridiagonal_eigen_coverage.json",
+    "shape_documentation": "docs/tridiagonal_eigen_shapes.md"
+  }
+}

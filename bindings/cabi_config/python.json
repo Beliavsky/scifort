@@ -23135,6 +23135,180 @@
           "lower": false
         }
       }
+    },
+    "toeplitz_rr": {
+      "manifests": [
+        "bindings/cabi_config/toeplitz_rr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "toeplitz": {},
+        "solve_toeplitz": {
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "toeplitz": {
+          "m": 0
+        }
+      }
+    },
+    "toeplitz_rr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/toeplitz_rr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "toeplitz_rc": {
+      "manifests": [
+        "bindings/cabi_config/toeplitz_rc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "toeplitz_rc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/toeplitz_rc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "toeplitz_cr": {
+      "manifests": [
+        "bindings/cabi_config/toeplitz_cr.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "toeplitz_cr_matrix": {
+      "manifests": [
+        "bindings/cabi_config/toeplitz_cr_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "toeplitz_cc": {
+      "manifests": [
+        "bindings/cabi_config/toeplitz_cc.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "toeplitz": {},
+        "solve_toeplitz": {
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "toeplitz": {
+          "m": 0
+        }
+      }
+    },
+    "toeplitz_cc_matrix": {
+      "manifests": [
+        "bindings/cabi_config/toeplitz_cc_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_toeplitz": {
+          "check_finite": true
+        }
+      }
+    },
+    "tridiagonal_eigen": {
+      "manifests": [
+        "bindings/cabi_config/tridiagonal_eigen.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eigh_tridiagonal": {
+          "want_z": 1,
+          "eigenvector_method": "auto"
+        },
+        "eigvalsh_tridiagonal": {}
+      },
+      "output_dimensions": {
+        "eigh_tridiagonal": {
+          "k": 0,
+          "j": 0
+        },
+        "eigvalsh_tridiagonal": {
+          "k": 0
+        }
+      }
+    },
+    "banded_eigen_real": {
+      "manifests": [
+        "bindings/cabi_config/banded_eigen_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eig_banded": {
+          "want_z": 1,
+          "lower": false,
+          "method": "auto"
+        },
+        "eigvals_banded": {
+          "lower": false,
+          "method": "auto"
+        }
+      },
+      "output_dimensions": {
+        "eig_banded": {
+          "k": 0,
+          "j": 0
+        },
+        "eigvals_banded": {
+          "k": 0
+        }
+      }
+    },
+    "banded_eigen_complex": {
+      "manifests": [
+        "bindings/cabi_config/banded_eigen_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "eig_banded": {
+          "want_z": 1,
+          "lower": false,
+          "method": "auto"
+        },
+        "eigvals_banded": {
+          "lower": false,
+          "method": "auto"
+        }
+      },
+      "output_dimensions": {
+        "eig_banded": {
+          "k": 0,
+          "j": 0
+        },
+        "eigvals_banded": {
+          "k": 0
+        }
+      }
     }
   },
   "reduction_facades": {

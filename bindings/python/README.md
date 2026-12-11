@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [structured linear-algebra interfaces](../../docs/structured_linalg_c_api.md)
+add rectangular Toeplitz matrices, mixed real/complex Toeplitz solves with fallback
+diagnostics, and full/selected tridiagonal and packed-band spectra to `api.linalg`.
+
 Packed-band solvers and reusable real/complex LU and Cholesky factors are
 available through `api.linalg`; see [storage conventions, examples and validation](../../docs/banded_c_api.md).
 

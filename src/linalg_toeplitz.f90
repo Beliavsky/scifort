@@ -33,11 +33,18 @@ module scifort_linalg_toeplitz
 
 contains
 
-    subroutine toeplitz_real(c, t, status, r)
-        real(dp), intent(in) :: c(:) !! first column, length n (may be zero)
-        real(dp), intent(out) :: t(:, :) !! Toeplitz matrix, shape (n,m)
+    recursive subroutine toeplitz_real(c, t, status, r)
+        !! Construct a rectangular Toeplitz matrix, using a conjugate row when absent.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(t,2)
+        !! @require m >= 0
+        !! n=size(c)>=0; m=size(t,2)>=0; m=size(r) when present, otherwise m=n.
+        !! The first row entry is ignored arithmetically, but still finite-checked.
+        real(dp), intent(in) :: c(:) !! shape (n); first column, length n (may be zero)
+        real(dp), intent(out) :: t(:, :) !! shape (n,m); Toeplitz matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! first row, length m; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (m); first row, length m; r(1) ignored
         integer :: i, j, m, n
 
         t = 0.0_dp
@@ -65,11 +72,18 @@ contains
         status = linalg_status_success
     end subroutine toeplitz_real
 
-    subroutine toeplitz_complex(c, t, status, r)
-        complex(dp), intent(in) :: c(:) !! first column, length n (may be zero)
-        complex(dp), intent(out) :: t(:, :) !! Toeplitz matrix, shape (n,m)
+    recursive subroutine toeplitz_complex(c, t, status, r)
+        !! Construct a rectangular Toeplitz matrix, using a conjugate row when absent.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension m = size(t,2)
+        !! @require m >= 0
+        !! n=size(c)>=0; m=size(t,2)>=0; m=size(r) when present, otherwise m=n.
+        !! The first row entry is ignored arithmetically, but still finite-checked.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n (may be zero)
+        complex(dp), intent(out) :: t(:, :) !! shape (n,m); Toeplitz matrix
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! first row, length m; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (m); first row, length m; r(1) ignored
         integer :: i, j, m, n
 
         t = cmplx(0.0_dp,0.0_dp,dp)
@@ -97,12 +111,18 @@ contains
         status = linalg_status_success
     end subroutine toeplitz_complex
 
-    subroutine solve_toeplitz_real_vector(c, b, x, status, r, check_finite, used_dense)
-        real(dp), intent(in) :: c(:) !! first column, length n
-        real(dp), intent(in) :: b(:) !! right-hand side, length n
-        real(dp), intent(out) :: x(:) !! solution vector, length n; zero on failure
+    recursive subroutine solve_toeplitz_real_vector(c, b, x, status, r, check_finite, used_dense)
+        !! Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=0; the optional row has the same length as c.
+        !! Absent r uses c (real) or conjg(c) (complex).
+        !! With check_finite=true, r(1) is checked despite being ignored arithmetically.
+        real(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side, length n
+        real(dp), intent(out) :: x(:) !! shape (n); solution vector, length n; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! first row, length n; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (n); first row, length n; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs (default true)
         logical, intent(out), optional :: used_dense !! true if pivoted LU was used
         real(dp), allocatable :: rhs(:, :), sol(:, :)
@@ -119,12 +139,18 @@ contains
         if (status == linalg_status_success) x = sol(:,1)
     end subroutine solve_toeplitz_real_vector
 
-    subroutine solve_toeplitz_complex_vector(c, b, x, status, r, check_finite, used_dense)
-        complex(dp), intent(in) :: c(:) !! first column, length n
-        complex(dp), intent(in) :: b(:) !! right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! solution vector, length n; zero on failure
+    recursive subroutine solve_toeplitz_complex_vector(c, b, x, status, r, check_finite, used_dense)
+        !! Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=0; the optional row has the same length as c.
+        !! Absent r uses c (real) or conjg(c) (complex).
+        !! With check_finite=true, r(1) is checked despite being ignored arithmetically.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side, length n
+        complex(dp), intent(out) :: x(:) !! shape (n); solution vector, length n; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! first row, length n; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (n); first row, length n; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs (default true)
         logical, intent(out), optional :: used_dense !! true if pivoted LU was used
         complex(dp), allocatable :: rhs(:, :), sol(:, :)
@@ -141,12 +167,18 @@ contains
         if (status == linalg_status_success) x = sol(:,1)
     end subroutine solve_toeplitz_complex_vector
 
-    subroutine solve_toeplitz_real_complex_vector(c, b, x, status, r, check_finite, used_dense)
-        real(dp), intent(in) :: c(:) !! real first column, length n
-        complex(dp), intent(in) :: b(:) !! complex right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! complex solution, length n; zero on failure
+    recursive subroutine solve_toeplitz_real_complex_vector(c, b, x, status, r, check_finite, used_dense)
+        !! Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=0; the optional row has the same length as c.
+        !! Absent r uses c (real) or conjg(c) (complex).
+        !! With check_finite=true, r(1) is checked despite being ignored arithmetically.
+        real(dp), intent(in) :: c(:) !! shape (n); real first column, length n
+        complex(dp), intent(in) :: b(:) !! shape (n); complex right-hand side, length n
+        complex(dp), intent(out) :: x(:) !! shape (n); complex solution, length n; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! real first row, length n; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (n); real first row, length n; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs (default true)
         logical, intent(out), optional :: used_dense !! true if pivoted LU was used
         complex(dp), allocatable :: rhs(:, :), sol(:, :)
@@ -163,12 +195,18 @@ contains
         if (status == linalg_status_success) x = sol(:,1)
     end subroutine solve_toeplitz_real_complex_vector
 
-    subroutine solve_toeplitz_complex_real_vector(c, b, x, status, r, check_finite, used_dense)
-        complex(dp), intent(in) :: c(:) !! complex first column, length n
-        real(dp), intent(in) :: b(:) !! real right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! complex solution, length n; zero on failure
+    recursive subroutine solve_toeplitz_complex_real_vector(c, b, x, status, r, check_finite, used_dense)
+        !! Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! n=size(c)>=0; the optional row has the same length as c.
+        !! Absent r uses c (real) or conjg(c) (complex).
+        !! With check_finite=true, r(1) is checked despite being ignored arithmetically.
+        complex(dp), intent(in) :: c(:) !! shape (n); complex first column, length n
+        real(dp), intent(in) :: b(:) !! shape (n); real right-hand side, length n
+        complex(dp), intent(out) :: x(:) !! shape (n); complex solution, length n; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! complex first row, length n; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (n); complex first row, length n; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs (default true)
         logical, intent(out), optional :: used_dense !! true if pivoted LU was used
         complex(dp), allocatable :: rhs(:, :), sol(:, :)
@@ -185,12 +223,21 @@ contains
         if (status == linalg_status_success) x = sol(:,1)
     end subroutine solve_toeplitz_complex_real_vector
 
-    subroutine solve_toeplitz_real_complex_matrix(c, b, x, status, r, check_finite, used_dense)
-        real(dp), intent(in) :: c(:) !! real first column, length n
-        complex(dp), intent(in) :: b(:, :) !! complex right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! complex solutions, shape (n,nrhs)
+    recursive subroutine solve_toeplitz_real_complex_matrix(c, b, x, status, r, check_finite, used_dense)
+        !! Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! n=size(c)>=0; the optional row has the same length as c.
+        !! Absent r uses c (real) or conjg(c) (complex).
+        !! With check_finite=true, r(1) is checked despite being ignored arithmetically.
+        !! h=size(b,2)>=0; zero right-hand-side columns and n=0 are permitted.
+        real(dp), intent(in) :: c(:) !! shape (n); real first column, length n
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); complex right-hand sides, shape (n,nrhs)
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); complex solutions, shape (n,nrhs)
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! real first row, length n; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (n); real first row, length n; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs (default true)
         logical, intent(out), optional :: used_dense !! true if pivoted LU was used
 
@@ -203,24 +250,42 @@ contains
         end if
     end subroutine solve_toeplitz_real_complex_matrix
 
-    subroutine solve_toeplitz_complex_real_matrix(c, b, x, status, r, check_finite, used_dense)
-        complex(dp), intent(in) :: c(:) !! complex first column, length n
-        real(dp), intent(in) :: b(:, :) !! real right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! complex solutions, shape (n,nrhs)
+    recursive subroutine solve_toeplitz_complex_real_matrix(c, b, x, status, r, check_finite, used_dense)
+        !! Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! n=size(c)>=0; the optional row has the same length as c.
+        !! Absent r uses c (real) or conjg(c) (complex).
+        !! With check_finite=true, r(1) is checked despite being ignored arithmetically.
+        !! h=size(b,2)>=0; zero right-hand-side columns and n=0 are permitted.
+        complex(dp), intent(in) :: c(:) !! shape (n); complex first column, length n
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); real right-hand sides, shape (n,nrhs)
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); complex solutions, shape (n,nrhs)
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! complex first row, length n; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (n); complex first row, length n; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs (default true)
         logical, intent(out), optional :: used_dense !! true if pivoted LU was used
 
         call solve_toeplitz_complex_matrix(c,cmplx(b,kind=dp),x,status,r,check_finite,used_dense)
     end subroutine solve_toeplitz_complex_real_matrix
 
-    subroutine solve_toeplitz_real_matrix(c, b, x, status, r, check_finite, used_dense)
-        real(dp), intent(in) :: c(:) !! first column, length n
-        real(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions, shape (n,nrhs); zero on failure
+    recursive subroutine solve_toeplitz_real_matrix(c, b, x, status, r, check_finite, used_dense)
+        !! Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! n=size(c)>=0; the optional row has the same length as c.
+        !! Absent r uses c (real) or conjg(c) (complex).
+        !! With check_finite=true, r(1) is checked despite being ignored arithmetically.
+        !! h=size(b,2)>=0; zero right-hand-side columns and n=0 are permitted.
+        real(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand sides, shape (n,nrhs)
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solutions, shape (n,nrhs); zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        real(dp), intent(in), optional :: r(:) !! first row, length n; r(1) ignored
+        real(dp), intent(in), optional :: r(:) !! shape (n); first row, length n; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs (default true)
         logical, intent(out), optional :: used_dense !! true if pivoted LU was used
         real(dp), allocatable :: cc(:), rr(:), a(:), d(:), next_a(:), next_d(:)
@@ -312,12 +377,21 @@ contains
         call dense_toeplitz_real(cc,rr,bb,x,status)
     end subroutine solve_toeplitz_real_matrix
 
-    subroutine solve_toeplitz_complex_matrix(c, b, x, status, r, check_finite, used_dense)
-        complex(dp), intent(in) :: c(:) !! first column, length n
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solutions, shape (n,nrhs); zero on failure
+    recursive subroutine solve_toeplitz_complex_matrix(c, b, x, status, r, check_finite, used_dense)
+        !! Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.
+        !! @dimension n = size(c,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! n=size(c)>=0; the optional row has the same length as c.
+        !! Absent r uses c (real) or conjg(c) (complex).
+        !! With check_finite=true, r(1) is checked despite being ignored arithmetically.
+        !! h=size(b,2)>=0; zero right-hand-side columns and n=0 are permitted.
+        complex(dp), intent(in) :: c(:) !! shape (n); first column, length n
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand sides, shape (n,nrhs)
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solutions, shape (n,nrhs); zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
-        complex(dp), intent(in), optional :: r(:) !! first row, length n; r(1) ignored
+        complex(dp), intent(in), optional :: r(:) !! shape (n); first row, length n; r(1) ignored
         logical, intent(in), optional :: check_finite !! reject nonfinite inputs (default true)
         logical, intent(out), optional :: used_dense !! true if pivoted LU was used
         complex(dp), allocatable :: cc(:), rr(:), a(:), d(:), next_a(:), next_d(:)
@@ -413,11 +487,13 @@ contains
         call dense_toeplitz_complex(cc,rr,bb,x,status)
     end subroutine solve_toeplitz_complex_matrix
 
-    subroutine dense_toeplitz_real(c, r, b, x, status)
-        real(dp), intent(in) :: c(:) !! normalized Toeplitz first column, length n
-        real(dp), intent(in) :: r(:) !! normalized Toeplitz first row, length n
-        real(dp), intent(in) :: b(:, :) !! normalized right-hand sides, shape (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions or zeros, shape (n,nrhs)
+    recursive subroutine dense_toeplitz_real(c, r, b, x, status)
+        !! Solve a normalized Toeplitz system using pivoted dense LU.
+        !! n=size(c)>=1; h=size(b,2)>=0; all columns/rows describe one normalized square system.
+        real(dp), intent(in) :: c(:) !! shape (n); normalized Toeplitz first column, length n
+        real(dp), intent(in) :: r(:) !! shape (n); normalized Toeplitz first row, length n
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); normalized right-hand sides, shape (n,nrhs)
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solutions or zeros, shape (n,nrhs)
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), allocatable :: a(:, :), lu(:, :)
         integer, allocatable :: piv(:)
@@ -433,11 +509,13 @@ contains
         call lu_solve(lu,piv,b,x,status)
     end subroutine dense_toeplitz_real
 
-    subroutine dense_toeplitz_complex(c, r, b, x, status)
-        complex(dp), intent(in) :: c(:) !! normalized Toeplitz first column, length n
-        complex(dp), intent(in) :: r(:) !! normalized Toeplitz first row, length n
-        complex(dp), intent(in) :: b(:, :) !! normalized right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solutions or zeros, shape (n,nrhs)
+    recursive subroutine dense_toeplitz_complex(c, r, b, x, status)
+        !! Solve a normalized complex Toeplitz system using pivoted dense LU.
+        !! n=size(c)>=1; h=size(b,2)>=0; all columns/rows describe one normalized square system.
+        complex(dp), intent(in) :: c(:) !! shape (n); normalized Toeplitz first column, length n
+        complex(dp), intent(in) :: r(:) !! shape (n); normalized Toeplitz first row, length n
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); normalized right-hand sides, shape (n,nrhs)
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solutions or zeros, shape (n,nrhs)
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp), allocatable :: a(:, :), lu(:, :)
         integer, allocatable :: piv(:)
@@ -453,17 +531,17 @@ contains
         call lu_solve(lu,piv,b,x,status)
     end subroutine dense_toeplitz_complex
 
-    pure logical function finite_complex_scalar(z) result(ok)
+    recursive pure logical function finite_complex_scalar(z) result(ok)
         complex(dp), intent(in) :: z !! scalar tested for finite real and imaginary parts
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex_scalar
 
-    pure logical function finite_complex_vector(z) result(ok)
+    recursive pure logical function finite_complex_vector(z) result(ok)
         complex(dp), intent(in) :: z(:) !! vector tested for finite values
         ok = all(ieee_is_finite(real(z,dp))) .and. all(ieee_is_finite(aimag(z)))
     end function finite_complex_vector
 
-    pure logical function finite_complex_matrix(z) result(ok)
+    recursive pure logical function finite_complex_matrix(z) result(ok)
         complex(dp), intent(in) :: z(:, :) !! matrix tested for finite values
         ok = all(ieee_is_finite(real(z,dp))) .and. all(ieee_is_finite(aimag(z)))
     end function finite_complex_matrix

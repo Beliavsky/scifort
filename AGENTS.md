@@ -173,6 +173,8 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed dense triangular, reusable LU/Cholesky and determinant/inverse overloads
   also opt into the prototype.
   Reviewed packed-band solves and reusable band LU/Cholesky overloads also opt in.
+  Reviewed Toeplitz constructors/solvers and tridiagonal/banded eigenvalue overloads
+  also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

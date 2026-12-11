@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_toeplitz.f90",
+  "module": "scifort_linalg_toeplitz",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_toeplitz_rr",
+  "header_guard": "SCIFORT_GENERATED_TOEPLITZ_RR_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "toeplitz": "toeplitz_real",
+    "solve_toeplitz": "solve_toeplitz_real_vector"
+  },
+  "argument_docs": {
+    "n": "reviewed n extent or capacity",
+    "m": "reviewed m extent or capacity",
+    "has_row": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "toeplitz": {
+      "symbol": "scifort_toeplitz_rr_toeplitz_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "r": [
+          "m"
+        ],
+        "t": [
+          "n",
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Construct a rectangular Toeplitz matrix, using a conjugate row when absent.",
+      "shape_contract": true,
+      "argument_docs": {
+        "c": "first column, length n (may be zero)",
+        "t": "Toeplitz matrix",
+        "status": "linalg_status_* outcome",
+        "r": "first row, length m; r(1) ignored"
+      },
+      "recursive_adapter": true,
+      "optional_arrays": {
+        "r": "has_row"
+      }
+    },
+    "solve_toeplitz": {
+      "symbol": "scifort_toeplitz_rr_solve_toeplitz_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n"
+        ],
+        "r": [
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve Toeplitz systems by bordering, with pivoted dense LU as a safety fallback.",
+      "shape_contract": true,
+      "argument_docs": {
+        "c": "first column, length n",
+        "b": "right-hand side, length n",
+        "x": "solution vector, length n; zero on failure",
+        "status": "linalg_status_* outcome",
+        "r": "first row, length n; r(1) ignored",
+        "check_finite": "reject nonfinite inputs (default true)",
+        "used_dense": "true if pivoted LU was used"
+      },
+      "recursive_adapter": true,
+      "optional_arrays": {
+        "r": "has_row"
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "used_dense": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "required_optional_outputs": [
+        "used_dense"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/toeplitz_rr_generated.f90",
+    "header": "include/scifort_generated_toeplitz_rr.h",
+    "coverage": "bindings/cabi_config/toeplitz_rr_coverage.json",
+    "shape_documentation": "docs/toeplitz_rr_shapes.md"
+  }
+}

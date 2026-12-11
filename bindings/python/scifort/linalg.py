@@ -25,6 +25,12 @@ class BandedLUFactor(NamedTuple):
     upper: int
 
 
+class ToeplitzSolveResult(NamedTuple):
+    """SciFort extension: solution plus whether native pivoted dense LU was used."""
+    x: np.ndarray
+    used_dense: bool
+
+
 def _numeric(value,name,rank):
     array=np.asarray(value)
     if array.dtype.kind not in 'biufc':raise TypeError(f'{name} must contain numeric values')
@@ -405,3 +411,86 @@ class LinearAlgebra:
         cb=_numeric(cb_and_lower[0],'cb',2);b=self._right_hand_side(b)
         return self._checked(self._banded_group(cb,b).cho_solve_banded(
             cb,b,lower=cb_and_lower[1]))['x']
+
+    def toeplitz(self,c,r=None):
+        """Construct a finite rectangular Toeplitz matrix; absent row uses conjugate c."""
+        c=_numeric(c,'c',1)
+        if r is not None:r=_numeric(r,'r',1)
+        group=self._decompositions['toeplitz_cc' if np.iscomplexobj(c) or np.iscomplexobj(r) else 'toeplitz_rr']
+        return self._checked(group.toeplitz(c,r,m=c.size if r is None else r.size))['t']
+
+    def solve_toeplitz(self,c_or_cr,b,check_finite=True,*,return_info=False):
+        """Solve from c or (c,r); return_info is a SciFort extension reporting dense fallback."""
+        if isinstance(c_or_cr,tuple):
+            if len(c_or_cr)!=2:raise ValueError('c_or_cr must be c or a tuple (c,r)')
+            c,r=c_or_cr
+        else:c,r=c_or_cr,None
+        c=_numeric(c,'c',1)
+        if r is not None:r=_numeric(r,'r',1)
+        b=self._right_hand_side(b)
+        category=('c' if np.iscomplexobj(c) or np.iscomplexobj(r) else 'r')+('c' if np.iscomplexobj(b) else 'r')
+        group=self._decompositions['toeplitz_'+category+('_matrix' if b.ndim==2 else '')]
+        out=self._checked(group.solve_toeplitz(c,b,r,check_finite=check_finite))
+        return ToeplitzSolveResult(out['x'],out['used_dense']) if return_info else out['x']
+
+    @staticmethod
+    def _spectral_selection(n,select,select_range):
+        if not isinstance(select,str) or select.lower() not in ('a','i','v'):
+            raise ValueError('select must be a, i or v')
+        select=select.lower()
+        if select=='a':
+            if select_range is not None:raise ValueError('select_range requires select=i or v')
+            return None,None,n
+        limits=np.asarray(select_range)
+        if limits.shape!=(2,):raise ValueError('select_range must contain two endpoints')
+        if select=='i':
+            if limits.dtype.kind not in 'iu':raise TypeError('index endpoints must be integers')
+            low,high=(int(v) for v in limits)
+            if not 0<=low<=high<n:raise ValueError('index selection requires 0 <= low <= high < n')
+            return np.array([low+1,high+1],dtype=np.intc),None,high-low+1
+        if limits.dtype.kind not in 'biuf':raise TypeError('value endpoints must be real')
+        low,high=(float(v) for v in limits)
+        if np.isnan(limits).any() or not low<high:raise ValueError('value selection requires low < high without NaNs')
+        return None,np.array([low,high]),n
+
+    def _tridiagonal_spectrum(self,d,e,values_only,select,select_range,max_iterations,tol,eigenvector_method):
+        d=_numeric(d,'d',1);e=_numeric(e,'e',1)
+        if np.iscomplexobj(d) or np.iscomplexobj(e):raise TypeError('tridiagonal diagonals must be real')
+        indices,interval,capacity=self._spectral_selection(d.size,select,select_range)
+        options=dict(subset_by_index=indices,subset_by_value=interval,max_iterations=max_iterations,
+                     tol=tol,k=capacity)
+        group=self._decompositions['tridiagonal_eigen']
+        if values_only:out=self._checked(group.eigvalsh_tridiagonal(d,e,**options))
+        else:out=self._checked(group.eigh_tridiagonal(d,e,j=capacity,eigenvector_method=eigenvector_method,**options))
+        count=out['num_selected'];w=out['w'][:count].copy()
+        return w if values_only else (w,out['z'][:,:count].copy(order='F'))
+
+    def eigh_tridiagonal(self,d,e,eigvals_only=False,select='a',select_range=None,*,
+                         max_iterations=None,tol=None,eigenvector_method='auto'):
+        """Return full/selected real tridiagonal eigenpairs; index endpoints are zero-based."""
+        return self._tridiagonal_spectrum(d,e,eigvals_only,select,select_range,max_iterations,tol,eigenvector_method)
+
+    def eigvalsh_tridiagonal(self,d,e,select='a',select_range=None,*,max_iterations=None,tol=None):
+        """Return full/selected real tridiagonal eigenvalues with native QL/Sturm methods."""
+        return self._tridiagonal_spectrum(d,e,True,select,select_range,max_iterations,tol,'auto')
+
+    def _banded_spectrum(self,a_band,lower,values_only,select,select_range,max_iterations,tol,method,values_entry):
+        ab=_numeric(a_band,'a_band',2)
+        indices,interval,capacity=self._spectral_selection(ab.shape[1],select,select_range)
+        group=self._decompositions['banded_eigen_complex' if np.iscomplexobj(ab) else 'banded_eigen_real']
+        options=dict(lower=lower,subset_by_index=indices,subset_by_value=interval,
+                     max_iterations=max_iterations,tol=tol,method=method,k=capacity)
+        if values_entry:out=self._checked(group.eigvals_banded(ab,**options))
+        else:out=self._checked(group.eig_banded(ab,want_z=int(not values_only),j=capacity,**options))
+        count=out['num_selected'];w=out['w'][:count].copy()
+        return w if values_only else (w,out['z'][:,:count].copy(order='F'))
+
+    def eig_banded(self,a_band,lower=False,eigvals_only=False,*,select='a',select_range=None,
+                   max_iterations=None,tol=None,method='auto'):
+        """Return full/selected packed-band eigenpairs; native method is a SciFort extension."""
+        return self._banded_spectrum(a_band,lower,eigvals_only,select,select_range,max_iterations,tol,method,False)
+
+    def eigvals_banded(self,a_band,lower=False,*,select='a',select_range=None,
+                       max_iterations=None,tol=None,method='auto'):
+        """Return full/selected packed-band eigenvalues, including native Sturm/bulge methods."""
+        return self._banded_spectrum(a_band,lower,True,select,select_range,max_iterations,tol,method,True)

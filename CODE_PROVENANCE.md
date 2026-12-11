@@ -1,3 +1,20 @@
+## Toeplitz and structured spectrum interfaces
+
+The eleven consuming manifests, generated explicit-shape adapters, Python layout
+facade and interface fixtures are original MIT code. They call existing public
+Toeplitz and tridiagonal/banded eigenvalue APIs. No Toeplitz recurrence, eigensolver,
+dense fallback algorithm, external implementation, coefficient, dependency or
+license text is imported. Existing numerical provenance and notices remain
+authoritative for all native implementations and their transitive dependencies.
+
+Native changes add public/private purpose and shape documentation; reviewed
+Toeplitz procedures explicitly declare recursion after checking for saved state.
+AST comparison preserves executable statements, imports, signatures and expanded
+declarations. Independent SciPy/NumPy references, eigenpair residuals and direct
+native/C comparisons validate transport and result conventions. See
+`docs/structured_linalg_c_api.md` for capacities, optional presence, failure
+metadata, compatibility differences and focused validation scope.
+
 ## Portable logical output generation
 
 The scalar logical-output codec and independent fixtures are original MIT code.

@@ -1,3 +1,14 @@
+## 2026-12-11 - Toeplitz and structured spectrum interfaces
+
+- Generate all ten Toeplitz and six tridiagonal/banded eigenvalue overloads,
+  including mixed coefficient/RHS categories and native fallback metadata.
+- Expose full, index and value spectra, native method controls, independent raw
+  output capacities and selected counts without duplicating numerical algorithms.
+- Document public/private shape constraints and procedure purposes. Review
+  Toeplitz reentry while preserving native numerical statements and signatures.
+- Validate both profiles with exact native/C comparisons, strict C/C++ clients,
+  references, original/dependent native assertions and concurrent Toeplitz calls.
+
 ## 2026-12-11 - Portable logical output generation
 
 - Generate scalar native logical outputs through reviewed C integer mappings;

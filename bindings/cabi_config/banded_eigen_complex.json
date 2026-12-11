@@ -1,0 +1,230 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_banded_eigen.f90",
+  "module": "scifort_linalg_banded_eigen",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_banded_eigen_complex",
+  "header_guard": "SCIFORT_GENERATED_BANDED_EIGEN_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "eigh_tridiagonal": "Covered by another reviewed structured-matrix manifest.",
+    "eigvalsh_tridiagonal": "Covered by another reviewed structured-matrix manifest."
+  },
+  "generic_specifics": {
+    "eig_banded": "eig_banded_complex",
+    "eigvals_banded": "eigvals_banded_complex"
+  },
+  "argument_docs": {
+    "r": "reviewed r extent or capacity",
+    "n": "reviewed n extent or capacity",
+    "k": "reviewed k extent or capacity",
+    "j": "reviewed j extent or capacity",
+    "p": "reviewed p extent or capacity",
+    "q": "reviewed q extent or capacity",
+    "has_subset_index": "0 absent; 1 present",
+    "has_subset_value": "0 absent; 1 present",
+    "want_z": "0 absent; 1 present",
+    "has_max_iterations": "0 absent; 1 present",
+    "has_tol": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "eig_banded": {
+      "symbol": "scifort_banded_eigen_complex_eig_banded_f64",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "j",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 2
+        },
+        {
+          "name": "q",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "ab": [
+          "r",
+          "n"
+        ],
+        "w": [
+          "k"
+        ],
+        "z": [
+          "n",
+          "j"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "subset_by_value": [
+          "q"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute full or selected symmetric/Hermitian packed-band eigenpairs.",
+      "shape_contract": true,
+      "argument_docs": {
+        "ab": "SciPy-packed Hermitian bands, (kd+1,n)",
+        "w": "selected ascending eigenvalues, capacity >= count",
+        "status": "success, invalid shape, or failed convergence",
+        "z": "eigenvectors (n,capacity)",
+        "lower": "lower-band storage, default false",
+        "max_iterations": "QL or bisection limit",
+        "subset_by_index": "one-based inclusive indices",
+        "subset_by_value": "half-open interval (low,high]",
+        "num_selected": "number of selected eigenpairs",
+        "tol": "absolute bisection tolerance, >=0",
+        "method": "auto, inverse, bulge, or dense"
+      },
+      "optional_arrays": {
+        "subset_by_index": "has_subset_index",
+        "subset_by_value": "has_subset_value"
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "tol": "has_tol"
+      },
+      "optional_outputs": {
+        "z": "want_z"
+      },
+      "output_error_status": 6,
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "inverse": 1,
+          "bulge": 2,
+          "dense": 3
+        }
+      }
+    },
+    "eigvals_banded": {
+      "symbol": "scifort_banded_eigen_complex_eigvals_banded_f64",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 2
+        },
+        {
+          "name": "q",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "ab": [
+          "r",
+          "n"
+        ],
+        "w": [
+          "k"
+        ],
+        "subset_by_index": [
+          "p"
+        ],
+        "subset_by_value": [
+          "q"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute full or selected symmetric/Hermitian packed-band eigenvalues.",
+      "shape_contract": true,
+      "argument_docs": {
+        "ab": "diagonal-ordered Hermitian bands",
+        "w": "eigenvalues; selected-capacity array for subsets",
+        "status": "linalg_status_* outcome",
+        "lower": "lower packing, default false",
+        "max_iterations": "iteration limit, default automatic",
+        "subset_by_index": "one-based inclusive index selection",
+        "subset_by_value": "half-open (low,high] interval",
+        "num_selected": "selected eigenvalue count",
+        "tol": "bisection absolute tolerance, >=0",
+        "method": "auto (default), sturm, bulge, dense"
+      },
+      "optional_arrays": {
+        "subset_by_index": "has_subset_index",
+        "subset_by_value": "has_subset_value"
+      },
+      "explicit_input_shapes": {
+        "subset_by_index": [
+          2
+        ],
+        "subset_by_value": [
+          2
+        ]
+      },
+      "required_optional_outputs": [
+        "num_selected"
+      ],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "tol": "has_tol"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "sturm": 1,
+          "bulge": 2,
+          "dense": 3
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/banded_eigen_complex_generated.f90",
+    "header": "include/scifort_generated_banded_eigen_complex.h",
+    "coverage": "bindings/cabi_config/banded_eigen_complex_coverage.json",
+    "shape_documentation": "docs/banded_eigen_complex_shapes.md"
+  }
+}

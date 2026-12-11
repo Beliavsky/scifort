@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4109 |
+| exports | 4115 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2802 |
+| array_adapters | 2805 |
 | elementwise | 1192 |
-| python | 4016 |
+| python | 4022 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2850,6 +2850,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_banded | lu_solve_banded |  |  | scifort_complex_lu_solve_banded_matrix_f64 |  | banded_complex_matrix.lu_solve_banded |
 | scifort_linalg_banded | solve_banded |  |  | scifort_complex_solve_banded_matrix_f64 |  | banded_complex_matrix.solve_banded |
 | scifort_linalg_banded | solveh_banded |  |  | scifort_complex_solveh_banded_matrix_f64 |  | banded_complex_matrix.solveh_banded |
+| scifort_linalg_banded_eigen | eig_banded |  |  | scifort_banded_eigen_complex_eig_banded_f64 |  | banded_eigen_complex.eig_banded |
+| scifort_linalg_banded_eigen | eigh_tridiagonal |  |  |  |  | tridiagonal_eigen.eigh_tridiagonal |
+| scifort_linalg_banded_eigen | eigvals_banded |  |  | scifort_banded_eigen_complex_eigvals_banded_f64 |  | banded_eigen_complex.eigvals_banded |
+| scifort_linalg_banded_eigen | eigvalsh_tridiagonal |  |  |  |  | tridiagonal_eigen.eigvalsh_tridiagonal |
 | scifort_linalg_dense | cho_factor |  |  |  |  | dense_complex.cho_factor |
 | scifort_linalg_dense | cho_solve |  |  | scifort_complex_cho_solve_matrix_f64 |  | dense_complex_matrix.cho_solve |
 | scifort_linalg_dense | cholesky |  |  |  |  | dense_complex.cholesky |
@@ -2879,6 +2883,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_svd | svd |  |  | scifort_complex_svd_f64 |  | svd_complex.svd |
 | scifort_linalg_svd | svd_lstsq |  |  | scifort_complex_svd_lstsq_f64 |  | svd_complex.svd_lstsq |
 | scifort_linalg_svd | svdvals |  |  | scifort_complex_svdvals_f64 |  | svd_complex.svdvals |
+| scifort_linalg_toeplitz | solve_toeplitz |  |  | scifort_toeplitz_cc_matrix_solve_toeplitz_f64 |  | toeplitz_cc_matrix.solve_toeplitz |
+| scifort_linalg_toeplitz | toeplitz |  |  |  |  | toeplitz_cc.toeplitz |
 | scifort_loggamma_probability_bridge | loggamma_cdf | scifort_loggamma_cdf_f64 | scifort_loggamma_cdf_vec_f64 |  | scifort_loggamma_cdf_elementwise_f64 | loggamma.cdf |
 | scifort_loggamma_probability_bridge | loggamma_isf | scifort_loggamma_isf_f64 | scifort_loggamma_isf_vec_f64 |  | scifort_loggamma_isf_elementwise_f64 | loggamma.isf |
 | scifort_loggamma_probability_bridge | loggamma_logcdf | scifort_loggamma_logcdf_f64 | scifort_loggamma_logcdf_vec_f64 |  | scifort_loggamma_logcdf_elementwise_f64 | loggamma.logcdf |

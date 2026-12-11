@@ -279,5 +279,16 @@
   "banded_real.json",
   "banded_real_matrix.json",
   "banded_complex.json",
-  "banded_complex_matrix.json"
+  "banded_complex_matrix.json",
+  "toeplitz_rr.json",
+  "toeplitz_rr_matrix.json",
+  "toeplitz_rc.json",
+  "toeplitz_rc_matrix.json",
+  "toeplitz_cr.json",
+  "toeplitz_cr_matrix.json",
+  "toeplitz_cc.json",
+  "toeplitz_cc_matrix.json",
+  "tridiagonal_eigen.json",
+  "banded_eigen_real.json",
+  "banded_eigen_complex.json"
 ]
