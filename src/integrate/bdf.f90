@@ -114,7 +114,7 @@ module scifort_integrate_bdf
 
 contains
 
-    subroutine bdf_initialize(state, fun, t, y, f, direction, h_abs, rtol, atol, &
+    recursive subroutine bdf_initialize(state, fun, t, y, f, direction, h_abs, rtol, atol, &
             njev, jac, lband, uband, defer_jacobian, atol_vector, jac_matrix, &
             jac_sparsity, fun_vectorized, jac_sparse_matrix, jac_sparse, rtol_vector, &
             max_order)
@@ -223,7 +223,7 @@ contains
         end if
     end subroutine bdf_initialize
 
-    subroutine bdf_advance(state, fun, t, t_bound, direction, rtol, atol, max_step, &
+    recursive subroutine bdf_advance(state, fun, t, t_bound, direction, rtol, atol, max_step, &
             y_new, t_new, dense_d, dense_h, dense_order, dense_anchor, nfev, njev, &
             nlu, attempt_limit, attempts, rejected, status, jac, min_step_user, lband, uband, &
             f_new_out, atol_vector, jac_sparsity, fun_vectorized, jac_sparse, rtol_vector)
@@ -638,7 +638,7 @@ contains
         if (present(f_new_out)) f_new_out = (d_corr + psi) / c
     end subroutine bdf_advance
 
-    subroutine bdf_advance_odepack(state, fun, t, t_bound, direction, rtol, atol, &
+    recursive subroutine bdf_advance_odepack(state, fun, t, t_bound, direction, rtol, atol, &
             max_step, y_new, t_new, dense_d, dense_h, dense_order, dense_anchor, nfev, &
             njev, nlu, attempt_limit, attempts, rejected, status, jac, min_step_user, &
             lband, uband, f_new_out, rtol_vector)
@@ -1013,7 +1013,7 @@ contains
         end if
     end subroutine bdf_advance_odepack
 
-    subroutine solve_odepack_chord(fun, t_new, yh, h, el0, tesco2, scale, order, lu, piv, &
+    recursive subroutine solve_odepack_chord(fun, t_new, yh, h, el0, tesco2, scale, order, lu, piv, &
             crate, f_initial, y, acor, converged, n_iter, nfev, status)
         procedure(bdf_rhs) :: fun !! right-hand side callback
         real(dp), intent(in) :: t_new !! trial endpoint
@@ -1097,7 +1097,7 @@ contains
     end subroutine solve_odepack_chord
 
 
-    subroutine odepack_bdf_coefficients(order, el, tesco)
+    recursive subroutine odepack_bdf_coefficients(order, el, tesco)
         integer, intent(in) :: order !! BDF order, 1 through 5
         real(dp), intent(out) :: el(:) !! correction polynomial coefficients
         real(dp), intent(out) :: tesco(3) !! lower/current/upper error-test constants
@@ -1133,7 +1133,7 @@ contains
         end do
     end subroutine odepack_bdf_coefficients
 
-    subroutine predict_nordsieck(yh, order)
+    recursive subroutine predict_nordsieck(yh, order)
         real(dp), intent(inout) :: yh(:, :) !! Nordsieck array to advance one unit step
         integer, intent(in) :: order !! active polynomial order
 
@@ -1147,7 +1147,7 @@ contains
         end do
     end subroutine predict_nordsieck
 
-    subroutine rescale_nordsieck(yh, order, factor)
+    recursive subroutine rescale_nordsieck(yh, order, factor)
         real(dp), intent(inout) :: yh(:, :) !! Nordsieck array to rescale in place
         integer, intent(in) :: order !! active polynomial order
         real(dp), intent(in) :: factor !! new step divided by old step
@@ -1162,7 +1162,7 @@ contains
         end do
     end subroutine rescale_nordsieck
 
-    subroutine nordsieck_to_backward_differences(yh, order, d)
+    recursive subroutine nordsieck_to_backward_differences(yh, order, d)
         real(dp), intent(in) :: yh(:, :) !! endpoint Nordsieck polynomial
         integer, intent(in) :: order !! polynomial order
         real(dp), intent(out) :: d(:, :) !! backward-difference representation
@@ -1192,7 +1192,7 @@ contains
         end do
     end subroutine nordsieck_to_backward_differences
 
-    pure real(dp) function odepack_step_factor(error_norm, exponent_denominator, &
+    recursive pure real(dp) function odepack_step_factor(error_norm, exponent_denominator, &
             coefficient) result(value)
         real(dp), intent(in) :: error_norm !! normalized local-error estimate
         integer, intent(in) :: exponent_denominator !! positive adaptation exponent denominator
@@ -1208,7 +1208,7 @@ contains
         end if
     end function odepack_step_factor
 
-    subroutine solve_bdf_system(fun, t_new, y_predict, c, psi, lu, piv, scale, tol, &
+    recursive subroutine solve_bdf_system(fun, t_new, y_predict, c, psi, lu, piv, scale, tol, &
             y, d, converged, n_iter, nfev, status, f_initial, use_max_norm, sparse_lu)
         procedure(bdf_rhs) :: fun !! right-hand side callback
         real(dp), intent(in) :: t_new !! trial-step endpoint
@@ -1311,7 +1311,7 @@ contains
         end do
     end subroutine solve_bdf_system
 
-    subroutine bdf_dense_state(t_anchor, h, order, d, tq, yq)
+    recursive subroutine bdf_dense_state(t_anchor, h, order, d, tq, yq)
         real(dp), intent(in) :: t_anchor !! full accepted BDF endpoint anchoring the polynomial
         real(dp), intent(in) :: h !! signed BDF difference spacing used by the dense polynomial
         integer, intent(in) :: order !! BDF dense polynomial order, 1 through 5
@@ -1333,7 +1333,7 @@ contains
         end do
     end subroutine bdf_dense_state
 
-    subroutine evaluate_user_jacobian(jac_fun, t, y, jac, lband, uband)
+    recursive subroutine evaluate_user_jacobian(jac_fun, t, y, jac, lband, uband)
         procedure(bdf_jacobian) :: jac_fun !! user Jacobian callback
         real(dp), intent(in) :: t !! Jacobian evaluation time
         real(dp), intent(in) :: y(:) !! Jacobian evaluation state
@@ -1359,7 +1359,7 @@ contains
         call unpack_banded_jacobian(packed, lower, upper, jac)
     end subroutine evaluate_user_jacobian
 
-    subroutine unpack_banded_jacobian(packed, lband, uband, jac)
+    recursive subroutine unpack_banded_jacobian(packed, lband, uband, jac)
         real(dp), intent(in) :: packed(:, :) !! packed band matrix, diagonals by row
         integer, intent(in) :: lband !! lower Jacobian bandwidth
         integer, intent(in) :: uband !! upper Jacobian bandwidth
@@ -1377,7 +1377,7 @@ contains
     end subroutine unpack_banded_jacobian
 
 
-    subroutine odepack_numerical_jacobian(fun, t, y, y_weight, f, h_step, rtol, atol, &
+    recursive subroutine odepack_numerical_jacobian(fun, t, y, y_weight, f, h_step, rtol, atol, &
             jac, lband, uband, nfev_jac)
         procedure(bdf_rhs) :: fun !! right-hand side callback used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -1452,7 +1452,7 @@ contains
         end do
     end subroutine odepack_numerical_jacobian
 
-    subroutine numerical_banded_jacobian(fun, t, y, f, atol, factor, jac, lband, uband, &
+    recursive subroutine numerical_banded_jacobian(fun, t, y, f, atol, factor, jac, lband, uband, &
             nfev_jac)
         procedure(bdf_rhs) :: fun !! right-hand side callback used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -1551,7 +1551,7 @@ contains
         end do
     end subroutine numerical_banded_jacobian
 
-    subroutine numerical_jacobian(fun, t, y, f, atol, factor, jac, lband, uband, &
+    recursive subroutine numerical_jacobian(fun, t, y, f, atol, factor, jac, lband, uband, &
             nfev_jac, jac_sparsity, fun_vectorized)
         procedure(bdf_rhs) :: fun !! scalar right-hand side callback used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -1709,7 +1709,7 @@ contains
         end do
     end subroutine numerical_jacobian
 
-    subroutine numerical_jacobian_at_point(fun, t, y, atol, factor, jac, lband, uband, &
+    recursive subroutine numerical_jacobian_at_point(fun, t, y, atol, factor, jac, lband, uband, &
             nfev_jac, jac_sparsity, fun_vectorized)
         procedure(bdf_rhs) :: fun !! scalar right-hand side callback used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -1741,7 +1741,7 @@ contains
     end subroutine numerical_jacobian_at_point
 
 
-    subroutine numerical_sparse_jacobian(fun, t, y, f, atol, factor, jac, sparsity, &
+    recursive subroutine numerical_sparse_jacobian(fun, t, y, f, atol, factor, jac, sparsity, &
             fun_vectorized)
         procedure(bdf_rhs) :: fun !! scalar right-hand side callback used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -1857,7 +1857,7 @@ contains
         end do
     end subroutine numerical_sparse_jacobian
 
-    subroutine numerical_sparse_jacobian_at_point(fun, t, y, atol, factor, jac, sparsity, &
+    recursive subroutine numerical_sparse_jacobian_at_point(fun, t, y, atol, factor, jac, sparsity, &
             fun_vectorized)
         procedure(bdf_rhs) :: fun !! scalar right-hand side callback used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -1884,7 +1884,7 @@ contains
             fun_vectorized)
     end subroutine numerical_sparse_jacobian_at_point
 
-    logical function sparse_jacobian_is_valid(jac, n) result(valid)
+    recursive logical function sparse_jacobian_is_valid(jac, n) result(valid)
         type(ivp_sparse_matrix), intent(in) :: jac !! sparse Jacobian returned by a callback
         integer, intent(in) :: n !! required square matrix order
 
@@ -1894,7 +1894,7 @@ contains
     end function sparse_jacobian_is_valid
 
 
-    subroutine factor_newton_matrix(jac, c, lu, piv, info)
+    recursive subroutine factor_newton_matrix(jac, c, lu, piv, info)
         real(dp), intent(in) :: jac(:, :) !! Jacobian matrix
         real(dp), intent(in) :: c !! BDF nonlinear-system scale h/alpha(order)
         real(dp), intent(out) :: lu(:, :) !! LU factors of I-cJ
@@ -1910,7 +1910,7 @@ contains
         call lu_factor(lu, piv, info)
     end subroutine factor_newton_matrix
 
-    subroutine lu_factor(a, piv, info)
+    recursive subroutine lu_factor(a, piv, info)
         real(dp), intent(inout) :: a(:, :) !! square matrix, overwritten by compact LU factors
         integer, intent(out) :: piv(:) !! row pivot selected at each elimination column
         integer, intent(out) :: info !! zero on success; nonzero for numerical singularity
@@ -1947,7 +1947,7 @@ contains
         end do
     end subroutine lu_factor
 
-    subroutine lu_solve(lu, piv, b, x, info)
+    recursive subroutine lu_solve(lu, piv, b, x, info)
         real(dp), intent(in) :: lu(:, :) !! compact LU factors
         integer, intent(in) :: piv(:) !! row pivots from lu_factor
         real(dp), intent(in) :: b(:) !! right-hand side
@@ -1982,7 +1982,7 @@ contains
         end do
     end subroutine lu_solve
 
-    subroutine change_d(d, order, factor)
+    recursive subroutine change_d(d, order, factor)
         real(dp), intent(inout) :: d(:, :) !! backward-difference table to transform in place
         integer, intent(in) :: order !! current BDF order
         real(dp), intent(in) :: factor !! new step size divided by old step size
@@ -2010,13 +2010,13 @@ contains
         d(:, 1:order + 1) = matmul(d(:, 1:order + 1), ru(0:order, 0:order))
     end subroutine change_d
 
-    pure real(dp) function rms_norm(x) result(value)
+    recursive pure real(dp) function rms_norm(x) result(value)
         real(dp), intent(in) :: x(:) !! scaled vector whose RMS norm is requested
 
         value = sqrt(sum(x * x) / real(size(x), dp))
     end function rms_norm
 
-    pure real(dp) function error_factor(error_norm, exponent_denominator) result(value)
+    recursive pure real(dp) function error_factor(error_norm, exponent_denominator) result(value)
         real(dp), intent(in) :: error_norm !! normalized local-error estimate
         integer, intent(in) :: exponent_denominator !! positive denominator for adaptation exponent
 

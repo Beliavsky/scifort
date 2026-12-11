@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4036 |
+| exports | 4045 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2738 |
+| array_adapters | 2747 |
 | elementwise | 1192 |
-| python | 3943 |
+| python | 3952 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3121,6 +3121,15 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_norminvgauss_probability_bridge | norminvgauss_pdf | scifort_norminvgauss_pdf_f64 | scifort_norminvgauss_pdf_vec_f64 |  | scifort_norminvgauss_pdf_elementwise_f64 | norminvgauss.pdf |
 | scifort_norminvgauss_probability_bridge | norminvgauss_ppf | scifort_norminvgauss_ppf_f64 | scifort_norminvgauss_ppf_vec_f64 |  | scifort_norminvgauss_ppf_elementwise_f64 | norminvgauss.ppf |
 | scifort_norminvgauss_probability_bridge | norminvgauss_sf | scifort_norminvgauss_sf_f64 | scifort_norminvgauss_sf_vec_f64 |  | scifort_norminvgauss_sf_elementwise_f64 | norminvgauss.sf |
+| scifort_ode_bridge | ode_arrays |  |  | scifort_ode_arrays_f64 |  | ode.arrays |
+| scifort_ode_bridge | ode_dense |  |  | scifort_ode_dense_f64 |  | ode.dense |
+| scifort_ode_bridge | ode_destroy |  |  | scifort_ode_destroy_f64 |  | ode.destroy |
+| scifort_ode_bridge | ode_diagnostics |  |  | scifort_ode_diagnostics_f64 |  | ode.diagnostics |
+| scifort_ode_bridge | ode_event |  |  | scifort_ode_event_f64 |  | ode.event |
+| scifort_ode_bridge | ode_info |  |  | scifort_ode_info_f64 |  | ode.info |
+| scifort_ode_bridge | ode_message |  |  | scifort_ode_message_f64 |  | ode.message |
+| scifort_ode_bridge | ode_odeint |  |  | scifort_ode_odeint_f64 |  | ode.odeint |
+| scifort_ode_bridge | ode_solve |  |  | scifort_ode_solve_f64 |  | ode.solve |
 | scifort_ortho_group | ortho_group_rvs |  |  | scifort_ortho_group_rvs_f64 |  | ortho_group.rvs |
 | scifort_ortho_group | ortho_group_rvs_array |  |  | scifort_ortho_group_rvs_array_f64 |  | ortho_group.rvs_array |
 | scifort_ortho_group | ortho_group_status_invalid_shape |  |  |  |  |  |

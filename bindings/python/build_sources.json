@@ -71,6 +71,7 @@
     "multivariate_t",
     "nested_integration",
     "normal_inverse_gamma",
+    "ode",
     "ortho_group",
     "parabolic_cylinder_values",
     "plot_callbacks",
@@ -1757,6 +1758,10 @@
       "src/c_api/norminvgauss_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/ode_generated.f90": [
+      "src/c_api/ode_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/ortho_group_generated.f90": [
       "src/c_api/rng_bridge.f90",
       "src/kinds.f90",
@@ -2429,6 +2434,13 @@
       "src/kinds.f90",
       "src/stats/norminvgauss.f90"
     ],
+    "src/c_api/ode_bridge.f90": [
+      "src/integrate/ivp.f90",
+      "src/integrate/odeint.f90",
+      "src/integrate/sparse_jacobian.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/c_api/parabolic_cylinder_values_bridge.f90": [
       "src/kinds.f90",
       "src/special/parabolic_cylinder.f90"
@@ -3035,20 +3047,47 @@
       "src/stats/hypergeom.f90",
       "src/stats/normal.f90"
     ],
+    "src/integrate/bdf.f90": [
+      "src/integrate/jacobian_fd.f90",
+      "src/integrate/sparse_jacobian.f90",
+      "src/integrate/sparse_lu.f90",
+      "src/kinds.f90"
+    ],
     "src/integrate/cubature.f90": [
       "src/integrate/quadrature.f90",
       "src/kinds.f90",
       "src/math.f90",
       "src/special/orthogonal_roots.f90"
     ],
+    "src/integrate/dop853.f90": [
+      "src/kinds.f90"
+    ],
+    "src/integrate/ivp.f90": [
+      "src/integrate/bdf.f90",
+      "src/integrate/dop853.f90",
+      "src/integrate/lsoda.f90",
+      "src/integrate/radau.f90",
+      "src/integrate/sparse_jacobian.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/integrate/jacobian_fd.f90": [],
     "src/integrate/lebedev.f90": [
       "src/integrate/quadrature.f90",
+      "src/kinds.f90"
+    ],
+    "src/integrate/lsoda.f90": [
+      "src/integrate/bdf.f90",
       "src/kinds.f90"
     ],
     "src/integrate/nested.f90": [
       "src/integrate/quadpack_wrapper.f90",
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/integrate/odeint.f90": [
+      "src/integrate/ivp.f90",
+      "src/kinds.f90"
     ],
     "src/integrate/qmc_quad.f90": [
       "src/integrate/quadrature.f90",
@@ -3071,6 +3110,19 @@
       "src/kinds.f90",
       "src/math.f90",
       "src/special/orthogonal_roots.f90"
+    ],
+    "src/integrate/radau.f90": [
+      "src/integrate/jacobian_fd.f90",
+      "src/integrate/sparse_jacobian.f90",
+      "src/integrate/sparse_lu.f90",
+      "src/kinds.f90"
+    ],
+    "src/integrate/sparse_jacobian.f90": [
+      "src/kinds.f90"
+    ],
+    "src/integrate/sparse_lu.f90": [
+      "src/integrate/sparse_jacobian.f90",
+      "src/kinds.f90"
     ],
     "src/integrate/tanhsinh.f90": [
       "src/integrate/quadrature.f90",
@@ -5177,6 +5229,7 @@
     "scifort_c_api_generated_normal": "src/c_api/generated/normal_generated.f90",
     "scifort_c_api_generated_normal_inverse_gamma": "src/c_api/generated/normal_inverse_gamma_generated.f90",
     "scifort_c_api_generated_norminvgauss": "src/c_api/generated/norminvgauss_generated.f90",
+    "scifort_c_api_generated_ode": "src/c_api/generated/ode_generated.f90",
     "scifort_c_api_generated_ortho_group": "src/c_api/generated/ortho_group_generated.f90",
     "scifort_c_api_generated_parabolic_cylinder_values": "src/c_api/generated/parabolic_cylinder_values_generated.f90",
     "scifort_c_api_generated_pareto": "src/c_api/generated/pareto_generated.f90",
@@ -5450,13 +5503,22 @@
     "scifort_integer_sequences": "src/special/integer_sequences.f90",
     "scifort_integer_sequences_bridge": "src/c_api/integer_sequences_bridge.f90",
     "scifort_integrals_bridge": "src/c_api/integrals_bridge.f90",
+    "scifort_integrate_bdf": "src/integrate/bdf.f90",
     "scifort_integrate_cubature": "src/integrate/cubature.f90",
+    "scifort_integrate_dop853": "src/integrate/dop853.f90",
+    "scifort_integrate_ivp": "src/integrate/ivp.f90",
+    "scifort_integrate_jacobian_fd": "src/integrate/jacobian_fd.f90",
     "scifort_integrate_lebedev": "src/integrate/lebedev.f90",
+    "scifort_integrate_lsoda": "src/integrate/lsoda.f90",
     "scifort_integrate_nested": "src/integrate/nested.f90",
+    "scifort_integrate_odeint": "src/integrate/odeint.f90",
     "scifort_integrate_qmc_quad": "src/integrate/qmc_quad.f90",
     "scifort_integrate_quad_vec": "src/integrate/quad_vec.f90",
     "scifort_integrate_quadpack": "src/integrate/quadpack_wrapper.f90",
     "scifort_integrate_quadrature": "src/integrate/quadrature.f90",
+    "scifort_integrate_radau": "src/integrate/radau.f90",
+    "scifort_integrate_sparse_jacobian": "src/integrate/sparse_jacobian.f90",
+    "scifort_integrate_sparse_lu": "src/integrate/sparse_lu.f90",
     "scifort_integrate_tanhsinh": "src/integrate/tanhsinh.f90",
     "scifort_invgamma": "src/stats/invgamma.f90",
     "scifort_invgamma_probability_bridge": "src/c_api/invgamma_probability_bridge.f90",
@@ -5564,6 +5626,7 @@
     "scifort_normal_inverse_gamma": "src/stats/normal_inverse_gamma.f90",
     "scifort_norminvgauss": "src/stats/norminvgauss.f90",
     "scifort_norminvgauss_probability_bridge": "src/c_api/norminvgauss_probability_bridge.f90",
+    "scifort_ode_bridge": "src/c_api/ode_bridge.f90",
     "scifort_ortho_group": "src/stats/ortho_group.f90",
     "scifort_orthogonal_constructors": "src/special/orthogonal_constructors.f90",
     "scifort_orthogonal_polynomials": "src/special/orthogonal_polynomials.f90",
@@ -6118,6 +6181,7 @@
     "src/c_api/generated/normal_generated.f90": "0590847d782eef96c0f11770f4efea43e551ae4070a8a19dc40a357794beb7c9",
     "src/c_api/generated/normal_inverse_gamma_generated.f90": "ecf75f8c2d17994e62213e306ffc5a33b37710a87a0cf5035fde65fb2829544e",
     "src/c_api/generated/norminvgauss_generated.f90": "b0e8ce1ade339380438df62d8bfba17aa3a8e10145107297606fb71dbc702d94",
+    "src/c_api/generated/ode_generated.f90": "09b7543c4aa4c2519f24c3ad3ed2aa0056368b1bf82bae9ee37e07f0122fdb54",
     "src/c_api/generated/ortho_group_generated.f90": "9a1493c180b65db22142a4aae711973cbe23941f17aa0005b1af8c37adc6637c",
     "src/c_api/generated/parabolic_cylinder_values_generated.f90": "0842a55570f140f1f850dec237cdd3deb1958d8335819c253a8ab7a1f7577d42",
     "src/c_api/generated/pareto_generated.f90": "779e3d7771c8bea236f1b9d4e33d14f40c7597deb96848385a71a4f6234177a9",
@@ -6268,6 +6332,7 @@
     "src/c_api/nested_integration_bridge.f90": "f3380f00893b6a1253dd175a2c26842bb2ef6efcde348b96b534b6c986d48c3c",
     "src/c_api/nhypergeom_probability_bridge.f90": "7b072c72f4a28c8358ec6bc8ee10e8a5c7061a2994c684f6016b19b0be4e2373",
     "src/c_api/norminvgauss_probability_bridge.f90": "3f7b1df2af507f6c245a3a446eec931cdc34165b695f1d930bf9f17a5ff46a9b",
+    "src/c_api/ode_bridge.f90": "3e9626ea501f4ca526966024326d5fe23b08cdb14aa546874da730c08d3c6832",
     "src/c_api/parabolic_cylinder_values_bridge.f90": "6846f4be1dabcf93d28b853c95357398ac3043d4e4ddf20ad728b300d120c464",
     "src/c_api/pareto_probability_bridge.f90": "8329af98c4f734ce8f80f9adfa1e565dfe7bf5a524170b8360df6713456e6119",
     "src/c_api/pearson3_probability_bridge.f90": "2ada402b13122bec9627ee27ddc3b95ca529cbb6e2274f4befc04e1d3453b4a3",
@@ -6380,17 +6445,26 @@
     "src/goodness_of_fit.f90": "259e645e21fede45f5501fb19bbfc70467ee19ef44ce228f59c2818b350a8dbc",
     "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
     "src/hypothesis_extended.f90": "2b97bae1cdafaca5b680f3433331c6107452ae1f6f4210abd2c82a5bcabfcc85",
+    "src/integrate/bdf.f90": "9130c14ab5e07676947257d05d8d6e4079b232f91ca881174c8227f7d54b3eb3",
     "src/integrate/cubature.f90": "2c133d8483fc9503b1cc6b020f2db31650052b16411060faf01b93fc06fa4f27",
+    "src/integrate/dop853.f90": "720c36bc6639a3b7030bf727d977dddb710b163f641ffc57f751e07352c963eb",
+    "src/integrate/ivp.f90": "9b667e78510b599d02ab1f96e026108d6797df4701a6cdb037754a21f202932a",
+    "src/integrate/jacobian_fd.f90": "232b798f0bd8970e6b9f4e7f306780151e8f2a505a50cd5132c9e99a63c264a4",
     "src/integrate/lebedev.f90": "1a7eb58c9f2bfed39d4d6e35ab4f914176872ada0cb1972f7ad24eb720282818",
+    "src/integrate/lsoda.f90": "abf940f84cbfa94f270fbb531771a524c01a2ccc02572d318292c9a60c077763",
     "src/integrate/nested.f90": "1f65eeedccc6de2f4743872d6c696c8fc6ea052fa08288cb6d0d410b64737caa",
+    "src/integrate/odeint.f90": "508916373634c364ab3d6cef36a31e110331384b80acdc68d66dc3a4ec628993",
     "src/integrate/qmc_quad.f90": "94cbab096ee5ce0642d87aa3f0e9a2650c500dac5fb15bb99c676fbe795a7682",
     "src/integrate/quad_vec.f90": "6f512aa8dda3803c8c9048d870cca950706122ae03f2d2378cae0d81e5773b1b",
     "src/integrate/quadpack_wrapper.f90": "1d7e2d7fe87dd5bf7762a747e1f2cff099a441f1b293acecdc120edb0a70ea9d",
     "src/integrate/quadrature.f90": "01b60e65a00b7bf7188173e680f910818f946dc4199b84406db263301188a7aa",
+    "src/integrate/radau.f90": "61cb99a86ae13bdde916f799a1d09820321731cfa062f8480859cda8ad0dd510",
+    "src/integrate/sparse_jacobian.f90": "3da68f9b92b2daeb9575926d5d138ec11649c9d25f41b7ba5a0d6fe7c8288b6c",
+    "src/integrate/sparse_lu.f90": "ebed2da88d58c59f53ba152ba13a9ff26c1e9c4556fb7f8744e6f5e9bbdfe356",
     "src/integrate/tanhsinh.f90": "5313534ee799928436d87a13963a18a7f5fcbaaf652fb361b9ac43e34730e5b3",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
-    "src/linalg.f90": "b149cf757f3620cce4fcb2e8ecdbd705184534d0d81ed5ab908d464cd09d6788",
+    "src/linalg.f90": "126e3f1db743fe9f8e4bdf9e06d2f181a40d499a76b22062792c512013bd6b49",
     "src/math.f90": "1dfdd6e012e1c6e7ad63e6744b0b57b8beee8700d2a2e51f0e8eb89caf8185db",
     "src/multiple_comparisons.f90": "881f1bc2645b7ca990c9727398963800de564e670226afe3e083ecd447dfd6c8",
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
@@ -6440,7 +6514,7 @@
     "src/special/noncentral_distribution_helpers.f90": "38723f3f2ee7d5f3e90a7a74b9de0b4738fa776fb842f514148db7a043f26483",
     "src/special/orthogonal_constructors.f90": "12360fa175fc06a9b2bb288fce7388fead0c879ca4587f085acf12fc9e7196d7",
     "src/special/orthogonal_polynomials.f90": "0aabae9487c4a29a1ddaaff3453007e081e8b61e04044088d174c4fdd70c3dc3",
-    "src/special/orthogonal_roots.f90": "467b5684e083bc8ea7eec2b9d27e9e3ee837c66db6bd70ce2564b5d202f5f52d",
+    "src/special/orthogonal_roots.f90": "57a48427fff94bdf329b0b2c13e7142b1e1c3ea2f45bf4185d34dfae3b98dbcf",
     "src/special/owens_t.f90": "6a6cd18eb423e609c390823ac487c6d26248b10c23aa4fdd58a474b86d0212c2",
     "src/special/parabolic_cylinder.f90": "15de59a24ec2c9458d5029fe9227cb591466930724d8ddc45962f3604be4875b",
     "src/special/reductions_high_rank.f90": "80b12ae2093e3610fb34c6f43c0b485685f2a8129f8d3f470ffa1f157a388e8d",
@@ -7390,6 +7464,17 @@
     "src/c_api/generated/normal_generated.f90",
     "src/c_api/generated/normal_inverse_gamma_generated.f90",
     "src/c_api/generated/norminvgauss_generated.f90",
+    "src/integrate/jacobian_fd.f90",
+    "src/integrate/sparse_jacobian.f90",
+    "src/integrate/sparse_lu.f90",
+    "src/integrate/bdf.f90",
+    "src/integrate/dop853.f90",
+    "src/integrate/lsoda.f90",
+    "src/integrate/radau.f90",
+    "src/integrate/ivp.f90",
+    "src/integrate/odeint.f90",
+    "src/c_api/ode_bridge.f90",
+    "src/c_api/generated/ode_generated.f90",
     "src/stats/random_matrix_helpers.f90",
     "src/stats/ortho_group.f90",
     "src/c_api/generated/ortho_group_generated.f90",

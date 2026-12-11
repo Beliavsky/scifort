@@ -102,7 +102,7 @@ module scifort_integrate_radau
 
 contains
 
-    subroutine radau_initialize(state, fun, t, y, f, h_abs, rtol, atol, njev, jac, &
+    recursive subroutine radau_initialize(state, fun, t, y, f, h_abs, rtol, atol, njev, jac, &
             atol_vector, jac_matrix, jac_sparsity, fun_vectorized, jac_sparse_matrix, &
             jac_sparse, rtol_vector)
         type(radau_state), intent(out) :: state !! initialized Radau Jacobian and iteration state
@@ -180,7 +180,7 @@ contains
         end if
     end subroutine radau_initialize
 
-    subroutine radau_advance(state, fun, t, y, f, t_bound, direction, rtol, atol, &
+    recursive subroutine radau_advance(state, fun, t, y, f, t_bound, direction, rtol, atol, &
             max_step, y_new, f_new, t_new, dense_q, dense_h, nfev, njev, nlu, &
             attempt_limit, attempts, rejected, status, jac, atol_vector, jac_sparsity, &
             fun_vectorized, jac_sparse, rtol_vector)
@@ -503,7 +503,7 @@ contains
         state%have_dense = .true.
     end subroutine radau_advance
 
-    subroutine solve_collocation_system(fun, t, y, h, z0, scale, tol, lu_real, &
+    recursive subroutine solve_collocation_system(fun, t, y, h, z0, scale, tol, lu_real, &
             piv_real, lu_complex, piv_complex, z, converged, n_iter, rate, nfev, status, &
             sparse_lu_real, sparse_lu_complex)
         procedure(radau_rhs) :: fun !! right-hand side callback
@@ -638,7 +638,7 @@ contains
 
     contains
 
-        subroutine transform_z_to_w(zin, wout)
+        recursive subroutine transform_z_to_w(zin, wout)
             real(dp), intent(in) :: zin(:, :) !! stage increments in collocation coordinates
             real(dp), intent(out) :: wout(:, :) !! transformed stage increments
             integer :: j
@@ -648,7 +648,7 @@ contains
             end do
         end subroutine transform_z_to_w
 
-        function ti_row_dot(row, zin) result(value)
+        recursive function ti_row_dot(row, zin) result(value)
             integer, intent(in) :: row !! row of SciPy's inverse transformation matrix
             real(dp), intent(in) :: zin(:, :) !! stage increments
             real(dp) :: value(size(zin, 1))
@@ -667,7 +667,7 @@ contains
             end do
         end function ti_row_dot
 
-        subroutine transform_w_to_z(win, zout)
+        recursive subroutine transform_w_to_z(win, zout)
             real(dp), intent(in) :: win(:, :) !! transformed stage increments
             real(dp), intent(out) :: zout(:, :) !! stage increments in collocation coordinates
             integer :: ii
@@ -683,7 +683,7 @@ contains
 
     end subroutine solve_collocation_system
 
-    subroutine radau_dense_state(t_old, y_old, h, q, tq, yq)
+    recursive subroutine radau_dense_state(t_old, y_old, h, q, tq, yq)
         real(dp), intent(in) :: t_old !! accepted-step start time
         real(dp), intent(in) :: y_old(:) !! state at the accepted-step start
         real(dp), intent(in) :: h !! signed accepted step size
@@ -707,7 +707,7 @@ contains
         yq = y_old + q(:, 1) * p1 + q(:, 2) * p2 + q(:, 3) * p3
     end subroutine radau_dense_state
 
-    pure real(dp) function predict_factor(h_abs, h_abs_old, error_norm, &
+    recursive pure real(dp) function predict_factor(h_abs, h_abs_old, error_norm, &
             error_norm_old, have_history) result(value)
         real(dp), intent(in) :: h_abs !! current accepted step magnitude
         real(dp), intent(in) :: h_abs_old !! previous step magnitude used by predictor
@@ -730,7 +730,7 @@ contains
         end if
     end function predict_factor
 
-    subroutine numerical_jacobian(fun, t, y, f, atol, factor, jac, jac_sparsity, &
+    recursive subroutine numerical_jacobian(fun, t, y, f, atol, factor, jac, jac_sparsity, &
             fun_vectorized)
         procedure(radau_rhs) :: fun !! scalar right-hand side callback used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -875,7 +875,7 @@ contains
     end subroutine numerical_jacobian
 
 
-    subroutine numerical_sparse_jacobian(fun, t, y, f, atol, factor, jac, sparsity, &
+    recursive subroutine numerical_sparse_jacobian(fun, t, y, f, atol, factor, jac, sparsity, &
             fun_vectorized)
         procedure(radau_rhs) :: fun !! scalar right-hand side callback used for finite differences
         real(dp), intent(in) :: t !! Jacobian evaluation time
@@ -991,7 +991,7 @@ contains
         end do
     end subroutine numerical_sparse_jacobian
 
-    logical function sparse_jacobian_is_valid(jac, n) result(valid)
+    recursive logical function sparse_jacobian_is_valid(jac, n) result(valid)
         type(ivp_sparse_matrix), intent(in) :: jac !! sparse Jacobian returned by a callback
         integer, intent(in) :: n !! required square matrix order
 
@@ -1002,7 +1002,7 @@ contains
 
 
 
-    subroutine factor_real_matrix(jac, diagonal, lu, piv, info)
+    recursive subroutine factor_real_matrix(jac, diagonal, lu, piv, info)
         real(dp), intent(in) :: jac(:, :) !! Jacobian matrix
         real(dp), intent(in) :: diagonal !! scalar diagonal term mu_real/h
         real(dp), intent(out) :: lu(:, :) !! LU factors of diagonal*I-J
@@ -1017,7 +1017,7 @@ contains
         call lu_factor_real(lu, piv, info)
     end subroutine factor_real_matrix
 
-    subroutine factor_complex_matrix(jac, diagonal, lu, piv, info)
+    recursive subroutine factor_complex_matrix(jac, diagonal, lu, piv, info)
         real(dp), intent(in) :: jac(:, :) !! Jacobian matrix
         complex(dp), intent(in) :: diagonal !! scalar diagonal term mu_complex/h
         complex(dp), intent(out) :: lu(:, :) !! LU factors of diagonal*I-J
@@ -1032,7 +1032,7 @@ contains
         call lu_factor_complex(lu, piv, info)
     end subroutine factor_complex_matrix
 
-    subroutine lu_factor_real(a, piv, info)
+    recursive subroutine lu_factor_real(a, piv, info)
         real(dp), intent(inout) :: a(:, :) !! square matrix, overwritten by compact LU factors
         integer, intent(out) :: piv(:) !! row pivot selected at each elimination column
         integer, intent(out) :: info !! zero on success; nonzero for numerical singularity
@@ -1068,7 +1068,7 @@ contains
         end do
     end subroutine lu_factor_real
 
-    subroutine lu_factor_complex(a, piv, info)
+    recursive subroutine lu_factor_complex(a, piv, info)
         complex(dp), intent(inout) :: a(:, :) !! square matrix, overwritten by compact LU factors
         integer, intent(out) :: piv(:) !! row pivot selected at each elimination column
         integer, intent(out) :: info !! zero on success; nonzero for numerical singularity
@@ -1104,7 +1104,7 @@ contains
         end do
     end subroutine lu_factor_complex
 
-    subroutine lu_solve_real(lu, piv, b, x, info)
+    recursive subroutine lu_solve_real(lu, piv, b, x, info)
         real(dp), intent(in) :: lu(:, :) !! compact LU factors
         integer, intent(in) :: piv(:) !! row pivots from factorization
         real(dp), intent(in) :: b(:) !! right-hand side
@@ -1138,7 +1138,7 @@ contains
         end do
     end subroutine lu_solve_real
 
-    subroutine lu_solve_complex(lu, piv, b, x, info)
+    recursive subroutine lu_solve_complex(lu, piv, b, x, info)
         complex(dp), intent(in) :: lu(:, :) !! compact LU factors
         integer, intent(in) :: piv(:) !! row pivots from factorization
         complex(dp), intent(in) :: b(:) !! right-hand side
@@ -1172,12 +1172,12 @@ contains
         end do
     end subroutine lu_solve_complex
 
-    pure real(dp) function rms_norm(x) result(value)
+    recursive pure real(dp) function rms_norm(x) result(value)
         real(dp), intent(in) :: x(:) !! scaled vector whose RMS norm is requested
         value = sqrt(sum(x * x) / real(size(x), dp))
     end function rms_norm
 
-    pure real(dp) function rms_norm_2d_scaled(x, scale) result(value)
+    recursive pure real(dp) function rms_norm_2d_scaled(x, scale) result(value)
         real(dp), intent(in) :: x(:, :) !! Newton correction matrix, shape (n,3)
         real(dp), intent(in) :: scale(:) !! component scales, shape (n)
         integer :: j

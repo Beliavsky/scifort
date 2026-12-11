@@ -22468,6 +22468,36 @@
           "m": 0
         }
       }
+    },
+    "ode": {
+      "manifests": [
+        "bindings/cabi_config/ode.json"
+      ],
+      "prefix": "ode_",
+      "defaults": {},
+      "output_dimensions": {
+        "ode_arrays": {
+          "n": 0,
+          "m": 0,
+          "e": 0,
+          "k": 0
+        },
+        "ode_message": {
+          "l": 0
+        },
+        "ode_diagnostics": {
+          "rr": 4,
+          "ir": 5,
+          "d": 0
+        },
+        "ode_dense": {
+          "n": 0
+        },
+        "ode_event": {
+          "n": 0,
+          "p": 0
+        }
+      }
     }
   },
   "reduction_facades": {

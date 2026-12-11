@@ -1,0 +1,619 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/ode_bridge.f90",
+  "module": "scifort_ode_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ode",
+  "header_guard": "SCIFORT_GENERATED_ODE_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "context": "borrowed synchronous caller context; may be null",
+    "jac_context": "borrowed synchronous caller context; may be null",
+    "vectorized_context": "borrowed synchronous caller context; may be null",
+    "events_context": "borrowed synchronous caller context; may be null"
+  },
+  "subroutines": {
+    "ode_solve": {
+      "symbol": "scifort_ode_solve_f64",
+      "dimensions": [
+        {
+          "name": "s",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "a",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "jrow",
+          "minimum": 0
+        },
+        {
+          "name": "jcol",
+          "minimum": 0
+        },
+        {
+          "name": "prow",
+          "minimum": 0
+        },
+        {
+          "name": "pcol",
+          "minimum": 0
+        },
+        {
+          "name": "c",
+          "minimum": 0
+        },
+        {
+          "name": "z",
+          "minimum": 0
+        },
+        {
+          "name": "q",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t_span": [
+          "s"
+        ],
+        "y0": [
+          "n"
+        ],
+        "t_eval": [
+          "p"
+        ],
+        "rtol": [
+          "r"
+        ],
+        "atol": [
+          "a"
+        ],
+        "event_terminal": [
+          "k"
+        ],
+        "event_direction": [
+          "k"
+        ],
+        "event_limit": [
+          "k"
+        ],
+        "indptr": [
+          "c"
+        ],
+        "indices": [
+          "z"
+        ],
+        "data": [
+          "z"
+        ],
+        "tcrit": [
+          "q"
+        ],
+        "jac_matrix": [
+          "jrow",
+          "jcol"
+        ],
+        "jac_pattern": [
+          "prow",
+          "pcol"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve a native real initial-value problem and own its result.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "callbacks": {
+        "fun": {
+          "interface": "rhs_fun",
+          "signature": "real_and_array_to_real_array",
+          "input_rank": 1,
+          "output_rank": 1,
+          "context": "context",
+          "error_status": 8
+        },
+        "jac": {
+          "interface": "jac_fun",
+          "signature": "real_and_array_to_real_array",
+          "input_rank": 1,
+          "output_rank": 2,
+          "context": "jac_context",
+          "error_status": 8
+        },
+        "vectorized_fun": {
+          "interface": "columns_fun",
+          "signature": "real_and_array_to_real_array",
+          "input_rank": 2,
+          "output_rank": 2,
+          "context": "vectorized_context",
+          "error_status": 8
+        },
+        "events_fun": {
+          "interface": "rhs_fun",
+          "signature": "real_and_array_to_real_array",
+          "input_rank": 1,
+          "output_rank": 1,
+          "context": "events_context",
+          "error_status": 8
+        }
+      },
+      "argument_docs": {
+        "fun": "right-hand side callback",
+        "jac": "optional Jacobian callback; ignored unless jac_mode=1",
+        "vectorized_fun": "batched right-hand side; ignored unless vectorized=1",
+        "events_fun": "event values; one component in scalar-event mode",
+        "t_span": "initial/final times; success requires s=2",
+        "y0": "initial state; native success requires n>=1",
+        "t_eval": "output times; ignored when has_t_eval=0",
+        "rtol": "r=0 omits, r=1 broadcasts, otherwise r=n required",
+        "atol": "a=0 omits, a=1 broadcasts, otherwise a=n required",
+        "event_terminal": "0/1 terminal flags; k=1 scalar, k>=1 vector events",
+        "event_direction": "requested crossing directions",
+        "event_limit": "occurrence limits; 0 unlimited",
+        "jac_matrix": "requires (n,n) when jac_mode=2",
+        "jac_pattern": "requires (n,n), 0/1 entries when has_pattern=1",
+        "indptr": "one-based CSC pointers, c=n+1 when jac_mode=3",
+        "indices": "CSC row indices in 1..n when jac_mode=3",
+        "data": "CSC nonzero values for jac_mode=3",
+        "tcrit": "LSODA critical times when has_tcrit=1",
+        "method": "0 RK23; 1 RK45; 2 DOP853; 3 Radau; 4 BDF; 5 LSODA",
+        "has_t_eval": "1 supplies output times, including empty; 0 omits",
+        "dense_output": "1 retains native dense solution; 0 does not",
+        "vectorized": "1 supplies batched RHS for finite-difference Jacobians",
+        "event_mode": "0 none; 1 scalar event; 2 vector event set",
+        "jac_mode": "0 none; 1 callback; 2 constant dense; 3 constant CSC",
+        "has_pattern": "1 supplies structural Jacobian mask",
+        "has_first_step": "1 supplies first_step; 0 uses native selection",
+        "has_lband": "1 supplies lower LSODA bandwidth",
+        "lband": "lower LSODA Jacobian bandwidth",
+        "has_uband": "1 supplies upper LSODA bandwidth",
+        "uband": "upper LSODA Jacobian bandwidth",
+        "max_steps": "native step-attempt capacity, positive",
+        "has_tcrit": "1 supplies LSODA critical times",
+        "has_lsoda_controls": "1 supplies LSODA order/message controls; 0 omits",
+        "max_order_adams": "LSODA Adams order cap, 1..12",
+        "max_order_bdf": "LSODA BDF order cap, 1..5",
+        "print_switches": "0 quiet; 1 print LSODA method switches",
+        "max_hnil": "LSODA too-small-step message cap, nonnegative",
+        "has_output_limit": "1 supplies per-output LSODA step limit",
+        "output_limit": "positive accepted-step cap per requested output",
+        "collect_output": "1 collects per-output LSODA diagnostics",
+        "first_step": "initial step magnitude when supplied",
+        "max_step": "maximum step magnitude; positive infinity permitted",
+        "min_step": "LSODA minimum retry step magnitude",
+        "handle": "owning result slot",
+        "status": "0 result created; 1 shape; 2 option; 6 allocation; 8 callback; 9 extent; see native_status",
+        "a": "absolute-tolerance extent; 0 omits, 1 broadcasts, otherwise n",
+        "c": "CSC column-pointer extent; n+1 when enabled",
+        "jcol": "constant Jacobian column count",
+        "jrow": "constant Jacobian row count",
+        "k": "event-function count",
+        "n": "state component count",
+        "p": "requested output point count",
+        "pcol": "Jacobian pattern column count",
+        "prow": "Jacobian pattern row count",
+        "q": "critical-time count",
+        "r": "relative-tolerance extent; 0 omits, 1 broadcasts, otherwise n",
+        "s": "initial/final-time extent; must equal 2",
+        "z": "CSC nonzero count"
+      }
+    },
+    "ode_odeint": {
+      "symbol": "scifort_ode_odeint_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "a",
+          "minimum": 0
+        },
+        {
+          "name": "q",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y0": [
+          "n"
+        ],
+        "times": [
+          "m"
+        ],
+        "rtol": [
+          "r"
+        ],
+        "atol": [
+          "a"
+        ],
+        "tcrit": [
+          "q"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve native odeint/odeint_tfirst and own its complete result.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "callbacks": {
+        "fun": {
+          "interface": "rhs_fun",
+          "signature": "real_and_array_to_real_array",
+          "input_rank": 1,
+          "output_rank": 1,
+          "context": "context",
+          "error_status": 8
+        },
+        "jac": {
+          "interface": "jac_fun",
+          "signature": "real_and_array_to_real_array",
+          "input_rank": 1,
+          "output_rank": 2,
+          "context": "jac_context",
+          "error_status": 8
+        }
+      },
+      "argument_docs": {
+        "fun": "native RHS; adapter receives (t,y)",
+        "jac": "dense or packed native Jacobian when has_jac=1",
+        "y0": "initial state",
+        "times": "monotone requested times, repeats allowed",
+        "rtol": "empty omits, singleton broadcasts, otherwise native vector",
+        "atol": "empty omits, singleton broadcasts, otherwise native vector",
+        "tcrit": "critical times when has_tcrit=1",
+        "tfirst": "1 calls native odeint_tfirst; 0 calls native odeint",
+        "has_jac": "1 supplies Jacobian; 0 omits",
+        "col_deriv": "1 transposes caller Jacobian before native use",
+        "has_ml": "1 supplies lower bandwidth",
+        "ml": "lower LSODA bandwidth",
+        "has_mu": "1 supplies upper bandwidth",
+        "mu": "upper LSODA bandwidth",
+        "mxstep": "accepted-step cap per output; zero means 500",
+        "has_tcrit": "1 supplies critical times, including empty",
+        "mxordn": "Adams order cap; zero means native default",
+        "mxords": "BDF order cap; zero means native default",
+        "full_output": "1 collects per-output diagnostics",
+        "ixpr": "1 prints method-switch messages",
+        "mxhnil": "too-small-step message cap; zero means native default",
+        "printmessg": "1 prints final integration message",
+        "h0": "initial step magnitude; zero selects automatically",
+        "hmax": "maximum step magnitude; zero means unlimited",
+        "hmin": "minimum retry step magnitude, nonnegative",
+        "handle": "new owning result; null on transport failure",
+        "status": "0 result created; 1 shape; 2 option; 6 allocation; 8 callback; 9 extent; see native_status",
+        "a": "absolute-tolerance extent; 0 omits, 1 broadcasts, otherwise n",
+        "m": "stored output point count",
+        "n": "state component count",
+        "q": "critical-time count",
+        "r": "relative-tolerance extent; 0 omits, 1 broadcasts, otherwise n"
+      }
+    },
+    "ode_destroy": {
+      "symbol": "scifort_ode_destroy_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Destroy an owned ODE result; null is harmless.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning result slot; null after destruction",
+        "status": "0 released or already null"
+      }
+    },
+    "ode_info": {
+      "symbol": "scifort_ode_info_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Query native solver metadata and exact output lengths.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live owned result; null returns 5",
+        "family": "1 solve_ivp; 2 odeint",
+        "n": "state row count",
+        "m": "stored output point count",
+        "e": "flat event count",
+        "k": "event-function count",
+        "d": "diagnostic output count",
+        "message_size": "ASCII message length",
+        "native_status": "native numerical solver status",
+        "success": "1 native success; 0 native failure",
+        "dense": "1 native dense solution is retained",
+        "nfev": "right-hand side evaluation count",
+        "njev": "Jacobian evaluation count",
+        "nlu": "linear factorization count",
+        "nsteps": "step-attempt count",
+        "naccepted": "accepted-step count",
+        "nrejected": "rejected-step count",
+        "imxer": "legacy error-component index; -1 when unavailable",
+        "lenrw": "legacy required real workspace length",
+        "leniw": "legacy required integer workspace length",
+        "status": "0 success; 5 null handle"
+      }
+    },
+    "ode_arrays": {
+      "symbol": "scifort_ode_arrays_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "e",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "times": [
+          "m"
+        ],
+        "states": [
+          "n",
+          "m"
+        ],
+        "event_times": [
+          "e"
+        ],
+        "event_states": [
+          "n",
+          "e"
+        ],
+        "event_indices": [
+          "e"
+        ],
+        "event_counts": [
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy exact-size native trajectory and flat event arrays.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live owned result; null returns 5",
+        "times": "copied output times",
+        "states": "state columns; n,m from ode_info",
+        "event_times": "native flat event times",
+        "event_states": "native flat event state columns",
+        "event_indices": "one-based native event-function indices",
+        "event_counts": "event occurrence counts",
+        "status": "0 success; 1 output shape; 5 null handle; 9 adapter extent",
+        "e": "flat event count",
+        "k": "event-function count",
+        "m": "stored output point count",
+        "n": "state component count"
+      }
+    },
+    "ode_message": {
+      "symbol": "scifort_ode_message_f64",
+      "dimensions": [
+        {
+          "name": "l",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "codes": [
+          "l"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy a native message as portable integer ASCII codes.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live owned result; null returns 5",
+        "codes": "native message ASCII codes, without terminator",
+        "status": "0 success; 1 message length; 5 null handle; 9 adapter extent",
+        "l": "message character count"
+      }
+    },
+    "ode_diagnostics": {
+      "symbol": "scifort_ode_diagnostics_f64",
+      "dimensions": [
+        {
+          "name": "rr",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 0
+        },
+        {
+          "name": "ir",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "real_info": [
+          "rr",
+          "d"
+        ],
+        "integer_info": [
+          "ir",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy exact-size native LSODA diagnostic tables.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live owned result; null returns 5",
+        "real_info": "rows hu,tcur,tolsf,tsw; rr=4",
+        "integer_info": "rows nst,nfe,nje,nqu,mused; ir=5",
+        "status": "0 success; 1 diagnostic shape; 5 null handle; 9 adapter extent",
+        "d": "diagnostic output count",
+        "ir": "integer diagnostic row count; must equal 5",
+        "rr": "real diagnostic row count; must equal 4"
+      }
+    },
+    "ode_dense": {
+      "symbol": "scifort_ode_dense_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "times": [
+          "p"
+        ],
+        "states": [
+          "n",
+          "p"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate retained native dense output; preserve native query statuses.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live owned result; null returns 5",
+        "times": "dense-output query points",
+        "states": "interpolated state columns",
+        "status": "0 success; 1 output shape; 2 no dense solution; 5 null; negative native query status; 9 adapter extent",
+        "n": "state component count",
+        "p": "dense-output evaluation point count"
+      }
+    },
+    "ode_event": {
+      "symbol": "scifort_ode_event_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "times": [
+          "p"
+        ],
+        "states": [
+          "n",
+          "p"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Call native grouped-event methods; invalid indices give empty groups.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "ode_result",
+          "release_symbol": "scifort_ode_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live owned result; null returns 5",
+        "event_index": "one-based native event-function index",
+        "times": "grouped native event times",
+        "states": "grouped native event state columns",
+        "status": "0 success; 1 output shape; 2 wrong result family; 5 null handle; 9 adapter extent",
+        "n": "state component count",
+        "p": "selected event occurrence count"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ode_generated.f90",
+    "header": "include/scifort_generated_ode.h",
+    "coverage": "bindings/cabi_config/ode_coverage.json",
+    "shape_documentation": "docs/ode_shapes.md"
+  }
+}

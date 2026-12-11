@@ -112,7 +112,7 @@ module scifort_integrate_lsoda
 
 contains
 
-    subroutine lsoda_initialize(state, y, f, h_abs, min_step, lband, uband, &
+    recursive subroutine lsoda_initialize(state, y, f, h_abs, min_step, lband, uband, &
             max_order_adams, max_order_bdf, t0)
         type(lsoda_state), intent(out) :: state !! initialized automatic-switching solver state
         real(dp), intent(in) :: y(:) !! initial state
@@ -178,7 +178,7 @@ contains
         state%adams_saved_acor_valid = .false.
     end subroutine lsoda_initialize
 
-    subroutine lsoda_advance(state, fun, t, y, f, t_bound, direction, rtol, atol, &
+    recursive subroutine lsoda_advance(state, fun, t, y, f, t_bound, direction, rtol, atol, &
             max_step, y_new, f_new, t_new, dense_d, dense_h, dense_order, dense_anchor, &
             dense_valid, nfev, njev, nlu, attempt_limit, attempts, rejected, status, jac, &
             atol_vector, rtol_vector)
@@ -345,7 +345,7 @@ contains
         call consider_switch_to_adams(state, f_new, direction, t_new)
     end subroutine lsoda_advance
 
-    subroutine adams_advance(state, fun, t, y, f, t_bound, direction, rtol, atol, &
+    recursive subroutine adams_advance(state, fun, t, y, f, t_bound, direction, rtol, atol, &
             max_step, y_new, f_new, t_new, dense_d, dense_h, dense_order, dense_anchor, &
             dense_valid, nfev, njev, attempt_limit, attempts, rejected, status, jac)
         type(lsoda_state), intent(inout) :: state !! mutable Adams predictor-corrector state
@@ -584,7 +584,7 @@ contains
 
 
 
-    subroutine initialize_adams_nordsieck(state, y, f, h, requested_order)
+    recursive subroutine initialize_adams_nordsieck(state, y, f, h, requested_order)
         type(lsoda_state), intent(inout) :: state !! Adams state to initialize at current t
         real(dp), intent(in) :: y(:) !! current solution value
         real(dp), intent(in) :: f(:) !! current derivative value
@@ -625,7 +625,7 @@ contains
         state%adams_saved_acor_valid = .false.
     end subroutine initialize_adams_nordsieck
 
-    subroutine adams_nordsieck_functional_step(fun, t, y, h, yh, order, rtol, atol, &
+    recursive subroutine adams_nordsieck_functional_step(fun, t, y, h, yh, order, rtol, atol, &
             y_new, f_new, acor, err, yh_new, local_lipschitz, converged, nfev)
         procedure(lsoda_rhs) :: fun !! right-hand side callback
         real(dp), intent(in) :: t !! current independent-variable value
@@ -728,7 +728,7 @@ contains
         end if
     end subroutine adams_nordsieck_functional_step
 
-    subroutine select_adams_step_order(state, acor, err_norm, scale, h_abs, &
+    recursive subroutine select_adams_step_order(state, acor, err_norm, scale, h_abs, &
             max_step, stiffness_rate, rejected)
         type(lsoda_state), intent(inout) :: state !! accepted Adams Nordsieck state
         real(dp), intent(in) :: acor(:) !! accumulated correction on the accepted step
@@ -830,7 +830,7 @@ contains
         state%adams_rmax = adams_regular_rmax
     end subroutine select_adams_step_order
 
-    subroutine select_rejected_adams_step_order(state, err_norm, scale, h_abs, &
+    recursive subroutine select_rejected_adams_step_order(state, err_norm, scale, h_abs, &
             stiffness_rate, failure_count, factor)
         type(lsoda_state), intent(inout) :: state !! rejected Adams Nordsieck state
         real(dp), intent(in) :: err_norm !! failed ODEPACK-scaled local-error norm
@@ -893,7 +893,7 @@ contains
     end subroutine select_rejected_adams_step_order
 
 
-    subroutine predict_adams_nordsieck(yh, order, yh_predict)
+    recursive subroutine predict_adams_nordsieck(yh, order, yh_predict)
         real(dp), intent(in) :: yh(:, :) !! scaled derivatives at the current Adams endpoint
         integer, intent(in) :: order !! highest scaled derivative retained in yh
         real(dp), intent(out) :: yh_predict(:, :) !! Pascal-shifted state at one step ahead
@@ -911,7 +911,7 @@ contains
         end do
     end subroutine predict_adams_nordsieck
 
-    subroutine rescale_adams_nordsieck(state, h_new)
+    recursive subroutine rescale_adams_nordsieck(state, h_new)
         type(lsoda_state), intent(inout) :: state !! Adams Nordsieck state to rescale in place
         real(dp), intent(in) :: h_new !! new signed step represented by the scaled derivatives
 
@@ -942,7 +942,7 @@ contains
     end subroutine rescale_adams_nordsieck
 
 
-    subroutine construct_adams_nordsieck(y_current, f_hist, history_offset, order, &
+    recursive subroutine construct_adams_nordsieck(y_current, f_hist, history_offset, order, &
             h_reference, yh, ok)
         real(dp), intent(in) :: y_current(:) !! state at the derivative-history origin
         real(dp), intent(in) :: f_hist(:, :) !! newest-to-oldest derivative samples
@@ -994,7 +994,7 @@ contains
         ok = .true.
     end subroutine construct_adams_nordsieck
 
-    subroutine odepack_adams_coefficients(order, el, tesco_current)
+    recursive subroutine odepack_adams_coefficients(order, el, tesco_current)
         integer, intent(in) :: order !! Adams method order, 1 through 12
         real(dp), intent(out) :: el(:) !! ODEPACK correction polynomial coefficients
         real(dp), intent(out) :: tesco_current(3) !! ODEPACK error-test constants at order
@@ -1071,7 +1071,7 @@ contains
 
 
 
-    subroutine switch_to_bdf(state, fun, t, y, f, direction, rtol, atol, njev, &
+    recursive subroutine switch_to_bdf(state, fun, t, y, f, direction, rtol, atol, njev, &
             step_factor, requested_order, jac)
         type(lsoda_state), intent(inout) :: state !! state to switch from Adams to BDF
         procedure(lsoda_rhs) :: fun !! right-hand side callback
@@ -1135,7 +1135,7 @@ contains
         state%steps_at_order = 0
     end subroutine switch_to_bdf
 
-    subroutine transfer_adams_state_to_bdf(state, direction, requested_order, &
+    recursive subroutine transfer_adams_state_to_bdf(state, direction, requested_order, &
             target_h_abs, ok)
         type(lsoda_state), intent(inout) :: state !! solver state containing accepted Adams data
         real(dp), intent(in) :: direction !! integration direction, +1 or -1
@@ -1203,7 +1203,7 @@ contains
         ok = .true.
     end subroutine transfer_adams_state_to_bdf
 
-    subroutine consider_switch_to_adams(state, f_new, direction, t_new)
+    recursive subroutine consider_switch_to_adams(state, f_new, direction, t_new)
         type(lsoda_state), intent(inout) :: state !! BDF state after an accepted step
         real(dp), intent(in) :: f_new(:) !! accepted derivative used to seed Adams history
         real(dp), intent(in) :: direction !! integration direction, +1 or -1
@@ -1250,7 +1250,7 @@ contains
         end if
     end subroutine consider_switch_to_adams
 
-    subroutine transfer_bdf_state_to_adams(state, f_current, direction, requested_order, ok)
+    recursive subroutine transfer_bdf_state_to_adams(state, f_current, direction, requested_order, ok)
         type(lsoda_state), intent(inout) :: state !! solver state containing current BDF data
         real(dp), intent(in) :: f_current(:) !! derivative at the BDF endpoint
         real(dp), intent(in) :: direction !! integration direction, +1 or -1
@@ -1316,7 +1316,7 @@ contains
         state%steps_at_order = 0
     end subroutine transfer_bdf_state_to_adams
 
-    logical function adams_to_bdf_advantage(error_norm, h_abs, stiffness_rate, &
+    recursive logical function adams_to_bdf_advantage(error_norm, h_abs, stiffness_rate, &
             method_order, bdf_factor) result(switch_method)
         real(dp), intent(in) :: error_norm !! accepted Adams local-error norm
         real(dp), intent(in) :: h_abs !! magnitude of the accepted Adams step
@@ -1350,7 +1350,7 @@ contains
         switch_method = rh_bdf >= method_switch_ratio * rh_adams
     end function adams_to_bdf_advantage
 
-    pure real(dp) function ideal_method_step_factor(error_norm, method_order) result(value)
+    recursive pure real(dp) function ideal_method_step_factor(error_norm, method_order) result(value)
         real(dp), intent(in) :: error_norm !! positive local-error norm for the method
         integer, intent(in) :: method_order !! local-error method order
 
@@ -1360,7 +1360,7 @@ contains
         value = 1.0_dp / (1.2_dp * max(error_norm, tiny(1.0_dp))**exponent + 1.2e-6_dp)
     end function ideal_method_step_factor
 
-    subroutine update_history(state, f_new, h)
+    recursive subroutine update_history(state, f_new, h)
         type(lsoda_state), intent(inout) :: state !! Adams derivative/time history to update
         real(dp), intent(in) :: f_new(:) !! derivative at the newly accepted endpoint
         real(dp), intent(in) :: h !! signed accepted step from the old to the new endpoint
@@ -1378,7 +1378,7 @@ contains
         state%history_count = new_count
     end subroutine update_history
 
-    subroutine reset_history(state, f_current)
+    recursive subroutine reset_history(state, f_current)
         type(lsoda_state), intent(inout) :: state !! Adams derivative/time history to reset
         real(dp), intent(in) :: f_current(:) !! derivative at the new history origin
 
@@ -1397,7 +1397,7 @@ contains
     end subroutine reset_history
 
 
-    pure real(dp) function secant_stiffness_index(y0, f0, y1, f1, h_abs) result(value)
+    recursive pure real(dp) function secant_stiffness_index(y0, f0, y1, f1, h_abs) result(value)
         real(dp), intent(in) :: y0(:) !! state at the start of the secant interval
         real(dp), intent(in) :: f0(:) !! derivative at the start of the secant interval
         real(dp), intent(in) :: y1(:) !! finite state at the secant endpoint
@@ -1421,7 +1421,7 @@ contains
     end function secant_stiffness_index
 
 
-    subroutine lsoda_adams_dense_state(t_anchor, h, order, yh, tq, yq)
+    recursive subroutine lsoda_adams_dense_state(t_anchor, h, order, yh, tq, yq)
         real(dp), intent(in) :: t_anchor !! accepted Adams endpoint represented by yh
         real(dp), intent(in) :: h !! signed scaling step used in yh
         integer, intent(in) :: order !! Adams Nordsieck polynomial order
@@ -1443,7 +1443,7 @@ contains
         end do
     end subroutine lsoda_adams_dense_state
 
-    pure real(dp) function matrix_inf_norm(a) result(value)
+    recursive pure real(dp) function matrix_inf_norm(a) result(value)
         real(dp), intent(in) :: a(:, :) !! dense matrix whose infinity norm is requested
 
         integer :: i
@@ -1454,19 +1454,19 @@ contains
         end do
     end function matrix_inf_norm
 
-    pure real(dp) function rms_norm(x) result(value)
+    recursive pure real(dp) function rms_norm(x) result(value)
         real(dp), intent(in) :: x(:) !! scaled vector whose RMS norm is requested
 
         value = sqrt(sum(x * x) / real(size(x), dp))
     end function rms_norm
 
-    pure real(dp) function odepack_max_norm(x) result(value)
+    recursive pure real(dp) function odepack_max_norm(x) result(value)
         real(dp), intent(in) :: x(:) !! tolerance-scaled vector for ODEPACK DMNORM semantics
 
         value = maxval(abs(x))
     end function odepack_max_norm
 
-    pure integer function map_bdf_status(status) result(mapped)
+    recursive pure integer function map_bdf_status(status) result(mapped)
         integer, intent(in) :: status !! BDF status code to translate
 
         select case (status)

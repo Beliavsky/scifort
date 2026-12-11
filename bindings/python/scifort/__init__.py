@@ -34,6 +34,7 @@ from .multiple_comparisons import MultipleComparisons, MultipleComparisonResult
 from .binned import BinnedStatistics, BinnedStatisticResult
 from .plots import ProbabilityPlots
 from .integrate import Integration
+from .ode import ODEResult, DenseSolution
 from ._runtime import ArrayResult
 
 class Scifort(API):
@@ -69,7 +70,7 @@ class Scifort(API):
         self.binned = BinnedStatistics(self.binned_statistics_slices)
         self.plots = ProbabilityPlots(self.plots, self.plot_callbacks)
         self.integrate = Integration(self.quadrature, self.adaptive_quadrature,
-                                     self.multidimensional_integration, self.nested_integration)
+                                     self.multidimensional_integration, self.nested_integration, self.ode)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""
@@ -110,4 +111,5 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'Scores', 'PowerTransforms', 'BinnedStatisticResult', 'ArrayResult', 'MultipleComparisonResult',
            'RandomState', 'GaussianKDE', 'QMCEngine',
            'QMCMultinomial', 'QMCNormal', 'PoissonDisk',
-           'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']
+           'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult',
+           'ODEResult', 'DenseSolution']

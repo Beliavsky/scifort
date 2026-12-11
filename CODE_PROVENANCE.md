@@ -16,6 +16,31 @@ are unchanged. The higher-order concurrent regression and original orthogonal
 root program exercise this path. No external implementation or new numerical
 algorithm is imported; existing linalg and orthogonal-root provenance applies.
 
+## Real ODE interfaces
+
+The real ODE bridge, consuming manifests, Python solver/result facade and
+integration fixtures are original MIT code. They forward numerical work to
+existing real solve_ivp, odeint, backend steppers and native dense/grouped-event
+methods. No new solver implementation, numerical coefficients, third-party
+dependency or license text is imported. Existing RK23/RK45/DOP853, Radau/BDF,
+LSODA/ODEPACK and sparse-solver provenance remains authoritative. All native
+copyright/license notices and numerical statements are retained.
+
+Native changes add readable constrained-array documentation to real IVP/odeint
+public/private procedures and explicit recursion to real orchestration/backend
+procedures for checked callback reentry and independent contexts. Generated C
+adapters reuse the project-independent scalar/array and owned-result policies;
+solver choices, event conventions, option presence and numerical result fields
+remain in the SciFort layer. Messages cross the ABI as integer ASCII codes,
+not compiler-dependent Fortran character descriptors.
+
+SciPy 1.15.3 public results and analytic exponential/harmonic identities supply
+numerical comparisons. Exact native/C fixtures cover all new symbols and the
+returned arrays/work counts/messages. Original real ODE regression programs
+retain their assertions in build copies with narrowed imports. Complex states,
+state-dependent sparse Jacobian callbacks and direct stepper/BVP objects remain
+interface gaps. See `docs/ode_c_api.md` for contracts and validation scope.
+
 ## Scalar/array callbacks and owned callback results
 
 The reusable scalar-plus-array callback transport, staged callback-result

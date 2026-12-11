@@ -14,6 +14,18 @@
 - Add overlapping higher-order quadrature calls and the original orthogonal-root
   regression program to focused validation.
 
+## 2026-12-10 - Real ODE solver and result interfaces
+
+- Generate nine C/Python entry points for real solve_ivp/odeint creation, owned
+  result queries, grouped events, dense output and destruction.
+- Add Python conventions for all six real solver methods, event properties,
+  Jacobian/CSC/pattern options, vectorized RHS and native LSODA diagnostics.
+- Document constrained arrays throughout real IVP/odeint orchestration and
+  private storage helpers; permit checked reentry across the real solver chain.
+  Preserve numerical statements and upstream notices.
+- Add exact native/C agreement, analytic/SciPy comparisons, strict C/C++ clients,
+  ownership/failure checks and original real solver regressions.
+
 ## 2026-12-10 - Array callbacks and owned callback results
 
 - Add reusable scalar-plus-array callbacks for all rank-one/rank-two input and

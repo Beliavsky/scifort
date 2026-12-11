@@ -3,19 +3,34 @@
 import operator
 import numpy as np
 from ._runtime import ArrayResult
+from .ode import ODESolvers
 
 
 class Integration:
-    """Sampled, adaptive and multidimensional integration with sphere rules.
+    """Sampled/adaptive integration, sphere rules and real ODE solvers.
 
-    Methods return ArrayResult, preserving native integer status codes. Sample
-    axes and broadcasting are not implemented by this initial facade.
+    Quadrature methods return ArrayResult with native integer status codes.
+    ODE methods return owned results or copied legacy arrays as documented.
+    Sample axes and broadcasting are not implemented by this initial facade.
     """
-    def __init__(self, raw, adaptive=None, multidimensional=None, nested=None):
+    def __init__(self, raw, adaptive=None, multidimensional=None, nested=None, ode=None):
         self._raw = raw
         self._adaptive = adaptive
         self._multidimensional = multidimensional
         self._nested = nested
+        self._ode = ODESolvers(ode) if ode is not None else None
+
+    def solve_ivp(self, *args, **kwargs):
+        """Solve a native real initial-value problem; return an owned result."""
+        return self._ode.solve_ivp(*args,**kwargs)
+
+    def odeint(self, *args, **kwargs):
+        """Native real odeint with Python argument order and copied outputs."""
+        return self._ode.odeint(*args,**kwargs)
+
+    def odeint_result(self, *args, **kwargs):
+        """SciFort extension: return an owned native odeint result."""
+        return self._ode.odeint_result(*args,**kwargs)
 
     @staticmethod
     def _bound(value):

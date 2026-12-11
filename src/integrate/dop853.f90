@@ -189,7 +189,7 @@ module scifort_integrate_dop853
 
 contains
 
-    subroutine dop853_step(fun, t, y, f0, h, ynew, fnew, err5, err3, nfev, kstore)
+    recursive subroutine dop853_step(fun, t, y, f0, h, ynew, fnew, err5, err3, nfev, kstore)
         procedure(dop853_rhs) :: fun !! right-hand side callback
         real(dp), intent(in) :: t !! start time
         real(dp), intent(in) :: y(:) !! state at start time
@@ -263,7 +263,7 @@ contains
         end if
     end subroutine dop853_step
 
-    subroutine dop853_dense_coefficients(fun, t, y, h, ynew, fnew, kstore, coeff, nfev)
+    recursive subroutine dop853_dense_coefficients(fun, t, y, h, ynew, fnew, kstore, coeff, nfev)
         procedure(dop853_rhs) :: fun !! right-hand side callback
         real(dp), intent(in) :: t !! start time of the accepted step
         real(dp), intent(in) :: y(:) !! state at the start of the accepted step
@@ -318,7 +318,7 @@ contains
             d713 * kstore(:, 13) + d714 * k14 + d715 * k15 + d716 * k16)
     end subroutine dop853_dense_coefficients
 
-    pure subroutine dop853_dense_state(t0, y0, h, coeff, tq, yq)
+    recursive pure subroutine dop853_dense_state(t0, y0, h, coeff, tq, yq)
         real(dp), intent(in) :: t0 !! start time of the interpolation polynomial
         real(dp), intent(in) :: y0(:) !! state at the interpolation start
         real(dp), intent(in) :: h !! signed full step size used to form coefficients

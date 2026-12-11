@@ -179,6 +179,7 @@
 #include "scifort_generated_normal.h"
 #include "scifort_generated_normal_inverse_gamma.h"
 #include "scifort_generated_norminvgauss.h"
+#include "scifort_generated_ode.h"
 #include "scifort_generated_ortho_group.h"
 #include "scifort_generated_parabolic_cylinder_values.h"
 #include "scifort_generated_pareto.h"

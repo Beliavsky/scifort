@@ -16,35 +16,43 @@ module scifort_integrate_odeint
 
     abstract interface
         subroutine odeint_rhs_yt(y, t, dydt)
+            !! n=size(y)>=1, set by the solver.
             import :: dp
             implicit none
-            real(dp), intent(in) :: y(:) !! state at t
+            real(dp), intent(in) :: y(:) !! shape (n); state at t
             real(dp), intent(in) :: t !! independent variable
-            real(dp), intent(out) :: dydt(:) !! derivative dy/dt at t
+            real(dp), intent(out) :: dydt(:) !! shape (n); derivative dy/dt at t
         end subroutine odeint_rhs_yt
 
         subroutine odeint_rhs_ty(t, y, dydt)
+            !! n=size(y)>=1, set by the solver.
             import :: dp
             implicit none
             real(dp), intent(in) :: t !! independent variable
-            real(dp), intent(in) :: y(:) !! state at t
-            real(dp), intent(out) :: dydt(:) !! derivative dy/dt at t
+            real(dp), intent(in) :: y(:) !! shape (n); state at t
+            real(dp), intent(out) :: dydt(:) !! shape (n); derivative dy/dt at t
         end subroutine odeint_rhs_ty
 
         subroutine odeint_jacobian_yt(y, t, jac)
+            !! n=size(y)>=1; dense shape is (n,n). Packed rows b=ml+mu+1;
+            !! callback output is (b,n), or (n,b) when col_deriv requests transposition.
+            !! r=size(jac,1); c=size(jac,2) follow this dense/packed convention.
             import :: dp
             implicit none
-            real(dp), intent(in) :: y(:) !! state at t
+            real(dp), intent(in) :: y(:) !! shape (n); state at t
             real(dp), intent(in) :: t !! independent variable
-            real(dp), intent(out) :: jac(:, :) !! dense or packed Jacobian
+            real(dp), intent(out) :: jac(:, :) !! shape (r,c); dense or packed Jacobian
         end subroutine odeint_jacobian_yt
 
         subroutine odeint_jacobian_ty(t, y, jac)
+            !! n=size(y)>=1; dense shape is (n,n). Packed rows b=ml+mu+1;
+            !! callback output is (b,n), or (n,b) when col_deriv requests transposition.
+            !! r=size(jac,1); c=size(jac,2) follow this dense/packed convention.
             import :: dp
             implicit none
             real(dp), intent(in) :: t !! independent variable
-            real(dp), intent(in) :: y(:) !! state at t
-            real(dp), intent(out) :: jac(:, :) !! dense or packed Jacobian
+            real(dp), intent(in) :: y(:) !! shape (n); state at t
+            real(dp), intent(out) :: jac(:, :) !! shape (r,c); dense or packed Jacobian
         end subroutine odeint_jacobian_ty
     end interface
 
@@ -78,12 +86,14 @@ module scifort_integrate_odeint
 
 contains
 
-    function odeint(func, y0, t, rtol, atol, dfun, col_deriv, ml, mu, h0, hmax, &
+    recursive function odeint(func, y0, t, rtol, atol, dfun, col_deriv, ml, mu, h0, hmax, &
             hmin, mxstep, tcrit, mxordn, mxords, full_output, ixpr, mxhnil, &
             printmessg) result(res)
+        !! n=size(y0)>=1 and m=size(t)>=1 for success; repeated times are permitted.
+        !! q=size(tcrit)>=0 when present; vector tolerances have shape (n).
         procedure(odeint_rhs_yt) :: func !! legacy right-hand side callback func(y,t)
-        real(dp), intent(in) :: y0(:) !! initial state corresponding to t(1)
-        real(dp), intent(in) :: t(:) !! monotone requested output times; repeats are allowed
+        real(dp), intent(in) :: y0(:) !! shape (n); initial state corresponding to t(1)
+        real(dp), intent(in) :: t(:) !! shape (m); monotone requested output times; repeats are allowed
         real(dp), intent(in), optional :: rtol(..) !! scalar or length-n relative tolerance; default sqrt(epsilon)
         real(dp), intent(in), optional :: atol(..) !! scalar or length-n absolute tolerance
         procedure(odeint_jacobian_yt), optional :: dfun !! optional dense or packed Jacobian
@@ -94,7 +104,7 @@ contains
         real(dp), intent(in), optional :: hmax !! maximum step magnitude; zero means unlimited
         real(dp), intent(in), optional :: hmin !! LSODA minimum retry step; default zero
         integer, intent(in), optional :: mxstep !! accepted-step cap per output call; 0 means 500
-        real(dp), intent(in), optional :: tcrit(:) !! critical times that LSODA must not overshoot
+        real(dp), intent(in), optional :: tcrit(:) !! shape (q); critical times that LSODA must not overshoot
         integer, intent(in), optional :: mxordn !! maximum nonstiff Adams order; 0 means 12
         integer, intent(in), optional :: mxords !! maximum stiff BDF order; 0 means 5
         logical, intent(in), optional :: full_output !! collect SciPy-style LSODA diagnostics
@@ -126,18 +136,22 @@ contains
 
     contains
 
-        subroutine rhs_adapter(t_now, y_now, dydt)
+        recursive subroutine rhs_adapter(t_now, y_now, dydt)
+            !! n=size(y_now)=size(y0)>=1.
             real(dp), intent(in) :: t_now !! independent variable
-            real(dp), intent(in) :: y_now(:) !! state at t_now
-            real(dp), intent(out) :: dydt(:) !! derivative dy/dt at t_now
+            real(dp), intent(in) :: y_now(:) !! shape (n); state at t_now
+            real(dp), intent(out) :: dydt(:) !! shape (n); derivative dy/dt at t_now
 
             call func(y_now, t_now, dydt)
         end subroutine rhs_adapter
 
-        subroutine jac_adapter(t_now, y_now, jac_out)
+        recursive subroutine jac_adapter(t_now, y_now, jac_out)
+            !! n=size(y_now)=size(y0)>=1. Native requested rows/columns follow
+            !! dense (n,n) or packed (b,n), b=ml+mu+1; col_deriv transposes the callback shape.
+            !! r=size(jac_out,1); c=size(jac_out,2).
             real(dp), intent(in) :: t_now !! independent variable
-            real(dp), intent(in) :: y_now(:) !! state at t_now
-            real(dp), intent(out) :: jac_out(:, :) !! dense or packed Jacobian for LSODA
+            real(dp), intent(in) :: y_now(:) !! shape (n); state at t_now
+            real(dp), intent(out) :: jac_out(:, :) !! shape (r,c); dense or packed Jacobian for LSODA
 
             real(dp), allocatable :: transposed(:, :)
 
@@ -152,12 +166,14 @@ contains
 
     end function odeint
 
-    function odeint_tfirst(func, y0, t, rtol, atol, dfun, col_deriv, ml, mu, h0, &
+    recursive function odeint_tfirst(func, y0, t, rtol, atol, dfun, col_deriv, ml, mu, h0, &
             hmax, hmin, mxstep, tcrit, mxordn, mxords, full_output, ixpr, mxhnil, &
             printmessg) result(res)
+        !! n=size(y0)>=1 and m=size(t)>=1 for success; repeated times are permitted.
+        !! q=size(tcrit)>=0 when present; vector tolerances have shape (n).
         procedure(odeint_rhs_ty) :: func !! right-hand side callback func(t,y)
-        real(dp), intent(in) :: y0(:) !! initial state corresponding to t(1)
-        real(dp), intent(in) :: t(:) !! monotone requested output times; repeats are allowed
+        real(dp), intent(in) :: y0(:) !! shape (n); initial state corresponding to t(1)
+        real(dp), intent(in) :: t(:) !! shape (m); monotone requested output times; repeats are allowed
         real(dp), intent(in), optional :: rtol(..) !! scalar or length-n relative tolerance; default sqrt(epsilon)
         real(dp), intent(in), optional :: atol(..) !! scalar or length-n absolute tolerance
         procedure(odeint_jacobian_ty), optional :: dfun !! optional dense or packed Jacobian
@@ -168,7 +184,7 @@ contains
         real(dp), intent(in), optional :: hmax !! maximum step magnitude; zero means unlimited
         real(dp), intent(in), optional :: hmin !! LSODA minimum retry step; default zero
         integer, intent(in), optional :: mxstep !! accepted-step cap per output call; 0 means 500
-        real(dp), intent(in), optional :: tcrit(:) !! critical times that LSODA must not overshoot
+        real(dp), intent(in), optional :: tcrit(:) !! shape (q); critical times that LSODA must not overshoot
         integer, intent(in), optional :: mxordn !! maximum nonstiff Adams order; 0 means 12
         integer, intent(in), optional :: mxords !! maximum stiff BDF order; 0 means 5
         logical, intent(in), optional :: full_output !! collect SciPy-style LSODA diagnostics
@@ -200,10 +216,13 @@ contains
 
     contains
 
-        subroutine jac_adapter(t_now, y_now, jac_out)
+        recursive subroutine jac_adapter(t_now, y_now, jac_out)
+            !! n=size(y_now)=size(y0)>=1. Native requested rows/columns follow
+            !! dense (n,n) or packed (b,n), b=ml+mu+1; col_deriv transposes the callback shape.
+            !! r=size(jac_out,1); c=size(jac_out,2).
             real(dp), intent(in) :: t_now !! independent variable
-            real(dp), intent(in) :: y_now(:) !! state at t_now
-            real(dp), intent(out) :: jac_out(:, :) !! dense or packed Jacobian for LSODA
+            real(dp), intent(in) :: y_now(:) !! shape (n); state at t_now
+            real(dp), intent(out) :: jac_out(:, :) !! shape (r,c); dense or packed Jacobian for LSODA
 
             real(dp), allocatable :: transposed(:, :)
 
@@ -218,11 +237,13 @@ contains
 
     end function odeint_tfirst
 
-    function odeint_core(func, y0, t, rtol, atol, dfun, ml, mu, h0, hmax, hmin, &
+    recursive function odeint_core(func, y0, t, rtol, atol, dfun, ml, mu, h0, hmax, hmin, &
             mxstep, tcrit, mxordn, mxords, full_output, ixpr, mxhnil, printmessg) result(res)
+        !! n=size(y0)>=1 and m=size(t)>=1 for success; repeated times are permitted.
+        !! q=size(tcrit)>=0 when present; vector tolerances have shape (n).
         procedure(odeint_rhs_ty) :: func !! t-first right-hand side callback
-        real(dp), intent(in) :: y0(:) !! initial state corresponding to t(1)
-        real(dp), intent(in) :: t(:) !! requested output times
+        real(dp), intent(in) :: y0(:) !! shape (n); initial state corresponding to t(1)
+        real(dp), intent(in) :: t(:) !! shape (m); requested output times
         real(dp), intent(in), optional :: rtol(..) !! scalar or length-n relative tolerance
         real(dp), intent(in), optional :: atol(..) !! scalar or length-n absolute tolerance
         procedure(odeint_jacobian_ty), optional :: dfun !! optional dense or packed Jacobian
@@ -232,7 +253,7 @@ contains
         real(dp), intent(in), optional :: hmax !! maximum step magnitude; zero means unlimited
         real(dp), intent(in), optional :: hmin !! LSODA minimum retry step
         integer, intent(in), optional :: mxstep !! accepted-step cap per output call; 0 means 500
-        real(dp), intent(in), optional :: tcrit(:) !! critical times passed to LSODA
+        real(dp), intent(in), optional :: tcrit(:) !! shape (q); critical times passed to LSODA
         integer, intent(in), optional :: mxordn !! maximum nonstiff Adams order; 0 means default
         integer, intent(in), optional :: mxords !! maximum stiff BDF order; 0 means default
         logical, intent(in), optional :: full_output !! collect per-output LSODA diagnostics
@@ -437,9 +458,10 @@ contains
         if (printmessg_use) call print_odeint_message(res, t)
     end function odeint_core
 
-    subroutine print_odeint_message(res, t)
+    recursive subroutine print_odeint_message(res, t)
+        !! m=size(t)>=1; nonempty times are required for minval/maxval.
         type(odeint_result), intent(in) :: res !! completed odeint result to report
-        real(dp), intent(in) :: t(:) !! requested output times associated with the result
+        real(dp), intent(in) :: t(:) !! shape (m); requested output times associated with the result
 
         if (res%success) then
             if (maxval(t) <= minval(t)) then
@@ -454,7 +476,7 @@ contains
         end if
     end subroutine print_odeint_message
 
-    subroutine initialize_odeint_result(res)
+    recursive subroutine initialize_odeint_result(res)
         type(odeint_result), intent(out) :: res !! result object reset to an empty failure state
 
         allocate(res%y(0, 0))
@@ -474,7 +496,7 @@ contains
         res%message = ''
     end subroutine initialize_odeint_result
 
-    subroutine set_odeint_failure(res, message)
+    recursive subroutine set_odeint_failure(res, message)
         type(odeint_result), intent(inout) :: res !! result object to mark invalid
         character(len=*), intent(in) :: message !! human-readable validation failure
 
@@ -483,7 +505,7 @@ contains
         res%message = message
     end subroutine set_odeint_failure
 
-    subroutine copy_ivp_result(ivp, res)
+    recursive subroutine copy_ivp_result(ivp, res)
         type(solve_ivp_result), intent(in) :: ivp !! underlying LSODA solve_ivp result
         type(odeint_result), intent(inout) :: res !! odeint-style result to populate
 
@@ -519,9 +541,11 @@ contains
         end if
     end subroutine copy_ivp_result
 
-    subroutine copy_real_vector(source, destination)
-        real(dp), allocatable, intent(in) :: source(:) !! source diagnostic vector
-        real(dp), allocatable, intent(inout) :: destination(:) !! copied diagnostic vector
+    recursive subroutine copy_real_vector(source, destination)
+        !! r=size(source)>=0 when allocated. The destination is reallocated to r,
+        !! or to zero length when source is unallocated; incoming destination length is unrestricted.
+        real(dp), allocatable, intent(in) :: source(:) !! shape (r) when allocated; source diagnostic vector
+        real(dp), allocatable, intent(inout) :: destination(:) !! exit shape (r) or (0); incoming length unrestricted
 
         if (allocated(destination)) deallocate(destination)
         if (allocated(source)) then
@@ -532,9 +556,11 @@ contains
         end if
     end subroutine copy_real_vector
 
-    subroutine copy_integer_vector(source, destination)
-        integer, allocatable, intent(in) :: source(:) !! source diagnostic vector
-        integer, allocatable, intent(inout) :: destination(:) !! copied diagnostic vector
+    recursive subroutine copy_integer_vector(source, destination)
+        !! r=size(source)>=0 when allocated. The destination is reallocated to r,
+        !! or to zero length when source is unallocated; incoming destination length is unrestricted.
+        integer, allocatable, intent(in) :: source(:) !! shape (r) when allocated; source diagnostic vector
+        integer, allocatable, intent(inout) :: destination(:) !! exit shape (r) or (0); incoming length unrestricted
 
         if (allocated(destination)) deallocate(destination)
         if (allocated(source)) then
@@ -545,7 +571,7 @@ contains
         end if
     end subroutine copy_integer_vector
 
-    subroutine set_odeint_work_lengths(res, n, banded, ml, mu, mxordn, mxords)
+    recursive subroutine set_odeint_work_lengths(res, n, banded, ml, mu, mxordn, mxords)
         type(odeint_result), intent(inout) :: res !! result receiving ODEPACK work lengths
         integer, intent(in) :: n !! number of equations
         logical, intent(in) :: banded !! true for packed banded Jacobian storage
