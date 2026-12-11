@@ -30,7 +30,7 @@ def prepare(policy, node, native_args, identifier, kind):
                                              'real_and_vector_to_real', 'real_to_real_vector',
                                              'real_vector_to_real_impure','real_vector_to_real_vector',
                                              'reals_to_real','integer_and_vector_to_real_pair',
-                                             'real_and_array_to_real_array')):
+                                             *array_output_callbacks.SIGNATURES)):
             raise ValueError('callbacks require interface, context and a reviewed signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
@@ -121,7 +121,9 @@ def local_name(callbacks, arg, role):
     # Some compilers compare C-binding procedure-pointer names across host scopes.
     # Distinguish C signatures even when callback ordinals coincide in a module.
     if array_output_callbacks.is_output(callbacks[arg]):
-        tag = 'array'+str(callbacks[arg]['input_rank'])+str(callbacks[arg]['output_rank'])
+        categories=array_output_callbacks.SIGNATURES[callbacks[arg]['signature']]
+        tag = ('array'+('' if categories == ('real','real') else ''.join(c[0] for c in categories))
+               +str(callbacks[arg]['input_rank'])+str(callbacks[arg]['output_rank']))
         return f'cg_{role}_{tag}_{list(callbacks).index(arg)}'
     tag = 'reals'+str(callbacks[arg]['arity']) if callbacks[arg]['signature']=='reals_to_real' else {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
            'state_to_real_vector': 'fill', 'real_to_real': 'scalar',

@@ -1,3 +1,18 @@
+## Portable real/complex callback transport
+
+The complex callback validation, explicit real/imaginary packing, Python
+conversion and independent compiled fixtures are original MIT code. No external
+numerical implementation, coefficients, dependency or license text is imported.
+The transport extends the existing scalar/array callback protocol to all
+real/complex vector/matrix combinations using binary64 component buffers and
+logical C-int extents. It does not assume a native Fortran/C/C++ complex layout.
+
+Allocation failures and foreign callback failures reuse the configured call-level
+status and existing staged-output/owned-result cleanup. Test-only allocation
+instrumentation verifies independent owner cleanup; no runtime object registry
+or mutable numerical global state is added. Complex ODE integration remains
+consuming-project work and is not claimed by these generic transport fixtures.
+
 ## Scoped interface argument documentation
 
 The per-entry argument-description policy, validation and independent generator

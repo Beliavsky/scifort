@@ -2483,3 +2483,82 @@ redundant leading `shape (...)` annotation. This policy changes documentation;
 it does not change C declarations, argument order, shape validation or numerical
 execution. Independent tests check scope isolation, fallback, malformed inputs,
 Markdown escaping and unchanged executable adapters and C headers.
+
+### Real and complex scalar/array callbacks
+
+The scalar/array protocol also supports these reviewed signatures. The first
+argument is always a real scalar; ranks one and two are supported independently
+for both array arguments, giving 16 type/rank combinations.
+
+| Signature | Native input array | Native output array |
+| --- | --- | --- |
+| `real_and_array_to_real_array` | real | real |
+| `real_and_array_to_complex_array` | real | complex |
+| `real_and_complex_array_to_real_array` | complex | real |
+| `real_and_complex_array_to_complex_array` | complex | complex |
+
+The configuration fields and C function-pointer parameter types are the same
+as in the scalar/vector/matrix protocol above. Extents count native elements,
+including for complex arrays. A complex pointer addresses consecutive pairs of
+binary64 doubles: real part, imaginary part, then the next element in Fortran
+column-major order. For a complex matrix this is storage shaped `(2,rows,cols)`;
+the leading two is a storage convention, not an extra callback extent. Real
+arrays keep one double per element. C99 complex types and C++ complex layouts
+are not used.
+
+Generated adapters explicitly pack/unpack the real and imaginary components;
+they do not reinterpret native Fortran complex storage. Each logical extent
+must fit C int. The total number of buffer doubles must also fit C int, so a
+complex array has at most `floor(INT_MAX/2)` logical elements. Rejection occurs
+before narrowing dimensions, allocating packing buffers or invoking foreign
+code. Packing allocation failure reports the configured `error_status`, just
+like callback failure. Empty extents, independent input/output shapes and
+noncontiguous native array sections remain supported.
+
+Python callbacks receive an owned read-only real or complex array, preserving
+rank and Fortran element order. Complex outputs accept real or complex numeric
+arrays of exactly the requested shape. Real outputs reject complex values
+instead of discarding their imaginary components. Strided and non-native-endian
+outputs are converted explicitly. Component assignment preserves signed zeros,
+infinities and NaNs without evaluating identities such as `real + i*imag`.
+
+Failure staging, exception identity and new-owner cleanup follow the existing
+callback contracts. The independent `test_complex_array_callbacks.py` fixtures
+exercise all 16 combinations, reversed native matrix sections, empty/oversized
+extents, C output canaries, retained Python inputs, strided/endian returns,
+invalid results, nesting and independent concurrent calls. A complex callback
+constructor deliberately allocates two owners after callback failure; C and
+Python checks verify cleanup and preservation of existing caller owners.
+
+Focused CMD validation:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_complex_array_callbacks.py -v
+```
+
+The new fixtures use checked and optimized GNU Fortran, strict C11/C++11 and
+Python clients. They test generic transport and ownership; consuming-project
+complex ODE solvers still need their own bridge/configuration and numerical
+integration tests.
+
+Local Windows validation passed all three focused complex-callback tests and
+all 12 existing real ODE interface regressions. Compilers were GNU
+Fortran/GCC/G++ 17.0.0 experimental 20261129; Python was 3.13.3 with NumPy 2.2.6
+and fparser 0.2.5. Checked fixtures use `-O0 -g -fcheck=all -fbacktrace`, with
+`-ftrapv` also used by the matrix fixture; optimized fixtures use `-O3`.
+Both use `-std=f2018 -fimplicit-none -Werror=implicit-interface`. C11/C++11 clients
+use `-Wall -Wextra -Werror`. Python source passed syntax parsing for Python 3.10;
+no Python 3.10 interpreter or other operating systems were exercised.
+
+The production runtime regression command was:
+
+```text
+set PYTHONPATH=bindings/python;bindings/python/tests
+set SCIFORT_QUADRATURE_CHECKED=1
+python -m unittest test_ode_c_api -v
+```
+
+The artifact refresh generated 1283 outputs. Comparison across 506 generated
+Fortran/header and bridge files preserved executable Fortran tokens and header
+bytes. Existing generated Fortran source and C declarations are unchanged.
+Read-only verification checked all 1283 artifacts with zero cache misses/parses.

@@ -1,3 +1,12 @@
+## 2026-12-10 - Portable complex callback transport
+
+- Extend scalar/array callbacks to real/complex inputs and outputs, supporting
+  all 16 type/rank combinations for vectors and matrices.
+- Pack complex values as explicit real/imaginary binary64 pairs; validate buffer
+  counts, allocation failures and output types without exposing native layouts.
+- Preserve callback exception identity and caller buffers; test cleanup of
+  newly allocated complex-callback result owners in C and Python.
+
 ## 2026-12-10 - Scoped generated argument documentation
 
 - Allow reviewed subroutine and array-function policies to override argument

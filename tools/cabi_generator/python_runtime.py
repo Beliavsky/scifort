@@ -236,8 +236,14 @@ class CallbackFrame:
              input_rank=None, output_rank=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
-        if signature == 'real_and_array_to_real_array':
-            return self._wrap_scalar_array(function,name,input_rank,output_rank)
+        array_types = {
+            'real_and_array_to_real_array': (False,False),
+            'real_and_array_to_complex_array': (False,True),
+            'real_and_complex_array_to_real_array': (True,False),
+            'real_and_complex_array_to_complex_array': (True,True),
+        }
+        if signature in array_types:
+            return self._wrap_scalar_array(function,name,input_rank,output_rank,*array_types[signature])
         if signature == 'reals_to_real':
             return self._wrap_reals(function,name,arity)
         if signature == 'integer_and_vector_to_real_pair':
@@ -344,7 +350,7 @@ class CallbackFrame:
         self.functions.append(callback)
         return callback
 
-    def _wrap_scalar_array(self,function,name,input_rank,output_rank):
+    def _wrap_scalar_array(self,function,name,input_rank,output_rank,complex_input=False,complex_output=False):
         if (type(input_rank) is not int or type(output_rank) is not int
                 or (input_rank,output_rank) not in self._scalar_array_signatures):
             raise ValueError('scalar/array callback ranks must be 1 or 2')
@@ -362,17 +368,29 @@ class CallbackFrame:
                 nx=ny=1
                 for extent in input_shape:nx*=extent
                 for extent in output_shape:ny*=extent
-                if nx>2**31-1 or ny>2**31-1 or nx and not xpointer or ny and not ypointer:
+                wx,wy=(2 if complex_input else 1),(2 if complex_output else 1)
+                if wx*nx>2**31-1 or wy*ny>2**31-1 or nx and not xpointer or ny and not ypointer:
                     raise ValueError('native callback supplied invalid array storage')
-                flat=(np.ctypeslib.as_array(xpointer,shape=(nx,)) if nx else
+                flat=(np.ctypeslib.as_array(xpointer,shape=(wx*nx,)) if nx else
                       np.empty(0,dtype=np.float64))
+                if complex_input:
+                    pairs=np.empty(nx,dtype=np.complex128)
+                    pairs.real=flat[0::2]
+                    pairs.imag=flat[1::2]
+                    flat=pairs
                 values=np.array(flat.reshape(input_shape,order='F'),copy=True,order='F')
                 values.flags.writeable=False
                 result=np.asarray(function(float(scalar),values))
-                if result.shape!=output_shape or result.dtype.kind not in 'biuf':
-                    raise TypeError(f'{name} must return a real array of shape {output_shape}')
-                converted=np.asarray(result,dtype=np.float64).ravel(order='F')
-                if ny:np.copyto(np.ctypeslib.as_array(ypointer,shape=(ny,)),converted)
+                if result.shape!=output_shape or result.dtype.kind not in ('biufc' if complex_output else 'biuf'):
+                    category='complex numeric' if complex_output else 'real'
+                    raise TypeError(f'{name} must return a {category} array of shape {output_shape}')
+                converted=np.asarray(result,dtype=np.complex128 if complex_output else np.float64).ravel(order='F')
+                if complex_output:
+                    pairs=np.empty(2*ny,dtype=np.float64)
+                    pairs[0::2]=converted.real
+                    pairs[1::2]=converted.imag
+                    converted=pairs
+                if ny:np.copyto(np.ctypeslib.as_array(ypointer,shape=(wy*ny,)),converted)
                 return 0
             except BaseException as error:
                 self.error=error
