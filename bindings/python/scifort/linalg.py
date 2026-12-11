@@ -257,3 +257,81 @@ class LinearAlgebra:
                  type=1,max_iterations=None):
         """Return selected native symmetric/Hermitian eigenvalues without eigenvectors."""
         return self._hermitian(a,b,lower,True,subset_by_index,subset_by_value,type,max_iterations)
+
+    @staticmethod
+    def _transpose(trans):
+        if isinstance(trans,str):
+            if trans.upper() in ('N','T','C'):return trans.upper()
+            raise ValueError('trans must be N, T, C or 0, 1, 2')
+        if isinstance(trans,(bool,np.bool_)) or not isinstance(trans,(int,np.integer)):
+            raise TypeError('trans must be N, T, C or 0, 1, 2')
+        if not 0<=trans<=2:raise ValueError('trans must be N, T, C or 0, 1, 2')
+        return 'NTC'[int(trans)]
+
+    @staticmethod
+    def _right_hand_side(b):
+        b=np.asarray(b)
+        if b.ndim not in (1,2):raise ValueError('b must be a vector or matrix')
+        return _numeric(b,'b',b.ndim)
+
+    def _dense_group(self,a,b=None):
+        name='dense_complex' if np.iscomplexobj(a) or np.iscomplexobj(b) else 'dense_real'
+        if b is not None and b.ndim==2:name+='_matrix'
+        return self._decompositions[name]
+
+    def solve_triangular(self,a,b,trans=0,lower=False,unit_diagonal=False):
+        """Solve with a native triangular matrix; all entries are finite-checked."""
+        a=_numeric(a,'a',2);b=self._right_hand_side(b)
+        out=self._checked(self._dense_group(a,b).solve_triangular(a,b,trans=self._transpose(trans),
+                           lower=lower,unit_diagonal=unit_diagonal))
+        return out['x']
+
+    def lu_factor(self,a):
+        """Return packed LU and zero-based row swaps; input must be square and nonsingular."""
+        a=_numeric(a,'a',2)
+        out=self._checked(self._dense_group(a).lu_factor(a))
+        return out['lu'],out['ipiv']-1
+
+    def lu_solve(self,lu_and_piv,b,trans=0):
+        """Solve from packed LU and zero-based row-swap indices, not a final permutation."""
+        if not isinstance(lu_and_piv,(tuple,list)) or len(lu_and_piv)!=2:
+            raise TypeError('lu_and_piv must contain packed LU and pivot indices')
+        lu=_numeric(lu_and_piv[0],'lu',2);piv=np.asarray(lu_and_piv[1]);n=lu.shape[0]
+        if piv.ndim!=1 or piv.shape!=(n,) or piv.dtype.kind not in 'iu':
+            raise TypeError('pivot indices must be an integer vector matching the factor order')
+        if np.any(piv<np.arange(n)) or np.any(piv>=n):
+            raise ValueError('row swaps must satisfy i <= piv[i] < n')
+        b=self._right_hand_side(b)
+        out=self._checked(self._dense_group(lu,b).lu_solve(lu,piv.astype(np.int64)+1,b,
+                                                        trans=self._transpose(trans)))
+        return out['x']
+
+    def cholesky(self,a,lower=False):
+        """Return a native clean Cholesky factor; unused entries are zero."""
+        a=_numeric(a,'a',2)
+        return self._checked(self._dense_group(a).cholesky(a,lower=lower))['f']
+
+    def cho_factor(self,a,lower=False):
+        """Return a clean native Cholesky factor and its lower/upper selector."""
+        a=_numeric(a,'a',2)
+        out=self._checked(self._dense_group(a).cho_factor(a,lower=lower))
+        return out['f'],bool(lower)
+
+    def cho_solve(self,c_and_lower,b):
+        """Solve from caller-owned native Cholesky factors and their triangle selector."""
+        if not isinstance(c_and_lower,(tuple,list)) or len(c_and_lower)!=2:
+            raise TypeError('c_and_lower must contain the factor and triangle selector')
+        f=_numeric(c_and_lower[0],'factor',2);b=self._right_hand_side(b)
+        return self._checked(self._dense_group(f,b).cho_solve(f,b,lower=c_and_lower[1]))['x']
+
+    def det(self,a,*,check_finite=True):
+        """Return the native determinant; singular gives zero and empty gives one."""
+        a=_numeric(a,'a',2)
+        group=self._decompositions['det_inv_complex' if np.iscomplexobj(a) else 'det_inv_real']
+        return self._checked(group.det(a,check_finite=check_finite))['value']
+
+    def inv(self,a,*,check_finite=True):
+        """Return the native inverse, including an empty matrix; failures raise LinAlgError."""
+        a=_numeric(a,'a',2)
+        group=self._decompositions['det_inv_complex' if np.iscomplexobj(a) else 'det_inv_real']
+        return self._checked(group.inv(a,check_finite=check_finite))['inverse']

@@ -252,5 +252,5 @@
   ],
   "public_api_count": 3,
   "source": "src/linalg_lu.f90",
-  "source_sha256": "49c2f4e8b33f4150553c50d8517b600dc8637190915f36189c279a041e70184f"
+  "source_sha256": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6"
 }

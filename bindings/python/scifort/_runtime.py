@@ -617,7 +617,7 @@ class ArrayGroup:
                     types.append(C.c_void_p)
                 elif info['category'] == 'handle':
                     types.append(C.c_void_p if info['intent'] == 'in' else C.POINTER(C.c_void_p))
-                elif info['rank']:
+                elif info['rank'] or info['category']=='complex':
                     types.append(C.c_void_p)
                 elif info['category'] == 'logical':
                     types.append(C.c_int)
@@ -649,7 +649,8 @@ class ArrayGroup:
             if arg in spec.get('optional_scalars',{}):
                 values[spec['optional_scalars'][arg]]=int(value is not None)
                 if value is None:
-                    values[arg]=0
+                    if info['category']=='complex':originals[arg]=np.array(complex(np.nan,np.nan))
+                    else:values[arg]=0
                     continue
             if arg in spec.get('character_inputs',{}):
                 choices=spec['character_inputs'][arg]
@@ -705,7 +706,7 @@ class ArrayGroup:
             if array.ndim != info['rank']:
                 raise ValueError(f'{arg} must have rank {info["rank"]}')
             originals[arg] = array
-            if not info['rank']:
+            if not info['rank'] and info['category']!='complex':
                 values[arg] = int(array) if info['category'] == 'integer' else float(array)
         optional_selected={}
         for arg,flag in spec.get('optional_outputs',{}).items():
@@ -777,7 +778,7 @@ class ArrayGroup:
                 originals[arg] = (np.eye(shapes[arg][0], dtype=np.float64, order='F') if fill == 'identity'
                                   else np.zeros(shapes[arg], dtype=np.float64, order='F'))
         input_arrays = [a for arg, a in originals.items()
-                        if spec['metadata'][arg]['rank'] or spec['metadata'][arg]['category'] == 'state']
+                        if spec['metadata'][arg]['rank'] or spec['metadata'][arg]['category'] in ('state','complex')]
         for index, array in enumerate(input_arrays):
             if any(np.may_share_memory(array, other) for other in input_arrays[:index]):
                 raise ValueError('input buffers must not overlap')
@@ -785,7 +786,7 @@ class ArrayGroup:
             if arg in shapes and original.shape != shapes[arg]:
                 raise ValueError(f'{arg} must have shape {shapes[arg]}')
         result = spec.get('result_argument')
-        if result and spec['metadata'][result]['rank'] and out is not None:
+        if result and (spec['metadata'][result]['rank'] or spec['metadata'][result]['category']=='complex') and out is not None:
             if not isinstance(out, np.ndarray):
                 raise TypeError('array-function out must be a NumPy ndarray')
             out = {result: out}
@@ -793,13 +794,14 @@ class ArrayGroup:
             out = {}
         if not isinstance(out, Mapping):
             raise TypeError('out must map array output names to NumPy buffers')
-        array_outputs = {a for a in spec['outputs'] if spec['metadata'][a]['rank']}
+        array_outputs = {a for a in spec['outputs'] if spec['metadata'][a]['rank']
+                         or spec['metadata'][a]['category']=='complex'}
         if set(out) - array_outputs:
             raise ValueError('out contains an unknown or scalar output name')
         outputs, scalars, buffers = {}, {}, {}
         for arg in spec['outputs']:
             info = spec['metadata'][arg]
-            if not info['rank']:
+            if not info['rank'] and info['category']!='complex':
                 cls = (C.c_void_p if info['category'] == 'handle' else
                        self._scalar_type(info))
                 scalars[arg] = cls() if cls is C.c_void_p else cls(0 if info['category'] == 'integer' else float('nan'))
@@ -810,7 +812,7 @@ class ArrayGroup:
                 array = out[arg]
                 if not isinstance(array, np.ndarray) or array.dtype != dtype:
                     raise TypeError(f'out[{arg!r}] must be a native-endian {dtype.name} ndarray')
-                if (array.shape != shapes[arg] or not array.flags.f_contiguous
+                if (array.shape != shapes.get(arg,()) or not array.flags.f_contiguous
                         or not array.flags.aligned or not array.flags.writeable):
                     raise ValueError(f'out[{arg!r}] must match shape and be Fortran-contiguous, aligned and writable')
                 if any(np.may_share_memory(array, other) for other in originals.values()):
@@ -818,7 +820,7 @@ class ArrayGroup:
                 if any(np.may_share_memory(array, other) for other in outputs.values()):
                     raise ValueError('output buffers must not overlap each other')
             else:
-                array = np.full(shapes[arg], 0 if info['category'] == 'integer' else
+                array = np.full(shapes.get(arg,()), 0 if info['category'] == 'integer' else
                                 complex(np.nan, np.nan) if info['category'] == 'complex' else np.nan,
                                 dtype=dtype, order='F')
             outputs[arg] = array
@@ -832,7 +834,7 @@ class ArrayGroup:
                     buffers[arg] = np.empty(1, dtype=dtype)
                 values[arg] = buffers[arg].ctypes.data_as(C.c_void_p)
         for arg, original in originals.items():
-            if spec['metadata'][arg]['rank']:
+            if spec['metadata'][arg]['rank'] or spec['metadata'][arg]['category']=='complex':
                 dtype = self._array_dtype(spec['metadata'][arg])
                 if arg in spec.get('zero_based_indices', {}):
                     # Bounds were checked before narrowing; do not mutate caller storage.
@@ -879,6 +881,10 @@ class ArrayGroup:
                             else scalar.value)
         for arg,selected in optional_selected.items():
             if not selected or status.value:outputs[arg]=None
+        for arg in spec['outputs']:
+            info=spec['metadata'][arg]
+            if info['category']=='complex' and not info['rank'] and outputs[arg] is not None:
+                outputs[arg]=complex(outputs[arg].item())
         if 'result_argument' in spec:
             if status.value:
                 raise RuntimeError(f'C ABI returned unexpected status {status.value}')

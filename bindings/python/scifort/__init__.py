@@ -77,7 +77,8 @@ class Scifort(API):
             self.qr_real_matrix,self.qr_complex_matrix,decompositions={
                 name:getattr(self,name) for name in ('lu_real','lu_complex','eig_real','eig_complex',
                     'generalized_eig_rr','generalized_eig_rc','generalized_eig_cr','generalized_eig_cc',
-                    'hermitian_real','hermitian_complex')})
+                    'hermitian_real','hermitian_complex','dense_real','dense_complex',
+                    'dense_real_matrix','dense_complex_matrix','det_inv_real','det_inv_complex')})
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

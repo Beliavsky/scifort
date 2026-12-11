@@ -1,0 +1,185 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_dense.f90",
+  "module": "scifort_linalg_dense",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_dense_real_matrix",
+  "header_guard": "SCIFORT_GENERATED_DENSE_REAL_MATRIX_H",
+  "functions": {},
+  "excluded": {
+    "cho_factor": "Covered by another reviewed dense-solver manifest.",
+    "cholesky": "Covered by another reviewed dense-solver manifest.",
+    "lu_factor": "Covered by another reviewed dense-solver manifest."
+  },
+  "generic_specifics": {
+    "solve_triangular": "solve_triangular_real_matrix",
+    "lu_solve": "lu_solve_real_matrix",
+    "cho_solve": "cho_solve_real_matrix"
+  },
+  "argument_docs": {
+    "n": "candidate matrix order",
+    "h": "number of right-hand-side columns"
+  },
+  "subroutines": {
+    "solve_triangular": {
+      "symbol": "scifort_solve_triangular_matrix_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve triangular systems using normal, transpose or adjoint substitution.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "b": "right-hand side columns; an empty column axis is permitted",
+        "x": "solution; zero on native failure",
+        "status": "success, invalid_shape, singular, no_convergence",
+        "lower": "solve using lower triangle; default false",
+        "trans": "normal, transpose, adjoint; default 'N'",
+        "unit_diagonal": "implicit unit diagonal; default false"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "C": 2
+        }
+      }
+    },
+    "lu_solve": {
+      "symbol": "scifort_lu_solve_matrix_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "lu": [
+          "n",
+          "n"
+        ],
+        "ipiv": [
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve systems from packed LU factors and recorded row swaps.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "lu": "packed factors returned by lu_factor",
+        "ipiv": "one-based row swaps at each elimination step",
+        "b": "right-hand side columns; an empty column axis is permitted",
+        "x": "solution; zero on native failure",
+        "status": "success, invalid_shape, singular, no_convergence",
+        "trans": "'N','T','C'; default 'N'"
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "C": 2
+        }
+      }
+    },
+    "cho_solve": {
+      "symbol": "scifort_cho_solve_matrix_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "f": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve positive-definite systems from reusable Cholesky factors.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "f": "triangular Cholesky factor of the original matrix",
+        "b": "right-hand side columns; an empty column axis is permitted",
+        "x": "solution; zero on native failure",
+        "status": "linalg_status_* result",
+        "lower": "true for L, default upper U"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/dense_real_matrix_generated.f90",
+    "header": "include/scifort_generated_dense_real_matrix.h",
+    "coverage": "bindings/cabi_config/dense_real_matrix_coverage.json",
+    "shape_documentation": "docs/dense_real_matrix_shapes.md"
+  }
+}

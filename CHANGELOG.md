@@ -1,3 +1,22 @@
+## 2026-12-11 - Dense solve and reusable factor interfaces
+
+- Generate 22 real/complex triangular, reusable LU/Cholesky, determinant and
+  inverse overloads, with Python transpose, factor and pivot conventions.
+- Document constrained native array shapes and procedure purposes; preserve
+  numerical statements, imports, argument lists and expanded declarations.
+- Declare reviewed dense/LU/determinant paths recursive and enable generated
+  adapter reentry for independent concurrent calls, including earlier LU adapters.
+- Add exact native/C comparisons, strict C/C++ clients, SciPy/NumPy references,
+  complex scalar failure canaries, original native tests and concurrent checks.
+
+## 2026-12-11 - Complex scalar and fixed character generation
+
+- Generate descriptor-free complex scalar input/output buffers and complex
+  function results, including optional scalar presence and protected publication.
+- Accept exact-length native character inputs through reviewed C integer enums.
+- Add independent checked/optimized C, C++ and Python fixtures for scalar
+  components, failure buffers, callbacks, fixed lengths and concurrent calls.
+
 ## 2026-12-11 - Generated Hermitian eigenvalue interfaces
 
 - Extend the reusable generator with reviewed literal explicit-shape input

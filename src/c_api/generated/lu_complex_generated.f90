@@ -14,7 +14,7 @@ module scifort_c_api_generated_lu_complex
     public :: scifort_complex_lu_permuted_f64
 contains
 
-    subroutine scifort_complex_lu_f64( &
+    recursive subroutine scifort_complex_lu_f64( &
         m, n, k, a, p, l, u, status, check_finite) &
         bind(c, name="scifort_complex_lu_f64")
         !! Factor a rectangular matrix into permutation, lower and upper factors.
@@ -78,7 +78,7 @@ contains
         end if
     end subroutine scifort_complex_lu_f64
 
-    subroutine scifort_complex_lu_indices_f64( &
+    recursive subroutine scifort_complex_lu_indices_f64( &
         m, n, k, a, perm, l, u, status, check_finite) &
         bind(c, name="scifort_complex_lu_indices_f64")
         !! Factor a rectangular matrix with row permutation indices.
@@ -138,7 +138,7 @@ contains
         end if
     end subroutine scifort_complex_lu_indices_f64
 
-    subroutine scifort_complex_lu_permuted_f64( &
+    recursive subroutine scifort_complex_lu_permuted_f64( &
         m, n, k, a, pl, u, status, check_finite) &
         bind(c, name="scifort_complex_lu_permuted_f64")
         !! Factor a rectangular matrix with the permutation applied to the lower factor.

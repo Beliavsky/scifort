@@ -22,8 +22,12 @@ module scifort_linalg_det_inv
         module procedure inv_complex
     end interface
 contains
-    subroutine det_real(a, value, status, check_finite)
-        real(dp), intent(in) :: a(:, :) !! square coefficient matrix, possibly singular or empty
+    recursive subroutine det_real(a, value, status, check_finite)
+        !! Compute a determinant using pivoted LU, including singular and empty matrices.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=0; A is square. Empty determinant is one; empty inverse is permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
         real(dp), intent(out) :: value !! determinant, exactly zero for singular matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
@@ -67,9 +71,13 @@ contains
         end if
     end subroutine det_real
 
-    subroutine inv_real(a, inverse, status, check_finite)
-        real(dp), intent(in) :: a(:, :) !! square nonsingular matrix, possibly empty
-        real(dp), intent(out) :: inverse(:, :) !! inverse A**(-1), shape of a; zero on error
+    recursive subroutine inv_real(a, inverse, status, check_finite)
+        !! Compute a dense inverse using reusable pivoted LU solves, including the empty matrix.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=0; A is square. Empty determinant is one; empty inverse is permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        real(dp), intent(out) :: inverse(:, :) !! shape (n,n); matrix inverse; zero on native failure
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
         real(dp), allocatable :: factors(:, :), identity(:, :)
@@ -103,8 +111,12 @@ contains
         call lu_solve(factors,pivots,identity,inverse,status)
         if (status /= linalg_status_success) inverse = 0.0_dp
     end subroutine inv_real
-    subroutine det_complex(a, value, status, check_finite)
-        complex(dp), intent(in) :: a(:, :) !! square coefficient matrix, possibly singular or empty
+    recursive subroutine det_complex(a, value, status, check_finite)
+        !! Compute a determinant using pivoted LU, including singular and empty matrices.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=0; A is square. Empty determinant is one; empty inverse is permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
         complex(dp), intent(out) :: value !! determinant, exactly zero for singular matrix
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
@@ -148,9 +160,13 @@ contains
         end if
     end subroutine det_complex
 
-    subroutine inv_complex(a, inverse, status, check_finite)
-        complex(dp), intent(in) :: a(:, :) !! square nonsingular matrix, possibly empty
-        complex(dp), intent(out) :: inverse(:, :) !! inverse A**(-1), shape of a; zero on error
+    recursive subroutine inv_complex(a, inverse, status, check_finite)
+        !! Compute a dense inverse using reusable pivoted LU solves, including the empty matrix.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=0; A is square. Empty determinant is one; empty inverse is permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        complex(dp), intent(out) :: inverse(:, :) !! shape (n,n); matrix inverse; zero on native failure
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! finite input validation, default true
         complex(dp), allocatable :: factors(:, :), identity(:, :)

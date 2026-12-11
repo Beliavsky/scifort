@@ -37,8 +37,14 @@
     "complex_zeros",
     "complex_zeta_values",
     "contingency_slices",
+    "dense_complex",
+    "dense_complex_matrix",
+    "dense_real",
+    "dense_real_matrix",
     "density_batch",
     "descriptive_slices",
+    "det_inv_complex",
+    "det_inv_real",
     "dirichlet",
     "dirichlet_multinomial",
     "distribution_batch",
@@ -1289,6 +1295,22 @@
       "src/c_api/crystalball_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/dense_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_dense.f90"
+    ],
+    "src/c_api/generated/dense_complex_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_dense.f90"
+    ],
+    "src/c_api/generated/dense_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_dense.f90"
+    ],
+    "src/c_api/generated/dense_real_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_dense.f90"
+    ],
     "src/c_api/generated/density_batch_generated.f90": [
       "src/c_api/density_batch_bridge.f90",
       "src/kinds.f90"
@@ -1300,6 +1322,14 @@
     "src/c_api/generated/descriptive_slices_generated.f90": [
       "src/c_api/descriptive_slices_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/generated/det_inv_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_det_inv.f90"
+    ],
+    "src/c_api/generated/det_inv_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_det_inv.f90"
     ],
     "src/c_api/generated/dgamma_generated.f90": [
       "src/c_api/dgamma_probability_bridge.f90",
@@ -3423,6 +3453,12 @@
       "src/linalg_dense.f90",
       "src/linalg_hessenberg.f90"
     ],
+    "src/linalg_det_inv.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_dense.f90",
+      "src/linalg_lu.f90"
+    ],
     "src/linalg_general_eigen.f90": [
       "src/kinds.f90",
       "src/linalg.f90",
@@ -5325,9 +5361,15 @@
     "scifort_c_api_generated_continuous_likelihood_nd": "src/c_api/generated/continuous_likelihood_nd_generated.f90",
     "scifort_c_api_generated_cosine": "src/c_api/generated/cosine_generated.f90",
     "scifort_c_api_generated_crystalball": "src/c_api/generated/crystalball_generated.f90",
+    "scifort_c_api_generated_dense_complex": "src/c_api/generated/dense_complex_generated.f90",
+    "scifort_c_api_generated_dense_complex_matrix": "src/c_api/generated/dense_complex_matrix_generated.f90",
+    "scifort_c_api_generated_dense_real": "src/c_api/generated/dense_real_generated.f90",
+    "scifort_c_api_generated_dense_real_matrix": "src/c_api/generated/dense_real_matrix_generated.f90",
     "scifort_c_api_generated_density_batch": "src/c_api/generated/density_batch_generated.f90",
     "scifort_c_api_generated_descriptive_results": "src/c_api/generated/descriptive_results_generated.f90",
     "scifort_c_api_generated_descriptive_slices": "src/c_api/generated/descriptive_slices_generated.f90",
+    "scifort_c_api_generated_det_inv_complex": "src/c_api/generated/det_inv_complex_generated.f90",
+    "scifort_c_api_generated_det_inv_real": "src/c_api/generated/det_inv_real_generated.f90",
     "scifort_c_api_generated_dgamma": "src/c_api/generated/dgamma_generated.f90",
     "scifort_c_api_generated_dirichlet": "src/c_api/generated/dirichlet_generated.f90",
     "scifort_c_api_generated_dirichlet_multinomial": "src/c_api/generated/dirichlet_multinomial_generated.f90",
@@ -5811,6 +5853,7 @@
     "scifort_linalg_banded_tridiagonal": "src/linalg_banded_tridiagonal.f90",
     "scifort_linalg_dense": "src/linalg_dense.f90",
     "scifort_linalg_dense_eigen": "src/linalg_dense_eigen.f90",
+    "scifort_linalg_det_inv": "src/linalg_det_inv.f90",
     "scifort_linalg_general_eigen": "src/linalg_general_eigen.f90",
     "scifort_linalg_generalized_eigen": "src/linalg_generalized_eigen.f90",
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
@@ -6321,9 +6364,15 @@
     "src/c_api/generated/continuous_likelihood_nd_generated.f90": "83f5e3de7aaf82450a87dfc8d2e7e71ab9f810c477ccaa97ba032e1237b167f6",
     "src/c_api/generated/cosine_generated.f90": "6f7f50e5b8f616ebd1b7115c8f1af40d540faa8fd3b9323a0a186f603c6b0597",
     "src/c_api/generated/crystalball_generated.f90": "b96bb3a221cbbc75f1092c781d4929b93b55cf4f18f72d8ed1e00aee5d55b064",
+    "src/c_api/generated/dense_complex_generated.f90": "e0689bcad69d03cc792516a26ce07b4c6d2d227613ea1345c7974c225ff53ac0",
+    "src/c_api/generated/dense_complex_matrix_generated.f90": "b8f0c3f838c9b75b91ef8ed86813de7cbc021d4666e1b29976b200f0abdf459e",
+    "src/c_api/generated/dense_real_generated.f90": "4c3404441fa9218f98e1e9a4954148c4c38c2b038d97bc01aaccf055064d6f99",
+    "src/c_api/generated/dense_real_matrix_generated.f90": "9730589138d2954eeee8c172aa850e46710eafc9f5e133e8615ac392f32c6e85",
     "src/c_api/generated/density_batch_generated.f90": "b6f5ad50e3c815f70acbc41c8974a677007ca9553045cf43d835a591d84ce87d",
     "src/c_api/generated/descriptive_results_generated.f90": "116ed0bc702fab7e081c1f75b3960e404cd8b77f5a2fd37e46b209278d88e66c",
     "src/c_api/generated/descriptive_slices_generated.f90": "4b5bf37b8ef932bb791a5017d15dbb53470eb0d30f2a31612ebe053c12df501d",
+    "src/c_api/generated/det_inv_complex_generated.f90": "a0e5fcacd6a375c8bee6b02f4a6e36510922f722dfa91e6041e50f77e4a0def0",
+    "src/c_api/generated/det_inv_real_generated.f90": "49659f83df2962bed93cd446dcd1f8993b5e1da5df7849622c8fc5d0e45ab9b8",
     "src/c_api/generated/dgamma_generated.f90": "afc8e8a877da63507cd71abde3fefb6db8fe130450a682e2d0c4124d2f207553",
     "src/c_api/generated/dirichlet_generated.f90": "7f3711eb6237c75805823ca9bceb249326c9c16071c5febb2e5ca30f4407e19a",
     "src/c_api/generated/dirichlet_multinomial_generated.f90": "5e46f7a6f2b77e15b9b33b4de10224bbec14323b184dc2e47c325468824d226a",
@@ -6421,8 +6470,8 @@
     "src/c_api/generated/logser_generated.f90": "d7c86e73ca82e4334986c3e6be558469bb89e46ae3048b9cec7a0c31536b53da",
     "src/c_api/generated/loguniform_generated.f90": "6b9f6daae76bb833ee14abc9f5fbd0b128ceeec24788fc4dcddb920ee65e414a",
     "src/c_api/generated/lomax_generated.f90": "33745217be745e174003d607223e54009e0fe590b8bfda737ceb7843eaebfb31",
-    "src/c_api/generated/lu_complex_generated.f90": "cbfd2b59b5c0dc07265051423b7de8a9cc5fd373308ecb6ca3eafa557eb8c309",
-    "src/c_api/generated/lu_real_generated.f90": "caa54966e9e3f3ea4e4fd069cf0e19e466358efeef3e73c950e0596f6e318e0e",
+    "src/c_api/generated/lu_complex_generated.f90": "638eb018d458b6c691cc18281c4ce05acff8095436ecc6a3c08c16daaeb59ee5",
+    "src/c_api/generated/lu_real_generated.f90": "77c73891a4cf110c8ff30e5bf6d1b80eb84bad07efb874ce2e29ba20f93fdda4",
     "src/c_api/generated/mathieu_values_generated.f90": "5bfaf45603e3121408c8191430127144dd4f3e053c94e65a17a5a5bb4e407e89",
     "src/c_api/generated/matrix_helpers_generated.f90": "44692a5f0358ff147b968a8d2b95cbf033d87ba02899c3f670c9ee1df0095eb5",
     "src/c_api/generated/matrix_normal_generated.f90": "c2ce9aee5194ba90ad4f698b538ff0c99847a1f480d34033df7f584d7ba08b28",
@@ -6749,12 +6798,13 @@
     "src/linalg_banded.f90": "314949ff1c4d6bf910529255f3458153ffdbfc3ffa2922427f93003856ae97e6",
     "src/linalg_banded_eigen.f90": "4647e106154de5a4f3304969fe5c6ddbb142d1ff8f5c5635c2daabe2a9f1a618",
     "src/linalg_banded_tridiagonal.f90": "b64bc5c37b533c259cfbc1e9b0101ccb3d05e5033b7d714b20ca50bfa98584ee",
-    "src/linalg_dense.f90": "4bef0330acc931901fd9fe67d833732aaac0e46108e6c4e5c387073581d62ed4",
+    "src/linalg_dense.f90": "942cb612142afe8fab4e7b813c783397314e134e0bcc6d5b45fa15e0ec8b3ef7",
     "src/linalg_dense_eigen.f90": "145af155ec12a205486a36335216817940381c1303177dae3084aece6b14d0ea",
+    "src/linalg_det_inv.f90": "622cc4e5b0ea785135021dbdc482ea9da971529b4e253a0d6ecdb30bd69254b9",
     "src/linalg_general_eigen.f90": "6305b2463886cbc40c1fc89ff17062bce8673c78a0c64524ea5e2b2e59d33282",
     "src/linalg_generalized_eigen.f90": "f7562265f587a84fe2138529c2c124df67125930de9484c5f69ddcb072c9c948",
     "src/linalg_hessenberg.f90": "0b45615332cd59d19eb0b9586d1d5bb1af992f1c717e82d9e4c7b52cba151373",
-    "src/linalg_lu.f90": "49c2f4e8b33f4150553c50d8517b600dc8637190915f36189c279a041e70184f",
+    "src/linalg_lu.f90": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6",
     "src/linalg_matrix_functions.f90": "1ce32711714227a592616e34173624f7d0383595cc274f141102a6ce3afd465b",
     "src/linalg_qr.f90": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6",
     "src/linalg_qz.f90": "4d5910524d69665e8218c18842296e1f830ddd6923dd4c94af8daa3c47481d05",
@@ -7584,6 +7634,11 @@
     "src/c_api/generated/continuous_likelihood_nd_generated.f90",
     "src/c_api/generated/cosine_generated.f90",
     "src/c_api/generated/crystalball_generated.f90",
+    "src/linalg_dense.f90",
+    "src/c_api/generated/dense_complex_generated.f90",
+    "src/c_api/generated/dense_complex_matrix_generated.f90",
+    "src/c_api/generated/dense_real_generated.f90",
+    "src/c_api/generated/dense_real_matrix_generated.f90",
     "src/stats/matrix_distribution_helpers.f90",
     "src/stats/wishart.f90",
     "src/stats/invwishart.f90",
@@ -7598,6 +7653,10 @@
     "src/c_api/generated/descriptive_results_generated.f90",
     "src/c_api/descriptive_slices_bridge.f90",
     "src/c_api/generated/descriptive_slices_generated.f90",
+    "src/linalg_lu.f90",
+    "src/linalg_det_inv.f90",
+    "src/c_api/generated/det_inv_complex_generated.f90",
+    "src/c_api/generated/det_inv_real_generated.f90",
     "src/c_api/generated/dgamma_generated.f90",
     "src/c_api/generated/dirichlet_generated.f90",
     "src/c_api/generated/dirichlet_multinomial_generated.f90",
@@ -7648,7 +7707,6 @@
     "src/stats/gaussian_kde.f90",
     "src/c_api/gaussian_kde_bridge.f90",
     "src/c_api/generated/gaussian_kde_generated.f90",
-    "src/linalg_dense.f90",
     "src/linalg_qr.f90",
     "src/linalg_qz_lapack.f90",
     "src/linalg_real_qz.f90",
@@ -7748,7 +7806,6 @@
     "src/c_api/generated/logser_generated.f90",
     "src/c_api/generated/loguniform_generated.f90",
     "src/c_api/generated/lomax_generated.f90",
-    "src/linalg_lu.f90",
     "src/c_api/generated/lu_complex_generated.f90",
     "src/c_api/generated/lu_real_generated.f90",
     "src/special/mathieu.f90",

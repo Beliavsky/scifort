@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [dense solver interfaces](../../docs/dense_c_api.md) add triangular solves,
+reusable LU/Cholesky factors, determinants and inverses to `api.linalg`.
+They support real/complex vector or matrix right-hand sides, transpose/adjoint
+modes and caller-owned factors. Complex determinants use generated scalar codecs.
+
 The [symmetric/Hermitian eigenvalue interface](../../docs/hermitian_c_api.md)
 adds `api.linalg.eigh` and `eigvalsh`, with generalized definite problems,
 zero-based index selection and `(low,high]` value selection. Raw generated

@@ -22935,6 +22935,122 @@
           "k": 0
         }
       }
+    },
+    "dense_real": {
+      "manifests": [
+        "bindings/cabi_config/dense_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_triangular": {
+          "lower": false,
+          "unit_diagonal": false,
+          "trans": "N"
+        },
+        "lu_solve": {
+          "trans": "N"
+        },
+        "cholesky": {
+          "lower": false
+        },
+        "cho_factor": {
+          "lower": false
+        },
+        "cho_solve": {
+          "lower": false
+        }
+      }
+    },
+    "dense_real_matrix": {
+      "manifests": [
+        "bindings/cabi_config/dense_real_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_triangular": {
+          "lower": false,
+          "unit_diagonal": false,
+          "trans": "N"
+        },
+        "lu_solve": {
+          "trans": "N"
+        },
+        "cho_solve": {
+          "lower": false
+        }
+      }
+    },
+    "det_inv_real": {
+      "manifests": [
+        "bindings/cabi_config/det_inv_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "det": {
+          "check_finite": true
+        },
+        "inv": {
+          "check_finite": true
+        }
+      }
+    },
+    "dense_complex": {
+      "manifests": [
+        "bindings/cabi_config/dense_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_triangular": {
+          "lower": false,
+          "unit_diagonal": false,
+          "trans": "N"
+        },
+        "lu_solve": {
+          "trans": "N"
+        },
+        "cholesky": {
+          "lower": false
+        },
+        "cho_factor": {
+          "lower": false
+        },
+        "cho_solve": {
+          "lower": false
+        }
+      }
+    },
+    "dense_complex_matrix": {
+      "manifests": [
+        "bindings/cabi_config/dense_complex_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "solve_triangular": {
+          "lower": false,
+          "unit_diagonal": false,
+          "trans": "N"
+        },
+        "lu_solve": {
+          "trans": "N"
+        },
+        "cho_solve": {
+          "lower": false
+        }
+      }
+    },
+    "det_inv_complex": {
+      "manifests": [
+        "bindings/cabi_config/det_inv_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "det": {
+          "check_finite": true
+        },
+        "inv": {
+          "check_finite": true
+        }
+      }
     }
   },
   "reduction_facades": {

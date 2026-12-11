@@ -170,6 +170,8 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed real/complex native LU and ordinary/generalized eigenvalue overloads
   also opt into the prototype.
   Reviewed real/complex symmetric/Hermitian eigenvalue overloads also opt in.
+  Reviewed dense triangular, reusable LU/Cholesky and determinant/inverse overloads
+  also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

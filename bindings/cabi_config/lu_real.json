@@ -70,7 +70,8 @@
           "false": 0,
           "true": 1
         }
-      }
+      },
+      "recursive_adapter": true
     },
     "lu_indices": {
       "symbol": "scifort_lu_indices_f64",
@@ -122,7 +123,8 @@
           "false": 0,
           "true": 1
         }
-      }
+      },
+      "recursive_adapter": true
     },
     "lu_permuted": {
       "symbol": "scifort_lu_permuted_f64",
@@ -170,7 +172,8 @@
           "false": 0,
           "true": 1
         }
-      }
+      },
+      "recursive_adapter": true
     }
   },
   "outputs": {

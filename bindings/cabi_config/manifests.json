@@ -269,5 +269,11 @@
   "generalized_eig_cr.json",
   "generalized_eig_cc.json",
   "hermitian_real.json",
-  "hermitian_complex.json"
+  "hermitian_complex.json",
+  "dense_real.json",
+  "dense_real_matrix.json",
+  "det_inv_real.json",
+  "dense_complex.json",
+  "dense_complex_matrix.json",
+  "det_inv_complex.json"
 ]

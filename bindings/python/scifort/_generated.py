@@ -56895,6 +56895,434 @@ class Contingency_slices(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('relative_risk_confidence_interval', {'exposed_cases': exposed_cases, 'exposed_total': exposed_total, 'control_cases': control_cases, 'control_total': control_total, 'confidence_level': confidence_level}, out)
 
+class Dense_complex(ArrayGroup):
+    _specs = {'cho_factor': {'arguments': ['a', 'f', 'status', 'lower'],
+                    'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                    'dimensions': ['n'],
+                    'inputs': ['a', 'lower'],
+                    'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'f': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                 'lower': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0}},
+                    'minimums': {'n': 0},
+                    'outputs': ['f'],
+                    'shapes': {'a': ['n', 'n'], 'f': ['n', 'n']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_cho_factor_f64'},
+     'cho_solve': {'arguments': ['f', 'b', 'x', 'status', 'lower'],
+                   'definitions': {'n': {'argument': 'f', 'axis': 1}},
+                   'dimensions': ['n'],
+                   'inputs': ['f', 'b', 'lower'],
+                   'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                   'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                'f': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'lower': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0},
+                                'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'n': 0},
+                   'outputs': ['x'],
+                   'shapes': {'b': ['n'], 'f': ['n', 'n'], 'x': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_cho_solve_vector_f64'},
+     'cholesky': {'arguments': ['a', 'f', 'status', 'lower'],
+                  'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                  'dimensions': ['n'],
+                  'inputs': ['a', 'lower'],
+                  'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                  'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                               'f': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                               'lower': {'category': 'logical',
+                                         'intent': 'in',
+                                         'optional': True,
+                                         'rank': 0}},
+                  'minimums': {'n': 0},
+                  'outputs': ['f'],
+                  'shapes': {'a': ['n', 'n'], 'f': ['n', 'n']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_cholesky_f64'},
+     'lu_factor': {'arguments': ['a', 'lu', 'ipiv', 'status'],
+                   'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                   'dimensions': ['n'],
+                   'inputs': ['a'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'ipiv': {'category': 'integer', 'intent': 'out', 'rank': 1},
+                                'lu': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                   'minimums': {'n': 0},
+                   'outputs': ['lu', 'ipiv'],
+                   'shapes': {'a': ['n', 'n'], 'ipiv': ['n'], 'lu': ['n', 'n']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_lu_factor_f64'},
+     'lu_solve': {'arguments': ['lu', 'ipiv', 'b', 'x', 'status', 'trans'],
+                  'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                  'definitions': {'n': {'argument': 'lu', 'axis': 1}},
+                  'dimensions': ['n'],
+                  'inputs': ['lu', 'ipiv', 'b', 'trans'],
+                  'logical_inputs': {},
+                  'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                               'ipiv': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                               'lu': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                               'trans': {'category': 'integer',
+                                         'intent': 'in',
+                                         'optional': True,
+                                         'rank': 0},
+                               'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                  'minimums': {'n': 0},
+                  'outputs': ['x'],
+                  'shapes': {'b': ['n'], 'ipiv': ['n'], 'lu': ['n', 'n'], 'x': ['n']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_lu_solve_vector_f64'},
+     'solve_triangular': {'arguments': ['a', 'b', 'x', 'status', 'lower', 'trans', 'unit_diagonal'],
+                          'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                          'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                          'dimensions': ['n'],
+                          'inputs': ['a', 'b', 'lower', 'trans', 'unit_diagonal'],
+                          'logical_inputs': {'lower': {'false': 0, 'true': 1},
+                                             'unit_diagonal': {'false': 0, 'true': 1}},
+                          'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                       'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                       'lower': {'category': 'logical',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'trans': {'category': 'integer',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'unit_diagonal': {'category': 'logical',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                       'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                          'minimums': {'n': 0},
+                          'outputs': ['x'],
+                          'shapes': {'a': ['n', 'n'], 'b': ['n'], 'x': ['n']},
+                          'status': 'status',
+                          'symbol': 'scifort_complex_solve_triangular_vector_f64'}}
+
+    def cho_factor(self, a, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_factor', {'a': a, 'lower': lower}, out)
+
+    def cho_solve(self, f, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_solve', {'f': f, 'b': b, 'lower': lower}, out)
+
+    def cholesky(self, a, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cholesky', {'a': a, 'lower': lower}, out)
+
+    def lu_factor(self, a, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_factor', {'a': a}, out)
+
+    def lu_solve(self, lu, ipiv, b, trans='N', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_solve', {'lu': lu, 'ipiv': ipiv, 'b': b, 'trans': trans}, out)
+
+    def solve_triangular(self, a, b, lower=False, trans='N', unit_diagonal=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_triangular', {'a': a, 'b': b, 'lower': lower, 'trans': trans, 'unit_diagonal': unit_diagonal}, out)
+
+class Dense_complex_matrix(ArrayGroup):
+    _specs = {'cho_solve': {'arguments': ['f', 'b', 'x', 'status', 'lower'],
+                   'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                   'n': {'argument': 'f', 'axis': 1}},
+                   'dimensions': ['n', 'h'],
+                   'inputs': ['f', 'b', 'lower'],
+                   'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                   'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'f': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'lower': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0},
+                                'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                   'minimums': {'h': 0, 'n': 0},
+                   'outputs': ['x'],
+                   'shapes': {'b': ['n', 'h'], 'f': ['n', 'n'], 'x': ['n', 'h']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_cho_solve_matrix_f64'},
+     'lu_solve': {'arguments': ['lu', 'ipiv', 'b', 'x', 'status', 'trans'],
+                  'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                  'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                  'n': {'argument': 'lu', 'axis': 1}},
+                  'dimensions': ['n', 'h'],
+                  'inputs': ['lu', 'ipiv', 'b', 'trans'],
+                  'logical_inputs': {},
+                  'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                               'ipiv': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                               'lu': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                               'trans': {'category': 'integer',
+                                         'intent': 'in',
+                                         'optional': True,
+                                         'rank': 0},
+                               'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                  'minimums': {'h': 0, 'n': 0},
+                  'outputs': ['x'],
+                  'shapes': {'b': ['n', 'h'], 'ipiv': ['n'], 'lu': ['n', 'n'], 'x': ['n', 'h']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_lu_solve_matrix_f64'},
+     'solve_triangular': {'arguments': ['a', 'b', 'x', 'status', 'lower', 'trans', 'unit_diagonal'],
+                          'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                          'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                          'n': {'argument': 'a', 'axis': 1}},
+                          'dimensions': ['n', 'h'],
+                          'inputs': ['a', 'b', 'lower', 'trans', 'unit_diagonal'],
+                          'logical_inputs': {'lower': {'false': 0, 'true': 1},
+                                             'unit_diagonal': {'false': 0, 'true': 1}},
+                          'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                       'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                       'lower': {'category': 'logical',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'trans': {'category': 'integer',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'unit_diagonal': {'category': 'logical',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                       'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                          'minimums': {'h': 0, 'n': 0},
+                          'outputs': ['x'],
+                          'shapes': {'a': ['n', 'n'], 'b': ['n', 'h'], 'x': ['n', 'h']},
+                          'status': 'status',
+                          'symbol': 'scifort_complex_solve_triangular_matrix_f64'}}
+
+    def cho_solve(self, f, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_solve', {'f': f, 'b': b, 'lower': lower}, out)
+
+    def lu_solve(self, lu, ipiv, b, trans='N', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_solve', {'lu': lu, 'ipiv': ipiv, 'b': b, 'trans': trans}, out)
+
+    def solve_triangular(self, a, b, lower=False, trans='N', unit_diagonal=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_triangular', {'a': a, 'b': b, 'lower': lower, 'trans': trans, 'unit_diagonal': unit_diagonal}, out)
+
+class Dense_real(ArrayGroup):
+    _specs = {'cho_factor': {'arguments': ['a', 'f', 'status', 'lower'],
+                    'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                    'dimensions': ['n'],
+                    'inputs': ['a', 'lower'],
+                    'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'f': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                 'lower': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0}},
+                    'minimums': {'n': 0},
+                    'outputs': ['f'],
+                    'shapes': {'a': ['n', 'n'], 'f': ['n', 'n']},
+                    'status': 'status',
+                    'symbol': 'scifort_cho_factor_f64'},
+     'cho_solve': {'arguments': ['f', 'b', 'x', 'status', 'lower'],
+                   'definitions': {'n': {'argument': 'f', 'axis': 1}},
+                   'dimensions': ['n'],
+                   'inputs': ['f', 'b', 'lower'],
+                   'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                   'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'f': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'lower': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0},
+                                'x': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'n': 0},
+                   'outputs': ['x'],
+                   'shapes': {'b': ['n'], 'f': ['n', 'n'], 'x': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_cho_solve_vector_f64'},
+     'cholesky': {'arguments': ['a', 'f', 'status', 'lower'],
+                  'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                  'dimensions': ['n'],
+                  'inputs': ['a', 'lower'],
+                  'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                  'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                               'f': {'category': 'real', 'intent': 'out', 'rank': 2},
+                               'lower': {'category': 'logical',
+                                         'intent': 'in',
+                                         'optional': True,
+                                         'rank': 0}},
+                  'minimums': {'n': 0},
+                  'outputs': ['f'],
+                  'shapes': {'a': ['n', 'n'], 'f': ['n', 'n']},
+                  'status': 'status',
+                  'symbol': 'scifort_cholesky_f64'},
+     'lu_factor': {'arguments': ['a', 'lu', 'ipiv', 'status'],
+                   'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                   'dimensions': ['n'],
+                   'inputs': ['a'],
+                   'logical_inputs': {},
+                   'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'ipiv': {'category': 'integer', 'intent': 'out', 'rank': 1},
+                                'lu': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                   'minimums': {'n': 0},
+                   'outputs': ['lu', 'ipiv'],
+                   'shapes': {'a': ['n', 'n'], 'ipiv': ['n'], 'lu': ['n', 'n']},
+                   'status': 'status',
+                   'symbol': 'scifort_lu_factor_f64'},
+     'lu_solve': {'arguments': ['lu', 'ipiv', 'b', 'x', 'status', 'trans'],
+                  'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                  'definitions': {'n': {'argument': 'lu', 'axis': 1}},
+                  'dimensions': ['n'],
+                  'inputs': ['lu', 'ipiv', 'b', 'trans'],
+                  'logical_inputs': {},
+                  'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'ipiv': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                               'lu': {'category': 'real', 'intent': 'in', 'rank': 2},
+                               'trans': {'category': 'integer',
+                                         'intent': 'in',
+                                         'optional': True,
+                                         'rank': 0},
+                               'x': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                  'minimums': {'n': 0},
+                  'outputs': ['x'],
+                  'shapes': {'b': ['n'], 'ipiv': ['n'], 'lu': ['n', 'n'], 'x': ['n']},
+                  'status': 'status',
+                  'symbol': 'scifort_lu_solve_vector_f64'},
+     'solve_triangular': {'arguments': ['a', 'b', 'x', 'status', 'lower', 'trans', 'unit_diagonal'],
+                          'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                          'definitions': {'n': {'argument': 'a', 'axis': 1}},
+                          'dimensions': ['n'],
+                          'inputs': ['a', 'b', 'lower', 'trans', 'unit_diagonal'],
+                          'logical_inputs': {'lower': {'false': 0, 'true': 1},
+                                             'unit_diagonal': {'false': 0, 'true': 1}},
+                          'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                       'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                       'lower': {'category': 'logical',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'trans': {'category': 'integer',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'unit_diagonal': {'category': 'logical',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                       'x': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                          'minimums': {'n': 0},
+                          'outputs': ['x'],
+                          'shapes': {'a': ['n', 'n'], 'b': ['n'], 'x': ['n']},
+                          'status': 'status',
+                          'symbol': 'scifort_solve_triangular_vector_f64'}}
+
+    def cho_factor(self, a, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_factor', {'a': a, 'lower': lower}, out)
+
+    def cho_solve(self, f, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_solve', {'f': f, 'b': b, 'lower': lower}, out)
+
+    def cholesky(self, a, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cholesky', {'a': a, 'lower': lower}, out)
+
+    def lu_factor(self, a, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_factor', {'a': a}, out)
+
+    def lu_solve(self, lu, ipiv, b, trans='N', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_solve', {'lu': lu, 'ipiv': ipiv, 'b': b, 'trans': trans}, out)
+
+    def solve_triangular(self, a, b, lower=False, trans='N', unit_diagonal=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_triangular', {'a': a, 'b': b, 'lower': lower, 'trans': trans, 'unit_diagonal': unit_diagonal}, out)
+
+class Dense_real_matrix(ArrayGroup):
+    _specs = {'cho_solve': {'arguments': ['f', 'b', 'x', 'status', 'lower'],
+                   'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                   'n': {'argument': 'f', 'axis': 1}},
+                   'dimensions': ['n', 'h'],
+                   'inputs': ['f', 'b', 'lower'],
+                   'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                   'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'f': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'lower': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0},
+                                'x': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                   'minimums': {'h': 0, 'n': 0},
+                   'outputs': ['x'],
+                   'shapes': {'b': ['n', 'h'], 'f': ['n', 'n'], 'x': ['n', 'h']},
+                   'status': 'status',
+                   'symbol': 'scifort_cho_solve_matrix_f64'},
+     'lu_solve': {'arguments': ['lu', 'ipiv', 'b', 'x', 'status', 'trans'],
+                  'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                  'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                  'n': {'argument': 'lu', 'axis': 1}},
+                  'dimensions': ['n', 'h'],
+                  'inputs': ['lu', 'ipiv', 'b', 'trans'],
+                  'logical_inputs': {},
+                  'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                               'ipiv': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                               'lu': {'category': 'real', 'intent': 'in', 'rank': 2},
+                               'trans': {'category': 'integer',
+                                         'intent': 'in',
+                                         'optional': True,
+                                         'rank': 0},
+                               'x': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                  'minimums': {'h': 0, 'n': 0},
+                  'outputs': ['x'],
+                  'shapes': {'b': ['n', 'h'], 'ipiv': ['n'], 'lu': ['n', 'n'], 'x': ['n', 'h']},
+                  'status': 'status',
+                  'symbol': 'scifort_lu_solve_matrix_f64'},
+     'solve_triangular': {'arguments': ['a', 'b', 'x', 'status', 'lower', 'trans', 'unit_diagonal'],
+                          'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                          'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                          'n': {'argument': 'a', 'axis': 1}},
+                          'dimensions': ['n', 'h'],
+                          'inputs': ['a', 'b', 'lower', 'trans', 'unit_diagonal'],
+                          'logical_inputs': {'lower': {'false': 0, 'true': 1},
+                                             'unit_diagonal': {'false': 0, 'true': 1}},
+                          'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                       'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                       'lower': {'category': 'logical',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'trans': {'category': 'integer',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'unit_diagonal': {'category': 'logical',
+                                                         'intent': 'in',
+                                                         'optional': True,
+                                                         'rank': 0},
+                                       'x': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                          'minimums': {'h': 0, 'n': 0},
+                          'outputs': ['x'],
+                          'shapes': {'a': ['n', 'n'], 'b': ['n', 'h'], 'x': ['n', 'h']},
+                          'status': 'status',
+                          'symbol': 'scifort_solve_triangular_matrix_f64'}}
+
+    def cho_solve(self, f, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_solve', {'f': f, 'b': b, 'lower': lower}, out)
+
+    def lu_solve(self, lu, ipiv, b, trans='N', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_solve', {'lu': lu, 'ipiv': ipiv, 'b': b, 'trans': trans}, out)
+
+    def solve_triangular(self, a, b, lower=False, trans='N', unit_diagonal=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_triangular', {'a': a, 'b': b, 'lower': lower, 'trans': trans, 'unit_diagonal': unit_diagonal}, out)
+
 class Density_batch(ArrayGroup):
     _specs = {'dirichlet_logpdf': {'arguments': ['x', 'alpha', 'value', 'status'],
                           'definitions': {'k': {'argument': 'alpha', 'axis': 1},
@@ -58417,6 +58845,90 @@ class Descriptive_slices(ArrayGroup):
     def trimboth(self, x, proportiontocut, *, n_keep=0, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('trimboth', {'x': x, 'proportiontocut': proportiontocut, 'n_keep': n_keep}, out)
+
+class Det_inv_complex(ArrayGroup):
+    _specs = {'det': {'arguments': ['a', 'value', 'status', 'check_finite'],
+             'definitions': {'n': {'argument': 'a', 'axis': 1}},
+             'dimensions': ['n'],
+             'inputs': ['a', 'check_finite'],
+             'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+             'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                          'check_finite': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                          'value': {'category': 'complex', 'intent': 'out', 'rank': 0}},
+             'minimums': {'n': 0},
+             'outputs': ['value'],
+             'shapes': {'a': ['n', 'n']},
+             'status': 'status',
+             'symbol': 'scifort_complex_det_f64'},
+     'inv': {'arguments': ['a', 'inverse', 'status', 'check_finite'],
+             'definitions': {'n': {'argument': 'a', 'axis': 1}},
+             'dimensions': ['n'],
+             'inputs': ['a', 'check_finite'],
+             'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+             'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                          'check_finite': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                          'inverse': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+             'minimums': {'n': 0},
+             'outputs': ['inverse'],
+             'shapes': {'a': ['n', 'n'], 'inverse': ['n', 'n']},
+             'status': 'status',
+             'symbol': 'scifort_complex_inv_f64'}}
+
+    def det(self, a, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('det', {'a': a, 'check_finite': check_finite}, out)
+
+    def inv(self, a, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('inv', {'a': a, 'check_finite': check_finite}, out)
+
+class Det_inv_real(ArrayGroup):
+    _specs = {'det': {'arguments': ['a', 'value', 'status', 'check_finite'],
+             'definitions': {'n': {'argument': 'a', 'axis': 1}},
+             'dimensions': ['n'],
+             'inputs': ['a', 'check_finite'],
+             'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+             'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                          'check_finite': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                          'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+             'minimums': {'n': 0},
+             'outputs': ['value'],
+             'shapes': {'a': ['n', 'n']},
+             'status': 'status',
+             'symbol': 'scifort_det_f64'},
+     'inv': {'arguments': ['a', 'inverse', 'status', 'check_finite'],
+             'definitions': {'n': {'argument': 'a', 'axis': 1}},
+             'dimensions': ['n'],
+             'inputs': ['a', 'check_finite'],
+             'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+             'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                          'check_finite': {'category': 'logical',
+                                           'intent': 'in',
+                                           'optional': True,
+                                           'rank': 0},
+                          'inverse': {'category': 'real', 'intent': 'out', 'rank': 2}},
+             'minimums': {'n': 0},
+             'outputs': ['inverse'],
+             'shapes': {'a': ['n', 'n'], 'inverse': ['n', 'n']},
+             'status': 'status',
+             'symbol': 'scifort_inv_f64'}}
+
+    def det(self, a, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('det', {'a': a, 'check_finite': check_finite}, out)
+
+    def inv(self, a, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('inv', {'a': a, 'check_finite': check_finite}, out)
 
 class Dirichlet(ArrayGroup):
     _specs = {'cov': {'arguments': ['alpha', 'value', 'status'],
@@ -157815,8 +158327,14 @@ class API(Library):
         self.complex_zeros = Complex_zeros(self._library)
         self.complex_zeta_values = Complex_zeta_values(self._library)
         self.contingency_slices = Contingency_slices(self._library)
+        self.dense_complex = Dense_complex(self._library)
+        self.dense_complex_matrix = Dense_complex_matrix(self._library)
+        self.dense_real = Dense_real(self._library)
+        self.dense_real_matrix = Dense_real_matrix(self._library)
         self.density_batch = Density_batch(self._library)
         self.descriptive_slices = Descriptive_slices(self._library)
+        self.det_inv_complex = Det_inv_complex(self._library)
+        self.det_inv_real = Det_inv_real(self._library)
         self.dirichlet = Dirichlet(self._library)
         self.dirichlet_multinomial = Dirichlet_multinomial(self._library)
         self.distribution_batch = Distribution_batch(self._library)

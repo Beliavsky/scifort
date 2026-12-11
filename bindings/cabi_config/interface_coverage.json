@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2793,
+    "array_adapters": 2798,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4095,
-    "python": 4002,
+    "exports": 4103,
+    "python": 4010,
     "scalar": 1192
   },
   "procedures": [
@@ -19987,6 +19987,48 @@
       "python": "linalg.symmetric_eigen_jacobi"
     },
     {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed dense-solver manifest.",
+      "module": "scifort_linalg_dense",
+      "procedure": "cho_factor",
+      "python": "dense_complex.cho_factor",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_complex_cho_solve_matrix_f64",
+      "module": "scifort_linalg_dense",
+      "procedure": "cho_solve",
+      "python": "dense_complex_matrix.cho_solve"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed dense-solver manifest.",
+      "module": "scifort_linalg_dense",
+      "procedure": "cholesky",
+      "python": "dense_complex.cholesky",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed dense-solver manifest.",
+      "module": "scifort_linalg_dense",
+      "procedure": "lu_factor",
+      "python": "dense_complex.lu_factor",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_complex_lu_solve_matrix_f64",
+      "module": "scifort_linalg_dense",
+      "procedure": "lu_solve",
+      "python": "dense_complex_matrix.lu_solve"
+    },
+    {
+      "array_adapter": "scifort_complex_solve_triangular_matrix_f64",
+      "module": "scifort_linalg_dense",
+      "procedure": "solve_triangular",
+      "python": "dense_complex_matrix.solve_triangular"
+    },
+    {
       "array_adapter": "scifort_complex_eigh_f64",
       "module": "scifort_linalg_dense_eigen",
       "procedure": "eigh",
@@ -19997,6 +20039,18 @@
       "module": "scifort_linalg_dense_eigen",
       "procedure": "eigvalsh",
       "python": "hermitian_complex.eigvalsh"
+    },
+    {
+      "array_adapter": "scifort_complex_det_f64",
+      "module": "scifort_linalg_det_inv",
+      "procedure": "det",
+      "python": "det_inv_complex.det"
+    },
+    {
+      "array_adapter": "scifort_complex_inv_f64",
+      "module": "scifort_linalg_det_inv",
+      "procedure": "inv",
+      "python": "det_inv_complex.inv"
     },
     {
       "array_adapter": "scifort_complex_eig_f64",

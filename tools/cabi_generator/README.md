@@ -123,8 +123,8 @@ Reviewed subroutine policies can combine the following independent mappings:
 ```
 
 `optional_outputs` requires native OPTIONAL INTENT(OUT) numeric arguments:
-real/integer scalars or real/integer/complex arrays of rank 1 through 15.
-Complex scalar outputs remain unsupported. Supply a positive C-int
+real/integer/complex scalars or arrays of rank 1 through 15. Complex scalars use
+double-pair buffers as described above. Supply a positive C-int
 `output_error_status` for temporary allocation failures. Presence flags are new,
 distinct C inputs accepting exactly 0 or 1. Absent native arguments receive
 unallocated allocatable actuals. Present outputs use local storage and publish
@@ -134,14 +134,15 @@ remain valid and full-sized even when absent; they must not alias other buffers.
 Python returns `None` for absent or unsuccessful optional results, preserving
 any supplied buffer; successful selected arrays preserve supplied-buffer identity.
 
-`optional_scalars` requires native OPTIONAL INTENT(IN) real/integer scalars.
-The C signature includes a presence flag and a by-value placeholder. Zero means
+`optional_scalars` requires native OPTIONAL INTENT(IN) numeric scalars.
+The C signature includes a presence flag and a placeholder, passed by value for
+real/integer inputs or through a double-pair buffer for complex inputs. Zero means
 absent and ignores the placeholder; one means present, including an explicit
 numeric zero. Python hides the flags and accepts `None` for absence. Do not
 configure Python defaults for these inputs: the native implementation owns its
 default calculation. Existing default/fixed-width integer policies still apply.
 
-`character_inputs` requires a native scalar CHARACTER(*) INTENT(IN) argument,
+`character_inputs` requires a native scalar default-kind character INTENT(IN) argument,
 which may be optional. Each reviewed literal maps to a unique signed 32-bit C
 integer. There must be 1 through 256 choices, each 1 through 128 printable ASCII
 characters. Invalid enums return the configured invalid status before native
@@ -150,6 +151,7 @@ including trailing blanks. Character representations never cross C. Python accep
 a configured literal or integer enum, rejects booleans/nonintegers/unknown choices,
 and permits a configured literal or integer default. Every selected character
 argument is passed to native code; this policy does not model character absence.
+Literal fixed-length arguments require exact-length choices as described above.
 
 The generator validates native category/rank/intent and rejects conflicting
 argument policies. The independent `test_optional_outputs.py`,
@@ -1127,16 +1129,17 @@ opted-in structured contracts, then emits typed method metadata/signatures.
 Dimension definitions must reference input arrays so dimensions can be determined
 before allocating outputs. Exact array shapes and minimum sizes come from those
 checked contracts. All selected subroutines in the supplied manifests are exposed;
-names/defaults and group collisions are validated. Native scalar real inputs,
-scalar logical inputs with explicit C mappings, and real/integer scalar and
-rank-one/two array outputs are supported, plus rank-three through rank-fifteen numeric subroutine arrays. Native `intent(inout)` arguments need
-a reviewed state codec; optional real input arrays need a presence policy.
+names/defaults and group collisions are validated. Numeric real/integer/complex
+scalars and rank-one through rank-fifteen subroutine arrays are supported, with
+scalar logical inputs requiring explicit C mappings. Python `intent(inout)`
+arguments need a reviewed state or handle policy; optional numeric input arrays
+need a presence policy.
 Methods return `ArrayResult(status, outputs)`;
 numerical statuses and partial outputs are retained.
 
 The runtime validates shapes, C integer extent limits, real numeric dtypes,
 column-major storage and buffer overlap. Inputs can be converted; caller-provided
-outputs must already satisfy the exact native-endian float64 or `np.intc`
+outputs must already satisfy the exact native-endian float64, complex128 or integer-kind
 Fortran layout declared by the native output category.
 Input/input, input/output and output/output overlap are conservatively rejected
 against original arrays. It supplies valid disjoint buffers for zero-size arrays

@@ -1,0 +1,271 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_dense.f90",
+  "module": "scifort_linalg_dense",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_dense_real",
+  "header_guard": "SCIFORT_GENERATED_DENSE_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "solve_triangular": "solve_triangular_real_vector",
+    "lu_factor": "lu_factor_real",
+    "lu_solve": "lu_solve_real_vector",
+    "cholesky": "cholesky_real",
+    "cho_factor": "cho_factor_real",
+    "cho_solve": "cho_solve_real_vector"
+  },
+  "argument_docs": {
+    "n": "candidate matrix order",
+    "h": "number of right-hand-side columns"
+  },
+  "subroutines": {
+    "solve_triangular": {
+      "symbol": "scifort_solve_triangular_vector_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve triangular systems using normal, transpose or adjoint substitution.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "b": "right-hand side vector",
+        "x": "solution; zero on native failure",
+        "status": "linalg_status_* outcome",
+        "lower": "use lower triangle; default false",
+        "trans": "'N', 'T', 'C'; default 'N'",
+        "unit_diagonal": "replace diagonal with ones; default false"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "C": 2
+        }
+      }
+    },
+    "lu_factor": {
+      "symbol": "scifort_lu_factor_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "lu": [
+          "n",
+          "n"
+        ],
+        "ipiv": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute reusable packed partial-pivoted LU factors of a nonsingular square matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "lu": "packed unit-lower and upper factors",
+        "ipiv": "one-based row swaps at each elimination step",
+        "status": "linalg_status_* outcome"
+      }
+    },
+    "lu_solve": {
+      "symbol": "scifort_lu_solve_vector_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "lu": [
+          "n",
+          "n"
+        ],
+        "ipiv": [
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve systems from packed LU factors and recorded row swaps.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "lu": "packed factors returned by lu_factor",
+        "ipiv": "one-based row swaps at each elimination step",
+        "b": "right-hand side vector",
+        "x": "solution; zero on native failure",
+        "status": "linalg_status_* outcome",
+        "trans": "'N', 'T', 'C'; default 'N'"
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "C": 2
+        }
+      }
+    },
+    "cholesky": {
+      "symbol": "scifort_cholesky_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "f": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a clean lower or upper Cholesky factor of a positive-definite matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "f": "lower or upper Cholesky factor; unused triangle is zero",
+        "status": "success or a linalg_status_* failure",
+        "lower": "choose lower L, default upper U"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cho_factor": {
+      "symbol": "scifort_cho_factor_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "f": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute reusable lower or upper Cholesky factors with the unused triangle zeroed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "f": "lower or upper Cholesky factor; unused triangle is zero",
+        "status": "success, invalid_shape, not_positive_definite, no_convergence",
+        "lower": "lower L if true, upper U if false (default)"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cho_solve": {
+      "symbol": "scifort_cho_solve_vector_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "f": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve positive-definite systems from reusable Cholesky factors.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "f": "triangular Cholesky factor of the original matrix",
+        "b": "right-hand side vector",
+        "x": "solution; zero on native failure",
+        "status": "linalg_status_* result",
+        "lower": "true for L, default upper U"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/dense_real_generated.f90",
+    "header": "include/scifort_generated_dense_real.h",
+    "coverage": "bindings/cabi_config/dense_real_coverage.json",
+    "shape_documentation": "docs/dense_real_shapes.md"
+  }
+}

@@ -1,3 +1,28 @@
+## Complex scalar and fixed character transport
+
+The six consuming dense-solver manifests, generated adapters, Python layout
+facade and interface fixtures are original MIT code. They call existing public
+triangular solve, packed LU, Cholesky, determinant and inverse generics directly;
+they implement no elimination or factorization algorithm. Existing native
+numerical provenance and all source notices remain authoritative.
+
+Native dense/LU/determinant changes add procedure-purpose/shape documentation and
+recursion declarations after review of local state. AST checks preserve numerical
+statements, imports, argument lists and expanded declarations. Independent
+SciPy/NumPy values, factor reconstruction and native/C exact agreement validate
+the transport without assuming identical complex pivot choices across libraries.
+See `docs/dense_c_api.md` for memory, index, finite-check and validation contracts.
+
+The complex scalar codec, fixed-character-length validation and independent
+fixtures are original MIT code. They implement language transport through
+caller-owned real/imaginary double pairs and integer enums, without exposing
+compiler-specific complex or character representations. No numerical algorithm,
+external implementation, coefficient, dependency or license text is imported.
+Native scalar return declarations and intrinsic procedure prefix types are read
+from the AST. Existing real-function signatures and complex-array contracts
+remain unchanged. The consuming dense interfaces and native numerical
+implementations retain their existing provenance and notices.
+
 ## Fixed native buffers and Hermitian eigenvalue interfaces
 
 The generator's literal-input-shape, broadened optional numeric-array and promoted

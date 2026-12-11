@@ -1,0 +1,260 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "cho_factor",
+      "reason": "Covered by another reviewed dense-solver manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "f",
+        "b",
+        "x",
+        "status",
+        "lower"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "f": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n",
+        "h"
+      ],
+      "dimensions": {
+        "h": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "cho_solve_complex_matrix",
+      "optional_promoted_to_required": [
+        "lower"
+      ],
+      "procedure": "cho_solve",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n": {
+            "argument": "f",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "h": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n",
+          "h"
+        ],
+        "f": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_cho_solve_matrix_f64"
+      ]
+    },
+    {
+      "procedure": "cholesky",
+      "reason": "Covered by another reviewed dense-solver manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "lu_factor",
+      "reason": "Covered by another reviewed dense-solver manifest.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "lu",
+        "ipiv",
+        "b",
+        "x",
+        "status",
+        "trans"
+      ],
+      "character_inputs": {
+        "trans": {
+          "C": 2,
+          "N": 0,
+          "T": 1
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "lu": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n",
+        "h"
+      ],
+      "dimensions": {
+        "h": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "lu_solve_complex_matrix",
+      "optional_promoted_to_required": [
+        "trans"
+      ],
+      "procedure": "lu_solve",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n": {
+            "argument": "lu",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "h": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n",
+          "h"
+        ],
+        "ipiv": [
+          "n"
+        ],
+        "lu": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_lu_solve_matrix_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "status",
+        "lower",
+        "trans",
+        "unit_diagonal"
+      ],
+      "character_inputs": {
+        "trans": {
+          "C": 2,
+          "N": 0,
+          "T": 1
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n",
+        "h"
+      ],
+      "dimensions": {
+        "h": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "solve_triangular_complex_matrix",
+      "optional_promoted_to_required": [
+        "lower",
+        "trans",
+        "unit_diagonal"
+      ],
+      "procedure": "solve_triangular",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "h": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_solve_triangular_matrix_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/linalg_dense.f90",
+  "source_sha256": "942cb612142afe8fab4e7b813c783397314e134e0bcc6d5b45fa15e0ec8b3ef7"
+}

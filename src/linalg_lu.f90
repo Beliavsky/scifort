@@ -26,7 +26,7 @@ module scifort_linalg_lu
         module procedure lu_permuted_complex
     end interface
 contains
-    subroutine lu_indices_real(a, perm, l, u, status, check_finite)
+    recursive subroutine lu_indices_real(a, perm, l, u, status, check_finite)
         !! Factor a rectangular matrix with row permutation indices.
         !! @dimension m = size(a,1)
         !! @require m >= 0
@@ -106,7 +106,7 @@ contains
         status = linalg_status_success
     end subroutine lu_indices_real
 
-    subroutine lu_real(a, p, l, u, status, check_finite)
+    recursive subroutine lu_real(a, p, l, u, status, check_finite)
         !! Factor a rectangular matrix into permutation, lower and upper factors.
         !! @dimension m = size(a,1)
         !! @require m >= 0
@@ -138,7 +138,7 @@ contains
         end do
     end subroutine lu_real
 
-    subroutine lu_permuted_real(a, pl, u, status, check_finite)
+    recursive subroutine lu_permuted_real(a, pl, u, status, check_finite)
         !! Factor a rectangular matrix with the permutation applied to the lower factor.
         !! @dimension m = size(a,1)
         !! @require m >= 0
@@ -171,7 +171,7 @@ contains
             pl(i,:) = l(perm(i),:)
         end do
     end subroutine lu_permuted_real
-    subroutine lu_indices_complex(a, perm, l, u, status, check_finite)
+    recursive subroutine lu_indices_complex(a, perm, l, u, status, check_finite)
         !! Factor a rectangular matrix with row permutation indices.
         !! @dimension m = size(a,1)
         !! @require m >= 0
@@ -253,7 +253,7 @@ contains
         status = linalg_status_success
     end subroutine lu_indices_complex
 
-    subroutine lu_complex(a, p, l, u, status, check_finite)
+    recursive subroutine lu_complex(a, p, l, u, status, check_finite)
         !! Factor a rectangular matrix into permutation, lower and upper factors.
         !! @dimension m = size(a,1)
         !! @require m >= 0
@@ -285,7 +285,7 @@ contains
         end do
     end subroutine lu_complex
 
-    subroutine lu_permuted_complex(a, pl, u, status, check_finite)
+    recursive subroutine lu_permuted_complex(a, pl, u, status, check_finite)
         !! Factor a rectangular matrix with the permutation applied to the lower factor.
         !! @dimension m = size(a,1)
         !! @require m >= 0

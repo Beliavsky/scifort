@@ -53,10 +53,15 @@ module scifort_linalg_dense
     end interface cho_solve
 
 contains
-    subroutine solve_triangular_real_vector(a, b, x, status, lower, trans, unit_diagonal)
-        real(dp), intent(in) :: a(:, :) !! coefficient matrix, square; selected triangle used
-        real(dp), intent(in) :: b(:) !! right-hand side of length n
-        real(dp), intent(out) :: x(:) !! length-n solution; zero on failure
+    recursive subroutine solve_triangular_real_vector(a, b, x, status, lower, trans, unit_diagonal)
+        !! Solve triangular systems using normal, transpose or adjoint substitution.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        real(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! use lower triangle; default false
         character(len=1), intent(in), optional :: trans !! 'N', 'T', 'C'; default 'N'
@@ -74,10 +79,18 @@ contains
         if (status == linalg_status_success) x = result(:,1)
     end subroutine solve_triangular_real_vector
 
-    subroutine solve_triangular_real_matrix(a, b, x, status, lower, trans, unit_diagonal)
-        real(dp), intent(in) :: a(:, :) !! n-by-n matrix; only selected triangle used
-        real(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solution array, same shape as b; zero on failure
+    recursive subroutine solve_triangular_real_matrix(a, b, x, status, lower, trans, unit_diagonal)
+        !! Solve triangular systems using normal, transpose or adjoint substitution.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; an empty column axis is permitted
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! success, invalid_shape, singular, no_convergence
         logical, intent(in), optional :: lower !! solve using lower triangle; default false
         character(len=1), intent(in), optional :: trans !! normal, transpose, adjoint; default 'N'
@@ -154,10 +167,15 @@ contains
         status = linalg_status_success
     end subroutine solve_triangular_real_matrix
 
-    subroutine lu_factor_real(a, lu, ipiv, status)
-        real(dp), intent(in) :: a(:, :) !! n-by-n nonsingular coefficient matrix
-        real(dp), intent(out) :: lu(:, :) !! packed unit-lower and upper factors, n-by-n
-        integer, intent(out) :: ipiv(:) !! one-based row swaps at each elimination step, length n
+    recursive subroutine lu_factor_real(a, lu, ipiv, status)
+        !! Compute reusable packed partial-pivoted LU factors of a nonsingular square matrix.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! Row swaps satisfy i<=ipiv(i)<=n for i=1..n; they are not a final permutation.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        real(dp), intent(out) :: lu(:, :) !! shape (n,n); packed unit-lower and upper factors
+        integer, intent(out) :: ipiv(:) !! shape (n); one-based row swaps at each elimination step
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp) :: tmp
         integer :: n, k, p, i, j
@@ -204,11 +222,16 @@ contains
         status = linalg_status_success
     end subroutine lu_factor_real
 
-    subroutine lu_solve_real_vector(lu, ipiv, b, x, status, trans)
-        real(dp), intent(in) :: lu(:, :) !! factors returned by lu_factor, n-by-n
-        integer, intent(in) :: ipiv(:) !! one-based pivots from lu_factor
-        real(dp), intent(in) :: b(:) !! vector right-hand side of length n
-        real(dp), intent(out) :: x(:) !! solution, zero on failure
+    recursive subroutine lu_solve_real_vector(lu, ipiv, b, x, status, trans)
+        !! Solve systems from packed LU factors and recorded row swaps.
+        !! @dimension n = size(lu,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! Row swaps satisfy i<=ipiv(i)<=n for i=1..n; they are not a final permutation.
+        real(dp), intent(in) :: lu(:, :) !! shape (n,n); packed factors returned by lu_factor
+        integer, intent(in) :: ipiv(:) !! shape (n); one-based row swaps at each elimination step
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        real(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(len=1), intent(in), optional :: trans !! 'N', 'T', 'C'; default 'N'
         real(dp), allocatable :: rhs(:, :), result(:, :)
@@ -224,11 +247,19 @@ contains
         if (status == linalg_status_success) x = result(:,1)
     end subroutine lu_solve_real_vector
 
-    subroutine lu_solve_real_matrix(lu, ipiv, b, x, status, trans)
-        real(dp), intent(in) :: lu(:, :) !! compact LU factors from lu_factor, n-by-n
-        integer, intent(in) :: ipiv(:) !! one-based row swaps, length n
-        real(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions, same shape as b; zero on failure
+    recursive subroutine lu_solve_real_matrix(lu, ipiv, b, x, status, trans)
+        !! Solve systems from packed LU factors and recorded row swaps.
+        !! @dimension n = size(lu,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        !! Row swaps satisfy i<=ipiv(i)<=n for i=1..n; they are not a final permutation.
+        real(dp), intent(in) :: lu(:, :) !! shape (n,n); packed factors returned by lu_factor
+        integer, intent(in) :: ipiv(:) !! shape (n); one-based row swaps at each elimination step
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; an empty column axis is permitted
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! success, invalid_shape, singular, no_convergence
         character(len=1), intent(in), optional :: trans !! 'N','T','C'; default 'N'
         real(dp) :: factor, diagonal, tmp
@@ -319,10 +350,15 @@ contains
         status = linalg_status_success
     end subroutine lu_solve_real_matrix
 
-    subroutine solve_triangular_complex_vector(a, b, x, status, lower, trans, unit_diagonal)
-        complex(dp), intent(in) :: a(:, :) !! coefficient matrix, square; selected triangle used
-        complex(dp), intent(in) :: b(:) !! right-hand side of length n
-        complex(dp), intent(out) :: x(:) !! length-n solution; zero on failure
+    recursive subroutine solve_triangular_complex_vector(a, b, x, status, lower, trans, unit_diagonal)
+        !! Solve triangular systems using normal, transpose or adjoint substitution.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! use lower triangle; default false
         character(len=1), intent(in), optional :: trans !! 'N', 'T', 'C'; default 'N'
@@ -340,10 +376,18 @@ contains
         if (status == linalg_status_success) x = result(:,1)
     end subroutine solve_triangular_complex_vector
 
-    subroutine solve_triangular_complex_matrix(a, b, x, status, lower, trans, unit_diagonal)
-        complex(dp), intent(in) :: a(:, :) !! n-by-n matrix; only selected triangle used
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solution array, same shape as b; zero on failure
+    recursive subroutine solve_triangular_complex_matrix(a, b, x, status, lower, trans, unit_diagonal)
+        !! Solve triangular systems using normal, transpose or adjoint substitution.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; an empty column axis is permitted
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! success, invalid_shape, singular, no_convergence
         logical, intent(in), optional :: lower !! solve using lower triangle; default false
         character(len=1), intent(in), optional :: trans !! normal, transpose, adjoint; default 'N'
@@ -425,10 +469,15 @@ contains
         status = linalg_status_success
     end subroutine solve_triangular_complex_matrix
 
-    subroutine lu_factor_complex(a, lu, ipiv, status)
-        complex(dp), intent(in) :: a(:, :) !! n-by-n nonsingular coefficient matrix
-        complex(dp), intent(out) :: lu(:, :) !! packed unit-lower and upper factors, n-by-n
-        integer, intent(out) :: ipiv(:) !! one-based row swaps at each elimination step, length n
+    recursive subroutine lu_factor_complex(a, lu, ipiv, status)
+        !! Compute reusable packed partial-pivoted LU factors of a nonsingular square matrix.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! Row swaps satisfy i<=ipiv(i)<=n for i=1..n; they are not a final permutation.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        complex(dp), intent(out) :: lu(:, :) !! shape (n,n); packed unit-lower and upper factors
+        integer, intent(out) :: ipiv(:) !! shape (n); one-based row swaps at each elimination step
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp) :: tmp
         integer :: n, k, p, i, j
@@ -477,11 +526,16 @@ contains
         status = linalg_status_success
     end subroutine lu_factor_complex
 
-    subroutine lu_solve_complex_vector(lu, ipiv, b, x, status, trans)
-        complex(dp), intent(in) :: lu(:, :) !! factors returned by lu_factor, n-by-n
-        integer, intent(in) :: ipiv(:) !! one-based pivots from lu_factor
-        complex(dp), intent(in) :: b(:) !! vector right-hand side of length n
-        complex(dp), intent(out) :: x(:) !! solution, zero on failure
+    recursive subroutine lu_solve_complex_vector(lu, ipiv, b, x, status, trans)
+        !! Solve systems from packed LU factors and recorded row swaps.
+        !! @dimension n = size(lu,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! Row swaps satisfy i<=ipiv(i)<=n for i=1..n; they are not a final permutation.
+        complex(dp), intent(in) :: lu(:, :) !! shape (n,n); packed factors returned by lu_factor
+        integer, intent(in) :: ipiv(:) !! shape (n); one-based row swaps at each elimination step
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* outcome
         character(len=1), intent(in), optional :: trans !! 'N', 'T', 'C'; default 'N'
         complex(dp), allocatable :: rhs(:, :), result(:, :)
@@ -497,11 +551,19 @@ contains
         if (status == linalg_status_success) x = result(:,1)
     end subroutine lu_solve_complex_vector
 
-    subroutine lu_solve_complex_matrix(lu, ipiv, b, x, status, trans)
-        complex(dp), intent(in) :: lu(:, :) !! compact LU factors from lu_factor, n-by-n
-        integer, intent(in) :: ipiv(:) !! one-based row swaps, length n
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solutions, same shape as b; zero on failure
+    recursive subroutine lu_solve_complex_matrix(lu, ipiv, b, x, status, trans)
+        !! Solve systems from packed LU factors and recorded row swaps.
+        !! @dimension n = size(lu,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        !! Row swaps satisfy i<=ipiv(i)<=n for i=1..n; they are not a final permutation.
+        complex(dp), intent(in) :: lu(:, :) !! shape (n,n); packed factors returned by lu_factor
+        integer, intent(in) :: ipiv(:) !! shape (n); one-based row swaps at each elimination step
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; an empty column axis is permitted
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! success, invalid_shape, singular, no_convergence
         character(len=1), intent(in), optional :: trans !! 'N','T','C'; default 'N'
         complex(dp) :: factor, diagonal, tmp
@@ -603,9 +665,14 @@ contains
     ! Only the selected triangle contributes to the factorization.  The
     ! opposite triangle of the output is deliberately initialized to zero.
 
-    subroutine cho_factor_real(a, f, status, lower)
-        real(dp), intent(in) :: a(:, :) !! square positive-definite matrix; selected triangle only
-        real(dp), intent(out) :: f(:, :) !! triangular factor with unused triangle set to zero
+    recursive subroutine cho_factor_real(a, f, status, lower)
+        !! Compute reusable lower or upper Cholesky factors with the unused triangle zeroed.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        real(dp), intent(out) :: f(:, :) !! shape (n,n); lower or upper Cholesky factor; unused triangle is zero
         integer, intent(out) :: status !! success, invalid_shape, not_positive_definite, no_convergence
         logical, intent(in), optional :: lower !! lower L if true, upper U if false (default)
         integer :: n, i, j
@@ -662,19 +729,29 @@ contains
         status = linalg_status_success
     end subroutine cho_factor_real
 
-    subroutine cholesky_real(a, f, status, lower)
-        real(dp), intent(in) :: a(:, :) !! square positive-definite coefficient matrix
-        real(dp), intent(out) :: f(:, :) !! clean lower or upper triangular Cholesky factor
+    recursive subroutine cholesky_real(a, f, status, lower)
+        !! Compute a clean lower or upper Cholesky factor of a positive-definite matrix.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        real(dp), intent(out) :: f(:, :) !! shape (n,n); lower or upper Cholesky factor; unused triangle is zero
         integer, intent(out) :: status !! success or a linalg_status_* failure
         logical, intent(in), optional :: lower !! choose lower L, default upper U
 
         call cho_factor_real(a, f, status, lower)
     end subroutine cholesky_real
 
-    subroutine cho_solve_real_vector(f, b, x, status, lower)
-        real(dp), intent(in) :: f(:, :) !! triangular Cholesky factor of the original matrix
-        real(dp), intent(in) :: b(:) !! right-hand side, length n
-        real(dp), intent(out) :: x(:) !! solution, zero on failure
+    recursive subroutine cho_solve_real_vector(f, b, x, status, lower)
+        !! Solve positive-definite systems from reusable Cholesky factors.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        real(dp), intent(in) :: f(:, :) !! shape (n,n); triangular Cholesky factor of the original matrix
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        real(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in), optional :: lower !! true for L, default upper U
         real(dp), allocatable :: rhs(:, :), solution(:, :)
@@ -690,10 +767,18 @@ contains
         if (status == linalg_status_success) x = solution(:, 1)
     end subroutine cho_solve_real_vector
 
-    subroutine cho_solve_real_matrix(f, b, x, status, lower)
-        real(dp), intent(in) :: f(:, :) !! lower L or upper U from cho_factor
-        real(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solution, shape (n,nrhs); zero on failure
+    recursive subroutine cho_solve_real_matrix(f, b, x, status, lower)
+        !! Solve positive-definite systems from reusable Cholesky factors.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        real(dp), intent(in) :: f(:, :) !! shape (n,n); triangular Cholesky factor of the original matrix
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; an empty column axis is permitted
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in), optional :: lower !! true for L, default upper U
         real(dp), allocatable :: work(:, :)
@@ -720,9 +805,14 @@ contains
         if (status /= linalg_status_success) x = 0.0_dp
     end subroutine cho_solve_real_matrix
 
-    subroutine cho_factor_complex(a, f, status, lower)
-        complex(dp), intent(in) :: a(:, :) !! square positive-definite matrix; selected triangle only
-        complex(dp), intent(out) :: f(:, :) !! triangular factor with unused triangle set to zero
+    recursive subroutine cho_factor_complex(a, f, status, lower)
+        !! Compute reusable lower or upper Cholesky factors with the unused triangle zeroed.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        complex(dp), intent(out) :: f(:, :) !! shape (n,n); lower or upper Cholesky factor; unused triangle is zero
         integer, intent(out) :: status !! success, invalid_shape, not_positive_definite, no_convergence
         logical, intent(in), optional :: lower !! lower L if true, upper U if false (default)
         integer :: n, i, j
@@ -780,19 +870,29 @@ contains
         status = linalg_status_success
     end subroutine cho_factor_complex
 
-    subroutine cholesky_complex(a, f, status, lower)
-        complex(dp), intent(in) :: a(:, :) !! square positive-definite coefficient matrix
-        complex(dp), intent(out) :: f(:, :) !! clean lower or upper triangular Cholesky factor
+    recursive subroutine cholesky_complex(a, f, status, lower)
+        !! Compute a clean lower or upper Cholesky factor of a positive-definite matrix.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); coefficient matrix
+        complex(dp), intent(out) :: f(:, :) !! shape (n,n); lower or upper Cholesky factor; unused triangle is zero
         integer, intent(out) :: status !! success or a linalg_status_* failure
         logical, intent(in), optional :: lower !! choose lower L, default upper U
 
         call cho_factor_complex(a, f, status, lower)
     end subroutine cholesky_complex
 
-    subroutine cho_solve_complex_vector(f, b, x, status, lower)
-        complex(dp), intent(in) :: f(:, :) !! triangular Cholesky factor of the original matrix
-        complex(dp), intent(in) :: b(:) !! right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! solution, zero on failure
+    recursive subroutine cho_solve_complex_vector(f, b, x, status, lower)
+        !! Solve positive-definite systems from reusable Cholesky factors.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        complex(dp), intent(in) :: f(:, :) !! shape (n,n); triangular Cholesky factor of the original matrix
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in), optional :: lower !! true for L, default upper U
         complex(dp), allocatable :: rhs(:, :), solution(:, :)
@@ -808,10 +908,18 @@ contains
         if (status == linalg_status_success) x = solution(:, 1)
     end subroutine cho_solve_complex_vector
 
-    subroutine cho_solve_complex_matrix(f, b, x, status, lower)
-        complex(dp), intent(in) :: f(:, :) !! lower L or upper U from cho_factor
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solution, shape (n,nrhs); zero on failure
+    recursive subroutine cho_solve_complex_matrix(f, b, x, status, lower)
+        !! Solve positive-definite systems from reusable Cholesky factors.
+        !! @dimension n = size(f,1)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; coefficient/factor matrices are square of matching order.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        !! All matrix entries are finite-checked, including arithmetically unused triangles.
+        complex(dp), intent(in) :: f(:, :) !! shape (n,n); triangular Cholesky factor of the original matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; an empty column axis is permitted
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in), optional :: lower !! true for L, default upper U
         complex(dp), allocatable :: work(:, :)
