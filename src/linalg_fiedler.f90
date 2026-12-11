@@ -5,7 +5,8 @@
 ! For a complex input the output is real, F(i,j)=abs(a(i)-a(j)).
 module scifort_linalg_fiedler
     use scifort_kinds, only : dp
-    use scifort_linalg, only : linalg_status_success, linalg_status_invalid_shape
+    use scifort_linalg, only : linalg_status_success, linalg_status_invalid_shape, &
+        linalg_status_no_convergence
     implicit none
     private
 
@@ -23,8 +24,12 @@ module scifort_linalg_fiedler
 contains
 
     pure subroutine fiedler_real(a, f, status)
-        real(dp), intent(in) :: a(:) !! input numbers, length n >= 0
-        real(dp), intent(out) :: f(:,:) !! distance matrix, shape (n,n)
+        !! Native fiedler with reviewed array geometry.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; matching leading batches may be empty.
+        real(dp), intent(in) :: a(:) !! shape (n); input numbers, length n >= 0
+        real(dp), intent(out) :: f(:,:) !! shape (n,n); distance matrix
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, i, j
 
@@ -42,8 +47,12 @@ contains
     end subroutine fiedler_real
 
     pure subroutine fiedler_complex(a, f, status)
-        complex(dp), intent(in) :: a(:) !! complex input numbers, length n >= 0
-        real(dp), intent(out) :: f(:,:) !! real nonnegative distance matrix, shape (n,n)
+        !! Native fiedler with reviewed array geometry.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; matching leading batches may be empty.
+        complex(dp), intent(in) :: a(:) !! shape (n); complex input numbers, length n >= 0
+        real(dp), intent(out) :: f(:,:) !! shape (n,n); real nonnegative distance matrix
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, i, j
 
@@ -61,10 +70,15 @@ contains
     end subroutine fiedler_complex
 
     pure subroutine fiedler_integer(a, f, status)
-        integer, intent(in) :: a(:) !! integer input numbers, length n >= 0
-        integer, intent(out) :: f(:,:) !! integer distance matrix, shape (n,n)
-        integer, intent(out) :: status !! success (0) or invalid_shape (1)
+        !! Native fiedler with reviewed array geometry.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; matching leading batches may be empty.
+        integer, intent(in) :: a(:) !! shape (n); integer input numbers, length n >= 0
+        integer, intent(out) :: f(:,:) !! shape (n,n); integer distance matrix
+        integer, intent(out) :: status !! success (0), invalid shape (1), or integer distance overflow (4)
         integer :: n, i, j
+        logical :: valid
 
         f = 0
         status = linalg_status_invalid_shape
@@ -72,16 +86,50 @@ contains
         if (size(f,1) /= n .or. size(f,2) /= n) return
         do j=1,n
             do i=1,j-1
-                f(i,j) = abs(a(i)-a(j))
+                call integer_distance(a(i),a(j),f(i,j),valid)
+                if (.not. valid) then
+                    f=0
+                    status=linalg_status_no_convergence
+                    return
+                end if
                 f(j,i) = f(i,j)
             end do
         end do
         status = linalg_status_success
     end subroutine fiedler_integer
 
+    pure subroutine integer_distance(a,b,distance,valid)
+        !! Form a representable nonnegative distance without overflowing subtraction.
+        integer, intent(in) :: a !! first integer value
+        integer, intent(in) :: b !! second integer value
+        integer, intent(out) :: distance !! absolute difference, or zero when not representable
+        logical, intent(out) :: valid !! true when the difference fits the default integer kind
+
+        distance=0
+        valid=.false.
+        if (a>=b) then
+            if (b<0) then
+                if (a>huge(a)+b) return
+            end if
+            distance=a-b
+        else
+            if (a<0) then
+                if (b>huge(b)+a) return
+            end if
+            distance=b-a
+        end if
+        valid=.true.
+    end subroutine integer_distance
+
     pure subroutine fiedler_real_batch(a, f, status)
-        real(dp), intent(in) :: a(:,:) !! real batched vectors, shape (batch,n)
-        real(dp), intent(out) :: f(:,:,:) !! distance matrices, shape (batch,n,n)
+        !! Native fiedler with reviewed array geometry.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; matching leading batches may be empty.
+        real(dp), intent(in) :: a(:,:) !! shape (batch,n); real batched vectors
+        real(dp), intent(out) :: f(:,:,:) !! shape (batch,n,n); distance matrices
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, k, s
 
@@ -102,8 +150,14 @@ contains
     end subroutine fiedler_real_batch
 
     pure subroutine fiedler_complex_batch(a, f, status)
-        complex(dp), intent(in) :: a(:,:) !! complex batched vectors, shape (batch,n)
-        real(dp), intent(out) :: f(:,:,:) !! real distance matrices, shape (batch,n,n)
+        !! Native fiedler with reviewed array geometry.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; matching leading batches may be empty.
+        complex(dp), intent(in) :: a(:,:) !! shape (batch,n); complex batched vectors
+        real(dp), intent(out) :: f(:,:,:) !! shape (batch,n,n); real distance matrices
         integer, intent(out) :: status !! success (0) or invalid_shape (1)
         integer :: n, k, s
 
@@ -124,9 +178,15 @@ contains
     end subroutine fiedler_complex_batch
 
     pure subroutine fiedler_integer_batch(a, f, status)
-        integer, intent(in) :: a(:,:) !! integer batched vectors, shape (batch,n)
-        integer, intent(out) :: f(:,:,:) !! integer distance matrices, shape (batch,n,n)
-        integer, intent(out) :: status !! success (0) or invalid_shape (1)
+        !! Native fiedler with reviewed array geometry.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; matching leading batches may be empty.
+        integer, intent(in) :: a(:,:) !! shape (batch,n); integer batched vectors
+        integer, intent(out) :: f(:,:,:) !! shape (batch,n,n); integer distance matrices
+        integer, intent(out) :: status !! success (0), invalid shape (1), or integer distance overflow (4)
         integer :: n, k, s
 
         f = 0

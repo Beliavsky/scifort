@@ -1,3 +1,12 @@
+## Checked integer Fiedler distances
+
+The private integer-distance guard and its boundary tests are original MIT code.
+They use integer ordering, `huge` and guarded subtraction to detect whether the
+mathematical nonnegative difference is representable. No upstream implementation,
+coefficient or dependency is imported. Existing real/complex numerical statements,
+public names and argument types are unchanged; integer overflow now returns the
+existing native no-convergence status and zeroes the result.
+
 ## Analytic matrix and subspace language interfaces
 
 The complex scalar callback validator/emitter/runtime and independent fixtures,

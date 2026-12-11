@@ -1,3 +1,10 @@
+## 2026-12-11 - Checked integer Fiedler distances
+
+- Reject nonrepresentable integer distances with native status 4 and zero output
+  instead of overflowing subtraction or absolute value.
+- Cover integer extrema, representable boundary distances and batched failure
+  propagation in checked and optimized builds.
+
 ## 2026-12-11 - Analytic matrix and subspace interfaces
 
 - Generate 17 balancing, mixed Procrustes, subspace basis/angle and analytic

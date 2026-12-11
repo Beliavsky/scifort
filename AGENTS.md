@@ -185,6 +185,8 @@ Never trade away correctness or provenance merely to add more functions.
   generalized-Schur ordering bridges also opt into the prototype.
   Reviewed balancing, Procrustes, analytic matrix-function overloads and bounded
   subspace result bridges also opt into the prototype.
+  Reviewed structured-matrix numeric constructors, native constructor batches,
+  circulant solves and Toeplitz/Hankel/convolution products also opt in.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.
