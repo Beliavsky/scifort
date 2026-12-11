@@ -178,6 +178,12 @@ def markdown(config, entries):
             for arg, flag in entry['optional_arrays'].items():
                 lines += [f'`{arg}` is optional natively: C flag `{flag}` is 0 absent or 1 present.',
                           'The C buffer remains required/full-sized when absent, but its values are ignored.', '']
+        for arg,extents in entry.get('explicit_input_shapes',{}).items():
+            lines += [f'`{arg}` has native literal explicit shape `{tuple(extents)}`.',
+                      'Matching C extents are checked before native execution; no redundant shape comment is required.', '']
+        for arg in entry.get('required_optional_outputs',[]):
+            lines += [f'`{arg}` is optional natively but always required/present through C.',
+                      'Ordinary adapter publication rules apply, including native scalar failure metadata.', '']
         for arg, flag in entry.get('optional_outputs',{}).items():
             lines += [f'`{arg}` is optional natively: C flag `{flag}` is 0 absent or 1 present.',
                       'Its buffer remains valid/full-sized when absent; absence and native failure leave it unchanged.',

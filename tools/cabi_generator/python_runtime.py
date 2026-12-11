@@ -714,6 +714,9 @@ class ArrayGroup:
             optional_selected[arg]=values[flag]==1
         dimensions = {}
         for dim in spec['dimensions']:
+            if dim in spec.get('fixed_dimensions',{}):
+                dimensions[dim]=spec['fixed_dimensions'][dim]
+                continue
             if dim in spec.get('dimension_inputs', {}):
                 rule = spec['dimension_inputs'][dim]
                 arg = rule if isinstance(rule, str) else rule['argument']
@@ -823,9 +826,10 @@ class ArrayGroup:
         for arg in spec.get('optional_arrays', {}):
             if inputs[arg] is None:
                 # Explicit-shape C buffers remain valid/full-sized even when ignored.
-                buffers[arg] = np.empty(shapes[arg], dtype=np.float64, order='F')
+                dtype=self._array_dtype(spec['metadata'][arg])
+                buffers[arg] = np.empty(shapes[arg], dtype=dtype, order='F')
                 if not buffers[arg].size:
-                    buffers[arg] = np.empty(1, dtype=np.float64)
+                    buffers[arg] = np.empty(1, dtype=dtype)
                 values[arg] = buffers[arg].ctypes.data_as(C.c_void_p)
         for arg, original in originals.items():
             if spec['metadata'][arg]['rank']:

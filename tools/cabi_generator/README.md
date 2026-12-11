@@ -1,5 +1,58 @@
 # C ABI generator prototype
 
+## Fixed input buffers and optional numeric arrays
+
+`optional_arrays` accepts reviewed native OPTIONAL INTENT(IN) real, integer or
+complex arrays of rank one through fifteen. Each argument maps to a distinct
+presence flag. Existing real-array configurations keep their C declarations and
+presence semantics. Complex inputs are decoded only when present; integer-kind
+policies still select default, fixed-width 32-bit or fixed-width 64-bit integers.
+Python accepts `None` for absence, including a distinction from present empty
+arrays, and allocates correctly typed ignored buffers. All C pointers remain
+required, valid, full-sized and nonoverlapping even when deselected.
+
+Native literal explicit-shape input arrays require a reviewed mapping:
+
+```json
+{
+  "explicit_input_shapes": {"indices": [2], "weights": [2, 3], "empty": [0]},
+  "optional_arrays": {"indices": "has_indices", "weights": "has_weights"},
+  "required_optional_outputs": ["count"]
+}
+```
+
+Every configured native declaration must have exactly those literal nonnegative
+extents, omitted lower bounds and numeric INTENT(IN). Ranks one through fifteen
+and extents representable as nonnegative C ints are supported. Symbolic bound
+expressions and explicitly written lower bounds remain unsupported. The usual
+`shapes` map still associates axes with reviewed dimension names. The generator
+derives fixed dimension values, rejects conflicting/minimum-incompatible policies,
+and guards matching C extents before native execution or output writes. Python
+derives these constants automatically, validates supplied array shapes and needs
+no caller-provided dimensions when all defining inputs are absent. Literal native
+declarations already state shape, so redundant trailing shape comments are not
+required. Constrained assumed-shape arguments retain their readable shape comments
+and structured review requirements.
+
+`required_optional_outputs` explicitly promotes selected native OPTIONAL
+INTENT(OUT) numeric arguments to required, always-present C output buffers. It
+adds no selection flags or local optional-output staging. Ordinary adapter
+publication rules apply: real/integer scalar failure metadata is returned,
+whereas complex outputs retain the existing success-only publication contract
+and callback failures retain their existing output protection. Inspect status
+before interpreting unsuccessful results. This policy differs from
+`optional_outputs`, whose deselected/unsuccessful results preserve caller buffers
+and become Python `None`. Required status arguments, nonoptional native outputs,
+conflicting policies and unsupported categories are rejected.
+
+The independent `test_numeric_input_arrays.py` fixture compiles checked and
+optimized Fortran with strict C11/C++11 clients. It covers all combinations of
+integer/complex/fixed-width/rank-four optional arrays and fixed empty inputs,
+exact literal-size guards, selected native failures returning count metadata,
+correct Python placeholder dtypes, concurrent callers and a dedicated flat
+rank-fifteen optional complex input path. Existing optional-array fixtures also
+cover unchanged real-array behavior and the broadened numeric/rank policies.
+
 ## Explicit adapter reentry
 
 An explicit-array entry can opt into `"recursive_adapter": true`. This emits a

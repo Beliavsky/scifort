@@ -97,6 +97,7 @@ def prepare(policy, root, py_name):
                             or type(value) is not int or not entry['dimensions'][dim] <= value <= 2147483647):
                         raise ValueError('output dimension must be defined by an output array and have a valid default')
                 for dim, definition in contract['definitions'].items():
+                    if dim in entry.get('fixed_dimensions',{}):continue
                     if dim in output_sizes:
                         continue
                     if dim in entry.get('dimension_inputs', {}):
@@ -156,6 +157,8 @@ def prepare(policy, root, py_name):
                             logical_inputs=entry['policy'].get('logical_inputs', {}))
                 if optional_arrays:
                     spec['optional_arrays'] = optional_arrays
+                if entry.get('fixed_dimensions'):
+                    spec['fixed_dimensions']=entry['fixed_dimensions']
                 if entry.get('optional_outputs'):
                     spec['optional_outputs'] = entry['optional_outputs']
                 if entry.get('character_inputs'):

@@ -16,14 +16,25 @@ class RankThreeOptionalArrayTests(fixtures.OptionalArrayTests):
 
     def test_rejects_unsupported_optional_cube_forms(self):
         for declaration in ('real(c_double), intent(out), optional :: cov(:,:,:)',
-                            'integer, intent(in), optional :: cov(:,:,:)',
-                            'real(c_double), intent(in), optional :: cov(:,:,:,:)'):
+                            'logical, intent(in), optional :: cov(:,:,:)',
+                            'real(c_double), intent(in) :: cov(:,:,:)'):
             source=SOURCE.replace('real(c_double), intent(in), optional :: cov(:,:)',declaration)
             self.source.write_text(source,encoding='ascii')
             rank=declaration.count(':')
             self.config['subroutines']['summarize']['shapes']['cov']=['n']*rank
             with self.assertRaises(ValueError):
                 generate.generate(self.config,self.root)
+
+    def test_numeric_optional_cube_and_rank_four_metadata(self):
+        for category,rank in (('integer',3),('real(c_double)',4),('complex(c_double)',4)):
+            shape=','.join(['n']*rank)
+            declaration=category+', intent(in), optional :: cov('+','.join([':']*rank)+')'
+            source=SOURCE.replace('real(c_double), intent(in), optional :: cov(:,:)',declaration)
+            source=source.replace('shape (n,n);','shape ('+shape+');')
+            self.source.write_text(source,encoding='ascii')
+            self.config['subroutines']['summarize']['shapes']['cov']=['n']*rank
+            outputs=generate.generate(self.config,self.root)
+            self.assertIn('cov=cg_optional_cov',outputs[self.root/'adapter.f90'])
 
     @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),
                          'Fortran/C compilers required')

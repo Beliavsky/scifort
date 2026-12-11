@@ -9,6 +9,8 @@ import entry_docs
 import optional_outputs as optional_output_support
 import character_inputs as character_input_support
 import optional_scalars as optional_scalar_support
+import explicit_input_shapes
+import input_presence
 
 from fparser.two import Fortran2003 as F
 
@@ -27,7 +29,8 @@ def prepare(config, api, identifier, source_lines):
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
-                           'optional_outputs', 'character_inputs', 'optional_scalars', 'recursive_adapter'}
+                           'optional_outputs', 'character_inputs', 'optional_scalars', 'recursive_adapter',
+                           'explicit_input_shapes', 'required_optional_outputs'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
         if 'recursive_adapter' in policy and type(policy['recursive_adapter']) is not bool:
@@ -94,6 +97,7 @@ def prepare(config, api, identifier, source_lines):
             raise ValueError(f"{name}: expected a directly defined non-bind(c) subroutine")
         args = [identifier(str(a).lower()) for a in node.content[0].items[2].items]
         native_args = args[:]
+        fixed_inputs=explicit_input_shapes.prepare(policy,native_args,identifier)
         character_inputs = character_input_support.prepare(policy,native_args,identifier)
         optional_scalars = optional_scalar_support.prepare(policy,native_args,identifier)
         callbacks, optional_callbacks = callback_support.prepare(
@@ -120,6 +124,13 @@ def prepare(config, api, identifier, source_lines):
                 or set(optional_arrays) - set(native_args)):
             raise ValueError(f'{name}: optional_arrays must map native array inputs to presence flags')
         promoted = policy.get('required_optional_scalars', [])
+        promoted_outputs=policy.get('required_optional_outputs',[])
+        if (not isinstance(promoted_outputs,list)
+                or ('required_optional_outputs' in policy and not promoted_outputs)
+                or any(not isinstance(a,str) or a not in native_args for a in promoted_outputs)
+                or len(set(promoted_outputs))!=len(promoted_outputs)
+                or is_function and promoted_outputs):
+            raise ValueError('required_optional_outputs needs distinct native output arguments')
         if (not isinstance(promoted, list) or ('required_optional_scalars' in policy and not promoted)
                 or any(not isinstance(a, str) or a not in native_args for a in promoted)
                 or len(set(promoted)) != len(promoted) or is_function and promoted):
@@ -262,6 +273,7 @@ def prepare(config, api, identifier, source_lines):
                 continue
             intent = next((value for value in ("in", "out", "inout") if f"intent({value})" in attrs), None)
             optional_policy = (arg in logical_inputs or arg in character_inputs or is_function or arg in presence_arrays
+                               or arg in promoted_outputs
                                or arg in promoted)
             base_attrs = attrs - {"optional"} if optional_policy else attrs
             expected_attrs = {f"intent({intent})"}
@@ -299,7 +311,8 @@ def prepare(config, api, identifier, source_lines):
             elif category == 'integer' and str(dtype).lower() != 'integer':
                 raise ValueError(f'{name}: explicit integer kinds require integer_kinds policy')
             shape = entity.items[1]
-            if any(entity.items[2:]) or (shape and (not isinstance(shape, (F.Assumed_Shape_Spec_List, F.Deferred_Shape_Spec_List))
+            fixed=explicit_input_shapes.validate_native(fixed_inputs,arg,intent,shape)
+            if any(entity.items[2:]) or (shape and not fixed and (not isinstance(shape, (F.Assumed_Shape_Spec_List, F.Deferred_Shape_Spec_List))
                                                   or any(str(item) != ":" for item in shape.items))):
                 raise ValueError(f"{name}: {arg} must be scalar or assumed-shape with ':' bounds")
             rank = len(shape.items) if shape else 0
@@ -315,13 +328,13 @@ def prepare(config, api, identifier, source_lines):
                 raise ValueError(f'{name}: integer intent(inout) arguments are unsupported')
             if arg in promoted and (rank or intent != 'in' or 'optional' not in attrs):
                 raise ValueError(f'{name}: promoted optional inputs must be real/integer scalars')
-            if arg in optional_arrays and (category != 'real' or not 1 <= rank <= 3 or intent != 'in'
+            if arg in optional_arrays and (category not in ('real','integer','complex') or not 1 <= rank <= 15 or intent != 'in'
                                           or 'optional' not in attrs):
-                raise ValueError(f'{name}: optional arrays must be real rank-one/two/three optional intent(in)')
+                raise ValueError(f'{name}: optional arrays must be numeric rank-one through fifteen optional intent(in)')
             metadata[arg] = dict(intent=intent, rank=rank, category=category)
             if arg in integer_kinds:
                 metadata[arg]['integer_bits'] = integer_kinds[arg]['bits']
-            if (is_function or arg in presence_arrays or arg in promoted) and 'optional' in attrs:
+            if (is_function or arg in presence_arrays or arg in promoted or arg in promoted_outputs) and 'optional' in attrs:
                 metadata[arg]['optional'] = True
         if set(allocated_outputs) - {a for a, info in metadata.items()
                                      if info.get('intent') == 'out' and info.get('rank')}:
@@ -360,9 +373,19 @@ def prepare(config, api, identifier, source_lines):
                 raise ValueError(f'{name}: promoted optional inputs must be real/integer scalars')
         for arg in optional_arrays:
             info = metadata.get(arg, {})
-            if (info.get('category') != 'real' or not info.get('rank')
+            if (info.get('category') not in ('real','integer','complex') or not info.get('rank')
                     or info.get('intent') != 'in' or not info.get('optional')):
-                raise ValueError(f'{name}: optional arrays must be real rank-one/two/three optional intent(in)')
+                raise ValueError(f'{name}: optional arrays must be numeric rank-one through fifteen optional intent(in)')
+        for arg in promoted_outputs:
+            info=metadata.get(arg,{})
+            if (info.get('category') not in ('real','integer','complex') or info.get('intent')!='out'
+                    or not info.get('optional') or arg in optional_outputs or arg==status):
+                raise ValueError('required_optional_outputs requires native optional numeric intent(out)')
+        for arg,extents in fixed_inputs.items():
+            info=metadata.get(arg,{})
+            if (info.get('category') not in ('real','integer','complex') or info.get('intent')!='in'
+                    or info.get('rank')!=len(extents)):
+                raise ValueError('explicit_input_shapes requires native numeric array inputs')
         optional_output_support.validate(optional_outputs,metadata)
         optional_scalar_support.validate(optional_scalars,metadata)
         shapes = policy["shapes"]
@@ -416,6 +439,7 @@ def prepare(config, api, identifier, source_lines):
         entry_docs.validate(config, policy, [*dimensions, *args], name)
         review = []
         for arg, expected in shapes.items():
+            if arg in fixed_inputs:continue  # Literal native declarations already state the exact shape.
             declaration = declarations[arg]
             start, end = declaration.item.span
             # Read only comments on this AST-identified declaration, never executable code.
@@ -430,6 +454,10 @@ def prepare(config, api, identifier, source_lines):
                                    else 'documented shape differs from wrapper policy'))
         entry = dict(name=name, policy=policy, args=args, metadata=metadata,
                      dimensions=dimensions, documentation_review=review)
+        if fixed_inputs:
+            entry['explicit_input_shapes']=fixed_inputs
+            entry['fixed_dimensions']=explicit_input_shapes.dimensions(fixed_inputs,shapes,dimensions)
+        if promoted_outputs:entry['required_optional_outputs']=promoted_outputs
         if callbacks:
             if any(m['intent'] == 'inout' and m['category'] != 'state' for m in metadata.values()):
                 raise ValueError('callbacks currently exclude native inout arguments')
@@ -656,9 +684,7 @@ def emit(entry, index, config):
         lines.append('        integer :: cg_state_status')
         for arg in entry['state_codecs']:
             lines.append(f"        type({state_aliases[arg]['type']}) :: cg_state_{arg}")
-    for arg in entry.get('optional_arrays', {}):
-        shape = ','.join([':']*metadata[arg]['rank'])
-        lines.append(f'        real(c_double), allocatable :: cg_optional_{arg}({shape})')
+    lines += input_presence.declarations(entry)
     lines += optional_output_support.declarations(entry)
     lines += character_input_support.declarations(entry)
     lines += optional_scalar_support.declarations(entry)
@@ -683,6 +709,9 @@ def emit(entry, index, config):
     for dim, minimum in dimensions.items():
         lines += [f"        if ({dim} < {minimum}_c_int) then",
                   f"            {status}={policy['invalid_status']}_c_int", "            return", "        end if"]
+    for dim,value in entry.get('fixed_dimensions',{}).items():
+        lines += [f'        if ({dim} /= {value}_c_int) then',
+                  f"            {status}={policy['invalid_status']}_c_int",'            return','        end if']
     for dim, rule in entry.get('dimension_inputs', {}).items():
         arg = rule if isinstance(rule, str) else rule['argument']
         offset = 0 if isinstance(rule, str) else rule['offset']
@@ -750,6 +779,8 @@ def emit(entry, index, config):
             continue
         extents = ','.join(shapes[arg])
         section = ','.join([':']*metadata[arg]['rank'])
+        if arg in entry.get('optional_arrays',{}):
+            lines.append(f"        if ({entry['optional_arrays'][arg]} == 1_c_int) then")
         lines.append(f'        allocate(cg_complex_{arg}({extents}))')
         if metadata[arg]['intent'] == 'in':
             if metadata[arg]['rank'] == 15:
@@ -758,11 +789,8 @@ def emit(entry, index, config):
                           f'            kind=cg_kind), shape(cg_complex_{arg}))']
             else:
                 lines.append(f'        cg_complex_{arg}=cmplx({arg}(1,{section}), {arg}(2,{section}), kind=cg_kind)')
-    if entry.get('optional_arrays'):
-        lines += ['        ! An unallocated allocatable actual makes an optional array dummy absent.']
-    for arg, flag in entry.get('optional_arrays', {}).items():
-        lines += [f'        if ({flag} == 1_c_int) then',
-                  f'            allocate(cg_optional_{arg}, source={arg})', '        end if']
+        if arg in entry.get('optional_arrays',{}):lines.append('        end if')
+    lines += input_presence.allocate(entry)
     lines += optional_output_support.allocate(entry)
     lines += optional_scalar_support.allocate(entry)
     native_args = entry.get('native_args', args)
@@ -777,12 +805,12 @@ def emit(entry, index, config):
               f"        {call}( &"]
     for i, arg in enumerate(native_args):
         actual = f"cg_logical_{arg}" if arg in policy.get('logical_inputs', {}) else arg
-        if arg in entry.get('optional_arrays', {}):
-            actual = f'cg_optional_{arg}'
         if arg in entry.get('state_codecs', {}):
             actual = f'cg_state_{arg}'
         if arg in complex_args:
             actual = f'cg_complex_{arg}'
+        if arg in entry.get('optional_arrays', {}):
+            actual=input_presence.local(entry,arg)
         if arg in allocated_outputs:
             actual = f'cg_allocated_{arg}'
         if arg in staged_outputs:
@@ -1006,9 +1034,16 @@ def emit(entry, index, config):
         header[-3:-3] = [f" * Required: {dim} in ({shape_contracts.choice_text(rule)}); invalid status preserves output."
                          for dim, rule in entry['length_choices'].items()]
     for key in ('integer_limits', 'integer_sums', 'integer_kinds', 'allocatable_outputs',
-                'output_error_status', 'dimension_inputs'):
+                'output_error_status', 'dimension_inputs', 'explicit_input_shapes', 'required_optional_outputs'):
         if policy.get(key):
             record[key] = policy[key]
+    if entry.get('fixed_dimensions'):
+        record['fixed_dimensions']=entry['fixed_dimensions']
+        header[-3:-3]=[f' * Fixed native input extent: {dim} == {value}; mismatch preserves outputs.'
+                       for dim,value in entry['fixed_dimensions'].items()]
+    if promoted_outputs := entry.get('required_optional_outputs'):
+        header[-3:-3]=[' * Required native optional outputs: '+', '.join(promoted_outputs)+'.',
+                        ' * These are present on every call and follow ordinary adapter output-publication rules.']
     if policy.get('integer_limits') or policy.get('integer_sums'):
         header[-3:-3] = [f" * Required integer range: {r['minimum']} <= {a} <= {r['maximum']}."
                          for a, r in policy.get('integer_limits', {}).items()]
