@@ -33,14 +33,32 @@ contains
 
     recursive subroutine eigh_real(a, w, status, z, lower, subset_by_index, &
         max_iterations, b, problem_type, subset_by_value, num_selected)
-        real(dp), intent(in) :: a(:, :) !! square symmetric matrix; unused triangle is ignored
-        real(dp), intent(out) :: w(:) !! ascending eigenvalues, capacity in value mode
+        !! Compute selected symmetric/Hermitian eigenpairs or values using native solvers.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension k = size(w)
+        !! @require k >= 0
+        !! @dimension j = size(z,2)
+        !! @require j >= 0
+        !! @dimension p = size(subset_by_index)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value)
+        !! @require q >= 2
+        !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Selector arrays have exactly two entries; index and value selections are exclusive.
+        !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
+        !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
+        !! Value mode: (low,high], low<high, no NaNs; infinities are permitted.
+        !! With s selected values, capacities k>=s and (when Z is present) j>=s are required.
+        !! num_selected reports s, including insufficient-capacity returns.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square symmetric matrix; unused triangle is ignored
+        real(dp), intent(out) :: w(:) !! shape (k); ascending eigenvalues, capacity in value mode
         integer, intent(out) :: status !! success, invalid shape, or numerical failure
-        real(dp), intent(out), optional :: z(:, :) !! eigenvectors, capacity in value mode
+        real(dp), intent(out), optional :: z(:, :) !! shape (n,j); eigenvectors, capacity in value mode
         logical, intent(in), optional :: lower !! use lower input triangle; default true
         integer, intent(in), optional :: subset_by_index(2) !! inclusive 1-based [first,last]
         integer, intent(in), optional :: max_iterations !! QL iteration limit; default 120
-        real(dp), intent(in), optional :: b(:, :) !! positive-definite mass matrix, default I
+        real(dp), intent(in), optional :: b(:, :) !! shape (n,n); positive-definite mass matrix, default I
         integer, intent(in), optional :: problem_type !! generalized type 1, 2, or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
         integer, intent(out), optional :: num_selected !! number returned; may exceed output capacity
@@ -144,14 +162,32 @@ contains
 
     recursive subroutine eigh_complex(a, w, status, z, lower, subset_by_index, &
         max_iterations, b, problem_type, subset_by_value, num_selected)
-        complex(dp), intent(in) :: a(:, :) !! square Hermitian matrix; unused triangle ignored
-        real(dp), intent(out) :: w(:) !! ascending eigenvalues, capacity in value mode
+        !! Compute selected symmetric/Hermitian eigenpairs or values using native solvers.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension k = size(w)
+        !! @require k >= 0
+        !! @dimension j = size(z,2)
+        !! @require j >= 0
+        !! @dimension p = size(subset_by_index)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value)
+        !! @require q >= 2
+        !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Selector arrays have exactly two entries; index and value selections are exclusive.
+        !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
+        !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
+        !! Value mode: (low,high], low<high, no NaNs; infinities are permitted.
+        !! With s selected values, capacities k>=s and (when Z is present) j>=s are required.
+        !! num_selected reports s, including insufficient-capacity returns.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square Hermitian matrix; unused triangle ignored
+        real(dp), intent(out) :: w(:) !! shape (k); ascending eigenvalues, capacity in value mode
         integer, intent(out) :: status !! success, invalid shape, or numerical failure
-        complex(dp), intent(out), optional :: z(:, :) !! unitary eigenvectors, capacity in value mode
+        complex(dp), intent(out), optional :: z(:, :) !! shape (n,j); unitary eigenvectors, capacity in value mode
         logical, intent(in), optional :: lower !! use lower input triangle; default true
         integer, intent(in), optional :: subset_by_index(2) !! inclusive 1-based [first,last]
         integer, intent(in), optional :: max_iterations !! QL iteration limit; default 120
-        complex(dp), intent(in), optional :: b(:, :) !! positive-definite mass matrix, default I
+        complex(dp), intent(in), optional :: b(:, :) !! shape (n,n); positive-definite mass matrix, default I
         integer, intent(in), optional :: problem_type !! generalized type 1, 2, or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
         integer, intent(out), optional :: num_selected !! number returned; may exceed output capacity
@@ -277,13 +313,29 @@ contains
 
     subroutine eigvalsh_real(a, w, status, lower, subset_by_index, &
         max_iterations, b, problem_type, subset_by_value, num_selected)
-        real(dp), intent(in) :: a(:, :) !! symmetric matrix, size (n,n)
-        real(dp), intent(out) :: w(:) !! eigenvalues of selected spectrum
+        !! Compute selected symmetric/Hermitian eigenpairs or values using native solvers.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension k = size(w)
+        !! @require k >= 0
+        !! @dimension p = size(subset_by_index)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value)
+        !! @require q >= 2
+        !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Selector arrays have exactly two entries; index and value selections are exclusive.
+        !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
+        !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
+        !! Value mode: (low,high], low<high, no NaNs; infinities are permitted.
+        !! With s selected values, capacities k>=s and (when Z is present) j>=s are required.
+        !! num_selected reports s, including insufficient-capacity returns.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); symmetric matrix
+        real(dp), intent(out) :: w(:) !! shape (k); eigenvalues of selected spectrum
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! use lower triangle; default true
         integer, intent(in), optional :: subset_by_index(2) !! inclusive 1-based [first,last]
         integer, intent(in), optional :: max_iterations !! QL iteration limit; default 120
-        real(dp), intent(in), optional :: b(:, :) !! positive-definite mass matrix, default I
+        real(dp), intent(in), optional :: b(:, :) !! shape (n,n); positive-definite mass matrix, default I
         integer, intent(in), optional :: problem_type !! generalized type 1, 2, or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
         integer, intent(out), optional :: num_selected !! number returned; may exceed output capacity
@@ -294,13 +346,29 @@ contains
 
     subroutine eigvalsh_complex(a, w, status, lower, subset_by_index, &
         max_iterations, b, problem_type, subset_by_value, num_selected)
-        complex(dp), intent(in) :: a(:, :) !! Hermitian matrix, size (n,n)
-        real(dp), intent(out) :: w(:) !! eigenvalues of selected spectrum
+        !! Compute selected symmetric/Hermitian eigenpairs or values using native solvers.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension k = size(w)
+        !! @require k >= 0
+        !! @dimension p = size(subset_by_index)
+        !! @require p >= 2
+        !! @dimension q = size(subset_by_value)
+        !! @require q >= 2
+        !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Selector arrays have exactly two entries; index and value selections are exclusive.
+        !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
+        !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
+        !! Value mode: (low,high], low<high, no NaNs; infinities are permitted.
+        !! With s selected values, capacities k>=s and (when Z is present) j>=s are required.
+        !! num_selected reports s, including insufficient-capacity returns.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); Hermitian matrix
+        real(dp), intent(out) :: w(:) !! shape (k); eigenvalues of selected spectrum
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! use lower triangle; default true
         integer, intent(in), optional :: subset_by_index(2) !! inclusive 1-based [first,last]
         integer, intent(in), optional :: max_iterations !! QL iteration limit; default 120
-        complex(dp), intent(in), optional :: b(:, :) !! positive-definite mass matrix, default I
+        complex(dp), intent(in), optional :: b(:, :) !! shape (n,n); positive-definite mass matrix, default I
         integer, intent(in), optional :: problem_type !! generalized type 1, 2, or 3; default 1
         real(dp), intent(in), optional :: subset_by_value(2) !! (low, high] eigenvalue interval
         integer, intent(out), optional :: num_selected !! number returned; may exceed output capacity
@@ -315,11 +383,20 @@ contains
     ! type 3: B*A*z = lambda*z. B = L*transpose(L) in every case.
     subroutine generalized_real(a, b, w, status, z, lower, subset, &
         max_iterations, problem_type, subset_by_value, num_selected)
-        real(dp), intent(in) :: a(:, :) !! symmetric left-hand coefficient, shape (n,n)
-        real(dp), intent(in) :: b(:, :) !! positive-definite symmetric coefficient, shape (n,n)
-        real(dp), intent(out) :: w(:) !! ascending eigenvalues; capacity in value mode
+        !! Compute selected symmetric/Hermitian eigenpairs or values using native solvers.
+        !! n=size(a,1)>=0; k=size(w)>=0; j=size(z,2)>=0 when Z is present.
+        !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Selector arrays have exactly two entries; index and value selections are exclusive.
+        !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
+        !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
+        !! Value mode: (low,high], low<high, no NaNs; infinities are permitted.
+        !! With s selected values, capacities k>=s and (when Z is present) j>=s are required.
+        !! num_selected reports s, including insufficient-capacity returns.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); symmetric left-hand coefficient
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); positive-definite symmetric coefficient
+        real(dp), intent(out) :: w(:) !! shape (k); ascending eigenvalues; capacity in value mode
         integer, intent(out) :: status !! success, invalid shape, non-positive B, numerical failure
-        real(dp), intent(out), optional :: z(:, :) !! generalized vectors; capacity in value mode
+        real(dp), intent(out), optional :: z(:, :) !! shape (n,j); generalized vectors; capacity in value mode
         logical, intent(in), optional :: lower !! triangle to read in A and B; default true
         integer, intent(in), optional :: subset(2) !! inclusive one-based interval
         integer, intent(in), optional :: max_iterations !! tridiagonal QL iteration limit
@@ -438,11 +515,20 @@ contains
     ! triangular operations. Imaginary parts of diagonal entries are ignored.
     subroutine generalized_complex(a, b, w, status, z, lower, subset, &
         max_iterations, problem_type, subset_by_value, num_selected)
-        complex(dp), intent(in) :: a(:, :) !! Hermitian left-hand coefficient, shape (n,n)
-        complex(dp), intent(in) :: b(:, :) !! positive-definite Hermitian coefficient, shape (n,n)
-        real(dp), intent(out) :: w(:) !! ascending eigenvalues; capacity in value mode
+        !! Compute selected symmetric/Hermitian eigenpairs or values using native solvers.
+        !! n=size(a,1)>=0; k=size(w)>=0; j=size(z,2)>=0 when Z is present.
+        !! A and any supplied B have shape (n,n); B must be positive definite.
+        !! Selector arrays have exactly two entries; index and value selections are exclusive.
+        !! Full/index mode: k=n or last-first+1, with 1<=first<=last<=n for index mode.
+        !! If Z is present in full/index mode, j=k. Full n=0 is permitted.
+        !! Value mode: (low,high], low<high, no NaNs; infinities are permitted.
+        !! With s selected values, capacities k>=s and (when Z is present) j>=s are required.
+        !! num_selected reports s, including insufficient-capacity returns.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); Hermitian left-hand coefficient
+        complex(dp), intent(in) :: b(:, :) !! shape (n,n); positive-definite Hermitian coefficient
+        real(dp), intent(out) :: w(:) !! shape (k); ascending eigenvalues; capacity in value mode
         integer, intent(out) :: status !! success, invalid shape, non-positive B, numerical failure
-        complex(dp), intent(out), optional :: z(:, :) !! generalized vectors; capacity in value mode
+        complex(dp), intent(out), optional :: z(:, :) !! shape (n,j); generalized vectors; capacity in value mode
         logical, intent(in), optional :: lower !! triangle to read in A and B; default true
         integer, intent(in), optional :: subset(2) !! inclusive one-based interval
         integer, intent(in), optional :: max_iterations !! tridiagonal QL iteration limit

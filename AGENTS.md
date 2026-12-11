@@ -169,6 +169,7 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed real/complex native SVD and QR overloads also opt into the prototype.
   Reviewed real/complex native LU and ordinary/generalized eigenvalue overloads
   also opt into the prototype.
+  Reviewed real/complex symmetric/Hermitian eigenvalue overloads also opt in.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

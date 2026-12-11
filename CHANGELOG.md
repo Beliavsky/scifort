@@ -1,3 +1,10 @@
+## 2026-12-11 - Hermitian eigenvalue shape documentation
+
+- Document standard/generalized definite symmetric/Hermitian eigenvalue
+  procedures, selector relationships and independent result capacities.
+- Preserve native numerical statements, imports, signatures and declarations;
+  retain literal selector extents in declarations without redundant annotations.
+
 ## 2026-12-11 - Explicit adapter reentry
 
 - Add a reusable boolean `recursive_adapter` opt-in for reviewed native call
