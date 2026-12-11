@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_expm_frechet.f90",
+  "module": "scifort_linalg_expm_frechet",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_expm_frechet_complex",
+  "header_guard": "SCIFORT_GENERATED_EXPM_FRECHET_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "expm_frechet_max_order": "Native public algorithm-limit constant; documented with the interface, not a procedure."
+  },
+  "generic_specifics": {
+    "expm_frechet": "expm_frechet_complex"
+  },
+  "argument_docs": {
+    "n": "reviewed n extent",
+    "has_max_terms": "0 absent; 1 present",
+    "has_tol": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "expm_frechet": {
+      "symbol": "scifort_expm_frechet_complex_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "e": [
+          "n",
+          "n"
+        ],
+        "exp_a": [
+          "n",
+          "n"
+        ],
+        "frechet": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute the matrix exponential and its Frechet derivative in a supplied direction.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "input matrix or batch of matrices",
+        "e": "perturbation direction",
+        "exp_a": "matrix exponential",
+        "frechet": "Frechet derivative of exp at A in direction E",
+        "status": "linalg_status_* result",
+        "tol": "relative Taylor tolerance, default 8 eps",
+        "max_terms": "maximum Taylor terms, default 120",
+        "terms": "Taylor iterations used",
+        "scalings": "number of squarings"
+      },
+      "optional_scalars": {
+        "max_terms": "has_max_terms",
+        "tol": "has_tol"
+      },
+      "required_optional_outputs": [
+        "scalings",
+        "terms"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/expm_frechet_complex_generated.f90",
+    "header": "include/scifort_generated_expm_frechet_complex.h",
+    "coverage": "bindings/cabi_config/expm_frechet_complex_coverage.json",
+    "shape_documentation": "docs/expm_frechet_complex_shapes.md"
+  }
+}

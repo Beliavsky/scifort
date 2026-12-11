@@ -175,6 +175,8 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed packed-band solves and reusable band LU/Cholesky overloads also opt in.
   Reviewed Toeplitz constructors/solvers and tridiagonal/banded eigenvalue overloads
   also opt into the prototype.
+  Reviewed Hessenberg, polar, Hermitian pseudoinverse, matrix exponential and
+  exponential Frechet derivative overloads also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

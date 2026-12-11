@@ -24,10 +24,14 @@ module scifort_linalg_expm_frechet
 contains
 
     subroutine expm_frechet_real(a, e, exp_a, frechet, status, tol, max_terms, terms, scalings)
-        real(dp), intent(in) :: a(:, :) !! real square matrix A (n,n)
-        real(dp), intent(in) :: e(:, :) !! real perturbation E (n,n)
-        real(dp), intent(out) :: exp_a(:, :) !! exp(A) (n,n)
-        real(dp), intent(out) :: frechet(:, :) !! derivative L_exp(A,E) (n,n)
+        !! Compute the matrix exponential and its Frechet derivative in a supplied direction.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid matrix order is 1<=n<=48; all four matrices share that square shape.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); input matrix or batch of matrices
+        real(dp), intent(in) :: e(:, :) !! shape (n,n); perturbation direction
+        real(dp), intent(out) :: exp_a(:, :) !! shape (n,n); matrix exponential
+        real(dp), intent(out) :: frechet(:, :) !! shape (n,n); Frechet derivative of exp at A in direction E
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(in), optional :: tol !! relative Taylor tolerance, default 8 eps
         integer, intent(in), optional :: max_terms !! maximum Taylor terms, default 120
@@ -46,10 +50,14 @@ contains
     end subroutine expm_frechet_real
 
     subroutine expm_frechet_complex(a, e, exp_a, frechet, status, tol, max_terms, terms, scalings)
-        complex(dp), intent(in) :: a(:, :) !! square matrix A (n,n)
-        complex(dp), intent(in) :: e(:, :) !! direction E (n,n)
-        complex(dp), intent(out) :: exp_a(:, :) !! exp(A) (n,n)
-        complex(dp), intent(out) :: frechet(:, :) !! derivative L_exp(A,E) (n,n)
+        !! Compute the matrix exponential and its Frechet derivative in a supplied direction.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! Valid matrix order is 1<=n<=48; all four matrices share that square shape.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); input matrix or batch of matrices
+        complex(dp), intent(in) :: e(:, :) !! shape (n,n); perturbation direction
+        complex(dp), intent(out) :: exp_a(:, :) !! shape (n,n); matrix exponential
+        complex(dp), intent(out) :: frechet(:, :) !! shape (n,n); Frechet derivative of exp at A in direction E
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), intent(in), optional :: tol !! relative Taylor tolerance, default 8 eps
         integer, intent(in), optional :: max_terms !! maximum Taylor terms, default 120
@@ -148,6 +156,7 @@ contains
     end subroutine expm_frechet_complex
 
     pure real(dp) function fro_norm(a) result(value)
+        !! Compute the Frobenius norm of an unrestricted complex matrix.
         complex(dp), intent(in) :: a(:, :) !! complex matrix
         value = sqrt(sum(abs(a)**2))
     end function fro_norm

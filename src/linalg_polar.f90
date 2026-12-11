@@ -23,9 +23,18 @@ module scifort_linalg_polar
 contains
 
     subroutine polar_real(a, u, p, status, side, residual, orthogonality, max_sweeps)
-        real(dp), intent(in) :: a(:, :) !! input real matrix (m,n)
-        real(dp), intent(out) :: u(:, :) !! partial orthogonal factor (m,n)
-        real(dp), intent(out) :: p(:, :) !! symmetric PSD factor (n,n) or (m,m)
+        !! Compute a rectangular polar decomposition and native reconstruction diagnostics.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(p,1)
+        !! @require k >= 0
+        !! 1<=min(m,n)<=64; max(m,n)<=256. The output U has the shape of A.
+        !! k=n for side=right (default), and k=m for side=left.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); input matrix or batch of matrices
+        real(dp), intent(out) :: u(:, :) !! shape (m,n); partial orthogonal/unitary polar factor
+        real(dp), intent(out) :: p(:, :) !! shape (k,k); symmetric/Hermitian positive-semidefinite polar factor
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: side !! 'right' (default) or 'left'
         real(dp), intent(out), optional :: residual !! relative reconstruction error
@@ -49,9 +58,18 @@ contains
     end subroutine polar_real
 
     subroutine polar_complex(a, u, p, status, side, residual, orthogonality, max_sweeps)
-        complex(dp), intent(in) :: a(:, :) !! input complex matrix (m,n)
-        complex(dp), intent(out) :: u(:, :) !! partial unitary factor (m,n)
-        complex(dp), intent(out) :: p(:, :) !! Hermitian PSD factor (n,n) or (m,m)
+        !! Compute a rectangular polar decomposition and native reconstruction diagnostics.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension k = size(p,1)
+        !! @require k >= 0
+        !! 1<=min(m,n)<=64; max(m,n)<=256. The output U has the shape of A.
+        !! k=n for side=right (default), and k=m for side=left.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); input matrix or batch of matrices
+        complex(dp), intent(out) :: u(:, :) !! shape (m,n); partial orthogonal/unitary polar factor
+        complex(dp), intent(out) :: p(:, :) !! shape (k,k); symmetric/Hermitian positive-semidefinite polar factor
         integer, intent(out) :: status !! linalg_status_* result
         character(*), intent(in), optional :: side !! 'right' (default) or 'left'
         real(dp), intent(out), optional :: residual !! relative reconstruction error
@@ -145,9 +163,11 @@ contains
     end subroutine polar_complex
 
     subroutine tall_polar(a, u, p, status, limit)
-        complex(dp), intent(in) :: a(:, :) !! tall input matrix, m>=n
-        complex(dp), intent(out) :: u(:, :) !! partial unitary polar factor (m,n)
-        complex(dp), intent(out) :: p(:, :) !! Hermitian PSD factor (n,n)
+        !! Compute a tall polar factor using one-sided Jacobi rotations.
+        !! m=size(a,1)>=n=size(a,2)>=1; U has shape (m,n), P has shape (n,n).
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); tall input matrix, m>=n
+        complex(dp), intent(out) :: u(:, :) !! shape (m,n); partial unitary polar factor
+        complex(dp), intent(out) :: p(:, :) !! shape (n,n); Hermitian PSD factor
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in) :: limit !! maximum Jacobi sweeps
         complex(dp), allocatable :: columns(:, :), right(:, :), left(:, :), tmp(:, :)
@@ -275,6 +295,7 @@ contains
     end subroutine tall_polar
 
     pure real(dp) function norm_fro(a) result(value)
+        !! Compute the Frobenius norm of an unrestricted complex matrix.
         complex(dp), intent(in) :: a(:, :) !! input matrix
         value = sqrt(sum(abs(a)**2))
     end function norm_fro

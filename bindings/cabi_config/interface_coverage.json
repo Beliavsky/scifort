@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2805,
+    "array_adapters": 2810,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4115,
-    "python": 4022,
+    "exports": 4123,
+    "python": 4027,
     "scalar": 1192
   },
   "procedures": [
@@ -20121,6 +20121,25 @@
       "python": "det_inv_complex.inv"
     },
     {
+      "array_adapter": "scifort_expm_complex_batch_f64",
+      "module": "scifort_linalg_expm",
+      "procedure": "expm",
+      "python": "matrix_methods_complex_batch.expm"
+    },
+    {
+      "array_adapter": "scifort_expm_frechet_complex_f64",
+      "module": "scifort_linalg_expm_frechet",
+      "procedure": "expm_frechet",
+      "python": "matrix_methods_complex.expm_frechet"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Native public algorithm-limit constant; documented with the interface, not a procedure.",
+      "module": "scifort_linalg_expm_frechet",
+      "procedure": "expm_frechet_max_order",
+      "scalar_generated": false
+    },
+    {
       "array_adapter": "scifort_complex_eig_f64",
       "module": "scifort_linalg_general_eigen",
       "procedure": "eig",
@@ -20145,6 +20164,12 @@
       "python": "generalized_eig_cc.eigvals"
     },
     {
+      "array_adapter": "scifort_hessenberg_complex_f64",
+      "module": "scifort_linalg_hessenberg",
+      "procedure": "hessenberg",
+      "python": "matrix_methods_complex.hessenberg"
+    },
+    {
       "array_adapter": "scifort_complex_lu_f64",
       "module": "scifort_linalg_lu",
       "procedure": "lu",
@@ -20161,6 +20186,32 @@
       "module": "scifort_linalg_lu",
       "procedure": "lu_permuted",
       "python": "lu_complex.lu_permuted"
+    },
+    {
+      "array_adapter": "scifort_pinvh_complex_batch_f64",
+      "module": "scifort_linalg_pinvh",
+      "procedure": "pinvh",
+      "python": "matrix_methods_complex_batch.pinvh"
+    },
+    {
+      "array_adapter": "scifort_polar_complex_f64",
+      "module": "scifort_linalg_polar",
+      "procedure": "polar",
+      "python": "matrix_methods_complex.polar"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Native public algorithm-limit constant; documented with the interface, not a procedure.",
+      "module": "scifort_linalg_polar",
+      "procedure": "polar_max_max_dimension",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Native public algorithm-limit constant; documented with the interface, not a procedure.",
+      "module": "scifort_linalg_polar",
+      "procedure": "polar_max_min_dimension",
+      "scalar_generated": false
     },
     {
       "array_adapter": "scifort_complex_lstsq_matrix_f64",

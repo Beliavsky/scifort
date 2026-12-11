@@ -1,3 +1,19 @@
+## Matrix decomposition and exponential language interfaces
+
+The fourteen consuming manifests, generated explicit-shape adapters, Python
+layout facade and interface fixtures are original MIT code. They call existing
+public Hessenberg, polar, Hermitian pseudoinverse, exponential and exponential
+Frechet derivative generics. No numerical algorithm, external implementation,
+coefficient, dependency or license text is imported. Existing native provenance,
+mathematical references, source notices and algorithm limits remain authoritative.
+
+Native edits are purpose and shape documentation only. AST comparison preserves
+executable statements, imports, signatures and expanded declarations across the
+five modules. Native/C exact comparisons, independent SciPy references,
+reconstruction identities and original/dependent tests verify transport and result
+conventions. See `docs/matrix_methods_c_api.md` for batch, optional-output,
+failure-metadata, limit and validation contracts.
+
 ## Toeplitz and structured spectrum interfaces
 
 The eleven consuming manifests, generated explicit-shape adapters, Python layout

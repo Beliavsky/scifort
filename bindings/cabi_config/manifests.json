@@ -290,5 +290,19 @@
   "toeplitz_cc_matrix.json",
   "tridiagonal_eigen.json",
   "banded_eigen_real.json",
-  "banded_eigen_complex.json"
+  "banded_eigen_complex.json",
+  "hessenberg_real.json",
+  "hessenberg_complex.json",
+  "polar_real.json",
+  "polar_complex.json",
+  "pinvh_real.json",
+  "pinvh_real_batch.json",
+  "pinvh_complex.json",
+  "pinvh_complex_batch.json",
+  "expm_real.json",
+  "expm_real_batch.json",
+  "expm_complex.json",
+  "expm_complex_batch.json",
+  "expm_frechet_real.json",
+  "expm_frechet_complex.json"
 ]

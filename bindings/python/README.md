@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [matrix-method interfaces](../../docs/matrix_methods_c_api.md) add real/complex
+Hessenberg and polar decompositions, Hermitian pseudoinverses, matrix exponentials
+and Frechet derivatives to `api.linalg`, including native batches and diagnostics.
+
 The [structured linear-algebra interfaces](../../docs/structured_linalg_c_api.md)
 add rectangular Toeplitz matrices, mixed real/complex Toeplitz solves with fallback
 diagnostics, and full/selected tridiagonal and packed-band spectra to `api.linalg`.

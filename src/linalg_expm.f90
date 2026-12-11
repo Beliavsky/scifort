@@ -40,8 +40,12 @@ module scifort_linalg_expm
 contains
 
     subroutine expm_real(a, x, status, scalings)
-        real(dp), intent(in) :: a(:, :) !! square real matrix of order n
-        real(dp), intent(out) :: x(:, :) !! output exp(A), shape (n,n), zero on failure
+        !! Compute a dense matrix exponential using native Pade scaling and squaring.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); input matrix or batch of matrices
+        real(dp), intent(out) :: x(:, :) !! shape (n,n); matrix exponential; native failure clears the whole output
         integer, intent(out) :: status !! linalg_status_*; zero on success
         integer, intent(out), optional :: scalings !! number of squarings; zero on failure
 
@@ -117,8 +121,12 @@ contains
     end subroutine expm_real
 
     subroutine expm_complex(a, x, status, scalings)
-        complex(dp), intent(in) :: a(:, :) !! square complex matrix of order n
-        complex(dp), intent(out) :: x(:, :) !! output exp(A), shape (n,n), zero on failure
+        !! Compute a dense matrix exponential using native Pade scaling and squaring.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); input matrix or batch of matrices
+        complex(dp), intent(out) :: x(:, :) !! shape (n,n); matrix exponential; native failure clears the whole output
         integer, intent(out) :: status !! linalg_status_*; zero on success
         integer, intent(out), optional :: scalings !! number of squarings; zero on failure
 
@@ -193,8 +201,16 @@ contains
     end subroutine expm_complex
 
     subroutine expm_real_batch(a, x, status)
-        real(dp), intent(in) :: a(:, :, :) !! batch of square matrices, (batch,n,n)
-        real(dp), intent(out) :: x(:, :, :) !! batched matrix exponentials, shape of A
+        !! Compute a dense matrix exponential using native Pade scaling and squaring.
+        !! @dimension b = size(a,1)
+        !! @require b >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        !! b>=0; batch is the first axis.
+        !! The first failed member aborts the call and clears every result matrix.
+        real(dp), intent(in) :: a(:, :, :) !! shape (b,n,n); input matrix or batch of matrices
+        real(dp), intent(out) :: x(:, :, :) !! shape (b,n,n); matrix exponential; native failure clears the whole output
         integer, intent(out) :: status !! zero on success, otherwise first error
         integer :: n, j, code
 
@@ -215,8 +231,16 @@ contains
     end subroutine expm_real_batch
 
     subroutine expm_complex_batch(a, x, status)
-        complex(dp), intent(in) :: a(:, :, :) !! batch of square matrices, (batch,n,n)
-        complex(dp), intent(out) :: x(:, :, :) !! batched matrix exponentials, shape of A
+        !! Compute a dense matrix exponential using native Pade scaling and squaring.
+        !! @dimension b = size(a,1)
+        !! @require b >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        !! b>=0; batch is the first axis.
+        !! The first failed member aborts the call and clears every result matrix.
+        complex(dp), intent(in) :: a(:, :, :) !! shape (b,n,n); input matrix or batch of matrices
+        complex(dp), intent(out) :: x(:, :, :) !! shape (b,n,n); matrix exponential; native failure clears the whole output
         integer, intent(out) :: status !! zero on success, otherwise first error
         integer :: n, j, code
 
@@ -237,6 +261,7 @@ contains
     end subroutine expm_complex_batch
 
     pure subroutine choose_scalings(norm_a, count, status)
+        !! Choose a bounded Pade scaling count from the matrix one-norm.
         real(dp), intent(in) :: norm_a !! finite matrix 1-norm
         integer, intent(out) :: count !! scaling exponent
         integer, intent(out) :: status !! zero if exponent is safe
@@ -254,7 +279,9 @@ contains
     end subroutine choose_scalings
 
     pure logical function is_diagonal_real(a)
-        real(dp), intent(in) :: a(:, :) !! square matrix
+        !! Test a square matrix for zero offdiagonal entries.
+        !! n=size(a,1)>=0; size(a,2)=n; an empty matrix passes the test.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); matrix tested for offdiagonal zeros
         integer :: i, j
         is_diagonal_real = .false.
         do j = 1, size(a,2)
@@ -267,7 +294,9 @@ contains
     end function is_diagonal_real
 
     pure logical function is_diagonal_complex(a)
-        complex(dp), intent(in) :: a(:, :) !! square matrix
+        !! Test a square complex matrix for zero offdiagonal entries.
+        !! n=size(a,1)>=0; size(a,2)=n; an empty matrix passes the test.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); matrix tested for offdiagonal zeros
         integer :: i, j
         is_diagonal_complex = .false.
         do j = 1, size(a,2)

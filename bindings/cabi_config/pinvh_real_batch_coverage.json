@@ -1,0 +1,98 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "inverse",
+        "status",
+        "rank",
+        "has_atol",
+        "atol",
+        "has_rtol",
+        "rtol",
+        "lower",
+        "check_finite",
+        "has_max_iterations",
+        "max_iterations"
+      ],
+      "dimension_order": [
+        "b",
+        "n"
+      ],
+      "dimensions": {
+        "b": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        },
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "pinvh_real_batch",
+      "optional_promoted_to_required": [
+        "rank",
+        "lower",
+        "check_finite"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "max_iterations": "has_max_iterations",
+        "rtol": "has_rtol"
+      },
+      "procedure": "pinvh",
+      "required_optional_outputs": [
+        "rank"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "b": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "b": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "b",
+          "n",
+          "n"
+        ],
+        "inverse": [
+          "b",
+          "n",
+          "n"
+        ],
+        "rank": [
+          "b"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pinvh_real_batch_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_pinvh.f90",
+  "source_sha256": "354b734c3d7558ba058bfaded4f5639f3f5179f260f39086159a7f0b2b294243"
+}

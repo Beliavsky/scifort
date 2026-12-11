@@ -1,0 +1,111 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "u",
+        "p",
+        "status",
+        "side",
+        "residual",
+        "orthogonality",
+        "has_max_sweeps",
+        "max_sweeps"
+      ],
+      "character_inputs": {
+        "side": {
+          "left": 1,
+          "right": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "p": "interleaved_f64",
+        "u": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "polar_complex",
+      "optional_promoted_to_required": [
+        "side",
+        "residual",
+        "orthogonality"
+      ],
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      },
+      "procedure": "polar",
+      "required_optional_outputs": [
+        "residual",
+        "orthogonality"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "p",
+            "axis": 1
+          },
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "p": [
+          "k",
+          "k"
+        ],
+        "u": [
+          "m",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_polar_complex_f64"
+      ]
+    },
+    {
+      "procedure": "polar_max_max_dimension",
+      "reason": "Native public algorithm-limit constant; documented with the interface, not a procedure.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "polar_max_min_dimension",
+      "reason": "Native public algorithm-limit constant; documented with the interface, not a procedure.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_polar.f90",
+  "source_sha256": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c"
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_pinvh.f90",
+  "module": "scifort_linalg_pinvh",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_pinvh_complex",
+  "header_guard": "SCIFORT_GENERATED_PINVH_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "pinvh": "pinvh_complex"
+  },
+  "argument_docs": {
+    "n": "reviewed n extent",
+    "has_atol": "0 absent; 1 present",
+    "has_rtol": "0 absent; 1 present",
+    "has_max_iterations": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "pinvh": {
+      "symbol": "scifort_pinvh_complex_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "inverse": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a symmetric/Hermitian pseudoinverse using absolute eigenvalue thresholds.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "input matrix or batch of matrices",
+        "inverse": "pseudoinverse; native failure clears the whole output",
+        "status": "success, invalid shape/option, or numerical failure",
+        "rank": "effective numerical rank of the input",
+        "atol": "absolute eigenvalue threshold, default 0; nonnegative",
+        "rtol": "relative threshold, default n*epsilon(1.0_dp)",
+        "lower": "use only lower triangle, default true",
+        "check_finite": "reject nonfinite input, default true",
+        "max_iterations": "eigensolver iteration limit, default 120"
+      },
+      "optional_scalars": {
+        "atol": "has_atol",
+        "rtol": "has_rtol",
+        "max_iterations": "has_max_iterations"
+      },
+      "required_optional_outputs": [
+        "rank"
+      ],
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/pinvh_complex_generated.f90",
+    "header": "include/scifort_generated_pinvh_complex.h",
+    "coverage": "bindings/cabi_config/pinvh_complex_coverage.json",
+    "shape_documentation": "docs/pinvh_complex_shapes.md"
+  }
+}

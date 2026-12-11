@@ -25,8 +25,12 @@ module scifort_linalg_pinvh
 contains
 
     subroutine pinvh_real(a, inverse, status, rank, atol, rtol, lower, check_finite, max_iterations)
-        real(dp), intent(in) :: a(:, :) !! square real symmetric input (n,n)
-        real(dp), intent(out) :: inverse(:, :) !! Moore--Penrose pseudoinverse (n,n), zero on failure
+        !! Compute a symmetric/Hermitian pseudoinverse using absolute eigenvalue thresholds.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); input matrix or batch of matrices
+        real(dp), intent(out) :: inverse(:, :) !! shape (n,n); pseudoinverse; native failure clears the whole output
         integer, intent(out) :: status !! success, invalid shape/option, or numerical failure
         integer, intent(out), optional :: rank !! effective numerical rank of the input
         real(dp), intent(in), optional :: atol !! absolute eigenvalue threshold, default 0; nonnegative
@@ -87,8 +91,12 @@ contains
     end subroutine pinvh_real
 
     subroutine pinvh_complex(a, inverse, status, rank, atol, rtol, lower, check_finite, max_iterations)
-        complex(dp), intent(in) :: a(:, :) !! square complex Hermitian input (n,n)
-        complex(dp), intent(out) :: inverse(:, :) !! Moore--Penrose pseudoinverse (n,n), zero on failure
+        !! Compute a symmetric/Hermitian pseudoinverse using absolute eigenvalue thresholds.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); input matrix or batch of matrices
+        complex(dp), intent(out) :: inverse(:, :) !! shape (n,n); pseudoinverse; native failure clears the whole output
         integer, intent(out) :: status !! success, invalid shape/option, or numerical failure
         integer, intent(out), optional :: rank !! effective numerical rank of the input
         real(dp), intent(in), optional :: atol !! absolute eigenvalue threshold, default 0; nonnegative
@@ -152,10 +160,18 @@ contains
     end subroutine pinvh_complex
 
     subroutine pinvh_real_batch(a, inverse, status, rank, atol, rtol, lower, check_finite, max_iterations)
-        real(dp), intent(in) :: a(:, :, :) !! input matrices (batch,n,n), batch>=1
-        real(dp), intent(out) :: inverse(:, :, :) !! pseudoinverses (batch,n,n), zero on failure
+        !! Compute a symmetric/Hermitian pseudoinverse using absolute eigenvalue thresholds.
+        !! @dimension b = size(a,1)
+        !! @require b >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        !! b>=1; batch is the first axis.
+        !! The first failed member aborts the call and clears every result matrix.
+        real(dp), intent(in) :: a(:, :, :) !! shape (b,n,n); input matrix or batch of matrices
+        real(dp), intent(out) :: inverse(:, :, :) !! shape (b,n,n); pseudoinverse; native failure clears the whole output
         integer, intent(out) :: status !! shared status; first batch failure aborts entire call
-        integer, intent(out), optional :: rank(:) !! effective rank for each member (batch)
+        integer, intent(out), optional :: rank(:) !! shape (b); effective numerical ranks; cleared together on native failure
         real(dp), intent(in), optional :: atol !! shared absolute eigenvalue threshold
         real(dp), intent(in), optional :: rtol !! shared relative eigenvalue threshold
         logical, intent(in), optional :: lower !! use lower input triangle, default true
@@ -188,10 +204,18 @@ contains
     end subroutine pinvh_real_batch
 
     subroutine pinvh_complex_batch(a, inverse, status, rank, atol, rtol, lower, check_finite, max_iterations)
-        complex(dp), intent(in) :: a(:, :, :) !! input matrices (batch,n,n), batch>=1
-        complex(dp), intent(out) :: inverse(:, :, :) !! pseudoinverses (batch,n,n), zero on failure
+        !! Compute a symmetric/Hermitian pseudoinverse using absolute eigenvalue thresholds.
+        !! @dimension b = size(a,1)
+        !! @require b >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        !! b>=1; batch is the first axis.
+        !! The first failed member aborts the call and clears every result matrix.
+        complex(dp), intent(in) :: a(:, :, :) !! shape (b,n,n); input matrix or batch of matrices
+        complex(dp), intent(out) :: inverse(:, :, :) !! shape (b,n,n); pseudoinverse; native failure clears the whole output
         integer, intent(out) :: status !! shared status; first batch failure aborts entire call
-        integer, intent(out), optional :: rank(:) !! effective rank for each member (batch)
+        integer, intent(out), optional :: rank(:) !! shape (b); effective numerical ranks; cleared together on native failure
         real(dp), intent(in), optional :: atol !! shared absolute eigenvalue threshold
         real(dp), intent(in), optional :: rtol !! shared relative eigenvalue threshold
         logical, intent(in), optional :: lower !! use lower input triangle, default true
@@ -224,6 +248,7 @@ contains
     end subroutine pinvh_complex_batch
 
     pure logical function valid_tolerances(n, atol, rtol, max_iterations) result(ok)
+        !! Validate matrix order, optional spectral cutoffs and eigensolver iteration limits.
         integer, intent(in) :: n !! matrix order, nonnegative
         real(dp), intent(in), optional :: atol !! absolute tolerance, nonnegative and finite
         real(dp), intent(in), optional :: rtol !! relative tolerance, nonnegative and finite

@@ -1,0 +1,68 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "x",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "b",
+        "n"
+      ],
+      "dimensions": {
+        "b": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "expm_complex_batch",
+      "optional_promoted_to_required": [],
+      "procedure": "expm",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "b": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "b": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "b",
+          "n",
+          "n"
+        ],
+        "x": [
+          "b",
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_expm_complex_batch_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_expm.f90",
+  "source_sha256": "05e847710eab2f207987b15ba3bbcb79dc13cebfcbf60d0fcac3dfaaf585c6ff"
+}

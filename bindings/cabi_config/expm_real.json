@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_expm.f90",
+  "module": "scifort_linalg_expm",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_expm_real",
+  "header_guard": "SCIFORT_GENERATED_EXPM_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "expm": "expm_real"
+  },
+  "argument_docs": {
+    "n": "reviewed n extent"
+  },
+  "subroutines": {
+    "expm": {
+      "symbol": "scifort_expm_real_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "x": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a dense matrix exponential using native Pade scaling and squaring.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "input matrix or batch of matrices",
+        "x": "matrix exponential; native failure clears the whole output",
+        "status": "linalg_status_*; zero on success",
+        "scalings": "number of squarings; zero on failure"
+      },
+      "required_optional_outputs": [
+        "scalings"
+      ]
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/expm_real_generated.f90",
+    "header": "include/scifort_generated_expm_real.h",
+    "coverage": "bindings/cabi_config/expm_real_coverage.json",
+    "shape_documentation": "docs/expm_real_shapes.md"
+  }
+}

@@ -83,6 +83,10 @@
     "lu_complex",
     "lu_real",
     "mathieu_values",
+    "matrix_methods_complex",
+    "matrix_methods_complex_batch",
+    "matrix_methods_real",
+    "matrix_methods_real_batch",
     "matrix_normal",
     "matrix_t",
     "multidimensional_integration",
@@ -1438,6 +1442,30 @@
       "src/c_api/erlang_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/expm_complex_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm.f90"
+    ],
+    "src/c_api/generated/expm_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm.f90"
+    ],
+    "src/c_api/generated/expm_frechet_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm_frechet.f90"
+    ],
+    "src/c_api/generated/expm_frechet_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm_frechet.f90"
+    ],
+    "src/c_api/generated/expm_real_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm.f90"
+    ],
+    "src/c_api/generated/expm_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_expm.f90"
+    ],
     "src/c_api/generated/exponential_generated.f90": [
       "src/kinds.f90",
       "src/stats/exponential.f90"
@@ -1595,6 +1623,14 @@
     "src/c_api/generated/hermitian_real_generated.f90": [
       "src/kinds.f90",
       "src/linalg_dense_eigen.f90"
+    ],
+    "src/c_api/generated/hessenberg_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hessenberg.f90"
+    ],
+    "src/c_api/generated/hessenberg_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_hessenberg.f90"
     ],
     "src/c_api/generated/hypergeom_generated.f90": [
       "src/c_api/hypergeom_probability_bridge.f90",
@@ -1934,6 +1970,22 @@
       "src/c_api/pearson3_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/pinvh_complex_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_pinvh.f90"
+    ],
+    "src/c_api/generated/pinvh_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_pinvh.f90"
+    ],
+    "src/c_api/generated/pinvh_real_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_pinvh.f90"
+    ],
+    "src/c_api/generated/pinvh_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_pinvh.f90"
+    ],
     "src/c_api/generated/planck_generated.f90": [
       "src/c_api/planck_probability_bridge.f90",
       "src/kinds.f90"
@@ -1945,6 +1997,14 @@
     "src/c_api/generated/poisson_generated.f90": [
       "src/c_api/poisson_probability_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/generated/polar_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_polar.f90"
+    ],
+    "src/c_api/generated/polar_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_polar.f90"
     ],
     "src/c_api/generated/polynomial_coefficients_generated.f90": [
       "src/c_api/polynomial_coefficients_bridge.f90",
@@ -3534,6 +3594,15 @@
       "src/linalg_dense.f90",
       "src/linalg_lu.f90"
     ],
+    "src/linalg_expm.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_dense.f90"
+    ],
+    "src/linalg_expm_frechet.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_general_eigen.f90": [
       "src/kinds.f90",
       "src/linalg.f90",
@@ -3554,6 +3623,15 @@
       "src/linalg.f90"
     ],
     "src/linalg_matrix_functions.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_pinvh.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_dense_eigen.f90"
+    ],
+    "src/linalg_polar.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
     ],
@@ -5472,6 +5550,12 @@
     "scifort_c_api_generated_elementary": "src/c_api/generated/elementary_generated.f90",
     "scifort_c_api_generated_ellipsoidal_values": "src/c_api/generated/ellipsoidal_values_generated.f90",
     "scifort_c_api_generated_erlang": "src/c_api/generated/erlang_generated.f90",
+    "scifort_c_api_generated_expm_complex": "src/c_api/generated/expm_complex_generated.f90",
+    "scifort_c_api_generated_expm_complex_batch": "src/c_api/generated/expm_complex_batch_generated.f90",
+    "scifort_c_api_generated_expm_frechet_complex": "src/c_api/generated/expm_frechet_complex_generated.f90",
+    "scifort_c_api_generated_expm_frechet_real": "src/c_api/generated/expm_frechet_real_generated.f90",
+    "scifort_c_api_generated_expm_real": "src/c_api/generated/expm_real_generated.f90",
+    "scifort_c_api_generated_expm_real_batch": "src/c_api/generated/expm_real_batch_generated.f90",
     "scifort_c_api_generated_exponential": "src/c_api/generated/exponential_generated.f90",
     "scifort_c_api_generated_exponnorm": "src/c_api/generated/exponnorm_generated.f90",
     "scifort_c_api_generated_exponpow": "src/c_api/generated/exponpow_generated.f90",
@@ -5511,6 +5595,8 @@
     "scifort_c_api_generated_hankel_values": "src/c_api/generated/hankel_values_generated.f90",
     "scifort_c_api_generated_hermitian_complex": "src/c_api/generated/hermitian_complex_generated.f90",
     "scifort_c_api_generated_hermitian_real": "src/c_api/generated/hermitian_real_generated.f90",
+    "scifort_c_api_generated_hessenberg_complex": "src/c_api/generated/hessenberg_complex_generated.f90",
+    "scifort_c_api_generated_hessenberg_real": "src/c_api/generated/hessenberg_real_generated.f90",
     "scifort_c_api_generated_hypergeom": "src/c_api/generated/hypergeom_generated.f90",
     "scifort_c_api_generated_hypothesis": "src/c_api/generated/hypothesis_generated.f90",
     "scifort_c_api_generated_hypothesis_cdf": "src/c_api/generated/hypothesis_cdf_generated.f90",
@@ -5589,9 +5675,15 @@
     "scifort_c_api_generated_parabolic_cylinder_values": "src/c_api/generated/parabolic_cylinder_values_generated.f90",
     "scifort_c_api_generated_pareto": "src/c_api/generated/pareto_generated.f90",
     "scifort_c_api_generated_pearson3": "src/c_api/generated/pearson3_generated.f90",
+    "scifort_c_api_generated_pinvh_complex": "src/c_api/generated/pinvh_complex_generated.f90",
+    "scifort_c_api_generated_pinvh_complex_batch": "src/c_api/generated/pinvh_complex_batch_generated.f90",
+    "scifort_c_api_generated_pinvh_real": "src/c_api/generated/pinvh_real_generated.f90",
+    "scifort_c_api_generated_pinvh_real_batch": "src/c_api/generated/pinvh_real_batch_generated.f90",
     "scifort_c_api_generated_planck": "src/c_api/generated/planck_generated.f90",
     "scifort_c_api_generated_poisson": "src/c_api/generated/poisson_generated.f90",
     "scifort_c_api_generated_poisson_binom": "src/c_api/generated/poisson_binom_generated.f90",
+    "scifort_c_api_generated_polar_complex": "src/c_api/generated/polar_complex_generated.f90",
+    "scifort_c_api_generated_polar_real": "src/c_api/generated/polar_real_generated.f90",
     "scifort_c_api_generated_polynomial_coefficients": "src/c_api/generated/polynomial_coefficients_generated.f90",
     "scifort_c_api_generated_polynomial_quadrature": "src/c_api/generated/polynomial_quadrature_generated.f90",
     "scifort_c_api_generated_polynomial_values": "src/c_api/generated/polynomial_values_generated.f90",
@@ -5949,11 +6041,15 @@
     "scifort_linalg_dense": "src/linalg_dense.f90",
     "scifort_linalg_dense_eigen": "src/linalg_dense_eigen.f90",
     "scifort_linalg_det_inv": "src/linalg_det_inv.f90",
+    "scifort_linalg_expm": "src/linalg_expm.f90",
+    "scifort_linalg_expm_frechet": "src/linalg_expm_frechet.f90",
     "scifort_linalg_general_eigen": "src/linalg_general_eigen.f90",
     "scifort_linalg_generalized_eigen": "src/linalg_generalized_eigen.f90",
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
     "scifort_linalg_lu": "src/linalg_lu.f90",
     "scifort_linalg_matrix_functions": "src/linalg_matrix_functions.f90",
+    "scifort_linalg_pinvh": "src/linalg_pinvh.f90",
+    "scifort_linalg_polar": "src/linalg_polar.f90",
     "scifort_linalg_qr": "src/linalg_qr.f90",
     "scifort_linalg_qz": "src/linalg_qz.f90",
     "scifort_linalg_qz_lapack": "src/linalg_qz_lapack.f90",
@@ -6491,6 +6587,12 @@
     "src/c_api/generated/elementary_generated.f90": "cfbb6080992e9e7dc28400703cd8af7f5d7bfb80cb6d37aad931700f282338e1",
     "src/c_api/generated/ellipsoidal_values_generated.f90": "42c285dc0da2331e25a3ecae2817f6a2013f2a7e56a1a65b321aaf5d5d5ebb88",
     "src/c_api/generated/erlang_generated.f90": "8e586e96c1d836fe398e894d63bb1dd2dd5f7ac6677c993ee4a057aba8a22409",
+    "src/c_api/generated/expm_complex_batch_generated.f90": "534c61b0c2276e1b86e5a6b35bddc8b64239844bd8eff253286f231328548af7",
+    "src/c_api/generated/expm_complex_generated.f90": "78a30d080a5547ce9b5d043824bfec63471c995de5c84a1b29544ee558cc61b9",
+    "src/c_api/generated/expm_frechet_complex_generated.f90": "ceb3a2aa632727643327b9b18ab0555dad7cd541574a3b827eda0181bc6196d0",
+    "src/c_api/generated/expm_frechet_real_generated.f90": "f43565d7932028e6191e7fdf22b516288782bc890638237b5bc501040d58ee5e",
+    "src/c_api/generated/expm_real_batch_generated.f90": "1dc6e2218d452df72ec0a8a17c710b0e470c8fa5884e745ee5b5b9579885e00d",
+    "src/c_api/generated/expm_real_generated.f90": "38e82039339b7e8c012df06b74d9e15b04001879d24ac95cdd0f8854fa666389",
     "src/c_api/generated/exponential_generated.f90": "099dd394d78654ea1c8c062a3d045a545e91092a28dd7d7fd485220fb2b7763e",
     "src/c_api/generated/exponnorm_generated.f90": "926efd4d93ea123ecec4a8f8067366db146ae4979458115a36aa89e2a241b6f3",
     "src/c_api/generated/exponpow_generated.f90": "13c4bb1d049405f05aa76e9470af5fe75bb94fe3a760a3aaedf112dff2b00d93",
@@ -6530,6 +6632,8 @@
     "src/c_api/generated/hankel_values_generated.f90": "724bb22a14e865d3a3ef6a8e587fdeb253f300c16822b31542458d261e742d87",
     "src/c_api/generated/hermitian_complex_generated.f90": "0c2b349d851651eeb2fb162ec1b1f3cbf1f528b979947afd273942f966cf0978",
     "src/c_api/generated/hermitian_real_generated.f90": "a969d32e3d1891ecd49b9423a45dce9295916035cf6b64a2ce62392cb212ce0e",
+    "src/c_api/generated/hessenberg_complex_generated.f90": "c7b13fcb72fef1ada282e0860296528b1e2fbcb3908c38e57c04a8832a358339",
+    "src/c_api/generated/hessenberg_real_generated.f90": "3816ea549462a130e0495418f2789c8bea3a240c295fab1a3f64def640b7452d",
     "src/c_api/generated/hypergeom_generated.f90": "b78806d449d49b0a7ea186d21bcb84a9a3ecfdd287a10598ce3cf1aca065c2af",
     "src/c_api/generated/hypothesis_cdf_generated.f90": "9aba1dfadc20235e918ddb403c1595e93a9fa9e9718e75c78059aa6461493cda",
     "src/c_api/generated/hypothesis_edf_generated.f90": "23a28af46f448b3341061b9060741f6eb3ac6913bd84c73b81b67bb16b869c29",
@@ -6608,9 +6712,15 @@
     "src/c_api/generated/parabolic_cylinder_values_generated.f90": "0842a55570f140f1f850dec237cdd3deb1958d8335819c253a8ab7a1f7577d42",
     "src/c_api/generated/pareto_generated.f90": "779e3d7771c8bea236f1b9d4e33d14f40c7597deb96848385a71a4f6234177a9",
     "src/c_api/generated/pearson3_generated.f90": "25c273507c8f48de9f1bf82bd73b07ba2e4a689e8333811c6713aeae91741b63",
+    "src/c_api/generated/pinvh_complex_batch_generated.f90": "86531e57c4a1a432b2d7747fcb19d90dabc4e485d21e716035d1d26d71d53d5b",
+    "src/c_api/generated/pinvh_complex_generated.f90": "e818d71a4c50bae537a5b6c9b60a6a536c71a8dea5846145bf324a3fa32d3c5a",
+    "src/c_api/generated/pinvh_real_batch_generated.f90": "a1315d1aa7e336e4a877ee54fe34c51ea4ddd15051f2434ecad0a97827fc2987",
+    "src/c_api/generated/pinvh_real_generated.f90": "67e3aedc0a0bfbb382e0f0565c729e723dfe6cfa8fd1d387d8d909dcdf4babae",
     "src/c_api/generated/planck_generated.f90": "8c51202a4e78c5ac10b2e7c6b0685c189b2269b8afc1409e96ed886bef06330e",
     "src/c_api/generated/poisson_binom_generated.f90": "c1f17721ad3045772b05378009919e6212aeb9cabe373c4ec60584aca0b420e6",
     "src/c_api/generated/poisson_generated.f90": "997e2e6be992358955d6a2e1da30c254cdf5b4ca769dc0ed5b07a62579bc5e27",
+    "src/c_api/generated/polar_complex_generated.f90": "5367a0351e8ced11c5d95e019159f9d0dbd5104b07c4a18d8bd59f172aa66cd2",
+    "src/c_api/generated/polar_real_generated.f90": "cf3700fe6135380dea8de60f67bad4ee7e6ef4bb489747725636dc4b428ebac6",
     "src/c_api/generated/polynomial_coefficients_generated.f90": "6b7539a5048c0ff26149f816ebd13a6ced8cfc13bf62eec44c73aafc8caa2fc2",
     "src/c_api/generated/polynomial_quadrature_generated.f90": "3a25ed76cc745d592434b7da3c30e8e92ad669bd6835fd4cf1e33407f1c2eece",
     "src/c_api/generated/polynomial_values_generated.f90": "238d572113ed09ffcf7aff0476d14a411846b647a83a542186ca204b24db8218",
@@ -6912,11 +7022,15 @@
     "src/linalg_dense.f90": "942cb612142afe8fab4e7b813c783397314e134e0bcc6d5b45fa15e0ec8b3ef7",
     "src/linalg_dense_eigen.f90": "145af155ec12a205486a36335216817940381c1303177dae3084aece6b14d0ea",
     "src/linalg_det_inv.f90": "622cc4e5b0ea785135021dbdc482ea9da971529b4e253a0d6ecdb30bd69254b9",
+    "src/linalg_expm.f90": "05e847710eab2f207987b15ba3bbcb79dc13cebfcbf60d0fcac3dfaaf585c6ff",
+    "src/linalg_expm_frechet.f90": "65c12508b36d194a83406e703ddcc3d66df1c86962efd4394d0ce255ab62f705",
     "src/linalg_general_eigen.f90": "6305b2463886cbc40c1fc89ff17062bce8673c78a0c64524ea5e2b2e59d33282",
     "src/linalg_generalized_eigen.f90": "f7562265f587a84fe2138529c2c124df67125930de9484c5f69ddcb072c9c948",
-    "src/linalg_hessenberg.f90": "0b45615332cd59d19eb0b9586d1d5bb1af992f1c717e82d9e4c7b52cba151373",
+    "src/linalg_hessenberg.f90": "1fa8df45b2d34cb60a87d8871f63aa1b89abe8a34b7ca31313262d83032d47c2",
     "src/linalg_lu.f90": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6",
     "src/linalg_matrix_functions.f90": "1ce32711714227a592616e34173624f7d0383595cc274f141102a6ce3afd465b",
+    "src/linalg_pinvh.f90": "354b734c3d7558ba058bfaded4f5639f3f5179f260f39086159a7f0b2b294243",
+    "src/linalg_polar.f90": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c",
     "src/linalg_qr.f90": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6",
     "src/linalg_qz.f90": "4d5910524d69665e8218c18842296e1f830ddd6923dd4c94af8daa3c47481d05",
     "src/linalg_qz_lapack.f90": "2639088eb90059e442d2315eb02090b1f215cad7dfdee77d62c3c5a1d6dba2fd",
@@ -7810,6 +7924,14 @@
     "src/c_api/ellipsoidal_values_bridge.f90",
     "src/c_api/generated/ellipsoidal_values_generated.f90",
     "src/c_api/generated/erlang_generated.f90",
+    "src/linalg_expm.f90",
+    "src/c_api/generated/expm_complex_batch_generated.f90",
+    "src/c_api/generated/expm_complex_generated.f90",
+    "src/linalg_expm_frechet.f90",
+    "src/c_api/generated/expm_frechet_complex_generated.f90",
+    "src/c_api/generated/expm_frechet_real_generated.f90",
+    "src/c_api/generated/expm_real_batch_generated.f90",
+    "src/c_api/generated/expm_real_generated.f90",
     "src/c_api/generated/exponential_generated.f90",
     "src/c_api/generated/exponnorm_generated.f90",
     "src/c_api/generated/exponpow_generated.f90",
@@ -7862,6 +7984,8 @@
     "src/linalg_dense_eigen.f90",
     "src/c_api/generated/hermitian_complex_generated.f90",
     "src/c_api/generated/hermitian_real_generated.f90",
+    "src/c_api/generated/hessenberg_complex_generated.f90",
+    "src/c_api/generated/hessenberg_real_generated.f90",
     "src/c_api/generated/hypergeom_generated.f90",
     "src/goodness_of_fit.f90",
     "src/c_api/hypothesis_cdf_bridge.f90",
@@ -7991,9 +8115,17 @@
     "src/c_api/generated/parabolic_cylinder_values_generated.f90",
     "src/c_api/generated/pareto_generated.f90",
     "src/c_api/generated/pearson3_generated.f90",
+    "src/linalg_pinvh.f90",
+    "src/c_api/generated/pinvh_complex_batch_generated.f90",
+    "src/c_api/generated/pinvh_complex_generated.f90",
+    "src/c_api/generated/pinvh_real_batch_generated.f90",
+    "src/c_api/generated/pinvh_real_generated.f90",
     "src/c_api/generated/planck_generated.f90",
     "src/c_api/generated/poisson_binom_generated.f90",
     "src/c_api/generated/poisson_generated.f90",
+    "src/linalg_polar.f90",
+    "src/c_api/generated/polar_complex_generated.f90",
+    "src/c_api/generated/polar_real_generated.f90",
     "src/special/orthogonal_constructors.f90",
     "src/c_api/polynomial_coefficients_bridge.f90",
     "src/c_api/generated/polynomial_coefficients_generated.f90",

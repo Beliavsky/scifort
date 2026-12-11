@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4115 |
+| exports | 4123 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2805 |
+| array_adapters | 2810 |
 | elementwise | 1192 |
-| python | 4022 |
+| python | 4027 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2864,13 +2864,21 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_dense_eigen | eigvalsh |  |  | scifort_complex_eigvalsh_f64 |  | hermitian_complex.eigvalsh |
 | scifort_linalg_det_inv | det |  |  | scifort_complex_det_f64 |  | det_inv_complex.det |
 | scifort_linalg_det_inv | inv |  |  | scifort_complex_inv_f64 |  | det_inv_complex.inv |
+| scifort_linalg_expm | expm |  |  | scifort_expm_complex_batch_f64 |  | matrix_methods_complex_batch.expm |
+| scifort_linalg_expm_frechet | expm_frechet |  |  | scifort_expm_frechet_complex_f64 |  | matrix_methods_complex.expm_frechet |
+| scifort_linalg_expm_frechet | expm_frechet_max_order |  |  |  |  |  |
 | scifort_linalg_general_eigen | eig |  |  | scifort_complex_eig_f64 |  | eig_complex.eig |
 | scifort_linalg_general_eigen | eigvals |  |  | scifort_complex_eigvals_f64 |  | eig_complex.eigvals |
 | scifort_linalg_generalized_eigen | eig |  |  | scifort_generalized_eig_cc_f64 |  | generalized_eig_cc.eig |
 | scifort_linalg_generalized_eigen | eigvals |  |  | scifort_generalized_eigvals_cc_f64 |  | generalized_eig_cc.eigvals |
+| scifort_linalg_hessenberg | hessenberg |  |  | scifort_hessenberg_complex_f64 |  | matrix_methods_complex.hessenberg |
 | scifort_linalg_lu | lu |  |  | scifort_complex_lu_f64 |  | lu_complex.lu |
 | scifort_linalg_lu | lu_indices |  |  | scifort_complex_lu_indices_f64 |  | lu_complex.lu_indices |
 | scifort_linalg_lu | lu_permuted |  |  | scifort_complex_lu_permuted_f64 |  | lu_complex.lu_permuted |
+| scifort_linalg_pinvh | pinvh |  |  | scifort_pinvh_complex_batch_f64 |  | matrix_methods_complex_batch.pinvh |
+| scifort_linalg_polar | polar |  |  | scifort_polar_complex_f64 |  | matrix_methods_complex.polar |
+| scifort_linalg_polar | polar_max_max_dimension |  |  |  |  |  |
+| scifort_linalg_polar | polar_max_min_dimension |  |  |  |  |  |
 | scifort_linalg_qr | lstsq |  |  | scifort_complex_lstsq_matrix_f64 |  | qr_complex_matrix.lstsq |
 | scifort_linalg_qr | qr |  |  |  |  | qr_complex.qr |
 | scifort_linalg_qr | qr_factor |  |  |  |  | qr_complex.qr_factor |

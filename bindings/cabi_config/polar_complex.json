@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_polar.f90",
+  "module": "scifort_linalg_polar",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_polar_complex",
+  "header_guard": "SCIFORT_GENERATED_POLAR_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "polar_max_min_dimension": "Native public algorithm-limit constant; documented with the interface, not a procedure.",
+    "polar_max_max_dimension": "Native public algorithm-limit constant; documented with the interface, not a procedure."
+  },
+  "generic_specifics": {
+    "polar": "polar_complex"
+  },
+  "argument_docs": {
+    "m": "reviewed m extent",
+    "n": "reviewed n extent",
+    "k": "reviewed k extent",
+    "has_max_sweeps": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "polar": {
+      "symbol": "scifort_polar_complex_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "u": [
+          "m",
+          "n"
+        ],
+        "p": [
+          "k",
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a rectangular polar decomposition and native reconstruction diagnostics.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "input matrix or batch of matrices",
+        "u": "partial orthogonal/unitary polar factor",
+        "p": "symmetric/Hermitian positive-semidefinite polar factor",
+        "status": "linalg_status_* result",
+        "side": "'right' (default) or 'left'",
+        "residual": "relative reconstruction error",
+        "orthogonality": "partial-unitarity error",
+        "max_sweeps": "number of Jacobi sweeps, default 120"
+      },
+      "optional_scalars": {
+        "max_sweeps": "has_max_sweeps"
+      },
+      "required_optional_outputs": [
+        "residual",
+        "orthogonality"
+      ],
+      "character_inputs": {
+        "side": {
+          "right": 0,
+          "left": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/polar_complex_generated.f90",
+    "header": "include/scifort_generated_polar_complex.h",
+    "coverage": "bindings/cabi_config/polar_complex_coverage.json",
+    "shape_documentation": "docs/polar_complex_shapes.md"
+  }
+}

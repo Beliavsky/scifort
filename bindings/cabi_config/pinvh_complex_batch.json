@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_pinvh.f90",
+  "module": "scifort_linalg_pinvh",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_pinvh_complex_batch",
+  "header_guard": "SCIFORT_GENERATED_PINVH_COMPLEX_BATCH_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "pinvh": "pinvh_complex_batch"
+  },
+  "argument_docs": {
+    "b": "reviewed b extent",
+    "n": "reviewed n extent",
+    "has_atol": "0 absent; 1 present",
+    "has_rtol": "0 absent; 1 present",
+    "has_max_iterations": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "pinvh": {
+      "symbol": "scifort_pinvh_complex_batch_f64",
+      "dimensions": [
+        {
+          "name": "b",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "b",
+          "n",
+          "n"
+        ],
+        "inverse": [
+          "b",
+          "n",
+          "n"
+        ],
+        "rank": [
+          "b"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a symmetric/Hermitian pseudoinverse using absolute eigenvalue thresholds.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "input matrix or batch of matrices",
+        "inverse": "pseudoinverse; native failure clears the whole output",
+        "status": "shared status; first batch failure aborts entire call",
+        "rank": "effective numerical ranks; cleared together on native failure",
+        "atol": "shared absolute eigenvalue threshold",
+        "rtol": "shared relative eigenvalue threshold",
+        "lower": "use lower input triangle, default true",
+        "check_finite": "check all input entries, default true",
+        "max_iterations": "eigensolver iteration limit"
+      },
+      "optional_scalars": {
+        "atol": "has_atol",
+        "rtol": "has_rtol",
+        "max_iterations": "has_max_iterations"
+      },
+      "required_optional_outputs": [
+        "rank"
+      ],
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/pinvh_complex_batch_generated.f90",
+    "header": "include/scifort_generated_pinvh_complex_batch.h",
+    "coverage": "bindings/cabi_config/pinvh_complex_batch_coverage.json",
+    "shape_documentation": "docs/pinvh_complex_batch_shapes.md"
+  }
+}

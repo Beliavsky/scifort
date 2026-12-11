@@ -23309,6 +23309,92 @@
           "k": 0
         }
       }
+    },
+    "matrix_methods_real": {
+      "manifests": [
+        "bindings/cabi_config/hessenberg_real.json",
+        "bindings/cabi_config/polar_real.json",
+        "bindings/cabi_config/pinvh_real.json",
+        "bindings/cabi_config/expm_real.json",
+        "bindings/cabi_config/expm_frechet_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "hessenberg": {
+          "want_q": 1
+        },
+        "polar": {
+          "side": "right"
+        },
+        "pinvh": {
+          "lower": true,
+          "check_finite": true
+        },
+        "expm": {},
+        "expm_frechet": {}
+      },
+      "output_dimensions": {
+        "polar": {
+          "k": 0
+        }
+      }
+    },
+    "matrix_methods_complex": {
+      "manifests": [
+        "bindings/cabi_config/hessenberg_complex.json",
+        "bindings/cabi_config/polar_complex.json",
+        "bindings/cabi_config/pinvh_complex.json",
+        "bindings/cabi_config/expm_complex.json",
+        "bindings/cabi_config/expm_frechet_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "hessenberg": {
+          "want_q": 1
+        },
+        "polar": {
+          "side": "right"
+        },
+        "pinvh": {
+          "lower": true,
+          "check_finite": true
+        },
+        "expm": {},
+        "expm_frechet": {}
+      },
+      "output_dimensions": {
+        "polar": {
+          "k": 0
+        }
+      }
+    },
+    "matrix_methods_real_batch": {
+      "manifests": [
+        "bindings/cabi_config/pinvh_real_batch.json",
+        "bindings/cabi_config/expm_real_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "pinvh": {
+          "lower": true,
+          "check_finite": true
+        },
+        "expm": {}
+      }
+    },
+    "matrix_methods_complex_batch": {
+      "manifests": [
+        "bindings/cabi_config/pinvh_complex_batch.json",
+        "bindings/cabi_config/expm_complex_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "pinvh": {
+          "lower": true,
+          "check_finite": true
+        },
+        "expm": {}
+      }
     }
   },
   "reduction_facades": {

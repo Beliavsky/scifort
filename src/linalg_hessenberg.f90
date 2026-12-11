@@ -21,10 +21,14 @@ module scifort_linalg_hessenberg
 contains
 
     subroutine hessenberg_real(a, h, status, q)
-        real(dp), intent(in) :: a(:, :) !! finite square input matrix (n,n), including n=0
-        real(dp), intent(out) :: h(:, :) !! upper Hessenberg matrix (n,n), A = Q H Q^T
+        !! Reduce a square matrix to upper Hessenberg form by Householder similarities.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); input matrix or batch of matrices
+        real(dp), intent(out) :: h(:, :) !! shape (n,n); upper Hessenberg matrix
         integer, intent(out) :: status !! success, invalid shape, or numerical failure
-        real(dp), intent(out), optional :: q(:, :) !! optional orthogonal similarity matrix (n,n)
+        real(dp), intent(out), optional :: q(:, :) !! shape (n,n); orthogonal/unitary similarity matrix; A=Q*H*Q^H
 
         integer :: i, j, k, n, m
         real(dp) :: amax, norm_x, norm_v, phase, xscale, projection
@@ -96,10 +100,14 @@ contains
     end subroutine hessenberg_real
 
     subroutine hessenberg_complex(a, h, status, q)
-        complex(dp), intent(in) :: a(:, :) !! finite square input matrix (n,n), including n=0
-        complex(dp), intent(out) :: h(:, :) !! upper Hessenberg matrix (n,n), A = Q H Q^H
+        !! Reduce a square matrix to upper Hessenberg form by Householder similarities.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each coefficient and result matrix is square with matching order.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); input matrix or batch of matrices
+        complex(dp), intent(out) :: h(:, :) !! shape (n,n); upper Hessenberg matrix
         integer, intent(out) :: status !! success, invalid shape, or numerical failure
-        complex(dp), intent(out), optional :: q(:, :) !! optional unitary similarity matrix (n,n)
+        complex(dp), intent(out), optional :: q(:, :) !! shape (n,n); orthogonal/unitary similarity matrix; A=Q*H*Q^H
 
         integer :: i, j, k, n, m
         real(dp) :: amax, norm_x, norm_v, xscale

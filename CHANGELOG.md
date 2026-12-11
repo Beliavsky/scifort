@@ -1,3 +1,14 @@
+## 2026-12-11 - Matrix decomposition and exponential interfaces
+
+- Generate fourteen real/complex Hessenberg, polar, Hermitian pseudoinverse,
+  exponential and Frechet derivative overloads, including native batches.
+- Expose native diagnostics, shared batch errors, triangle/cutoff controls and
+  explicit limits through Python without implementing numerical algorithms there.
+- Document constrained public/private arrays and procedure purposes while
+  preserving native executable statements, imports and signatures.
+- Verify both profiles with native/C exact checks, strict C/C++ clients,
+  reference values, invariants, failure buffers and original/dependent tests.
+
 ## 2026-12-11 - Toeplitz and structured spectrum interfaces
 
 - Generate all ten Toeplitz and six tridiagonal/banded eigenvalue overloads,

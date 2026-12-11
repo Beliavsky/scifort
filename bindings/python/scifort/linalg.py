@@ -31,6 +31,28 @@ class ToeplitzSolveResult(NamedTuple):
     used_dense: bool
 
 
+class PolarResult(NamedTuple):
+    """SciFort extension: polar factors and the native reconstruction diagnostics."""
+    u: np.ndarray
+    p: np.ndarray
+    residual: float
+    orthogonality: float
+
+
+class ExpmResult(NamedTuple):
+    """SciFort extension: exponential and native scaling count (None for a batch)."""
+    x: np.ndarray
+    scalings: object
+
+
+class FrechetResult(NamedTuple):
+    """SciFort extension: derivative diagnostics; expm is None when not requested."""
+    expm: object
+    frechet: np.ndarray
+    terms: int
+    scalings: int
+
+
 def _numeric(value,name,rank):
     array=np.asarray(value)
     if array.dtype.kind not in 'biufc':raise TypeError(f'{name} must contain numeric values')
@@ -494,3 +516,53 @@ class LinearAlgebra:
                        max_iterations=None,tol=None,method='auto'):
         """Return full/selected packed-band eigenvalues, including native Sturm/bulge methods."""
         return self._banded_spectrum(a_band,lower,True,select,select_range,max_iterations,tol,method,True)
+
+    def _matrix_method_group(self,a):
+        name='matrix_methods_complex' if np.iscomplexobj(a) else 'matrix_methods_real'
+        if a.ndim==3:name+='_batch'
+        return self._decompositions[name]
+
+    @staticmethod
+    def _matrix_or_batch(a):
+        a=np.asarray(a)
+        if a.ndim not in (2,3):raise ValueError('a must be a matrix or a batch with shape (batch,n,n)')
+        return _numeric(a,'a',a.ndim)
+
+    def hessenberg(self,a,calc_q=False):
+        """Return native upper Hessenberg form and optionally its similarity matrix."""
+        a=_numeric(a,'a',2)
+        out=self._checked(self._matrix_method_group(a).hessenberg(a,want_q=int(bool(calc_q))))
+        return (out['h'],out['q']) if calc_q else out['h']
+
+    def polar(self,a,side='right',*,max_sweeps=None,return_info=False):
+        """Return rectangular polar factors; native size limits and diagnostics are retained."""
+        a=_numeric(a,'a',2)
+        if side not in ('right','left'):raise ValueError('side must be right or left')
+        order=a.shape[1] if side=='right' else a.shape[0]
+        out=self._checked(self._matrix_method_group(a).polar(a,side=side,k=order,max_sweeps=max_sweeps))
+        if return_info:return PolarResult(out['u'],out['p'],out['residual'],out['orthogonality'])
+        return out['u'],out['p']
+
+    def pinvh(self,a,atol=None,rtol=None,lower=True,return_rank=False,check_finite=True,*,max_iterations=None):
+        """Return a native Hermitian pseudoinverse; batches have shape (batch,n,n)."""
+        a=self._matrix_or_batch(a)
+        out=self._checked(self._matrix_method_group(a).pinvh(a,atol=atol,rtol=rtol,lower=lower,
+                          check_finite=check_finite,max_iterations=max_iterations))
+        return (out['inverse'],out['rank']) if return_rank else out['inverse']
+
+    def expm(self,a,*,return_info=False):
+        """Return native matrix exponentials, including batch-first rank-three input."""
+        a=self._matrix_or_batch(a)
+        out=self._checked(self._matrix_method_group(a).expm(a))
+        return ExpmResult(out['x'],out.get('scalings')) if return_info else out['x']
+
+    def expm_frechet(self,a,e,compute_expm=True,*,tol=None,max_terms=None,return_info=False):
+        """Return the native exponential Frechet derivative, with optional exponential/diagnostics."""
+        a=_numeric(a,'a',2);e=_numeric(e,'e',2)
+        if np.shares_memory(a,e):e=e.copy()
+        group=self._decompositions['matrix_methods_complex' if np.iscomplexobj(a) or np.iscomplexobj(e)
+                                   else 'matrix_methods_real']
+        out=self._checked(group.expm_frechet(a,e,tol=tol,max_terms=max_terms))
+        if return_info:
+            return FrechetResult(out['exp_a'] if compute_expm else None,out['frechet'],out['terms'],out['scalings'])
+        return (out['exp_a'],out['frechet']) if compute_expm else out['frechet']

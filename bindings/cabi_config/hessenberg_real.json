@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_hessenberg.f90",
+  "module": "scifort_linalg_hessenberg",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_hessenberg_real",
+  "header_guard": "SCIFORT_GENERATED_HESSENBERG_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "hessenberg": "hessenberg_real"
+  },
+  "argument_docs": {
+    "n": "reviewed n extent",
+    "want_q": "0 absent; 1 present"
+  },
+  "subroutines": {
+    "hessenberg": {
+      "symbol": "scifort_hessenberg_real_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "h": [
+          "n",
+          "n"
+        ],
+        "q": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Reduce a square matrix to upper Hessenberg form by Householder similarities.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "input matrix or batch of matrices",
+        "h": "upper Hessenberg matrix",
+        "status": "success, invalid shape, or numerical failure",
+        "q": "orthogonal/unitary similarity matrix; A=Q*H*Q^H"
+      },
+      "optional_outputs": {
+        "q": "want_q"
+      },
+      "output_error_status": 6
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/hessenberg_real_generated.f90",
+    "header": "include/scifort_generated_hessenberg_real.h",
+    "coverage": "bindings/cabi_config/hessenberg_real_coverage.json",
+    "shape_documentation": "docs/hessenberg_real_shapes.md"
+  }
+}
