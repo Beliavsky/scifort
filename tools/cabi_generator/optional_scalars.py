@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Preserve PRESENT semantics for real/integer scalar input defaults."""
+import complex_scalars
 
 
 def prepare(policy,native_args,identifier):
@@ -20,8 +21,8 @@ def validate(mapping,metadata):
     for arg in mapping:
         info=metadata.get(arg,{})
         if (info.get('intent')!='in' or info.get('rank')!=0 or not info.get('optional')
-                or info.get('category') not in ('real','integer')):
-            raise ValueError('optional scalars require native optional real/integer intent(in)')
+                or info.get('category') not in ('real','integer','complex')):
+            raise ValueError('optional scalars require native optional numeric intent(in)')
 
 
 def local(entry,arg):return 'cg_optional_scalar_'+str(list(entry['optional_scalars']).index(arg))
@@ -31,7 +32,8 @@ def declarations(entry):
     lines=[]
     for arg in entry.get('optional_scalars',{}):
         info=entry['metadata'][arg];bits=info.get('integer_bits')
-        dtype=('real(cg_kind)' if info['category']=='real' else f'integer(c_int{bits}_t)' if bits else 'integer')
+        dtype=(f"{info['category']}(cg_kind)" if info['category']!='integer' else
+               f'integer(c_int{bits}_t)' if bits else 'integer')
         lines += [f'        {dtype}, allocatable :: {local(entry,arg)}']
     return lines
 
@@ -39,7 +41,8 @@ def declarations(entry):
 def allocate(entry):
     lines=[]
     for arg,flag in entry.get('optional_scalars',{}).items():
+        source=complex_scalars.local(entry,arg) if entry['metadata'][arg]['category']=='complex' else arg
         lines += [f'        if ({flag} == 1_c_int) then',
                   f'            allocate({local(entry,arg)},source= &',
-                  f'                {arg})','        end if']
+                  f'                {source})','        end if']
     return lines

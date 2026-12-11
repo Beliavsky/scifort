@@ -30,8 +30,7 @@ def validate(mapping,metadata):
         info=metadata.get(arg,{})
         if (info.get('intent')!='out' or not info.get('optional')
                 or info.get('category') not in ('real','integer','complex')
-                or not 0<=info.get('rank',-1)<=15
-                or info.get('category')=='complex' and not info.get('rank')):
+                or not 0<=info.get('rank',-1)<=15):
             raise ValueError('optional outputs require numeric optional intent(out) scalars/arrays')
 
 
@@ -66,7 +65,10 @@ def publish(entry):
         variable=local(entry,arg)
         lines += [f'        if ({status} == 0_c_int .and. {flag} == 1_c_int) then']
         if info['category']=='complex':
-            if info['rank']==15:
+            if not info['rank']:
+                lines += [f'            {arg}(1)=real({variable},c_double)',
+                          f'            {arg}(2)=aimag({variable})']
+            elif info['rank']==15:
                 length=count(entry,arg)
                 lines += [f'            {arg}(1:2*{length}:2)= &',
                           f'                reshape(real({variable},c_double),[{length}])',

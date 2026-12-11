@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Reviewed integer enums selecting native scalar character inputs."""
+import re
 
 
 def local(entry,arg):
@@ -25,6 +26,16 @@ def prepare(policy,native_args,identifier):
                 'callbacks','state_codecs','opaque_handles','integer_kinds','allocatable_outputs','optional_scalars')):
             raise ValueError('character inputs cannot have conflicting argument policies')
     return mappings
+
+
+def validate_native(dtype,intent,entity,choices):
+    text=str(dtype).lower().replace(' ','')
+    fixed=re.fullmatch(r'character\((?:len=)?([0-9]+)\)',text)
+    if (intent!='in' or any(entity.items[1:])
+            or text not in ('character(*)','character(len=*)') and fixed is None):
+        raise ValueError('character enum inputs require scalar default-kind character intent(in)')
+    if fixed and any(len(choice)!=int(fixed[1]) for choice in choices):
+        raise ValueError('character enum choices must match the exact fixed native length')
 
 
 def declarations(entry):

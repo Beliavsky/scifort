@@ -146,9 +146,9 @@ def markdown(config, entries):
         lines.append('')
         for arg, info in entry['metadata'].items():
             if info.get('category') == 'complex':
-                extents = ','.join(entry['policy']['shapes'][arg])
+                extents = ','.join(entry['policy']['shapes'][arg]) if info['rank'] else ''
                 lines += [f'`{arg}` is native complex; C uses double pairs (real, imaginary),',
-                          f'with physical Fortran shape `(2,{extents})`.']
+                          f"with physical Fortran shape `({'2,'+extents if info['rank'] else '2'})`."]
                 if info['intent'] == 'out':
                     lines += ['The adapter publishes this buffer only on status 0; errors preserve it.']
                 lines.append('')
@@ -197,7 +197,9 @@ def markdown(config, entries):
             lines += ['', 'Unknown enums fail before native execution; no C character storage is exposed.', '']
         for arg,flag in entry.get('optional_scalars',{}).items():
             lines += [f'`{arg}` is an optional native scalar: C flag `{flag}` is 0 absent or 1 present.',
-                      'The by-value C input is ignored when absent. Python None preserves native defaults.', '']
+                      ('The C double-pair buffer is ignored when absent. Python None preserves native defaults.'
+                       if entry['metadata'][arg]['category']=='complex' else
+                       'The by-value C input is ignored when absent. Python None preserves native defaults.'), '']
         if entry.get('result_extents'):
             lines += [f"`{entry['result_argument']}` is the adapter output for the native array-valued result.", '']
         for dim, rule in contract.get('length_choices', {}).items():

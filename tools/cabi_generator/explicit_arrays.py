@@ -11,6 +11,7 @@ import character_inputs as character_input_support
 import optional_scalars as optional_scalar_support
 import explicit_input_shapes
 import input_presence
+import complex_scalars
 
 from fparser.two import Fortran2003 as F
 
@@ -224,17 +225,24 @@ def prepare(config, api, identifier, source_lines):
         if is_function:
             kind = config['kind_name']
             if native_result not in declared:
-                raise ValueError(f'{name}: result needs an explicit declaration')
+                prefix=node.content[0].items[0]
+                types=[t for t in prefix.items if isinstance(t,F.Intrinsic_Type_Spec)] if prefix else []
+                if len(types)!=1:
+                    raise ValueError(f'{name}: result needs an explicit declaration or intrinsic prefix type')
+                declared[native_result]=(types[0],set(),F.Entity_Decl(native_result))
             dtype, attrs, entity = declared[native_result]
             result_shape = entity.items[1]
-            if (str(dtype).lower().replace(' ', '') not in (f'real({kind})', f'real(kind={kind})')
+            result_type=str(dtype).lower().replace(' ','')
+            if (result_type not in (f'real({kind})', f'real(kind={kind})',
+                                    f'complex({kind})',f'complex(kind={kind})')
                     or attrs or any(entity.items[2:])
                     or (result_shape and (not isinstance(result_shape, F.Explicit_Shape_Spec_List)
                                           or len(result_shape.items) > 2))):
-                raise ValueError(f'{name}: only scalar or explicit rank-one/two real results are supported')
+                raise ValueError(f'{name}: only scalar or explicit rank-one/two real/complex results are supported')
             metadata[result] = dict(intent='out', rank=len(result_shape.items) if result_shape else 0,
-                                    category='real')
-            declarations[result] = declarations[native_result]
+                                    category='complex' if result_type.startswith('complex') else 'real')
+            if native_result in declarations:
+                declarations[result] = declarations[native_result]
         for arg in args:
             if arg in flags or arg in callbacks or arg in contexts:
                 continue
@@ -284,9 +292,7 @@ def prepare(config, api, identifier, source_lines):
             if is_function and intent != 'in':
                 raise ValueError(f'{name}: array functions require intent(in) inputs')
             if arg in character_inputs:
-                if (str(dtype).lower().replace(' ','') not in ('character(*)','character(len=*)')
-                        or intent!='in' or any(entity.items[1:])):
-                    raise ValueError('character enum inputs require scalar character(*) intent(in)')
+                character_input_support.validate_native(dtype,intent,entity,character_inputs[arg])
                 metadata[arg]=dict(intent='in',rank=0,category='integer',optional='optional' in attrs)
                 continue
             if str(dtype).lower() == "logical":
@@ -319,8 +325,8 @@ def prepare(config, api, identifier, source_lines):
             if rank > 2 and not (3 <= rank <= 15 and category in ('real', 'integer', 'complex')
                                  and intent in ('in', 'out')):
                 raise ValueError(f"{name}: ranks three through fifteen require numeric intent(in/out); higher ranks are unsupported")
-            if category == 'complex' and (not rank or intent == 'inout'):
-                raise ValueError(f'{name}: complex arrays require intent(in/out); scalars are unsupported')
+            if category == 'complex' and intent == 'inout':
+                raise ValueError(f'{name}: complex arguments require intent(in/out)')
             if arg in allocated_outputs and (intent != 'out' or not 1 <= rank <= 15
                                              or 'optional' in attrs):
                 raise ValueError(f'{name}: allocatable outputs require nonoptional rank-one through rank-fifteen intent(out)')
@@ -368,9 +374,9 @@ def prepare(config, api, identifier, source_lines):
             raise ValueError(f'{name}: integer_kinds must name configured numeric integer arguments')
         for arg in promoted:
             info = metadata.get(arg, {})
-            if (info.get('category') not in ('real', 'integer') or info.get('rank') != 0
+            if (info.get('category') not in ('real', 'integer','complex') or info.get('rank') != 0
                     or info.get('intent') != 'in' or not info.get('optional')):
-                raise ValueError(f'{name}: promoted optional inputs must be real/integer scalars')
+                raise ValueError(f'{name}: promoted optional inputs must be numeric scalars')
         for arg in optional_arrays:
             info = metadata.get(arg, {})
             if (info.get('category') not in ('real','integer','complex') or not info.get('rank')
@@ -595,7 +601,7 @@ def emit(entry, index, config):
             info = metadata[arg]
             # Preserve output on adapter validation errors; native calls retain native intent.
             intent = "in" if info["intent"] == "in" else "inout"
-            value = ", value" if info["rank"] == 0 and intent == "in" else ""
+            value = ", value" if info["rank"] == 0 and intent == "in" and info['category']!='complex' else ""
             if info['category'] == 'callback':
                 declaration = 'type(c_funptr), value, intent(in)'
                 return_type = 'int' if callback_support.fill_callbacks.is_fill(entry['callbacks'][arg]) else 'double'
@@ -626,7 +632,7 @@ def emit(entry, index, config):
                 cargs.append(f"{ctype} arg_{arg}")
         shape = "(" + ",".join(shapes[arg]) + ")" if arg in shapes else ""
         if metadata.get(arg, {}).get('category') == 'complex':
-            shape = ('(*)' if metadata[arg]['rank'] == 15 else
+            shape = ('(2)' if not metadata[arg]['rank'] else '(*)' if metadata[arg]['rank'] == 15 else
                      '(2,' + ','.join(shapes[arg]) + ')')
         if arg in entry.get('state_codecs', {}):
             shape = f"({entry['state_codecs'][arg]['length']})"
@@ -669,7 +675,8 @@ def emit(entry, index, config):
             declaration = f"{info['category']}(cg_kind)"
         shape = ','.join([':']*info['rank'])
         lines.append(f'        {declaration}, allocatable :: cg_allocated_{arg}({shape})')
-    complex_args = [a for a in args if metadata.get(a, {}).get('category') == 'complex']
+    complex_args = [a for a in args if metadata.get(a, {}).get('category') == 'complex'
+                    and metadata[a]['rank']]
     counts={arg:optional_output_support.count(entry,arg) for arg in complex_args}
     for arg in complex_args:
         if metadata[arg]['rank'] == 15:
@@ -688,6 +695,7 @@ def emit(entry, index, config):
     lines += optional_output_support.declarations(entry)
     lines += character_input_support.declarations(entry)
     lines += optional_scalar_support.declarations(entry)
+    lines += complex_scalars.declarations(entry)
     lines += ["        ! Direct array association requires matching native and C kinds.",
               "        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)",
               "        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)", "",
@@ -754,6 +762,7 @@ def emit(entry, index, config):
         lines += [
                   f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
     lines += character_input_support.decode(entry)
+    lines += complex_scalars.decode(entry)
     for arg, codec in entry.get('state_codecs', {}).items():
         lines += [f"        call {state_aliases[arg]['load']}({arg},cg_state_{arg},cg_state_status)",
                   '        if (cg_state_status /= 0) then',
@@ -797,7 +806,11 @@ def emit(entry, index, config):
     for arg in staged_outputs:
         if metadata[arg]['rank']:
             lines.append(f"        allocate(cg_staged_{arg}({','.join(shapes[arg])}))")
-    call = (f"{entry['result_argument']}=cg_native_{index}" if 'result_argument' in entry
+    result_name=entry.get('result_argument')
+    if result_name and metadata[result_name]['category']=='complex':
+        result_name=(f'cg_complex_{result_name}' if metadata[result_name]['rank'] else
+                     complex_scalars.local(entry,result_name))
+    call = (f"{result_name}=cg_native_{index}" if 'result_argument' in entry
             else f'call cg_native_{index}')
     lines += [("        ! Call the native procedure through its module interface."
                if policy.get('scalar_only') else
@@ -809,6 +822,8 @@ def emit(entry, index, config):
             actual = f'cg_state_{arg}'
         if arg in complex_args:
             actual = f'cg_complex_{arg}'
+        if arg in complex_scalars.arguments(entry):
+            actual=complex_scalars.local(entry,arg)
         if arg in entry.get('optional_arrays', {}):
             actual=input_presence.local(entry,arg)
         if arg in allocated_outputs:
@@ -877,6 +892,7 @@ def emit(entry, index, config):
                           f'            {arg}(2,{section})=aimag(cg_complex_{arg})']
         lines.append('        end if')
     lines += optional_output_support.publish(entry)
+    lines += complex_scalars.publish(entry)
     lines += callback_support.adapters(entry.get('callbacks', {}), entry)
     lines += [f"    end subroutine {symbol}", ""]
     header = [f"/* {policy['description']}",
@@ -886,6 +902,9 @@ def emit(entry, index, config):
               f" * Invalid extents return status {policy['invalid_status']} without changing output.",
               " * Other status/output behavior is inherited from the native procedure. */",
               f"void {symbol}(" + ", ".join(cargs) + ");", ""]
+    if complex_scalars.arguments(entry):
+        header[-3:-3]=[' * Complex scalar buffers contain real then imaginary doubles; pointers must be valid/non-NULL.',
+                        ' * Complex scalar outputs publish only on status 0; failure preserves caller buffers.']
     if allocated_outputs:
         header[-3:-3] = [' * Native allocations remain inside Fortran; caller buffers are copied only after success.',
                         f" * Missing/wrong-size native results return status {policy['output_error_status']} and preserve allocated-result buffers."]
@@ -1016,8 +1035,13 @@ def emit(entry, index, config):
                         ' * Unknown enum values return invalid status without native execution or output writes.']
     if entry.get('optional_scalars'):
         record['optional_scalars']=entry['optional_scalars']
+        scalar_transport=(' * Complex scalar placeholders use double-pair buffers; other scalars are passed by value.'
+                          if any(metadata[a]['category']=='complex' for a in entry['optional_scalars']) else
+                          ' * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.')
         header[-3:-3] = [' * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.',
-                        ' * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.']
+                        scalar_transport]
+    if complex_scalars.arguments(entry):
+        record['complex_scalars']={a:'interleaved_f64' for a in complex_scalars.arguments(entry)}
     if entry.get('state_codecs'):
         record['state_codecs'] = entry['state_codecs']
         for arg, codec in entry['state_codecs'].items():

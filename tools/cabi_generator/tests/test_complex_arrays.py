@@ -71,7 +71,7 @@ class ComplexArrayTests(fixtures.OptionalArrayTests):
         self.assertEqual(report['complex_arrays'], dict(x='interleaved_f64', cube='interleaved_f64'))
         self.assertIn("'category': 'complex'", self.python_outputs()[self.root/'python/example/_generated.py'])
 
-    def test_rejects_complex_scalars_inout_and_unsupported_ranks(self):
+    def test_rejects_shape_mismatches_inout_and_unsupported_kinds(self):
         for source in (SOURCE.replace('x(:,:)', 'x'),
                        SOURCE.replace('intent(out) :: cube', 'intent(inout) :: cube'),
                        SOURCE.replace('x(:,:)', 'x(:,:,:)'),

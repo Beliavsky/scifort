@@ -1,5 +1,44 @@
 # C ABI generator prototype
 
+## Complex scalar values and fixed character inputs
+
+Complex scalar INTENT(IN/OUT) arguments use caller-owned buffers containing
+real and imaginary doubles, in that order. No native complex representation
+crosses C. Buffers must be valid, nonnull and nonoverlapping. Scalar inputs are
+decoded into ordinally named local complex values; scalar outputs publish only
+on status zero, preserving caller buffers on failure. Optional complex scalar
+inputs use `optional_scalars` presence flags and preserve native defaults when
+absent. Optional complex scalar outputs use the existing `optional_outputs`
+selection and success-only publication rules. Complex INTENT(INOUT) remains
+unsupported.
+
+Python accepts numeric scalars and returns Python `complex` results. A supplied
+scalar output buffer must be a writable, aligned, native-endian zero-dimensional
+`complex128` array. Subroutines accept it in the `out` mapping; a complex scalar
+function accepts it directly as `out=array`. The returned result remains a
+Python complex value. Output staging also protects these buffers when a Python
+callback raises. Present zero and absent optional inputs are distinct.
+
+The `array_functions` schema also supports scalar and explicit rank-one/two
+complex results. Existing size-from-input result-extent rules remain in force.
+Scalar functions can declare their intrinsic return type in the procedure
+prefix or in a result declaration. Configured real/complex kind restrictions
+still apply. Existing real scalar function signatures are unchanged.
+
+`character_inputs` accepts scalar default-kind `character(*)` and literal
+`character(n)`/`character(len=n)` inputs. For a literal fixed length, every
+reviewed enum choice must have exactly that length. No truncation or padding
+policy is inferred. Symbolic lengths and nondefault character kinds remain
+unsupported; the existing printable-ASCII and enum validation rules still apply.
+Only C integer enums cross the ABI, including for native length-one options.
+
+The independent `test_complex_scalars.py` and `test_fixed_character_inputs.py`
+fixtures compile checked and optimized Fortran with strict C11/C++11 clients.
+They exercise exact fixed lengths, a maximum-length native scalar argument name,
+optional presence, failure canaries, zero-dimensional output buffers, scalar and
+array function results, signed zero/NaN/infinity components, endian conversion,
+alias rejection, nested callbacks, original exception identity and concurrency.
+
 ## Fixed input buffers and optional numeric arrays
 
 `optional_arrays` accepts reviewed native OPTIONAL INTENT(IN) real, integer or

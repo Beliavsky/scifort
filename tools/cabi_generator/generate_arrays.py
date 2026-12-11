@@ -244,16 +244,18 @@ def prepare(policy, root, py_name):
                                      *(f'{d!r}: {d}' for d in output_sizes)])
                 function_result = 'result_argument' in entry
                 scalar_result = function_result and not metadata[entry['result_argument']]['rank']
+                complex_scalar_result=scalar_result and metadata[entry['result_argument']]['category']=='complex'
                 keywords = [f'{d}={v}' for d, v in output_sizes.items()]
-                if not scalar_result:
+                if not scalar_result or complex_scalar_result:
                     keywords.append('out=None')
                 signature = ', '.join(['self', *parameters] + (['*', *keywords] if keywords else []))
-                doc = ('Return the native scalar value.' if scalar_result else
+                doc = ('Return the native complex scalar; optionally use a zero-dimensional out buffer.' if complex_scalar_result else
+                       'Return the native scalar value.' if scalar_result else
                        'Return the native array result; optionally use caller-owned out.' if function_result else
                        'Return ArrayResult; allocated-result buffers are preserved on failure.' if entry.get('allocatable_outputs') else
                        'Return ArrayResult(call status, outputs); native NaN/infinity is retained.' if entry.get('synthetic_status') else
                        'Return ArrayResult(status, outputs); retain native failure outputs.')
-                output = 'None' if scalar_result else 'out'
+                output = 'None' if scalar_result and not complex_scalar_result else 'out'
                 methods += [f'    def {name}({signature}):',
                             f'        """{doc}"""',
                             f'        return self._invoke({name!r}, {{{actuals}}}, {output})', '']
