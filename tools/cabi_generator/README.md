@@ -1,5 +1,39 @@
 # C ABI generator prototype
 
+## Public scalar constants
+
+The optional `constants` object selects public, locally declared scalar
+`PARAMETER` entities. Each entry supplies `symbol` and a printable ASCII
+`description`. Default integer, configured real/complex kind, and default logical
+parameters are supported. Logical entries additionally require distinct C-int
+`logical_values`, for example `{"false": 0, "true": 1}`. Arrays, characters,
+explicit integer kinds, mutable variables, imported reexports and standalone
+PARAMETER statements are not supported by this initial policy.
+
+```json
+"constants": {
+  "maximum_order": {"symbol": "example_maximum_order", "description": "Read the native order limit."}
+}
+```
+
+The generated C subroutine writes `value` and status 0 through valid nonnull,
+nonoverlapping output pointers. Integers/logicals use C int; real values use
+double; complex values use a real/imaginary double pair. Pure recursive getters
+read the compiled native parameter directly. The generator never evaluates its
+initializer or copies a literal value into Python. Recompiling the native module
+therefore changes the returned value without regenerating the Python layer.
+Python array groups may include constant-only manifests; getters take no inputs
+and return int, float, complex or bool. Complex getters accept a zero-dimensional
+`complex128` output buffer under the existing scalar-result rules.
+
+Constant exports participate in symbol collisions, public coverage, dependency
+planning, freshness checking and generated contract documentation. Generated
+exports remain covered when another consuming manifest excludes them: exclusions
+describe that manifest, and cannot erase an interface supplied elsewhere.
+Independent checked/optimized C11/C++11/Python fixtures cover computed parameters,
+type rejection, mixed procedure/constant manifests, recompiled values, signed zero,
+logical mappings and concurrent reads.
+
 ## Scalar logical outputs
 
 `logical_outputs` maps reviewed default-kind native scalar `logical, intent(out)`

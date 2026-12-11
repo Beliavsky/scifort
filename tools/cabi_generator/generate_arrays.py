@@ -50,6 +50,7 @@ def prepare(policy, root, py_name):
             api = generate.public_api(source, config['module'], specifics=config.get('generic_specifics'))
             entries = generate.explicit_arrays.prepare(config, api, generate.identifier,
                                                        source.read_text(encoding='utf-8').splitlines())
+            entries += generate.constant_exports.prepare(config,api,generate.identifier,source)
             if not entries:
                 raise ValueError('array manifests need selected subroutines')
             for entry in entries:

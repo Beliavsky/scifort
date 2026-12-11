@@ -17,6 +17,7 @@ from fparser.two.utils import FortranSyntaxError, walk
 
 import explicit_arrays
 import generation_cache
+import constant_exports
 
 VERSION = "0.3.0"
 
@@ -142,7 +143,7 @@ def _generate(config, root):
     required = {"schema_version", "source", "module", "kind_module", "kind_name",
                 "wrapper_module", "header_guard", "functions", "excluded", "outputs",
                 "argument_docs"}
-    if (not isinstance(config, dict) or set(config) - {"subroutines", "array_functions", "generic_specifics"} != required
+    if (not isinstance(config, dict) or set(config) - {"subroutines", "array_functions", "generic_specifics", "constants"} != required
             or type(config["schema_version"]) is not int or config["schema_version"] not in (1, 2)):
         raise ValueError(f"schema versions 1/2 require these fields (plus optional subroutines): {sorted(required)}")
     default_array_style = "pointer" if config["schema_version"] == 1 else "explicit"
@@ -167,7 +168,7 @@ def _generate(config, root):
         raise ValueError('shape_documentation must name a Markdown (.md) output')
     if len(set(outputs.values())) != len(outputs) or source in outputs.values():
         raise ValueError("output paths must be distinct and must not overwrite the source")
-    for key in ('subroutines', 'array_functions'):
+    for key in ('subroutines', 'array_functions','constants'):
         if not isinstance(config.get(key, {}), dict):
             raise ValueError(f'{key} must be an object')
     if not isinstance(config.get("generic_specifics", {}), dict):
@@ -180,6 +181,9 @@ def _generate(config, root):
             or set(subroutines) & set(array_functions)):
         raise ValueError("a procedure cannot be both a function and subroutine policy")
     covered = set(selected) | set(subroutines) | set(array_functions)
+    if covered & set(config.get('constants',{})):
+        raise ValueError('an export cannot be both a procedure and constant policy')
+    covered |= set(config.get('constants',{}))
     if set(config.get("generic_specifics", {})) - covered:
         raise ValueError("generic selections must name generated procedures")
     if covered & set(excluded):
@@ -233,6 +237,7 @@ def _generate(config, root):
                 symbols.add(symbol)
         entries.append((name, args, optional, policy))
     array_entries = explicit_arrays.prepare(config, api, identifier, source.read_text(encoding="utf-8").splitlines())
+    array_entries += constant_exports.prepare(config,api,identifier,source)
     for entry in array_entries:
         symbol = entry["policy"]["symbol"]
         if symbol in symbols:
@@ -393,7 +398,8 @@ def _generate(config, root):
         if policy.get("existing_scalar_symbol"):
             coverage[-1]["existing_scalar_symbol"] = policy["existing_scalar_symbol"]
     for index, entry in enumerate(array_entries, start=len(entries)):
-        body, prototypes, record = explicit_arrays.emit(entry, index, config)
+        body, prototypes, record = (constant_exports.emit(entry,index,config) if entry.get('native_constant')
+                                    else explicit_arrays.emit(entry, index, config))
         lines += body
         header += prototypes
         coverage.append(record)

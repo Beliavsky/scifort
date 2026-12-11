@@ -1,3 +1,12 @@
+## 2026-12-11 - Generated scalar parameter accessors
+
+- Generate public scalar PARAMETER accessors from reviewed native declarations,
+  using compiled values instead of evaluating initializers or copying literals.
+- Support default integers/logicals and configured binary64 real/complex values,
+  with C output buffers and zero-argument Python getters.
+- Preserve generated coverage when later manifests exclude the same export.
+- Add independent checked/optimized C/C++/Python and pipeline regression tests.
+
 ## 2026-12-11 - Matrix decomposition and exponential interfaces
 
 - Generate fourteen real/complex Hessenberg, polar, Hermitian pseudoinverse,

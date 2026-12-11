@@ -1,3 +1,12 @@
+## Public scalar parameter accessors
+
+The reusable scalar PARAMETER validator/emitter, coverage aggregation correction
+and independent fixtures are original MIT code. They inspect declarations and
+generate language transport for compiled native values, without evaluating
+Fortran initializers or importing numerical implementations. Native source
+provenance and notices remain authoritative. Coverage regressions exercise
+multiple manifests selecting/excluding the same export in either order.
+
 ## Matrix decomposition and exponential language interfaces
 
 The fourteen consuming manifests, generated explicit-shape adapters, Python

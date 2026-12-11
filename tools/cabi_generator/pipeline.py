@@ -224,17 +224,26 @@ def coverage(configs, python, root):
     for config in configs:
         module = config['module']
         for name, reason in config['excluded'].items():
-            rows[(module, name)] = dict(module=module, procedure=name, c_manifest_exclusion=reason,
-                                       scalar_generated=False, bulk_generated=False)
+            row=rows.setdefault((module,name),dict(module=module,procedure=name))
+            if not any(row.get(k) for k in ('scalar','bulk','elementwise','array_adapter')):
+                row.update(c_manifest_exclusion=reason,scalar_generated=False,bulk_generated=False)
         for name, entry in config['functions'].items():
             row = rows.setdefault((module, name), dict(module=module, procedure=name))
             row.update(scalar=entry.get('symbol') or entry.get('existing_scalar_symbol'),
                        bulk=entry.get('vector_symbol'), scalar_generated=bool(entry.get('symbol')),
                        bulk_generated=bool(entry.get('vector_symbol')))
+            row.pop('c_manifest_exclusion',None)
             if entry.get('elementwise_symbol'):
                 row['elementwise'] = entry['elementwise_symbol']
-        for name, entry in dict(config.get('subroutines', {}), **config.get('array_functions', {})).items():
-            rows[(module, name)] = dict(module=module, procedure=name, array_adapter=entry['symbol'])
+        for name, entry in dict(config.get('subroutines', {}), **config.get('array_functions', {}),
+                                **config.get('constants',{})).items():
+            row=rows.setdefault((module,name),dict(module=module,procedure=name))
+            row.update(array_adapter=entry['symbol'])
+            row.pop('c_manifest_exclusion',None)
+            if not any(row.get(k) for k in ('scalar','bulk','elementwise')):
+                row.pop('scalar_generated',None)
+                row.pop('bulk_generated',None)
+            if name in config.get('constants',{}):row['native_constant']=True
     for group, options in sorted(python['groups'].items()):
         config = json.loads((root/options['manifest']).read_text(encoding='utf-8'))
         for name, entry in dict(config['functions'], **options['existing_functions']).items():
@@ -247,7 +256,8 @@ def coverage(configs, python, root):
     for group, settings in python.get('array_groups', {}).items():
         for manifest in settings['manifests']:
             native = json.loads((root/manifest).read_text(encoding='utf-8'))
-            for name in dict(native.get('subroutines', {}), **native.get('array_functions', {})):
+            for name in dict(native.get('subroutines', {}), **native.get('array_functions', {}),
+                             **native.get('constants',{})):
                 key = (native['module'], name)
                 if key not in rows:
                     raise ValueError(f'Python array manifest must be included in the C batch: {manifest}')

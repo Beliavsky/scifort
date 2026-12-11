@@ -123,7 +123,10 @@ def markdown(config, entries):
         if not contract:
             continue
         lines += [f"## {entry['name']}", '', entry['policy']['description'], '']
-        if entry['policy'].get('scalar_only'):
+        if entry.get('native_constant'):
+            lines += ['Public scalar PARAMETER; this getter reads the compiled native value.',
+                      'Initializers are not evaluated or copied into Python by the generator.', '']
+        elif entry['policy'].get('scalar_only'):
             lines += ['Scalar native arguments; no array shape constraints.', '']
         else:
             lines += ['| Dimension | Definition | Minimum |', '| --- | --- | ---: |']
