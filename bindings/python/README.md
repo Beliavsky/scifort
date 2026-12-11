@@ -1,5 +1,8 @@
 # SciFort Python interface
 
+Packed-band solvers and reusable real/complex LU and Cholesky factors are
+available through `api.linalg`; see [storage conventions, examples and validation](../../docs/banded_c_api.md).
+
 The [dense solver interfaces](../../docs/dense_c_api.md) add triangular solves,
 reusable LU/Cholesky factors, determinants and inverses to `api.linalg`.
 They support real/complex vector or matrix right-hand sides, transpose/adjoint

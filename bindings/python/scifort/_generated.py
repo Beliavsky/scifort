@@ -13656,6 +13656,494 @@ class Association_slices(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('weightedtau', {'x': x, 'y': y, 'importance': importance, 'rank_code': rank_code, 'weigher_code': weigher_code, 'additive': additive, 'nan_policy': nan_policy}, out)
 
+class Banded_complex(ArrayGroup):
+    _specs = {'cho_solve_banded': {'arguments': ['cb', 'b', 'x', 'status', 'lower'],
+                          'definitions': {'n': {'argument': 'cb', 'axis': 2},
+                                          'r': {'argument': 'cb', 'axis': 1}},
+                          'dimensions': ['r', 'n'],
+                          'inputs': ['cb', 'b', 'lower'],
+                          'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                          'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                       'cb': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                       'lower': {'category': 'logical',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                          'minimums': {'n': 0, 'r': 0},
+                          'outputs': ['x'],
+                          'shapes': {'b': ['n'], 'cb': ['r', 'n'], 'x': ['n']},
+                          'status': 'status',
+                          'symbol': 'scifort_complex_cho_solve_banded_vector_f64'},
+     'cholesky_banded': {'arguments': ['ab', 'cb', 'status', 'lower'],
+                         'definitions': {'n': {'argument': 'ab', 'axis': 2},
+                                         'r': {'argument': 'ab', 'axis': 1}},
+                         'dimensions': ['r', 'n'],
+                         'inputs': ['ab', 'lower'],
+                         'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                         'metadata': {'ab': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                      'cb': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                      'lower': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0}},
+                         'minimums': {'n': 0, 'r': 0},
+                         'outputs': ['cb'],
+                         'shapes': {'ab': ['r', 'n'], 'cb': ['r', 'n']},
+                         'status': 'status',
+                         'symbol': 'scifort_complex_cholesky_banded_f64'},
+     'lu_factor_banded': {'arguments': ['ab', 'lower', 'upper', 'lu', 'ipiv', 'status'],
+                          'definitions': {'n': {'argument': 'ab', 'axis': 2},
+                                          'r': {'argument': 'ab', 'axis': 1},
+                                          't': {'argument': 'lu', 'axis': 1}},
+                          'dimensions': ['r', 'n', 't'],
+                          'inputs': ['ab', 'lower', 'upper'],
+                          'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                             'upper': {'maximum': 715827882, 'minimum': 0}},
+                          'logical_inputs': {},
+                          'metadata': {'ab': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                       'ipiv': {'category': 'integer', 'intent': 'out', 'rank': 1},
+                                       'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'lu': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                       'upper': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                          'minimums': {'n': 0, 'r': 0, 't': 0},
+                          'output_dimensions': {'t': 0},
+                          'outputs': ['lu', 'ipiv'],
+                          'shapes': {'ab': ['r', 'n'], 'ipiv': ['n'], 'lu': ['t', 'n']},
+                          'status': 'status',
+                          'symbol': 'scifort_complex_lu_factor_banded_f64'},
+     'lu_solve_banded': {'arguments': ['lu', 'lower', 'upper', 'ipiv', 'b', 'x', 'status', 'trans'],
+                         'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                         'definitions': {'n': {'argument': 'lu', 'axis': 2},
+                                         'r': {'argument': 'lu', 'axis': 1}},
+                         'dimensions': ['r', 'n'],
+                         'inputs': ['lu', 'lower', 'upper', 'ipiv', 'b', 'trans'],
+                         'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                            'upper': {'maximum': 715827882, 'minimum': 0}},
+                         'logical_inputs': {},
+                         'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                      'ipiv': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'lu': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                      'trans': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                      'upper': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'n': 0, 'r': 0},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['n'], 'ipiv': ['n'], 'lu': ['r', 'n'], 'x': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_complex_lu_solve_banded_vector_f64'},
+     'solve_banded': {'arguments': ['ab', 'lower', 'upper', 'b', 'x', 'status'],
+                      'definitions': {'n': {'argument': 'ab', 'axis': 2},
+                                      'r': {'argument': 'ab', 'axis': 1}},
+                      'dimensions': ['r', 'n'],
+                      'inputs': ['ab', 'lower', 'upper', 'b'],
+                      'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                         'upper': {'maximum': 715827882, 'minimum': 0}},
+                      'logical_inputs': {},
+                      'metadata': {'ab': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                   'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                   'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'upper': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'n': 0, 'r': 0},
+                      'outputs': ['x'],
+                      'shapes': {'ab': ['r', 'n'], 'b': ['n'], 'x': ['n']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_solve_banded_vector_f64'},
+     'solveh_banded': {'arguments': ['ab', 'b', 'x', 'status', 'lower'],
+                       'definitions': {'n': {'argument': 'ab', 'axis': 2},
+                                       'r': {'argument': 'ab', 'axis': 1}},
+                       'dimensions': ['r', 'n'],
+                       'inputs': ['ab', 'b', 'lower'],
+                       'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                       'metadata': {'ab': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                    'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'lower': {'category': 'logical',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                    'x': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                       'minimums': {'n': 0, 'r': 0},
+                       'outputs': ['x'],
+                       'shapes': {'ab': ['r', 'n'], 'b': ['n'], 'x': ['n']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_solveh_banded_vector_f64'}}
+
+    def cho_solve_banded(self, cb, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_solve_banded', {'cb': cb, 'b': b, 'lower': lower}, out)
+
+    def cholesky_banded(self, ab, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cholesky_banded', {'ab': ab, 'lower': lower}, out)
+
+    def lu_factor_banded(self, ab, lower, upper, *, t=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_factor_banded', {'ab': ab, 'lower': lower, 'upper': upper, 't': t}, out)
+
+    def lu_solve_banded(self, lu, lower, upper, ipiv, b, trans='N', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_solve_banded', {'lu': lu, 'lower': lower, 'upper': upper, 'ipiv': ipiv, 'b': b, 'trans': trans}, out)
+
+    def solve_banded(self, ab, lower, upper, b, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_banded', {'ab': ab, 'lower': lower, 'upper': upper, 'b': b}, out)
+
+    def solveh_banded(self, ab, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solveh_banded', {'ab': ab, 'b': b, 'lower': lower}, out)
+
+class Banded_complex_matrix(ArrayGroup):
+    _specs = {'cho_solve_banded': {'arguments': ['cb', 'b', 'x', 'status', 'lower'],
+                          'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                          'n': {'argument': 'cb', 'axis': 2},
+                                          'r': {'argument': 'cb', 'axis': 1}},
+                          'dimensions': ['r', 'n', 'h'],
+                          'inputs': ['cb', 'b', 'lower'],
+                          'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                          'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                       'cb': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                       'lower': {'category': 'logical',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                          'minimums': {'h': 0, 'n': 0, 'r': 0},
+                          'outputs': ['x'],
+                          'shapes': {'b': ['n', 'h'], 'cb': ['r', 'n'], 'x': ['n', 'h']},
+                          'status': 'status',
+                          'symbol': 'scifort_complex_cho_solve_banded_matrix_f64'},
+     'lu_solve_banded': {'arguments': ['lu', 'lower', 'upper', 'ipiv', 'b', 'x', 'status', 'trans'],
+                         'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                         'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                         'n': {'argument': 'lu', 'axis': 2},
+                                         'r': {'argument': 'lu', 'axis': 1}},
+                         'dimensions': ['r', 'n', 'h'],
+                         'inputs': ['lu', 'lower', 'upper', 'ipiv', 'b', 'trans'],
+                         'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                            'upper': {'maximum': 715827882, 'minimum': 0}},
+                         'logical_inputs': {},
+                         'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                      'ipiv': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'lu': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                      'trans': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                      'upper': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'h': 0, 'n': 0, 'r': 0},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['n', 'h'],
+                                    'ipiv': ['n'],
+                                    'lu': ['r', 'n'],
+                                    'x': ['n', 'h']},
+                         'status': 'status',
+                         'symbol': 'scifort_complex_lu_solve_banded_matrix_f64'},
+     'solve_banded': {'arguments': ['ab', 'lower', 'upper', 'b', 'x', 'status'],
+                      'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                      'n': {'argument': 'ab', 'axis': 2},
+                                      'r': {'argument': 'ab', 'axis': 1}},
+                      'dimensions': ['r', 'n', 'h'],
+                      'inputs': ['ab', 'lower', 'upper', 'b'],
+                      'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                         'upper': {'maximum': 715827882, 'minimum': 0}},
+                      'logical_inputs': {},
+                      'metadata': {'ab': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                   'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                   'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'upper': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                      'minimums': {'h': 0, 'n': 0, 'r': 0},
+                      'outputs': ['x'],
+                      'shapes': {'ab': ['r', 'n'], 'b': ['n', 'h'], 'x': ['n', 'h']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_solve_banded_matrix_f64'},
+     'solveh_banded': {'arguments': ['ab', 'b', 'x', 'status', 'lower'],
+                       'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                       'n': {'argument': 'ab', 'axis': 2},
+                                       'r': {'argument': 'ab', 'axis': 1}},
+                       'dimensions': ['r', 'n', 'h'],
+                       'inputs': ['ab', 'b', 'lower'],
+                       'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                       'metadata': {'ab': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                    'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                    'lower': {'category': 'logical',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                    'x': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                       'minimums': {'h': 0, 'n': 0, 'r': 0},
+                       'outputs': ['x'],
+                       'shapes': {'ab': ['r', 'n'], 'b': ['n', 'h'], 'x': ['n', 'h']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_solveh_banded_matrix_f64'}}
+
+    def cho_solve_banded(self, cb, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_solve_banded', {'cb': cb, 'b': b, 'lower': lower}, out)
+
+    def lu_solve_banded(self, lu, lower, upper, ipiv, b, trans='N', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_solve_banded', {'lu': lu, 'lower': lower, 'upper': upper, 'ipiv': ipiv, 'b': b, 'trans': trans}, out)
+
+    def solve_banded(self, ab, lower, upper, b, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_banded', {'ab': ab, 'lower': lower, 'upper': upper, 'b': b}, out)
+
+    def solveh_banded(self, ab, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solveh_banded', {'ab': ab, 'b': b, 'lower': lower}, out)
+
+class Banded_real(ArrayGroup):
+    _specs = {'cho_solve_banded': {'arguments': ['cb', 'b', 'x', 'status', 'lower'],
+                          'definitions': {'n': {'argument': 'cb', 'axis': 2},
+                                          'r': {'argument': 'cb', 'axis': 1}},
+                          'dimensions': ['r', 'n'],
+                          'inputs': ['cb', 'b', 'lower'],
+                          'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                          'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                       'cb': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                       'lower': {'category': 'logical',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'x': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                          'minimums': {'n': 0, 'r': 0},
+                          'outputs': ['x'],
+                          'shapes': {'b': ['n'], 'cb': ['r', 'n'], 'x': ['n']},
+                          'status': 'status',
+                          'symbol': 'scifort_cho_solve_banded_vector_f64'},
+     'cholesky_banded': {'arguments': ['ab', 'cb', 'status', 'lower'],
+                         'definitions': {'n': {'argument': 'ab', 'axis': 2},
+                                         'r': {'argument': 'ab', 'axis': 1}},
+                         'dimensions': ['r', 'n'],
+                         'inputs': ['ab', 'lower'],
+                         'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                         'metadata': {'ab': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                      'cb': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                      'lower': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0}},
+                         'minimums': {'n': 0, 'r': 0},
+                         'outputs': ['cb'],
+                         'shapes': {'ab': ['r', 'n'], 'cb': ['r', 'n']},
+                         'status': 'status',
+                         'symbol': 'scifort_cholesky_banded_f64'},
+     'lu_factor_banded': {'arguments': ['ab', 'lower', 'upper', 'lu', 'ipiv', 'status'],
+                          'definitions': {'n': {'argument': 'ab', 'axis': 2},
+                                          'r': {'argument': 'ab', 'axis': 1},
+                                          't': {'argument': 'lu', 'axis': 1}},
+                          'dimensions': ['r', 'n', 't'],
+                          'inputs': ['ab', 'lower', 'upper'],
+                          'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                             'upper': {'maximum': 715827882, 'minimum': 0}},
+                          'logical_inputs': {},
+                          'metadata': {'ab': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                       'ipiv': {'category': 'integer', 'intent': 'out', 'rank': 1},
+                                       'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'lu': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                       'upper': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                          'minimums': {'n': 0, 'r': 0, 't': 0},
+                          'output_dimensions': {'t': 0},
+                          'outputs': ['lu', 'ipiv'],
+                          'shapes': {'ab': ['r', 'n'], 'ipiv': ['n'], 'lu': ['t', 'n']},
+                          'status': 'status',
+                          'symbol': 'scifort_lu_factor_banded_f64'},
+     'lu_solve_banded': {'arguments': ['lu', 'lower', 'upper', 'ipiv', 'b', 'x', 'status', 'trans'],
+                         'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                         'definitions': {'n': {'argument': 'lu', 'axis': 2},
+                                         'r': {'argument': 'lu', 'axis': 1}},
+                         'dimensions': ['r', 'n'],
+                         'inputs': ['lu', 'lower', 'upper', 'ipiv', 'b', 'trans'],
+                         'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                            'upper': {'maximum': 715827882, 'minimum': 0}},
+                         'logical_inputs': {},
+                         'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'ipiv': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'lu': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                      'trans': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                      'upper': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'n': 0, 'r': 0},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['n'], 'ipiv': ['n'], 'lu': ['r', 'n'], 'x': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_lu_solve_banded_vector_f64'},
+     'solve_banded': {'arguments': ['ab', 'lower', 'upper', 'b', 'x', 'status'],
+                      'definitions': {'n': {'argument': 'ab', 'axis': 2},
+                                      'r': {'argument': 'ab', 'axis': 1}},
+                      'dimensions': ['r', 'n'],
+                      'inputs': ['ab', 'lower', 'upper', 'b'],
+                      'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                         'upper': {'maximum': 715827882, 'minimum': 0}},
+                      'logical_inputs': {},
+                      'metadata': {'ab': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                   'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'upper': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'x': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'n': 0, 'r': 0},
+                      'outputs': ['x'],
+                      'shapes': {'ab': ['r', 'n'], 'b': ['n'], 'x': ['n']},
+                      'status': 'status',
+                      'symbol': 'scifort_solve_banded_vector_f64'},
+     'solveh_banded': {'arguments': ['ab', 'b', 'x', 'status', 'lower'],
+                       'definitions': {'n': {'argument': 'ab', 'axis': 2},
+                                       'r': {'argument': 'ab', 'axis': 1}},
+                       'dimensions': ['r', 'n'],
+                       'inputs': ['ab', 'b', 'lower'],
+                       'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                       'metadata': {'ab': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                    'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'lower': {'category': 'logical',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                    'x': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                       'minimums': {'n': 0, 'r': 0},
+                       'outputs': ['x'],
+                       'shapes': {'ab': ['r', 'n'], 'b': ['n'], 'x': ['n']},
+                       'status': 'status',
+                       'symbol': 'scifort_solveh_banded_vector_f64'}}
+
+    def cho_solve_banded(self, cb, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_solve_banded', {'cb': cb, 'b': b, 'lower': lower}, out)
+
+    def cholesky_banded(self, ab, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cholesky_banded', {'ab': ab, 'lower': lower}, out)
+
+    def lu_factor_banded(self, ab, lower, upper, *, t=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_factor_banded', {'ab': ab, 'lower': lower, 'upper': upper, 't': t}, out)
+
+    def lu_solve_banded(self, lu, lower, upper, ipiv, b, trans='N', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_solve_banded', {'lu': lu, 'lower': lower, 'upper': upper, 'ipiv': ipiv, 'b': b, 'trans': trans}, out)
+
+    def solve_banded(self, ab, lower, upper, b, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_banded', {'ab': ab, 'lower': lower, 'upper': upper, 'b': b}, out)
+
+    def solveh_banded(self, ab, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solveh_banded', {'ab': ab, 'b': b, 'lower': lower}, out)
+
+class Banded_real_matrix(ArrayGroup):
+    _specs = {'cho_solve_banded': {'arguments': ['cb', 'b', 'x', 'status', 'lower'],
+                          'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                          'n': {'argument': 'cb', 'axis': 2},
+                                          'r': {'argument': 'cb', 'axis': 1}},
+                          'dimensions': ['r', 'n', 'h'],
+                          'inputs': ['cb', 'b', 'lower'],
+                          'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                          'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                       'cb': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                       'lower': {'category': 'logical',
+                                                 'intent': 'in',
+                                                 'optional': True,
+                                                 'rank': 0},
+                                       'x': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                          'minimums': {'h': 0, 'n': 0, 'r': 0},
+                          'outputs': ['x'],
+                          'shapes': {'b': ['n', 'h'], 'cb': ['r', 'n'], 'x': ['n', 'h']},
+                          'status': 'status',
+                          'symbol': 'scifort_cho_solve_banded_matrix_f64'},
+     'lu_solve_banded': {'arguments': ['lu', 'lower', 'upper', 'ipiv', 'b', 'x', 'status', 'trans'],
+                         'character_inputs': {'trans': {'C': 2, 'N': 0, 'T': 1}},
+                         'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                         'n': {'argument': 'lu', 'axis': 2},
+                                         'r': {'argument': 'lu', 'axis': 1}},
+                         'dimensions': ['r', 'n', 'h'],
+                         'inputs': ['lu', 'lower', 'upper', 'ipiv', 'b', 'trans'],
+                         'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                            'upper': {'maximum': 715827882, 'minimum': 0}},
+                         'logical_inputs': {},
+                         'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                      'ipiv': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'lu': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                      'trans': {'category': 'integer',
+                                                'intent': 'in',
+                                                'optional': True,
+                                                'rank': 0},
+                                      'upper': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                         'minimums': {'h': 0, 'n': 0, 'r': 0},
+                         'outputs': ['x'],
+                         'shapes': {'b': ['n', 'h'],
+                                    'ipiv': ['n'],
+                                    'lu': ['r', 'n'],
+                                    'x': ['n', 'h']},
+                         'status': 'status',
+                         'symbol': 'scifort_lu_solve_banded_matrix_f64'},
+     'solve_banded': {'arguments': ['ab', 'lower', 'upper', 'b', 'x', 'status'],
+                      'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                      'n': {'argument': 'ab', 'axis': 2},
+                                      'r': {'argument': 'ab', 'axis': 1}},
+                      'dimensions': ['r', 'n', 'h'],
+                      'inputs': ['ab', 'lower', 'upper', 'b'],
+                      'integer_limits': {'lower': {'maximum': 715827882, 'minimum': 0},
+                                         'upper': {'maximum': 715827882, 'minimum': 0}},
+                      'logical_inputs': {},
+                      'metadata': {'ab': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                   'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                   'lower': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'upper': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'x': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                      'minimums': {'h': 0, 'n': 0, 'r': 0},
+                      'outputs': ['x'],
+                      'shapes': {'ab': ['r', 'n'], 'b': ['n', 'h'], 'x': ['n', 'h']},
+                      'status': 'status',
+                      'symbol': 'scifort_solve_banded_matrix_f64'},
+     'solveh_banded': {'arguments': ['ab', 'b', 'x', 'status', 'lower'],
+                       'definitions': {'h': {'argument': 'b', 'axis': 2},
+                                       'n': {'argument': 'ab', 'axis': 2},
+                                       'r': {'argument': 'ab', 'axis': 1}},
+                       'dimensions': ['r', 'n', 'h'],
+                       'inputs': ['ab', 'b', 'lower'],
+                       'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+                       'metadata': {'ab': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                    'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                    'lower': {'category': 'logical',
+                                              'intent': 'in',
+                                              'optional': True,
+                                              'rank': 0},
+                                    'x': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                       'minimums': {'h': 0, 'n': 0, 'r': 0},
+                       'outputs': ['x'],
+                       'shapes': {'ab': ['r', 'n'], 'b': ['n', 'h'], 'x': ['n', 'h']},
+                       'status': 'status',
+                       'symbol': 'scifort_solveh_banded_matrix_f64'}}
+
+    def cho_solve_banded(self, cb, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cho_solve_banded', {'cb': cb, 'b': b, 'lower': lower}, out)
+
+    def lu_solve_banded(self, lu, lower, upper, ipiv, b, trans='N', *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lu_solve_banded', {'lu': lu, 'lower': lower, 'upper': upper, 'ipiv': ipiv, 'b': b, 'trans': trans}, out)
+
+    def solve_banded(self, ab, lower, upper, b, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solve_banded', {'ab': ab, 'lower': lower, 'upper': upper, 'b': b}, out)
+
+    def solveh_banded(self, ab, b, lower=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('solveh_banded', {'ab': ab, 'b': b, 'lower': lower}, out)
+
 class Bessel_derivatives(ArrayGroup):
     _specs = {'ivp': {'arguments': ['v', 'x', 'n', 'value', 'status'],
              'definitions': {},
@@ -158295,6 +158783,10 @@ class API(Library):
         self.airy_zeros = Airy_zeros(self._library)
         self.associated_legendre_values = Associated_legendre_values(self._library)
         self.association_slices = Association_slices(self._library)
+        self.banded_complex = Banded_complex(self._library)
+        self.banded_complex_matrix = Banded_complex_matrix(self._library)
+        self.banded_real = Banded_real(self._library)
+        self.banded_real_matrix = Banded_real_matrix(self._library)
         self.bessel_derivatives = Bessel_derivatives(self._library)
         self.bessel_integrals = Bessel_integrals(self._library)
         self.bessel_misc_values = Bessel_misc_values(self._library)

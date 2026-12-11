@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4103 |
+| exports | 4109 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2798 |
+| array_adapters | 2802 |
 | elementwise | 1192 |
-| python | 4010 |
+| python | 4016 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2844,6 +2844,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg | psd_decompose |  |  | scifort_psd_decompose_f64 |  | linalg.psd_decompose |
 | scifort_linalg | solve_lower |  |  | scifort_solve_lower_f64 |  | linalg.solve_lower |
 | scifort_linalg | symmetric_eigen_jacobi |  |  | scifort_symmetric_eigen_jacobi_f64 |  | linalg.symmetric_eigen_jacobi |
+| scifort_linalg_banded | cho_solve_banded |  |  | scifort_complex_cho_solve_banded_matrix_f64 |  | banded_complex_matrix.cho_solve_banded |
+| scifort_linalg_banded | cholesky_banded |  |  |  |  | banded_complex.cholesky_banded |
+| scifort_linalg_banded | lu_factor_banded |  |  |  |  | banded_complex.lu_factor_banded |
+| scifort_linalg_banded | lu_solve_banded |  |  | scifort_complex_lu_solve_banded_matrix_f64 |  | banded_complex_matrix.lu_solve_banded |
+| scifort_linalg_banded | solve_banded |  |  | scifort_complex_solve_banded_matrix_f64 |  | banded_complex_matrix.solve_banded |
+| scifort_linalg_banded | solveh_banded |  |  | scifort_complex_solveh_banded_matrix_f64 |  | banded_complex_matrix.solveh_banded |
 | scifort_linalg_dense | cho_factor |  |  |  |  | dense_complex.cho_factor |
 | scifort_linalg_dense | cho_solve |  |  | scifort_complex_cho_solve_matrix_f64 |  | dense_complex_matrix.cho_solve |
 | scifort_linalg_dense | cholesky |  |  |  |  | dense_complex.cholesky |

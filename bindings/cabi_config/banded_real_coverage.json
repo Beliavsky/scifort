@@ -1,0 +1,427 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "cb",
+        "b",
+        "x",
+        "status",
+        "lower"
+      ],
+      "dimension_order": [
+        "r",
+        "n"
+      ],
+      "dimensions": {
+        "n": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "cho_solve_banded_real_vector",
+      "optional_promoted_to_required": [
+        "lower"
+      ],
+      "procedure": "cho_solve_banded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "cb",
+            "axis": 2
+          },
+          "r": {
+            "argument": "cb",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n"
+        ],
+        "cb": [
+          "r",
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cho_solve_banded_vector_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "ab",
+        "cb",
+        "status",
+        "lower"
+      ],
+      "dimension_order": [
+        "r",
+        "n"
+      ],
+      "dimensions": {
+        "n": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "cholesky_banded_real",
+      "optional_promoted_to_required": [
+        "lower"
+      ],
+      "procedure": "cholesky_banded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "ab",
+            "axis": 2
+          },
+          "r": {
+            "argument": "ab",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ab": [
+          "r",
+          "n"
+        ],
+        "cb": [
+          "r",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cholesky_banded_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "ab",
+        "lower",
+        "upper",
+        "lu",
+        "ipiv",
+        "status"
+      ],
+      "dimension_order": [
+        "r",
+        "n",
+        "t"
+      ],
+      "dimensions": {
+        "n": 0,
+        "r": 0,
+        "t": 0
+      },
+      "integer_limits": {
+        "lower": {
+          "maximum": 715827882,
+          "minimum": 0
+        },
+        "upper": {
+          "maximum": 715827882,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "lu_factor_banded_real",
+      "optional_promoted_to_required": [],
+      "procedure": "lu_factor_banded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "ab",
+            "axis": 2
+          },
+          "r": {
+            "argument": "ab",
+            "axis": 1
+          },
+          "t": {
+            "argument": "lu",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "r": 0,
+          "t": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ab": [
+          "r",
+          "n"
+        ],
+        "ipiv": [
+          "n"
+        ],
+        "lu": [
+          "t",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lu_factor_banded_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "lu",
+        "lower",
+        "upper",
+        "ipiv",
+        "b",
+        "x",
+        "status",
+        "trans"
+      ],
+      "character_inputs": {
+        "trans": {
+          "C": 2,
+          "N": 0,
+          "T": 1
+        }
+      },
+      "dimension_order": [
+        "r",
+        "n"
+      ],
+      "dimensions": {
+        "n": 0,
+        "r": 0
+      },
+      "integer_limits": {
+        "lower": {
+          "maximum": 715827882,
+          "minimum": 0
+        },
+        "upper": {
+          "maximum": 715827882,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "lu_solve_banded_real_vector",
+      "optional_promoted_to_required": [
+        "trans"
+      ],
+      "procedure": "lu_solve_banded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "lu",
+            "axis": 2
+          },
+          "r": {
+            "argument": "lu",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n"
+        ],
+        "ipiv": [
+          "n"
+        ],
+        "lu": [
+          "r",
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lu_solve_banded_vector_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "ab",
+        "lower",
+        "upper",
+        "b",
+        "x",
+        "status"
+      ],
+      "dimension_order": [
+        "r",
+        "n"
+      ],
+      "dimensions": {
+        "n": 0,
+        "r": 0
+      },
+      "integer_limits": {
+        "lower": {
+          "maximum": 715827882,
+          "minimum": 0
+        },
+        "upper": {
+          "maximum": 715827882,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "solve_banded_real_vector",
+      "optional_promoted_to_required": [],
+      "procedure": "solve_banded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "ab",
+            "axis": 2
+          },
+          "r": {
+            "argument": "ab",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ab": [
+          "r",
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_solve_banded_vector_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "ab",
+        "b",
+        "x",
+        "status",
+        "lower"
+      ],
+      "dimension_order": [
+        "r",
+        "n"
+      ],
+      "dimensions": {
+        "n": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "solveh_banded_real_vector",
+      "optional_promoted_to_required": [
+        "lower"
+      ],
+      "procedure": "solveh_banded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "ab",
+            "axis": 2
+          },
+          "r": {
+            "argument": "ab",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ab": [
+          "r",
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_solveh_banded_vector_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/linalg_banded.f90",
+  "source_sha256": "a98d587ce575c8f550292e35c17017e237b1e4c467e019e2f68b2d7da7e952e0"
+}

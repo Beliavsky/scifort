@@ -275,5 +275,9 @@
   "det_inv_real.json",
   "dense_complex.json",
   "dense_complex_matrix.json",
-  "det_inv_complex.json"
+  "det_inv_complex.json",
+  "banded_real.json",
+  "banded_real_matrix.json",
+  "banded_complex.json",
+  "banded_complex_matrix.json"
 ]

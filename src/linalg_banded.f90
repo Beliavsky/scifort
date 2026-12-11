@@ -48,12 +48,20 @@ module scifort_linalg_banded
     end interface cho_solve_banded
 
 contains
-    subroutine solve_banded_real_vector(ab, lower, upper, b, x, status)
-        real(dp), intent(in) :: ab(:, :) !! packed diagonals, shape (lower+upper+1,n)
+    recursive subroutine solve_banded_real_vector(ab, lower, upper, b, x, status)
+        !! Solve a general compact-band system using pivoted band LU.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=lower+upper+1.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
         integer, intent(in) :: lower !! number of lower diagonals, 0..n-1
         integer, intent(in) :: upper !! number of upper diagonals, 0..n-1
-        real(dp), intent(in) :: b(:) !! right-hand side, length n
-        real(dp), intent(out) :: x(:) !! solution, length n; zero on failure
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        real(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), allocatable :: rhs(:, :), result(:, :)
         integer :: n
@@ -68,12 +76,23 @@ contains
         if (status == linalg_status_success) x = result(:, 1)
     end subroutine solve_banded_real_vector
 
-    subroutine solve_banded_real_matrix(ab, lower, upper, b, x, status)
-        real(dp), intent(in) :: ab(:, :) !! compact band (lower+upper+1,n)
+    recursive subroutine solve_banded_real_matrix(ab, lower, upper, b, x, status)
+        !! Solve a general compact-band system using pivoted band LU.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=lower+upper+1.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
         integer, intent(in) :: lower !! number of subdiagonals
         integer, intent(in) :: upper !! number of superdiagonals
-        real(dp), intent(in) :: b(:, :) !! right-hand sides (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solution (n,nrhs); zero on failure
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; zero columns are permitted
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
         real(dp), allocatable :: lu(:, :)
         integer, allocatable :: ipiv(:)
@@ -91,9 +110,17 @@ contains
         if (status /= linalg_status_success) return
         call lu_solve_banded_real_matrix(lu, lower, upper, ipiv, b, x, status)
     end subroutine solve_banded_real_matrix
-    subroutine cholesky_banded_real(ab, cb, status, lower)
-        real(dp), intent(in) :: ab(:, :) !! packed Hermitian/symmetric positive definite A
-        real(dp), intent(out) :: cb(:, :) !! packed L if lower else packed U, A=LL^H=U^HU
+    recursive subroutine cholesky_banded_real(ab, cb, status, lower)
+        !! Compute a reusable packed-band Cholesky factor.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
+        real(dp), intent(out) :: cb(:, :) !! shape (r,n); packed lower or upper Cholesky factor
         integer, intent(out) :: status !! success/invalid_shape/not_positive_definite
         logical, intent(in), optional :: lower !! .true. for lower storage; default .false.
         real(dp), allocatable :: factor(:, :)
@@ -149,10 +176,18 @@ contains
         end if
         status = linalg_status_success
     end subroutine cholesky_banded_real
-    subroutine cho_solve_banded_real_vector(cb, b, x, status, lower)
-        real(dp), intent(in) :: cb(:, :) !! packed Cholesky factor from cholesky_banded
-        real(dp), intent(in) :: b(:) !! right-hand side n
-        real(dp), intent(out) :: x(:) !! solution n
+    recursive subroutine cho_solve_banded_real_vector(cb, b, x, status, lower)
+        !! Solve a positive-definite system from a packed-band Cholesky factor.
+        !! @dimension r = size(cb,1)
+        !! @require r >= 0
+        !! @dimension n = size(cb,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        real(dp), intent(in) :: cb(:, :) !! shape (r,n); packed lower or upper Cholesky factor
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        real(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! status code
         logical, intent(in), optional :: lower !! match factor storage; default .false.
         real(dp), allocatable :: rhs(:, :), result(:, :)
@@ -168,10 +203,21 @@ contains
         if (status == linalg_status_success) x = result(:,1)
     end subroutine cho_solve_banded_real_vector
 
-    subroutine cho_solve_banded_real_matrix(cb, b, x, status, lower)
-        real(dp), intent(in) :: cb(:, :) !! packed triangular Cholesky factor, shape (bw+1,n)
-        real(dp), intent(in) :: b(:, :) !! right-hand sides (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions (n,nrhs); zero on failure
+    recursive subroutine cho_solve_banded_real_matrix(cb, b, x, status, lower)
+        !! Solve a positive-definite system from a packed-band Cholesky factor.
+        !! @dimension r = size(cb,1)
+        !! @require r >= 0
+        !! @dimension n = size(cb,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        real(dp), intent(in) :: cb(:, :) !! shape (r,n); packed lower or upper Cholesky factor
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; zero columns are permitted
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! status code
         logical, intent(in), optional :: lower !! .true. for packed L; default packed U
         real(dp), allocatable :: factor(:, :)
@@ -222,10 +268,18 @@ contains
         end if
         status = linalg_status_success
     end subroutine cho_solve_banded_real_matrix
-    subroutine solveh_banded_real_vector(ab, b, x, status, lower)
-        real(dp), intent(in) :: ab(:, :) !! packed symmetric/Hermitian positive definite A
-        real(dp), intent(in) :: b(:) !! right-hand side
-        real(dp), intent(out) :: x(:) !! solution
+    recursive subroutine solveh_banded_real_vector(ab, b, x, status, lower)
+        !! Solve a symmetric or Hermitian positive-definite packed-band system.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        real(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! success or diagnostic
         logical, intent(in), optional :: lower !! packed triangle used, default upper
         real(dp), allocatable :: cb(:, :)
@@ -237,10 +291,21 @@ contains
         call cho_solve_banded_real_vector(cb,b,x,status,lower)
     end subroutine solveh_banded_real_vector
 
-    subroutine solveh_banded_real_matrix(ab, b, x, status, lower)
-        real(dp), intent(in) :: ab(:, :) !! packed symmetric/Hermitian positive definite A
-        real(dp), intent(in) :: b(:, :) !! right-hand sides (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions (n,nrhs)
+    recursive subroutine solveh_banded_real_matrix(ab, b, x, status, lower)
+        !! Solve a symmetric or Hermitian positive-definite packed-band system.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; zero columns are permitted
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! success or diagnostic
         logical, intent(in), optional :: lower !! packed triangle used, default upper
         real(dp), allocatable :: cb(:, :)
@@ -251,12 +316,20 @@ contains
         if (status /= linalg_status_success) return
         call cho_solve_banded_real_matrix(cb,b,x,status,lower)
     end subroutine solveh_banded_real_matrix
-    subroutine solve_banded_complex_vector(ab, lower, upper, b, x, status)
-        complex(dp), intent(in) :: ab(:, :) !! packed diagonals, shape (lower+upper+1,n)
+    recursive subroutine solve_banded_complex_vector(ab, lower, upper, b, x, status)
+        !! Solve a general compact-band system using pivoted band LU.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=lower+upper+1.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
         integer, intent(in) :: lower !! number of lower diagonals, 0..n-1
         integer, intent(in) :: upper !! number of upper diagonals, 0..n-1
-        complex(dp), intent(in) :: b(:) !! right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! solution, length n; zero on failure
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
         complex(dp), allocatable :: rhs(:, :), result(:, :)
         integer :: n
@@ -271,12 +344,23 @@ contains
         if (status == linalg_status_success) x = result(:, 1)
     end subroutine solve_banded_complex_vector
 
-    subroutine solve_banded_complex_matrix(ab, lower, upper, b, x, status)
-        complex(dp), intent(in) :: ab(:, :) !! compact band (lower+upper+1,n)
+    recursive subroutine solve_banded_complex_matrix(ab, lower, upper, b, x, status)
+        !! Solve a general compact-band system using pivoted band LU.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=lower+upper+1.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
         integer, intent(in) :: lower !! number of subdiagonals
         integer, intent(in) :: upper !! number of superdiagonals
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solution (n,nrhs); zero on failure
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; zero columns are permitted
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
         complex(dp), allocatable :: lu(:, :)
         integer, allocatable :: ipiv(:)
@@ -294,9 +378,17 @@ contains
         if (status /= linalg_status_success) return
         call lu_solve_banded_complex_matrix(lu, lower, upper, ipiv, b, x, status)
     end subroutine solve_banded_complex_matrix
-    subroutine cholesky_banded_complex(ab, cb, status, lower)
-        complex(dp), intent(in) :: ab(:, :) !! packed Hermitian/symmetric positive definite A
-        complex(dp), intent(out) :: cb(:, :) !! packed L if lower else packed U, A=LL^H=U^HU
+    recursive subroutine cholesky_banded_complex(ab, cb, status, lower)
+        !! Compute a reusable packed-band Cholesky factor.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
+        complex(dp), intent(out) :: cb(:, :) !! shape (r,n); packed lower or upper Cholesky factor
         integer, intent(out) :: status !! success/invalid_shape/not_positive_definite
         logical, intent(in), optional :: lower !! .true. for lower storage; default .false.
         complex(dp), allocatable :: factor(:, :)
@@ -354,10 +446,18 @@ contains
         end if
         status = linalg_status_success
     end subroutine cholesky_banded_complex
-    subroutine cho_solve_banded_complex_vector(cb, b, x, status, lower)
-        complex(dp), intent(in) :: cb(:, :) !! packed Cholesky factor from cholesky_banded
-        complex(dp), intent(in) :: b(:) !! right-hand side n
-        complex(dp), intent(out) :: x(:) !! solution n
+    recursive subroutine cho_solve_banded_complex_vector(cb, b, x, status, lower)
+        !! Solve a positive-definite system from a packed-band Cholesky factor.
+        !! @dimension r = size(cb,1)
+        !! @require r >= 0
+        !! @dimension n = size(cb,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        complex(dp), intent(in) :: cb(:, :) !! shape (r,n); packed lower or upper Cholesky factor
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! status code
         logical, intent(in), optional :: lower !! match factor storage; default .false.
         complex(dp), allocatable :: rhs(:, :), result(:, :)
@@ -373,10 +473,21 @@ contains
         if (status == linalg_status_success) x = result(:,1)
     end subroutine cho_solve_banded_complex_vector
 
-    subroutine cho_solve_banded_complex_matrix(cb, b, x, status, lower)
-        complex(dp), intent(in) :: cb(:, :) !! packed triangular Cholesky factor, shape (bw+1,n)
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solutions (n,nrhs); zero on failure
+    recursive subroutine cho_solve_banded_complex_matrix(cb, b, x, status, lower)
+        !! Solve a positive-definite system from a packed-band Cholesky factor.
+        !! @dimension r = size(cb,1)
+        !! @require r >= 0
+        !! @dimension n = size(cb,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        complex(dp), intent(in) :: cb(:, :) !! shape (r,n); packed lower or upper Cholesky factor
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; zero columns are permitted
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! status code
         logical, intent(in), optional :: lower !! .true. for packed L; default packed U
         complex(dp), allocatable :: factor(:, :)
@@ -427,10 +538,18 @@ contains
         end if
         status = linalg_status_success
     end subroutine cho_solve_banded_complex_matrix
-    subroutine solveh_banded_complex_vector(ab, b, x, status, lower)
-        complex(dp), intent(in) :: ab(:, :) !! packed symmetric/Hermitian positive definite A
-        complex(dp), intent(in) :: b(:) !! right-hand side
-        complex(dp), intent(out) :: x(:) !! solution
+    recursive subroutine solveh_banded_complex_vector(ab, b, x, status, lower)
+        !! Solve a symmetric or Hermitian positive-definite packed-band system.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! success or diagnostic
         logical, intent(in), optional :: lower !! packed triangle used, default upper
         complex(dp), allocatable :: cb(:, :)
@@ -442,10 +561,21 @@ contains
         call cho_solve_banded_complex_vector(cb,b,x,status,lower)
     end subroutine solveh_banded_complex_vector
 
-    subroutine solveh_banded_complex_matrix(ab, b, x, status, lower)
-        complex(dp), intent(in) :: ab(:, :) !! packed symmetric/Hermitian positive definite A
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solutions (n,nrhs)
+    recursive subroutine solveh_banded_complex_matrix(ab, b, x, status, lower)
+        !! Solve a symmetric or Hermitian positive-definite packed-band system.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! r=bw+1, 0<=bw<n. Lower storage has its diagonal at row 1;
+        !! upper storage has its diagonal at row r. Output factor matches input storage.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; zero columns are permitted
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! success or diagnostic
         logical, intent(in), optional :: lower !! packed triangle used, default upper
         complex(dp), allocatable :: cb(:, :)
@@ -459,12 +589,24 @@ contains
     ! This is a compact, reusable analogue of LAPACK's GBTRF storage.
     ! The second padding band accounts for pivot fill; row indices inside
     ! LU are offset by upper+lower+1 relative to the true diagonal.
-    subroutine lu_factor_banded_real(ab, lower, upper, lu, ipiv, status)
-        real(dp), intent(in) :: ab(:, :) !! compact input band (lower+upper+1,n)
+    recursive subroutine lu_factor_banded_real(ab, lower, upper, lu, ipiv, status)
+        !! Factor a compact band into reusable pivoted extended-band LU storage.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension t = size(lu,1)
+        !! @require t >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=lower+upper+1.
+        !! t=upper+2*lower+1; LU diagonal is at row upper+lower+1.
+        !! Recorded row swaps satisfy i<=ipiv(i)<=min(n,i+lower), not a final permutation.
+        real(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
         integer, intent(in) :: lower !! number of subdiagonals, 0..n-1
         integer, intent(in) :: upper !! number of superdiagonals, 0..n-1
-        real(dp), intent(out) :: lu(:, :) !! factored extended band (upper+2*lower+1,n)
-        integer, intent(out) :: ipiv(:) !! one-based pivot row for each elimination step
+        real(dp), intent(out) :: lu(:, :) !! shape (t,n); extended-band LU factors including pivot fill
+        integer, intent(out) :: ipiv(:) !! shape (n); one-based row swaps; i<=ipiv(i)<=min(n,i+lower)
         integer, intent(out) :: status !! success / invalid_shape / singular / no_convergence
         real(dp) :: value, multiplier, pivot_value
         real(dp) :: pivot_abs, candidate
@@ -531,15 +673,24 @@ contains
         end if
     end subroutine lu_factor_banded_real
 
-    subroutine lu_solve_banded_real_vector(lu, lower, upper, ipiv, b, x, status, trans)
-        real(dp), intent(in) :: lu(:, :) !! factors produced by lu_factor_banded
+    recursive subroutine lu_solve_banded_real_vector(lu, lower, upper, ipiv, b, x, status, trans)
+        !! Solve normal, transpose or adjoint systems from reusable band LU factors.
+        !! @dimension r = size(lu,1)
+        !! @require r >= 0
+        !! @dimension n = size(lu,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=upper+2*lower+1.
+        !! Recorded row swaps satisfy i<=ipiv(i)<=min(n,i+lower), not a final permutation.
+        real(dp), intent(in) :: lu(:, :) !! shape (r,n); extended-band LU factors including pivot fill
         integer, intent(in) :: lower !! number of subdiagonals
         integer, intent(in) :: upper !! number of superdiagonals
-        integer, intent(in) :: ipiv(:) !! one-based pivot rows returned by factorization
-        real(dp), intent(in) :: b(:) !! right-hand side, length n
-        real(dp), intent(out) :: x(:) !! solution, length n; zero on failure
+        integer, intent(in) :: ipiv(:) !! shape (n); one-based row swaps; i<=ipiv(i)<=min(n,i+lower)
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        real(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
-        character(len=1), intent(in), optional :: trans !! 'N', 'T', or 'C'
+        character(len=1), intent(in), optional :: trans !! 'N', 'T', or 'C'; default 'N'
         real(dp), allocatable :: rhs(:, :), sol(:, :)
         integer :: n
 
@@ -553,15 +704,27 @@ contains
         if (status == linalg_status_success) x=sol(:,1)
     end subroutine lu_solve_banded_real_vector
 
-    subroutine lu_solve_banded_real_matrix(lu, lower, upper, ipiv, b, x, status, trans)
-        real(dp), intent(in) :: lu(:, :) !! factored extended band (upper+2*lower+1,n)
+    recursive subroutine lu_solve_banded_real_matrix(lu, lower, upper, ipiv, b, x, status, trans)
+        !! Solve normal, transpose or adjoint systems from reusable band LU factors.
+        !! @dimension r = size(lu,1)
+        !! @require r >= 0
+        !! @dimension n = size(lu,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=upper+2*lower+1.
+        !! Recorded row swaps satisfy i<=ipiv(i)<=min(n,i+lower), not a final permutation.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        real(dp), intent(in) :: lu(:, :) !! shape (r,n); extended-band LU factors including pivot fill
         integer, intent(in) :: lower !! number of subdiagonals
         integer, intent(in) :: upper !! number of superdiagonals
-        integer, intent(in) :: ipiv(:) !! one-based pivot rows returned by factorization
-        real(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions, shape (n,nrhs); zero on failure
+        integer, intent(in) :: ipiv(:) !! shape (n); one-based row swaps; i<=ipiv(i)<=min(n,i+lower)
+        real(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; zero columns are permitted
+        real(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
-        character(len=1), intent(in), optional :: trans !! N: A, T: transpose, C: conjugate transpose
+        character(len=1), intent(in), optional :: trans !! 'N', 'T', or 'C'; default 'N'
         real(dp) :: temp(size(b,2)), multiplier
         integer :: n, offset, k, i, j, p
         character(len=1) :: op
@@ -643,12 +806,24 @@ contains
     ! This is a compact, reusable analogue of LAPACK's GBTRF storage.
     ! The second padding band accounts for pivot fill; row indices inside
     ! LU are offset by upper+lower+1 relative to the true diagonal.
-    subroutine lu_factor_banded_complex(ab, lower, upper, lu, ipiv, status)
-        complex(dp), intent(in) :: ab(:, :) !! compact input band (lower+upper+1,n)
+    recursive subroutine lu_factor_banded_complex(ab, lower, upper, lu, ipiv, status)
+        !! Factor a compact band into reusable pivoted extended-band LU storage.
+        !! @dimension r = size(ab,1)
+        !! @require r >= 0
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension t = size(lu,1)
+        !! @require t >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=lower+upper+1.
+        !! t=upper+2*lower+1; LU diagonal is at row upper+lower+1.
+        !! Recorded row swaps satisfy i<=ipiv(i)<=min(n,i+lower), not a final permutation.
+        complex(dp), intent(in) :: ab(:, :) !! shape (r,n); compact band; all entries including padding must be finite
         integer, intent(in) :: lower !! number of subdiagonals, 0..n-1
         integer, intent(in) :: upper !! number of superdiagonals, 0..n-1
-        complex(dp), intent(out) :: lu(:, :) !! factored extended band (upper+2*lower+1,n)
-        integer, intent(out) :: ipiv(:) !! one-based pivot row for each elimination step
+        complex(dp), intent(out) :: lu(:, :) !! shape (t,n); extended-band LU factors including pivot fill
+        integer, intent(out) :: ipiv(:) !! shape (n); one-based row swaps; i<=ipiv(i)<=min(n,i+lower)
         integer, intent(out) :: status !! success / invalid_shape / singular / no_convergence
         complex(dp) :: value, multiplier, pivot_value
         real(dp) :: pivot_abs, candidate
@@ -715,15 +890,24 @@ contains
         end if
     end subroutine lu_factor_banded_complex
 
-    subroutine lu_solve_banded_complex_vector(lu, lower, upper, ipiv, b, x, status, trans)
-        complex(dp), intent(in) :: lu(:, :) !! factors produced by lu_factor_banded
+    recursive subroutine lu_solve_banded_complex_vector(lu, lower, upper, ipiv, b, x, status, trans)
+        !! Solve normal, transpose or adjoint systems from reusable band LU factors.
+        !! @dimension r = size(lu,1)
+        !! @require r >= 0
+        !! @dimension n = size(lu,2)
+        !! @require n >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=upper+2*lower+1.
+        !! Recorded row swaps satisfy i<=ipiv(i)<=min(n,i+lower), not a final permutation.
+        complex(dp), intent(in) :: lu(:, :) !! shape (r,n); extended-band LU factors including pivot fill
         integer, intent(in) :: lower !! number of subdiagonals
         integer, intent(in) :: upper !! number of superdiagonals
-        integer, intent(in) :: ipiv(:) !! one-based pivot rows returned by factorization
-        complex(dp), intent(in) :: b(:) !! right-hand side, length n
-        complex(dp), intent(out) :: x(:) !! solution, length n; zero on failure
+        integer, intent(in) :: ipiv(:) !! shape (n); one-based row swaps; i<=ipiv(i)<=min(n,i+lower)
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
-        character(len=1), intent(in), optional :: trans !! 'N', 'T', or 'C'
+        character(len=1), intent(in), optional :: trans !! 'N', 'T', or 'C'; default 'N'
         complex(dp), allocatable :: rhs(:, :), sol(:, :)
         integer :: n
 
@@ -737,15 +921,27 @@ contains
         if (status == linalg_status_success) x=sol(:,1)
     end subroutine lu_solve_banded_complex_vector
 
-    subroutine lu_solve_banded_complex_matrix(lu, lower, upper, ipiv, b, x, status, trans)
-        complex(dp), intent(in) :: lu(:, :) !! factored extended band (upper+2*lower+1,n)
+    recursive subroutine lu_solve_banded_complex_matrix(lu, lower, upper, ipiv, b, x, status, trans)
+        !! Solve normal, transpose or adjoint systems from reusable band LU factors.
+        !! @dimension r = size(lu,1)
+        !! @require r >= 0
+        !! @dimension n = size(lu,2)
+        !! @require n >= 0
+        !! @dimension h = size(b,2)
+        !! @require h >= 0
+        !! Valid n>=1; all numerical input entries, including band padding, must be finite.
+        !! 0<=lower,upper<n; compact storage uses ab(upper+1+i-j,j)=A(i,j).
+        !! r=upper+2*lower+1.
+        !! Recorded row swaps satisfy i<=ipiv(i)<=min(n,i+lower), not a final permutation.
+        !! h=size(b,2)>=0; zero right-hand-side columns are permitted.
+        complex(dp), intent(in) :: lu(:, :) !! shape (r,n); extended-band LU factors including pivot fill
         integer, intent(in) :: lower !! number of subdiagonals
         integer, intent(in) :: upper !! number of superdiagonals
-        integer, intent(in) :: ipiv(:) !! one-based pivot rows returned by factorization
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solutions, shape (n,nrhs); zero on failure
+        integer, intent(in) :: ipiv(:) !! shape (n); one-based row swaps; i<=ipiv(i)<=min(n,i+lower)
+        complex(dp), intent(in) :: b(:, :) !! shape (n,h); right-hand side columns; zero columns are permitted
+        complex(dp), intent(out) :: x(:, :) !! shape (n,h); solution; zero on native failure
         integer, intent(out) :: status !! linalg_status_* result
-        character(len=1), intent(in), optional :: trans !! N: A, T: transpose, C: conjugate transpose
+        character(len=1), intent(in), optional :: trans !! 'N', 'T', or 'C'; default 'N'
         complex(dp) :: temp(size(b,2)), multiplier
         integer :: n, offset, k, i, j, p
         character(len=1) :: op
@@ -824,12 +1020,12 @@ contains
         status=linalg_status_success
     end subroutine lu_solve_banded_complex_matrix
 
-    pure logical function finite_real(a) result(ok)
+    recursive pure logical function finite_real(a) result(ok)
         real(dp), intent(in) :: a(:, :) !! real matrix tested for finite entries
         ok = all(ieee_is_finite(a))
     end function finite_real
 
-    pure logical function finite_complex(a) result(ok)
+    recursive pure logical function finite_complex(a) result(ok)
         complex(dp), intent(in) :: a(:, :) !! complex matrix tested for finite entries
         ok = all(ieee_is_finite(real(a, dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_complex

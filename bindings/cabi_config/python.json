@@ -23051,6 +23051,90 @@
           "check_finite": true
         }
       }
+    },
+    "banded_real": {
+      "manifests": [
+        "bindings/cabi_config/banded_real.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "lu_solve_banded": {
+          "trans": "N"
+        },
+        "solveh_banded": {
+          "lower": false
+        },
+        "cholesky_banded": {
+          "lower": false
+        },
+        "cho_solve_banded": {
+          "lower": false
+        }
+      },
+      "output_dimensions": {
+        "lu_factor_banded": {
+          "t": 0
+        }
+      }
+    },
+    "banded_real_matrix": {
+      "manifests": [
+        "bindings/cabi_config/banded_real_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "lu_solve_banded": {
+          "trans": "N"
+        },
+        "solveh_banded": {
+          "lower": false
+        },
+        "cho_solve_banded": {
+          "lower": false
+        }
+      }
+    },
+    "banded_complex": {
+      "manifests": [
+        "bindings/cabi_config/banded_complex.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "lu_solve_banded": {
+          "trans": "N"
+        },
+        "solveh_banded": {
+          "lower": false
+        },
+        "cholesky_banded": {
+          "lower": false
+        },
+        "cho_solve_banded": {
+          "lower": false
+        }
+      },
+      "output_dimensions": {
+        "lu_factor_banded": {
+          "t": 0
+        }
+      }
+    },
+    "banded_complex_matrix": {
+      "manifests": [
+        "bindings/cabi_config/banded_complex_matrix.json"
+      ],
+      "prefix": "",
+      "defaults": {
+        "lu_solve_banded": {
+          "trans": "N"
+        },
+        "solveh_banded": {
+          "lower": false
+        },
+        "cho_solve_banded": {
+          "lower": false
+        }
+      }
     }
   },
   "reduction_facades": {

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2798,
+    "array_adapters": 2802,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4103,
-    "python": 4010,
+    "exports": 4109,
+    "python": 4016,
     "scalar": 1192
   },
   "procedures": [
@@ -19985,6 +19985,46 @@
       "module": "scifort_linalg",
       "procedure": "symmetric_eigen_jacobi",
       "python": "linalg.symmetric_eigen_jacobi"
+    },
+    {
+      "array_adapter": "scifort_complex_cho_solve_banded_matrix_f64",
+      "module": "scifort_linalg_banded",
+      "procedure": "cho_solve_banded",
+      "python": "banded_complex_matrix.cho_solve_banded"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed packed-band manifest.",
+      "module": "scifort_linalg_banded",
+      "procedure": "cholesky_banded",
+      "python": "banded_complex.cholesky_banded",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Covered by another reviewed packed-band manifest.",
+      "module": "scifort_linalg_banded",
+      "procedure": "lu_factor_banded",
+      "python": "banded_complex.lu_factor_banded",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_complex_lu_solve_banded_matrix_f64",
+      "module": "scifort_linalg_banded",
+      "procedure": "lu_solve_banded",
+      "python": "banded_complex_matrix.lu_solve_banded"
+    },
+    {
+      "array_adapter": "scifort_complex_solve_banded_matrix_f64",
+      "module": "scifort_linalg_banded",
+      "procedure": "solve_banded",
+      "python": "banded_complex_matrix.solve_banded"
+    },
+    {
+      "array_adapter": "scifort_complex_solveh_banded_matrix_f64",
+      "module": "scifort_linalg_banded",
+      "procedure": "solveh_banded",
+      "python": "banded_complex_matrix.solveh_banded"
     },
     {
       "bulk_generated": false,

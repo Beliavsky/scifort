@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_banded.f90",
+  "module": "scifort_linalg_banded",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_banded_complex_matrix",
+  "header_guard": "SCIFORT_GENERATED_BANDED_COMPLEX_MATRIX_H",
+  "functions": {},
+  "generic_specifics": {
+    "solve_banded": "solve_banded_complex_matrix",
+    "lu_solve_banded": "lu_solve_banded_complex_matrix",
+    "solveh_banded": "solveh_banded_complex_matrix",
+    "cho_solve_banded": "cho_solve_banded_complex_matrix"
+  },
+  "excluded": {
+    "lu_factor_banded": "Covered by another reviewed packed-band manifest.",
+    "cholesky_banded": "Covered by another reviewed packed-band manifest."
+  },
+  "argument_docs": {
+    "r": "number of input packed-band rows",
+    "n": "candidate matrix order",
+    "t": "extended LU rows; upper+2*lower+1",
+    "h": "right-hand-side column count"
+  },
+  "subroutines": {
+    "solve_banded": {
+      "symbol": "scifort_complex_solve_banded_matrix_f64",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "ab": [
+          "r",
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve a general compact-band system using pivoted band LU.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "ab": "compact band; all entries including padding must be finite",
+        "lower": "number of subdiagonals",
+        "upper": "number of superdiagonals",
+        "b": "right-hand side columns; zero columns are permitted",
+        "x": "solution; zero on native failure",
+        "status": "linalg_status_* result"
+      },
+      "integer_limits": {
+        "lower": {
+          "minimum": 0,
+          "maximum": 715827882
+        },
+        "upper": {
+          "minimum": 0,
+          "maximum": 715827882
+        }
+      }
+    },
+    "lu_solve_banded": {
+      "symbol": "scifort_complex_lu_solve_banded_matrix_f64",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "lu": [
+          "r",
+          "n"
+        ],
+        "ipiv": [
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve normal, transpose or adjoint systems from reusable band LU factors.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "lu": "extended-band LU factors including pivot fill",
+        "lower": "number of subdiagonals",
+        "upper": "number of superdiagonals",
+        "ipiv": "one-based row swaps; i<=ipiv(i)<=min(n,i+lower)",
+        "b": "right-hand side columns; zero columns are permitted",
+        "x": "solution; zero on native failure",
+        "status": "linalg_status_* result",
+        "trans": "'N', 'T', or 'C'; default 'N'"
+      },
+      "integer_limits": {
+        "lower": {
+          "minimum": 0,
+          "maximum": 715827882
+        },
+        "upper": {
+          "minimum": 0,
+          "maximum": 715827882
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "C": 2
+        }
+      }
+    },
+    "solveh_banded": {
+      "symbol": "scifort_complex_solveh_banded_matrix_f64",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "ab": [
+          "r",
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve a symmetric or Hermitian positive-definite packed-band system.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "ab": "compact band; all entries including padding must be finite",
+        "b": "right-hand side columns; zero columns are permitted",
+        "x": "solution; zero on native failure",
+        "status": "success or diagnostic",
+        "lower": "packed triangle used, default upper"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cho_solve_banded": {
+      "symbol": "scifort_complex_cho_solve_banded_matrix_f64",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "h",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cb": [
+          "r",
+          "n"
+        ],
+        "b": [
+          "n",
+          "h"
+        ],
+        "x": [
+          "n",
+          "h"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve a positive-definite system from a packed-band Cholesky factor.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cb": "packed lower or upper Cholesky factor",
+        "b": "right-hand side columns; zero columns are permitted",
+        "x": "solution; zero on native failure",
+        "status": "status code",
+        "lower": ".true. for packed L; default packed U"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/banded_complex_matrix_generated.f90",
+    "header": "include/scifort_generated_banded_complex_matrix.h",
+    "coverage": "bindings/cabi_config/banded_complex_matrix_coverage.json",
+    "shape_documentation": "docs/banded_complex_matrix_shapes.md"
+  }
+}

@@ -1,3 +1,19 @@
+## Packed-band solver language interfaces
+
+The four packed-band manifests, generated explicit-shape adapters, Python storage
+facade and interface fixtures are original MIT code. They call the existing public
+`scifort_linalg_banded` generics and introduce no numerical solver, external
+implementation, dependency, coefficient or license text. The banded numerical
+implementation retains its existing provenance and source notices.
+
+Native changes add procedure-purpose/shape documentation and explicit recursion
+attributes after review found no saved numerical state. AST comparison preserves
+executable statements, imports, argument lists and expanded declarations.
+Independent SciPy/NumPy reference checks and direct native/C comparisons validate
+the adapters; fixture storage setup is original test code. See
+`docs/banded_c_api.md` for layout, bandwidth bounds, pivot, status and validation
+contracts. Band LU factorization/solving is labeled as a SciFort extension.
+
 ## Complex scalar and fixed character transport
 
 The six consuming dense-solver manifests, generated adapters, Python layout

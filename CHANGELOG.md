@@ -1,3 +1,14 @@
+## 2026-12-11 - Packed-band solver interfaces
+
+- Generate all 20 real/complex packed-band solve and reusable LU/Cholesky
+  overloads, including matrix RHS, extended pivot-fill storage and adjoint solves.
+- Add Python storage/pivot conventions and caller-owned reusable band factors;
+  label band LU factorization and solving as SciFort extensions.
+- Document native shape constraints and reviewed reentry paths without changing
+  numerical statements. Check geometry before allocating extended LU outputs.
+- Validate native/C exact agreement, strict C/C++ clients, reference solutions,
+  concurrent calls, original solver assertions and dependent banded eigen tests.
+
 ## 2026-12-11 - Dense solve and reusable factor interfaces
 
 - Generate 22 real/complex triangular, reusable LU/Cholesky, determinant and

@@ -17,6 +17,14 @@ class QRFactor(NamedTuple):
     pivots: object
 
 
+class BandedLUFactor(NamedTuple):
+    """SciFort extension: caller-owned band LU, zero-based row swaps and bandwidths."""
+    lu: np.ndarray
+    pivots: np.ndarray
+    lower: int
+    upper: int
+
+
 def _numeric(value,name,rank):
     array=np.asarray(value)
     if array.dtype.kind not in 'biufc':raise TypeError(f'{name} must contain numeric values')
@@ -335,3 +343,65 @@ class LinearAlgebra:
         a=_numeric(a,'a',2)
         group=self._decompositions['det_inv_complex' if np.iscomplexobj(a) else 'det_inv_real']
         return self._checked(group.inv(a,check_finite=check_finite))['inverse']
+
+    @staticmethod
+    def _bandwidths(widths):
+        if not isinstance(widths,(tuple,list)) or len(widths)!=2:
+            raise TypeError('bandwidths must be a pair (lower, upper)')
+        for value in widths:
+            if isinstance(value,(bool,np.bool_)) or not isinstance(value,(int,np.integer)):
+                raise TypeError('bandwidths must be integers')
+            if not 0<=value<=715827882:
+                raise ValueError('bandwidths must be between 0 and 715827882')
+        return tuple(int(v) for v in widths)
+
+    def _banded_group(self,ab,b=None):
+        name='banded_complex' if np.iscomplexobj(ab) or np.iscomplexobj(b) else 'banded_real'
+        if b is not None and b.ndim==2:name+='_matrix'
+        return self._decompositions[name]
+
+    def solve_banded(self,l_and_u,ab,b):
+        """Solve from compact diagonals ab[u+i-j,j]=A[i,j]; all padding is finite-checked."""
+        lower,upper=self._bandwidths(l_and_u)
+        ab=_numeric(ab,'ab',2);b=self._right_hand_side(b)
+        return self._checked(self._banded_group(ab,b).solve_banded(ab,lower,upper,b))['x']
+
+    def lu_factor_banded(self,l_and_u,ab):
+        """SciFort extension: return reusable extended-band LU with zero-based row swaps."""
+        lower,upper=self._bandwidths(l_and_u);ab=_numeric(ab,'ab',2)
+        if not ab.shape[1] or max(lower,upper)>=ab.shape[1] or ab.shape[0]!=lower+upper+1:
+            raise ValueError('compact band requires n>=1, lower/upper<n and lower+upper+1 rows')
+        out=self._checked(self._banded_group(ab).lu_factor_banded(ab,lower,upper,t=upper+2*lower+1))
+        return BandedLUFactor(out['lu'],out['ipiv']-1,lower,upper)
+
+    def lu_solve_banded(self,factor,b,trans=0):
+        """SciFort extension: solve from band LU, row swaps and recorded bandwidths."""
+        if not isinstance(factor,(tuple,list)) or len(factor)!=4:
+            raise TypeError('factor must contain LU, pivot indices, lower and upper bandwidths')
+        lu=_numeric(factor[0],'lu',2);piv=np.asarray(factor[1]);n=lu.shape[1]
+        lower,upper=self._bandwidths((factor[2],factor[3]));indices=np.arange(n)
+        if piv.ndim!=1 or piv.shape!=(n,) or piv.dtype.kind not in 'iu':
+            raise TypeError('pivot indices must be an integer vector matching the factor order')
+        if np.any(piv<indices) or np.any(piv>=np.minimum(n,indices+lower+1)):
+            raise ValueError('row swaps must satisfy i <= piv[i] <= min(n-1,i+lower)')
+        b=self._right_hand_side(b)
+        return self._checked(self._banded_group(lu,b).lu_solve_banded(
+            lu,lower,upper,piv.astype(np.int64)+1,b,trans=self._transpose(trans)))['x']
+
+    def solveh_banded(self,ab,b,lower=False):
+        """Solve a positive-definite band system; the stored triangle determines the matrix."""
+        ab=_numeric(ab,'ab',2);b=self._right_hand_side(b)
+        return self._checked(self._banded_group(ab,b).solveh_banded(ab,b,lower=lower))['x']
+
+    def cholesky_banded(self,ab,lower=False):
+        """Return a reusable packed Cholesky factor with the same band/triangle layout."""
+        ab=_numeric(ab,'ab',2)
+        return self._checked(self._banded_group(ab).cholesky_banded(ab,lower=lower))['cb']
+
+    def cho_solve_banded(self,cb_and_lower,b):
+        """Solve from a packed Cholesky factor and its lower/upper selector."""
+        if not isinstance(cb_and_lower,(tuple,list)) or len(cb_and_lower)!=2:
+            raise TypeError('cb_and_lower must contain the factor and triangle selector')
+        cb=_numeric(cb_and_lower[0],'cb',2);b=self._right_hand_side(b)
+        return self._checked(self._banded_group(cb,b).cho_solve_banded(
+            cb,b,lower=cb_and_lower[1]))['x']

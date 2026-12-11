@@ -127,6 +127,8 @@ Four affected Hermitian and LU/eigenvalue integration checks also passed in a
 checked build. The Python example above was executed against the focused library.
 All 1,383 generated pipeline artifacts passed the freshness check; static review
 preserved 273 existing individual C headers and 4,338 generated Python signatures.
+The complete generator suite passed 232 tests; the final complex-scalar shape
+documentation checks also passed separately after their fixture was extended.
 
 The shared native reentry change has a full `fpm test` checkpoint in progress;
 that run began before these generated adapters were emitted. A full final-state
