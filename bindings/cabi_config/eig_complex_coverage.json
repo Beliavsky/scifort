@@ -122,5 +122,5 @@
   ],
   "public_api_count": 2,
   "source": "src/linalg_general_eigen.f90",
-  "source_sha256": "d3c549254dcf57ce5c3ba0c54bd41a016a47d1f9038f4c898128f89c3441edb9"
+  "source_sha256": "6305b2463886cbc40c1fc89ff17062bce8673c78a0c64524ea5e2b2e59d33282"
 }
