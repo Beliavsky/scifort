@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2899,
+    "array_adapters": 2914,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4193,
-    "python": 4091,
+    "exports": 4208,
+    "python": 4106,
     "scalar": 1192
   },
   "procedures": [
@@ -1326,6 +1326,90 @@
       "python": "binomial.sf",
       "scalar": "scifort_binomial_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_block_create_c128",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_complex",
+      "python": "block_diagonal.block_complex"
+    },
+    {
+      "array_adapter": "scifort_block_diag_complex_r2",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_diag_complex_2",
+      "python": "block_diagonal.block_diag_complex_2"
+    },
+    {
+      "array_adapter": "scifort_block_diag_complex_r3",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_diag_complex_3",
+      "python": "block_diagonal.block_diag_complex_3"
+    },
+    {
+      "array_adapter": "scifort_block_diag_i32_r2",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_diag_i32_2",
+      "python": "block_diagonal.block_diag_i32_2"
+    },
+    {
+      "array_adapter": "scifort_block_diag_i32_r3",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_diag_i32_3",
+      "python": "block_diagonal.block_diag_i32_3"
+    },
+    {
+      "array_adapter": "scifort_block_diag_i64_r2",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_diag_i64_2",
+      "python": "block_diagonal.block_diag_i64_2"
+    },
+    {
+      "array_adapter": "scifort_block_diag_i64_r3",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_diag_i64_3",
+      "python": "block_diagonal.block_diag_i64_3"
+    },
+    {
+      "array_adapter": "scifort_block_diag_real_r2",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_diag_real_2",
+      "python": "block_diagonal.block_diag_real_2"
+    },
+    {
+      "array_adapter": "scifort_block_diag_real_r3",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_diag_real_3",
+      "python": "block_diagonal.block_diag_real_3"
+    },
+    {
+      "array_adapter": "scifort_block_create_i32",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_i32",
+      "python": "block_diagonal.block_i32"
+    },
+    {
+      "array_adapter": "scifort_block_create_i64",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_i64",
+      "python": "block_diagonal.block_i64"
+    },
+    {
+      "array_adapter": "scifort_block_create_f64",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_real",
+      "python": "block_diagonal.block_real"
+    },
+    {
+      "array_adapter": "scifort_block_release",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "block_release",
+      "python": "block_diagonal.block_release"
+    },
+    {
+      "array_adapter": "scifort_block_shape",
+      "module": "scifort_block_diag_bridge",
+      "procedure": "blocks_shape",
+      "python": "block_diagonal.blocks_shape"
     },
     {
       "bulk": "scifort_boltzmann_cdf_vec_f64",
@@ -20266,6 +20350,12 @@
       "module": "scifort_linalg_hilbert",
       "procedure": "invhilbert_exact_decimal",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_khatri_rao_c_c_32",
+      "module": "scifort_linalg_khatri_rao",
+      "procedure": "khatri_rao",
+      "python": "khatri_rao_c_c_32.khatri_rao"
     },
     {
       "array_adapter": "scifort_matrix_leslie_cc_batch_leslie_f64",

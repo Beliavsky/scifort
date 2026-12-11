@@ -1,3 +1,14 @@
+## 2026-12-11 - Generated columnwise products and block assembly
+
+- Generate 78 methods from 65 reviewed manifests, covering all Khatri-Rao type
+  and rank combinations and all tagged block construction/assembly paths.
+- Add reusable borrowed opaque-handle arrays, with typed list validation,
+  retained owners and ordered close/call locks in Python.
+- Query block geometry through the existing native validator; preserve integer
+  precision, type checks, empty extents and native singleton broadcasting.
+- Document native assumed-shape relationships and add checked/optimized
+  native/C/Python and strict C/C++ integration tests.
+
 ## 2026-12-11 - Checked Khatri-Rao integer products
 
 - Detect nonrepresentable products in all 16 integer overloads, including mixed

@@ -171,6 +171,10 @@ def markdown(config, entries):
             lines += [f"`{arg}` is an opaque `{handle['type']}` handle, transported as `void *` input",
                       'or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.',
                       f"Release ownership using `{handle['release_symbol']}`; copied aliases become invalid.", '']
+        for arg,handle in entry.get('borrowed_handle_arrays',{}).items():
+            lines += [f"`{arg}` borrows a rank-one array of `{handle['type']}` handles as `void *const *`.",
+                      'Repeated entries are permitted. Keep all objects alive; no ownership is transferred.',
+                      'Python freezes the list and locks all distinct owners through native execution.', '']
         if entry.get('synthetic_status'):
             lines += ['The adapter appends a call-level status; the native subroutine has no status argument.',
                       'Status 0 retains native numerical NaN/infinity; invalid extents preserve outputs.', '']

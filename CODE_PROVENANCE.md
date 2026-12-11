@@ -1,3 +1,21 @@
+## Columnwise product and tagged block language interfaces
+
+The borrowed-handle-array validator/emitter/runtime, independent counter fixture,
+sixty-five consuming manifests, generated adapters/headers, Python facade and
+block-ownership bridge are original MIT code. The bridge calls native `as_block`,
+`block_diag` and the new `block_diag_shape` query. That query delegates to the
+existing private validator; no diagonal-placement or product algorithm is
+implemented in Python or the generator. Existing numerical notices and references
+remain authoritative. No third-party implementation, coefficient or dependency is
+imported. SciPy 1.15.3 supplies independent test outputs without source translation.
+
+Native tagged constructors and assembly procedures gain purpose/shape comments;
+their original executable statements are preserved. The new query adds validated
+kind/rank selection and zeroes failed dimension results. Khatri-Rao's separate
+integer range correction is recorded below. All explicit-shape and C adapters
+are pipeline outputs; the reviewed project bridge handles native object ownership
+and rank-dependent constructor dispatch. See `docs/matrix_products_c_api.md`.
+
 ## Checked Khatri-Rao integer products
 
 The private integer-product bounds checks and boundary tests are original MIT

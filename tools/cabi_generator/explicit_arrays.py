@@ -13,6 +13,7 @@ import optional_scalars as optional_scalar_support
 import explicit_input_shapes
 import input_presence
 import complex_scalars
+import borrowed_handles
 
 from fparser.two import Fortran2003 as F
 
@@ -32,7 +33,7 @@ def prepare(config, api, identifier, source_lines):
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
                            'optional_outputs', 'character_inputs', 'optional_scalars', 'recursive_adapter',
-                           'nullable_callbacks',
+                           'nullable_callbacks', 'borrowed_handle_arrays',
                            'explicit_input_shapes', 'required_optional_outputs'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
@@ -118,6 +119,8 @@ def prepare(config, api, identifier, source_lines):
                 identifier(handle[field])
             if arg in codecs:
                 raise ValueError(f'{name}: opaque handle cannot also be a state codec')
+        borrowed=borrowed_handles.prepare(policy,native_args,identifier,handles,codecs,
+                                         callbacks,is_function)
         if set(codecs) - set(native_args):
             raise ValueError(f'{name}: state codecs must name native arguments')
         optional_arrays = policy.get('optional_arrays', {})
@@ -256,6 +259,12 @@ def prepare(config, api, identifier, source_lines):
             if arg not in declared:
                 raise ValueError(f"{name}: {arg} needs an explicit declaration")
             dtype, attrs, entity = declared[arg]
+            if arg in borrowed:
+                borrowed_handles.validate_native(dtype,attrs,entity)
+                if arg==status or arg in logical_inputs or arg in promoted or arg in presence_arrays:
+                    raise ValueError('borrowed handles cannot be optional, logical or status arguments')
+                metadata[arg]=dict(intent='in',rank=1,category='handle_array')
+                continue
             if arg in handles:
                 intent = next((v for v in ('in', 'out', 'inout') if f'intent({v})' in attrs), None)
                 if (str(dtype).lower().replace(' ', '') != 'type(c_ptr)' or intent is None
@@ -488,6 +497,8 @@ def prepare(config, api, identifier, source_lines):
             entry['state_codecs'] = codecs
         if handles:
             entry['opaque_handles'] = handles
+        if borrowed:
+            entry['borrowed_handle_arrays']=borrowed
         if synthetic_status:
             entry.update(native_args=native_args, synthetic_status=True)
         if optional_arrays:
@@ -513,6 +524,7 @@ def prepare(config, api, identifier, source_lines):
     symbols = {e['policy']['symbol']: e for e in entries}
     for entry in entries:
         handles=list(entry.get('opaque_handles', {}).values())
+        handles+=list(entry.get('borrowed_handle_arrays',{}).values())
         handles += [rule['result_handle'] for rule in entry.get('callbacks',{}).values()
                     if callback_support.owned_output_callbacks.is_output(rule)]
         for handle in handles:
@@ -597,6 +609,7 @@ def emit(entry, index, config):
             line += term
         formal_lines.append(line)
     prefix = "recursive " if (entry.get("callbacks") or entry.get("opaque_handles")
+                             or entry.get('borrowed_handle_arrays')
                              or policy.get('recursive_adapter')) else ""
     lines = [f"    {prefix}subroutine {symbol}( &", *formal_lines,
              f'        bind(c, name="{symbol}")', f"        !! {policy['description']}"]
@@ -628,6 +641,9 @@ def emit(entry, index, config):
             elif info['category'] == 'handle':
                 declaration = f'type(c_ptr){value}, intent({intent})'
                 ctype = 'void *' if value else 'void **'
+            elif info['category']=='handle_array':
+                declaration='type(c_ptr), intent(in)'
+                ctype='void *const *'
             elif info['category'] == 'logical':
                 declaration = "integer(c_int), value, intent(in)"
                 ctype = "int"
@@ -1073,6 +1089,12 @@ def emit(entry, index, config):
                 ' * Newly owned handles are staged; C callback failure releases them before returning.',
                 ' * Existing caller handle slots remain unchanged on callback failure.',
                 ' * Native destructors must be infallible for valid newly owned objects.']
+    if entry.get('borrowed_handle_arrays'):
+        record['borrowed_handle_arrays']=entry['borrowed_handle_arrays']
+        header[-3:-3]=[
+            ' * Pointer arrays borrow live handles of the reviewed type for the duration of the call.',
+            ' * Repeated input handles are permitted; no ownership is transferred.',
+            ' * Keep every referenced object alive and exclude concurrent destruction or mutation.']
     if entry.get('optional_arrays'):
         record['optional_arrays'] = entry['optional_arrays']
         header[-3:-3] = [' * Optional-array flags: 0 absent, 1 present; other values preserve outputs and return invalid status.',

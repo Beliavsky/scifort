@@ -19,6 +19,7 @@
     "bessel_zeros",
     "beta_pairs",
     "binned_statistics_slices",
+    "block_diagonal",
     "bvp",
     "carlson_elliptic_values",
     "censored_bridge",
@@ -80,6 +81,70 @@
     "jacobi_elliptic_values",
     "kde_bridge",
     "kelvin_values",
+    "khatri_rao_c_c_22",
+    "khatri_rao_c_c_23",
+    "khatri_rao_c_c_32",
+    "khatri_rao_c_c_33",
+    "khatri_rao_c_i32_22",
+    "khatri_rao_c_i32_23",
+    "khatri_rao_c_i32_32",
+    "khatri_rao_c_i32_33",
+    "khatri_rao_c_i64_22",
+    "khatri_rao_c_i64_23",
+    "khatri_rao_c_i64_32",
+    "khatri_rao_c_i64_33",
+    "khatri_rao_c_r_22",
+    "khatri_rao_c_r_23",
+    "khatri_rao_c_r_32",
+    "khatri_rao_c_r_33",
+    "khatri_rao_i32_c_22",
+    "khatri_rao_i32_c_23",
+    "khatri_rao_i32_c_32",
+    "khatri_rao_i32_c_33",
+    "khatri_rao_i32_i32_22",
+    "khatri_rao_i32_i32_23",
+    "khatri_rao_i32_i32_32",
+    "khatri_rao_i32_i32_33",
+    "khatri_rao_i32_i64_22",
+    "khatri_rao_i32_i64_23",
+    "khatri_rao_i32_i64_32",
+    "khatri_rao_i32_i64_33",
+    "khatri_rao_i32_r_22",
+    "khatri_rao_i32_r_23",
+    "khatri_rao_i32_r_32",
+    "khatri_rao_i32_r_33",
+    "khatri_rao_i64_c_22",
+    "khatri_rao_i64_c_23",
+    "khatri_rao_i64_c_32",
+    "khatri_rao_i64_c_33",
+    "khatri_rao_i64_i32_22",
+    "khatri_rao_i64_i32_23",
+    "khatri_rao_i64_i32_32",
+    "khatri_rao_i64_i32_33",
+    "khatri_rao_i64_i64_22",
+    "khatri_rao_i64_i64_23",
+    "khatri_rao_i64_i64_32",
+    "khatri_rao_i64_i64_33",
+    "khatri_rao_i64_r_22",
+    "khatri_rao_i64_r_23",
+    "khatri_rao_i64_r_32",
+    "khatri_rao_i64_r_33",
+    "khatri_rao_r_c_22",
+    "khatri_rao_r_c_23",
+    "khatri_rao_r_c_32",
+    "khatri_rao_r_c_33",
+    "khatri_rao_r_i32_22",
+    "khatri_rao_r_i32_23",
+    "khatri_rao_r_i32_32",
+    "khatri_rao_r_i32_33",
+    "khatri_rao_r_i64_22",
+    "khatri_rao_r_i64_23",
+    "khatri_rao_r_i64_32",
+    "khatri_rao_r_i64_33",
+    "khatri_rao_r_r_22",
+    "khatri_rao_r_r_23",
+    "khatri_rao_r_r_32",
+    "khatri_rao_r_r_33",
     "lambert_values",
     "legendre_elliptic_values",
     "likelihood_bridge",
@@ -890,6 +955,10 @@
       "src/kinds.f90",
       "src/stats/binomial.f90"
     ],
+    "src/c_api/block_diag_bridge.f90": [
+      "src/kinds.f90",
+      "src/linalg_block_diag.f90"
+    ],
     "src/c_api/boltzmann_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/boltzmann.f90"
@@ -1304,6 +1373,10 @@
     ],
     "src/c_api/generated/binomial_generated.f90": [
       "src/c_api/binomial_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/block_diagonal_generated.f90": [
+      "src/c_api/block_diag_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/boltzmann_generated.f90": [
@@ -1867,6 +1940,262 @@
     "src/c_api/generated/kelvin_values_generated.f90": [
       "src/c_api/kelvin_values_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_c_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_c_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_c_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_c_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_i32_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_i32_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_i32_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_i32_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_i64_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_i64_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_i64_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_i64_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_r_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_r_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_r_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_c_r_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_c_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_c_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_c_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_c_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_i32_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_i32_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_i32_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_i32_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_i64_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_i64_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_i64_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_i64_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_r_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_r_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_r_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i32_r_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_c_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_c_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_c_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_c_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_i32_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_i32_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_i32_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_i32_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_i64_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_i64_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_i64_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_i64_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_r_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_r_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_r_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_i64_r_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_c_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_c_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_c_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_c_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_i32_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_i32_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_i32_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_i32_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_i64_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_i64_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_i64_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_i64_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_r_22_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_r_23_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_r_32_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
+    ],
+    "src/c_api/generated/khatri_rao_r_r_33_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_khatri_rao.f90"
     ],
     "src/c_api/generated/ksone_generated.f90": [
       "src/c_api/ksone_probability_bridge.f90",
@@ -4197,6 +4526,10 @@
       "src/kinds.f90",
       "src/linalg.f90"
     ],
+    "src/linalg_block_diag.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_circulant.f90": [
       "src/kinds.f90",
       "src/linalg.f90",
@@ -4282,6 +4615,10 @@
       "src/linalg.f90"
     ],
     "src/linalg_hilbert.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
+    "src/linalg_khatri_rao.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
     ],
@@ -6192,6 +6529,7 @@
     "scifort_binned_statistic_bridge": "src/c_api/binned_statistic_bridge.f90",
     "scifort_binomial": "src/stats/binomial.f90",
     "scifort_binomial_probability_bridge": "src/c_api/binomial_probability_bridge.f90",
+    "scifort_block_diag_bridge": "src/c_api/block_diag_bridge.f90",
     "scifort_boltzmann": "src/stats/boltzmann.f90",
     "scifort_boltzmann_probability_bridge": "src/c_api/boltzmann_probability_bridge.f90",
     "scifort_bradford": "src/stats/bradford.f90",
@@ -6230,6 +6568,7 @@
     "scifort_c_api_generated_betaprime": "src/c_api/generated/betaprime_generated.f90",
     "scifort_c_api_generated_binned_statistic": "src/c_api/generated/binned_statistic_generated.f90",
     "scifort_c_api_generated_binomial": "src/c_api/generated/binomial_generated.f90",
+    "scifort_c_api_generated_block_diagonal": "src/c_api/generated/block_diagonal_generated.f90",
     "scifort_c_api_generated_boltzmann": "src/c_api/generated/boltzmann_generated.f90",
     "scifort_c_api_generated_bradford": "src/c_api/generated/bradford_generated.f90",
     "scifort_c_api_generated_burr": "src/c_api/generated/burr_generated.f90",
@@ -6368,6 +6707,70 @@
     "scifort_c_api_generated_kappa3": "src/c_api/generated/kappa3_generated.f90",
     "scifort_c_api_generated_kappa4": "src/c_api/generated/kappa4_generated.f90",
     "scifort_c_api_generated_kelvin_values": "src/c_api/generated/kelvin_values_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_c_22": "src/c_api/generated/khatri_rao_c_c_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_c_23": "src/c_api/generated/khatri_rao_c_c_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_c_32": "src/c_api/generated/khatri_rao_c_c_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_c_33": "src/c_api/generated/khatri_rao_c_c_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_i32_22": "src/c_api/generated/khatri_rao_c_i32_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_i32_23": "src/c_api/generated/khatri_rao_c_i32_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_i32_32": "src/c_api/generated/khatri_rao_c_i32_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_i32_33": "src/c_api/generated/khatri_rao_c_i32_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_i64_22": "src/c_api/generated/khatri_rao_c_i64_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_i64_23": "src/c_api/generated/khatri_rao_c_i64_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_i64_32": "src/c_api/generated/khatri_rao_c_i64_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_i64_33": "src/c_api/generated/khatri_rao_c_i64_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_r_22": "src/c_api/generated/khatri_rao_c_r_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_r_23": "src/c_api/generated/khatri_rao_c_r_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_r_32": "src/c_api/generated/khatri_rao_c_r_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_c_r_33": "src/c_api/generated/khatri_rao_c_r_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_c_22": "src/c_api/generated/khatri_rao_i32_c_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_c_23": "src/c_api/generated/khatri_rao_i32_c_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_c_32": "src/c_api/generated/khatri_rao_i32_c_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_c_33": "src/c_api/generated/khatri_rao_i32_c_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_i32_22": "src/c_api/generated/khatri_rao_i32_i32_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_i32_23": "src/c_api/generated/khatri_rao_i32_i32_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_i32_32": "src/c_api/generated/khatri_rao_i32_i32_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_i32_33": "src/c_api/generated/khatri_rao_i32_i32_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_i64_22": "src/c_api/generated/khatri_rao_i32_i64_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_i64_23": "src/c_api/generated/khatri_rao_i32_i64_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_i64_32": "src/c_api/generated/khatri_rao_i32_i64_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_i64_33": "src/c_api/generated/khatri_rao_i32_i64_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_r_22": "src/c_api/generated/khatri_rao_i32_r_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_r_23": "src/c_api/generated/khatri_rao_i32_r_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_r_32": "src/c_api/generated/khatri_rao_i32_r_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i32_r_33": "src/c_api/generated/khatri_rao_i32_r_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_c_22": "src/c_api/generated/khatri_rao_i64_c_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_c_23": "src/c_api/generated/khatri_rao_i64_c_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_c_32": "src/c_api/generated/khatri_rao_i64_c_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_c_33": "src/c_api/generated/khatri_rao_i64_c_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_i32_22": "src/c_api/generated/khatri_rao_i64_i32_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_i32_23": "src/c_api/generated/khatri_rao_i64_i32_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_i32_32": "src/c_api/generated/khatri_rao_i64_i32_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_i32_33": "src/c_api/generated/khatri_rao_i64_i32_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_i64_22": "src/c_api/generated/khatri_rao_i64_i64_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_i64_23": "src/c_api/generated/khatri_rao_i64_i64_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_i64_32": "src/c_api/generated/khatri_rao_i64_i64_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_i64_33": "src/c_api/generated/khatri_rao_i64_i64_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_r_22": "src/c_api/generated/khatri_rao_i64_r_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_r_23": "src/c_api/generated/khatri_rao_i64_r_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_r_32": "src/c_api/generated/khatri_rao_i64_r_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_i64_r_33": "src/c_api/generated/khatri_rao_i64_r_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_c_22": "src/c_api/generated/khatri_rao_r_c_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_c_23": "src/c_api/generated/khatri_rao_r_c_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_c_32": "src/c_api/generated/khatri_rao_r_c_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_c_33": "src/c_api/generated/khatri_rao_r_c_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_i32_22": "src/c_api/generated/khatri_rao_r_i32_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_i32_23": "src/c_api/generated/khatri_rao_r_i32_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_i32_32": "src/c_api/generated/khatri_rao_r_i32_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_i32_33": "src/c_api/generated/khatri_rao_r_i32_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_i64_22": "src/c_api/generated/khatri_rao_r_i64_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_i64_23": "src/c_api/generated/khatri_rao_r_i64_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_i64_32": "src/c_api/generated/khatri_rao_r_i64_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_i64_33": "src/c_api/generated/khatri_rao_r_i64_33_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_r_22": "src/c_api/generated/khatri_rao_r_r_22_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_r_23": "src/c_api/generated/khatri_rao_r_r_23_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_r_32": "src/c_api/generated/khatri_rao_r_r_32_generated.f90",
+    "scifort_c_api_generated_khatri_rao_r_r_33": "src/c_api/generated/khatri_rao_r_r_33_generated.f90",
     "scifort_c_api_generated_ksone": "src/c_api/generated/ksone_generated.f90",
     "scifort_c_api_generated_kstwo": "src/c_api/generated/kstwo_generated.f90",
     "scifort_c_api_generated_kstwobign": "src/c_api/generated/kstwobign_generated.f90",
@@ -6903,6 +7306,7 @@
     "scifort_linalg_banded": "src/linalg_banded.f90",
     "scifort_linalg_banded_eigen": "src/linalg_banded_eigen.f90",
     "scifort_linalg_banded_tridiagonal": "src/linalg_banded_tridiagonal.f90",
+    "scifort_linalg_block_diag": "src/linalg_block_diag.f90",
     "scifort_linalg_circulant": "src/linalg_circulant.f90",
     "scifort_linalg_companion": "src/linalg_companion.f90",
     "scifort_linalg_convolution_matrix": "src/linalg_convolution_matrix.f90",
@@ -6922,6 +7326,7 @@
     "scifort_linalg_helmert": "src/linalg_helmert.f90",
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
     "scifort_linalg_hilbert": "src/linalg_hilbert.f90",
+    "scifort_linalg_khatri_rao": "src/linalg_khatri_rao.f90",
     "scifort_linalg_leslie": "src/linalg_leslie.f90",
     "scifort_linalg_logarithm": "src/linalg_logarithm.f90",
     "scifort_linalg_lu": "src/linalg_lu.f90",
@@ -7329,6 +7734,7 @@
     "src/c_api/betaprime_probability_bridge.f90": "5fc4d285d0f18fac47b59f7357e9c8f16240ee396fd271320a017af048e8e0a6",
     "src/c_api/binned_statistic_bridge.f90": "45808fff285d74f8d76b3ca36c18efe7d0feb61ad7091120abbe276f830a805d",
     "src/c_api/binomial_probability_bridge.f90": "6d9ec5cdc76e752e55f9e75393954e5cc911d6ffefaa2b630d24c93d4d11ae98",
+    "src/c_api/block_diag_bridge.f90": "a6b2bd02c4f891dfa9ff23680af01b0f25770ce3927fa715b17aa1096b23b7fa",
     "src/c_api/boltzmann_probability_bridge.f90": "c8fd592772b556d618d1bcedd80e8b58b38794f9b72de9a741591cc2102cad32",
     "src/c_api/bradford_probability_bridge.f90": "9eda86ba6075565797e6aa8cfddfd8e61366953b88bf51051d519253ddc53b87",
     "src/c_api/burr12_probability_bridge.f90": "756ebcbc6bddd21bbaa2e759a23a8f74725ceaf003b358337bec088e2aad6fa2",
@@ -7420,6 +7826,7 @@
     "src/c_api/generated/betaprime_generated.f90": "e46612c8c565d17c7b95f83e03bc3139b727886aa2acb1d09a3d1e3f3ba5ff42",
     "src/c_api/generated/binned_statistic_generated.f90": "e5e8897eaf7531c678aeb6dc07583c511b4fbbca01f51d664bd2cb38e1355962",
     "src/c_api/generated/binomial_generated.f90": "b187c98fa321a98caebcc9dd5a96b67b7c6e11d0f8027cba6f0e73fdbf160c6d",
+    "src/c_api/generated/block_diagonal_generated.f90": "f5b39a96a2c0568ba0af12c0570330cf055fc8fee07e356595cb52c41745b9ff",
     "src/c_api/generated/boltzmann_generated.f90": "88dd1b11b1c3f1a6f65e726ac5d4a612bc873cc238a93de5e1664f163cd92f4c",
     "src/c_api/generated/bradford_generated.f90": "bbc5efa579e63e975f1bf93281c9ac0e3174a8a8a991c1fec54b477d39d17253",
     "src/c_api/generated/burr12_generated.f90": "15f32607a46093f31b1a352757bbb371c53dd292ceb89056973e6143f1465d5c",
@@ -7558,6 +7965,70 @@
     "src/c_api/generated/kappa3_generated.f90": "e7f5127eff5d51f821a0c33111fea9d90e728e638f56d5d2352aa7ca43ff5a23",
     "src/c_api/generated/kappa4_generated.f90": "10a571d6181f88938cd208349d09b2e41eb1c57732fb8224c6f7ec9f1e2f841f",
     "src/c_api/generated/kelvin_values_generated.f90": "d7138b408120d23248c9d695427f116289a06c9af0b3418b9d24cbda6bcdc081",
+    "src/c_api/generated/khatri_rao_c_c_22_generated.f90": "d87ba7311fab7714d0670dd2c8484c9060908d155a79534a0dd4ed5cc182192c",
+    "src/c_api/generated/khatri_rao_c_c_23_generated.f90": "c9ddad292a9c9c4368b5b4923d7c873184328a0ad05a057a35b7435e99045485",
+    "src/c_api/generated/khatri_rao_c_c_32_generated.f90": "60d17618bfb780ad4728a1c98b2d7d4b77ea9db02b9167c4cc808a2c9dc4e304",
+    "src/c_api/generated/khatri_rao_c_c_33_generated.f90": "9c1988144e25657214175c4a5c07cdf67b376e1b8ffb5efca1413dbf0ff4eac3",
+    "src/c_api/generated/khatri_rao_c_i32_22_generated.f90": "488640f1cb035a1839ebb28355d91463c499ddfae300cc5ab737055b53b9c70c",
+    "src/c_api/generated/khatri_rao_c_i32_23_generated.f90": "c97eb5e1a9ab7f0765c709464a4bc59bcf5ca1682556eec0eed46ab75bdf1ed4",
+    "src/c_api/generated/khatri_rao_c_i32_32_generated.f90": "072bbdf2fe42777c32074056bd82b88f11e5794ddbabbe6f081662df598bada7",
+    "src/c_api/generated/khatri_rao_c_i32_33_generated.f90": "11a3d70d5347d85c85238a823aca3b53ab02b091c3d65bb8ebd8d4a6814e7fe6",
+    "src/c_api/generated/khatri_rao_c_i64_22_generated.f90": "f11b8ad6f435c3bc550afbbd17fd368ee9840d89015068d2a0e6e858e83c1c89",
+    "src/c_api/generated/khatri_rao_c_i64_23_generated.f90": "7caf20bef0a0f14758a14b279e550168f97f435120862cd203eff42307226347",
+    "src/c_api/generated/khatri_rao_c_i64_32_generated.f90": "928b81f74be9d3f7e4eacef04f621bb858ac8018f2b66d016244bf07cbce23e2",
+    "src/c_api/generated/khatri_rao_c_i64_33_generated.f90": "3c24b49770446fd08b0c1b7a4434aeb37186559f5b4bae9914f6d2b72b0e3942",
+    "src/c_api/generated/khatri_rao_c_r_22_generated.f90": "183fb0e4430c94f3585ad42e0a94d12a58d2793bbe93c06c4079f6e43c031e80",
+    "src/c_api/generated/khatri_rao_c_r_23_generated.f90": "ff58f5b8d241b37470362c01c4b112606f8068d47d3350249aefcd171f4ce998",
+    "src/c_api/generated/khatri_rao_c_r_32_generated.f90": "87fa2b691af81a297851f3743ea07515ac9bce37957b3ea5b2ea0f47d312c11a",
+    "src/c_api/generated/khatri_rao_c_r_33_generated.f90": "99e1a26e6e24a66a496bc8b8b4cf71908a6d4f974bd569694e0e249b9b59c580",
+    "src/c_api/generated/khatri_rao_i32_c_22_generated.f90": "8a115111011562890b0bc478b17ef7d762f45e2760bcdc10cb8cb42d8a4a9dce",
+    "src/c_api/generated/khatri_rao_i32_c_23_generated.f90": "4f44730b1dcdf75c4cb5cd6da8a862d9f8d25261feef74660d59f4869dd5d55f",
+    "src/c_api/generated/khatri_rao_i32_c_32_generated.f90": "6d16c4bb1a41c6b02556289b9e51990c687fe09bdb6362269854ac519d569235",
+    "src/c_api/generated/khatri_rao_i32_c_33_generated.f90": "63e2953b39783a2bd129e397d704fe9c5ee2342c51f90bf7ab6c8e1523771166",
+    "src/c_api/generated/khatri_rao_i32_i32_22_generated.f90": "db2c65c2491e12b5262226f9afd773717165a33b2512178913351db6f2f96b8c",
+    "src/c_api/generated/khatri_rao_i32_i32_23_generated.f90": "efdff75ebcad91325f0873c16f4af88d87922d0b1ea47e2d9c162f4ff2b628a7",
+    "src/c_api/generated/khatri_rao_i32_i32_32_generated.f90": "25091d612b5f93d06513726379e94626c3047417c7542d30aba21c0f720d85c3",
+    "src/c_api/generated/khatri_rao_i32_i32_33_generated.f90": "228482f40f68f8dac35c9349a2f72cc22ce66cfc05a28ec05d2f9342356bb5a7",
+    "src/c_api/generated/khatri_rao_i32_i64_22_generated.f90": "8a2ae9e1cc22a9a65f0c856fd940f93c1e85d07b9e8ee44cfd59ec9c51457de3",
+    "src/c_api/generated/khatri_rao_i32_i64_23_generated.f90": "b4ab86cd846df68d3b8e13a54060eee2d65ba99bb3627b094464217a415f0aa9",
+    "src/c_api/generated/khatri_rao_i32_i64_32_generated.f90": "e5c8be90280a013cd73e8c28f76247baa99b6de68c7f3e6ed07d566ecf56b946",
+    "src/c_api/generated/khatri_rao_i32_i64_33_generated.f90": "55071426c37f81011d87310b36882601a735d6f77dba8a60e7270f6f583970f1",
+    "src/c_api/generated/khatri_rao_i32_r_22_generated.f90": "10f7674d40455ebadd34d32f0ec3c11147c0f469954a7dbe63f202623dfaa0c2",
+    "src/c_api/generated/khatri_rao_i32_r_23_generated.f90": "9721255af94a313268e5dcb5044f35b8055a6d14c2ac70ee184e764c6033b6f8",
+    "src/c_api/generated/khatri_rao_i32_r_32_generated.f90": "b8a25c60aa7c0f3b0619c00d4ce924a78eb570a5a707bed569d2ad55fd27f59d",
+    "src/c_api/generated/khatri_rao_i32_r_33_generated.f90": "88d77f1caf7babb9535cfffc72b83e2ab7b446280a16e31c9efd7beccd62e757",
+    "src/c_api/generated/khatri_rao_i64_c_22_generated.f90": "b14fb030a4f7088c8c76ff88dc01645ce9ad02571930400080af7ff8f94b29f0",
+    "src/c_api/generated/khatri_rao_i64_c_23_generated.f90": "b84c04416e9b6f8e6a2836ae8323c2dfb7b8ae80490e2aa9bfe1b5f87402c2d1",
+    "src/c_api/generated/khatri_rao_i64_c_32_generated.f90": "a0f0cbce51060048d06c870e810f390694278ac678fd132800e16c9d59e41796",
+    "src/c_api/generated/khatri_rao_i64_c_33_generated.f90": "95dbdcaa1c0523045461565dc6da5019c0321acbe7261502d6b79af282ba528b",
+    "src/c_api/generated/khatri_rao_i64_i32_22_generated.f90": "8bf73b417352f23ec7082ae1f06fdc38c1a00a43c496beeb6a2399a71595a667",
+    "src/c_api/generated/khatri_rao_i64_i32_23_generated.f90": "d24c1833c4964ad14cd06aab70c2f75c22eaf908b9860c3c65f373e869fbedba",
+    "src/c_api/generated/khatri_rao_i64_i32_32_generated.f90": "a1cb457d318f78c00bb349a09f7261f3b67e5dc49be002d4f63f85ffdfad5159",
+    "src/c_api/generated/khatri_rao_i64_i32_33_generated.f90": "4ac50f7ad5dfe673610c4ef1b369278da8fac79f6618cbe6fbea38838b0da4a5",
+    "src/c_api/generated/khatri_rao_i64_i64_22_generated.f90": "1139e3761db0c5171a7775518bae98bb78046705b5ae27763ca268e80534e3b9",
+    "src/c_api/generated/khatri_rao_i64_i64_23_generated.f90": "e6235b4bb41c0733a4f6c25fa5d898210ac8ca7dda2229f2051ec5a6ea5a04fe",
+    "src/c_api/generated/khatri_rao_i64_i64_32_generated.f90": "f0bcffe31a49f1c045a5ae3ebe5a5cf4e3643badb591897633339e89037e7643",
+    "src/c_api/generated/khatri_rao_i64_i64_33_generated.f90": "78a8b3aedbb21ff15aafdcb53e25312869daa82b83383b2466ce08dd1662f360",
+    "src/c_api/generated/khatri_rao_i64_r_22_generated.f90": "b36c85bc3c4024f837c11a9d6f19bb06e9cacf109981a6d745ecdafa388c0a94",
+    "src/c_api/generated/khatri_rao_i64_r_23_generated.f90": "819086253a9bcdd45b0a9f168201207015a9f226502dd424f657e640e59179ba",
+    "src/c_api/generated/khatri_rao_i64_r_32_generated.f90": "5a963dfc3e6601cbcce34daa647ab3e3a9d9a1808fd4b2ca7b4e326ee9ac2748",
+    "src/c_api/generated/khatri_rao_i64_r_33_generated.f90": "945a6ae3fa0a7ee2a08a1d9956aad0053ba2e335c7c8854f06088b922ce1deaa",
+    "src/c_api/generated/khatri_rao_r_c_22_generated.f90": "14e96ed322a80731ddce39d3f702320fa31c060833cf45f0dc208883597630ed",
+    "src/c_api/generated/khatri_rao_r_c_23_generated.f90": "91b9a107eae9c4579ab7ef904322e54525820dc9b52ecd685ce64bfcab731fae",
+    "src/c_api/generated/khatri_rao_r_c_32_generated.f90": "7db41037991b852b17f92fbb3b1d7567dad86dda6e088229f8ce23681e950320",
+    "src/c_api/generated/khatri_rao_r_c_33_generated.f90": "39fc6f9e35bc49283f9710ee227dc9e93aaad5cffb843e23e15bfa723f60aa33",
+    "src/c_api/generated/khatri_rao_r_i32_22_generated.f90": "70752c3f047d73dc20220adcd54130c10d10b24f10e8e12ade419444f86a2677",
+    "src/c_api/generated/khatri_rao_r_i32_23_generated.f90": "720a50b54901197590c7c569a7e6317e45e0590a37fe6fc3012aae538742b306",
+    "src/c_api/generated/khatri_rao_r_i32_32_generated.f90": "d8ab228711a395b91210f67ed5c080b42833bbb3adfc699061db86b0d112bef6",
+    "src/c_api/generated/khatri_rao_r_i32_33_generated.f90": "e0696b06fc7170d87eeff30b7b597464519ac2cdba9a3316d2363329f38c44bd",
+    "src/c_api/generated/khatri_rao_r_i64_22_generated.f90": "371bc44843b0e414467e089fec0f196eb7d4cea5981cdeb964e4b160562028cc",
+    "src/c_api/generated/khatri_rao_r_i64_23_generated.f90": "4add077ffb531eb634fb4cfb15635b07b23dbb1a3debe18cc1c3dcc649804425",
+    "src/c_api/generated/khatri_rao_r_i64_32_generated.f90": "21dd6478e59e4889f2f1781bbb402ed432fb74ea89d48a15dc1a6cef701b3c1f",
+    "src/c_api/generated/khatri_rao_r_i64_33_generated.f90": "4d9cd57b159e20aef9dc370c72c334b8de417402e32e4cb1d402675c9d0aecf5",
+    "src/c_api/generated/khatri_rao_r_r_22_generated.f90": "7490139b9547e304f4b8c8946a630abe6759e457bbfc8835098be68bc5df79d2",
+    "src/c_api/generated/khatri_rao_r_r_23_generated.f90": "cb290b42cd7fde7e0f44887391193044cd9a221accf31b7084e58dfe532e3034",
+    "src/c_api/generated/khatri_rao_r_r_32_generated.f90": "f827bed7b6291c8cd5be66ae103c6adadfb1aac087bffad1e090356f678f8e16",
+    "src/c_api/generated/khatri_rao_r_r_33_generated.f90": "5a177283e7468d739c49eb1d641a36d395e0303014c642d1a10d5ce797818f66",
     "src/c_api/generated/ksone_generated.f90": "ad5e731e27a1287340df3892e9f984d7f0abea9f9c88214045033b6f46312aab",
     "src/c_api/generated/kstwo_generated.f90": "a415345e02416a3d791d700fcccfd4c040b59d7d88bf9ebf74a2187f99d137ea",
     "src/c_api/generated/kstwobign_generated.f90": "91bd98a8cf23fc3b586463313083f4e927bc4f2f5adaa3e111c792bbedff9e37",
@@ -8040,6 +8511,7 @@
     "src/linalg_banded.f90": "a98d587ce575c8f550292e35c17017e237b1e4c467e019e2f68b2d7da7e952e0",
     "src/linalg_banded_eigen.f90": "6e430ad8f6228156701b0f66ab9becdb7e78d78d44fca4f7a4a25ba87784052f",
     "src/linalg_banded_tridiagonal.f90": "b64bc5c37b533c259cfbc1e9b0101ccb3d05e5033b7d714b20ca50bfa98584ee",
+    "src/linalg_block_diag.f90": "4b8023c63a5497061baf63b71de1a5b1f30016f451292fa277e415fb7df2eddc",
     "src/linalg_circulant.f90": "3f02d89dd5003cfedc909de459e194d3df6c04d9691babe1a23d68823145c228",
     "src/linalg_companion.f90": "a08b7c5f887cc6787cedbc5273180208b044fb942e2ac65102d9b970f1e64536",
     "src/linalg_convolution_matrix.f90": "2d0247a4c9f00571bdb603e135d4fe3e5b9201311dd2bccf95a8c36ed1e650a9",
@@ -8059,6 +8531,7 @@
     "src/linalg_helmert.f90": "64508fe9abb6ee39211af604280c58458812efb532c3f988fb0bda37a2fc1923",
     "src/linalg_hessenberg.f90": "1fa8df45b2d34cb60a87d8871f63aa1b89abe8a34b7ca31313262d83032d47c2",
     "src/linalg_hilbert.f90": "2c490a580484c1d24d0b70436fe66e8ae2bf9419c80c83e073e0809b8b766d74",
+    "src/linalg_khatri_rao.f90": "aeb2fac35d7d572439b3222617c334da51ae9fa5960e98a7ddc28fd9b20cefc8",
     "src/linalg_leslie.f90": "0352b4b978d324d4f54e9f966dcc2cb2bf3a373073f49cdc27c50a2dccef02a4",
     "src/linalg_logarithm.f90": "d90215962f9c34f70aa2fb37ddf1c0eb1d6510e6320199e6c848c4cdb52b8759",
     "src/linalg_lu.f90": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6",
@@ -8812,6 +9285,9 @@
     "src/c_api/binned_statistic_bridge.f90",
     "src/c_api/generated/binned_statistic_generated.f90",
     "src/c_api/generated/binomial_generated.f90",
+    "src/linalg_block_diag.f90",
+    "src/c_api/block_diag_bridge.f90",
+    "src/c_api/generated/block_diagonal_generated.f90",
     "src/c_api/generated/boltzmann_generated.f90",
     "src/c_api/generated/bradford_generated.f90",
     "src/c_api/generated/burr12_generated.f90",
@@ -9082,6 +9558,71 @@
     "src/special/kelvin.f90",
     "src/c_api/kelvin_values_bridge.f90",
     "src/c_api/generated/kelvin_values_generated.f90",
+    "src/linalg_khatri_rao.f90",
+    "src/c_api/generated/khatri_rao_c_c_22_generated.f90",
+    "src/c_api/generated/khatri_rao_c_c_23_generated.f90",
+    "src/c_api/generated/khatri_rao_c_c_32_generated.f90",
+    "src/c_api/generated/khatri_rao_c_c_33_generated.f90",
+    "src/c_api/generated/khatri_rao_c_i32_22_generated.f90",
+    "src/c_api/generated/khatri_rao_c_i32_23_generated.f90",
+    "src/c_api/generated/khatri_rao_c_i32_32_generated.f90",
+    "src/c_api/generated/khatri_rao_c_i32_33_generated.f90",
+    "src/c_api/generated/khatri_rao_c_i64_22_generated.f90",
+    "src/c_api/generated/khatri_rao_c_i64_23_generated.f90",
+    "src/c_api/generated/khatri_rao_c_i64_32_generated.f90",
+    "src/c_api/generated/khatri_rao_c_i64_33_generated.f90",
+    "src/c_api/generated/khatri_rao_c_r_22_generated.f90",
+    "src/c_api/generated/khatri_rao_c_r_23_generated.f90",
+    "src/c_api/generated/khatri_rao_c_r_32_generated.f90",
+    "src/c_api/generated/khatri_rao_c_r_33_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_c_22_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_c_23_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_c_32_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_c_33_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_i32_22_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_i32_23_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_i32_32_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_i32_33_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_i64_22_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_i64_23_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_i64_32_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_i64_33_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_r_22_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_r_23_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_r_32_generated.f90",
+    "src/c_api/generated/khatri_rao_i32_r_33_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_c_22_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_c_23_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_c_32_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_c_33_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_i32_22_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_i32_23_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_i32_32_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_i32_33_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_i64_22_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_i64_23_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_i64_32_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_i64_33_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_r_22_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_r_23_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_r_32_generated.f90",
+    "src/c_api/generated/khatri_rao_i64_r_33_generated.f90",
+    "src/c_api/generated/khatri_rao_r_c_22_generated.f90",
+    "src/c_api/generated/khatri_rao_r_c_23_generated.f90",
+    "src/c_api/generated/khatri_rao_r_c_32_generated.f90",
+    "src/c_api/generated/khatri_rao_r_c_33_generated.f90",
+    "src/c_api/generated/khatri_rao_r_i32_22_generated.f90",
+    "src/c_api/generated/khatri_rao_r_i32_23_generated.f90",
+    "src/c_api/generated/khatri_rao_r_i32_32_generated.f90",
+    "src/c_api/generated/khatri_rao_r_i32_33_generated.f90",
+    "src/c_api/generated/khatri_rao_r_i64_22_generated.f90",
+    "src/c_api/generated/khatri_rao_r_i64_23_generated.f90",
+    "src/c_api/generated/khatri_rao_r_i64_32_generated.f90",
+    "src/c_api/generated/khatri_rao_r_i64_33_generated.f90",
+    "src/c_api/generated/khatri_rao_r_r_22_generated.f90",
+    "src/c_api/generated/khatri_rao_r_r_23_generated.f90",
+    "src/c_api/generated/khatri_rao_r_r_32_generated.f90",
+    "src/c_api/generated/khatri_rao_r_r_33_generated.f90",
     "src/c_api/generated/ksone_generated.f90",
     "src/c_api/generated/kstwo_generated.f90",
     "src/c_api/generated/kstwobign_generated.f90",

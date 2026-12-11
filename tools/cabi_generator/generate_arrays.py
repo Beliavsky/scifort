@@ -174,6 +174,8 @@ def prepare(policy, root, py_name):
                     spec['callbacks'] = entry['callbacks']
                 if entry.get('opaque_handles'):
                     spec['opaque_handles'] = entry['opaque_handles']
+                if entry.get('borrowed_handle_arrays'):
+                    spec['borrowed_handle_arrays']=entry['borrowed_handle_arrays']
                 if entry.get('dimension_inputs'):
                     spec['dimension_inputs'] = entry['dimension_inputs']
                 if entry.get('allocatable_outputs'):

@@ -16097,6 +16097,379 @@ class Binned_statistics_slices(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('binned_dd_callback', {'sample': sample, 'values': values, 'bins': bins, 'ranges': ranges, 'has_range': has_range, 'input_edges': input_edges, 'input_counts': input_counts, 'edge_flags': edge_flags, 'requested_core': requested_core, 'requested_edges': requested_edges, 'stat_func': stat_func}, out)
 
+class Block_diagonal(ArrayGroup):
+    _specs = {'block_complex': {'arguments': ['values',
+                                     'input_rank',
+                                     'batches',
+                                     'rows',
+                                     'cols',
+                                     'handle',
+                                     'status'],
+                       'definitions': {'count': {'argument': 'values', 'axis': 1}},
+                       'dimensions': ['count'],
+                       'inputs': ['values', 'input_rank', 'batches', 'rows', 'cols'],
+                       'logical_inputs': {},
+                       'metadata': {'batches': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'cols': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'handle': {'category': 'handle', 'intent': 'out', 'rank': 0},
+                                    'input_rank': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 0},
+                                    'rows': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'values': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'opaque_handles': {'handle': {'release_symbol': 'scifort_block_release',
+                                                     'type': 'linalg_block'}},
+                       'outputs': ['handle'],
+                       'shapes': {'values': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_block_create_c128'},
+     'block_diag_complex_2': {'arguments': ['handles', 'a', 'status'],
+                              'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                                     'type': 'linalg_block'}},
+                              'definitions': {'cols': {'argument': 'a', 'axis': 2},
+                                              'nblocks': {'argument': 'handles', 'axis': 1},
+                                              'rows': {'argument': 'a', 'axis': 1}},
+                              'dimensions': ['nblocks', 'rows', 'cols'],
+                              'inputs': ['handles'],
+                              'logical_inputs': {},
+                              'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                           'handles': {'category': 'handle_array',
+                                                       'intent': 'in',
+                                                       'rank': 1}},
+                              'minimums': {'cols': 0, 'nblocks': 0, 'rows': 0},
+                              'output_dimensions': {'cols': 0, 'rows': 0},
+                              'outputs': ['a'],
+                              'shapes': {'a': ['rows', 'cols'], 'handles': ['nblocks']},
+                              'status': 'status',
+                              'symbol': 'scifort_block_diag_complex_r2'},
+     'block_diag_complex_3': {'arguments': ['handles', 'a', 'status'],
+                              'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                                     'type': 'linalg_block'}},
+                              'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                              'cols': {'argument': 'a', 'axis': 3},
+                                              'nblocks': {'argument': 'handles', 'axis': 1},
+                                              'rows': {'argument': 'a', 'axis': 2}},
+                              'dimensions': ['nblocks', 'batch', 'rows', 'cols'],
+                              'inputs': ['handles'],
+                              'logical_inputs': {},
+                              'metadata': {'a': {'category': 'complex', 'intent': 'out', 'rank': 3},
+                                           'handles': {'category': 'handle_array',
+                                                       'intent': 'in',
+                                                       'rank': 1}},
+                              'minimums': {'batch': 0, 'cols': 0, 'nblocks': 0, 'rows': 0},
+                              'output_dimensions': {'batch': 0, 'cols': 0, 'rows': 0},
+                              'outputs': ['a'],
+                              'shapes': {'a': ['batch', 'rows', 'cols'], 'handles': ['nblocks']},
+                              'status': 'status',
+                              'symbol': 'scifort_block_diag_complex_r3'},
+     'block_diag_i32_2': {'arguments': ['handles', 'a', 'status'],
+                          'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                                 'type': 'linalg_block'}},
+                          'definitions': {'cols': {'argument': 'a', 'axis': 2},
+                                          'nblocks': {'argument': 'handles', 'axis': 1},
+                                          'rows': {'argument': 'a', 'axis': 1}},
+                          'dimensions': ['nblocks', 'rows', 'cols'],
+                          'inputs': ['handles'],
+                          'logical_inputs': {},
+                          'metadata': {'a': {'category': 'integer',
+                                             'integer_bits': 32,
+                                             'intent': 'out',
+                                             'rank': 2},
+                                       'handles': {'category': 'handle_array',
+                                                   'intent': 'in',
+                                                   'rank': 1}},
+                          'minimums': {'cols': 0, 'nblocks': 0, 'rows': 0},
+                          'output_dimensions': {'cols': 0, 'rows': 0},
+                          'outputs': ['a'],
+                          'shapes': {'a': ['rows', 'cols'], 'handles': ['nblocks']},
+                          'status': 'status',
+                          'symbol': 'scifort_block_diag_i32_r2'},
+     'block_diag_i32_3': {'arguments': ['handles', 'a', 'status'],
+                          'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                                 'type': 'linalg_block'}},
+                          'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                          'cols': {'argument': 'a', 'axis': 3},
+                                          'nblocks': {'argument': 'handles', 'axis': 1},
+                                          'rows': {'argument': 'a', 'axis': 2}},
+                          'dimensions': ['nblocks', 'batch', 'rows', 'cols'],
+                          'inputs': ['handles'],
+                          'logical_inputs': {},
+                          'metadata': {'a': {'category': 'integer',
+                                             'integer_bits': 32,
+                                             'intent': 'out',
+                                             'rank': 3},
+                                       'handles': {'category': 'handle_array',
+                                                   'intent': 'in',
+                                                   'rank': 1}},
+                          'minimums': {'batch': 0, 'cols': 0, 'nblocks': 0, 'rows': 0},
+                          'output_dimensions': {'batch': 0, 'cols': 0, 'rows': 0},
+                          'outputs': ['a'],
+                          'shapes': {'a': ['batch', 'rows', 'cols'], 'handles': ['nblocks']},
+                          'status': 'status',
+                          'symbol': 'scifort_block_diag_i32_r3'},
+     'block_diag_i64_2': {'arguments': ['handles', 'a', 'status'],
+                          'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                                 'type': 'linalg_block'}},
+                          'definitions': {'cols': {'argument': 'a', 'axis': 2},
+                                          'nblocks': {'argument': 'handles', 'axis': 1},
+                                          'rows': {'argument': 'a', 'axis': 1}},
+                          'dimensions': ['nblocks', 'rows', 'cols'],
+                          'inputs': ['handles'],
+                          'logical_inputs': {},
+                          'metadata': {'a': {'category': 'integer',
+                                             'integer_bits': 64,
+                                             'intent': 'out',
+                                             'rank': 2},
+                                       'handles': {'category': 'handle_array',
+                                                   'intent': 'in',
+                                                   'rank': 1}},
+                          'minimums': {'cols': 0, 'nblocks': 0, 'rows': 0},
+                          'output_dimensions': {'cols': 0, 'rows': 0},
+                          'outputs': ['a'],
+                          'shapes': {'a': ['rows', 'cols'], 'handles': ['nblocks']},
+                          'status': 'status',
+                          'symbol': 'scifort_block_diag_i64_r2'},
+     'block_diag_i64_3': {'arguments': ['handles', 'a', 'status'],
+                          'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                                 'type': 'linalg_block'}},
+                          'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                          'cols': {'argument': 'a', 'axis': 3},
+                                          'nblocks': {'argument': 'handles', 'axis': 1},
+                                          'rows': {'argument': 'a', 'axis': 2}},
+                          'dimensions': ['nblocks', 'batch', 'rows', 'cols'],
+                          'inputs': ['handles'],
+                          'logical_inputs': {},
+                          'metadata': {'a': {'category': 'integer',
+                                             'integer_bits': 64,
+                                             'intent': 'out',
+                                             'rank': 3},
+                                       'handles': {'category': 'handle_array',
+                                                   'intent': 'in',
+                                                   'rank': 1}},
+                          'minimums': {'batch': 0, 'cols': 0, 'nblocks': 0, 'rows': 0},
+                          'output_dimensions': {'batch': 0, 'cols': 0, 'rows': 0},
+                          'outputs': ['a'],
+                          'shapes': {'a': ['batch', 'rows', 'cols'], 'handles': ['nblocks']},
+                          'status': 'status',
+                          'symbol': 'scifort_block_diag_i64_r3'},
+     'block_diag_real_2': {'arguments': ['handles', 'a', 'status'],
+                           'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                                  'type': 'linalg_block'}},
+                           'definitions': {'cols': {'argument': 'a', 'axis': 2},
+                                           'nblocks': {'argument': 'handles', 'axis': 1},
+                                           'rows': {'argument': 'a', 'axis': 1}},
+                           'dimensions': ['nblocks', 'rows', 'cols'],
+                           'inputs': ['handles'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                        'handles': {'category': 'handle_array',
+                                                    'intent': 'in',
+                                                    'rank': 1}},
+                           'minimums': {'cols': 0, 'nblocks': 0, 'rows': 0},
+                           'output_dimensions': {'cols': 0, 'rows': 0},
+                           'outputs': ['a'],
+                           'shapes': {'a': ['rows', 'cols'], 'handles': ['nblocks']},
+                           'status': 'status',
+                           'symbol': 'scifort_block_diag_real_r2'},
+     'block_diag_real_3': {'arguments': ['handles', 'a', 'status'],
+                           'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                                  'type': 'linalg_block'}},
+                           'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                                           'cols': {'argument': 'a', 'axis': 3},
+                                           'nblocks': {'argument': 'handles', 'axis': 1},
+                                           'rows': {'argument': 'a', 'axis': 2}},
+                           'dimensions': ['nblocks', 'batch', 'rows', 'cols'],
+                           'inputs': ['handles'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'real', 'intent': 'out', 'rank': 3},
+                                        'handles': {'category': 'handle_array',
+                                                    'intent': 'in',
+                                                    'rank': 1}},
+                           'minimums': {'batch': 0, 'cols': 0, 'nblocks': 0, 'rows': 0},
+                           'output_dimensions': {'batch': 0, 'cols': 0, 'rows': 0},
+                           'outputs': ['a'],
+                           'shapes': {'a': ['batch', 'rows', 'cols'], 'handles': ['nblocks']},
+                           'status': 'status',
+                           'symbol': 'scifort_block_diag_real_r3'},
+     'block_i32': {'arguments': ['values',
+                                 'input_rank',
+                                 'batches',
+                                 'rows',
+                                 'cols',
+                                 'handle',
+                                 'status'],
+                   'definitions': {'count': {'argument': 'values', 'axis': 1}},
+                   'dimensions': ['count'],
+                   'inputs': ['values', 'input_rank', 'batches', 'rows', 'cols'],
+                   'logical_inputs': {},
+                   'metadata': {'batches': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'cols': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'handle': {'category': 'handle', 'intent': 'out', 'rank': 0},
+                                'input_rank': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'rows': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'values': {'category': 'integer',
+                                           'integer_bits': 32,
+                                           'intent': 'in',
+                                           'rank': 1}},
+                   'minimums': {'count': 0},
+                   'opaque_handles': {'handle': {'release_symbol': 'scifort_block_release',
+                                                 'type': 'linalg_block'}},
+                   'outputs': ['handle'],
+                   'shapes': {'values': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_block_create_i32'},
+     'block_i64': {'arguments': ['values',
+                                 'input_rank',
+                                 'batches',
+                                 'rows',
+                                 'cols',
+                                 'handle',
+                                 'status'],
+                   'definitions': {'count': {'argument': 'values', 'axis': 1}},
+                   'dimensions': ['count'],
+                   'inputs': ['values', 'input_rank', 'batches', 'rows', 'cols'],
+                   'logical_inputs': {},
+                   'metadata': {'batches': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'cols': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'handle': {'category': 'handle', 'intent': 'out', 'rank': 0},
+                                'input_rank': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'rows': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'values': {'category': 'integer',
+                                           'integer_bits': 64,
+                                           'intent': 'in',
+                                           'rank': 1}},
+                   'minimums': {'count': 0},
+                   'opaque_handles': {'handle': {'release_symbol': 'scifort_block_release',
+                                                 'type': 'linalg_block'}},
+                   'outputs': ['handle'],
+                   'shapes': {'values': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_block_create_i64'},
+     'block_real': {'arguments': ['values',
+                                  'input_rank',
+                                  'batches',
+                                  'rows',
+                                  'cols',
+                                  'handle',
+                                  'status'],
+                    'definitions': {'count': {'argument': 'values', 'axis': 1}},
+                    'dimensions': ['count'],
+                    'inputs': ['values', 'input_rank', 'batches', 'rows', 'cols'],
+                    'logical_inputs': {},
+                    'metadata': {'batches': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'cols': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'handle': {'category': 'handle', 'intent': 'out', 'rank': 0},
+                                 'input_rank': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'rows': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'values': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'opaque_handles': {'handle': {'release_symbol': 'scifort_block_release',
+                                                  'type': 'linalg_block'}},
+                    'outputs': ['handle'],
+                    'shapes': {'values': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_block_create_f64'},
+     'block_release': {'arguments': ['handle', 'status'],
+                       'definitions': {},
+                       'dimensions': [],
+                       'inputs': ['handle'],
+                       'logical_inputs': {},
+                       'metadata': {'handle': {'category': 'handle', 'intent': 'inout', 'rank': 0}},
+                       'minimums': {},
+                       'opaque_handles': {'handle': {'release_symbol': 'scifort_block_release',
+                                                     'type': 'linalg_block'}},
+                       'outputs': [],
+                       'shapes': {},
+                       'status': 'status',
+                       'symbol': 'scifort_block_release'},
+     'blocks_shape': {'arguments': ['handles',
+                                    'output_kind',
+                                    'output_rank',
+                                    'rows',
+                                    'cols',
+                                    'batches',
+                                    'status'],
+                      'borrowed_handle_arrays': {'handles': {'release_symbol': 'scifort_block_release',
+                                                             'type': 'linalg_block'}},
+                      'definitions': {'nblocks': {'argument': 'handles', 'axis': 1}},
+                      'dimensions': ['nblocks'],
+                      'inputs': ['handles', 'output_kind', 'output_rank'],
+                      'logical_inputs': {},
+                      'metadata': {'batches': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                                   'cols': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                                   'handles': {'category': 'handle_array',
+                                               'intent': 'in',
+                                               'rank': 1},
+                                   'output_kind': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 0},
+                                   'output_rank': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 0},
+                                   'rows': {'category': 'integer', 'intent': 'out', 'rank': 0}},
+                      'minimums': {'nblocks': 0},
+                      'outputs': ['rows', 'cols', 'batches'],
+                      'shapes': {'handles': ['nblocks']},
+                      'status': 'status',
+                      'symbol': 'scifort_block_shape'}}
+
+    def block_complex(self, values, input_rank, batches, rows, cols, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_complex', {'values': values, 'input_rank': input_rank, 'batches': batches, 'rows': rows, 'cols': cols}, out)
+
+    def block_diag_complex_2(self, handles, *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_diag_complex_2', {'handles': handles, 'rows': rows, 'cols': cols}, out)
+
+    def block_diag_complex_3(self, handles, *, batch=0, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_diag_complex_3', {'handles': handles, 'batch': batch, 'rows': rows, 'cols': cols}, out)
+
+    def block_diag_i32_2(self, handles, *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_diag_i32_2', {'handles': handles, 'rows': rows, 'cols': cols}, out)
+
+    def block_diag_i32_3(self, handles, *, batch=0, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_diag_i32_3', {'handles': handles, 'batch': batch, 'rows': rows, 'cols': cols}, out)
+
+    def block_diag_i64_2(self, handles, *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_diag_i64_2', {'handles': handles, 'rows': rows, 'cols': cols}, out)
+
+    def block_diag_i64_3(self, handles, *, batch=0, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_diag_i64_3', {'handles': handles, 'batch': batch, 'rows': rows, 'cols': cols}, out)
+
+    def block_diag_real_2(self, handles, *, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_diag_real_2', {'handles': handles, 'rows': rows, 'cols': cols}, out)
+
+    def block_diag_real_3(self, handles, *, batch=0, rows=0, cols=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_diag_real_3', {'handles': handles, 'batch': batch, 'rows': rows, 'cols': cols}, out)
+
+    def block_i32(self, values, input_rank, batches, rows, cols, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_i32', {'values': values, 'input_rank': input_rank, 'batches': batches, 'rows': rows, 'cols': cols}, out)
+
+    def block_i64(self, values, input_rank, batches, rows, cols, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_i64', {'values': values, 'input_rank': input_rank, 'batches': batches, 'rows': rows, 'cols': cols}, out)
+
+    def block_real(self, values, input_rank, batches, rows, cols, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_real', {'values': values, 'input_rank': input_rank, 'batches': batches, 'rows': rows, 'cols': cols}, out)
+
+    def block_release(self, handle, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('block_release', {'handle': handle}, out)
+
+    def blocks_shape(self, handles, output_kind, output_rank, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('blocks_shape', {'handles': handles, 'output_kind': output_kind, 'output_rank': output_rank}, out)
+
 class Bvp(ArrayGroup):
     _specs = {'arrays': {'arguments': ['handle', 'x', 'y', 'yp', 'p', 'rms', 'boundary', 'status'],
                 'definitions': {'b': {'argument': 'boundary', 'axis': 1},
@@ -105305,6 +105678,1862 @@ class Kelvin_values(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('kerp_zeros', {'nt': nt}, out)
 
+class Khatri_rao_c_c_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_c_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_c_c_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_c_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_c_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_c_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_c_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_c_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_i32_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_i32_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_c_i32_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_i32_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_i32_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_i32_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_i32_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_i32_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_i64_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_i64_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_c_i64_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_i64_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_i64_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_i64_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_i64_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_i64_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_r_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_r_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_c_r_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_r_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_r_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_r_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_c_r_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_c_r_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_c_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_c_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_i32_c_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_c_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_c_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_c_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_c_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_c_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_i32_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'out',
+                                       'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_i32_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_i32_i32_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_i32_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_i32_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_i32_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_i32_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_i32_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_i64_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_i64_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_i32_i64_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_i64_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_i64_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_i64_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_i64_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_i64_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_r_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_r_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_i32_r_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_r_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_r_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_r_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i32_r_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i32_r_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_c_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_c_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_i64_c_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_c_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_c_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_c_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_c_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_c_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_i32_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_i32_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_i64_i32_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_i32_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_i32_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_i32_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_i32_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_i32_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_i64_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_i64_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_i64_i64_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_i64_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_i64_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_i64_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_i64_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'out',
+                                       'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_i64_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_r_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_r_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_i64_r_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_r_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_r_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_r_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_i64_r_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_i64_r_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_c_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_c_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_r_c_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_c_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_c_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_c_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_c_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_c_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_i32_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_i32_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_r_i32_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_i32_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_i32_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_i32_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_i32_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 32,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_i32_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_i64_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_i64_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_r_i64_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_i64_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_i64_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_i64_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_i64_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'integer',
+                                       'integer_bits': 64,
+                                       'intent': 'in',
+                                       'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_i64_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_r_22(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 1}},
+                    'dimensions': ['n', 'k', 'm', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 2}},
+                    'minimums': {'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['m', 'k'], 'c': ['p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_r_22'}}
+
+    def khatri_rao(self, a, b, *, p=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p}, out)
+
+class Khatri_rao_r_r_23(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 2},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 1},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['n', 'k'], 'b': ['bb', 'm', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_r_23'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_r_32(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 1},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'], 'b': ['m', 'k'], 'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_r_32'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
+class Khatri_rao_r_r_33(ArrayGroup):
+    _specs = {'khatri_rao': {'arguments': ['a', 'b', 'c', 'status'],
+                    'definitions': {'ba': {'argument': 'a', 'axis': 1},
+                                    'batch': {'argument': 'c', 'axis': 1},
+                                    'bb': {'argument': 'b', 'axis': 1},
+                                    'k': {'argument': 'a', 'axis': 3},
+                                    'm': {'argument': 'b', 'axis': 2},
+                                    'n': {'argument': 'a', 'axis': 2},
+                                    'p': {'argument': 'c', 'axis': 2}},
+                    'dimensions': ['ba', 'n', 'k', 'bb', 'm', 'batch', 'p'],
+                    'inputs': ['a', 'b'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                 'c': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                    'minimums': {'ba': 1, 'batch': 1, 'bb': 1, 'k': 0, 'm': 0, 'n': 0, 'p': 0},
+                    'output_dimensions': {'batch': 1, 'p': 0},
+                    'outputs': ['c'],
+                    'shapes': {'a': ['ba', 'n', 'k'],
+                               'b': ['bb', 'm', 'k'],
+                               'c': ['batch', 'p', 'k']},
+                    'status': 'status',
+                    'symbol': 'scifort_khatri_rao_r_r_33'}}
+
+    def khatri_rao(self, a, b, *, p=0, batch=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('khatri_rao', {'a': a, 'b': b, 'p': p, 'batch': batch}, out)
+
 class Lambert_values(ArrayGroup):
     _specs = {'lambertw': {'arguments': ['z', 'k', 'tol', 'value', 'status'],
                   'definitions': {'one': {'argument': 'z', 'axis': None}},
@@ -165809,6 +168038,7 @@ class API(Library):
         self.bessel_zeros = Bessel_zeros(self._library)
         self.beta_pairs = Beta_pairs(self._library)
         self.binned_statistics_slices = Binned_statistics_slices(self._library)
+        self.block_diagonal = Block_diagonal(self._library)
         self.bvp = Bvp(self._library)
         self.carlson_elliptic_values = Carlson_elliptic_values(self._library)
         self.censored_bridge = Censored_bridge(self._library)
@@ -165870,6 +168100,70 @@ class API(Library):
         self.jacobi_elliptic_values = Jacobi_elliptic_values(self._library)
         self.kde_bridge = Kde_bridge(self._library)
         self.kelvin_values = Kelvin_values(self._library)
+        self.khatri_rao_c_c_22 = Khatri_rao_c_c_22(self._library)
+        self.khatri_rao_c_c_23 = Khatri_rao_c_c_23(self._library)
+        self.khatri_rao_c_c_32 = Khatri_rao_c_c_32(self._library)
+        self.khatri_rao_c_c_33 = Khatri_rao_c_c_33(self._library)
+        self.khatri_rao_c_i32_22 = Khatri_rao_c_i32_22(self._library)
+        self.khatri_rao_c_i32_23 = Khatri_rao_c_i32_23(self._library)
+        self.khatri_rao_c_i32_32 = Khatri_rao_c_i32_32(self._library)
+        self.khatri_rao_c_i32_33 = Khatri_rao_c_i32_33(self._library)
+        self.khatri_rao_c_i64_22 = Khatri_rao_c_i64_22(self._library)
+        self.khatri_rao_c_i64_23 = Khatri_rao_c_i64_23(self._library)
+        self.khatri_rao_c_i64_32 = Khatri_rao_c_i64_32(self._library)
+        self.khatri_rao_c_i64_33 = Khatri_rao_c_i64_33(self._library)
+        self.khatri_rao_c_r_22 = Khatri_rao_c_r_22(self._library)
+        self.khatri_rao_c_r_23 = Khatri_rao_c_r_23(self._library)
+        self.khatri_rao_c_r_32 = Khatri_rao_c_r_32(self._library)
+        self.khatri_rao_c_r_33 = Khatri_rao_c_r_33(self._library)
+        self.khatri_rao_i32_c_22 = Khatri_rao_i32_c_22(self._library)
+        self.khatri_rao_i32_c_23 = Khatri_rao_i32_c_23(self._library)
+        self.khatri_rao_i32_c_32 = Khatri_rao_i32_c_32(self._library)
+        self.khatri_rao_i32_c_33 = Khatri_rao_i32_c_33(self._library)
+        self.khatri_rao_i32_i32_22 = Khatri_rao_i32_i32_22(self._library)
+        self.khatri_rao_i32_i32_23 = Khatri_rao_i32_i32_23(self._library)
+        self.khatri_rao_i32_i32_32 = Khatri_rao_i32_i32_32(self._library)
+        self.khatri_rao_i32_i32_33 = Khatri_rao_i32_i32_33(self._library)
+        self.khatri_rao_i32_i64_22 = Khatri_rao_i32_i64_22(self._library)
+        self.khatri_rao_i32_i64_23 = Khatri_rao_i32_i64_23(self._library)
+        self.khatri_rao_i32_i64_32 = Khatri_rao_i32_i64_32(self._library)
+        self.khatri_rao_i32_i64_33 = Khatri_rao_i32_i64_33(self._library)
+        self.khatri_rao_i32_r_22 = Khatri_rao_i32_r_22(self._library)
+        self.khatri_rao_i32_r_23 = Khatri_rao_i32_r_23(self._library)
+        self.khatri_rao_i32_r_32 = Khatri_rao_i32_r_32(self._library)
+        self.khatri_rao_i32_r_33 = Khatri_rao_i32_r_33(self._library)
+        self.khatri_rao_i64_c_22 = Khatri_rao_i64_c_22(self._library)
+        self.khatri_rao_i64_c_23 = Khatri_rao_i64_c_23(self._library)
+        self.khatri_rao_i64_c_32 = Khatri_rao_i64_c_32(self._library)
+        self.khatri_rao_i64_c_33 = Khatri_rao_i64_c_33(self._library)
+        self.khatri_rao_i64_i32_22 = Khatri_rao_i64_i32_22(self._library)
+        self.khatri_rao_i64_i32_23 = Khatri_rao_i64_i32_23(self._library)
+        self.khatri_rao_i64_i32_32 = Khatri_rao_i64_i32_32(self._library)
+        self.khatri_rao_i64_i32_33 = Khatri_rao_i64_i32_33(self._library)
+        self.khatri_rao_i64_i64_22 = Khatri_rao_i64_i64_22(self._library)
+        self.khatri_rao_i64_i64_23 = Khatri_rao_i64_i64_23(self._library)
+        self.khatri_rao_i64_i64_32 = Khatri_rao_i64_i64_32(self._library)
+        self.khatri_rao_i64_i64_33 = Khatri_rao_i64_i64_33(self._library)
+        self.khatri_rao_i64_r_22 = Khatri_rao_i64_r_22(self._library)
+        self.khatri_rao_i64_r_23 = Khatri_rao_i64_r_23(self._library)
+        self.khatri_rao_i64_r_32 = Khatri_rao_i64_r_32(self._library)
+        self.khatri_rao_i64_r_33 = Khatri_rao_i64_r_33(self._library)
+        self.khatri_rao_r_c_22 = Khatri_rao_r_c_22(self._library)
+        self.khatri_rao_r_c_23 = Khatri_rao_r_c_23(self._library)
+        self.khatri_rao_r_c_32 = Khatri_rao_r_c_32(self._library)
+        self.khatri_rao_r_c_33 = Khatri_rao_r_c_33(self._library)
+        self.khatri_rao_r_i32_22 = Khatri_rao_r_i32_22(self._library)
+        self.khatri_rao_r_i32_23 = Khatri_rao_r_i32_23(self._library)
+        self.khatri_rao_r_i32_32 = Khatri_rao_r_i32_32(self._library)
+        self.khatri_rao_r_i32_33 = Khatri_rao_r_i32_33(self._library)
+        self.khatri_rao_r_i64_22 = Khatri_rao_r_i64_22(self._library)
+        self.khatri_rao_r_i64_23 = Khatri_rao_r_i64_23(self._library)
+        self.khatri_rao_r_i64_32 = Khatri_rao_r_i64_32(self._library)
+        self.khatri_rao_r_i64_33 = Khatri_rao_r_i64_33(self._library)
+        self.khatri_rao_r_r_22 = Khatri_rao_r_r_22(self._library)
+        self.khatri_rao_r_r_23 = Khatri_rao_r_r_23(self._library)
+        self.khatri_rao_r_r_32 = Khatri_rao_r_r_32(self._library)
+        self.khatri_rao_r_r_33 = Khatri_rao_r_r_33(self._library)
         self.lambert_values = Lambert_values(self._library)
         self.legendre_elliptic_values = Legendre_elliptic_values(self._library)
         self.likelihood_bridge = Likelihood_bridge(self._library)

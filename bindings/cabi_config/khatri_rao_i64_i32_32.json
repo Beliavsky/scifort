@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_khatri_rao.f90",
+  "module": "scifort_linalg_khatri_rao",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_khatri_rao_i64_i32_32",
+  "header_guard": "SCIFORT_GENERATED_KHATRI_RAO_I64_I32_32_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "khatri_rao": {
+      "symbol": "scifort_khatri_rao_i64_i32_32",
+      "dimensions": [
+        {
+          "name": "ba",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "batch",
+          "minimum": 1
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "ba",
+          "n",
+          "k"
+        ],
+        "b": [
+          "m",
+          "k"
+        ],
+        "c": [
+          "batch",
+          "p",
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute a column-wise Kronecker (Khatri-Rao) product.",
+      "shape_contract": true,
+      "integer_kinds": {
+        "a": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        },
+        "b": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        },
+        "c": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "argument_docs": {
+        "a": "first factor",
+        "b": "second factor",
+        "c": "columnwise Kronecker result",
+        "status": "0 success; 1 invalid shape; 4 integer overflow"
+      }
+    }
+  },
+  "argument_docs": {
+    "ba": "candidate ba extent",
+    "n": "candidate n extent",
+    "k": "candidate k extent",
+    "m": "candidate m extent",
+    "batch": "candidate batch extent",
+    "p": "candidate p extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/khatri_rao_i64_i32_32_generated.f90",
+    "header": "include/scifort_generated_khatri_rao_i64_i32_32.h",
+    "coverage": "bindings/cabi_config/khatri_rao_i64_i32_32_coverage.json",
+    "shape_documentation": "docs/khatri_rao_i64_i32_32_shapes.md"
+  },
+  "generic_specifics": {
+    "khatri_rao": "khatri_rao_i64_i32_32"
+  }
+}

@@ -22,7 +22,7 @@ module scifort_linalg_block_diag
         complex(dp), allocatable :: complexes(:,:,:)
     end type linalg_block
 
-    public :: as_block, block_diag
+    public :: as_block, block_diag, block_diag_shape
 
     interface as_block
         module procedure as_block_i32_0
@@ -57,7 +57,9 @@ module scifort_linalg_block_diag
 contains
 
     pure function as_block_i32_0(a) result(block)
-        integer(int32), intent(in) :: a !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! The result contains one row and one column.
+        integer(int32), intent(in) :: a !! scalar entry
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 1
@@ -68,7 +70,9 @@ contains
     end function as_block_i32_0
 
     pure function as_block_i32_1(a) result(block)
-        integer(int32), intent(in) :: a(:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! n=size(a)>=0; the result is a 1-by-n row block, including an empty vector.
+        integer(int32), intent(in) :: a(:) !! shape (n); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 1
@@ -79,7 +83,9 @@ contains
     end function as_block_i32_1
 
     pure function as_block_i32_2(a) result(block)
-        integer(int32), intent(in) :: a(:,:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! rows=size(a,1)>=0; cols=size(a,2)>=0; both extents are preserved.
+        integer(int32), intent(in) :: a(:,:) !! shape (rows,cols); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 1
@@ -90,7 +96,9 @@ contains
     end function as_block_i32_2
 
     pure function as_block_i32_3(a) result(block)
-        integer(int32), intent(in) :: a(:,:,:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! batch=size(a,1)>=0; rows=size(a,2)>=0; cols=size(a,3)>=0; empty extents are preserved.
+        integer(int32), intent(in) :: a(:,:,:) !! shape (batch,rows,cols); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 1
@@ -103,7 +111,9 @@ contains
     end function as_block_i32_3
 
     pure function as_block_i64_0(a) result(block)
-        integer(int64), intent(in) :: a !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! The result contains one row and one column.
+        integer(int64), intent(in) :: a !! scalar entry
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 1
@@ -114,7 +124,9 @@ contains
     end function as_block_i64_0
 
     pure function as_block_i64_1(a) result(block)
-        integer(int64), intent(in) :: a(:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! n=size(a)>=0; the result is a 1-by-n row block, including an empty vector.
+        integer(int64), intent(in) :: a(:) !! shape (n); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 1
@@ -125,7 +137,9 @@ contains
     end function as_block_i64_1
 
     pure function as_block_i64_2(a) result(block)
-        integer(int64), intent(in) :: a(:,:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! rows=size(a,1)>=0; cols=size(a,2)>=0; both extents are preserved.
+        integer(int64), intent(in) :: a(:,:) !! shape (rows,cols); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 1
@@ -136,7 +150,9 @@ contains
     end function as_block_i64_2
 
     pure function as_block_i64_3(a) result(block)
-        integer(int64), intent(in) :: a(:,:,:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! batch=size(a,1)>=0; rows=size(a,2)>=0; cols=size(a,3)>=0; empty extents are preserved.
+        integer(int64), intent(in) :: a(:,:,:) !! shape (batch,rows,cols); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 1
@@ -149,7 +165,9 @@ contains
     end function as_block_i64_3
 
     pure function as_block_r_0(a) result(block)
-        real(dp), intent(in) :: a !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! The result contains one row and one column.
+        real(dp), intent(in) :: a !! scalar entry
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 2
@@ -160,7 +178,9 @@ contains
     end function as_block_r_0
 
     pure function as_block_r_1(a) result(block)
-        real(dp), intent(in) :: a(:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! n=size(a)>=0; the result is a 1-by-n row block, including an empty vector.
+        real(dp), intent(in) :: a(:) !! shape (n); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 2
@@ -171,7 +191,9 @@ contains
     end function as_block_r_1
 
     pure function as_block_r_2(a) result(block)
-        real(dp), intent(in) :: a(:,:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! rows=size(a,1)>=0; cols=size(a,2)>=0; both extents are preserved.
+        real(dp), intent(in) :: a(:,:) !! shape (rows,cols); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 2
@@ -182,7 +204,9 @@ contains
     end function as_block_r_2
 
     pure function as_block_r_3(a) result(block)
-        real(dp), intent(in) :: a(:,:,:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! batch=size(a,1)>=0; rows=size(a,2)>=0; cols=size(a,3)>=0; empty extents are preserved.
+        real(dp), intent(in) :: a(:,:,:) !! shape (batch,rows,cols); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 2
@@ -195,7 +219,9 @@ contains
     end function as_block_r_3
 
     pure function as_block_c_0(a) result(block)
-        complex(dp), intent(in) :: a !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! The result contains one row and one column.
+        complex(dp), intent(in) :: a !! scalar entry
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 3
@@ -206,7 +232,9 @@ contains
     end function as_block_c_0
 
     pure function as_block_c_1(a) result(block)
-        complex(dp), intent(in) :: a(:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! n=size(a)>=0; the result is a 1-by-n row block, including an empty vector.
+        complex(dp), intent(in) :: a(:) !! shape (n); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 3
@@ -217,7 +245,9 @@ contains
     end function as_block_c_1
 
     pure function as_block_c_2(a) result(block)
-        complex(dp), intent(in) :: a(:,:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! rows=size(a,1)>=0; cols=size(a,2)>=0; both extents are preserved.
+        complex(dp), intent(in) :: a(:,:) !! shape (rows,cols); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 3
@@ -228,7 +258,9 @@ contains
     end function as_block_c_2
 
     pure function as_block_c_3(a) result(block)
-        complex(dp), intent(in) :: a(:,:,:) !! numeric scalar, vector, matrix, or batch
+        !! Copy values into a tagged native block for diagonal assembly.
+        !! batch=size(a,1)>=0; rows=size(a,2)>=0; cols=size(a,3)>=0; empty extents are preserved.
+        complex(dp), intent(in) :: a(:,:,:) !! shape (batch,rows,cols); entries copied into the tagged block
         type(linalg_block) :: block !! tagged block for assembly
 
         block%kind_code = 3
@@ -241,7 +273,9 @@ contains
     end function as_block_c_3
 
     pure subroutine validate_blocks(blocks, output_kind, output_rank, rows, cols, batches, status)
-        type(linalg_block), intent(in) :: blocks(:) !! tagged input matrices
+        !! Validate type/rank compatibility and determine assembly geometry.
+        !! n=size(blocks)>=0; no blocks give rows=1, cols=0 and batches=1.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged input matrices
         integer, intent(in) :: output_kind !! 1=int32, 2=int64, 3=real, 4=complex
         integer, intent(in) :: output_rank !! 2=unbatched, 3=batch
         integer, intent(out) :: rows !! total rows
@@ -289,8 +323,13 @@ contains
     end subroutine validate_blocks
 
     pure subroutine block_diag_i32_2(blocks, a, status)
-        type(linalg_block), intent(in) :: blocks(:) !! list of tagged blocks
-        integer(int32), intent(out) :: a(:,:) !! block-diagonal output
+        !! Assemble tagged blocks on the diagonal, preserving native type checks.
+        !! n=size(blocks)>=0; block_diag_shape gives the required output extents.
+        !! rows and cols sum block row/column counts; n=0 requires rows=1 and cols=0.
+        !! Scalars occupy 1-by-1; vectors occupy 1-by-length, including length zero.
+        !! Explicitly batched blocks are invalid for this rank-two output.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        integer(int32), intent(out) :: a(:,:) !! shape (rows,cols); assembled matrix; zero on failure
         integer, intent(out) :: status !! success or invalid_shape/type
         integer :: rows, cols, batches, i, q, row0, col0, block_batch
 
@@ -319,8 +358,14 @@ contains
     end subroutine block_diag_i32_2
 
     pure subroutine block_diag_i32_3(blocks, a, status)
-        type(linalg_block), intent(in) :: blocks(:) !! list of tagged blocks
-        integer(int32), intent(out) :: a(:,:,:) !! block-diagonal output
+        !! Assemble tagged blocks on the diagonal, preserving native type checks.
+        !! n=size(blocks)>=0; block_diag_shape gives the required output extents.
+        !! rows and cols sum block row/column counts; n=0 requires rows=1 and cols=0.
+        !! Scalars occupy 1-by-1; vectors occupy 1-by-length, including length zero.
+        !! Leading batches must broadcast: equal nonunit extents, with singleton/unbatched inputs allowed.
+        !! batch is their common nonunit extent, including zero; otherwise batch=1.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        integer(int32), intent(out) :: a(:,:,:) !! shape (batch,rows,cols); assembled matrix; zero on failure
         integer, intent(out) :: status !! success or invalid_shape/type
         integer :: rows, cols, batches, i, q, row0, col0, block_batch
 
@@ -349,8 +394,13 @@ contains
     end subroutine block_diag_i32_3
 
     pure subroutine block_diag_i64_2(blocks, a, status)
-        type(linalg_block), intent(in) :: blocks(:) !! list of tagged blocks
-        integer(int64), intent(out) :: a(:,:) !! block-diagonal output
+        !! Assemble tagged blocks on the diagonal, preserving native type checks.
+        !! n=size(blocks)>=0; block_diag_shape gives the required output extents.
+        !! rows and cols sum block row/column counts; n=0 requires rows=1 and cols=0.
+        !! Scalars occupy 1-by-1; vectors occupy 1-by-length, including length zero.
+        !! Explicitly batched blocks are invalid for this rank-two output.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        integer(int64), intent(out) :: a(:,:) !! shape (rows,cols); assembled matrix; zero on failure
         integer, intent(out) :: status !! success or invalid_shape/type
         integer :: rows, cols, batches, i, q, row0, col0, block_batch
 
@@ -379,8 +429,14 @@ contains
     end subroutine block_diag_i64_2
 
     pure subroutine block_diag_i64_3(blocks, a, status)
-        type(linalg_block), intent(in) :: blocks(:) !! list of tagged blocks
-        integer(int64), intent(out) :: a(:,:,:) !! block-diagonal output
+        !! Assemble tagged blocks on the diagonal, preserving native type checks.
+        !! n=size(blocks)>=0; block_diag_shape gives the required output extents.
+        !! rows and cols sum block row/column counts; n=0 requires rows=1 and cols=0.
+        !! Scalars occupy 1-by-1; vectors occupy 1-by-length, including length zero.
+        !! Leading batches must broadcast: equal nonunit extents, with singleton/unbatched inputs allowed.
+        !! batch is their common nonunit extent, including zero; otherwise batch=1.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        integer(int64), intent(out) :: a(:,:,:) !! shape (batch,rows,cols); assembled matrix; zero on failure
         integer, intent(out) :: status !! success or invalid_shape/type
         integer :: rows, cols, batches, i, q, row0, col0, block_batch
 
@@ -409,8 +465,13 @@ contains
     end subroutine block_diag_i64_3
 
     pure subroutine block_diag_r_2(blocks, a, status)
-        type(linalg_block), intent(in) :: blocks(:) !! list of tagged blocks
-        real(dp), intent(out) :: a(:,:) !! block-diagonal output
+        !! Assemble tagged blocks on the diagonal, preserving native type checks.
+        !! n=size(blocks)>=0; block_diag_shape gives the required output extents.
+        !! rows and cols sum block row/column counts; n=0 requires rows=1 and cols=0.
+        !! Scalars occupy 1-by-1; vectors occupy 1-by-length, including length zero.
+        !! Explicitly batched blocks are invalid for this rank-two output.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        real(dp), intent(out) :: a(:,:) !! shape (rows,cols); assembled matrix; zero on failure
         integer, intent(out) :: status !! success or invalid_shape/type
         integer :: rows, cols, batches, i, q, row0, col0, block_batch
 
@@ -441,8 +502,14 @@ contains
     end subroutine block_diag_r_2
 
     pure subroutine block_diag_r_3(blocks, a, status)
-        type(linalg_block), intent(in) :: blocks(:) !! list of tagged blocks
-        real(dp), intent(out) :: a(:,:,:) !! block-diagonal output
+        !! Assemble tagged blocks on the diagonal, preserving native type checks.
+        !! n=size(blocks)>=0; block_diag_shape gives the required output extents.
+        !! rows and cols sum block row/column counts; n=0 requires rows=1 and cols=0.
+        !! Scalars occupy 1-by-1; vectors occupy 1-by-length, including length zero.
+        !! Leading batches must broadcast: equal nonunit extents, with singleton/unbatched inputs allowed.
+        !! batch is their common nonunit extent, including zero; otherwise batch=1.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        real(dp), intent(out) :: a(:,:,:) !! shape (batch,rows,cols); assembled matrix; zero on failure
         integer, intent(out) :: status !! success or invalid_shape/type
         integer :: rows, cols, batches, i, q, row0, col0, block_batch
 
@@ -473,8 +540,13 @@ contains
     end subroutine block_diag_r_3
 
     pure subroutine block_diag_c_2(blocks, a, status)
-        type(linalg_block), intent(in) :: blocks(:) !! list of tagged blocks
-        complex(dp), intent(out) :: a(:,:) !! block-diagonal output
+        !! Assemble tagged blocks on the diagonal, preserving native type checks.
+        !! n=size(blocks)>=0; block_diag_shape gives the required output extents.
+        !! rows and cols sum block row/column counts; n=0 requires rows=1 and cols=0.
+        !! Scalars occupy 1-by-1; vectors occupy 1-by-length, including length zero.
+        !! Explicitly batched blocks are invalid for this rank-two output.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        complex(dp), intent(out) :: a(:,:) !! shape (rows,cols); assembled matrix; zero on failure
         integer, intent(out) :: status !! success or invalid_shape/type
         integer :: rows, cols, batches, i, q, row0, col0, block_batch
 
@@ -508,8 +580,14 @@ contains
     end subroutine block_diag_c_2
 
     pure subroutine block_diag_c_3(blocks, a, status)
-        type(linalg_block), intent(in) :: blocks(:) !! list of tagged blocks
-        complex(dp), intent(out) :: a(:,:,:) !! block-diagonal output
+        !! Assemble tagged blocks on the diagonal, preserving native type checks.
+        !! n=size(blocks)>=0; block_diag_shape gives the required output extents.
+        !! rows and cols sum block row/column counts; n=0 requires rows=1 and cols=0.
+        !! Scalars occupy 1-by-1; vectors occupy 1-by-length, including length zero.
+        !! Leading batches must broadcast: equal nonunit extents, with singleton/unbatched inputs allowed.
+        !! batch is their common nonunit extent, including zero; otherwise batch=1.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        complex(dp), intent(out) :: a(:,:,:) !! shape (batch,rows,cols); assembled matrix; zero on failure
         integer, intent(out) :: status !! success or invalid_shape/type
         integer :: rows, cols, batches, i, q, row0, col0, block_batch
 
@@ -541,5 +619,30 @@ contains
             col0 = col0 + blocks(i)%cols
         end do
     end subroutine block_diag_c_3
+
+
+    pure subroutine block_diag_shape(blocks, output_kind, output_rank, rows, cols, batches, status)
+        !! SciFort extension: query validated block-diagonal geometry before allocation.
+        !! n=size(blocks)>=0; empty lists give rows=1, cols=0 and batches=1.
+        type(linalg_block), intent(in) :: blocks(:) !! shape (n); tagged blocks in diagonal order
+        integer, intent(in) :: output_kind !! 1 int32; 2 int64; 3 binary64 real; 4 binary64 complex
+        integer, intent(in) :: output_rank !! 2 matrix; 3 leading batch tensor
+        integer, intent(out) :: rows !! sum of block rows; zero on failure
+        integer, intent(out) :: cols !! sum of block columns; zero on failure
+        integer, intent(out) :: batches !! broadcast leading extent; zero on failure
+        integer, intent(out) :: status !! 0 success; 1 incompatible shape, rank or type
+        rows=0
+        cols=0
+        batches=0
+        status=linalg_status_invalid_shape
+        if (output_kind<1 .or. output_kind>4) return
+        if (output_rank/=2 .and. output_rank/=3) return
+        call validate_blocks(blocks,output_kind,output_rank,rows,cols,batches,status)
+        if (status/=linalg_status_success) then
+            rows=0
+            cols=0
+            batches=0
+        end if
+    end subroutine block_diag_shape
 
 end module scifort_linalg_block_diag

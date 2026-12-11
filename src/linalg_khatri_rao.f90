@@ -98,7 +98,7 @@ contains
         integer(int32), intent(in) :: a(:,:) !! shape (n,k); first factor
         integer(int32), intent(in) :: b(:,:) !! shape (m,k); second factor
         integer(int32), intent(out) :: c(:,:) !! shape (p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
 
         c = 0_int32
@@ -150,7 +150,7 @@ contains
         integer(int32), intent(in) :: a(:,:,:) !! shape (ba,n,k); first factor
         integer(int32), intent(in) :: b(:,:,:) !! shape (bb,m,k); second factor
         integer(int32), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -214,7 +214,7 @@ contains
         integer(int32), intent(in) :: a(:,:) !! shape (n,k); first factor
         integer(int32), intent(in) :: b(:,:,:) !! shape (bb,m,k); second factor
         integer(int32), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -276,7 +276,7 @@ contains
         integer(int32), intent(in) :: a(:,:,:) !! shape (ba,n,k); first factor
         integer(int32), intent(in) :: b(:,:) !! shape (m,k); second factor
         integer(int32), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -332,7 +332,7 @@ contains
         integer(int32), intent(in) :: a(:,:) !! shape (n,k); first factor
         integer(int64), intent(in) :: b(:,:) !! shape (m,k); second factor
         integer(int64), intent(out) :: c(:,:) !! shape (p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
 
         c = 0_int64
@@ -384,7 +384,7 @@ contains
         integer(int32), intent(in) :: a(:,:,:) !! shape (ba,n,k); first factor
         integer(int64), intent(in) :: b(:,:,:) !! shape (bb,m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -448,7 +448,7 @@ contains
         integer(int32), intent(in) :: a(:,:) !! shape (n,k); first factor
         integer(int64), intent(in) :: b(:,:,:) !! shape (bb,m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -510,7 +510,7 @@ contains
         integer(int32), intent(in) :: a(:,:,:) !! shape (ba,n,k); first factor
         integer(int64), intent(in) :: b(:,:) !! shape (m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -970,7 +970,7 @@ contains
         integer(int64), intent(in) :: a(:,:) !! shape (n,k); first factor
         integer(int32), intent(in) :: b(:,:) !! shape (m,k); second factor
         integer(int64), intent(out) :: c(:,:) !! shape (p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
 
         c = 0_int64
@@ -1022,7 +1022,7 @@ contains
         integer(int64), intent(in) :: a(:,:,:) !! shape (ba,n,k); first factor
         integer(int32), intent(in) :: b(:,:,:) !! shape (bb,m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -1086,7 +1086,7 @@ contains
         integer(int64), intent(in) :: a(:,:) !! shape (n,k); first factor
         integer(int32), intent(in) :: b(:,:,:) !! shape (bb,m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -1148,7 +1148,7 @@ contains
         integer(int64), intent(in) :: a(:,:,:) !! shape (ba,n,k); first factor
         integer(int32), intent(in) :: b(:,:) !! shape (m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -1204,7 +1204,7 @@ contains
         integer(int64), intent(in) :: a(:,:) !! shape (n,k); first factor
         integer(int64), intent(in) :: b(:,:) !! shape (m,k); second factor
         integer(int64), intent(out) :: c(:,:) !! shape (p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
 
         c = 0_int64
@@ -1256,7 +1256,7 @@ contains
         integer(int64), intent(in) :: a(:,:,:) !! shape (ba,n,k); first factor
         integer(int64), intent(in) :: b(:,:,:) !! shape (bb,m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -1320,7 +1320,7 @@ contains
         integer(int64), intent(in) :: a(:,:) !! shape (n,k); first factor
         integer(int64), intent(in) :: b(:,:,:) !! shape (bb,m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 
@@ -1382,7 +1382,7 @@ contains
         integer(int64), intent(in) :: a(:,:,:) !! shape (ba,n,k); first factor
         integer(int64), intent(in) :: b(:,:) !! shape (m,k); second factor
         integer(int64), intent(out) :: c(:,:,:) !! shape (batch,p,k); columnwise Kronecker result
-        integer, intent(out) :: status !! success or invalid_shape
+        integer, intent(out) :: status !! 0 success; 1 invalid shape; 4 integer overflow
         integer :: n, m, k, i, j, col
         integer :: batch, ba, bb, ia, ib
 

@@ -24715,6 +24715,802 @@
           "mode": "full"
         }
       }
+    },
+    "block_diagonal": {
+      "manifests": [
+        "bindings/cabi_config/block_diagonal.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "block_diag_i32_2": {
+          "rows": 0,
+          "cols": 0
+        },
+        "block_diag_i32_3": {
+          "batch": 0,
+          "rows": 0,
+          "cols": 0
+        },
+        "block_diag_i64_2": {
+          "rows": 0,
+          "cols": 0
+        },
+        "block_diag_i64_3": {
+          "batch": 0,
+          "rows": 0,
+          "cols": 0
+        },
+        "block_diag_real_2": {
+          "rows": 0,
+          "cols": 0
+        },
+        "block_diag_real_3": {
+          "batch": 0,
+          "rows": 0,
+          "cols": 0
+        },
+        "block_diag_complex_2": {
+          "rows": 0,
+          "cols": 0
+        },
+        "block_diag_complex_3": {
+          "batch": 0,
+          "rows": 0,
+          "cols": 0
+        }
+      }
+    },
+    "khatri_rao_i32_i32_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_i32_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_i32_i32_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_i32_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_i32_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_i32_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_i32_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_i32_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_i64_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_i64_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_i32_i64_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_i64_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_i64_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_i64_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_i64_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_i64_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_r_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_r_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_i32_r_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_r_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_r_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_r_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_r_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_r_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_c_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_c_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_i32_c_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_c_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_c_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_c_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i32_c_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i32_c_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_i32_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_i32_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_i64_i32_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_i32_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_i32_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_i32_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_i32_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_i32_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_i64_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_i64_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_i64_i64_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_i64_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_i64_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_i64_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_i64_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_i64_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_r_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_r_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_i64_r_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_r_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_r_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_r_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_r_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_r_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_c_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_c_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_i64_c_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_c_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_c_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_c_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_i64_c_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_i64_c_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_i32_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_i32_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_r_i32_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_i32_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_i32_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_i32_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_i32_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_i32_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_i64_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_i64_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_r_i64_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_i64_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_i64_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_i64_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_i64_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_i64_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_r_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_r_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_r_r_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_r_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_r_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_r_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_r_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_r_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_c_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_c_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_r_c_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_c_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_c_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_c_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_r_c_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_r_c_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_i32_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_i32_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_c_i32_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_i32_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_i32_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_i32_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_i32_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_i32_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_i64_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_i64_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_c_i64_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_i64_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_i64_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_i64_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_i64_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_i64_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_r_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_r_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_c_r_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_r_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_r_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_r_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_r_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_r_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_c_22": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_c_22.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0
+        }
+      }
+    },
+    "khatri_rao_c_c_33": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_c_33.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_c_23": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_c_23.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
+    },
+    "khatri_rao_c_c_32": {
+      "manifests": [
+        "bindings/cabi_config/khatri_rao_c_c_32.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "khatri_rao": {
+          "p": 0,
+          "batch": 1
+        }
+      }
     }
   },
   "reduction_facades": {

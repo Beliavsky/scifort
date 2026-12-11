@@ -1,0 +1,101 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "status"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "c": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n",
+        "k",
+        "bb",
+        "m",
+        "batch",
+        "p"
+      ],
+      "dimensions": {
+        "batch": 1,
+        "bb": 1,
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "khatri_rao_r_c_23",
+      "optional_promoted_to_required": [],
+      "procedure": "khatri_rao",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "c",
+            "axis": 1
+          },
+          "bb": {
+            "argument": "b",
+            "axis": 1
+          },
+          "k": {
+            "argument": "a",
+            "axis": 2
+          },
+          "m": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n": {
+            "argument": "a",
+            "axis": 1
+          },
+          "p": {
+            "argument": "c",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 1,
+          "bb": 1,
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "k"
+        ],
+        "b": [
+          "bb",
+          "m",
+          "k"
+        ],
+        "c": [
+          "batch",
+          "p",
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_khatri_rao_r_c_23"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_khatri_rao.f90",
+  "source_sha256": "aeb2fac35d7d572439b3222617c334da51ae9fa5960e98a7ddc28fd9b20cefc8"
+}

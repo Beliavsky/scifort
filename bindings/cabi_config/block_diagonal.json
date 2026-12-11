@@ -1,0 +1,601 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/block_diag_bridge.f90",
+  "module": "scifort_block_diag_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_block_diagonal",
+  "header_guard": "SCIFORT_GENERATED_BLOCK_DIAGONAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "block_i32": {
+      "symbol": "scifort_block_create_i32",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy values into an owning native tagged block.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "integer_kinds": {
+        "values": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        }
+      },
+      "argument_docs": {
+        "values": "column-major input entries",
+        "input_rank": "original rank: 0 scalar, 1 vector, 2 matrix, 3 batch",
+        "batches": "leading extent; 1 for ranks below 3",
+        "rows": "block rows; 1 for scalar or vector inputs",
+        "cols": "block columns; 1 for a scalar",
+        "handle": "owning native block; null on failure",
+        "status": "0 success; 1 geometry; 6 object allocation failure"
+      }
+    },
+    "block_i64": {
+      "symbol": "scifort_block_create_i64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy values into an owning native tagged block.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "integer_kinds": {
+        "values": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "argument_docs": {
+        "values": "column-major input entries",
+        "input_rank": "original rank: 0 scalar, 1 vector, 2 matrix, 3 batch",
+        "batches": "leading extent; 1 for ranks below 3",
+        "rows": "block rows; 1 for scalar or vector inputs",
+        "cols": "block columns; 1 for a scalar",
+        "handle": "owning native block; null on failure",
+        "status": "0 success; 1 geometry; 6 object allocation failure"
+      }
+    },
+    "block_real": {
+      "symbol": "scifort_block_create_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy values into an owning native tagged block.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "argument_docs": {
+        "values": "column-major input entries",
+        "input_rank": "original rank: 0 scalar, 1 vector, 2 matrix, 3 batch",
+        "batches": "leading extent; 1 for ranks below 3",
+        "rows": "block rows; 1 for scalar or vector inputs",
+        "cols": "block columns; 1 for a scalar",
+        "handle": "owning native block; null on failure",
+        "status": "0 success; 1 geometry; 6 object allocation failure"
+      }
+    },
+    "block_complex": {
+      "symbol": "scifort_block_create_c128",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy values into an owning native tagged block.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "argument_docs": {
+        "values": "column-major input entries",
+        "input_rank": "original rank: 0 scalar, 1 vector, 2 matrix, 3 batch",
+        "batches": "leading extent; 1 for ranks below 3",
+        "rows": "block rows; 1 for scalar or vector inputs",
+        "cols": "block columns; 1 for a scalar",
+        "handle": "owning native block; null on failure",
+        "status": "0 success; 1 geometry; 6 object allocation failure"
+      }
+    },
+    "block_release": {
+      "symbol": "scifort_block_release",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Release a native tagged block.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning slot; all copied aliases become invalid",
+        "status": "zero, including a null slot"
+      }
+    },
+    "blocks_shape": {
+      "symbol": "scifort_block_shape",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Query native block-diagonal output geometry.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "output_kind": "1 int32; 2 int64; 3 binary64 real; 4 binary64 complex",
+        "output_rank": "2 matrix; 3 leading-batch tensor",
+        "rows": "required rows; zero on failure",
+        "cols": "required columns; zero on failure",
+        "batches": "broadcast extent; zero on failure",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    },
+    "block_diag_i32_2": {
+      "symbol": "scifort_block_diag_i32_r2",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ],
+        "a": [
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble borrowed native tagged blocks.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "integer_kinds": {
+        "a": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "a": "assembled result",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    },
+    "block_diag_i32_3": {
+      "symbol": "scifort_block_diag_i32_r3",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        },
+        {
+          "name": "batch",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ],
+        "a": [
+          "batch",
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble borrowed native tagged blocks.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "integer_kinds": {
+        "a": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "a": "assembled result",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    },
+    "block_diag_i64_2": {
+      "symbol": "scifort_block_diag_i64_r2",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ],
+        "a": [
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble borrowed native tagged blocks.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "integer_kinds": {
+        "a": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "a": "assembled result",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    },
+    "block_diag_i64_3": {
+      "symbol": "scifort_block_diag_i64_r3",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        },
+        {
+          "name": "batch",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ],
+        "a": [
+          "batch",
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble borrowed native tagged blocks.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "integer_kinds": {
+        "a": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "a": "assembled result",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    },
+    "block_diag_real_2": {
+      "symbol": "scifort_block_diag_real_r2",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ],
+        "a": [
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble borrowed native tagged blocks.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "a": "assembled result",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    },
+    "block_diag_real_3": {
+      "symbol": "scifort_block_diag_real_r3",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        },
+        {
+          "name": "batch",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ],
+        "a": [
+          "batch",
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble borrowed native tagged blocks.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "a": "assembled result",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    },
+    "block_diag_complex_2": {
+      "symbol": "scifort_block_diag_complex_r2",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ],
+        "a": [
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble borrowed native tagged blocks.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "a": "assembled result",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    },
+    "block_diag_complex_3": {
+      "symbol": "scifort_block_diag_complex_r3",
+      "dimensions": [
+        {
+          "name": "nblocks",
+          "minimum": 0
+        },
+        {
+          "name": "batch",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ],
+        "a": [
+          "batch",
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Assemble borrowed native tagged blocks.",
+      "shape_contract": true,
+      "borrowed_handle_arrays": {
+        "handles": {
+          "type": "linalg_block",
+          "release_symbol": "scifort_block_release"
+        }
+      },
+      "argument_docs": {
+        "handles": "borrowed blocks in diagonal order",
+        "a": "assembled result",
+        "status": "0 success; 1 incompatible blocks; 5 null; 6 allocation"
+      }
+    }
+  },
+  "argument_docs": {
+    "count": "candidate count extent",
+    "nblocks": "candidate nblocks extent",
+    "rows": "candidate rows extent",
+    "cols": "candidate cols extent",
+    "batch": "candidate batch extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/block_diagonal_generated.f90",
+    "header": "include/scifort_generated_block_diagonal.h",
+    "coverage": "bindings/cabi_config/block_diagonal_coverage.json",
+    "shape_documentation": "docs/block_diagonal_shapes.md"
+  }
+}

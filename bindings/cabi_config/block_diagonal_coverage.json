@@ -1,0 +1,884 @@
+{
+  "generated_symbol_count": 14,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "values",
+        "input_rank",
+        "batches",
+        "rows",
+        "cols",
+        "handle",
+        "status"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "block_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_create_c128"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "a",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64"
+      },
+      "dimension_order": [
+        "nblocks",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "cols": 0,
+        "nblocks": 0,
+        "rows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "block_diag_complex_2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cols": {
+            "argument": "a",
+            "axis": 2
+          },
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "cols": 0,
+          "nblocks": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ],
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_diag_complex_r2"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "a",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64"
+      },
+      "dimension_order": [
+        "nblocks",
+        "batch",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "batch": 0,
+        "cols": 0,
+        "nblocks": 0,
+        "rows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "block_diag_complex_3",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "a",
+            "axis": 1
+          },
+          "cols": {
+            "argument": "a",
+            "axis": 3
+          },
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 0,
+          "cols": 0,
+          "nblocks": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "batch",
+          "rows",
+          "cols"
+        ],
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_diag_complex_r3"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "a",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "dimension_order": [
+        "nblocks",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "cols": 0,
+        "nblocks": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "a": {
+          "bits": 32,
+          "kind": "int32",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "block_diag_i32_2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cols": {
+            "argument": "a",
+            "axis": 2
+          },
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "cols": 0,
+          "nblocks": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ],
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_diag_i32_r2"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "a",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "dimension_order": [
+        "nblocks",
+        "batch",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "batch": 0,
+        "cols": 0,
+        "nblocks": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "a": {
+          "bits": 32,
+          "kind": "int32",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "block_diag_i32_3",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "a",
+            "axis": 1
+          },
+          "cols": {
+            "argument": "a",
+            "axis": 3
+          },
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 0,
+          "cols": 0,
+          "nblocks": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "batch",
+          "rows",
+          "cols"
+        ],
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_diag_i32_r3"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "a",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "dimension_order": [
+        "nblocks",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "cols": 0,
+        "nblocks": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "a": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "block_diag_i64_2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cols": {
+            "argument": "a",
+            "axis": 2
+          },
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "cols": 0,
+          "nblocks": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ],
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_diag_i64_r2"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "a",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "dimension_order": [
+        "nblocks",
+        "batch",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "batch": 0,
+        "cols": 0,
+        "nblocks": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "a": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "block_diag_i64_3",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "a",
+            "axis": 1
+          },
+          "cols": {
+            "argument": "a",
+            "axis": 3
+          },
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 0,
+          "cols": 0,
+          "nblocks": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "batch",
+          "rows",
+          "cols"
+        ],
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_diag_i64_r3"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "a",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "dimension_order": [
+        "nblocks",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "cols": 0,
+        "nblocks": 0,
+        "rows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "block_diag_real_2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cols": {
+            "argument": "a",
+            "axis": 2
+          },
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "cols": 0,
+          "nblocks": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ],
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_diag_real_r2"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "a",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "dimension_order": [
+        "nblocks",
+        "batch",
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "batch": 0,
+        "cols": 0,
+        "nblocks": 0,
+        "rows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "block_diag_real_3",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "batch": {
+            "argument": "a",
+            "axis": 1
+          },
+          "cols": {
+            "argument": "a",
+            "axis": 3
+          },
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "batch": 0,
+          "cols": 0,
+          "nblocks": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "batch",
+          "rows",
+          "cols"
+        ],
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_diag_real_r3"
+      ]
+    },
+    {
+      "arguments": [
+        "values",
+        "input_rank",
+        "batches",
+        "rows",
+        "cols",
+        "handle",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_kinds": {
+        "values": {
+          "bits": 32,
+          "kind": "int32",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "block_i32",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_create_i32"
+      ]
+    },
+    {
+      "arguments": [
+        "values",
+        "input_rank",
+        "batches",
+        "rows",
+        "cols",
+        "handle",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_kinds": {
+        "values": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "block_i64",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_create_i64"
+      ]
+    },
+    {
+      "arguments": [
+        "values",
+        "input_rank",
+        "batches",
+        "rows",
+        "cols",
+        "handle",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "block_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_create_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "block_release",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_release"
+      ]
+    },
+    {
+      "arguments": [
+        "handles",
+        "output_kind",
+        "output_rank",
+        "rows",
+        "cols",
+        "batches",
+        "status"
+      ],
+      "borrowed_handle_arrays": {
+        "handles": {
+          "release_symbol": "scifort_block_release",
+          "type": "linalg_block"
+        }
+      },
+      "dimension_order": [
+        "nblocks"
+      ],
+      "dimensions": {
+        "nblocks": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "blocks_shape",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nblocks": {
+            "argument": "handles",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nblocks": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "handles": [
+          "nblocks"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_block_shape"
+      ]
+    }
+  ],
+  "public_api_count": 14,
+  "source": "src/c_api/block_diag_bridge.f90",
+  "source_sha256": "a6b2bd02c4f891dfa9ff23680af01b0f25770ce3927fa715b17aa1096b23b7fa"
+}

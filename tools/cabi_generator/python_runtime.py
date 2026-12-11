@@ -675,12 +675,22 @@ class ArrayGroup:
             self._functions[name] = function
 
     def _invoke(self, name, inputs, out):
-        if not (self._specs[name].get('opaque_handles') or self._specs[name].get('state_codecs')):
+        spec=self._specs[name]
+        borrowed=spec.get('borrowed_handle_arrays',{})
+        if not (spec.get('opaque_handles') or spec.get('state_codecs') or borrowed):
             return self._invoke_locked(name, inputs, out)
+        if borrowed:
+            inputs=dict(inputs)
+            for arg in borrowed:
+                if not isinstance(inputs[arg],(list,tuple)):
+                    raise TypeError(f'{arg} must be a list or tuple of owned native handles')
+                inputs[arg]=tuple(inputs[arg])
         # ctypes releases the GIL: serialize close against every native handle call.
         resources = [inputs[a] for a in self._specs[name]['inputs']
                      if self._specs[name]['metadata'][a]['category'] in ('handle', 'state')
                      and isinstance(inputs[a], (OwnedHandle, StateBuffer))]
+        resources.extend(value for arg in borrowed for value in inputs[arg]
+                         if isinstance(value,OwnedHandle))
         with ExitStack() as stack:
             for resource in sorted({id(r): r for r in resources}.values(), key=id):
                 stack.enter_context(resource._using() if isinstance(resource, StateBuffer) else resource._lock)
@@ -690,6 +700,7 @@ class ArrayGroup:
         spec = self._specs[name]
         originals, values = {}, {}
         staged_states = {}
+        borrowed_buffers={}
         callback_frame = CallbackFrame(self._library) if spec.get('callbacks') else None
         for arg in spec['inputs']:
             info, value = spec['metadata'][arg], inputs[arg]
@@ -725,6 +736,19 @@ class ArrayGroup:
                 if value.closed:
                     raise ValueError(f'{arg} is closed')
                 values[arg] = (value._pointer if info['intent'] == 'in' else C.byref(value._pointer))
+                continue
+            if info['category']=='handle_array':
+                pointers=[]
+                for handle in value:
+                    if not isinstance(handle,OwnedHandle):
+                        raise TypeError(f'{arg} must contain owned native handles')
+                    if (handle._library is not self._library
+                            or handle._policy!=spec['borrowed_handle_arrays'][arg]):
+                        raise ValueError(f'{arg} contains a different library or native object type')
+                    if handle.closed:raise ValueError(f'{arg} contains a closed handle')
+                    pointers.append(handle._pointer.value)
+                originals[arg]=np.empty(len(pointers),dtype=np.uint8)
+                borrowed_buffers[arg]=(C.c_void_p*max(len(pointers),1))(*pointers)
                 continue
             if info['category'] == 'state':
                 codec = spec['state_codecs'][arg]
@@ -885,6 +909,10 @@ class ArrayGroup:
                     buffers[arg] = np.empty(1, dtype=dtype)
                 values[arg] = buffers[arg].ctypes.data_as(C.c_void_p)
         for arg, original in originals.items():
+            if spec['metadata'][arg]['category']=='handle_array':
+                buffers[arg]=borrowed_buffers[arg]
+                values[arg]=C.cast(buffers[arg],C.c_void_p)
+                continue
             if spec['metadata'][arg]['rank'] or spec['metadata'][arg]['category']=='complex':
                 dtype = self._array_dtype(spec['metadata'][arg])
                 if arg in spec.get('zero_based_indices', {}):

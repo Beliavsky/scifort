@@ -1792,11 +1792,11 @@ A subroutine policy can declare `opaque_handles`, for example:
 }
 ```
 
-The native argument must be a nonoptional scalar `type(c_ptr)` with explicit
+For `opaque_handles`, the native argument must be a nonoptional scalar `type(c_ptr)` with explicit
 `intent(in)`, `intent(out)` or `intent(inout)`. Input pointers become C `void *`
 values; output/inout slots become `void **`. Arrays of pointers, optional handles,
 function results, state-codec/handle overlap and implicit ownership inference are
-rejected. Each release symbol must be selected in the same manifest and accept
+rejected by that policy. Each release symbol must be selected in the same manifest and accept
 exactly one matching inout handle followed by a required native integer status,
 in that order. Status-first release declarations are rejected because the Python
 owner uses the same portable `(void **handle, int *status)` calling convention.
@@ -1810,6 +1810,24 @@ or unload the library while an object is alive. A null input can be handled by
 the native bridge; its status is bridge-specific. Array extents/layout/buffer
 requirements still apply. The C ABI never exports native object fields or
 Fortran descriptors. There is no global handle registry.
+
+Rank-one borrowed pointer lists use a separate `borrowed_handle_arrays` mapping
+with the same `type` and `release_symbol` fields. Native arguments must be
+nonoptional assumed-shape `type(c_ptr), intent(in)` arrays. The generated C
+argument is `void *const *`, with an explicit reviewed length; empty lists still
+need a valid array pointer. Entries borrow live objects, may repeat, and never
+transfer ownership. The release procedure remains selected and checked in the
+same manifest. Callback procedures and function results are currently excluded.
+
+Python accepts a list or tuple of `OwnedHandle` values. It freezes the sequence,
+retains every owner, validates its full type/release policy and library identity,
+and locks all distinct owners in identity order through the native call.
+Closed, foreign, mistagged and nonhandle entries are rejected before C execution.
+C clients must prevent concurrent mutation or destruction and must never provide
+fabricated/dangling pointers. Null-entry behavior belongs to the native bridge.
+The independent `test_borrowed_handle_arrays.py` counter fixture checks empty
+and repeated lists, C11/C++11 clients, Python validation, reverse-order calls and
+concurrent close in checked and optimized builds. It imports no SciFort module.
 
 Generated Python groups return an `OwnedHandle` for every nonnull handle output,
 including native failure outputs if a bridge supplies one. A null output is

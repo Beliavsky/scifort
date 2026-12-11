@@ -257,10 +257,11 @@ def _generate(config, root):
     if not any(policy.get("vector_symbol") and policy.get("array_style", default_array_style) == "pointer"
                for _, _, _, policy in entries):
         lines[3:5] = ["    use, intrinsic :: iso_c_binding, only : c_double, c_int, c_size_t"]
-        if any(entry.get('opaque_handles') for entry in array_entries):
+        if any(entry.get('opaque_handles') or entry.get('borrowed_handle_arrays') for entry in array_entries):
             lines[3] += ', c_ptr'
     if any(entry.get('callbacks') for entry in array_entries):
-        pointer = '' if any(entry.get('opaque_handles') for entry in array_entries) else 'c_ptr, '
+        pointer = '' if any(entry.get('opaque_handles') or entry.get('borrowed_handle_arrays')
+                            for entry in array_entries) else 'c_ptr, '
         null_pointer = (', c_null_ptr' if any(explicit_arrays.callback_handles.outputs(entry)
                          or any(explicit_arrays.callback_support.owned_output_callbacks.is_output(rule)
                                 for rule in entry.get('callbacks',{}).values())

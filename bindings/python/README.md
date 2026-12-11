@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [Khatri-Rao and block assembly interfaces](../../docs/matrix_products_c_api.md)
+add 78 generated methods, exact signed-integer channels, leading-batch products
+and heterogeneous block-diagonal assembly with explicit native object ownership.
+
 The [structured matrix interfaces](../../docs/structured_matrices_c_api.md)
 add 86 generated native methods for matrix constructors, circulant solves and
 FFT-based Toeplitz, Hankel and convolution products. Use `api.linalg`; integer

@@ -3,6 +3,7 @@
 from ._generated import API
 from .censored import CensoredLikelihoods
 from ._structured_matrices import STRUCTURED_GROUPS
+from ._matrix_products import PRODUCT_GROUPS
 from .linalg import LinearAlgebra
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
@@ -95,7 +96,8 @@ class Scifort(API):
                     'schur_factors_real','schur_factors_complex',
                     'balance_real','balance_complex','procrustes_rr','procrustes_rc','procrustes_cr','procrustes_cc',
                     'subspaces_real','subspaces_complex','subspace_angles_rr','subspace_angles_rc',
-                    'subspace_angles_cr','subspace_angles_cc','funm_real_complex','funm_complex','funm_real')+STRUCTURED_GROUPS})
+                    'subspace_angles_cr','subspace_angles_cc','funm_real_complex','funm_complex','funm_real')+
+                    STRUCTURED_GROUPS+PRODUCT_GROUPS})
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

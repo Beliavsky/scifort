@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4193 |
+| exports | 4208 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2899 |
+| array_adapters | 2914 |
 | elementwise | 1192 |
-| python | 4091 |
+| python | 4106 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -178,6 +178,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_binomial_probability_bridge | binomial_pmf | scifort_binomial_pmf_f64 | scifort_binomial_pmf_vec_f64 |  | scifort_binomial_pmf_elementwise_f64 | binomial.pmf |
 | scifort_binomial_probability_bridge | binomial_ppf | scifort_binomial_ppf_f64 | scifort_binomial_ppf_vec_f64 |  | scifort_binomial_ppf_elementwise_f64 | binomial.ppf |
 | scifort_binomial_probability_bridge | binomial_sf | scifort_binomial_sf_f64 | scifort_binomial_sf_vec_f64 |  | scifort_binomial_sf_elementwise_f64 | binomial.sf |
+| scifort_block_diag_bridge | block_complex |  |  | scifort_block_create_c128 |  | block_diagonal.block_complex |
+| scifort_block_diag_bridge | block_diag_complex_2 |  |  | scifort_block_diag_complex_r2 |  | block_diagonal.block_diag_complex_2 |
+| scifort_block_diag_bridge | block_diag_complex_3 |  |  | scifort_block_diag_complex_r3 |  | block_diagonal.block_diag_complex_3 |
+| scifort_block_diag_bridge | block_diag_i32_2 |  |  | scifort_block_diag_i32_r2 |  | block_diagonal.block_diag_i32_2 |
+| scifort_block_diag_bridge | block_diag_i32_3 |  |  | scifort_block_diag_i32_r3 |  | block_diagonal.block_diag_i32_3 |
+| scifort_block_diag_bridge | block_diag_i64_2 |  |  | scifort_block_diag_i64_r2 |  | block_diagonal.block_diag_i64_2 |
+| scifort_block_diag_bridge | block_diag_i64_3 |  |  | scifort_block_diag_i64_r3 |  | block_diagonal.block_diag_i64_3 |
+| scifort_block_diag_bridge | block_diag_real_2 |  |  | scifort_block_diag_real_r2 |  | block_diagonal.block_diag_real_2 |
+| scifort_block_diag_bridge | block_diag_real_3 |  |  | scifort_block_diag_real_r3 |  | block_diagonal.block_diag_real_3 |
+| scifort_block_diag_bridge | block_i32 |  |  | scifort_block_create_i32 |  | block_diagonal.block_i32 |
+| scifort_block_diag_bridge | block_i64 |  |  | scifort_block_create_i64 |  | block_diagonal.block_i64 |
+| scifort_block_diag_bridge | block_real |  |  | scifort_block_create_f64 |  | block_diagonal.block_real |
+| scifort_block_diag_bridge | block_release |  |  | scifort_block_release |  | block_diagonal.block_release |
+| scifort_block_diag_bridge | blocks_shape |  |  | scifort_block_shape |  | block_diagonal.blocks_shape |
 | scifort_boltzmann_probability_bridge | boltzmann_cdf | scifort_boltzmann_cdf_f64 | scifort_boltzmann_cdf_vec_f64 |  | scifort_boltzmann_cdf_elementwise_f64 | boltzmann.cdf |
 | scifort_boltzmann_probability_bridge | boltzmann_isf | scifort_boltzmann_isf_f64 | scifort_boltzmann_isf_vec_f64 |  | scifort_boltzmann_isf_elementwise_f64 | boltzmann.isf |
 | scifort_boltzmann_probability_bridge | boltzmann_logcdf | scifort_boltzmann_logcdf_f64 | scifort_boltzmann_logcdf_vec_f64 |  | scifort_boltzmann_logcdf_elementwise_f64 | boltzmann.logcdf |
@@ -2892,6 +2906,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_hilbert | hilbert |  |  | scifort_matrix_hilbert_real_hilbert_f64 |  | matrix_hilbert_real.hilbert |
 | scifort_linalg_hilbert | invhilbert |  |  | scifort_matrix_hilbert_i64_invhilbert_i64 |  | matrix_hilbert_i64.invhilbert |
 | scifort_linalg_hilbert | invhilbert_exact_decimal |  |  |  |  |  |
+| scifort_linalg_khatri_rao | khatri_rao |  |  | scifort_khatri_rao_c_c_32 |  | khatri_rao_c_c_32.khatri_rao |
 | scifort_linalg_leslie | leslie |  |  | scifort_matrix_leslie_cc_batch_leslie_f64 |  | matrix_leslie_cc_batch.leslie |
 | scifort_linalg_logarithm | fractional_matrix_power |  |  | scifort_logarithm_complex_fractional_matrix_power_f64 |  | matrix_analysis_complex.fractional_matrix_power |
 | scifort_linalg_logarithm | fractional_matrix_power_real |  |  | scifort_logarithm_real_fractional_matrix_power_real_f64 |  | matrix_analysis_real.fractional_matrix_power_real |
