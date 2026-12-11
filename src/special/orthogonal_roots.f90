@@ -114,7 +114,7 @@ module scifort_orthogonal_roots
 
 contains
 
-    pure subroutine roots_legendre(n, nodes, weights, mu, status)
+    recursive pure subroutine roots_legendre(n, nodes, weights, mu, status)
         !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
         real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending Gauss-Legendre nodes on [-1,1]
@@ -130,7 +130,7 @@ contains
         if (present(status)) status = info
     end subroutine roots_legendre
 
-    pure subroutine roots_jacobi(n, alpha, beta, nodes, weights, mu, status)
+    recursive pure subroutine roots_jacobi(n, alpha, beta, nodes, weights, mu, status)
         !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
         real(dp), intent(in) :: alpha !! exponent of (1-x), > -1
@@ -505,7 +505,7 @@ contains
         if (present(status)) status = info
     end subroutine roots_sh_chebyu
 
-    pure subroutine golub_welsch(diagonal, offdiagonal, total, nodes, weights, status)
+    recursive pure subroutine golub_welsch(diagonal, offdiagonal, total, nodes, weights, status)
         !! n=size(diagonal) >= 1; k=size(offdiagonal) >= n-1; unused entries are ignored.
         !! Output shape (n) is retained on numerical failure.
         real(dp), intent(in) :: diagonal(:) !! shape (n); Jacobi-matrix diagonal coefficients
@@ -545,7 +545,7 @@ contains
         status = orthogonal_roots_status_success
     end subroutine golub_welsch
 
-    pure subroutine symmetrize_rule(nodes, weights)
+    recursive pure subroutine symmetrize_rule(nodes, weights)
         !! n=size(nodes) >= 0; k=size(weights) >= n; extra weights are unchanged.
         real(dp), intent(inout) :: nodes(:) !! shape (n); ascending symmetric nodes to average in opposite pairs
         real(dp), intent(inout) :: weights(:) !! shape (k); corresponding symmetric weights to average in pairs
@@ -567,7 +567,7 @@ contains
         if (mod(size(nodes), 2) == 1) nodes((size(nodes) + 1) / 2) = 0.0_dp
     end subroutine symmetrize_rule
 
-    pure subroutine invalid_rule(nodes, weights, mu, status)
+    recursive pure subroutine invalid_rule(nodes, weights, mu, status)
         real(dp), allocatable, intent(out) :: nodes(:) !! shape (0); empty node array on invalid input
         real(dp), allocatable, intent(out) :: weights(:) !! shape (0); empty weight array on invalid input
         real(dp), intent(out), optional :: mu !! NaN on invalid input

@@ -1,3 +1,11 @@
+## 2026-12-10 - Checked Gauss-Legendre concurrency
+
+- Mark the Gauss-Legendre/Jacobi construction path and symmetric eigenpair
+  helpers recursive so checked concurrent fixed-quadrature calls do not trip
+  compiler recursion guards. Preserve all numerical statements and symbols.
+- Add overlapping higher-order quadrature calls and the original orthogonal-root
+  regression program to focused validation.
+
 ## 2026-12-10 - Array callbacks and owned callback results
 
 - Add reusable scalar-plus-array callbacks for all rank-one/rank-two input and

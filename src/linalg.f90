@@ -105,7 +105,7 @@ contains
         status = linalg_status_success
     end subroutine solve_lower
 
-    pure subroutine symmetric_eigen_jacobi(a, eigenvalues, eigenvectors, status)
+    recursive pure subroutine symmetric_eigen_jacobi(a, eigenvalues, eigenvectors, status)
         !! @dimension n = size(a,1)
         !! @require n >= 1
         !! Compute symmetric eigenpairs; n = size(a,1), n >= 1.
@@ -280,7 +280,7 @@ contains
         status = linalg_status_success
     end subroutine psd_decompose
 
-    pure subroutine sort_eigenpairs(eigenvalues, eigenvectors)
+    recursive pure subroutine sort_eigenpairs(eigenvalues, eigenvectors)
         !! Sort eigenvalues and permute the first n eigenvector columns together.
         !! n = size(eigenvalues), m = size(eigenvectors,1), k = size(eigenvectors,2).
         !! n and m may be zero; k >= n; any columns beyond n are unchanged.

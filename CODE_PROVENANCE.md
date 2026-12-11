@@ -1,3 +1,13 @@
+## Checked Gauss-Legendre concurrency
+
+The checked concurrent fixed-quadrature regression exposed a nonrecursive
+Gauss-Legendre dependency declaration. The correction only adds recursive
+prefixes to the Legendre/Jacobi construction path and the symmetric eigensolver
+and sorting helpers it calls. Numerical statements, coefficients and notices
+are unchanged. The higher-order concurrent regression and original orthogonal
+root program exercise this path. No external implementation or new numerical
+algorithm is imported; existing linalg and orthogonal-root provenance applies.
+
 ## Scalar/array callbacks and owned callback results
 
 The reusable scalar-plus-array callback transport, staged callback-result

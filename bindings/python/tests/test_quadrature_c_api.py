@@ -186,6 +186,26 @@ class QuadratureTests(unittest.TestCase):
             values=list(pool.map(lambda a:self.api.fixed_quad(lambda x:a*x*x,0,1).outputs['value'],range(8)))
         np.testing.assert_allclose(values,np.arange(8)/3,rtol=2e-14,atol=2e-14)
 
+    def test_concurrent_legendre_dependency_and_original_root_program(self):
+        # Exercise the eigensolver long enough for checked concurrent calls to overlap.
+        def work(index):
+            result=self.api.fixed_quad(lambda x:x*x,0,1,n=20+index%3)
+            self.assert_result(result,1/3,rtol=3e-13,atol=3e-14)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(work,range(24)))
+        source=(ROOT/'test/test_special_orthogonal_roots.f90').read_text()
+        old='    use scifort_special, only : dp, orthogonal_roots_status_invalid_argument, &'
+        new=('    use scifort_kinds, only : dp\n'
+             '    use scifort_orthogonal_roots, only : orthogonal_roots_status_invalid_argument, &')
+        self.assertEqual(source.count(old),1)
+        copied=self.folder/'test_special_orthogonal_roots.f90'
+        copied.write_text(source.replace(old,new))
+        target=self.folder/'test_special_orthogonal_roots.exe'
+        run_compiler(self.compiler,[*self.flags,'-I',self.folder,copied,*self.objects,'-o',target],
+                     cwd=self.folder,staging=self.folder)
+        output=run([target],cwd=self.folder,env=self.environment)
+        self.assertTrue('PASS' in output or 'passed' in output)
+
     def test_output_buffers_and_input_validation(self):
         y=np.arange(5.)**2
         out=np.full(5,-99.)
