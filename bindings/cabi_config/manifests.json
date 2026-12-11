@@ -251,5 +251,7 @@
   "multidimensional_integration.json",
   "nested_integration.json",
   "ode.json",
-  "complex_ode.json"
+  "complex_ode.json",
+  "bvp.json",
+  "complex_bvp.json"
 ]

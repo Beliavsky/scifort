@@ -1,0 +1,434 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/bvp_bridge.f90",
+  "module": "scifort_bvp_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_bvp",
+  "header_guard": "SCIFORT_GENERATED_BVP_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n": "state dimension",
+    "m": "mesh length",
+    "v": "initial guess columns",
+    "k": "parameter count",
+    "sr": "singular-term rows",
+    "sc": "singular-term columns",
+    "d": "stored derivative columns",
+    "r": "RMS residual count",
+    "b": "boundary residual count",
+    "l": "message length",
+    "q": "query count",
+    "fun_context": "borrowed synchronous context; may be null",
+    "bc_context": "borrowed synchronous context; may be null",
+    "fun_jac_context": "borrowed synchronous context; may be null",
+    "bc_jac_context": "borrowed synchronous context; may be null"
+  },
+  "subroutines": {
+    "bvp_solve": {
+      "symbol": "scifort_bvp_solve_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "v",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "sr",
+          "minimum": 0
+        },
+        {
+          "name": "sc",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m"
+        ],
+        "y": [
+          "n",
+          "v"
+        ],
+        "p": [
+          "k"
+        ],
+        "s": [
+          "sr",
+          "sc"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve a native boundary-value problem and own its complete result.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "bvp_result",
+          "release_symbol": "scifort_bvp_destroy_f64"
+        }
+      },
+      "callbacks": {
+        "fun": {
+          "interface": "fun_interface",
+          "signature": "arrays_to_arrays",
+          "context": "fun_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        },
+        "bc": {
+          "interface": "bc_interface",
+          "signature": "arrays_to_arrays",
+          "context": "bc_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "fun_jac": {
+          "interface": "fun_jac_interface",
+          "signature": "arrays_to_arrays",
+          "context": "fun_jac_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 3,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 3,
+              "intent": "out"
+            }
+          ]
+        },
+        "bc_jac": {
+          "interface": "bc_jac_interface",
+          "signature": "arrays_to_arrays",
+          "context": "bc_jac_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "argument_docs": {
+        "fun": "synchronous native fun callback",
+        "bc": "synchronous native bc callback",
+        "fun_jac": "synchronous native fun_jac callback",
+        "bc_jac": "synchronous native bc_jac callback",
+        "x": "initial mesh; native solver checks increasing order and m>=2",
+        "y": "initial guess; native requires v=m and n>=1",
+        "p": "initial parameter guess; ignored when absent",
+        "s": "singular term; native requires (n,n) when present",
+        "has_p": "1 include parameter guess; 0 absent",
+        "has_s": "1 include singular term; 0 absent",
+        "has_fun_jac": "1 use ODE Jacobian; 0 finite differences",
+        "has_bc_jac": "1 use boundary Jacobian; 0 finite differences",
+        "has_bc_tol": "1 include boundary tolerance; 0 native default",
+        "max_nodes": "mesh budget; native default 1000",
+        "tol": "positive RMS tolerance; native default 1e-3",
+        "bc_tol": "positive boundary tolerance when present",
+        "handle": "newly owned solver result",
+        "status": "0 created; 2 invalid flag; 6 outer allocation failure"
+      }
+    },
+    "bvp_destroy": {
+      "symbol": "scifort_bvp_destroy_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Release an owned solver result.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "bvp_result",
+          "release_symbol": "scifort_bvp_destroy_f64"
+        }
+      },
+      "scalar_only": true,
+      "argument_docs": {
+        "handle": "owner slot; null after release",
+        "status": "0 released or already null"
+      }
+    },
+    "bvp_info": {
+      "symbol": "scifort_bvp_info_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Query native diagnostics and exact output lengths.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "bvp_result",
+          "release_symbol": "scifort_bvp_destroy_f64"
+        }
+      },
+      "scalar_only": true,
+      "argument_docs": {
+        "handle": "live solver result; null returns 5",
+        "n": "state row count",
+        "m": "final mesh length",
+        "k": "fitted parameter count",
+        "d": "stored derivative column count",
+        "r": "RMS residual count",
+        "b": "boundary residual count",
+        "l": "ASCII message length",
+        "native_status": "native numerical status",
+        "success": "1 converged; 0 unsuccessful",
+        "dense": "1 retained dense solution; 0 unavailable",
+        "niter": "native iteration count",
+        "nfev": "native RHS call count",
+        "njev": "native Jacobian evaluation count",
+        "tol": "effective native RMS tolerance",
+        "status": "0 success; 5 null result"
+      }
+    },
+    "bvp_arrays": {
+      "symbol": "scifort_bvp_arrays_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "b",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m"
+        ],
+        "y": [
+          "n",
+          "m"
+        ],
+        "yp": [
+          "n",
+          "d"
+        ],
+        "p": [
+          "k"
+        ],
+        "rms": [
+          "r"
+        ],
+        "boundary": [
+          "b"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy exact native solution fields.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "bvp_result",
+          "release_symbol": "scifort_bvp_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live solver result; null returns 5",
+        "x": "copied native x",
+        "y": "copied native y",
+        "yp": "copied native yp",
+        "p": "copied native p",
+        "rms": "copied native rms_residuals",
+        "boundary": "copied native bc_residuals",
+        "status": "0 success; 1 length mismatch; 5 null result"
+      }
+    },
+    "bvp_message": {
+      "symbol": "scifort_bvp_message_f64",
+      "dimensions": [
+        {
+          "name": "l",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "codes": [
+          "l"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy the native message as ASCII codes.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "bvp_result",
+          "release_symbol": "scifort_bvp_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live solver result; null returns 5",
+        "codes": "exact message length from info",
+        "status": "0 success; 1 length mismatch; 5 null result"
+      }
+    },
+    "bvp_dense": {
+      "symbol": "scifort_bvp_dense_f64",
+      "dimensions": [
+        {
+          "name": "q",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "q"
+        ],
+        "values": [
+          "n",
+          "q"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate retained native solution cubics.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "bvp_result",
+          "release_symbol": "scifort_bvp_destroy_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live solver result; null returns 5",
+        "x": "query coordinates, including empty",
+        "values": "native state or derivatives",
+        "nu": "nonnegative derivative order; >3 gives zero",
+        "extrapolate": "1 extend endpoint cubics; 0 stay inside mesh",
+        "status": "0 success; -1 native invalid query; 2 invalid flag; 5 null result"
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/bvp_generated.f90",
+    "header": "include/scifort_generated_bvp.h",
+    "coverage": "bindings/cabi_config/bvp_coverage.json",
+    "shape_documentation": "docs/bvp_shapes.md"
+  }
+}

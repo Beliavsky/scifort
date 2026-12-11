@@ -4,6 +4,7 @@ import operator
 import numpy as np
 from ._runtime import ArrayResult
 from .ode import ODESolvers
+from .bvp import BVPSolvers
 
 
 class Integration:
@@ -13,12 +14,18 @@ class Integration:
     ODE methods return owned results or copied legacy arrays as documented.
     Sample axes and broadcasting are not implemented by this initial facade.
     """
-    def __init__(self, raw, adaptive=None, multidimensional=None, nested=None, ode=None, complex_ode=None):
+    def __init__(self, raw, adaptive=None, multidimensional=None, nested=None, ode=None, complex_ode=None,
+                 bvp=None, complex_bvp=None):
         self._raw = raw
         self._adaptive = adaptive
         self._multidimensional = multidimensional
         self._nested = nested
         self._ode = ODESolvers(ode,complex_ode) if ode is not None or complex_ode is not None else None
+        self._bvp = BVPSolvers(bvp,complex_bvp) if bvp is not None or complex_bvp is not None else None
+
+    def solve_bvp(self,*args,**kwargs):
+        """Solve a native real/complex boundary-value problem; return an owned result."""
+        return self._bvp.solve_bvp(*args,**kwargs)
 
     def solve_ivp(self, *args, **kwargs):
         """Solve a native real/complex initial-value problem; return an owned result."""

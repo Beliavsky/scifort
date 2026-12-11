@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2764,
+    "array_adapters": 2776,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4062,
-    "python": 3969,
+    "exports": 4074,
+    "python": 3981,
     "scalar": 1192
   },
   "procedures": [
@@ -1658,6 +1658,42 @@
       "python": "burr.sf",
       "scalar": "scifort_burr_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_bvp_arrays_f64",
+      "module": "scifort_bvp_bridge",
+      "procedure": "bvp_arrays",
+      "python": "bvp.arrays"
+    },
+    {
+      "array_adapter": "scifort_bvp_dense_f64",
+      "module": "scifort_bvp_bridge",
+      "procedure": "bvp_dense",
+      "python": "bvp.dense"
+    },
+    {
+      "array_adapter": "scifort_bvp_destroy_f64",
+      "module": "scifort_bvp_bridge",
+      "procedure": "bvp_destroy",
+      "python": "bvp.destroy"
+    },
+    {
+      "array_adapter": "scifort_bvp_info_f64",
+      "module": "scifort_bvp_bridge",
+      "procedure": "bvp_info",
+      "python": "bvp.info"
+    },
+    {
+      "array_adapter": "scifort_bvp_message_f64",
+      "module": "scifort_bvp_bridge",
+      "procedure": "bvp_message",
+      "python": "bvp.message"
+    },
+    {
+      "array_adapter": "scifort_bvp_solve_f64",
+      "module": "scifort_bvp_bridge",
+      "procedure": "bvp_solve",
+      "python": "bvp.solve"
     },
     {
       "array_adapter": "scifort_elliprc_f64",
@@ -4772,6 +4808,42 @@
       "module": "scifort_complex_bessel_values_bridge",
       "procedure": "values_yve_array",
       "python": "complex_bessel_values.yve_array"
+    },
+    {
+      "array_adapter": "scifort_complex_bvp_arrays_f64",
+      "module": "scifort_complex_bvp_bridge",
+      "procedure": "complex_bvp_arrays",
+      "python": "complex_bvp.arrays"
+    },
+    {
+      "array_adapter": "scifort_complex_bvp_dense_f64",
+      "module": "scifort_complex_bvp_bridge",
+      "procedure": "complex_bvp_dense",
+      "python": "complex_bvp.dense"
+    },
+    {
+      "array_adapter": "scifort_complex_bvp_destroy_f64",
+      "module": "scifort_complex_bvp_bridge",
+      "procedure": "complex_bvp_destroy",
+      "python": "complex_bvp.destroy"
+    },
+    {
+      "array_adapter": "scifort_complex_bvp_info_f64",
+      "module": "scifort_complex_bvp_bridge",
+      "procedure": "complex_bvp_info",
+      "python": "complex_bvp.info"
+    },
+    {
+      "array_adapter": "scifort_complex_bvp_message_f64",
+      "module": "scifort_complex_bvp_bridge",
+      "procedure": "complex_bvp_message",
+      "python": "complex_bvp.message"
+    },
+    {
+      "array_adapter": "scifort_complex_bvp_solve_f64",
+      "module": "scifort_complex_bvp_bridge",
+      "procedure": "complex_bvp_solve",
+      "python": "complex_bvp.solve"
     },
     {
       "array_adapter": "scifort_complex_elliprc_array_f64",

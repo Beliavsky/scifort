@@ -51,39 +51,43 @@ module scifort_integrate_bvp
     public :: bvp_fun_real, bvp_bc_real, bvp_fun_jac_real, bvp_bc_jac_real
     abstract interface
         subroutine bvp_fun_real(x,y,p,f)
+            !! n=state dimension>=1; m=size(x)>=1; k=size(p)>=0, including zero.
             import :: dp
             implicit none
-            real(dp), intent(in) :: x(:) !! independent mesh coordinates
-            real(dp), intent(in) :: y(:,:) !! state columns at x, shape (n,m)
-            real(dp), intent(in) :: p(:) !! unknown parameters, possibly zero length
-            real(dp), intent(out) :: f(:,:) !! dy/dx columns, same shape as y
+            real(dp), intent(in) :: x(:) !! shape (m); independent mesh coordinates
+            real(dp), intent(in) :: y(:,:) !! shape (n,m); state columns at x
+            real(dp), intent(in) :: p(:) !! shape (k); unknown parameters, possibly zero length
+            real(dp), intent(out) :: f(:,:) !! shape (n,m); dy/dx columns
         end subroutine bvp_fun_real
         subroutine bvp_bc_real(ya,yb,p,residual)
+            !! n=size(ya)>=1; k=size(p)>=0, including zero.
             import :: dp
             implicit none
-            real(dp), intent(in) :: ya(:) !! left endpoint state
-            real(dp), intent(in) :: yb(:) !! right endpoint state
-            real(dp), intent(in) :: p(:) !! unknown parameters, possibly zero length
-            real(dp), intent(out) :: residual(:) !! n+k two-point boundary residuals
+            real(dp), intent(in) :: ya(:) !! shape (n); left endpoint state
+            real(dp), intent(in) :: yb(:) !! shape (n); right endpoint state
+            real(dp), intent(in) :: p(:) !! shape (k); unknown parameters, possibly zero length
+            real(dp), intent(out) :: residual(:) !! shape (n+k); n+k two-point boundary residuals
         end subroutine bvp_bc_real
         subroutine bvp_fun_jac_real(x,y,p,df_dy,df_dp)
+            !! n=state dimension>=1; m=size(x)>=1; k=size(p)>=0, including zero.
             import :: dp
             implicit none
-            real(dp), intent(in) :: x(:) !! independent coordinates
-            real(dp), intent(in) :: y(:,:) !! state columns, shape (n,m)
-            real(dp), intent(in) :: p(:) !! unknown parameters
-            real(dp), intent(out) :: df_dy(:,:,:) !! state Jacobian, shape (n,n,m)
-            real(dp), intent(out) :: df_dp(:,:,:) !! parameter Jacobian, shape (n,k,m)
+            real(dp), intent(in) :: x(:) !! shape (m); independent coordinates
+            real(dp), intent(in) :: y(:,:) !! shape (n,m); state columns
+            real(dp), intent(in) :: p(:) !! shape (k); unknown parameters
+            real(dp), intent(out) :: df_dy(:,:,:) !! shape (n,n,m); state Jacobian
+            real(dp), intent(out) :: df_dp(:,:,:) !! shape (n,k,m); parameter Jacobian
         end subroutine bvp_fun_jac_real
         subroutine bvp_bc_jac_real(ya,yb,p,dya,dyb,dp_bc)
+            !! n=size(ya)>=1; k=size(p)>=0, including zero.
             import :: dp
             implicit none
-            real(dp), intent(in) :: ya(:) !! left endpoint state
-            real(dp), intent(in) :: yb(:) !! right endpoint state
-            real(dp), intent(in) :: p(:) !! unknown parameters
-            real(dp), intent(out) :: dya(:,:) !! left-state boundary Jacobian, shape (n+k,n)
-            real(dp), intent(out) :: dyb(:,:) !! right-state boundary Jacobian, shape (n+k,n)
-            real(dp), intent(out) :: dp_bc(:,:) !! parameter boundary Jacobian, shape (n+k,k)
+            real(dp), intent(in) :: ya(:) !! shape (n); left endpoint state
+            real(dp), intent(in) :: yb(:) !! shape (n); right endpoint state
+            real(dp), intent(in) :: p(:) !! shape (k); unknown parameters
+            real(dp), intent(out) :: dya(:,:) !! shape (n+k,n); left-state boundary Jacobian
+            real(dp), intent(out) :: dyb(:,:) !! shape (n+k,n); right-state boundary Jacobian
+            real(dp), intent(out) :: dp_bc(:,:) !! shape (n+k,k); parameter boundary Jacobian
         end subroutine bvp_bc_jac_real
     end interface
 
@@ -114,39 +118,43 @@ module scifort_integrate_bvp
     public :: bvp_fun_complex, bvp_bc_complex, bvp_fun_jac_complex, bvp_bc_jac_complex
     abstract interface
         subroutine bvp_fun_complex(x,y,p,f)
+            !! n=state dimension>=1; m=size(x)>=1; k=size(p)>=0, including zero.
             import :: dp
             implicit none
-            real(dp), intent(in) :: x(:) !! independent mesh coordinates
-            complex(dp), intent(in) :: y(:,:) !! state columns at x, shape (n,m)
-            complex(dp), intent(in) :: p(:) !! unknown parameters, possibly zero length
-            complex(dp), intent(out) :: f(:,:) !! dy/dx columns, same shape as y
+            real(dp), intent(in) :: x(:) !! shape (m); independent mesh coordinates
+            complex(dp), intent(in) :: y(:,:) !! shape (n,m); state columns at x
+            complex(dp), intent(in) :: p(:) !! shape (k); unknown parameters, possibly zero length
+            complex(dp), intent(out) :: f(:,:) !! shape (n,m); dy/dx columns
         end subroutine bvp_fun_complex
         subroutine bvp_bc_complex(ya,yb,p,residual)
+            !! n=size(ya)>=1; k=size(p)>=0, including zero.
             import :: dp
             implicit none
-            complex(dp), intent(in) :: ya(:) !! left endpoint state
-            complex(dp), intent(in) :: yb(:) !! right endpoint state
-            complex(dp), intent(in) :: p(:) !! unknown parameters, possibly zero length
-            complex(dp), intent(out) :: residual(:) !! n+k two-point boundary residuals
+            complex(dp), intent(in) :: ya(:) !! shape (n); left endpoint state
+            complex(dp), intent(in) :: yb(:) !! shape (n); right endpoint state
+            complex(dp), intent(in) :: p(:) !! shape (k); unknown parameters, possibly zero length
+            complex(dp), intent(out) :: residual(:) !! shape (n+k); n+k two-point boundary residuals
         end subroutine bvp_bc_complex
         subroutine bvp_fun_jac_complex(x,y,p,df_dy,df_dp)
+            !! n=state dimension>=1; m=size(x)>=1; k=size(p)>=0, including zero.
             import :: dp
             implicit none
-            real(dp), intent(in) :: x(:) !! independent coordinates
-            complex(dp), intent(in) :: y(:,:) !! state columns, shape (n,m)
-            complex(dp), intent(in) :: p(:) !! unknown parameters
-            complex(dp), intent(out) :: df_dy(:,:,:) !! state Jacobian, shape (n,n,m)
-            complex(dp), intent(out) :: df_dp(:,:,:) !! parameter Jacobian, shape (n,k,m)
+            real(dp), intent(in) :: x(:) !! shape (m); independent coordinates
+            complex(dp), intent(in) :: y(:,:) !! shape (n,m); state columns
+            complex(dp), intent(in) :: p(:) !! shape (k); unknown parameters
+            complex(dp), intent(out) :: df_dy(:,:,:) !! shape (n,n,m); state Jacobian
+            complex(dp), intent(out) :: df_dp(:,:,:) !! shape (n,k,m); parameter Jacobian
         end subroutine bvp_fun_jac_complex
         subroutine bvp_bc_jac_complex(ya,yb,p,dya,dyb,dp_bc)
+            !! n=size(ya)>=1; k=size(p)>=0, including zero.
             import :: dp
             implicit none
-            complex(dp), intent(in) :: ya(:) !! left endpoint state
-            complex(dp), intent(in) :: yb(:) !! right endpoint state
-            complex(dp), intent(in) :: p(:) !! unknown parameters
-            complex(dp), intent(out) :: dya(:,:) !! left-state boundary Jacobian, shape (n+k,n)
-            complex(dp), intent(out) :: dyb(:,:) !! right-state boundary Jacobian, shape (n+k,n)
-            complex(dp), intent(out) :: dp_bc(:,:) !! parameter boundary Jacobian, shape (n+k,k)
+            complex(dp), intent(in) :: ya(:) !! shape (n); left endpoint state
+            complex(dp), intent(in) :: yb(:) !! shape (n); right endpoint state
+            complex(dp), intent(in) :: p(:) !! shape (k); unknown parameters
+            complex(dp), intent(out) :: dya(:,:) !! shape (n+k,n); left-state boundary Jacobian
+            complex(dp), intent(out) :: dyb(:,:) !! shape (n+k,n); right-state boundary Jacobian
+            complex(dp), intent(out) :: dp_bc(:,:) !! shape (n+k,k); parameter boundary Jacobian
         end subroutine bvp_bc_jac_complex
     end interface
 
@@ -158,15 +166,15 @@ module scifort_integrate_bvp
     end interface finite
 contains
 
-    subroutine solve_bvp_real(fun,bc,x,y,res,p,s,fun_jac,bc_jac,tol,max_nodes,bc_tol)
-        implicit none
+    recursive subroutine solve_bvp_real(fun,bc,x,y,res,p,s,fun_jac,bc_jac,tol,max_nodes,bc_tol)
+        !! n=size(y,1)>=1; m=size(x)>=2; k=size(p)>=0 when present, otherwise k=0.
         procedure(bvp_fun_real) :: fun !! vectorized differential equations
         procedure(bvp_bc_real) :: bc !! n+k boundary equations
-        real(dp), intent(in) :: x(:) !! strictly increasing initial mesh, at least two nodes
-        real(dp), intent(in) :: y(:,:) !! finite initial guess, shape (n,size(x))
+        real(dp), intent(in) :: x(:) !! shape (m); strictly increasing initial mesh, at least two nodes
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite initial guess
         type(solve_bvp_result), intent(out) :: res !! solution and convergence diagnostics
-        real(dp), intent(in), optional :: p(:) !! initial guess for unknown parameters
-        real(dp), intent(in), optional :: s(:,:) !! singular term S*y/(x-x(1)), shape (n,n)
+        real(dp), intent(in), optional :: p(:) !! shape (k); initial guess for unknown parameters
+        real(dp), intent(in), optional :: s(:,:) !! shape (n,n); singular term S*y/(x-x(1))
         procedure(bvp_fun_jac_real), optional :: fun_jac !! analytic ODE derivatives
         procedure(bvp_bc_jac_real), optional :: bc_jac !! analytic boundary derivatives
         real(dp), intent(in), optional :: tol !! positive RMS defect tolerance, default 1e-3
@@ -418,11 +426,12 @@ contains
                 res%status==bvp_status_bc_tolerance) res%rms_residuals=rms
         end if
     contains
-        subroutine rhs(xx,yy,pp,ff)
-            implicit none
-            real(dp), intent(in) :: xx(:) !! evaluation coordinates
-            real(dp), intent(in) :: yy(:,:),pp(:) !! state and parameters
-            real(dp), intent(out) :: ff(:,:) !! modified differential equations
+        recursive subroutine rhs(xx,yy,pp,ff)
+            !! n and k are fixed by the solve; q=size(xx)>=1; k=0 is permitted.
+            real(dp), intent(in) :: xx(:) !! shape (q); evaluation coordinates
+            real(dp), intent(in) :: yy(:,:) !! shape (n,q); state and parameters
+            real(dp), intent(in) :: pp(:) !! shape (k); state and parameters
+            real(dp), intent(out) :: ff(:,:) !! shape (n,q); modified differential equations
             integer :: jj
             ff=ieee_value(0.0_dp,ieee_quiet_nan)
             call fun(xx,yy,pp,ff)
@@ -439,11 +448,16 @@ contains
             end if
         end subroutine rhs
 
-        subroutine residual(yy,pp,ff,ym,ffm,cc,bbres,rr,ok)
-            implicit none
-            real(dp), intent(in) :: yy(:,:),pp(:) !! current iterate
-            real(dp), intent(out) :: ff(:,:),ym(:,:),ffm(:,:) !! mesh and midpoint RHS work
-            real(dp), intent(out) :: cc(:,:),bbres(:),rr(:) !! collocation and boundary residuals
+        recursive subroutine residual(yy,pp,ff,ym,ffm,cc,bbres,rr,ok)
+            !! n>=1, m>=2 and k>=0 are the current solver dimensions; empty parameter extents are allowed.
+            real(dp), intent(in) :: yy(:,:) !! shape (n,m); current iterate
+            real(dp), intent(in) :: pp(:) !! shape (k); current iterate
+            real(dp), intent(out) :: ff(:,:) !! shape (n,m); mesh and midpoint RHS work
+            real(dp), intent(out) :: ym(:,:) !! shape (n,m-1); mesh and midpoint RHS work
+            real(dp), intent(out) :: ffm(:,:) !! shape (n,m-1); mesh and midpoint RHS work
+            real(dp), intent(out) :: cc(:,:) !! shape (n,m-1); collocation and boundary residuals
+            real(dp), intent(out) :: bbres(:) !! shape (n+k); collocation and boundary residuals
+            real(dp), intent(out) :: rr(:) !! shape (n*m+k); collocation and boundary residuals
             logical, intent(out) :: ok !! all callback outputs finite
             ok=.false.
             ff=ieee_value(0.0_dp,ieee_quiet_nan)
@@ -466,11 +480,14 @@ contains
             ok=.true.
         end subroutine residual
 
-        subroutine derivatives(xx,yy,pp,ff,aa,aa_p)
-            implicit none
-            real(dp), intent(in) :: xx(:) !! coordinates
-            real(dp), intent(in) :: yy(:,:),pp(:),ff(:,:) !! iterate and known RHS
-            real(dp), intent(out) :: aa(:,:,:),aa_p(:,:,:) !! differential Jacobians
+        recursive subroutine derivatives(xx,yy,pp,ff,aa,aa_p)
+            !! n and k are fixed by the solve; q=size(xx)>=1; k=0 is permitted.
+            real(dp), intent(in) :: xx(:) !! shape (q); coordinates
+            real(dp), intent(in) :: yy(:,:) !! shape (n,q); iterate and known RHS
+            real(dp), intent(in) :: pp(:) !! shape (k); iterate and known RHS
+            real(dp), intent(in) :: ff(:,:) !! shape (n,q); iterate and known RHS
+            real(dp), intent(out) :: aa(:,:,:) !! shape (n,n,q); differential Jacobians
+            real(dp), intent(out) :: aa_p(:,:,:) !! shape (n,k,q); differential Jacobians
             real(dp) :: yt(size(yy,1),size(yy,2)),pt(size(pp)), &
                 fout(size(yy,1),size(yy,2)),dh(size(yy,2)),ph
             integer :: jj,ll
@@ -510,8 +527,7 @@ contains
             end if
         end subroutine derivatives
 
-        subroutine build_jacobian(ok)
-            implicit none
+        recursive subroutine build_jacobian(ok)
             logical, intent(out) :: ok !! finite nonsingular assembly succeeded
             real(dp) :: ya(n),yb(n),pp(k),bout(n+k),dh
             integer :: jj,ll,ii,rr,cc,nnz
@@ -614,10 +630,10 @@ contains
             ok=.true.
         end subroutine build_jacobian
 
-        subroutine insert_block(offset,values)
-            implicit none
+        recursive subroutine insert_block(offset,values)
+            !! z=size(values)>=0; offset>=0; offset+z<=n*m+k; pos+z-1<=size(jac%data).
             integer, intent(in) :: offset !! preceding residual rows
-            real(dp), intent(in) :: values(:) !! one column block
+            real(dp), intent(in) :: values(:) !! shape (z); one column block
             integer :: ii
             do ii=1,size(values)
                 jac%indices(pos)=offset+ii
@@ -626,8 +642,7 @@ contains
             end do
         end subroutine insert_block
 
-        subroutine estimate_rms(ok)
-            implicit none
+        recursive subroutine estimate_rms(ok)
             logical, intent(out) :: ok !! quadrature and callbacks finite
             real(dp) :: yy(n,m-1),dy(n,m-1),ff(n,m-1),defect(n,m-1)
             real(dp) :: xx(m-1),t,accum(m-1)
@@ -653,12 +668,16 @@ contains
         end subroutine estimate_rms
     end subroutine solve_bvp_real
 
-    subroutine hermite_real(y0,y1,f0,f1,h,t,nu,out)
-        implicit none
-        real(dp), intent(in) :: y0(:),y1(:),f0(:),f1(:) !! endpoint states and derivatives
-        real(dp), intent(in) :: h,t !! interval width and normalized coordinate
+    recursive subroutine hermite_real(y0,y1,f0,f1,h,t,nu,out)
+        !! n=size(y0)>=0; all endpoint/output arrays have equal length; h>0.
+        real(dp), intent(in) :: y0(:) !! shape (n); endpoint states and derivatives
+        real(dp), intent(in) :: y1(:) !! shape (n); endpoint states and derivatives
+        real(dp), intent(in) :: f0(:) !! shape (n); endpoint states and derivatives
+        real(dp), intent(in) :: f1(:) !! shape (n); endpoint states and derivatives
+        real(dp), intent(in) :: h !! interval width and normalized coordinate
+        real(dp), intent(in) :: t !! interval width and normalized coordinate
         integer, intent(in) :: nu !! derivative order, nonnegative
-        real(dp), intent(out) :: out(:) !! interpolated derivative
+        real(dp), intent(out) :: out(:) !! shape (n); interpolated derivative
         real(dp) :: b(size(y0)),c(size(y0))
         b=3.0_dp*(y1-y0)-h*(2.0_dp*f0+f1)
         c=2.0_dp*(y0-y1)+h*(f0+f1)
@@ -676,11 +695,11 @@ contains
         end select
     end subroutine hermite_real
 
-    subroutine evaluate_scalar_real(self,x,y,status,nu,extrapolate)
-        implicit none
+    recursive subroutine evaluate_scalar_real(self,x,y,status,nu,extrapolate)
+        !! For an initialized solution, n is its state row count, n>=1; wrong shapes return invalid status.
         class(bvp_solution), intent(in) :: self !! stored dense solution
         real(dp), intent(in) :: x !! query coordinate
-        real(dp), intent(out) :: y(:) !! state or derivative, size n
+        real(dp), intent(out) :: y(:) !! shape (n); state or derivative
         integer, intent(out), optional :: status !! zero success, -1 invalid query
         integer, intent(in), optional :: nu !! derivative order, default zero
         logical, intent(in), optional :: extrapolate !! extend endpoint cubics, default true
@@ -691,11 +710,11 @@ contains
         if (present(status)) status=info
     end subroutine evaluate_scalar_real
 
-    subroutine evaluate_vector_real(self,x,y,status,nu,extrapolate)
-        implicit none
+    recursive subroutine evaluate_vector_real(self,x,y,status,nu,extrapolate)
+        !! q=size(x)>=0; for an initialized solution n is its state row count, n>=1.
         class(bvp_solution), intent(in) :: self !! stored dense solution
-        real(dp), intent(in) :: x(:) !! query coordinates in any order
-        real(dp), intent(out) :: y(:,:) !! state or derivatives, shape (n,size(x))
+        real(dp), intent(in) :: x(:) !! shape (q); query coordinates in any order
+        real(dp), intent(out) :: y(:,:) !! shape (n,q); state or derivatives
         integer, intent(out), optional :: status !! zero success, -1 invalid query
         integer, intent(in), optional :: nu !! nonnegative derivative order, default zero
         logical, intent(in), optional :: extrapolate !! extend endpoint cubics, default true
@@ -735,15 +754,15 @@ contains
         if (present(status)) status=bvp_status_success
     end subroutine evaluate_vector_real
 
-    subroutine solve_bvp_complex(fun,bc,x,y,res,p,s,fun_jac,bc_jac,tol,max_nodes,bc_tol)
-        implicit none
+    recursive subroutine solve_bvp_complex(fun,bc,x,y,res,p,s,fun_jac,bc_jac,tol,max_nodes,bc_tol)
+        !! n=size(y,1)>=1; m=size(x)>=2; k=size(p)>=0 when present, otherwise k=0.
         procedure(bvp_fun_complex) :: fun !! vectorized differential equations
         procedure(bvp_bc_complex) :: bc !! n+k boundary equations
-        real(dp), intent(in) :: x(:) !! strictly increasing initial mesh, at least two nodes
-        complex(dp), intent(in) :: y(:,:) !! finite initial guess, shape (n,size(x))
+        real(dp), intent(in) :: x(:) !! shape (m); strictly increasing initial mesh, at least two nodes
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); finite initial guess
         type(solve_bvp_complex_result), intent(out) :: res !! solution and convergence diagnostics
-        complex(dp), intent(in), optional :: p(:) !! initial guess for unknown parameters
-        complex(dp), intent(in), optional :: s(:,:) !! singular term S*y/(x-x(1)), shape (n,n)
+        complex(dp), intent(in), optional :: p(:) !! shape (k); initial guess for unknown parameters
+        complex(dp), intent(in), optional :: s(:,:) !! shape (n,n); singular term S*y/(x-x(1))
         procedure(bvp_fun_jac_complex), optional :: fun_jac !! analytic ODE derivatives
         procedure(bvp_bc_jac_complex), optional :: bc_jac !! analytic boundary derivatives
         real(dp), intent(in), optional :: tol !! positive RMS defect tolerance, default 1e-3
@@ -995,11 +1014,12 @@ contains
                 res%status==bvp_status_bc_tolerance) res%rms_residuals=rms
         end if
     contains
-        subroutine rhs(xx,yy,pp,ff)
-            implicit none
-            real(dp), intent(in) :: xx(:) !! evaluation coordinates
-            complex(dp), intent(in) :: yy(:,:),pp(:) !! state and parameters
-            complex(dp), intent(out) :: ff(:,:) !! modified differential equations
+        recursive subroutine rhs(xx,yy,pp,ff)
+            !! n and k are fixed by the solve; q=size(xx)>=1; k=0 is permitted.
+            real(dp), intent(in) :: xx(:) !! shape (q); evaluation coordinates
+            complex(dp), intent(in) :: yy(:,:) !! shape (n,q); state and parameters
+            complex(dp), intent(in) :: pp(:) !! shape (k); state and parameters
+            complex(dp), intent(out) :: ff(:,:) !! shape (n,q); modified differential equations
             integer :: jj
             ff=ieee_value(0.0_dp,ieee_quiet_nan)
             call fun(xx,yy,pp,ff)
@@ -1016,11 +1036,16 @@ contains
             end if
         end subroutine rhs
 
-        subroutine residual(yy,pp,ff,ym,ffm,cc,bbres,rr,ok)
-            implicit none
-            complex(dp), intent(in) :: yy(:,:),pp(:) !! current iterate
-            complex(dp), intent(out) :: ff(:,:),ym(:,:),ffm(:,:) !! mesh and midpoint RHS work
-            complex(dp), intent(out) :: cc(:,:),bbres(:),rr(:) !! collocation and boundary residuals
+        recursive subroutine residual(yy,pp,ff,ym,ffm,cc,bbres,rr,ok)
+            !! n>=1, m>=2 and k>=0 are the current solver dimensions; empty parameter extents are allowed.
+            complex(dp), intent(in) :: yy(:,:) !! shape (n,m); current iterate
+            complex(dp), intent(in) :: pp(:) !! shape (k); current iterate
+            complex(dp), intent(out) :: ff(:,:) !! shape (n,m); mesh and midpoint RHS work
+            complex(dp), intent(out) :: ym(:,:) !! shape (n,m-1); mesh and midpoint RHS work
+            complex(dp), intent(out) :: ffm(:,:) !! shape (n,m-1); mesh and midpoint RHS work
+            complex(dp), intent(out) :: cc(:,:) !! shape (n,m-1); collocation and boundary residuals
+            complex(dp), intent(out) :: bbres(:) !! shape (n+k); collocation and boundary residuals
+            complex(dp), intent(out) :: rr(:) !! shape (n*m+k); collocation and boundary residuals
             logical, intent(out) :: ok !! all callback outputs finite
             ok=.false.
             ff=ieee_value(0.0_dp,ieee_quiet_nan)
@@ -1043,11 +1068,14 @@ contains
             ok=.true.
         end subroutine residual
 
-        subroutine derivatives(xx,yy,pp,ff,aa,aa_p)
-            implicit none
-            real(dp), intent(in) :: xx(:) !! coordinates
-            complex(dp), intent(in) :: yy(:,:),pp(:),ff(:,:) !! iterate and known RHS
-            complex(dp), intent(out) :: aa(:,:,:),aa_p(:,:,:) !! differential Jacobians
+        recursive subroutine derivatives(xx,yy,pp,ff,aa,aa_p)
+            !! n and k are fixed by the solve; q=size(xx)>=1; k=0 is permitted.
+            real(dp), intent(in) :: xx(:) !! shape (q); coordinates
+            complex(dp), intent(in) :: yy(:,:) !! shape (n,q); iterate and known RHS
+            complex(dp), intent(in) :: pp(:) !! shape (k); iterate and known RHS
+            complex(dp), intent(in) :: ff(:,:) !! shape (n,q); iterate and known RHS
+            complex(dp), intent(out) :: aa(:,:,:) !! shape (n,n,q); differential Jacobians
+            complex(dp), intent(out) :: aa_p(:,:,:) !! shape (n,k,q); differential Jacobians
             complex(dp) :: yt(size(yy,1),size(yy,2)),pt(size(pp)), &
                 fout(size(yy,1),size(yy,2)),dh(size(yy,2)),ph
             integer :: jj,ll
@@ -1087,8 +1115,7 @@ contains
             end if
         end subroutine derivatives
 
-        subroutine build_jacobian(ok)
-            implicit none
+        recursive subroutine build_jacobian(ok)
             logical, intent(out) :: ok !! finite nonsingular assembly succeeded
             complex(dp) :: ya(n),yb(n),pp(k),bout(n+k),dh
             integer :: jj,ll,ii,rr,cc,nnz
@@ -1191,10 +1218,10 @@ contains
             ok=.true.
         end subroutine build_jacobian
 
-        subroutine insert_block(offset,values)
-            implicit none
+        recursive subroutine insert_block(offset,values)
+            !! z=size(values)>=0; offset>=0; offset+z<=n*m+k; pos+z-1<=size(jac%data).
             integer, intent(in) :: offset !! preceding residual rows
-            complex(dp), intent(in) :: values(:) !! one column block
+            complex(dp), intent(in) :: values(:) !! shape (z); one column block
             integer :: ii
             do ii=1,size(values)
                 jac%indices(pos)=offset+ii
@@ -1203,8 +1230,7 @@ contains
             end do
         end subroutine insert_block
 
-        subroutine estimate_rms(ok)
-            implicit none
+        recursive subroutine estimate_rms(ok)
             logical, intent(out) :: ok !! quadrature and callbacks finite
             complex(dp) :: yy(n,m-1),dy(n,m-1),ff(n,m-1),defect(n,m-1)
             real(dp) :: xx(m-1),t,accum(m-1)
@@ -1230,12 +1256,16 @@ contains
         end subroutine estimate_rms
     end subroutine solve_bvp_complex
 
-    subroutine hermite_complex(y0,y1,f0,f1,h,t,nu,out)
-        implicit none
-        complex(dp), intent(in) :: y0(:),y1(:),f0(:),f1(:) !! endpoint states and derivatives
-        real(dp), intent(in) :: h,t !! interval width and normalized coordinate
+    recursive subroutine hermite_complex(y0,y1,f0,f1,h,t,nu,out)
+        !! n=size(y0)>=0; all endpoint/output arrays have equal length; h>0.
+        complex(dp), intent(in) :: y0(:) !! shape (n); endpoint states and derivatives
+        complex(dp), intent(in) :: y1(:) !! shape (n); endpoint states and derivatives
+        complex(dp), intent(in) :: f0(:) !! shape (n); endpoint states and derivatives
+        complex(dp), intent(in) :: f1(:) !! shape (n); endpoint states and derivatives
+        real(dp), intent(in) :: h !! interval width and normalized coordinate
+        real(dp), intent(in) :: t !! interval width and normalized coordinate
         integer, intent(in) :: nu !! derivative order, nonnegative
-        complex(dp), intent(out) :: out(:) !! interpolated derivative
+        complex(dp), intent(out) :: out(:) !! shape (n); interpolated derivative
         complex(dp) :: b(size(y0)),c(size(y0))
         b=3.0_dp*(y1-y0)-h*(2.0_dp*f0+f1)
         c=2.0_dp*(y0-y1)+h*(f0+f1)
@@ -1253,11 +1283,11 @@ contains
         end select
     end subroutine hermite_complex
 
-    subroutine evaluate_scalar_complex(self,x,y,status,nu,extrapolate)
-        implicit none
+    recursive subroutine evaluate_scalar_complex(self,x,y,status,nu,extrapolate)
+        !! For an initialized solution, n is its state row count, n>=1; wrong shapes return invalid status.
         class(bvp_complex_solution), intent(in) :: self !! stored dense solution
         real(dp), intent(in) :: x !! query coordinate
-        complex(dp), intent(out) :: y(:) !! state or derivative, size n
+        complex(dp), intent(out) :: y(:) !! shape (n); state or derivative
         integer, intent(out), optional :: status !! zero success, -1 invalid query
         integer, intent(in), optional :: nu !! derivative order, default zero
         logical, intent(in), optional :: extrapolate !! extend endpoint cubics, default true
@@ -1268,11 +1298,11 @@ contains
         if (present(status)) status=info
     end subroutine evaluate_scalar_complex
 
-    subroutine evaluate_vector_complex(self,x,y,status,nu,extrapolate)
-        implicit none
+    recursive subroutine evaluate_vector_complex(self,x,y,status,nu,extrapolate)
+        !! q=size(x)>=0; for an initialized solution n is its state row count, n>=1.
         class(bvp_complex_solution), intent(in) :: self !! stored dense solution
-        real(dp), intent(in) :: x(:) !! query coordinates in any order
-        complex(dp), intent(out) :: y(:,:) !! state or derivatives, shape (n,size(x))
+        real(dp), intent(in) :: x(:) !! shape (q); query coordinates in any order
+        complex(dp), intent(out) :: y(:,:) !! shape (n,q); state or derivatives
         integer, intent(out), optional :: status !! zero success, -1 invalid query
         integer, intent(in), optional :: nu !! nonnegative derivative order, default zero
         logical, intent(in), optional :: extrapolate !! extend endpoint cubics, default true
@@ -1312,38 +1342,32 @@ contains
         if (present(status)) status=bvp_status_success
     end subroutine evaluate_vector_complex
 
-    logical function finite_r1(a) result(ok)
-        implicit none
+    recursive logical function finite_r1(a) result(ok)
         real(dp), intent(in) :: a(:) !! values to check for NaN or infinity
         ok=all(ieee_is_finite(a))
     end function finite_r1
 
-    logical function finite_r2(a) result(ok)
-        implicit none
+    recursive logical function finite_r2(a) result(ok)
         real(dp), intent(in) :: a(:,:) !! values to check for NaN or infinity
         ok=all(ieee_is_finite(a))
     end function finite_r2
 
-    logical function finite_r3(a) result(ok)
-        implicit none
+    recursive logical function finite_r3(a) result(ok)
         real(dp), intent(in) :: a(:,:,:) !! values to check for NaN or infinity
         ok=all(ieee_is_finite(a))
     end function finite_r3
 
-    logical function finite_c1(a) result(ok)
-        implicit none
+    recursive logical function finite_c1(a) result(ok)
         complex(dp), intent(in) :: a(:) !! values to check for NaN or infinity
         ok=all(ieee_is_finite(real(a,dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_c1
 
-    logical function finite_c2(a) result(ok)
-        implicit none
+    recursive logical function finite_c2(a) result(ok)
         complex(dp), intent(in) :: a(:,:) !! values to check for NaN or infinity
         ok=all(ieee_is_finite(real(a,dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_c2
 
-    logical function finite_c3(a) result(ok)
-        implicit none
+    recursive logical function finite_c3(a) result(ok)
         complex(dp), intent(in) :: a(:,:,:) !! values to check for NaN or infinity
         ok=all(ieee_is_finite(real(a,dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_c3

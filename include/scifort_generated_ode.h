@@ -131,7 +131,6 @@ void scifort_ode_message_f64(int arg_l, void * arg_handle, int * arg_codes, int 
  * All scalar output pointers must also be valid and non-NULL.
  * Invalid extents return status 9 without changing output.
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
- * Scalar-statistic inputs are borrowed/read-only for count entries (count may be zero); never retain the pointer.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * fun ABI: int callback(double, int, const double *, int, double *, void *).
  * jac ABI: int callback(double, int, const double *, int, int, double *, void *).
@@ -154,7 +153,6 @@ void scifort_ode_odeint_f64(int arg_n, int arg_m, int arg_r, int arg_a, int arg_
  * All scalar output pointers must also be valid and non-NULL.
  * Invalid extents return status 9 without changing output.
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
- * Scalar-statistic inputs are borrowed/read-only for count entries (count may be zero); never retain the pointer.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * fun ABI: int callback(double, int, const double *, int, double *, void *).
  * jac ABI: int callback(double, int, const double *, int, int, double *, void *).

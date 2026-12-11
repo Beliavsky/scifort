@@ -132,7 +132,6 @@ void scifort_complex_ode_message_f64(int arg_l, void * arg_handle, int * arg_cod
  * Complex arrays use pairs of doubles: real first, imaginary second.
  * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
- * Scalar-statistic inputs are borrowed/read-only for count entries (count may be zero); never retain the pointer.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * fun ABI: int callback(double, int, const double *, int, double *, void *).
  * jac ABI: int callback(double, int, const double *, int, int, double *, void *).

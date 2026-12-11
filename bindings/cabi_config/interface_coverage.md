@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4062 |
+| exports | 4074 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2764 |
+| array_adapters | 2776 |
 | elementwise | 1192 |
-| python | 3969 |
+| python | 3981 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -210,6 +210,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_burr_probability_bridge | burr_pdf | scifort_burr_pdf_f64 | scifort_burr_pdf_vec_f64 |  | scifort_burr_pdf_elementwise_f64 | burr.pdf |
 | scifort_burr_probability_bridge | burr_ppf | scifort_burr_ppf_f64 | scifort_burr_ppf_vec_f64 |  | scifort_burr_ppf_elementwise_f64 | burr.ppf |
 | scifort_burr_probability_bridge | burr_sf | scifort_burr_sf_f64 | scifort_burr_sf_vec_f64 |  | scifort_burr_sf_elementwise_f64 | burr.sf |
+| scifort_bvp_bridge | bvp_arrays |  |  | scifort_bvp_arrays_f64 |  | bvp.arrays |
+| scifort_bvp_bridge | bvp_dense |  |  | scifort_bvp_dense_f64 |  | bvp.dense |
+| scifort_bvp_bridge | bvp_destroy |  |  | scifort_bvp_destroy_f64 |  | bvp.destroy |
+| scifort_bvp_bridge | bvp_info |  |  | scifort_bvp_info_f64 |  | bvp.info |
+| scifort_bvp_bridge | bvp_message |  |  | scifort_bvp_message_f64 |  | bvp.message |
+| scifort_bvp_bridge | bvp_solve |  |  | scifort_bvp_solve_f64 |  | bvp.solve |
 | scifort_carlson_elliptic_values_bridge | values_elliprc |  |  | scifort_elliprc_f64 |  | carlson_elliptic_values.elliprc |
 | scifort_carlson_elliptic_values_bridge | values_elliprc_array |  |  | scifort_elliprc_array_f64 |  | carlson_elliptic_values.elliprc_array |
 | scifort_carlson_elliptic_values_bridge | values_elliprd |  |  | scifort_elliprd_f64 |  | carlson_elliptic_values.elliprd |
@@ -713,6 +719,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_bessel_values_bridge | values_kve_array |  |  | scifort_complex_kve_array_f64 |  | complex_bessel_values.kve_array |
 | scifort_complex_bessel_values_bridge | values_yv_array |  |  | scifort_complex_yv_array_f64 |  | complex_bessel_values.yv_array |
 | scifort_complex_bessel_values_bridge | values_yve_array |  |  | scifort_complex_yve_array_f64 |  | complex_bessel_values.yve_array |
+| scifort_complex_bvp_bridge | complex_bvp_arrays |  |  | scifort_complex_bvp_arrays_f64 |  | complex_bvp.arrays |
+| scifort_complex_bvp_bridge | complex_bvp_dense |  |  | scifort_complex_bvp_dense_f64 |  | complex_bvp.dense |
+| scifort_complex_bvp_bridge | complex_bvp_destroy |  |  | scifort_complex_bvp_destroy_f64 |  | complex_bvp.destroy |
+| scifort_complex_bvp_bridge | complex_bvp_info |  |  | scifort_complex_bvp_info_f64 |  | complex_bvp.info |
+| scifort_complex_bvp_bridge | complex_bvp_message |  |  | scifort_complex_bvp_message_f64 |  | complex_bvp.message |
+| scifort_complex_bvp_bridge | complex_bvp_solve |  |  | scifort_complex_bvp_solve_f64 |  | complex_bvp.solve |
 | scifort_complex_carlson_values_bridge | values_elliprc_array |  |  | scifort_complex_elliprc_array_f64 |  | complex_carlson_values.elliprc_array |
 | scifort_complex_carlson_values_bridge | values_elliprd_array |  |  | scifort_complex_elliprd_array_f64 |  | complex_carlson_values.elliprd_array |
 | scifort_complex_carlson_values_bridge | values_elliprf_array |  |  | scifort_complex_elliprf_array_f64 |  | complex_carlson_values.elliprf_array |

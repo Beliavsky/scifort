@@ -6,6 +6,7 @@ import fill_callbacks
 import scalar_callbacks
 import array_output_callbacks
 import owned_output_callbacks
+import multi_array_callbacks
 
 
 def prepare(policy, node, native_args, identifier, kind):
@@ -21,7 +22,8 @@ def prepare(policy, node, native_args, identifier, kind):
             raise ValueError(f'{arg}: callback cannot also have another argument policy')
         if not isinstance(rule, dict):
             raise ValueError('callback rules must be objects')
-        extra = ({'input_rank','error_status','result_handle'} if owned_output_callbacks.is_output(rule) else
+        extra = ({'arguments','error_status'} if multi_array_callbacks.is_output(rule) else
+                 {'input_rank','error_status','result_handle'} if owned_output_callbacks.is_output(rule) else
                  {'input_rank','output_rank','error_status'} if array_output_callbacks.is_output(rule) else
                  {'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else
                  {'error_status'} if rule.get('signature') in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair') else
@@ -32,6 +34,7 @@ def prepare(policy, node, native_args, identifier, kind):
                                              'real_and_vector_to_real', 'real_to_real_vector',
                                              'real_vector_to_real_impure','real_vector_to_real_vector',
                                              'reals_to_real','integer_and_vector_to_real_pair',
+                                             multi_array_callbacks.SIGNATURE,
                                              *array_output_callbacks.SIGNATURES,*owned_output_callbacks.SIGNATURES)):
             raise ValueError('callbacks require interface, context and a reviewed signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
@@ -102,6 +105,8 @@ def vector_count(rule):
 
 
 def c_parameters(rule):
+    if multi_array_callbacks.is_output(rule):
+        return multi_array_callbacks.c_parameters(rule)
     if owned_output_callbacks.is_output(rule):
         return owned_output_callbacks.c_parameters(rule)
     if array_output_callbacks.is_output(rule):
@@ -124,6 +129,8 @@ def local_name(callbacks, arg, role):
     """Reserve short internal names independently of native identifier lengths."""
     # Some compilers compare C-binding procedure-pointer names across host scopes.
     # Distinguish C signatures even when callback ordinals coincide in a module.
+    if multi_array_callbacks.is_output(callbacks[arg]):
+        return f'cg_{role}_{multi_array_callbacks.tag(callbacks[arg])}_{list(callbacks).index(arg)}'
     if owned_output_callbacks.is_output(callbacks[arg]):
         rule=callbacks[arg]
         tag='owner'+owned_output_callbacks.SIGNATURES[rule['signature']][0]+str(rule['input_rank'])
@@ -185,7 +192,7 @@ def adapters(callbacks, entry=None):
     for arg, rule in callbacks.items():
         adapter = local_name(callbacks, arg, 'callback')
         function = local_name(callbacks, arg, 'function')
-        if owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair'):
+        if multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair'):
             lines += fill_callbacks.adapter(adapter,function,rule)
             continue
         if fill_callbacks.is_fill(rule):

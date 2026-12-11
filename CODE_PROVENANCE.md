@@ -1,3 +1,26 @@
+## Multi-array callback generation and boundary-value solver interfaces
+
+The multi-array callback protocol, independent fixtures, consuming BVP bridges,
+configuration, Python facade and interface tests are original SciFort MIT code.
+No external implementation, coefficient, dependency or license text is imported.
+The generator describes array category, rank and intent, validates native
+interfaces and transports data with explicit lengths and complex component pairs.
+It contains no SciFort solver, mathematical shape relationship or numerical policy.
+
+The consuming bridges call the existing real/complex native `solve_bvp` and dense
+solution methods; they contain no collocation, Newton, SVD or integration algorithm.
+The existing BVP adaptation record for SciPy v1.15.3 and
+`LICENSES/scipy-bvp-BSD-3-Clause.txt` remain authoritative. Native source notices
+are preserved. BVP/SVD numerical statements, imports and procedure argument lists
+are unchanged. Reviewed recursion attributes support checked reentry/concurrency;
+constrained native array dummies receive readable shape relationships, and
+redundant contained implicit-typing declarations are removed from the BVP module.
+
+Independent SciPy 1.15.3 public outputs and analytic solutions provide numerical
+references. Native/C checks compare all result fields, work counts, messages and
+dense derivatives. Original BVP and SVD test programs retain their assertions.
+See `docs/bvp_c_api.md` for memory, shape, failure and validation contracts.
+
 ## Complex ODE interfaces
 
 The complex ODE bridge, consuming configuration, Python facade integration and

@@ -2644,3 +2644,66 @@ Focused CMD validation:
 ```text
 build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_owned_output_callbacks.py -v
 ```
+
+### Multiple-array callbacks
+
+`arrays_to_arrays` describes a synchronous non-pure abstract subroutine with
+2..8 assumed-shape array arguments. Each reviewed argument record specifies
+`category` (`real` or `complex`), `rank` (1..3) and `intent` (`in` or `out`), in
+native dummy-argument order. Both inputs and outputs are required; `inout`,
+optional arrays, scalars and derived types are excluded from this protocol.
+The native argument category, rank and intent must match every record exactly.
+
+```json
+{
+  "interface": "mapping_interface",
+  "signature": "arrays_to_arrays",
+  "context": "mapping_context",
+  "error_status": 8,
+  "arguments": [
+    {"category": "real", "rank": 1, "intent": "in"},
+    {"category": "complex", "rank": 2, "intent": "in"},
+    {"category": "complex", "rank": 3, "intent": "out"},
+    {"category": "real", "rank": 1, "intent": "out"}
+  ]
+}
+```
+
+Every array contributes one C `int` per logical axis followed by its buffer
+pointer; a borrowed `void *context` follows the last array. The callback returns
+an integer status. Inputs use `const double *`, outputs `double *`; complex
+elements use consecutive real/imaginary double pairs in column-major order.
+Native descriptors and native complex layouts never cross the interface. Axis
+and component counts are checked before narrowing to C int or packing storage.
+Zero extents and noncontiguous native views are supported. Never dereference an
+empty callback buffer; the Python callback transport accepts null pointers for
+zero logical elements. Public adapter arguments retain their documented nonnull
+buffer contract. The consuming native
+procedure determines the requested shapes; the schema does not infer relations
+between different arguments or implement solver-specific mathematical policies.
+
+Fill every output element and return zero. Nonzero status sets the configured
+call failure, fills native callback outputs with NaNs, suppresses later foreign
+callbacks and retains ordinary outer output/ownership staging. Callback context
+effects cannot be rolled back. Pointers are borrowed for the synchronous call
+and must not be retained; buffers must not alias.
+
+Python calls the user function with independent read-only copies of all input
+arrays, in their native relative order. Return one array when the signature has
+one output, otherwise a tuple/list with exactly one array per output, in native
+relative order. Every result must have its exact requested shape and a compatible
+numeric category. All results are validated and converted before any output is
+published. Original Python exceptions are deferred through native cleanup and
+then reraised. No broadcasting, hidden state or consuming-project names are
+embedded in this protocol.
+
+The independent `test_multi_array_callbacks.py` fixture exercises vector,
+matrix and rank-three real/complex input/output arrays, mixed categories,
+single/multiple outputs, noncontiguous native views, empty extents, overflow
+guards, partial C failures, atomic Python publication, retained input copies,
+exception identity, reentry and concurrent contexts. It compiles checked and
+optimized Fortran plus strict C11/C++11 clients.
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_multi_array_callbacks.py -v
+```

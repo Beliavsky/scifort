@@ -22533,6 +22533,52 @@
           "z": 0
         }
       }
+    },
+    "bvp": {
+      "manifests": [
+        "bindings/cabi_config/bvp.json"
+      ],
+      "prefix": "bvp_",
+      "defaults": {},
+      "output_dimensions": {
+        "bvp_arrays": {
+          "n": 0,
+          "m": 0,
+          "k": 0,
+          "d": 0,
+          "r": 0,
+          "b": 0
+        },
+        "bvp_message": {
+          "l": 0
+        },
+        "bvp_dense": {
+          "n": 0
+        }
+      }
+    },
+    "complex_bvp": {
+      "manifests": [
+        "bindings/cabi_config/complex_bvp.json"
+      ],
+      "prefix": "complex_bvp_",
+      "defaults": {},
+      "output_dimensions": {
+        "complex_bvp_arrays": {
+          "n": 0,
+          "m": 0,
+          "k": 0,
+          "d": 0,
+          "r": 0,
+          "b": 0
+        },
+        "complex_bvp_message": {
+          "l": 0
+        },
+        "complex_bvp_dense": {
+          "n": 0
+        }
+      }
     }
   },
   "reduction_facades": {

@@ -5749,3 +5749,7 @@ real-valued events, complex Jacobians and retained dense output.
 [Dynamic sparse Jacobians](../../docs/sparse_ode_c_api.md) add `jac_sparse` for
 real BDF/Radau and complex BDF. Generated owned-record callbacks permit changing
 CSC structure without fixed-capacity output buffers.
+
+[Boundary-value solver interfaces](../../docs/bvp_c_api.md) add real and complex
+`api.integrate.solve_bvp`, unknown parameters, singular endpoint terms, analytic
+Jacobians, adaptive meshes and owned native dense solution derivatives.

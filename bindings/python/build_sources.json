@@ -11,6 +11,7 @@
     "bessel_zeros",
     "beta_pairs",
     "binned_statistics_slices",
+    "bvp",
     "carlson_elliptic_values",
     "censored_bridge",
     "censored_nd",
@@ -18,6 +19,7 @@
     "complex_bessel_derivatives",
     "complex_bessel_values",
     "complex_bessel_zeros",
+    "complex_bvp",
     "complex_carlson_values",
     "complex_digamma_values",
     "complex_elementary_values",
@@ -751,6 +753,10 @@
       "src/kinds.f90",
       "src/stats/burr.f90"
     ],
+    "src/c_api/bvp_bridge.f90": [
+      "src/integrate/bvp.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/carlson_elliptic_values_bridge.f90": [
       "src/kinds.f90",
       "src/special/carlson_elliptic.f90"
@@ -789,6 +795,10 @@
     "src/c_api/complex_bessel_values_bridge.f90": [
       "src/kinds.f90",
       "src/special/bessel_complex.f90"
+    ],
+    "src/c_api/complex_bvp_bridge.f90": [
+      "src/integrate/bvp.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/complex_carlson_values_bridge.f90": [
       "src/kinds.f90",
@@ -1127,6 +1137,10 @@
       "src/c_api/burr_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/bvp_generated.f90": [
+      "src/c_api/bvp_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/carlson_elliptic_values_generated.f90": [
       "src/c_api/carlson_elliptic_values_bridge.f90",
       "src/kinds.f90"
@@ -1170,6 +1184,10 @@
     "src/c_api/generated/complex_bessel_zeros_generated.f90": [
       "src/kinds.f90",
       "src/special/bessel_zeros.f90"
+    ],
+    "src/c_api/generated/complex_bvp_generated.f90": [
+      "src/c_api/complex_bvp_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/complex_carlson_values_generated.f90": [
       "src/c_api/complex_carlson_values_bridge.f90",
@@ -3070,6 +3088,12 @@
       "src/integrate/sparse_lu.f90",
       "src/kinds.f90"
     ],
+    "src/integrate/bvp.f90": [
+      "src/integrate/sparse_jacobian.f90",
+      "src/integrate/sparse_lu.f90",
+      "src/kinds.f90",
+      "src/linalg_svd.f90"
+    ],
     "src/integrate/cubature.f90": [
       "src/integrate/quadrature.f90",
       "src/kinds.f90",
@@ -3292,6 +3316,10 @@
     ],
     "src/linalg.f90": [
       "src/kinds.f90"
+    ],
+    "src/linalg_svd.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
     ],
     "src/math.f90": [
       "src/kinds.f90"
@@ -5079,6 +5107,7 @@
     "scifort_burr12": "src/stats/burr12.f90",
     "scifort_burr12_probability_bridge": "src/c_api/burr12_probability_bridge.f90",
     "scifort_burr_probability_bridge": "src/c_api/burr_probability_bridge.f90",
+    "scifort_bvp_bridge": "src/c_api/bvp_bridge.f90",
     "scifort_c_api_generated_adaptive_quadrature": "src/c_api/generated/adaptive_quadrature_generated.f90",
     "scifort_c_api_generated_airy_values": "src/c_api/generated/airy_values_generated.f90",
     "scifort_c_api_generated_airy_zeros": "src/c_api/generated/airy_zeros_generated.f90",
@@ -5104,6 +5133,7 @@
     "scifort_c_api_generated_bradford": "src/c_api/generated/bradford_generated.f90",
     "scifort_c_api_generated_burr": "src/c_api/generated/burr_generated.f90",
     "scifort_c_api_generated_burr12": "src/c_api/generated/burr12_generated.f90",
+    "scifort_c_api_generated_bvp": "src/c_api/generated/bvp_generated.f90",
     "scifort_c_api_generated_carlson_elliptic_values": "src/c_api/generated/carlson_elliptic_values_generated.f90",
     "scifort_c_api_generated_categorical_density_batch": "src/c_api/generated/categorical_density_batch_generated.f90",
     "scifort_c_api_generated_cauchy": "src/c_api/generated/cauchy_generated.f90",
@@ -5115,6 +5145,7 @@
     "scifort_c_api_generated_complex_bessel_derivatives": "src/c_api/generated/complex_bessel_derivatives_generated.f90",
     "scifort_c_api_generated_complex_bessel_values": "src/c_api/generated/complex_bessel_values_generated.f90",
     "scifort_c_api_generated_complex_bessel_zeros": "src/c_api/generated/complex_bessel_zeros_generated.f90",
+    "scifort_c_api_generated_complex_bvp": "src/c_api/generated/complex_bvp_generated.f90",
     "scifort_c_api_generated_complex_carlson_values": "src/c_api/generated/complex_carlson_values_generated.f90",
     "scifort_c_api_generated_complex_digamma_values": "src/c_api/generated/complex_digamma_values_generated.f90",
     "scifort_c_api_generated_complex_elementary_values": "src/c_api/generated/complex_elementary_values_generated.f90",
@@ -5345,6 +5376,7 @@
     "scifort_complex_associated_legendre_values_bridge": "src/c_api/complex_associated_legendre_values_bridge.f90",
     "scifort_complex_bessel_derivatives_bridge": "src/c_api/complex_bessel_derivatives_bridge.f90",
     "scifort_complex_bessel_values_bridge": "src/c_api/complex_bessel_values_bridge.f90",
+    "scifort_complex_bvp_bridge": "src/c_api/complex_bvp_bridge.f90",
     "scifort_complex_carlson_values_bridge": "src/c_api/complex_carlson_values_bridge.f90",
     "scifort_complex_digamma": "src/special/complex_digamma.f90",
     "scifort_complex_digamma_values_bridge": "src/c_api/complex_digamma_values_bridge.f90",
@@ -5534,6 +5566,7 @@
     "scifort_integrals_bridge": "src/c_api/integrals_bridge.f90",
     "scifort_integrate_bdf": "src/integrate/bdf.f90",
     "scifort_integrate_bdf_complex": "src/integrate/bdf_complex.f90",
+    "scifort_integrate_bvp": "src/integrate/bvp.f90",
     "scifort_integrate_cubature": "src/integrate/cubature.f90",
     "scifort_integrate_dop853": "src/integrate/dop853.f90",
     "scifort_integrate_dop853_complex": "src/integrate/dop853_complex.f90",
@@ -5599,6 +5632,7 @@
     "scifort_levy_stable_probability_bridge": "src/c_api/levy_stable_probability_bridge.f90",
     "scifort_likelihood": "src/likelihood.f90",
     "scifort_linalg": "src/linalg.f90",
+    "scifort_linalg_svd": "src/linalg_svd.f90",
     "scifort_log_gamma": "src/special/log_gamma.f90",
     "scifort_loggamma": "src/stats/loggamma.f90",
     "scifort_loggamma_probability_bridge": "src/c_api/loggamma_probability_bridge.f90",
@@ -5981,6 +6015,7 @@
     "src/c_api/bradford_probability_bridge.f90": "9eda86ba6075565797e6aa8cfddfd8e61366953b88bf51051d519253ddc53b87",
     "src/c_api/burr12_probability_bridge.f90": "756ebcbc6bddd21bbaa2e759a23a8f74725ceaf003b358337bec088e2aad6fa2",
     "src/c_api/burr_probability_bridge.f90": "896feda28ba22ccec11378fb2d8143b40deb5a539e306f7da640e6e5bbf0a985",
+    "src/c_api/bvp_bridge.f90": "b40eaa3ef1fee06bb899604bcd6fa1ed90abe3897447a3a3d0d0e865c5663e7e",
     "src/c_api/carlson_elliptic_values_bridge.f90": "9601d0b4643209a6baacc1af62277e8df2260021b7451f877b2b05b6e2d9d1e6",
     "src/c_api/categorical_density_batch_bridge.f90": "808cf07239d69784287b3b047129cd82ca9615c2856fdfcc30b35eecd9a46a65",
     "src/c_api/censored_bridge.f90": "ee6ed42e5d7f0124a2732ff399f6098cb7eaca52adb6dabf375e4b6d6c8baf73",
@@ -5989,6 +6024,7 @@
     "src/c_api/complex_associated_legendre_values_bridge.f90": "b8ebabd32e390388b6b1752222b93a1eb5be6c085408897dab4ebc4b6c39945c",
     "src/c_api/complex_bessel_derivatives_bridge.f90": "931742344e759bbdf68d6aceef59d91f9e6f79c2e48f96914e16cea2699d5537",
     "src/c_api/complex_bessel_values_bridge.f90": "a43f55d18a34162a0f6ecad6463f72355582fe6a821b7630ad98c9ff6c06d56e",
+    "src/c_api/complex_bvp_bridge.f90": "5bd8059163375173c1f75ce624f9baa09381f97dc97ba9eee1114627376a0eb1",
     "src/c_api/complex_carlson_values_bridge.f90": "261ec19a48c39e0b40883d21372a824260317e94913a0a8dc5ce1744bc1c012a",
     "src/c_api/complex_digamma_values_bridge.f90": "126d79caa981c27f4b01a65305deaadf705efc57ad7fb21d1fb91f6227107b2a",
     "src/c_api/complex_elementary_values_bridge.f90": "2f7b950dcb0a02270e69cad172f4f1626e98c9f6574bb6ec9f8f45c6d920bbf7",
@@ -6062,6 +6098,7 @@
     "src/c_api/generated/bradford_generated.f90": "bbc5efa579e63e975f1bf93281c9ac0e3174a8a8a991c1fec54b477d39d17253",
     "src/c_api/generated/burr12_generated.f90": "15f32607a46093f31b1a352757bbb371c53dd292ceb89056973e6143f1465d5c",
     "src/c_api/generated/burr_generated.f90": "3344aa2fca7851ab6acbeb96e29f75a7d85235d6c8cae88a321f501659a2bafa",
+    "src/c_api/generated/bvp_generated.f90": "51b2fed58c8d93b1c0f3e2ff56ad514dd03c3d0094934cbe0a8589190dd6b534",
     "src/c_api/generated/carlson_elliptic_values_generated.f90": "28edb181839105f4317d38450d7ad16379813b1da373ca57322beedb4a8f7f16",
     "src/c_api/generated/categorical_density_batch_generated.f90": "d5b06186aafb8ad1716244c1c3d5c234bdb7c1ed3bf9c84e5122b2383401e90c",
     "src/c_api/generated/cauchy_generated.f90": "6ac0881184b88fbcdb58ebea8b74282f35bfeeca72d7beeaee82794bc94e5f45",
@@ -6073,6 +6110,7 @@
     "src/c_api/generated/complex_bessel_derivatives_generated.f90": "113963c9fb08db1d06a544c0db95978be87d2c13f9e031fdbe627e823b17aeb3",
     "src/c_api/generated/complex_bessel_values_generated.f90": "edce52dc75388d97be72cbfbfde390af1697be6d289ebcd87301271557ca4246",
     "src/c_api/generated/complex_bessel_zeros_generated.f90": "9a53ada6ebad1e55d28a24a62b3294fbd173ba28a7300127e61604f00b21fb79",
+    "src/c_api/generated/complex_bvp_generated.f90": "030d0faa1be1cb0390ba34d4c94a3d9f9a8d233fad74a76e7ced116a1e611100",
     "src/c_api/generated/complex_carlson_values_generated.f90": "46ad5000115dcc018504a3b60349a98ee9a984f21b2189888c7d70b08ca10eae",
     "src/c_api/generated/complex_digamma_values_generated.f90": "942599816f2628d966edbe8b87075a6f6dea85357919e73c0d4dd6ea5ad23533",
     "src/c_api/generated/complex_elementary_values_generated.f90": "6a8c0bd71ce97e9121c2a6ed96055fd05facbb4e6ddaf40fc90938238310ec88",
@@ -6481,6 +6519,7 @@
     "src/hypothesis_extended.f90": "2b97bae1cdafaca5b680f3433331c6107452ae1f6f4210abd2c82a5bcabfcc85",
     "src/integrate/bdf.f90": "9130c14ab5e07676947257d05d8d6e4079b232f91ca881174c8227f7d54b3eb3",
     "src/integrate/bdf_complex.f90": "cd52eacd3d6946427cc263c2c444f62b065554280dab940686d949e3a7c6b45d",
+    "src/integrate/bvp.f90": "ce7c8aac1a4fcef8459309309ec06d819f5b996ce9999457feb35f1e7c6e7e77",
     "src/integrate/cubature.f90": "2c133d8483fc9503b1cc6b020f2db31650052b16411060faf01b93fc06fa4f27",
     "src/integrate/dop853.f90": "720c36bc6639a3b7030bf727d977dddb710b163f641ffc57f751e07352c963eb",
     "src/integrate/dop853_complex.f90": "6bde04d07f281b4362d82672bcac746c64be71883526a9d8452774f40bbe94ff",
@@ -6502,6 +6541,7 @@
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
     "src/linalg.f90": "126e3f1db743fe9f8e4bdf9e06d2f181a40d499a76b22062792c512013bd6b49",
+    "src/linalg_svd.f90": "71c3a01296bec60bf2ffad741d5bda0c6007622d7be965d08e24c12fbff42777",
     "src/math.f90": "1dfdd6e012e1c6e7ad63e6744b0b57b8beee8700d2a2e51f0e8eb89caf8185db",
     "src/multiple_comparisons.f90": "881f1bc2645b7ca990c9727398963800de564e670226afe3e083ecd447dfd6c8",
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
@@ -7219,6 +7259,13 @@
     "src/c_api/generated/bradford_generated.f90",
     "src/c_api/generated/burr12_generated.f90",
     "src/c_api/generated/burr_generated.f90",
+    "src/integrate/sparse_jacobian.f90",
+    "src/integrate/sparse_lu.f90",
+    "src/linalg.f90",
+    "src/linalg_svd.f90",
+    "src/integrate/bvp.f90",
+    "src/c_api/bvp_bridge.f90",
+    "src/c_api/generated/bvp_generated.f90",
     "src/special/carlson_elliptic.f90",
     "src/c_api/carlson_elliptic_values_bridge.f90",
     "src/c_api/generated/carlson_elliptic_values_generated.f90",
@@ -7236,7 +7283,6 @@
     "src/empirical_distribution.f90",
     "src/special/error_fresnel.f90",
     "src/special/exponential_integrals.f90",
-    "src/linalg.f90",
     "src/special/orthogonal_roots.f90",
     "src/censored.f90",
     "src/c_api/censored_bridge.f90",
@@ -7252,6 +7298,8 @@
     "src/c_api/complex_bessel_values_bridge.f90",
     "src/c_api/generated/complex_bessel_values_generated.f90",
     "src/c_api/generated/complex_bessel_zeros_generated.f90",
+    "src/c_api/complex_bvp_bridge.f90",
+    "src/c_api/generated/complex_bvp_generated.f90",
     "src/c_api/complex_carlson_values_bridge.f90",
     "src/c_api/generated/complex_carlson_values_generated.f90",
     "src/special/complex_digamma.f90",
@@ -7273,8 +7321,6 @@
     "src/c_api/complex_hypergeometric_values_bridge.f90",
     "src/c_api/generated/complex_hypergeometric_values_generated.f90",
     "src/integrate/jacobian_fd.f90",
-    "src/integrate/sparse_jacobian.f90",
-    "src/integrate/sparse_lu.f90",
     "src/integrate/bdf_complex.f90",
     "src/integrate/dop853_complex.f90",
     "src/integrate/ivp_complex.f90",

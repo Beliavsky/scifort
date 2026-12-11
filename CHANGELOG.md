@@ -1,3 +1,16 @@
+## 2026-12-10 - Multi-array callbacks and boundary-value solver interfaces
+
+- Extend the reusable generator with reviewed real/complex multi-array callbacks,
+  including rank-three inputs/outputs and atomic Python result publication.
+- Add twelve generated real/complex boundary-value solver entry points for owned
+  solutions, metadata, field copies, messages, dense derivatives and release.
+- Add `api.integrate.solve_bvp`, fitted parameters, singular endpoint terms,
+  analytic Jacobians and copied native convergence/work diagnostics.
+- Document native constrained array arguments and permit checked callback reentry
+  in the BVP and reached SVD helper paths without changing numerical statements.
+- Add independent generator fixtures, native/C agreement, strict C/C++ clients,
+  SciPy/analytic comparisons, lifetime, failure, nested and concurrent tests.
+
 ## 2026-12-10 - Owned callback results and dynamic sparse ODE Jacobians
 
 - Generate real/complex vector/matrix callbacks returning independently owned

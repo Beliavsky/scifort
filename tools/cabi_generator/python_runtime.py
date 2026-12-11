@@ -237,9 +237,11 @@ class CallbackFrame:
         self.library = library
 
     def wrap(self, function, name, signature='real_vector_to_real', state_length=None, arity=None,
-             input_rank=None, output_rank=None, result_handle=None):
+             input_rank=None, output_rank=None, result_handle=None, arguments=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature=='arrays_to_arrays':
+            return self._wrap_multi_array(function,name,arguments)
         if signature in ('real_and_array_to_owned_handle','real_and_complex_array_to_owned_handle'):
             return self._wrap_owned_output(function,name,input_rank,
                 signature=='real_and_complex_array_to_owned_handle',result_handle)
@@ -411,6 +413,61 @@ class CallbackFrame:
         values=np.array(flat.reshape(shape,order='F'),copy=True,order='F')
         values.flags.writeable=False
         return values
+
+    def _wrap_multi_array(self,function,name,records):
+        if not isinstance(records,list) or not 2<=len(records)<=8:
+            raise ValueError('multiple-array callback needs 2..8 argument records')
+        types=[]
+        for record in records:
+            if (not isinstance(record,dict) or set(record)!={'category','rank','intent'}
+                    or record['category'] not in ('real','complex')
+                    or type(record['rank']) is not int or record['rank'] not in (1,2,3)
+                    or record['intent'] not in ('in','out')):
+                raise ValueError('invalid multiple-array callback argument record')
+            types += [C.c_int]*record['rank']+[C.POINTER(C.c_double)]
+        if {r['intent'] for r in records}!={'in','out'}:
+            raise ValueError('multiple-array callback needs inputs and outputs')
+        def invoke(*arguments):
+            if self.error is not None:return 1
+            try:
+                inputs=[];outputs=[];position=0
+                for record in records:
+                    rank=record['rank'];shape=tuple(arguments[position:position+rank])
+                    pointer=arguments[position+rank];position+=rank+1
+                    count=1
+                    for extent in shape:
+                        if extent<0:raise ValueError('native callback supplied negative extents')
+                        count*=extent
+                    complex_value=record['category']=='complex';width=2 if complex_value else 1
+                    if width*count>2**31-1 or count and not pointer:
+                        raise ValueError('native callback supplied invalid array storage')
+                    if record['intent']=='in':
+                        inputs.append(self._callback_values(pointer,count,shape,complex_value))
+                    else:outputs.append((pointer,count,shape,complex_value))
+                result=function(*inputs)
+                if len(outputs)==1:result=(result,)
+                elif not isinstance(result,(tuple,list)) or len(result)!=len(outputs):
+                    raise ValueError(f'{name} must return {len(outputs)} output arrays')
+                staged=[]
+                for value,(_,count,shape,complex_value) in zip(result,outputs):
+                    array=np.asarray(value)
+                    if array.shape!=shape or array.dtype.kind not in ('biufc' if complex_value else 'biuf'):
+                        raise ValueError(f'{name} callback output shape or numeric category is invalid')
+                    if complex_value:
+                        packed=np.empty((2,*shape),dtype=np.float64,order='F')
+                        packed[0]=array.real;packed[1]=array.imag
+                        staged.append(packed.ravel(order='F'))
+                    else:staged.append(np.array(array,dtype=np.float64,copy=True,order='F').ravel(order='F'))
+                # Validate and convert every output before publishing any of them.
+                for flat,(pointer,count,_,complex_value) in zip(staged,outputs):
+                    if count:np.ctypeslib.as_array(pointer,shape=(count*(2 if complex_value else 1),))[:]=flat
+                return 0
+            except BaseException as error:
+                self.error=error
+                return 1
+        callback=C.CFUNCTYPE(C.c_int,*types,C.c_void_p)(invoke)
+        self.functions.append(callback)
+        return callback
 
     def _wrap_owned_output(self,function,name,input_rank,complex_input,policy):
         if type(input_rank) is not int or input_rank not in (1,2):
@@ -593,7 +650,7 @@ class ArrayGroup:
                 rule = spec['callbacks'][arg]
                 length = spec['state_codecs'][rule['state_codec']]['length'] if rule['signature'] == 'state_to_real_vector' else None
                 values[arg] = callback_frame.wrap(value, arg, rule['signature'], length, rule.get('arity'),
-                    rule.get('input_rank'),rule.get('output_rank'),rule.get('result_handle'))
+                    rule.get('input_rank'),rule.get('output_rank'),rule.get('result_handle'),rule.get('arguments'))
                 values[rule['context']] = None
                 continue
             if info['category'] == 'handle':

@@ -877,9 +877,11 @@ def emit(entry, index, config):
                 and 'Pure scalar callback contract:' not in h]
         header[-3:-3]=[' * Non-pure vector callbacks may update caller context; input vectors remain read-only.',
                        ' * Input vectors are borrowed for the callback only; never retain their pointers.']
-    if any(callback_support.array_output_callbacks.is_output(r)
+    if any(callback_support.array_output_callbacks.is_output(r) or
+           callback_support.multi_array_callbacks.is_output(r)
            for r in entry.get('callbacks',{}).values()):
-        header=[h for h in header if 'Pure scalar callback contract:' not in h]
+        header=[h for h in header if 'Pure scalar callback contract:' not in h
+                and 'Scalar-statistic inputs are borrowed/read-only' not in h]
         header[-3:-3]=[
             ' * Scalar/array callbacks use explicit per-axis extents and column-major array storage.',
             ' * Input arrays are borrowed/read-only; fill every requested output element and return 0.',

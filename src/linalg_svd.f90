@@ -47,16 +47,18 @@ module scifort_linalg_svd
 
 contains
 
-    pure logical function finite_complex(a) result(ok)
+    recursive pure logical function finite_complex(a) result(ok)
         complex(dp), intent(in) :: a(:, :) !! input matrix to validate
         ok = all(ieee_is_finite(real(a, dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_complex
 
-    subroutine svd_real(a, u, s, vh, status, max_sweeps, full_matrices)
-        real(dp), intent(in) :: a(:, :) !! finite m-by-n real matrix, m,n >= 1
-        real(dp), intent(out) :: u(:, :) !! m-by-k or m-by-m left singular vectors
-        real(dp), intent(out) :: s(:) !! k singular values in descending order
-        real(dp), intent(out) :: vh(:, :) !! k-by-n or n-by-n transposed right vectors
+    recursive subroutine svd_real(a, u, s, vh, status, max_sweeps, full_matrices)
+        !! m=size(a,1)>=1; n=size(a,2)>=1; k=min(m,n).
+        !! nu=m and nv=n when full_matrices is true; otherwise nu=nv=k.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); finite m-by-n real matrix, m,n >= 1
+        real(dp), intent(out) :: u(:, :) !! shape (m,nu); m-by-k or m-by-m left singular vectors
+        real(dp), intent(out) :: s(:) !! shape (k); k singular values in descending order
+        real(dp), intent(out) :: vh(:, :) !! shape (nv,n); k-by-n or n-by-n transposed right vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! Jacobi sweep limit, default 120
         logical, intent(in), optional :: full_matrices !! full square factors; default false
@@ -97,11 +99,13 @@ contains
         vh = real(vhc, dp)
     end subroutine svd_real
 
-    subroutine svd_complex(a, u, s, vh, status, max_sweeps, full_matrices)
-        complex(dp), intent(in) :: a(:, :) !! finite m-by-n complex matrix, m,n >= 1
-        complex(dp), intent(out) :: u(:, :) !! m-by-k or m-by-m unitary-column factor
-        real(dp), intent(out) :: s(:) !! k singular values in descending order
-        complex(dp), intent(out) :: vh(:, :) !! k-by-n or n-by-n conjugate right vectors
+    recursive subroutine svd_complex(a, u, s, vh, status, max_sweeps, full_matrices)
+        !! m=size(a,1)>=1; n=size(a,2)>=1; k=min(m,n).
+        !! nu=m and nv=n when full_matrices is true; otherwise nu=nv=k.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite m-by-n complex matrix, m,n >= 1
+        complex(dp), intent(out) :: u(:, :) !! shape (m,nu); m-by-k or m-by-m unitary-column factor
+        real(dp), intent(out) :: s(:) !! shape (k); k singular values in descending order
+        complex(dp), intent(out) :: vh(:, :) !! shape (nv,n); k-by-n or n-by-n conjugate right vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: max_sweeps !! Jacobi sweep limit, default 120
         logical, intent(in), optional :: full_matrices !! full square factors; default false
@@ -162,8 +166,9 @@ contains
         end if
     end subroutine svd_complex
 
-    subroutine complete_unitary(q, k, status)
-        complex(dp), intent(inout) :: q(:, :) !! n-by-n matrix with k orthonormal columns
+    recursive subroutine complete_unitary(q, k, status)
+        !! n=size(q,1)>=1; 1<=k<=n.
+        complex(dp), intent(inout) :: q(:, :) !! shape (n,n); n-by-n matrix with k orthonormal columns
         integer, intent(in) :: k !! number of known columns, 1 <= k <= n
         integer, intent(out) :: status !! success or no_convergence
         complex(dp), allocatable :: trial(:)
@@ -525,11 +530,12 @@ contains
         status = linalg_status_success
     end subroutine diagsvd
 
-    subroutine tall_svd(a, u, s, v, status, limit)
-        complex(dp), intent(in) :: a(:, :) !! finite input matrix with m >= n
-        complex(dp), intent(out) :: u(:, :) !! m-by-n orthonormal columns
-        real(dp), intent(out) :: s(:) !! descending singular values
-        complex(dp), intent(out) :: v(:, :) !! n-by-n right singular vectors
+    recursive subroutine tall_svd(a, u, s, v, status, limit)
+        !! m=size(a,1)>=n=size(a,2)>=1.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); finite input matrix with m >= n
+        complex(dp), intent(out) :: u(:, :) !! shape (m,n); m-by-n orthonormal columns
+        real(dp), intent(out) :: s(:) !! shape (n); descending singular values
+        complex(dp), intent(out) :: v(:, :) !! shape (n,n); n-by-n right singular vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in) :: limit !! maximum number of sweeps, >= 1
         complex(dp), allocatable :: w(:, :), column(:), rcolumn(:), best_column(:)
@@ -741,9 +747,10 @@ contains
         end if
     end subroutine svd_lstsq_complex
 
-    subroutine pinv_real(a, ap, status, rank, rcond)
-        real(dp), intent(in) :: a(:, :) !! m-by-n finite input matrix, m,n >= 1
-        real(dp), intent(out) :: ap(:, :) !! n-by-m Moore-Penrose pseudoinverse
+    recursive subroutine pinv_real(a, ap, status, rank, rcond)
+        !! m=size(a,1)>=1; n=size(a,2)>=1.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n finite input matrix, m,n >= 1
+        real(dp), intent(out) :: ap(:, :) !! shape (n,m); n-by-m Moore-Penrose pseudoinverse
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! rank after singular-value cutoff
         real(dp), intent(in), optional :: rcond !! relative cutoff, default max(m,n)*epsilon
@@ -781,9 +788,10 @@ contains
         end if
     end subroutine pinv_real
 
-    subroutine pinv_complex(a, ap, status, rank, rcond)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n finite input matrix, m,n >= 1
-        complex(dp), intent(out) :: ap(:, :) !! n-by-m Moore-Penrose pseudoinverse
+    recursive subroutine pinv_complex(a, ap, status, rank, rcond)
+        !! m=size(a,1)>=1; n=size(a,2)>=1.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n finite input matrix, m,n >= 1
+        complex(dp), intent(out) :: ap(:, :) !! shape (n,m); n-by-m Moore-Penrose pseudoinverse
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(out), optional :: rank !! rank after singular-value cutoff
         real(dp), intent(in), optional :: rcond !! relative cutoff, default max(m,n)*epsilon

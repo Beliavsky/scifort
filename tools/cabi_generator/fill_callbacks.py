@@ -6,13 +6,16 @@ import vector_output_callbacks
 import pair_output_callbacks
 import array_output_callbacks
 import owned_output_callbacks
+import multi_array_callbacks
 
 
 def is_fill(rule):
-    return owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
+    return multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
 
 
 def validate(rule, module, kind, policy):
+    if multi_array_callbacks.is_output(rule):
+        return multi_array_callbacks.validate(rule,module,kind)
     if owned_output_callbacks.is_output(rule):
         return owned_output_callbacks.validate(rule,module,kind)
     if array_output_callbacks.is_output(rule):
@@ -57,6 +60,8 @@ def validate(rule, module, kind, policy):
 
 
 def declaration(signature, function, rule):
+    if multi_array_callbacks.is_output(rule):
+        return multi_array_callbacks.declaration(signature,function,rule)
     if owned_output_callbacks.is_output(rule):
         return owned_output_callbacks.declaration(signature,function,rule)
     if array_output_callbacks.is_output(rule):
@@ -79,6 +84,8 @@ def declaration(signature, function, rule):
 
 
 def adapter(name, function, rule, codec=None, aliases=None):
+    if multi_array_callbacks.is_output(rule):
+        return multi_array_callbacks.adapter(name,function,rule)
     if owned_output_callbacks.is_output(rule):
         return owned_output_callbacks.adapter(name,function,rule)
     if array_output_callbacks.is_output(rule):

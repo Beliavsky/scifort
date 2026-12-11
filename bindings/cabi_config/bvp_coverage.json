@@ -1,0 +1,532 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "handle",
+        "x",
+        "y",
+        "yp",
+        "p",
+        "rms",
+        "boundary",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "d",
+        "k",
+        "r",
+        "b"
+      ],
+      "dimensions": {
+        "b": 0,
+        "d": 0,
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_bvp_destroy_f64",
+          "type": "bvp_result"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bvp_arrays",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "b": {
+            "argument": "boundary",
+            "axis": 1
+          },
+          "d": {
+            "argument": "yp",
+            "axis": 2
+          },
+          "k": {
+            "argument": "p",
+            "axis": 1
+          },
+          "m": {
+            "argument": "y",
+            "axis": 2
+          },
+          "n": {
+            "argument": "yp",
+            "axis": 1
+          },
+          "r": {
+            "argument": "rms",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "b": 0,
+          "d": 0,
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "boundary": [
+          "b"
+        ],
+        "p": [
+          "k"
+        ],
+        "rms": [
+          "r"
+        ],
+        "x": [
+          "m"
+        ],
+        "y": [
+          "n",
+          "m"
+        ],
+        "yp": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bvp_arrays_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "x",
+        "values",
+        "nu",
+        "extrapolate",
+        "status"
+      ],
+      "dimension_order": [
+        "q",
+        "n"
+      ],
+      "dimensions": {
+        "n": 0,
+        "q": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_bvp_destroy_f64",
+          "type": "bvp_result"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bvp_dense",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "values",
+            "axis": 1
+          },
+          "q": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "q": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n",
+          "q"
+        ],
+        "x": [
+          "q"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bvp_dense_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_bvp_destroy_f64",
+          "type": "bvp_result"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bvp_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bvp_destroy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "n",
+        "m",
+        "k",
+        "d",
+        "r",
+        "b",
+        "l",
+        "native_status",
+        "success",
+        "dense",
+        "niter",
+        "nfev",
+        "njev",
+        "tol",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_bvp_destroy_f64",
+          "type": "bvp_result"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bvp_info",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bvp_info_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "codes",
+        "status"
+      ],
+      "dimension_order": [
+        "l"
+      ],
+      "dimensions": {
+        "l": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_bvp_destroy_f64",
+          "type": "bvp_result"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bvp_message",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "l": {
+            "argument": "codes",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "l": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "codes": [
+          "l"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bvp_message_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "bc",
+        "bc_context",
+        "fun_jac",
+        "fun_jac_context",
+        "bc_jac",
+        "bc_jac_context",
+        "x",
+        "y",
+        "p",
+        "s",
+        "has_p",
+        "has_s",
+        "has_fun_jac",
+        "has_bc_jac",
+        "has_bc_tol",
+        "tol",
+        "bc_tol",
+        "max_nodes",
+        "handle",
+        "status"
+      ],
+      "callbacks": {
+        "bc": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "bc_context",
+          "error_status": 8,
+          "interface": "bc_interface",
+          "signature": "arrays_to_arrays"
+        },
+        "bc_jac": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "bc_jac_context",
+          "error_status": 8,
+          "interface": "bc_jac_interface",
+          "signature": "arrays_to_arrays"
+        },
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fun_interface",
+          "signature": "arrays_to_arrays"
+        },
+        "fun_jac": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 3
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 3
+            }
+          ],
+          "context": "fun_jac_context",
+          "error_status": 8,
+          "interface": "fun_jac_interface",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "v",
+        "k",
+        "sr",
+        "sc"
+      ],
+      "dimensions": {
+        "k": 0,
+        "m": 0,
+        "n": 0,
+        "sc": 0,
+        "sr": 0,
+        "v": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_bvp_destroy_f64",
+          "type": "bvp_result"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bvp_solve",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "p",
+            "axis": 1
+          },
+          "m": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n": {
+            "argument": "y",
+            "axis": 1
+          },
+          "sc": {
+            "argument": "s",
+            "axis": 2
+          },
+          "sr": {
+            "argument": "s",
+            "axis": 1
+          },
+          "v": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "m": 0,
+          "n": 0,
+          "sc": 0,
+          "sr": 0,
+          "v": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "p": [
+          "k"
+        ],
+        "s": [
+          "sr",
+          "sc"
+        ],
+        "x": [
+          "m"
+        ],
+        "y": [
+          "n",
+          "v"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bvp_solve_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/bvp_bridge.f90",
+  "source_sha256": "b40eaa3ef1fee06bb899604bcd6fa1ed90abe3897447a3a3d0d0e865c5663e7e"
+}
