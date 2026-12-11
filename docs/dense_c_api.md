@@ -130,9 +130,11 @@ preserved 273 existing individual C headers and 4,338 generated Python signature
 The complete generator suite passed 232 tests; the final complex-scalar shape
 documentation checks also passed separately after their fixture was extended.
 
-The shared native reentry change has a full `fpm test` checkpoint in progress;
-that run began before these generated adapters were emitted. A full final-state
-run remains required before merge or release.
+The shared native reentry change passed its full `fpm test` checkpoint on
+December 11, 2026. That run began before these generated adapters were emitted
+and before later packed-band/structured interface source changes. It does not
+verify those later adapters. A full final-state run remains required before merge
+or release.
 
 Run focused tests in CMD:
 

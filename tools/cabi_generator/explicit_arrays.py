@@ -7,6 +7,7 @@ import callbacks as callback_support
 import callback_handles
 import entry_docs
 import optional_outputs as optional_output_support
+import logical_outputs as logical_output_support
 import character_inputs as character_input_support
 import optional_scalars as optional_scalar_support
 import explicit_input_shapes
@@ -25,7 +26,7 @@ def prepare(config, api, identifier, source_lines):
         is_function = name in config.get('array_functions', {})
         if is_function:
             fields |= {'result_argument', 'optional_policy'}
-        optional_fields = {'logical_inputs', 'shape_contract', 'length_choices',
+        optional_fields = {'logical_inputs', 'logical_outputs', 'shape_contract', 'length_choices',
                            'integer_limits', 'integer_sums', 'synthetic_status', 'optional_arrays',
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
@@ -199,6 +200,7 @@ def prepare(config, api, identifier, source_lines):
                     declared[str(entity.items[0]).lower()] = (dtype, attrs, entity)
                     declarations[str(entity.items[0]).lower()] = decl
         logical_inputs = policy.get("logical_inputs", {})
+        logical_outputs = logical_output_support.prepare(policy,native_args)
         if not isinstance(logical_inputs, dict) or set(logical_inputs) - set(native_args):
             raise ValueError(f"{name}: logical_inputs must name native arguments")
         for arg, mapping in logical_inputs.items():
@@ -296,6 +298,11 @@ def prepare(config, api, identifier, source_lines):
                 metadata[arg]=dict(intent='in',rank=0,category='integer',optional='optional' in attrs)
                 continue
             if str(dtype).lower() == "logical":
+                if arg in logical_outputs:
+                    if intent!='out' or any(entity.items[1:]):
+                        raise ValueError('logical outputs require scalar default logical intent(out)')
+                    metadata[arg]=dict(intent='out',rank=0,category='integer',optional='optional' in attrs)
+                    continue
                 if (arg not in logical_inputs or intent != "in" or any(entity.items[1:])):
                     raise ValueError(f"{name}: logical inputs need an explicit scalar mapping")
                 metadata[arg] = dict(intent=intent, rank=0, category='logical',
@@ -303,6 +310,8 @@ def prepare(config, api, identifier, source_lines):
                 continue
             if arg in logical_inputs:
                 raise ValueError(f"{name}: logical_inputs must map logical arguments")
+            if arg in logical_outputs:
+                raise ValueError('logical_outputs must map default logical arguments')
             category = ('integer' if str(dtype).lower().startswith('integer') else
                         'complex' if str(dtype).lower().startswith('complex') else 'real')
             kind = config["kind_name"]
@@ -655,6 +664,7 @@ def emit(entry, index, config):
     staged_outputs = [a for a in args if has_fill and a != status
                       and metadata.get(a, {}).get('intent') == 'out'
                       and a not in allocated_outputs and a not in entry.get('optional_outputs',{})
+                      and a not in policy.get('logical_outputs',{})
                       and metadata[a]['category'] in ('real', 'integer')]
     for arg in staged_outputs:
         info = metadata[arg]
@@ -693,6 +703,7 @@ def emit(entry, index, config):
             lines.append(f"        type({state_aliases[arg]['type']}) :: cg_state_{arg}")
     lines += input_presence.declarations(entry)
     lines += optional_output_support.declarations(entry)
+    lines += logical_output_support.declarations(entry)
     lines += character_input_support.declarations(entry)
     lines += optional_scalar_support.declarations(entry)
     lines += complex_scalars.declarations(entry)
@@ -818,6 +829,8 @@ def emit(entry, index, config):
               f"        {call}( &"]
     for i, arg in enumerate(native_args):
         actual = f"cg_logical_{arg}" if arg in policy.get('logical_inputs', {}) else arg
+        if arg in policy.get('logical_outputs',{}):
+            actual=logical_output_support.local(entry,arg)
         if arg in entry.get('state_codecs', {}):
             actual = f'cg_state_{arg}'
         if arg in complex_args:
@@ -853,6 +866,7 @@ def emit(entry, index, config):
         lines.append(f"        call {state_aliases[arg]['store']}(cg_state_{arg},{arg})")
     if 'result_argument' in entry or entry.get('synthetic_status'):
         lines.append(f'        {status}=0_c_int')
+    lines += logical_output_support.publish(entry)
     if allocated_outputs:
         lines += [f'        if ({status} /= 0_c_int) return',
                   '        ! Validate every allocated result before publishing any result buffer.']
@@ -1051,6 +1065,11 @@ def emit(entry, index, config):
         record['optional_status_promoted_to_required'] = True
     if policy.get('logical_inputs'):
         record['logical_inputs'] = policy['logical_inputs']
+    if policy.get('logical_outputs'):
+        record['logical_outputs']=policy['logical_outputs']
+        for arg,mapping in policy['logical_outputs'].items():
+            header[-3:-3]=[f" * {arg}: C int output, false={mapping['false']}, true={mapping['true']}."]
+        header[-3:-3]=[' * Required logical outputs retain native failure metadata; optional outputs publish only on success.']
     if entry.get('shape_contract'):
         record['shape_contract'] = entry['shape_contract']
     if entry.get('length_choices'):

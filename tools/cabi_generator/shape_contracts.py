@@ -184,6 +184,10 @@ def markdown(config, entries):
         for arg in entry.get('required_optional_outputs',[]):
             lines += [f'`{arg}` is optional natively but always required/present through C.',
                       'Ordinary adapter publication rules apply, including native scalar failure metadata.', '']
+        for arg,mapping in entry['policy'].get('logical_outputs',{}).items():
+            lines += [f"`{arg}` is a C int logical output: false={mapping['false']}, true={mapping['true']}.",
+                      'Python returns bool; presence-controlled absence or failure returns None.',
+                      'Required/promoted logical outputs retain native failure metadata.', '']
         for arg, flag in entry.get('optional_outputs',{}).items():
             lines += [f'`{arg}` is optional natively: C flag `{flag}` is 0 absent or 1 present.',
                       'Its buffer remains valid/full-sized when absent; absence and native failure leave it unchanged.',

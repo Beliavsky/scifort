@@ -881,6 +881,8 @@ class ArrayGroup:
                             else scalar.value)
         for arg,selected in optional_selected.items():
             if not selected or status.value:outputs[arg]=None
+        for arg,mapping in spec.get('logical_outputs',{}).items():
+            if outputs[arg] is not None:outputs[arg]=outputs[arg]==mapping['true']
         for arg in spec['outputs']:
             info=spec['metadata'][arg]
             if info['category']=='complex' and not info['rank'] and outputs[arg] is not None:

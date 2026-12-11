@@ -1,3 +1,11 @@
+## Portable logical output generation
+
+The scalar logical-output codec and independent fixtures are original MIT code.
+They translate reviewed Fortran logical output values to explicit C integer enums
+and Python booleans without importing numerical algorithms or dependencies.
+Required and presence-controlled publication follow the documented native/C
+contracts. Existing numerical implementation provenance and notices are unchanged.
+
 ## Packed-band solver language interfaces
 
 The four packed-band manifests, generated explicit-shape adapters, Python storage

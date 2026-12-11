@@ -1,5 +1,29 @@
 # C ABI generator prototype
 
+## Scalar logical outputs
+
+`logical_outputs` maps reviewed default-kind native scalar `logical, intent(out)`
+arguments to distinct C-int values, for example
+`{"used_dense": {"false": 0, "true": 1}}`. The adapter calls native code with a
+local Fortran logical and encodes the result into a caller-owned C `int` output.
+Neither Fortran logical layout nor C/C++ bool representation crosses the ABI.
+Generated Python methods return bool. Logical arrays, other kinds and INOUT
+logical arguments remain unsupported.
+
+Required outputs and `required_optional_outputs` retain native failure metadata;
+the reviewed native procedure must define those outputs on every return path.
+Combining `logical_outputs` with `optional_outputs` preserves absence and publishes
+only on native success; Python returns None for absence/failure. Invalid adapter
+dimensions/flags preserve outputs before native execution. Fill-callback failures
+return before logical result publication; original Python callback exceptions
+are re-raised. No global state is introduced. Coverage and shape tables record
+the integer mappings.
+
+The independent `test_logical_outputs.py` fixtures cover nonstandard mappings,
+required/promoted/optional outputs, native failure metadata, empty arrays,
+invalid flags/extents, strict C11/C++11 clients, Python booleans, callback exception
+identity and concurrent calls in checked/optimized builds.
+
 ## Complex scalar values and fixed character inputs
 
 Complex scalar INTENT(IN/OUT) arguments use caller-owned buffers containing

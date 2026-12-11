@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Presence-controlled native optional numeric outputs with staged publication."""
+import logical_outputs
 
 
 def local(entry,arg):
@@ -40,6 +41,7 @@ def declarations(entry):
         info=entry['metadata'][arg];bits=info.get('integer_bits')
         dtype=(f"{info['category']}(cg_kind)" if info['category']!='integer' else
                f'integer(c_int{bits}_t)' if bits else 'integer')
+        if arg in entry['policy'].get('logical_outputs',{}):dtype='logical'
         shape='('+','.join([':']*info['rank'])+')' if info['rank'] else ''
         lines += [f'        {dtype}, allocatable :: {local(entry,arg)}{shape}']
     if entry.get('optional_outputs'):lines += ['        integer :: cg_optional_allocation_status']
@@ -64,7 +66,9 @@ def publish(entry):
         info=entry['metadata'][arg]
         variable=local(entry,arg)
         lines += [f'        if ({status} == 0_c_int .and. {flag} == 1_c_int) then']
-        if info['category']=='complex':
+        if arg in entry['policy'].get('logical_outputs',{}):
+            lines += [f'            {arg}='+logical_outputs.encode(entry['policy']['logical_outputs'][arg],variable)]
+        elif info['category']=='complex':
             if not info['rank']:
                 lines += [f'            {arg}(1)=real({variable},c_double)',
                           f'            {arg}(2)=aimag({variable})']

@@ -1,3 +1,11 @@
+## 2026-12-11 - Portable logical output generation
+
+- Generate scalar native logical outputs through reviewed C integer mappings;
+  Python returns booleans, with None for absent/failed optional outputs.
+- Preserve required native failure metadata, optional success-only publication
+  and callback exception behavior without exposing compiler logical layouts.
+- Add checked/optimized independent C, C++ and Python fixtures.
+
 ## 2026-12-11 - Packed-band solver interfaces
 
 - Generate all 20 real/complex packed-band solve and reusable LU/Cholesky
