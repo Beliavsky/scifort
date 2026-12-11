@@ -1,3 +1,20 @@
+## Randomized estimator seed bounds
+
+The four local normalization replacements in spectral-norm and rank estimation,
+and the native boundary regression, are original MIT SciFort contributions.
+They apply the previously recorded MOD/remainder correction to preserve positive
+canonical residues at all signed int64 endpoints, avoiding checked-build
+overflow in the former normalization expression. RNG updates, constants and
+the legacy absent-seed Fortran branches are unchanged. No external code,
+coefficient or dependency is imported. The mathematical references remain
+https://gcc.gnu.org/onlinedocs/gfortran/MOD.html and
+https://gcc.gnu.org/onlinedocs/gfortran/MODULO.html .
+
+The boundary test compares dense/operator real/complex norms, norm differences
+and rank estimates with nine independent Python arbitrary-precision canonical
+residues. Original native spectral-norm and rank-estimator tests also pass in
+checked and optimized GNU Fortran 17 builds.
+
 ## Dense interpolative decomposition language interfaces
 
 The ten reviewed configurations, generated Fortran/C/Python interfaces, Python

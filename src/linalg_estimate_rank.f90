@@ -246,7 +246,12 @@ contains
         allocate(basis(m,maxrank),x(n),y(m),work(m))
         state = 1_int64
         seeded = present(seed)
-        if (seeded) state = modulo(seed, rng_modulus-1_int64) + 1_int64
+        if (seeded) then
+            ! Keep seed normalization representable at the signed int64 endpoints.
+            state = mod(seed, rng_modulus - 1_int64)
+            if (state < 0_int64) state = state + (rng_modulus - 1_int64)
+            state = state + 1_int64
+        end if
         ref = 0.0_dp
         misses = 0
         ! No need for more than one test per potential basis direction and
@@ -354,7 +359,12 @@ contains
         allocate(basis(m,maxrank),x(n),y(m),work(m))
         state = 1_int64
         seeded = present(seed)
-        if (seeded) state = modulo(seed, rng_modulus-1_int64) + 1_int64
+        if (seeded) then
+            ! Keep seed normalization representable at the signed int64 endpoints.
+            state = mod(seed, rng_modulus - 1_int64)
+            if (state < 0_int64) state = state + (rng_modulus - 1_int64)
+            state = state + 1_int64
+        end if
         ref = 0.0_dp
         misses = 0
         do tries = 1, maxrank

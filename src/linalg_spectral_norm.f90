@@ -114,7 +114,10 @@ contains
         integer :: j
         real(dp) :: u
         if (present(seed)) then
-            state = modulo(seed, rng_modulus - 1_int64) + 1_int64
+            ! Keep seed normalization representable at the signed int64 endpoints.
+            state = mod(seed, rng_modulus - 1_int64)
+            if (state < 0_int64) state = state + (rng_modulus - 1_int64)
+            state = state + 1_int64
             do j = 1, size(x)
                 x(j) = seeded_draw(state)
             end do
@@ -133,7 +136,10 @@ contains
         integer :: j
         real(dp) :: a, b
         if (present(seed)) then
-            state = modulo(seed, rng_modulus - 1_int64) + 1_int64
+            ! Keep seed normalization representable at the signed int64 endpoints.
+            state = mod(seed, rng_modulus - 1_int64)
+            if (state < 0_int64) state = state + (rng_modulus - 1_int64)
+            state = state + 1_int64
             do j = 1, size(x)
                 a = seeded_draw(state)
                 b = seeded_draw(state)

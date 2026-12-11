@@ -1,3 +1,11 @@
+## 2026-12-11 - Safe randomized estimator seed bounds
+
+- Apply the bounded remainder correction to spectral-norm and rank estimator
+  seed initialization, including dense and matrix-free real/complex entry paths.
+- Preserve legacy unseeded Fortran behavior and all ordinary seeded streams.
+- Add nine canonical-seed boundary comparisons and rerun the original spectral
+  norm and randomized-rank regressions in checked and optimized builds.
+
 ## 2026-12-11 - Generated dense interpolative interfaces
 
 - Generate 24 real/complex fixed/adaptive ID, reconstruction and interpolative
