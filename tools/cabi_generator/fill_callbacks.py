@@ -5,13 +5,16 @@ from fparser.two.utils import walk
 import vector_output_callbacks
 import pair_output_callbacks
 import array_output_callbacks
+import owned_output_callbacks
 
 
 def is_fill(rule):
-    return array_output_callbacks.is_output(rule) or rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
+    return owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
 
 
 def validate(rule, module, kind, policy):
+    if owned_output_callbacks.is_output(rule):
+        return owned_output_callbacks.validate(rule,module,kind)
     if array_output_callbacks.is_output(rule):
         return array_output_callbacks.validate(rule,module,kind)
     if pair_output_callbacks.is_pair(rule):
@@ -54,6 +57,8 @@ def validate(rule, module, kind, policy):
 
 
 def declaration(signature, function, rule):
+    if owned_output_callbacks.is_output(rule):
+        return owned_output_callbacks.declaration(signature,function,rule)
     if array_output_callbacks.is_output(rule):
         return array_output_callbacks.declaration(signature,function,rule)
     if pair_output_callbacks.is_pair(rule):
@@ -74,6 +79,8 @@ def declaration(signature, function, rule):
 
 
 def adapter(name, function, rule, codec=None, aliases=None):
+    if owned_output_callbacks.is_output(rule):
+        return owned_output_callbacks.adapter(name,function,rule)
     if array_output_callbacks.is_output(rule):
         return array_output_callbacks.adapter(name,function,rule)
     if pair_output_callbacks.is_pair(rule):

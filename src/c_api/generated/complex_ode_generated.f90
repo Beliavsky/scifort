@@ -7,21 +7,31 @@ module scifort_c_api_generated_complex_ode
     use, intrinsic :: iso_c_binding, only : c_funptr, c_associated, c_f_procpointer, c_null_ptr
     use, intrinsic :: ieee_arithmetic, only : ieee_value, ieee_quiet_nan
     use scifort_complex_ode_bridge, only : cg_native_0 => complex_ode_arrays
-    use scifort_complex_ode_bridge, only : cg_native_1 => complex_ode_dense
-    use scifort_complex_ode_bridge, only : cg_native_2 => complex_ode_destroy
-    use scifort_complex_ode_bridge, only : cg_native_3 => complex_ode_event
-    use scifort_complex_ode_bridge, only : cg_native_4 => complex_ode_info
-    use scifort_complex_ode_bridge, only : cg_native_5 => complex_ode_message
-    use scifort_complex_ode_bridge, only : cg_native_6 => complex_ode_solve
+    use scifort_complex_ode_bridge, only : cg_native_1 => complex_ode_csc_arrays
+    use scifort_complex_ode_bridge, only : cg_native_2 => complex_ode_csc_info
+    use scifort_complex_ode_bridge, only : cg_native_3 => complex_ode_csc_make
+    use scifort_complex_ode_bridge, only : cg_native_4 => complex_ode_csc_release
+    use scifort_complex_ode_bridge, only : cg_native_5 => complex_ode_dense
+    use scifort_complex_ode_bridge, only : cg_native_6 => complex_ode_destroy
+    use scifort_complex_ode_bridge, only : cg_native_7 => complex_ode_event
+    use scifort_complex_ode_bridge, only : cg_native_8 => complex_ode_info
+    use scifort_complex_ode_bridge, only : cg_native_9 => complex_ode_message
+    use scifort_complex_ode_bridge, only : cg_native_10 => complex_ode_solve
+    use scifort_complex_ode_bridge, only : cg_native_11 => complex_ode_solve_sparse
     implicit none
     private
     public :: scifort_complex_ode_arrays_f64
+    public :: scifort_complex_ode_csc_arrays_f64
+    public :: scifort_complex_ode_csc_info_f64
+    public :: scifort_complex_ode_csc_make_f64
+    public :: scifort_complex_ode_csc_release_f64
     public :: scifort_complex_ode_dense_f64
     public :: scifort_complex_ode_destroy_f64
     public :: scifort_complex_ode_event_f64
     public :: scifort_complex_ode_info_f64
     public :: scifort_complex_ode_message_f64
     public :: scifort_complex_ode_solve_f64
+    public :: scifort_complex_ode_solve_sparse_f64
 contains
 
     recursive subroutine scifort_complex_ode_arrays_f64( &
@@ -83,6 +93,141 @@ contains
         end if
     end subroutine scifort_complex_ode_arrays_f64
 
+    recursive subroutine scifort_complex_ode_csc_arrays_f64( &
+        c, i, z, handle, indptr, indices, data, status) &
+        bind(c, name="scifort_complex_ode_csc_arrays_f64")
+        !! CSC record arrays.
+        integer(c_int), value, intent(in) :: c !! column-pointer length
+        integer(c_int), value, intent(in) :: i !! row-index length
+        integer(c_int), value, intent(in) :: z !! matrix-value length
+        type(c_ptr), value, intent(in) :: handle !! live owned CSC record; null returns 5
+        integer(c_int), intent(inout) :: indptr(c) !! unvalidated one-based column pointers
+        integer(c_int), intent(inout) :: indices(i) !! unvalidated one-based row indices
+        real(c_double), intent(inout) :: data(2,z) !! matrix values
+        integer(c_int), intent(out) :: status !! 0 success; 1 length mismatch; 5 null handle; 9 adapter extent
+        complex(cg_kind), allocatable :: cg_complex_data(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (c < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (i < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (z < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        allocate(cg_complex_data(z))
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_1( &
+            handle=handle, &
+            indptr=indptr, &
+            indices=indices, &
+            data=cg_complex_data, &
+            status=status)
+        if (status == 0_c_int) then
+            data(1,:)=real(cg_complex_data,c_double)
+            data(2,:)=aimag(cg_complex_data)
+        end if
+    end subroutine scifort_complex_ode_csc_arrays_f64
+
+    recursive subroutine scifort_complex_ode_csc_info_f64( &
+        handle, nrows, ncols, pointer_count, index_count, data_count, valid, status) &
+        bind(c, name="scifort_complex_ode_csc_info_f64")
+        !! CSC record info.
+        type(c_ptr), value, intent(in) :: handle !! live owned CSC record; null returns 5
+        integer(c_int), intent(inout) :: nrows !! candidate row count
+        integer(c_int), intent(inout) :: ncols !! candidate column count
+        integer(c_int), intent(inout) :: pointer_count !! column-pointer length
+        integer(c_int), intent(inout) :: index_count !! row-index length
+        integer(c_int), intent(inout) :: data_count !! matrix-value length
+        integer(c_int), intent(inout) :: valid !! 1 native-valid matrix; 0 invalid
+        integer(c_int), intent(out) :: status !! 0 success; 5 null handle
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_2( &
+            handle=handle, &
+            nrows=nrows, &
+            ncols=ncols, &
+            pointer_count=pointer_count, &
+            index_count=index_count, &
+            data_count=data_count, &
+            valid=valid, &
+            status=status)
+    end subroutine scifort_complex_ode_csc_info_f64
+
+    recursive subroutine scifort_complex_ode_csc_make_f64( &
+        c, i, z, nrows, ncols, indptr, indices, data, handle, status) &
+        bind(c, name="scifort_complex_ode_csc_make_f64")
+        !! CSC record make.
+        integer(c_int), value, intent(in) :: c !! column-pointer length
+        integer(c_int), value, intent(in) :: i !! row-index length
+        integer(c_int), value, intent(in) :: z !! matrix-value length
+        integer(c_int), value, intent(in) :: nrows !! candidate row count
+        integer(c_int), value, intent(in) :: ncols !! candidate column count
+        integer(c_int), intent(in) :: indptr(c) !! unvalidated one-based column pointers
+        integer(c_int), intent(in) :: indices(i) !! unvalidated one-based row indices
+        real(c_double), intent(in) :: data(2,z) !! matrix values
+        type(c_ptr), intent(inout) :: handle !! independent CSC record owner
+        integer(c_int), intent(out) :: status !! 0 created; 6 outer allocation; 9 adapter extent
+        complex(cg_kind), allocatable :: cg_complex_data(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (c < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (i < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (z < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        allocate(cg_complex_data(z))
+        cg_complex_data=cmplx(data(1,:), data(2,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_3( &
+            nrows=nrows, &
+            ncols=ncols, &
+            indptr=indptr, &
+            indices=indices, &
+            data=cg_complex_data, &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_complex_ode_csc_make_f64
+
+    recursive subroutine scifort_complex_ode_csc_release_f64( &
+        handle, status) &
+        bind(c, name="scifort_complex_ode_csc_release_f64")
+        !! CSC record release.
+        type(c_ptr), intent(inout) :: handle !! independent CSC record owner
+        integer(c_int), intent(out) :: status !! 0 released or already null
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_4( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_complex_ode_csc_release_f64
+
     recursive subroutine scifort_complex_ode_dense_f64( &
         p, n, handle, times, states, status) &
         bind(c, name="scifort_complex_ode_dense_f64")
@@ -110,7 +255,7 @@ contains
         end if
         allocate(cg_complex_states(n,p))
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_1( &
+        call cg_native_5( &
             handle=handle, &
             times=times, &
             states=cg_complex_states, &
@@ -133,7 +278,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_2( &
+        call cg_native_6( &
             handle=handle, &
             status=status)
     end subroutine scifort_complex_ode_destroy_f64
@@ -165,7 +310,7 @@ contains
         end if
         allocate(cg_complex_states(n,p))
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_7( &
             handle=handle, &
             event_index=event_index, &
             times=times, &
@@ -203,7 +348,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_4( &
+        call cg_native_8( &
             handle=handle, &
             n=n, &
             m=m, &
@@ -240,7 +385,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_5( &
+        call cg_native_9( &
             handle=handle, &
             codes=codes, &
             status=status)
@@ -448,7 +593,7 @@ contains
         allocate(cg_complex_data(z))
         cg_complex_data=cmplx(data(1,:), data(2,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_6( &
+        call cg_native_10( &
             fun=cg_callback_arraycc11_0, &
             jac=cg_callback_arraycc12_1, &
             vectorized_fun=cg_callback_arraycc22_2, &
@@ -684,5 +829,502 @@ contains
             end if
         end subroutine cg_callback_arraycr11_3
     end subroutine scifort_complex_ode_solve_f64
+
+    recursive subroutine scifort_complex_ode_solve_sparse_f64( &
+        s, n, p, r, a, k, jrow, jcol, prow, pcol, c, z, fun, context, jac, jac_context, vectorized_fun, &
+        vectorized_context, events_fun, events_context, sparse_fun, sparse_context, t_span, y0, t_eval, rtol, atol, &
+        event_terminal, event_direction, event_limit, jac_matrix, jac_pattern, indptr, indices, data, method, &
+        has_t_eval, dense_output, vectorized, event_mode, jac_mode, has_pattern, has_first_step, max_steps, first_step, &
+        max_step, handle, status) &
+        bind(c, name="scifort_complex_ode_solve_sparse_f64")
+        !! Solve with an optional owned CSC Jacobian callback.
+        integer(c_int), value, intent(in) :: s !! initial/final-time extent; must equal 2
+        integer(c_int), value, intent(in) :: n !! state component count
+        integer(c_int), value, intent(in) :: p !! requested output point count
+        integer(c_int), value, intent(in) :: r !! relative-tolerance extent; 0 omits, 1 broadcasts, otherwise n
+        integer(c_int), value, intent(in) :: a !! absolute-tolerance extent; 0 omits, 1 broadcasts, otherwise n
+        integer(c_int), value, intent(in) :: k !! event-function count
+        integer(c_int), value, intent(in) :: jrow !! constant Jacobian row count
+        integer(c_int), value, intent(in) :: jcol !! constant Jacobian column count
+        integer(c_int), value, intent(in) :: prow !! Jacobian pattern row count
+        integer(c_int), value, intent(in) :: pcol !! Jacobian pattern column count
+        integer(c_int), value, intent(in) :: c !! CSC column-pointer extent; n+1 when enabled
+        integer(c_int), value, intent(in) :: z !! CSC nonzero count
+        type(c_funptr), value, intent(in) :: fun !! right-hand side callback
+        type(c_ptr), value, intent(in) :: context !! borrowed synchronous caller context; may be null
+        type(c_funptr), value, intent(in) :: jac !! complex dense Jacobian callback; ignored unless jac_mode=1
+        type(c_ptr), value, intent(in) :: jac_context !! borrowed synchronous caller context; may be null
+        type(c_funptr), value, intent(in) :: vectorized_fun !! batched right-hand side; ignored unless vectorized=1
+        type(c_ptr), value, intent(in) :: vectorized_context !! borrowed synchronous caller context; may be null
+        type(c_funptr), value, intent(in) :: events_fun !! event values; one component in scalar-event mode
+        type(c_ptr), value, intent(in) :: events_context !! borrowed synchronous caller context; may be null
+        type(c_funptr), value, intent(in) :: sparse_fun !! transfers a fresh CSC record for each Jacobian request
+        type(c_ptr), value, intent(in) :: sparse_context !! borrowed synchronous CSC callback context; may be null
+        real(c_double), intent(in) :: t_span(s) !! initial/final times; success requires s=2
+        real(c_double), intent(in) :: y0(2,n) !! initial state; native success requires n>=1
+        real(c_double), intent(in) :: t_eval(p) !! output times; ignored when has_t_eval=0
+        real(c_double), intent(in) :: rtol(r) !! r=0 omits, r=1 broadcasts, otherwise r=n required
+        real(c_double), intent(in) :: atol(a) !! a=0 omits, a=1 broadcasts, otherwise a=n required
+        integer(c_int), intent(in) :: event_terminal(k) !! 0/1 terminal flags; k=1 scalar, k>=1 vector events
+        real(c_double), intent(in) :: event_direction(k) !! requested crossing directions
+        integer(c_int), intent(in) :: event_limit(k) !! occurrence limits; 0 unlimited
+        real(c_double), intent(in) :: jac_matrix(2,jrow,jcol) !! constant complex Jacobian; requires (n,n) when jac_mode=2
+        integer(c_int), intent(in) :: jac_pattern(prow,pcol) !! requires (n,n), 0/1 entries when has_pattern=1
+        integer(c_int), intent(in) :: indptr(c) !! one-based CSC pointers, c=n+1 when jac_mode=3
+        integer(c_int), intent(in) :: indices(z) !! CSC row indices in 1..n when jac_mode=3
+        real(c_double), intent(in) :: data(2,z) !! CSC nonzero values for jac_mode=3
+        integer(c_int), value, intent(in) :: method !! 0 RK23; 1 RK45; 2 DOP853; 3 BDF
+        integer(c_int), value, intent(in) :: has_t_eval !! 1 supplies output times, including empty; 0 omits
+        integer(c_int), value, intent(in) :: dense_output !! 1 retains native dense solution; 0 does not
+        integer(c_int), value, intent(in) :: vectorized !! 1 supplies batched RHS for finite-difference Jacobians
+        integer(c_int), value, intent(in) :: event_mode !! 0 none; 1 scalar event; 2 vector event set
+        integer(c_int), value, intent(in) :: jac_mode !! 0 none; 1 dense callback; 2 dense constant; 3 CSC constant; 4 CSC callback
+        integer(c_int), value, intent(in) :: has_pattern !! 1 supplies structural Jacobian mask
+        integer(c_int), value, intent(in) :: has_first_step !! 1 supplies first_step; 0 uses native selection
+        integer(c_int), value, intent(in) :: max_steps !! native step-attempt capacity, positive
+        real(c_double), value, intent(in) :: first_step !! initial step magnitude when supplied
+        real(c_double), value, intent(in) :: max_step !! maximum step magnitude; positive infinity permitted
+        type(c_ptr), intent(inout) :: handle !! owning result slot
+        integer(c_int), intent(out) :: &
+            status !! 0 result created; 1 shape; 2 option; 6 allocation; 8 callback; 9 extent; see native_status
+        abstract interface
+            function cg_signature_arraycc11_0(scalar,nx1,x,ny1,y,context) result(status) bind(c)
+                import c_int, c_double, c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! input extent 1, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed interleaved real/imaginary input pairs
+                integer(c_int), value, intent(in) :: ny1 !! output extent 1, >=0
+                real(c_double), intent(out) :: y(*) !! borrowed interleaved real/imaginary output pairs
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_arraycc11_0), pointer :: cg_function_arraycc11_0
+        abstract interface
+            function cg_signature_arraycc12_1(scalar,nx1,x,ny1,ny2,y,context) result(status) bind(c)
+                import c_int, c_double, c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! input extent 1, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed interleaved real/imaginary input pairs
+                integer(c_int), value, intent(in) :: ny1 !! output extent 1, >=0
+                integer(c_int), value, intent(in) :: ny2 !! output extent 2, >=0
+                real(c_double), intent(out) :: y(*) !! borrowed interleaved real/imaginary output pairs
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_arraycc12_1), pointer :: cg_function_arraycc12_1
+        abstract interface
+            function cg_signature_arraycc22_2(scalar,nx1,nx2,x,ny1,ny2,y,context) result(status) bind(c)
+                import c_int, c_double, c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! input extent 1, >=0
+                integer(c_int), value, intent(in) :: nx2 !! input extent 2, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed interleaved real/imaginary input pairs
+                integer(c_int), value, intent(in) :: ny1 !! output extent 1, >=0
+                integer(c_int), value, intent(in) :: ny2 !! output extent 2, >=0
+                real(c_double), intent(out) :: y(*) !! borrowed interleaved real/imaginary output pairs
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_arraycc22_2), pointer :: cg_function_arraycc22_2
+        abstract interface
+            function cg_signature_arraycr11_3(scalar,nx1,x,ny1,y,context) result(status) bind(c)
+                import c_int, c_double, c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! input extent 1, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed interleaved real/imaginary input pairs
+                integer(c_int), value, intent(in) :: ny1 !! output extent 1, >=0
+                real(c_double), intent(out) :: y(*) !! borrowed column-major output elements
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_arraycr11_3), pointer :: cg_function_arraycr11_3
+        abstract interface
+            function cg_signature_ownerc1_4(scalar,nx1,x,owner,context) result(status) bind(c)
+                import c_int,c_double,c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! logical input extent, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed elements; complex values use component pairs
+                type(c_ptr), intent(inout) :: owner !! null on entry; new independent owner on success
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_ownerc1_4), pointer :: cg_function_ownerc1_4
+        integer(c_int) :: cg_callback_failure
+        type(c_ptr) :: cg_owned_handle
+        integer(c_int) :: cg_cleanup_status
+        complex(cg_kind), allocatable :: cg_complex_y0(:)
+        complex(cg_kind), allocatable :: cg_complex_jac_matrix(:,:)
+        complex(cg_kind), allocatable :: cg_complex_data(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        cg_callback_failure=0_c_int
+        cg_owned_handle=c_null_ptr
+        if (.not. c_associated(fun)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(fun,cg_function_arraycc11_0)
+        if (.not. c_associated(jac)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(jac,cg_function_arraycc12_1)
+        if (.not. c_associated(vectorized_fun)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(vectorized_fun,cg_function_arraycc22_2)
+        if (.not. c_associated(events_fun)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(events_fun,cg_function_arraycr11_3)
+        if (.not. c_associated(sparse_fun)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(sparse_fun,cg_function_ownerc1_4)
+        if (s < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (p < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (r < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (a < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (k < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (jrow < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (jcol < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (prow < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (pcol < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (c < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (z < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        allocate(cg_complex_y0(n))
+        cg_complex_y0=cmplx(y0(1,:), y0(2,:), kind=cg_kind)
+        allocate(cg_complex_jac_matrix(jrow,jcol))
+        cg_complex_jac_matrix=cmplx(jac_matrix(1,:,:), jac_matrix(2,:,:), kind=cg_kind)
+        allocate(cg_complex_data(z))
+        cg_complex_data=cmplx(data(1,:), data(2,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_11( &
+            fun=cg_callback_arraycc11_0, &
+            jac=cg_callback_arraycc12_1, &
+            vectorized_fun=cg_callback_arraycc22_2, &
+            events_fun=cg_callback_arraycr11_3, &
+            sparse_fun=cg_callback_ownerc1_4, &
+            t_span=t_span, &
+            y0=cg_complex_y0, &
+            t_eval=t_eval, &
+            rtol=rtol, &
+            atol=atol, &
+            event_terminal=event_terminal, &
+            event_direction=event_direction, &
+            event_limit=event_limit, &
+            jac_matrix=cg_complex_jac_matrix, &
+            jac_pattern=jac_pattern, &
+            indptr=indptr, &
+            indices=indices, &
+            data=cg_complex_data, &
+            method=method, &
+            has_t_eval=has_t_eval, &
+            dense_output=dense_output, &
+            vectorized=vectorized, &
+            event_mode=event_mode, &
+            jac_mode=jac_mode, &
+            has_pattern=has_pattern, &
+            has_first_step=has_first_step, &
+            max_steps=max_steps, &
+            first_step=first_step, &
+            max_step=max_step, &
+            handle=cg_owned_handle, &
+            status=status)
+        if (cg_callback_failure /= 0_c_int) then
+            if (c_associated(cg_owned_handle)) then
+                call scifort_complex_ode_destroy_f64(cg_owned_handle,cg_cleanup_status)
+            end if
+            status=cg_callback_failure
+            return
+        end if
+        handle=cg_owned_handle
+    contains
+        recursive subroutine cg_callback_arraycc11_0(cg_scalar,cg_x,cg_y)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            complex(cg_kind), intent(in) :: cg_x(:) !! input values; unrestricted extents
+            complex(cg_kind), intent(out) :: cg_y(:) !! output values; unrestricted extents
+            integer(c_int) :: cg_status
+            real(c_double), allocatable :: cg_x_pairs(:,:)
+            real(c_double), allocatable :: cg_y_pairs(:,:)
+            integer :: cg_allocation_status
+            cg_y=cmplx(ieee_value(0.0_cg_kind,ieee_quiet_nan),ieee_value(0.0_cg_kind,ieee_quiet_nan),kind=cg_kind)
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)/2_c_size_t) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,kind=c_size_t) > int(huge(0_c_int),c_size_t)/2_c_size_t) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            allocate(cg_x_pairs(2,size(cg_x,1)),stat=cg_allocation_status)
+            if (cg_allocation_status /= 0) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_x_pairs(1,:)=real(cg_x,kind=c_double)
+            cg_x_pairs(2,:)=aimag(cg_x)
+            allocate(cg_y_pairs(2,size(cg_y,1)),stat=cg_allocation_status)
+            if (cg_allocation_status /= 0) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_y_pairs=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            cg_status=cg_function_arraycc11_0(cg_scalar,size(cg_x,dim=1,kind=c_int),cg_x_pairs, &
+                size(cg_y,dim=1,kind=c_int),cg_y_pairs,context)
+            if (cg_status /= 0_c_int) then
+                cg_callback_failure=8_c_int
+                cg_y=cmplx(ieee_value(0.0_cg_kind,ieee_quiet_nan),ieee_value(0.0_cg_kind,ieee_quiet_nan),kind=cg_kind)
+                return
+            end if
+            cg_y=cmplx(cg_y_pairs(1,:),cg_y_pairs(2,:),kind=cg_kind)
+        end subroutine cg_callback_arraycc11_0
+        recursive subroutine cg_callback_arraycc12_1(cg_scalar,cg_x,cg_y)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            complex(cg_kind), intent(in) :: cg_x(:) !! input values; unrestricted extents
+            complex(cg_kind), intent(out) :: cg_y(:,:) !! output values; unrestricted extents
+            integer(c_int) :: cg_status
+            real(c_double), allocatable :: cg_x_pairs(:,:)
+            real(c_double), allocatable :: cg_y_pairs(:,:,:)
+            integer :: cg_allocation_status
+            cg_y=cmplx(ieee_value(0.0_cg_kind,ieee_quiet_nan),ieee_value(0.0_cg_kind,ieee_quiet_nan),kind=cg_kind)
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)/2_c_size_t) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,kind=c_size_t) > int(huge(0_c_int),c_size_t)/2_c_size_t) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=2,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            allocate(cg_x_pairs(2,size(cg_x,1)),stat=cg_allocation_status)
+            if (cg_allocation_status /= 0) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_x_pairs(1,:)=real(cg_x,kind=c_double)
+            cg_x_pairs(2,:)=aimag(cg_x)
+            allocate(cg_y_pairs(2,size(cg_y,1),size(cg_y,2)),stat=cg_allocation_status)
+            if (cg_allocation_status /= 0) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_y_pairs=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            cg_status=cg_function_arraycc12_1(cg_scalar,size(cg_x,dim=1,kind=c_int),cg_x_pairs, &
+                size(cg_y,dim=1,kind=c_int),size(cg_y,dim=2,kind=c_int),cg_y_pairs,jac_context)
+            if (cg_status /= 0_c_int) then
+                cg_callback_failure=8_c_int
+                cg_y=cmplx(ieee_value(0.0_cg_kind,ieee_quiet_nan),ieee_value(0.0_cg_kind,ieee_quiet_nan),kind=cg_kind)
+                return
+            end if
+            cg_y=cmplx(cg_y_pairs(1,:,:),cg_y_pairs(2,:,:),kind=cg_kind)
+        end subroutine cg_callback_arraycc12_1
+        recursive subroutine cg_callback_arraycc22_2(cg_scalar,cg_x,cg_y)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            complex(cg_kind), intent(in) :: cg_x(:,:) !! input values; unrestricted extents
+            complex(cg_kind), intent(out) :: cg_y(:,:) !! output values; unrestricted extents
+            integer(c_int) :: cg_status
+            real(c_double), allocatable :: cg_x_pairs(:,:,:)
+            real(c_double), allocatable :: cg_y_pairs(:,:,:)
+            integer :: cg_allocation_status
+            cg_y=cmplx(ieee_value(0.0_cg_kind,ieee_quiet_nan),ieee_value(0.0_cg_kind,ieee_quiet_nan),kind=cg_kind)
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)/2_c_size_t) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=2,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,kind=c_size_t) > int(huge(0_c_int),c_size_t)/2_c_size_t) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=2,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            allocate(cg_x_pairs(2,size(cg_x,1),size(cg_x,2)),stat=cg_allocation_status)
+            if (cg_allocation_status /= 0) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_x_pairs(1,:,:)=real(cg_x,kind=c_double)
+            cg_x_pairs(2,:,:)=aimag(cg_x)
+            allocate(cg_y_pairs(2,size(cg_y,1),size(cg_y,2)),stat=cg_allocation_status)
+            if (cg_allocation_status /= 0) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_y_pairs=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            cg_status=cg_function_arraycc22_2(cg_scalar,size(cg_x,dim=1,kind=c_int),size(cg_x,dim=2,kind=c_int),cg_x_pairs, &
+                size(cg_y,dim=1,kind=c_int),size(cg_y,dim=2,kind=c_int),cg_y_pairs,vectorized_context)
+            if (cg_status /= 0_c_int) then
+                cg_callback_failure=8_c_int
+                cg_y=cmplx(ieee_value(0.0_cg_kind,ieee_quiet_nan),ieee_value(0.0_cg_kind,ieee_quiet_nan),kind=cg_kind)
+                return
+            end if
+            cg_y=cmplx(cg_y_pairs(1,:,:),cg_y_pairs(2,:,:),kind=cg_kind)
+        end subroutine cg_callback_arraycc22_2
+        recursive subroutine cg_callback_arraycr11_3(cg_scalar,cg_x,cg_y)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            complex(cg_kind), intent(in) :: cg_x(:) !! input values; unrestricted extents
+            real(cg_kind), intent(out) :: cg_y(:) !! output values; unrestricted extents
+            integer(c_int) :: cg_status
+            real(c_double), allocatable :: cg_x_pairs(:,:)
+            integer :: cg_allocation_status
+            cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)/2_c_size_t) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            allocate(cg_x_pairs(2,size(cg_x,1)),stat=cg_allocation_status)
+            if (cg_allocation_status /= 0) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_x_pairs(1,:)=real(cg_x,kind=c_double)
+            cg_x_pairs(2,:)=aimag(cg_x)
+            cg_status=cg_function_arraycr11_3(cg_scalar,size(cg_x,dim=1,kind=c_int),cg_x_pairs, &
+                size(cg_y,dim=1,kind=c_int),cg_y,events_context)
+            if (cg_status /= 0_c_int) then
+                cg_callback_failure=8_c_int
+                cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            end if
+        end subroutine cg_callback_arraycr11_3
+        recursive subroutine cg_callback_ownerc1_4(cg_scalar,cg_x,cg_owner)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            complex(cg_kind), intent(in) :: cg_x(:) !! unrestricted input extents
+            type(c_ptr), intent(out) :: cg_owner !! new owner; native consumer must release or publish it
+            type(c_ptr) :: cg_candidate
+            integer(c_int) :: cg_status,cg_release_status
+            real(c_double), allocatable :: cg_pairs(:,:)
+            integer :: cg_allocation_status
+            cg_owner=c_null_ptr
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)/2_c_size_t) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            allocate(cg_pairs(2,size(cg_x,1)),stat=cg_allocation_status)
+            if (cg_allocation_status /= 0) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_pairs(1,:)=real(cg_x,kind=c_double)
+            cg_pairs(2,:)=aimag(cg_x)
+            cg_candidate=c_null_ptr
+            cg_status=cg_function_ownerc1_4(cg_scalar,size(cg_x,dim=1,kind=c_int), &
+                cg_pairs,cg_candidate,sparse_context)
+            if (cg_status /= 0_c_int .or. .not. c_associated(cg_candidate)) then
+                cg_callback_failure=8_c_int
+                if (c_associated(cg_candidate)) then
+                    call scifort_complex_ode_csc_release_f64(cg_candidate,cg_release_status)
+                end if
+                return
+            end if
+            cg_owner=cg_candidate
+        end subroutine cg_callback_ownerc1_4
+    end subroutine scifort_complex_ode_solve_sparse_f64
 
 end module scifort_c_api_generated_complex_ode

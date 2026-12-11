@@ -2565,3 +2565,82 @@ The broader generator run completed 211 tests successfully; the final focused
 complex-callback run also covered malformed-signature validation and owned
 callback results. SciFort now supplies a separate
 [complex ODE integration](../../docs/complex_ode_c_api.md) for this protocol.
+
+### Callbacks returning owned records
+
+`real_and_array_to_owned_handle` and
+`real_and_complex_array_to_owned_handle` wrap a reviewed non-pure native
+`subroutine(scalar,array,owner)` interface. The scalar is real, the input array
+has rank one or two, and `owner` is `type(c_ptr), intent(out)`. The record's
+fields and numerical interpretation belong to the consuming project.
+
+```json
+"callbacks": {
+  "factory": {
+    "interface": "record_factory",
+    "signature": "real_and_complex_array_to_owned_handle",
+    "input_rank": 1,
+    "context": "factory_context",
+    "error_status": 8,
+    "result_handle": {
+      "type": "record",
+      "release_symbol": "example_record_release"
+    }
+  }
+}
+```
+
+For rank one, the C function-pointer type is:
+
+```c
+int factory(double scalar, int n, const double *x, void **owner, void *context);
+```
+
+Rank two adds a second C-int input extent before `x`. Extents count logical
+elements; complex inputs are consecutive real/imaginary binary64 pairs in
+Fortran element order. The same per-axis/count checks and packing-allocation
+failure rules as the scalar/array protocols apply. Input pointers are borrowed
+and read-only. Context is borrowed for the synchronous call and may be null.
+
+The owner slot is null on entry. Return zero with a new, independent nonnull
+owner to transfer ownership to the native consumer. The consumer must release
+or publish every received owner, including when a later callback fails. It may
+copy record fields then release the temporary, or republish the owner in its
+own result. Never return borrowed handles, duplicate ownership or pointers to
+callback buffers. Variable-sized records require neither fixed-capacity output
+arrays nor a second invocation of the user callback to query sizes.
+
+The release symbol must be selected in the same manifest, with one matching
+inout opaque handle followed by a required native integer status. Its valid
+object destructor must be infallible, accept null and clear the owning slot.
+These declaration checks do not establish the destructor's semantic correctness.
+
+Nonzero callback status and zero-with-null results set the configured failure
+status and suppress later callbacks in the same native call. Any candidate
+owner returned on failure is released through the configured destructor before
+the native consumer receives null. Ordinary output staging and independently
+returned outer-owner cleanup retain their existing guarantees. Native consumers
+must handle a null callback result safely; the generator does not inspect or
+validate the record contents.
+
+Python callbacks receive an owned read-only input copy and return an open
+`OwnedHandle` of the configured type from the same library instance. Successful
+publication atomically detaches its pointer under the owner's lock. The Python
+object then reports `closed=True`; the native consumer owns the transferred
+allocation. Wrong-library, wrong-type, closed and non-handle results are rejected
+without transferring existing caller resources. Original Python exceptions are
+deferred until native return and cleanup. Independent callback frames support
+nested and concurrent calls without an object registry.
+
+`test_owned_output_callbacks.py` uses independent variable-length packets, all
+four real/complex vector/matrix input forms, native consumption and republication,
+partial C failure, null results, output canaries, exact exception identity,
+wrong library/type checks, nested calls and concurrent transfers. Its C11 atomic
+allocation counter is test-only instrumentation; no mutable production state
+is generated.
+
+Focused CMD validation:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_owned_output_callbacks.py -v
+```

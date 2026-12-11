@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2754,
+    "array_adapters": 2764,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4052,
-    "python": 3959,
+    "exports": 4062,
+    "python": 3969,
     "scalar": 1192
   },
   "procedures": [
@@ -5158,6 +5158,30 @@
       "python": "complex_ode.arrays"
     },
     {
+      "array_adapter": "scifort_complex_ode_csc_arrays_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_csc_arrays",
+      "python": "complex_ode.csc_arrays"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_csc_info_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_csc_info",
+      "python": "complex_ode.csc_info"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_csc_make_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_csc_make",
+      "python": "complex_ode.csc_make"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_csc_release_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_csc_release",
+      "python": "complex_ode.csc_release"
+    },
+    {
       "array_adapter": "scifort_complex_ode_dense_f64",
       "module": "scifort_complex_ode_bridge",
       "procedure": "complex_ode_dense",
@@ -5192,6 +5216,12 @@
       "module": "scifort_complex_ode_bridge",
       "procedure": "complex_ode_solve",
       "python": "complex_ode.solve"
+    },
+    {
+      "array_adapter": "scifort_complex_ode_solve_sparse_f64",
+      "module": "scifort_complex_ode_bridge",
+      "procedure": "complex_ode_solve_sparse",
+      "python": "complex_ode.solve_sparse"
     },
     {
       "array_adapter": "scifort_complex_assoc_laguerre_array_f64",
@@ -22371,6 +22401,30 @@
       "python": "ode.arrays"
     },
     {
+      "array_adapter": "scifort_ode_csc_arrays_f64",
+      "module": "scifort_ode_bridge",
+      "procedure": "ode_csc_arrays",
+      "python": "ode.csc_arrays"
+    },
+    {
+      "array_adapter": "scifort_ode_csc_info_f64",
+      "module": "scifort_ode_bridge",
+      "procedure": "ode_csc_info",
+      "python": "ode.csc_info"
+    },
+    {
+      "array_adapter": "scifort_ode_csc_make_f64",
+      "module": "scifort_ode_bridge",
+      "procedure": "ode_csc_make",
+      "python": "ode.csc_make"
+    },
+    {
+      "array_adapter": "scifort_ode_csc_release_f64",
+      "module": "scifort_ode_bridge",
+      "procedure": "ode_csc_release",
+      "python": "ode.csc_release"
+    },
+    {
       "array_adapter": "scifort_ode_dense_f64",
       "module": "scifort_ode_bridge",
       "procedure": "ode_dense",
@@ -22417,6 +22471,12 @@
       "module": "scifort_ode_bridge",
       "procedure": "ode_solve",
       "python": "ode.solve"
+    },
+    {
+      "array_adapter": "scifort_ode_solve_sparse_f64",
+      "module": "scifort_ode_bridge",
+      "procedure": "ode_solve_sparse",
+      "python": "ode.solve_sparse"
     },
     {
       "array_adapter": "scifort_ortho_group_rvs_f64",

@@ -8,6 +8,9 @@ It contains no integration algorithm or numerical coefficients.
 Fortran adapters, [C header](../include/scifort_generated_ode.h), raw Python
 methods and [shape report](ode_shapes.md).
 
+State-dependent CSC Jacobians and their generated owned-record interfaces are
+documented in [Sparse ODE Jacobian interfaces](sparse_ode_c_api.md).
+
 | C symbol | Raw Python method on `api.ode` | Operation |
 | --- | --- | --- |
 | `scifort_ode_solve_f64` | `solve` | Create an owned real `solve_ivp` result |

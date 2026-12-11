@@ -257,7 +257,9 @@ def _generate(config, root):
     if any(entry.get('callbacks') for entry in array_entries):
         pointer = '' if any(entry.get('opaque_handles') for entry in array_entries) else 'c_ptr, '
         null_pointer = (', c_null_ptr' if any(explicit_arrays.callback_handles.outputs(entry)
-                                            for entry in array_entries) else '')
+                         or any(explicit_arrays.callback_support.owned_output_callbacks.is_output(rule)
+                                for rule in entry.get('callbacks',{}).values())
+                         for entry in array_entries) else '')
         lines.append('    use, intrinsic :: iso_c_binding, only : c_funptr, '+pointer+
                      'c_associated, c_f_procpointer'+null_pointer)
     if any(explicit_arrays.callback_support.fill_callbacks.is_fill(r)

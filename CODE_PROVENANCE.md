@@ -14757,3 +14757,23 @@ native/C comparisons remain exact. Explicit recursion in generated handle
 adapters and independent native ownership fixtures fixes checked-compiler
 concurrency diagnostics without changing their ABI or numerical behavior.
 See `docs/resampling_callbacks_c_api.md` for contracts and validation scope.
+
+## Owned callback results and dynamic sparse ODE Jacobians
+
+The reusable owned-result callback protocol, independent packet fixtures and
+SciFort sparse-Jacobian integration are original SciFort MIT code. No external
+implementation, coefficients, dependency or license text is imported. The
+generator transports opaque ownership and real/complex scalar-array inputs;
+record layouts and sparse-matrix policies belong to the consuming project.
+Test-only C11 atomic allocation counters verify cleanup without introducing
+mutable production state.
+
+The real and complex ODE bridges copy existing native CSC matrix records and
+forward state-dependent callbacks to native `solve_ivp`/`solve_ivp_complex`.
+They contain no integration or sparse-factorization algorithm. Native numerical
+source files and existing C constructor signatures are unchanged by this batch;
+the preceding solver and sparse-helper provenance records remain authoritative.
+SciPy 1.15.3 public outputs and analytic solutions provide reference comparisons;
+direct native/C tests additionally compare work counts, trajectories, messages,
+events and interpolants exactly. See `docs/sparse_ode_c_api.md` for ownership,
+shape, validation and compatibility contracts.

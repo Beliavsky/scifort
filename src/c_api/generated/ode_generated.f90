@@ -7,17 +7,26 @@ module scifort_c_api_generated_ode
     use, intrinsic :: iso_c_binding, only : c_funptr, c_associated, c_f_procpointer, c_null_ptr
     use, intrinsic :: ieee_arithmetic, only : ieee_value, ieee_quiet_nan
     use scifort_ode_bridge, only : cg_native_0 => ode_arrays
-    use scifort_ode_bridge, only : cg_native_1 => ode_dense
-    use scifort_ode_bridge, only : cg_native_2 => ode_destroy
-    use scifort_ode_bridge, only : cg_native_3 => ode_diagnostics
-    use scifort_ode_bridge, only : cg_native_4 => ode_event
-    use scifort_ode_bridge, only : cg_native_5 => ode_info
-    use scifort_ode_bridge, only : cg_native_6 => ode_message
-    use scifort_ode_bridge, only : cg_native_7 => ode_odeint
-    use scifort_ode_bridge, only : cg_native_8 => ode_solve
+    use scifort_ode_bridge, only : cg_native_1 => ode_csc_arrays
+    use scifort_ode_bridge, only : cg_native_2 => ode_csc_info
+    use scifort_ode_bridge, only : cg_native_3 => ode_csc_make
+    use scifort_ode_bridge, only : cg_native_4 => ode_csc_release
+    use scifort_ode_bridge, only : cg_native_5 => ode_dense
+    use scifort_ode_bridge, only : cg_native_6 => ode_destroy
+    use scifort_ode_bridge, only : cg_native_7 => ode_diagnostics
+    use scifort_ode_bridge, only : cg_native_8 => ode_event
+    use scifort_ode_bridge, only : cg_native_9 => ode_info
+    use scifort_ode_bridge, only : cg_native_10 => ode_message
+    use scifort_ode_bridge, only : cg_native_11 => ode_odeint
+    use scifort_ode_bridge, only : cg_native_12 => ode_solve
+    use scifort_ode_bridge, only : cg_native_13 => ode_solve_sparse
     implicit none
     private
     public :: scifort_ode_arrays_f64
+    public :: scifort_ode_csc_arrays_f64
+    public :: scifort_ode_csc_info_f64
+    public :: scifort_ode_csc_make_f64
+    public :: scifort_ode_csc_release_f64
     public :: scifort_ode_dense_f64
     public :: scifort_ode_destroy_f64
     public :: scifort_ode_diagnostics_f64
@@ -26,6 +35,7 @@ module scifort_c_api_generated_ode
     public :: scifort_ode_message_f64
     public :: scifort_ode_odeint_f64
     public :: scifort_ode_solve_f64
+    public :: scifort_ode_solve_sparse_f64
 contains
 
     recursive subroutine scifort_ode_arrays_f64( &
@@ -77,6 +87,132 @@ contains
             status=status)
     end subroutine scifort_ode_arrays_f64
 
+    recursive subroutine scifort_ode_csc_arrays_f64( &
+        c, i, z, handle, indptr, indices, data, status) &
+        bind(c, name="scifort_ode_csc_arrays_f64")
+        !! CSC record arrays.
+        integer(c_int), value, intent(in) :: c !! column-pointer length
+        integer(c_int), value, intent(in) :: i !! row-index length
+        integer(c_int), value, intent(in) :: z !! matrix-value length
+        type(c_ptr), value, intent(in) :: handle !! live owned CSC record; null returns 5
+        integer(c_int), intent(inout) :: indptr(c) !! unvalidated one-based column pointers
+        integer(c_int), intent(inout) :: indices(i) !! unvalidated one-based row indices
+        real(c_double), intent(inout) :: data(z) !! matrix values
+        integer(c_int), intent(out) :: status !! 0 success; 1 length mismatch; 5 null handle; 9 adapter extent
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (c < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (i < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (z < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_1( &
+            handle=handle, &
+            indptr=indptr, &
+            indices=indices, &
+            data=data, &
+            status=status)
+    end subroutine scifort_ode_csc_arrays_f64
+
+    recursive subroutine scifort_ode_csc_info_f64( &
+        handle, nrows, ncols, pointer_count, index_count, data_count, valid, status) &
+        bind(c, name="scifort_ode_csc_info_f64")
+        !! CSC record info.
+        type(c_ptr), value, intent(in) :: handle !! live owned CSC record; null returns 5
+        integer(c_int), intent(inout) :: nrows !! candidate row count
+        integer(c_int), intent(inout) :: ncols !! candidate column count
+        integer(c_int), intent(inout) :: pointer_count !! column-pointer length
+        integer(c_int), intent(inout) :: index_count !! row-index length
+        integer(c_int), intent(inout) :: data_count !! matrix-value length
+        integer(c_int), intent(inout) :: valid !! 1 native-valid matrix; 0 invalid
+        integer(c_int), intent(out) :: status !! 0 success; 5 null handle
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_2( &
+            handle=handle, &
+            nrows=nrows, &
+            ncols=ncols, &
+            pointer_count=pointer_count, &
+            index_count=index_count, &
+            data_count=data_count, &
+            valid=valid, &
+            status=status)
+    end subroutine scifort_ode_csc_info_f64
+
+    recursive subroutine scifort_ode_csc_make_f64( &
+        c, i, z, nrows, ncols, indptr, indices, data, handle, status) &
+        bind(c, name="scifort_ode_csc_make_f64")
+        !! CSC record make.
+        integer(c_int), value, intent(in) :: c !! column-pointer length
+        integer(c_int), value, intent(in) :: i !! row-index length
+        integer(c_int), value, intent(in) :: z !! matrix-value length
+        integer(c_int), value, intent(in) :: nrows !! candidate row count
+        integer(c_int), value, intent(in) :: ncols !! candidate column count
+        integer(c_int), intent(in) :: indptr(c) !! unvalidated one-based column pointers
+        integer(c_int), intent(in) :: indices(i) !! unvalidated one-based row indices
+        real(c_double), intent(in) :: data(z) !! matrix values
+        type(c_ptr), intent(inout) :: handle !! independent CSC record owner
+        integer(c_int), intent(out) :: status !! 0 created; 6 outer allocation; 9 adapter extent
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (c < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (i < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (z < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_3( &
+            nrows=nrows, &
+            ncols=ncols, &
+            indptr=indptr, &
+            indices=indices, &
+            data=data, &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_ode_csc_make_f64
+
+    recursive subroutine scifort_ode_csc_release_f64( &
+        handle, status) &
+        bind(c, name="scifort_ode_csc_release_f64")
+        !! CSC record release.
+        type(c_ptr), intent(inout) :: handle !! independent CSC record owner
+        integer(c_int), intent(out) :: status !! 0 released or already null
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_4( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_ode_csc_release_f64
+
     recursive subroutine scifort_ode_dense_f64( &
         p, n, handle, times, states, status) &
         bind(c, name="scifort_ode_dense_f64")
@@ -102,7 +238,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_1( &
+        call cg_native_5( &
             handle=handle, &
             times=times, &
             states=states, &
@@ -121,7 +257,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_2( &
+        call cg_native_6( &
             handle=handle, &
             status=status)
     end subroutine scifort_ode_destroy_f64
@@ -155,7 +291,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_7( &
             handle=handle, &
             real_info=real_info, &
             integer_info=integer_info, &
@@ -187,7 +323,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_4( &
+        call cg_native_8( &
             handle=handle, &
             event_index=event_index, &
             times=times, &
@@ -227,7 +363,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_5( &
+        call cg_native_9( &
             handle=handle, &
             family=family, &
             n=n, &
@@ -269,7 +405,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_6( &
+        call cg_native_10( &
             handle=handle, &
             codes=codes, &
             status=status)
@@ -386,7 +522,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_7( &
+        call cg_native_11( &
             fun=cg_callback_array11_0, &
             jac=cg_callback_array12_1, &
             y0=y0, &
@@ -703,7 +839,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_8( &
+        call cg_native_12( &
             fun=cg_callback_array11_0, &
             jac=cg_callback_array12_1, &
             vectorized_fun=cg_callback_array22_2, &
@@ -891,5 +1027,457 @@ contains
             end if
         end subroutine cg_callback_array11_3
     end subroutine scifort_ode_solve_f64
+
+    recursive subroutine scifort_ode_solve_sparse_f64( &
+        s, n, p, r, a, k, jrow, jcol, prow, pcol, c, z, q, fun, context, jac, jac_context, vectorized_fun, &
+        vectorized_context, events_fun, events_context, sparse_fun, sparse_context, t_span, y0, t_eval, rtol, atol, &
+        event_terminal, event_direction, event_limit, jac_matrix, jac_pattern, indptr, indices, data, tcrit, method, &
+        has_t_eval, dense_output, vectorized, event_mode, jac_mode, has_pattern, has_first_step, has_lband, lband, &
+        has_uband, uband, max_steps, has_tcrit, has_lsoda_controls, max_order_adams, max_order_bdf, print_switches, &
+        max_hnil, has_output_limit, output_limit, collect_output, first_step, max_step, min_step, handle, status) &
+        bind(c, name="scifort_ode_solve_sparse_f64")
+        !! Solve with an optional owned CSC Jacobian callback.
+        integer(c_int), value, intent(in) :: s !! initial/final-time extent; must equal 2
+        integer(c_int), value, intent(in) :: n !! state component count
+        integer(c_int), value, intent(in) :: p !! requested output point count
+        integer(c_int), value, intent(in) :: r !! relative-tolerance extent; 0 omits, 1 broadcasts, otherwise n
+        integer(c_int), value, intent(in) :: a !! absolute-tolerance extent; 0 omits, 1 broadcasts, otherwise n
+        integer(c_int), value, intent(in) :: k !! event-function count
+        integer(c_int), value, intent(in) :: jrow !! constant Jacobian row count
+        integer(c_int), value, intent(in) :: jcol !! constant Jacobian column count
+        integer(c_int), value, intent(in) :: prow !! Jacobian pattern row count
+        integer(c_int), value, intent(in) :: pcol !! Jacobian pattern column count
+        integer(c_int), value, intent(in) :: c !! CSC column-pointer extent; n+1 when enabled
+        integer(c_int), value, intent(in) :: z !! CSC nonzero count
+        integer(c_int), value, intent(in) :: q !! critical-time count
+        type(c_funptr), value, intent(in) :: fun !! right-hand side callback
+        type(c_ptr), value, intent(in) :: context !! borrowed synchronous caller context; may be null
+        type(c_funptr), value, intent(in) :: jac !! optional Jacobian callback; ignored unless jac_mode=1
+        type(c_ptr), value, intent(in) :: jac_context !! borrowed synchronous caller context; may be null
+        type(c_funptr), value, intent(in) :: vectorized_fun !! batched right-hand side; ignored unless vectorized=1
+        type(c_ptr), value, intent(in) :: vectorized_context !! borrowed synchronous caller context; may be null
+        type(c_funptr), value, intent(in) :: events_fun !! event values; one component in scalar-event mode
+        type(c_ptr), value, intent(in) :: events_context !! borrowed synchronous caller context; may be null
+        type(c_funptr), value, intent(in) :: sparse_fun !! transfers a fresh CSC record for each Jacobian request
+        type(c_ptr), value, intent(in) :: sparse_context !! borrowed synchronous CSC callback context; may be null
+        real(c_double), intent(in) :: t_span(s) !! initial/final times; success requires s=2
+        real(c_double), intent(in) :: y0(n) !! initial state; native success requires n>=1
+        real(c_double), intent(in) :: t_eval(p) !! output times; ignored when has_t_eval=0
+        real(c_double), intent(in) :: rtol(r) !! r=0 omits, r=1 broadcasts, otherwise r=n required
+        real(c_double), intent(in) :: atol(a) !! a=0 omits, a=1 broadcasts, otherwise a=n required
+        integer(c_int), intent(in) :: event_terminal(k) !! 0/1 terminal flags; k=1 scalar, k>=1 vector events
+        real(c_double), intent(in) :: event_direction(k) !! requested crossing directions
+        integer(c_int), intent(in) :: event_limit(k) !! occurrence limits; 0 unlimited
+        real(c_double), intent(in) :: jac_matrix(jrow,jcol) !! requires (n,n) when jac_mode=2
+        integer(c_int), intent(in) :: jac_pattern(prow,pcol) !! requires (n,n), 0/1 entries when has_pattern=1
+        integer(c_int), intent(in) :: indptr(c) !! one-based CSC pointers, c=n+1 when jac_mode=3
+        integer(c_int), intent(in) :: indices(z) !! CSC row indices in 1..n when jac_mode=3
+        real(c_double), intent(in) :: data(z) !! CSC nonzero values for jac_mode=3
+        real(c_double), intent(in) :: tcrit(q) !! LSODA critical times when has_tcrit=1
+        integer(c_int), value, intent(in) :: method !! 0 RK23; 1 RK45; 2 DOP853; 3 Radau; 4 BDF; 5 LSODA
+        integer(c_int), value, intent(in) :: has_t_eval !! 1 supplies output times, including empty; 0 omits
+        integer(c_int), value, intent(in) :: dense_output !! 1 retains native dense solution; 0 does not
+        integer(c_int), value, intent(in) :: vectorized !! 1 supplies batched RHS for finite-difference Jacobians
+        integer(c_int), value, intent(in) :: event_mode !! 0 none; 1 scalar event; 2 vector event set
+        integer(c_int), value, intent(in) :: jac_mode !! 0 none; 1 dense callback; 2 dense constant; 3 CSC constant; 4 CSC callback
+        integer(c_int), value, intent(in) :: has_pattern !! 1 supplies structural Jacobian mask
+        integer(c_int), value, intent(in) :: has_first_step !! 1 supplies first_step; 0 uses native selection
+        integer(c_int), value, intent(in) :: has_lband !! 1 supplies lower LSODA bandwidth
+        integer(c_int), value, intent(in) :: lband !! lower LSODA Jacobian bandwidth
+        integer(c_int), value, intent(in) :: has_uband !! 1 supplies upper LSODA bandwidth
+        integer(c_int), value, intent(in) :: uband !! upper LSODA Jacobian bandwidth
+        integer(c_int), value, intent(in) :: max_steps !! native step-attempt capacity, positive
+        integer(c_int), value, intent(in) :: has_tcrit !! 1 supplies LSODA critical times
+        integer(c_int), value, intent(in) :: has_lsoda_controls !! 1 supplies LSODA order/message controls; 0 omits
+        integer(c_int), value, intent(in) :: max_order_adams !! LSODA Adams order cap, 1..12
+        integer(c_int), value, intent(in) :: max_order_bdf !! LSODA BDF order cap, 1..5
+        integer(c_int), value, intent(in) :: print_switches !! 0 quiet; 1 print LSODA method switches
+        integer(c_int), value, intent(in) :: max_hnil !! LSODA too-small-step message cap, nonnegative
+        integer(c_int), value, intent(in) :: has_output_limit !! 1 supplies per-output LSODA step limit
+        integer(c_int), value, intent(in) :: output_limit !! positive accepted-step cap per requested output
+        integer(c_int), value, intent(in) :: collect_output !! 1 collects per-output LSODA diagnostics
+        real(c_double), value, intent(in) :: first_step !! initial step magnitude when supplied
+        real(c_double), value, intent(in) :: max_step !! maximum step magnitude; positive infinity permitted
+        real(c_double), value, intent(in) :: min_step !! LSODA minimum retry step magnitude
+        type(c_ptr), intent(inout) :: handle !! owning result slot
+        integer(c_int), intent(out) :: &
+            status !! 0 result created; 1 shape; 2 option; 6 allocation; 8 callback; 9 extent; see native_status
+        abstract interface
+            function cg_signature_array11_0(scalar,nx1,x,ny1,y,context) result(status) bind(c)
+                import c_int, c_double, c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! input extent 1, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed column-major input elements
+                integer(c_int), value, intent(in) :: ny1 !! output extent 1, >=0
+                real(c_double), intent(out) :: y(*) !! borrowed column-major output elements
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_array11_0), pointer :: cg_function_array11_0
+        abstract interface
+            function cg_signature_array12_1(scalar,nx1,x,ny1,ny2,y,context) result(status) bind(c)
+                import c_int, c_double, c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! input extent 1, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed column-major input elements
+                integer(c_int), value, intent(in) :: ny1 !! output extent 1, >=0
+                integer(c_int), value, intent(in) :: ny2 !! output extent 2, >=0
+                real(c_double), intent(out) :: y(*) !! borrowed column-major output elements
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_array12_1), pointer :: cg_function_array12_1
+        abstract interface
+            function cg_signature_array22_2(scalar,nx1,nx2,x,ny1,ny2,y,context) result(status) bind(c)
+                import c_int, c_double, c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! input extent 1, >=0
+                integer(c_int), value, intent(in) :: nx2 !! input extent 2, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed column-major input elements
+                integer(c_int), value, intent(in) :: ny1 !! output extent 1, >=0
+                integer(c_int), value, intent(in) :: ny2 !! output extent 2, >=0
+                real(c_double), intent(out) :: y(*) !! borrowed column-major output elements
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_array22_2), pointer :: cg_function_array22_2
+        abstract interface
+            function cg_signature_array11_3(scalar,nx1,x,ny1,y,context) result(status) bind(c)
+                import c_int, c_double, c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! input extent 1, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed column-major input elements
+                integer(c_int), value, intent(in) :: ny1 !! output extent 1, >=0
+                real(c_double), intent(out) :: y(*) !! borrowed column-major output elements
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_array11_3), pointer :: cg_function_array11_3
+        abstract interface
+            function cg_signature_ownerr1_4(scalar,nx1,x,owner,context) result(status) bind(c)
+                import c_int,c_double,c_ptr
+                implicit none
+                real(c_double), value, intent(in) :: scalar !! scalar input
+                integer(c_int), value, intent(in) :: nx1 !! logical input extent, >=0
+                real(c_double), intent(in) :: x(*) !! borrowed elements; complex values use component pairs
+                type(c_ptr), intent(inout) :: owner !! null on entry; new independent owner on success
+                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null
+                integer(c_int) :: status
+            end function
+        end interface
+        procedure(cg_signature_ownerr1_4), pointer :: cg_function_ownerr1_4
+        integer(c_int) :: cg_callback_failure
+        type(c_ptr) :: cg_owned_handle
+        integer(c_int) :: cg_cleanup_status
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        cg_callback_failure=0_c_int
+        cg_owned_handle=c_null_ptr
+        if (.not. c_associated(fun)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(fun,cg_function_array11_0)
+        if (.not. c_associated(jac)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(jac,cg_function_array12_1)
+        if (.not. c_associated(vectorized_fun)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(vectorized_fun,cg_function_array22_2)
+        if (.not. c_associated(events_fun)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(events_fun,cg_function_array11_3)
+        if (.not. c_associated(sparse_fun)) then
+            status=9_c_int
+            return
+        end if
+        call c_f_procpointer(sparse_fun,cg_function_ownerr1_4)
+        if (s < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (p < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (r < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (a < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (k < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (jrow < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (jcol < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (prow < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (pcol < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (c < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (z < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (q < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_13( &
+            fun=cg_callback_array11_0, &
+            jac=cg_callback_array12_1, &
+            vectorized_fun=cg_callback_array22_2, &
+            events_fun=cg_callback_array11_3, &
+            sparse_fun=cg_callback_ownerr1_4, &
+            t_span=t_span, &
+            y0=y0, &
+            t_eval=t_eval, &
+            rtol=rtol, &
+            atol=atol, &
+            event_terminal=event_terminal, &
+            event_direction=event_direction, &
+            event_limit=event_limit, &
+            jac_matrix=jac_matrix, &
+            jac_pattern=jac_pattern, &
+            indptr=indptr, &
+            indices=indices, &
+            data=data, &
+            tcrit=tcrit, &
+            method=method, &
+            has_t_eval=has_t_eval, &
+            dense_output=dense_output, &
+            vectorized=vectorized, &
+            event_mode=event_mode, &
+            jac_mode=jac_mode, &
+            has_pattern=has_pattern, &
+            has_first_step=has_first_step, &
+            has_lband=has_lband, &
+            lband=lband, &
+            has_uband=has_uband, &
+            uband=uband, &
+            max_steps=max_steps, &
+            has_tcrit=has_tcrit, &
+            has_lsoda_controls=has_lsoda_controls, &
+            max_order_adams=max_order_adams, &
+            max_order_bdf=max_order_bdf, &
+            print_switches=print_switches, &
+            max_hnil=max_hnil, &
+            has_output_limit=has_output_limit, &
+            output_limit=output_limit, &
+            collect_output=collect_output, &
+            first_step=first_step, &
+            max_step=max_step, &
+            min_step=min_step, &
+            handle=cg_owned_handle, &
+            status=status)
+        if (cg_callback_failure /= 0_c_int) then
+            if (c_associated(cg_owned_handle)) then
+                call scifort_ode_destroy_f64(cg_owned_handle,cg_cleanup_status)
+            end if
+            status=cg_callback_failure
+            return
+        end if
+        handle=cg_owned_handle
+    contains
+        recursive subroutine cg_callback_array11_0(cg_scalar,cg_x,cg_y)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            real(cg_kind), intent(in) :: cg_x(:) !! input values; unrestricted extents
+            real(cg_kind), intent(out) :: cg_y(:) !! output values; unrestricted extents
+            integer(c_int) :: cg_status
+            cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_status=cg_function_array11_0(cg_scalar,size(cg_x,dim=1,kind=c_int),cg_x, &
+                size(cg_y,dim=1,kind=c_int),cg_y,context)
+            if (cg_status /= 0_c_int) then
+                cg_callback_failure=8_c_int
+                cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            end if
+        end subroutine cg_callback_array11_0
+        recursive subroutine cg_callback_array12_1(cg_scalar,cg_x,cg_y)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            real(cg_kind), intent(in) :: cg_x(:) !! input values; unrestricted extents
+            real(cg_kind), intent(out) :: cg_y(:,:) !! output values; unrestricted extents
+            integer(c_int) :: cg_status
+            cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=2,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_status=cg_function_array12_1(cg_scalar,size(cg_x,dim=1,kind=c_int),cg_x, &
+                size(cg_y,dim=1,kind=c_int),size(cg_y,dim=2,kind=c_int),cg_y,jac_context)
+            if (cg_status /= 0_c_int) then
+                cg_callback_failure=8_c_int
+                cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            end if
+        end subroutine cg_callback_array12_1
+        recursive subroutine cg_callback_array22_2(cg_scalar,cg_x,cg_y)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            real(cg_kind), intent(in) :: cg_x(:,:) !! input values; unrestricted extents
+            real(cg_kind), intent(out) :: cg_y(:,:) !! output values; unrestricted extents
+            integer(c_int) :: cg_status
+            cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=2,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=2,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_status=cg_function_array22_2(cg_scalar,size(cg_x,dim=1,kind=c_int),size(cg_x,dim=2,kind=c_int),cg_x, &
+                size(cg_y,dim=1,kind=c_int),size(cg_y,dim=2,kind=c_int),cg_y,vectorized_context)
+            if (cg_status /= 0_c_int) then
+                cg_callback_failure=8_c_int
+                cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            end if
+        end subroutine cg_callback_array22_2
+        recursive subroutine cg_callback_array11_3(cg_scalar,cg_x,cg_y)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            real(cg_kind), intent(in) :: cg_x(:) !! input values; unrestricted extents
+            real(cg_kind), intent(out) :: cg_y(:) !! output values; unrestricted extents
+            integer(c_int) :: cg_status
+            cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_y,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_status=cg_function_array11_3(cg_scalar,size(cg_x,dim=1,kind=c_int),cg_x, &
+                size(cg_y,dim=1,kind=c_int),cg_y,events_context)
+            if (cg_status /= 0_c_int) then
+                cg_callback_failure=8_c_int
+                cg_y=ieee_value(0.0_cg_kind,ieee_quiet_nan)
+            end if
+        end subroutine cg_callback_array11_3
+        recursive subroutine cg_callback_ownerr1_4(cg_scalar,cg_x,cg_owner)
+            real(cg_kind), intent(in) :: cg_scalar !! scalar input
+            real(cg_kind), intent(in) :: cg_x(:) !! unrestricted input extents
+            type(c_ptr), intent(out) :: cg_owner !! new owner; native consumer must release or publish it
+            type(c_ptr) :: cg_candidate
+            integer(c_int) :: cg_status,cg_release_status
+            cg_owner=c_null_ptr
+            if (cg_callback_failure /= 0_c_int) return
+            if (size(cg_x,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            if (size(cg_x,dim=1,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then
+                cg_callback_failure=8_c_int
+                return
+            end if
+            cg_candidate=c_null_ptr
+            cg_status=cg_function_ownerr1_4(cg_scalar,size(cg_x,dim=1,kind=c_int), &
+                cg_x,cg_candidate,sparse_context)
+            if (cg_status /= 0_c_int .or. .not. c_associated(cg_candidate)) then
+                cg_callback_failure=8_c_int
+                if (c_associated(cg_candidate)) then
+                    call scifort_ode_csc_release_f64(cg_candidate,cg_release_status)
+                end if
+                return
+            end if
+            cg_owner=cg_candidate
+        end subroutine cg_callback_ownerr1_4
+    end subroutine scifort_ode_solve_sparse_f64
 
 end module scifort_c_api_generated_ode

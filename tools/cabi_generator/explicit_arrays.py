@@ -442,7 +442,10 @@ def prepare(config, api, identifier, source_lines):
     # The release signature is deliberately narrow so ownership cleanup is portable.
     symbols = {e['policy']['symbol']: e for e in entries}
     for entry in entries:
-        for handle in entry.get('opaque_handles', {}).values():
+        handles=list(entry.get('opaque_handles', {}).values())
+        handles += [rule['result_handle'] for rule in entry.get('callbacks',{}).values()
+                    if callback_support.owned_output_callbacks.is_output(rule)]
+        for handle in handles:
             release = symbols.get(handle['release_symbol'])
             if release is None:
                 raise ValueError('opaque release_symbol must be selected in the same manifest')
@@ -882,6 +885,15 @@ def emit(entry, index, config):
             ' * Input arrays are borrowed/read-only; fill every requested output element and return 0.',
             ' * Nonzero callback status preserves ordinary caller outputs and skips later foreign callbacks.',
             ' * Never retain array pointers; context side effects cannot be rolled back.']
+    if any(callback_support.owned_output_callbacks.is_output(rule)
+           for rule in entry.get('callbacks',{}).values()):
+        header=[h for h in header if 'Pure scalar callback contract:' not in h
+                and 'Scalar-statistic inputs are borrowed/read-only' not in h]
+        header[-3:-3]=[
+            ' * Owned-result callbacks borrow read-only inputs; complex inputs use real/imaginary pairs.',
+            ' * Return 0 with a new independent non-NULL owner; ownership transfers to the native consumer.',
+            ' * Native consumers must release or publish each received owner, including on later errors.',
+            ' * Failed/null callback results are rejected; returned owners are released on callback failure.']
     if any(r['signature']=='integer_and_vector_to_real_pair' for r in entry.get('callbacks',{}).values()):
         header=[h for h in header if 'Pure scalar callback contract:' not in h]
         header[-3:-3]=[

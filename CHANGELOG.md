@@ -1,3 +1,14 @@
+## 2026-12-10 - Owned callback results and dynamic sparse ODE Jacobians
+
+- Generate real/complex vector/matrix callbacks returning independently owned
+  records, including destructor validation, failure cleanup and Python transfer.
+- Add real BDF/Radau and complex BDF state-dependent CSC Jacobian interfaces,
+  preserving existing solver C signatures and native numerical implementations.
+- Add generated CSC record constructors, metadata, exact buffer copies and
+  release methods, plus the Python `jac_sparse` SciFort extension.
+- Test changing sparsity, native/C agreement, strict C/C++ clients, callback
+  errors, nested calls and concurrent ownership transfers.
+
 ## 2026-12-10 - Complex ODE solver interfaces
 
 - Generate seven C/Python entry points for owned complex RK23/RK45/DOP853/BDF

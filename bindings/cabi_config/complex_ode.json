@@ -430,6 +430,347 @@
         "n": "state component count",
         "p": "selected event occurrence count"
       }
+    },
+    "complex_ode_solve_sparse": {
+      "symbol": "scifort_complex_ode_solve_sparse_f64",
+      "dimensions": [
+        {
+          "name": "s",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "a",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        },
+        {
+          "name": "jrow",
+          "minimum": 0
+        },
+        {
+          "name": "jcol",
+          "minimum": 0
+        },
+        {
+          "name": "prow",
+          "minimum": 0
+        },
+        {
+          "name": "pcol",
+          "minimum": 0
+        },
+        {
+          "name": "c",
+          "minimum": 0
+        },
+        {
+          "name": "z",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t_span": [
+          "s"
+        ],
+        "y0": [
+          "n"
+        ],
+        "t_eval": [
+          "p"
+        ],
+        "rtol": [
+          "r"
+        ],
+        "atol": [
+          "a"
+        ],
+        "event_terminal": [
+          "k"
+        ],
+        "event_direction": [
+          "k"
+        ],
+        "event_limit": [
+          "k"
+        ],
+        "indptr": [
+          "c"
+        ],
+        "indices": [
+          "z"
+        ],
+        "data": [
+          "z"
+        ],
+        "jac_matrix": [
+          "jrow",
+          "jcol"
+        ],
+        "jac_pattern": [
+          "prow",
+          "pcol"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve with an optional owned CSC Jacobian callback.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "complex_ode_result",
+          "release_symbol": "scifort_complex_ode_destroy_f64"
+        }
+      },
+      "callbacks": {
+        "fun": {
+          "interface": "rhs_fun",
+          "signature": "real_and_complex_array_to_complex_array",
+          "input_rank": 1,
+          "output_rank": 1,
+          "context": "context",
+          "error_status": 8
+        },
+        "jac": {
+          "interface": "jac_fun",
+          "signature": "real_and_complex_array_to_complex_array",
+          "input_rank": 1,
+          "output_rank": 2,
+          "context": "jac_context",
+          "error_status": 8
+        },
+        "vectorized_fun": {
+          "interface": "columns_fun",
+          "signature": "real_and_complex_array_to_complex_array",
+          "input_rank": 2,
+          "output_rank": 2,
+          "context": "vectorized_context",
+          "error_status": 8
+        },
+        "events_fun": {
+          "interface": "events_interface",
+          "signature": "real_and_complex_array_to_real_array",
+          "input_rank": 1,
+          "output_rank": 1,
+          "context": "events_context",
+          "error_status": 8
+        },
+        "sparse_fun": {
+          "interface": "sparse_fun_interface",
+          "signature": "real_and_complex_array_to_owned_handle",
+          "input_rank": 1,
+          "error_status": 8,
+          "context": "sparse_context",
+          "result_handle": {
+            "type": "complex_ode_csc_record",
+            "release_symbol": "scifort_complex_ode_csc_release_f64"
+          }
+        }
+      },
+      "argument_docs": {
+        "fun": "right-hand side callback",
+        "jac": "complex dense Jacobian callback; ignored unless jac_mode=1",
+        "vectorized_fun": "batched right-hand side; ignored unless vectorized=1",
+        "events_fun": "event values; one component in scalar-event mode",
+        "t_span": "initial/final times; success requires s=2",
+        "y0": "initial state; native success requires n>=1",
+        "t_eval": "output times; ignored when has_t_eval=0",
+        "rtol": "r=0 omits, r=1 broadcasts, otherwise r=n required",
+        "atol": "a=0 omits, a=1 broadcasts, otherwise a=n required",
+        "event_terminal": "0/1 terminal flags; k=1 scalar, k>=1 vector events",
+        "event_direction": "requested crossing directions",
+        "event_limit": "occurrence limits; 0 unlimited",
+        "jac_matrix": "constant complex Jacobian; requires (n,n) when jac_mode=2",
+        "jac_pattern": "requires (n,n), 0/1 entries when has_pattern=1",
+        "indptr": "one-based CSC pointers, c=n+1 when jac_mode=3",
+        "indices": "CSC row indices in 1..n when jac_mode=3",
+        "data": "CSC nonzero values for jac_mode=3",
+        "method": "0 RK23; 1 RK45; 2 DOP853; 3 BDF",
+        "has_t_eval": "1 supplies output times, including empty; 0 omits",
+        "dense_output": "1 retains native dense solution; 0 does not",
+        "vectorized": "1 supplies batched RHS for finite-difference Jacobians",
+        "event_mode": "0 none; 1 scalar event; 2 vector event set",
+        "jac_mode": "0 none; 1 dense callback; 2 dense constant; 3 CSC constant; 4 CSC callback",
+        "has_pattern": "1 supplies structural Jacobian mask",
+        "has_first_step": "1 supplies first_step; 0 uses native selection",
+        "max_steps": "native step-attempt capacity, positive",
+        "first_step": "initial step magnitude when supplied",
+        "max_step": "maximum step magnitude; positive infinity permitted",
+        "handle": "owning result slot",
+        "status": "0 result created; 1 shape; 2 option; 6 allocation; 8 callback; 9 extent; see native_status",
+        "a": "absolute-tolerance extent; 0 omits, 1 broadcasts, otherwise n",
+        "c": "CSC column-pointer extent; n+1 when enabled",
+        "jcol": "constant Jacobian column count",
+        "jrow": "constant Jacobian row count",
+        "k": "event-function count",
+        "n": "state component count",
+        "p": "requested output point count",
+        "pcol": "Jacobian pattern column count",
+        "prow": "Jacobian pattern row count",
+        "r": "relative-tolerance extent; 0 omits, 1 broadcasts, otherwise n",
+        "s": "initial/final-time extent; must equal 2",
+        "z": "CSC nonzero count",
+        "sparse_fun": "transfers a fresh CSC record for each Jacobian request",
+        "sparse_context": "borrowed synchronous CSC callback context; may be null"
+      }
+    },
+    "complex_ode_csc_make": {
+      "symbol": "scifort_complex_ode_csc_make_f64",
+      "dimensions": [
+        {
+          "name": "c",
+          "minimum": 0
+        },
+        {
+          "name": "i",
+          "minimum": 0
+        },
+        {
+          "name": "z",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "indptr": [
+          "c"
+        ],
+        "indices": [
+          "i"
+        ],
+        "data": [
+          "z"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "CSC record make.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "complex_ode_csc_record",
+          "release_symbol": "scifort_complex_ode_csc_release_f64"
+        }
+      },
+      "argument_docs": {
+        "nrows": "candidate row count",
+        "ncols": "candidate column count",
+        "indptr": "unvalidated one-based column pointers",
+        "indices": "unvalidated one-based row indices",
+        "data": "matrix values",
+        "handle": "independent CSC record owner",
+        "status": "0 created; 6 outer allocation; 9 adapter extent",
+        "c": "column-pointer length",
+        "i": "row-index length",
+        "z": "matrix-value length"
+      }
+    },
+    "complex_ode_csc_release": {
+      "symbol": "scifort_complex_ode_csc_release_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "CSC record release.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "complex_ode_csc_record",
+          "release_symbol": "scifort_complex_ode_csc_release_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "independent CSC record owner",
+        "status": "0 released or already null"
+      },
+      "scalar_only": true
+    },
+    "complex_ode_csc_info": {
+      "symbol": "scifort_complex_ode_csc_info_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "CSC record info.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "complex_ode_csc_record",
+          "release_symbol": "scifort_complex_ode_csc_release_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live owned CSC record; null returns 5",
+        "nrows": "candidate row count",
+        "ncols": "candidate column count",
+        "pointer_count": "column-pointer length",
+        "index_count": "row-index length",
+        "data_count": "matrix-value length",
+        "valid": "1 native-valid matrix; 0 invalid",
+        "status": "0 success; 5 null handle"
+      },
+      "scalar_only": true
+    },
+    "complex_ode_csc_arrays": {
+      "symbol": "scifort_complex_ode_csc_arrays_f64",
+      "dimensions": [
+        {
+          "name": "c",
+          "minimum": 0
+        },
+        {
+          "name": "i",
+          "minimum": 0
+        },
+        {
+          "name": "z",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "indptr": [
+          "c"
+        ],
+        "indices": [
+          "i"
+        ],
+        "data": [
+          "z"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "CSC record arrays.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "complex_ode_csc_record",
+          "release_symbol": "scifort_complex_ode_csc_release_f64"
+        }
+      },
+      "argument_docs": {
+        "handle": "live owned CSC record; null returns 5",
+        "indptr": "unvalidated one-based column pointers",
+        "indices": "unvalidated one-based row indices",
+        "data": "matrix values",
+        "status": "0 success; 1 length mismatch; 5 null handle; 9 adapter extent",
+        "c": "column-pointer length",
+        "i": "row-index length",
+        "z": "matrix-value length"
+      }
     }
   },
   "outputs": {

@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 7,
+  "generated_symbol_count": 12,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -93,6 +93,216 @@
       "status_argument": "status",
       "symbols": [
         "scifort_complex_ode_arrays_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "indptr",
+        "indices",
+        "data",
+        "status"
+      ],
+      "complex_arrays": {
+        "data": "interleaved_f64"
+      },
+      "dimension_order": [
+        "c",
+        "i",
+        "z"
+      ],
+      "dimensions": {
+        "c": 0,
+        "i": 0,
+        "z": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_complex_ode_csc_release_f64",
+          "type": "complex_ode_csc_record"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "complex_ode_csc_arrays",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "c": {
+            "argument": "indptr",
+            "axis": null
+          },
+          "i": {
+            "argument": "indices",
+            "axis": null
+          },
+          "z": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "c": 0,
+          "i": 0,
+          "z": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "z"
+        ],
+        "indices": [
+          "i"
+        ],
+        "indptr": [
+          "c"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_ode_csc_arrays_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "nrows",
+        "ncols",
+        "pointer_count",
+        "index_count",
+        "data_count",
+        "valid",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_complex_ode_csc_release_f64",
+          "type": "complex_ode_csc_record"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "complex_ode_csc_info",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_ode_csc_info_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "nrows",
+        "ncols",
+        "indptr",
+        "indices",
+        "data",
+        "handle",
+        "status"
+      ],
+      "complex_arrays": {
+        "data": "interleaved_f64"
+      },
+      "dimension_order": [
+        "c",
+        "i",
+        "z"
+      ],
+      "dimensions": {
+        "c": 0,
+        "i": 0,
+        "z": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_complex_ode_csc_release_f64",
+          "type": "complex_ode_csc_record"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "complex_ode_csc_make",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "c": {
+            "argument": "indptr",
+            "axis": null
+          },
+          "i": {
+            "argument": "indices",
+            "axis": null
+          },
+          "z": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "c": 0,
+          "i": 0,
+          "z": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "z"
+        ],
+        "indices": [
+          "i"
+        ],
+        "indptr": [
+          "c"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_ode_csc_make_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_complex_ode_csc_release_f64",
+          "type": "complex_ode_csc_record"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "complex_ode_csc_release",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_ode_csc_release_f64"
       ]
     },
     {
@@ -568,9 +778,253 @@
       "symbols": [
         "scifort_complex_ode_solve_f64"
       ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "context",
+        "jac",
+        "jac_context",
+        "vectorized_fun",
+        "vectorized_context",
+        "events_fun",
+        "events_context",
+        "sparse_fun",
+        "sparse_context",
+        "t_span",
+        "y0",
+        "t_eval",
+        "rtol",
+        "atol",
+        "event_terminal",
+        "event_direction",
+        "event_limit",
+        "jac_matrix",
+        "jac_pattern",
+        "indptr",
+        "indices",
+        "data",
+        "method",
+        "has_t_eval",
+        "dense_output",
+        "vectorized",
+        "event_mode",
+        "jac_mode",
+        "has_pattern",
+        "has_first_step",
+        "max_steps",
+        "first_step",
+        "max_step",
+        "handle",
+        "status"
+      ],
+      "callbacks": {
+        "events_fun": {
+          "context": "events_context",
+          "error_status": 8,
+          "input_rank": 1,
+          "interface": "events_interface",
+          "output_rank": 1,
+          "signature": "real_and_complex_array_to_real_array"
+        },
+        "fun": {
+          "context": "context",
+          "error_status": 8,
+          "input_rank": 1,
+          "interface": "rhs_fun",
+          "output_rank": 1,
+          "signature": "real_and_complex_array_to_complex_array"
+        },
+        "jac": {
+          "context": "jac_context",
+          "error_status": 8,
+          "input_rank": 1,
+          "interface": "jac_fun",
+          "output_rank": 2,
+          "signature": "real_and_complex_array_to_complex_array"
+        },
+        "sparse_fun": {
+          "context": "sparse_context",
+          "error_status": 8,
+          "input_rank": 1,
+          "interface": "sparse_fun_interface",
+          "result_handle": {
+            "release_symbol": "scifort_complex_ode_csc_release_f64",
+            "type": "complex_ode_csc_record"
+          },
+          "signature": "real_and_complex_array_to_owned_handle"
+        },
+        "vectorized_fun": {
+          "context": "vectorized_context",
+          "error_status": 8,
+          "input_rank": 2,
+          "interface": "columns_fun",
+          "output_rank": 2,
+          "signature": "real_and_complex_array_to_complex_array"
+        }
+      },
+      "complex_arrays": {
+        "data": "interleaved_f64",
+        "jac_matrix": "interleaved_f64",
+        "y0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "s",
+        "n",
+        "p",
+        "r",
+        "a",
+        "k",
+        "jrow",
+        "jcol",
+        "prow",
+        "pcol",
+        "c",
+        "z"
+      ],
+      "dimensions": {
+        "a": 0,
+        "c": 0,
+        "jcol": 0,
+        "jrow": 0,
+        "k": 0,
+        "n": 0,
+        "p": 0,
+        "pcol": 0,
+        "prow": 0,
+        "r": 0,
+        "s": 0,
+        "z": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_complex_ode_destroy_f64",
+          "type": "complex_ode_result"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "complex_ode_solve_sparse",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "a": {
+            "argument": "atol",
+            "axis": null
+          },
+          "c": {
+            "argument": "indptr",
+            "axis": null
+          },
+          "jcol": {
+            "argument": "jac_matrix",
+            "axis": 2
+          },
+          "jrow": {
+            "argument": "jac_matrix",
+            "axis": 1
+          },
+          "k": {
+            "argument": "event_terminal",
+            "axis": null
+          },
+          "n": {
+            "argument": "y0",
+            "axis": null
+          },
+          "p": {
+            "argument": "t_eval",
+            "axis": null
+          },
+          "pcol": {
+            "argument": "jac_pattern",
+            "axis": 2
+          },
+          "prow": {
+            "argument": "jac_pattern",
+            "axis": 1
+          },
+          "r": {
+            "argument": "rtol",
+            "axis": null
+          },
+          "s": {
+            "argument": "t_span",
+            "axis": null
+          },
+          "z": {
+            "argument": "indices",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "a": 0,
+          "c": 0,
+          "jcol": 0,
+          "jrow": 0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "pcol": 0,
+          "prow": 0,
+          "r": 0,
+          "s": 0,
+          "z": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "atol": [
+          "a"
+        ],
+        "data": [
+          "z"
+        ],
+        "event_direction": [
+          "k"
+        ],
+        "event_limit": [
+          "k"
+        ],
+        "event_terminal": [
+          "k"
+        ],
+        "indices": [
+          "z"
+        ],
+        "indptr": [
+          "c"
+        ],
+        "jac_matrix": [
+          "jrow",
+          "jcol"
+        ],
+        "jac_pattern": [
+          "prow",
+          "pcol"
+        ],
+        "rtol": [
+          "r"
+        ],
+        "t_eval": [
+          "p"
+        ],
+        "t_span": [
+          "s"
+        ],
+        "y0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_ode_solve_sparse_f64"
+      ]
     }
   ],
-  "public_api_count": 7,
+  "public_api_count": 12,
   "source": "src/c_api/complex_ode_bridge.f90",
-  "source_sha256": "45b8a72e56f454a718bf3533605eb8a08bdd94e6e3146c510f65915b827617c3"
+  "source_sha256": "89e3009489d903f96efa62c1fc1bf0791711744752da2d4910ad137712562e02"
 }

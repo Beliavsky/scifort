@@ -29,6 +29,48 @@ extern "C" {
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_ode_arrays_f64(int arg_m, int arg_n, int arg_e, int arg_k, void * arg_handle, double * arg_times, double * arg_states, double * arg_event_times, double * arg_event_states, int * arg_event_indices, int * arg_event_counts, int *arg_status);
 
+/* CSC record arrays.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_ode_csc_arrays_f64(int arg_c, int arg_i, int arg_z, void * arg_handle, int * arg_indptr, int * arg_indices, double * arg_data, int *arg_status);
+
+/* CSC record info.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_ode_csc_info_f64(void * arg_handle, int * arg_nrows, int * arg_ncols, int * arg_pointer_count, int * arg_index_count, int * arg_data_count, int * arg_valid, int *arg_status);
+
+/* CSC record make.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_ode_csc_make_f64(int arg_c, int arg_i, int arg_z, int arg_nrows, int arg_ncols, const int * arg_indptr, const int * arg_indices, const double * arg_data, void ** arg_handle, int *arg_status);
+
+/* CSC record release.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_ode_csc_release_f64(void ** arg_handle, int *arg_status);
+
 /* Evaluate retained native dense output; preserve native query statuses.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -108,6 +150,37 @@ void scifort_complex_ode_message_f64(int arg_l, void * arg_handle, int * arg_cod
  * Native destructors must be infallible for valid newly owned objects.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_ode_solve_f64(int arg_s, int arg_n, int arg_p, int arg_r, int arg_a, int arg_k, int arg_jrow, int arg_jcol, int arg_prow, int arg_pcol, int arg_c, int arg_z, int (*arg_fun)(double, int, const double *, int, double *, void *), void * arg_context, int (*arg_jac)(double, int, const double *, int, int, double *, void *), void * arg_jac_context, int (*arg_vectorized_fun)(double, int, int, const double *, int, int, double *, void *), void * arg_vectorized_context, int (*arg_events_fun)(double, int, const double *, int, double *, void *), void * arg_events_context, const double * arg_t_span, const double * arg_y0, const double * arg_t_eval, const double * arg_rtol, const double * arg_atol, const int * arg_event_terminal, const double * arg_event_direction, const int * arg_event_limit, const double * arg_jac_matrix, const int * arg_jac_pattern, const int * arg_indptr, const int * arg_indices, const double * arg_data, int arg_method, int arg_has_t_eval, int arg_dense_output, int arg_vectorized, int arg_event_mode, int arg_jac_mode, int arg_has_pattern, int arg_has_first_step, int arg_max_steps, double arg_first_step, double arg_max_step, void ** arg_handle, int *arg_status);
+
+/* Solve with an optional owned CSC Jacobian callback.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
+ * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
+ * fun ABI: int callback(double, int, const double *, int, double *, void *).
+ * jac ABI: int callback(double, int, const double *, int, int, double *, void *).
+ * vectorized_fun ABI: int callback(double, int, int, const double *, int, int, double *, void *).
+ * events_fun ABI: int callback(double, int, const double *, int, double *, void *).
+ * sparse_fun ABI: int callback(double, int, const double *, void **, void *).
+ * Scalar/array callbacks use explicit per-axis extents and column-major array storage.
+ * Input arrays are borrowed/read-only; fill every requested output element and return 0.
+ * Nonzero callback status preserves ordinary caller outputs and skips later foreign callbacks.
+ * Never retain array pointers; context side effects cannot be rolled back.
+ * Owned-result callbacks borrow read-only inputs; complex inputs use real/imaginary pairs.
+ * Return 0 with a new independent non-NULL owner; ownership transfers to the native consumer.
+ * Native consumers must release or publish each received owner, including on later errors.
+ * Failed/null callback results are rejected; returned owners are released on callback failure.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Newly owned handles are staged; C callback failure releases them before returning.
+ * Existing caller handle slots remain unchanged on callback failure.
+ * Native destructors must be infallible for valid newly owned objects.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_ode_solve_sparse_f64(int arg_s, int arg_n, int arg_p, int arg_r, int arg_a, int arg_k, int arg_jrow, int arg_jcol, int arg_prow, int arg_pcol, int arg_c, int arg_z, int (*arg_fun)(double, int, const double *, int, double *, void *), void * arg_context, int (*arg_jac)(double, int, const double *, int, int, double *, void *), void * arg_jac_context, int (*arg_vectorized_fun)(double, int, int, const double *, int, int, double *, void *), void * arg_vectorized_context, int (*arg_events_fun)(double, int, const double *, int, double *, void *), void * arg_events_context, int (*arg_sparse_fun)(double, int, const double *, void **, void *), void * arg_sparse_context, const double * arg_t_span, const double * arg_y0, const double * arg_t_eval, const double * arg_rtol, const double * arg_atol, const int * arg_event_terminal, const double * arg_event_direction, const int * arg_event_limit, const double * arg_jac_matrix, const int * arg_jac_pattern, const int * arg_indptr, const int * arg_indices, const double * arg_data, int arg_method, int arg_has_t_eval, int arg_dense_output, int arg_vectorized, int arg_event_mode, int arg_jac_mode, int arg_has_pattern, int arg_has_first_step, int arg_max_steps, double arg_first_step, double arg_max_step, void ** arg_handle, int *arg_status);
 
 #ifdef __cplusplus
 }

@@ -8,6 +8,9 @@ explicit-shape adapters, [C declarations](../include/scifort_generated_complex_o
 raw Python methods and [shape report](complex_ode_shapes.md).
 The real ODE interfaces are documented [separately](ode_c_api.md).
 
+Complex BDF also supports [state-dependent CSC Jacobians](sparse_ode_c_api.md)
+through generated owned-record callbacks.
+
 | C symbol | Raw method on `api.complex_ode` | Operation |
 | --- | --- | --- |
 | `scifort_complex_ode_solve_f64` | `solve` | Create an owned complex solution |
@@ -64,8 +67,8 @@ there is no callback-result broadcasting.
 Radau, LSODA and LSODA-specific controls are unavailable for complex states.
 Legacy `odeint` remains real-valued. Complex results have empty LSODA diagnostic
 arrays, `imxer=-1` and zero legacy workspace lengths; no LSODA computation is
-performed. State-dependent sparse Jacobian callbacks and direct backend stepper
-objects remain interface gaps. Custom Python solver classes and parallel
+performed. Direct backend stepper objects remain interface gaps.
+Custom Python solver classes and parallel
 workers are not implemented.
 
 ## C memory and callback contracts

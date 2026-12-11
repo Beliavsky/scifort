@@ -22496,6 +22496,11 @@
         "ode_event": {
           "n": 0,
           "p": 0
+        },
+        "ode_csc_arrays": {
+          "c": 0,
+          "i": 0,
+          "z": 0
         }
       }
     },
@@ -22521,6 +22526,11 @@
         "complex_ode_event": {
           "n": 0,
           "p": 0
+        },
+        "complex_ode_csc_arrays": {
+          "c": 0,
+          "i": 0,
+          "z": 0
         }
       }
     }

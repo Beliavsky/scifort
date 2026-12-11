@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4052 |
+| exports | 4062 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2754 |
+| array_adapters | 2764 |
 | elementwise | 1192 |
-| python | 3959 |
+| python | 3969 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -777,12 +777,17 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_hypergeometric_values_bridge | values_hyp2f1 |  |  | scifort_complex_hyp2f1_f64 |  | complex_hypergeometric_values.hyp2f1 |
 | scifort_complex_hypergeometric_values_bridge | values_hyp2f1_array |  |  | scifort_complex_hyp2f1_array_f64 |  | complex_hypergeometric_values.hyp2f1_array |
 | scifort_complex_ode_bridge | complex_ode_arrays |  |  | scifort_complex_ode_arrays_f64 |  | complex_ode.arrays |
+| scifort_complex_ode_bridge | complex_ode_csc_arrays |  |  | scifort_complex_ode_csc_arrays_f64 |  | complex_ode.csc_arrays |
+| scifort_complex_ode_bridge | complex_ode_csc_info |  |  | scifort_complex_ode_csc_info_f64 |  | complex_ode.csc_info |
+| scifort_complex_ode_bridge | complex_ode_csc_make |  |  | scifort_complex_ode_csc_make_f64 |  | complex_ode.csc_make |
+| scifort_complex_ode_bridge | complex_ode_csc_release |  |  | scifort_complex_ode_csc_release_f64 |  | complex_ode.csc_release |
 | scifort_complex_ode_bridge | complex_ode_dense |  |  | scifort_complex_ode_dense_f64 |  | complex_ode.dense |
 | scifort_complex_ode_bridge | complex_ode_destroy |  |  | scifort_complex_ode_destroy_f64 |  | complex_ode.destroy |
 | scifort_complex_ode_bridge | complex_ode_event |  |  | scifort_complex_ode_event_f64 |  | complex_ode.event |
 | scifort_complex_ode_bridge | complex_ode_info |  |  | scifort_complex_ode_info_f64 |  | complex_ode.info |
 | scifort_complex_ode_bridge | complex_ode_message |  |  | scifort_complex_ode_message_f64 |  | complex_ode.message |
 | scifort_complex_ode_bridge | complex_ode_solve |  |  | scifort_complex_ode_solve_f64 |  | complex_ode.solve |
+| scifort_complex_ode_bridge | complex_ode_solve_sparse |  |  | scifort_complex_ode_solve_sparse_f64 |  | complex_ode.solve_sparse |
 | scifort_complex_polynomial_values_bridge | values_assoc_laguerre_array |  |  | scifort_complex_assoc_laguerre_array_f64 |  | complex_polynomial_values.assoc_laguerre_array |
 | scifort_complex_polynomial_values_bridge | values_eval_chebyc_array |  |  | scifort_complex_eval_chebyc_array_f64 |  | complex_polynomial_values.eval_chebyc_array |
 | scifort_complex_polynomial_values_bridge | values_eval_chebys_array |  |  | scifort_complex_eval_chebys_array_f64 |  | complex_polynomial_values.eval_chebys_array |
@@ -3129,6 +3134,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_norminvgauss_probability_bridge | norminvgauss_ppf | scifort_norminvgauss_ppf_f64 | scifort_norminvgauss_ppf_vec_f64 |  | scifort_norminvgauss_ppf_elementwise_f64 | norminvgauss.ppf |
 | scifort_norminvgauss_probability_bridge | norminvgauss_sf | scifort_norminvgauss_sf_f64 | scifort_norminvgauss_sf_vec_f64 |  | scifort_norminvgauss_sf_elementwise_f64 | norminvgauss.sf |
 | scifort_ode_bridge | ode_arrays |  |  | scifort_ode_arrays_f64 |  | ode.arrays |
+| scifort_ode_bridge | ode_csc_arrays |  |  | scifort_ode_csc_arrays_f64 |  | ode.csc_arrays |
+| scifort_ode_bridge | ode_csc_info |  |  | scifort_ode_csc_info_f64 |  | ode.csc_info |
+| scifort_ode_bridge | ode_csc_make |  |  | scifort_ode_csc_make_f64 |  | ode.csc_make |
+| scifort_ode_bridge | ode_csc_release |  |  | scifort_ode_csc_release_f64 |  | ode.csc_release |
 | scifort_ode_bridge | ode_dense |  |  | scifort_ode_dense_f64 |  | ode.dense |
 | scifort_ode_bridge | ode_destroy |  |  | scifort_ode_destroy_f64 |  | ode.destroy |
 | scifort_ode_bridge | ode_diagnostics |  |  | scifort_ode_diagnostics_f64 |  | ode.diagnostics |
@@ -3137,6 +3146,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ode_bridge | ode_message |  |  | scifort_ode_message_f64 |  | ode.message |
 | scifort_ode_bridge | ode_odeint |  |  | scifort_ode_odeint_f64 |  | ode.odeint |
 | scifort_ode_bridge | ode_solve |  |  | scifort_ode_solve_f64 |  | ode.solve |
+| scifort_ode_bridge | ode_solve_sparse |  |  | scifort_ode_solve_sparse_f64 |  | ode.solve_sparse |
 | scifort_ortho_group | ortho_group_rvs |  |  | scifort_ortho_group_rvs_f64 |  | ortho_group.rvs |
 | scifort_ortho_group | ortho_group_rvs_array |  |  | scifort_ortho_group_rvs_array_f64 |  | ortho_group.rvs_array |
 | scifort_ortho_group | ortho_group_status_invalid_shape |  |  |  |  |  |

@@ -227,15 +227,22 @@ class CallbackFrame:
         (ir,orr): C.CFUNCTYPE(C.c_int,C.c_double,*([C.c_int]*ir),C.POINTER(C.c_double),
                              *([C.c_int]*orr),C.POINTER(C.c_double),C.c_void_p)
         for ir in (1,2) for orr in (1,2)}
+    _owned_output_signatures = {
+        ir:C.CFUNCTYPE(C.c_int,C.c_double,*([C.c_int]*ir),C.POINTER(C.c_double),
+                      C.POINTER(C.c_void_p),C.c_void_p) for ir in (1,2)}
 
-    def __init__(self):
+    def __init__(self, library=None):
         self.functions = []
         self.error = None
+        self.library = library
 
     def wrap(self, function, name, signature='real_vector_to_real', state_length=None, arity=None,
-             input_rank=None, output_rank=None):
+             input_rank=None, output_rank=None, result_handle=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature in ('real_and_array_to_owned_handle','real_and_complex_array_to_owned_handle'):
+            return self._wrap_owned_output(function,name,input_rank,
+                signature=='real_and_complex_array_to_owned_handle',result_handle)
         array_types = {
             'real_and_array_to_real_array': (False,False),
             'real_and_array_to_complex_array': (False,True),
@@ -371,15 +378,7 @@ class CallbackFrame:
                 wx,wy=(2 if complex_input else 1),(2 if complex_output else 1)
                 if wx*nx>2**31-1 or wy*ny>2**31-1 or nx and not xpointer or ny and not ypointer:
                     raise ValueError('native callback supplied invalid array storage')
-                flat=(np.ctypeslib.as_array(xpointer,shape=(wx*nx,)) if nx else
-                      np.empty(0,dtype=np.float64))
-                if complex_input:
-                    pairs=np.empty(nx,dtype=np.complex128)
-                    pairs.real=flat[0::2]
-                    pairs.imag=flat[1::2]
-                    flat=pairs
-                values=np.array(flat.reshape(input_shape,order='F'),copy=True,order='F')
-                values.flags.writeable=False
+                values=self._callback_values(xpointer,nx,input_shape,complex_input)
                 result=np.asarray(function(float(scalar),values))
                 if result.shape!=output_shape or result.dtype.kind not in ('biufc' if complex_output else 'biuf'):
                     category='complex numeric' if complex_output else 'real'
@@ -396,6 +395,56 @@ class CallbackFrame:
                 self.error=error
                 return 1
         callback=self._scalar_array_signatures[input_rank,output_rank](invoke)
+        self.functions.append(callback)
+        return callback
+
+    @staticmethod
+    def _callback_values(pointer,count,shape,complex_input):
+        width=2 if complex_input else 1
+        flat=(np.ctypeslib.as_array(pointer,shape=(width*count,)) if count else
+              np.empty(0,dtype=np.float64))
+        if complex_input:
+            pairs=np.empty(count,dtype=np.complex128)
+            pairs.real=flat[0::2]
+            pairs.imag=flat[1::2]
+            flat=pairs
+        values=np.array(flat.reshape(shape,order='F'),copy=True,order='F')
+        values.flags.writeable=False
+        return values
+
+    def _wrap_owned_output(self,function,name,input_rank,complex_input,policy):
+        if type(input_rank) is not int or input_rank not in (1,2):
+            raise ValueError('owned-result callback input rank must be 1 or 2')
+        if self.library is None or not isinstance(policy,dict) or set(policy)!={'type','release_symbol'}:
+            raise ValueError('owned-result callback needs its library and result-handle policy')
+        def invoke(scalar,*arguments):
+            if self.error is not None:return 1
+            try:
+                shape=tuple(arguments[:input_rank])
+                pointer,slot=arguments[input_rank:input_rank+2]
+                count=1
+                for extent in shape:
+                    if extent<0:raise ValueError('native callback supplied negative extents')
+                    count*=extent
+                if ((2 if complex_input else 1)*count>2**31-1
+                        or count and not pointer or not slot):
+                    raise ValueError('native callback supplied invalid array or owner storage')
+                if slot[0]:raise ValueError('native callback owner slot must be null')
+                values=self._callback_values(pointer,count,shape,complex_input)
+                owner=function(float(scalar),values)
+                if not isinstance(owner,OwnedHandle):
+                    raise TypeError(f'{name} must return a newly owned native handle')
+                with owner._lock:
+                    if owner._library is not self.library or owner._policy!=policy:
+                        raise ValueError(f'{name} returned a different library or native object type')
+                    if owner.closed:raise ValueError(f'{name} returned a closed handle')
+                    slot[0]=owner._pointer.value
+                    owner._pointer.value=None
+                return 0
+            except BaseException as error:
+                self.error=error
+                return 1
+        callback=self._owned_output_signatures[input_rank](invoke)
         self.functions.append(callback)
         return callback
 
@@ -537,14 +586,14 @@ class ArrayGroup:
         spec = self._specs[name]
         originals, values = {}, {}
         staged_states = {}
-        callback_frame = CallbackFrame() if spec.get('callbacks') else None
+        callback_frame = CallbackFrame(self._library) if spec.get('callbacks') else None
         for arg in spec['inputs']:
             info, value = spec['metadata'][arg], inputs[arg]
             if info['category'] == 'callback':
                 rule = spec['callbacks'][arg]
                 length = spec['state_codecs'][rule['state_codec']]['length'] if rule['signature'] == 'state_to_real_vector' else None
                 values[arg] = callback_frame.wrap(value, arg, rule['signature'], length, rule.get('arity'),
-                    rule.get('input_rank'),rule.get('output_rank'))
+                    rule.get('input_rank'),rule.get('output_rank'),rule.get('result_handle'))
                 values[rule['context']] = None
                 continue
             if info['category'] == 'handle':

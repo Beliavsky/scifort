@@ -3,6 +3,7 @@
 import operator
 import warnings
 import numpy as np
+from ._runtime import OwnedHandle
 
 
 def _real(value, name, rank=None):
@@ -185,16 +186,19 @@ class ODESolvers:
                   first_step=None, max_step=np.inf, max_steps=100000, jac=None,
                   jac_sparsity=None, lband=None, uband=None, min_step=0., tcrit=None,
                   max_order_adams=None, max_order_bdf=None, print_switches=None,
-                  max_hnil=None, output_limit=None, collect_output=False):
+                  max_hnil=None, output_limit=None, collect_output=False, jac_sparse=None):
         """Native solve_ivp; numerical failures retain native result statuses.
 
         max_steps and LSODA diagnostic/order/message controls are SciFort
-        extensions. State-dependent sparse Jacobian callbacks are not yet
-        exposed; constant CSC Jacobians and structural patterns are supported.
+        extensions. jac_sparse is a SciFort extension for state-dependent CSC
+        Jacobians; it is mutually exclusive with jac.
         Complex initial states select RK23, RK45, DOP853 or BDF complex solvers.
         """
         if not callable(fun):
             raise TypeError('fun must be callable')
+        if jac_sparse is not None:
+            if not callable(jac_sparse):raise TypeError('jac_sparse must be callable')
+            if jac is not None:raise ValueError('use only one of jac or jac_sparse')
         initial_input=np.asarray(y0)
         if initial_input.dtype.kind=='c':
             if self.complex_raw is None:
@@ -205,7 +209,7 @@ class ODESolvers:
                     or collect_output):
                 raise ValueError('LSODA controls are unavailable for complex ODEs')
             return self._solve_complex(fun,t_span,initial_input,method,t_eval,dense_output,events,vectorized,args,
-                rtol,atol,first_step,max_step,max_steps,jac,jac_sparsity)
+                rtol,atol,first_step,max_step,max_steps,jac,jac_sparsity,jac_sparse)
         if method not in self._methods:
             raise ValueError('unknown real ODE method')
         arguments = () if args is None else tuple(args)
@@ -246,7 +250,15 @@ class ODESolvers:
             pattern = np.asarray(_real(source,'jac_sparsity',2)!=0,dtype=np.intc)
         has_controls = any(value is not None for value in
             (max_order_adams,max_order_bdf,print_switches,max_hnil))
-        return self._result(self.raw.solve(fun=rhs,jac=jac_callback,vectorized_fun=columns,
+        constructor=self.raw.solve
+        extra={}
+        if jac_sparse is not None:
+            constructor=self.raw.solve_sparse
+            jac_mode=4
+            def sparse_callback(t,y):
+                return self._csc_record(self.raw,jac_sparse(t,y,*arguments),False)
+            extra['sparse_fun']=sparse_callback
+        return self._result(constructor(fun=rhs,jac=jac_callback,vectorized_fun=columns,
             events_fun=event_callback,t_span=span,y0=initial,
             t_eval=() if t_eval is None else _real(t_eval,'t_eval',1),
             rtol=_tolerance(rtol,'rtol'),atol=_tolerance(atol,'atol'),
@@ -265,10 +277,34 @@ class ODESolvers:
             max_order_bdf=5 if max_order_bdf is None else max_order_bdf,
             print_switches=int(bool(print_switches)),max_hnil=0 if max_hnil is None else max_hnil,
             has_output_limit=int(output_limit is not None),output_limit=1 if output_limit is None else output_limit,
-            collect_output=int(bool(collect_output))))
+            collect_output=int(bool(collect_output)),**extra))
+
+    @staticmethod
+    def _csc_record(raw,value,complex_state):
+        if isinstance(value,OwnedHandle):return value
+        if not callable(getattr(value,'tocsc',None)):
+            raise TypeError('jac_sparse must return a sparse matrix or a matching owned CSC record')
+        source=value.tocsc(copy=True)
+        for operation in ('sum_duplicates','sort_indices'):
+            method=getattr(source,operation,None)
+            if callable(method):method()
+        if len(source.shape)!=2:raise ValueError('sparse Jacobian must be a matrix')
+        pointers=np.asarray(source.indptr)
+        indices=np.asarray(source.indices)
+        if pointers.dtype.kind not in 'iu' or indices.dtype.kind not in 'iu':
+            raise TypeError('sparse matrix pointers/indices must be integers')
+        data=(_complex(source.data,'jac_sparse.data',1) if complex_state else
+              _real(source.data,'jac_sparse.data',1))
+        result=raw.csc_make(source.shape[0],source.shape[1],pointers.astype(np.int64)+1,
+                            indices.astype(np.int64)+1,data)
+        handle=result.outputs.get('handle')
+        if result.status or handle is None:
+            if handle is not None:handle.close()
+            raise ValueError(f'CSC record creation failed: status {result.status}')
+        return handle
 
     def _solve_complex(self,fun,t_span,y0,method,t_eval,dense_output,events,vectorized,args,
-                       rtol,atol,first_step,max_step,max_steps,jac,jac_sparsity):
+                       rtol,atol,first_step,max_step,max_steps,jac,jac_sparsity,jac_sparse=None):
         methods={'RK23':0,'RK45':1,'DOP853':2,'BDF':3}
         if method not in methods:
             raise ValueError('complex states require RK23, RK45, DOP853 or BDF')
@@ -308,7 +344,15 @@ class ODESolvers:
         if jac_sparsity is not None:
             source=jac_sparsity.toarray() if hasattr(jac_sparsity,'toarray') else jac_sparsity
             pattern=np.asarray(_real(source,'jac_sparsity',2)!=0,dtype=np.intc)
-        value=self.complex_raw.solve(fun=rhs,jac=jac_callback,vectorized_fun=columns,
+        constructor=self.complex_raw.solve
+        extra={}
+        if jac_sparse is not None:
+            constructor=self.complex_raw.solve_sparse
+            jac_mode=4
+            def sparse_callback(t,y):
+                return self._csc_record(self.complex_raw,jac_sparse(t,y,*arguments),True)
+            extra['sparse_fun']=sparse_callback
+        value=constructor(fun=rhs,jac=jac_callback,vectorized_fun=columns,
             events_fun=event_callback,t_span=span,y0=initial,
             t_eval=() if t_eval is None else _real(t_eval,'t_eval',1),
             rtol=_tolerance(rtol,'rtol'),atol=_tolerance(atol,'atol'),
@@ -318,7 +362,7 @@ class ODESolvers:
             has_t_eval=int(t_eval is not None),dense_output=int(bool(dense_output)),
             vectorized=int(bool(vectorized)),event_mode=mode,jac_mode=jac_mode,
             has_pattern=int(jac_sparsity is not None),has_first_step=int(first_step is not None),
-            first_step=0. if first_step is None else first_step,max_step=max_step,max_steps=max_steps)
+            first_step=0. if first_step is None else first_step,max_step=max_step,max_steps=max_steps,**extra)
         return self._result(value,complex_state=True)
 
     def odeint_result(self, func, y0, t, args=(), Dfun=None, col_deriv=False,

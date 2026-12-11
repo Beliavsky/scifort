@@ -5745,3 +5745,7 @@ Results expose native status/work counts and explicit ownership; classic
 [Complex ODE interfaces](../../docs/complex_ode_c_api.md) add RK23, RK45, DOP853
 and BDF to `api.integrate.solve_ivp` when `y0` has complex dtype, including
 real-valued events, complex Jacobians and retained dense output.
+
+[Dynamic sparse Jacobians](../../docs/sparse_ode_c_api.md) add `jac_sparse` for
+real BDF/Radau and complex BDF. Generated owned-record callbacks permit changing
+CSC structure without fixed-capacity output buffers.

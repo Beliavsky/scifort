@@ -39,6 +39,75 @@ The adapter publishes this buffer only on status 0; errors preserve it.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_complex_ode_destroy_f64`; copied aliases become invalid.
 
+## complex_ode_csc_arrays
+
+CSC record arrays.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `c` | `size(indptr)` | 0 |
+| `i` | `size(indices)` | 0 |
+| `z` | `size(data)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `indptr` | `(:)` | `(c)` | unvalidated one-based column pointers |
+| `indices` | `(:)` | `(i)` | unvalidated one-based row indices |
+| `data` | `(:)` | `(z)` | matrix values |
+
+`data` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,z)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`handle` is an opaque `complex_ode_csc_record` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_complex_ode_csc_release_f64`; copied aliases become invalid.
+
+## complex_ode_csc_info
+
+CSC record info.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `complex_ode_csc_record` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_complex_ode_csc_release_f64`; copied aliases become invalid.
+
+## complex_ode_csc_make
+
+CSC record make.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `c` | `size(indptr)` | 0 |
+| `i` | `size(indices)` | 0 |
+| `z` | `size(data)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `indptr` | `(:)` | `(c)` | unvalidated one-based column pointers |
+| `indices` | `(:)` | `(i)` | unvalidated one-based row indices |
+| `data` | `(:)` | `(z)` | matrix values |
+
+`data` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,z)`.
+
+`handle` is an opaque `complex_ode_csc_record` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_complex_ode_csc_release_f64`; copied aliases become invalid.
+
+## complex_ode_csc_release
+
+CSC record release.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `complex_ode_csc_record` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_complex_ode_csc_release_f64`; copied aliases become invalid.
+
 ## complex_ode_dense
 
 Evaluate retained native dense output; preserve native query statuses.
@@ -124,6 +193,54 @@ Release ownership using `scifort_complex_ode_destroy_f64`; copied aliases become
 ## complex_ode_solve
 
 Solve a native complex initial-value problem and own its result.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `s` | `size(t_span)` | 0 |
+| `n` | `size(y0)` | 0 |
+| `p` | `size(t_eval)` | 0 |
+| `r` | `size(rtol)` | 0 |
+| `a` | `size(atol)` | 0 |
+| `k` | `size(event_terminal)` | 0 |
+| `jrow` | `size(jac_matrix,1)` | 0 |
+| `jcol` | `size(jac_matrix,2)` | 0 |
+| `prow` | `size(jac_pattern,1)` | 0 |
+| `pcol` | `size(jac_pattern,2)` | 0 |
+| `c` | `size(indptr)` | 0 |
+| `z` | `size(indices)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `t_span` | `(:)` | `(s)` | initial/final times; success requires s=2 |
+| `y0` | `(:)` | `(n)` | initial state; native success requires n>=1 |
+| `t_eval` | `(:)` | `(p)` | output times; ignored when has_t_eval=0 |
+| `rtol` | `(:)` | `(r)` | r=0 omits, r=1 broadcasts, otherwise r=n required |
+| `atol` | `(:)` | `(a)` | a=0 omits, a=1 broadcasts, otherwise a=n required |
+| `event_terminal` | `(:)` | `(k)` | 0/1 terminal flags; k=1 scalar, k>=1 vector events |
+| `event_direction` | `(:)` | `(k)` | requested crossing directions |
+| `event_limit` | `(:)` | `(k)` | occurrence limits; 0 unlimited |
+| `jac_matrix` | `(:,:)` | `(jrow,jcol)` | constant complex Jacobian; requires (n,n) when jac_mode=2 |
+| `jac_pattern` | `(:,:)` | `(prow,pcol)` | requires (n,n), 0/1 entries when has_pattern=1 |
+| `indptr` | `(:)` | `(c)` | one-based CSC pointers, c=n+1 when jac_mode=3 |
+| `indices` | `(:)` | `(z)` | CSC row indices in 1..n when jac_mode=3 |
+| `data` | `(:)` | `(z)` | CSC nonzero values for jac_mode=3 |
+
+`y0` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n)`.
+
+`jac_matrix` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,jrow,jcol)`.
+
+`data` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,z)`.
+
+`handle` is an opaque `complex_ode_result` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_complex_ode_destroy_f64`; copied aliases become invalid.
+
+## complex_ode_solve_sparse
+
+Solve with an optional owned CSC Jacobian callback.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
