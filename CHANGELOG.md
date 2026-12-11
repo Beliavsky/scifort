@@ -1,3 +1,13 @@
+## 2026-12-11 - Generated structural inspection and solve interfaces
+
+- Generate all 34 typed structural inspection, packed band reduction and
+  indefinite-system solve methods from 14 reviewed manifests.
+- Preserve integer comparisons, native tolerance/empty/batch behavior, selected
+  triangles, optional transformations and zero-based Python LDL permutations.
+- Document native purpose and assumed-shape contracts. Enable independent debug
+  callers through reviewed recursive inspection adapters and native procedures.
+- Add concurrent, native/C, strict C/C++, reconstruction and regression checks.
+
 ## 2026-12-11 - Generated logical array outputs
 
 - Extend project-independent logical output mappings to assumed-shape ranks

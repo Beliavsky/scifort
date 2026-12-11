@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2926,
+    "array_adapters": 2932,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4220,
-    "python": 4118,
+    "exports": 4226,
+    "python": 4124,
     "scalar": 1192
   },
   "procedures": [
@@ -20125,6 +20125,12 @@
       "python": "tridiagonal_eigen.eigvalsh_tridiagonal"
     },
     {
+      "array_adapter": "scifort_band_reduce_complex_band_to_tridiagonal",
+      "module": "scifort_linalg_banded_tridiagonal",
+      "procedure": "band_to_tridiagonal",
+      "python": "band_reduce_complex.band_to_tridiagonal"
+    },
+    {
       "array_adapter": "scifort_eig_real_basis_real_values_batch_cdf2rdf",
       "module": "scifort_linalg_cdf2rdf",
       "procedure": "cdf2rdf",
@@ -20374,6 +20380,18 @@
       "module": "scifort_linalg_hilbert",
       "procedure": "invhilbert_exact_decimal",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_indefinite_complex_vector_ldl_solve",
+      "module": "scifort_linalg_indefinite_solve",
+      "procedure": "ldl_solve",
+      "python": "indefinite_complex_vector.ldl_solve"
+    },
+    {
+      "array_adapter": "scifort_indefinite_complex_vector_solve_indefinite",
+      "module": "scifort_linalg_indefinite_solve",
+      "procedure": "solve_indefinite",
+      "python": "indefinite_complex_vector.solve_indefinite"
     },
     {
       "array_adapter": "scifort_khatri_rao_c_c_32",
@@ -20740,6 +20758,24 @@
       "module": "scifort_linalg_schur",
       "procedure": "schur_selector",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_matrix_inspect_c_batch_bandwidth",
+      "module": "scifort_linalg_structure",
+      "procedure": "bandwidth",
+      "python": "matrix_inspect_c_batch.bandwidth"
+    },
+    {
+      "array_adapter": "scifort_matrix_inspect_c_batch_ishermitian",
+      "module": "scifort_linalg_structure",
+      "procedure": "ishermitian",
+      "python": "matrix_inspect_c_batch.ishermitian"
+    },
+    {
+      "array_adapter": "scifort_matrix_inspect_c_batch_issymmetric",
+      "module": "scifort_linalg_structure",
+      "procedure": "issymmetric",
+      "python": "matrix_inspect_c_batch.issymmetric"
     },
     {
       "array_adapter": "scifort_complex_cond2_f64",

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4220 |
+| exports | 4226 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2926 |
+| array_adapters | 2932 |
 | elementwise | 1192 |
-| python | 4118 |
+| python | 4124 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2869,6 +2869,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_banded_eigen | eigh_tridiagonal |  |  | scifort_tridiagonal_eigen_eigh_tridiagonal_f64 |  | tridiagonal_eigen.eigh_tridiagonal |
 | scifort_linalg_banded_eigen | eigvals_banded |  |  | scifort_banded_eigen_complex_eigvals_banded_f64 |  | banded_eigen_complex.eigvals_banded |
 | scifort_linalg_banded_eigen | eigvalsh_tridiagonal |  |  | scifort_tridiagonal_eigen_eigvalsh_tridiagonal_f64 |  | tridiagonal_eigen.eigvalsh_tridiagonal |
+| scifort_linalg_banded_tridiagonal | band_to_tridiagonal |  |  | scifort_band_reduce_complex_band_to_tridiagonal |  | band_reduce_complex.band_to_tridiagonal |
 | scifort_linalg_cdf2rdf | cdf2rdf |  |  | scifort_eig_real_basis_real_values_batch_cdf2rdf |  | eig_real_basis_real_values_batch.cdf2rdf |
 | scifort_linalg_circulant | circulant |  |  | scifort_matrix_circulant_complex_circulant_f64 |  | matrix_circulant_complex.circulant |
 | scifort_linalg_circulant | solve_circulant |  |  | scifort_matrix_circulant_complex_matrix_solve_circulant_f64 |  | matrix_circulant_complex_matrix.solve_circulant |
@@ -2910,6 +2911,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_hilbert | hilbert |  |  | scifort_matrix_hilbert_real_hilbert_f64 |  | matrix_hilbert_real.hilbert |
 | scifort_linalg_hilbert | invhilbert |  |  | scifort_matrix_hilbert_i64_invhilbert_i64 |  | matrix_hilbert_i64.invhilbert |
 | scifort_linalg_hilbert | invhilbert_exact_decimal |  |  |  |  |  |
+| scifort_linalg_indefinite_solve | ldl_solve |  |  | scifort_indefinite_complex_vector_ldl_solve |  | indefinite_complex_vector.ldl_solve |
+| scifort_linalg_indefinite_solve | solve_indefinite |  |  | scifort_indefinite_complex_vector_solve_indefinite |  | indefinite_complex_vector.solve_indefinite |
 | scifort_linalg_khatri_rao | khatri_rao |  |  | scifort_khatri_rao_c_c_32 |  | khatri_rao_c_c_32.khatri_rao |
 | scifort_linalg_ldl | ldl |  |  | scifort_ldl_complex_ldl |  | ldl_complex.ldl |
 | scifort_linalg_leslie | leslie |  |  | scifort_matrix_leslie_cc_batch_leslie_f64 |  | matrix_leslie_cc_batch.leslie |
@@ -2969,6 +2972,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_schur | rsf2csf |  |  | scifort_schur_real_rsf2csf_f64 |  | schur_real.rsf2csf |
 | scifort_linalg_schur | schur |  |  | scifort_schur_complex_schur_f64 |  | schur_complex.schur |
 | scifort_linalg_schur | schur_selector |  |  |  |  |  |
+| scifort_linalg_structure | bandwidth |  |  | scifort_matrix_inspect_c_batch_bandwidth |  | matrix_inspect_c_batch.bandwidth |
+| scifort_linalg_structure | ishermitian |  |  | scifort_matrix_inspect_c_batch_ishermitian |  | matrix_inspect_c_batch.ishermitian |
+| scifort_linalg_structure | issymmetric |  |  | scifort_matrix_inspect_c_batch_issymmetric |  | matrix_inspect_c_batch.issymmetric |
 | scifort_linalg_svd | cond2 |  |  | scifort_complex_cond2_f64 |  | svd_complex.cond2 |
 | scifort_linalg_svd | diagsvd |  |  | scifort_diagsvd_f64 |  | svd_real.diagsvd |
 | scifort_linalg_svd | matrix_rank |  |  | scifort_complex_matrix_rank_f64 |  | svd_complex.matrix_rank |

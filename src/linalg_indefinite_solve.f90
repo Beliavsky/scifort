@@ -34,11 +34,18 @@ module scifort_linalg_indefinite_solve
 contains
 
     subroutine ldl_solve_real_vector(lu, d, perm, b, x, status, lower)
-        real(dp), intent(in) :: lu(:, :) !! unpermuted LDL outer factor, shape (n,n)
-        real(dp), intent(in) :: d(:, :) !! 1x1/2x2-block diagonal factor, shape (n,n)
-        integer, intent(in) :: perm(:) !! one-based row permutation from ldl, length n
-        real(dp), intent(in) :: b(:) !! right-hand-side vector, length n
-        real(dp), intent(out) :: x(:) !! solution vector; zero on error
+        !! Solve an indefinite symmetric/Hermitian system using reusable LDL factors.
+        !! @dimension n = size(lu,1)
+        !! @require n >= 0
+        !! n>=0; all coefficient/factor matrices are square; b and x have matching shapes.
+        !! Empty order and zero RHS columns are permitted.
+        !! perm contains each one-based index 1..n once; lu(perm,:) is unit triangular.
+        !! D has disjoint 1x1/2x2 diagonal blocks; factors match lower/hermitian options.
+        real(dp), intent(in) :: lu(:, :) !! shape (n,n); unpermuted LDL outer factor
+        real(dp), intent(in) :: d(:, :) !! shape (n,n); 1x1/2x2-block diagonal factor
+        integer, intent(in) :: perm(:) !! shape (n); one-based row permutation from ldl
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand-side vector
+        real(dp), intent(out) :: x(:) !! shape (n); solution vector; zero on error
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! true for lower LDL (default)
         real(dp), allocatable :: bb(:, :), xx(:, :)
@@ -55,11 +62,20 @@ contains
     end subroutine ldl_solve_real_vector
 
     subroutine ldl_solve_real_matrix(lu, d, perm, b, x, status, lower)
-        real(dp), intent(in) :: lu(:, :) !! unpermuted LDL outer factor, shape (n,n)
-        real(dp), intent(in) :: d(:, :) !! 1x1/2x2-block diagonal factor, shape (n,n)
-        integer, intent(in) :: perm(:) !! one-based row permutation from ldl, length n
-        real(dp), intent(in) :: b(:, :) !! RHS matrix, shape (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions, shape (n,nrhs); zero on error
+        !! Solve an indefinite symmetric/Hermitian system using reusable LDL factors.
+        !! @dimension n = size(lu,1)
+        !! @require n >= 0
+        !! @dimension nrhs = size(b,2)
+        !! @require nrhs >= 0
+        !! n>=0; all coefficient/factor matrices are square; b and x have matching shapes.
+        !! Empty order and zero RHS columns are permitted.
+        !! perm contains each one-based index 1..n once; lu(perm,:) is unit triangular.
+        !! D has disjoint 1x1/2x2 diagonal blocks; factors match lower/hermitian options.
+        real(dp), intent(in) :: lu(:, :) !! shape (n,n); unpermuted LDL outer factor
+        real(dp), intent(in) :: d(:, :) !! shape (n,n); 1x1/2x2-block diagonal factor
+        integer, intent(in) :: perm(:) !! shape (n); one-based row permutation from ldl
+        real(dp), intent(in) :: b(:, :) !! shape (n,nrhs); RHS matrix
+        real(dp), intent(out) :: x(:, :) !! shape (n,nrhs); solutions; zero on error
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! true for lower LDL (default)
         complex(dp), allocatable :: xc(:, :)
@@ -79,11 +95,18 @@ contains
     end subroutine ldl_solve_real_matrix
 
     subroutine ldl_solve_complex_vector(lu, d, perm, b, x, status, lower, hermitian)
-        complex(dp), intent(in) :: lu(:, :) !! unpermuted LDL outer factor, shape (n,n)
-        complex(dp), intent(in) :: d(:, :) !! 1x1/2x2-block diagonal factor, shape (n,n)
-        integer, intent(in) :: perm(:) !! one-based row permutation from ldl, length n
-        complex(dp), intent(in) :: b(:) !! RHS vector, length n
-        complex(dp), intent(out) :: x(:) !! solution vector; zero on error
+        !! Solve an indefinite symmetric/Hermitian system using reusable LDL factors.
+        !! @dimension n = size(lu,1)
+        !! @require n >= 0
+        !! n>=0; all coefficient/factor matrices are square; b and x have matching shapes.
+        !! Empty order and zero RHS columns are permitted.
+        !! perm contains each one-based index 1..n once; lu(perm,:) is unit triangular.
+        !! D has disjoint 1x1/2x2 diagonal blocks; factors match lower/hermitian options.
+        complex(dp), intent(in) :: lu(:, :) !! shape (n,n); unpermuted LDL outer factor
+        complex(dp), intent(in) :: d(:, :) !! shape (n,n); 1x1/2x2-block diagonal factor
+        integer, intent(in) :: perm(:) !! shape (n); one-based row permutation from ldl
+        complex(dp), intent(in) :: b(:) !! shape (n); RHS vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution vector; zero on error
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! true for lower LDL (default)
         logical, intent(in), optional :: hermitian !! conjugate transpose (default true)
@@ -101,11 +124,20 @@ contains
     end subroutine ldl_solve_complex_vector
 
     subroutine ldl_solve_complex_matrix(lu, d, perm, b, x, status, lower, hermitian)
-        complex(dp), intent(in) :: lu(:, :) !! outer factor from ldl, shape (n,n)
-        complex(dp), intent(in) :: d(:, :) !! block-diagonal matrix from ldl, shape (n,n)
-        integer, intent(in) :: perm(:) !! one-based row indices making lu(perm,:) triangular
-        complex(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solutions, shape (n,nrhs); zero on failure
+        !! Solve an indefinite symmetric/Hermitian system using reusable LDL factors.
+        !! @dimension n = size(lu,1)
+        !! @require n >= 0
+        !! @dimension nrhs = size(b,2)
+        !! @require nrhs >= 0
+        !! n>=0; all coefficient/factor matrices are square; b and x have matching shapes.
+        !! Empty order and zero RHS columns are permitted.
+        !! perm contains each one-based index 1..n once; lu(perm,:) is unit triangular.
+        !! D has disjoint 1x1/2x2 diagonal blocks; factors match lower/hermitian options.
+        complex(dp), intent(in) :: lu(:, :) !! shape (n,n); outer factor from ldl
+        complex(dp), intent(in) :: d(:, :) !! shape (n,n); block-diagonal matrix from ldl
+        integer, intent(in) :: perm(:) !! shape (n); one-based row indices making lu(perm,:) triangular
+        complex(dp), intent(in) :: b(:, :) !! shape (n,nrhs); right-hand sides
+        complex(dp), intent(out) :: x(:, :) !! shape (n,nrhs); solutions; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! lower outer triangle (default true)
         logical, intent(in), optional :: hermitian !! use adjoint (default true), else transpose
@@ -237,9 +269,15 @@ contains
     end subroutine ldl_solve_complex_matrix
 
     subroutine solve_indefinite_real_vector(a, b, x, status, lower)
-        real(dp), intent(in) :: a(:, :) !! symmetric matrix; selected triangle authoritative
-        real(dp), intent(in) :: b(:) !! right-hand side, length n
-        real(dp), intent(out) :: x(:) !! solution, length n; zero on failure
+        !! Solve an indefinite symmetric/Hermitian system by factoring and substituting.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; all coefficient/factor matrices are square; b and x have matching shapes.
+        !! Empty order and zero RHS columns are permitted.
+        !! Only the selected input triangle is authoritative.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); symmetric matrix; selected triangle authoritative
+        real(dp), intent(in) :: b(:) !! shape (n); right-hand side
+        real(dp), intent(out) :: x(:) !! shape (n); solution; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! true for lower input triangle (default)
         real(dp), allocatable :: bb(:, :), xx(:, :)
@@ -256,9 +294,17 @@ contains
     end subroutine solve_indefinite_real_vector
 
     subroutine solve_indefinite_real_matrix(a, b, x, status, lower)
-        real(dp), intent(in) :: a(:, :) !! symmetric matrix; selected triangle authoritative
-        real(dp), intent(in) :: b(:, :) !! right-hand sides, shape (n,nrhs)
-        real(dp), intent(out) :: x(:, :) !! solutions, shape (n,nrhs); zero on failure
+        !! Solve an indefinite symmetric/Hermitian system by factoring and substituting.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension nrhs = size(b,2)
+        !! @require nrhs >= 0
+        !! n>=0; all coefficient/factor matrices are square; b and x have matching shapes.
+        !! Empty order and zero RHS columns are permitted.
+        !! Only the selected input triangle is authoritative.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); symmetric matrix; selected triangle authoritative
+        real(dp), intent(in) :: b(:, :) !! shape (n,nrhs); right-hand sides
+        real(dp), intent(out) :: x(:, :) !! shape (n,nrhs); solutions; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! true for lower input triangle (default)
         real(dp), allocatable :: lu(:, :), d(:, :)
@@ -277,9 +323,15 @@ contains
     end subroutine solve_indefinite_real_matrix
 
     subroutine solve_indefinite_complex_vector(a, b, x, status, lower, hermitian)
-        complex(dp), intent(in) :: a(:, :) !! Hermitian or complex symmetric matrix
-        complex(dp), intent(in) :: b(:) !! RHS vector, length n
-        complex(dp), intent(out) :: x(:) !! solution vector; zero on failure
+        !! Solve an indefinite symmetric/Hermitian system by factoring and substituting.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; all coefficient/factor matrices are square; b and x have matching shapes.
+        !! Empty order and zero RHS columns are permitted.
+        !! Only the selected input triangle is authoritative.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); Hermitian or complex symmetric matrix
+        complex(dp), intent(in) :: b(:) !! shape (n); RHS vector
+        complex(dp), intent(out) :: x(:) !! shape (n); solution vector; zero on failure
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! true for lower input triangle (default)
         logical, intent(in), optional :: hermitian !! true for Hermitian (default)
@@ -297,9 +349,17 @@ contains
     end subroutine solve_indefinite_complex_vector
 
     subroutine solve_indefinite_complex_matrix(a, b, x, status, lower, hermitian)
-        complex(dp), intent(in) :: a(:, :) !! Hermitian or complex symmetric matrix
-        complex(dp), intent(in) :: b(:, :) !! RHS matrix, shape (n,nrhs)
-        complex(dp), intent(out) :: x(:, :) !! solution matrix, shape (n,nrhs); zero on error
+        !! Solve an indefinite symmetric/Hermitian system by factoring and substituting.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! @dimension nrhs = size(b,2)
+        !! @require nrhs >= 0
+        !! n>=0; all coefficient/factor matrices are square; b and x have matching shapes.
+        !! Empty order and zero RHS columns are permitted.
+        !! Only the selected input triangle is authoritative.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); Hermitian or complex symmetric matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (n,nrhs); RHS matrix
+        complex(dp), intent(out) :: x(:, :) !! shape (n,nrhs); solution matrix; zero on error
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: lower !! true for lower input triangle (default)
         logical, intent(in), optional :: hermitian !! true for Hermitian (default)

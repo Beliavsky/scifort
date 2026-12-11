@@ -1,0 +1,2053 @@
+[
+  {
+    "group": "matrix_inspect_i32",
+    "method": "bandwidth",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {},
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2,
+          1,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0,
+          4
+        ],
+        "category": "i32"
+      }
+    },
+    "expected": {
+      "lower": {
+        "shape": [],
+        "values": [
+          1
+        ],
+        "category": "i"
+      },
+      "upper": {
+        "shape": [],
+        "values": [
+          1
+        ],
+        "category": "i"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i32",
+    "method": "issymmetric",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2,
+          1,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0,
+          4
+        ],
+        "category": "i32"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [],
+        "values": [
+          true
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i32",
+    "method": "ishermitian",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2,
+          1,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0,
+          4
+        ],
+        "category": "i32"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [],
+        "values": [
+          true
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i32_batch",
+    "method": "bandwidth",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {},
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          4
+        ],
+        "category": "i32"
+      }
+    },
+    "expected": {
+      "lower": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "category": "i"
+      },
+      "upper": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          1
+        ],
+        "category": "i"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i32_batch",
+    "method": "issymmetric",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          4
+        ],
+        "category": "i32"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [
+          2
+        ],
+        "values": [
+          true,
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i32_batch",
+    "method": "ishermitian",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          4
+        ],
+        "category": "i32"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [
+          2
+        ],
+        "values": [
+          true,
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i64",
+    "method": "bandwidth",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {},
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2,
+          9007199254740994,
+          0,
+          9007199254740993,
+          3,
+          0,
+          0,
+          0,
+          4
+        ],
+        "category": "i64"
+      }
+    },
+    "expected": {
+      "lower": {
+        "shape": [],
+        "values": [
+          1
+        ],
+        "category": "i"
+      },
+      "upper": {
+        "shape": [],
+        "values": [
+          1
+        ],
+        "category": "i"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i64",
+    "method": "issymmetric",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2,
+          9007199254740994,
+          0,
+          9007199254740993,
+          3,
+          0,
+          0,
+          0,
+          4
+        ],
+        "category": "i64"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [],
+        "values": [
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i64",
+    "method": "ishermitian",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2,
+          9007199254740994,
+          0,
+          9007199254740993,
+          3,
+          0,
+          0,
+          0,
+          4
+        ],
+        "category": "i64"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [],
+        "values": [
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i64_batch",
+    "method": "bandwidth",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {},
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2,
+          2,
+          9007199254740994,
+          0,
+          0,
+          1,
+          9007199254740993,
+          1,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          4
+        ],
+        "category": "i64"
+      }
+    },
+    "expected": {
+      "lower": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "category": "i"
+      },
+      "upper": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          1
+        ],
+        "category": "i"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i64_batch",
+    "method": "issymmetric",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2,
+          2,
+          9007199254740994,
+          0,
+          0,
+          1,
+          9007199254740993,
+          1,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          4
+        ],
+        "category": "i64"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [
+          2
+        ],
+        "values": [
+          false,
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_i64_batch",
+    "method": "ishermitian",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2,
+          2,
+          9007199254740994,
+          0,
+          0,
+          1,
+          9007199254740993,
+          1,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          4
+        ],
+        "category": "i64"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [
+          2
+        ],
+        "values": [
+          false,
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_r",
+    "method": "bandwidth",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {},
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          1.0,
+          0.0,
+          1.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "lower": {
+        "shape": [],
+        "values": [
+          1
+        ],
+        "category": "i"
+      },
+      "upper": {
+        "shape": [],
+        "values": [
+          1
+        ],
+        "category": "i"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_r",
+    "method": "issymmetric",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          1.0,
+          0.0,
+          1.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [],
+        "values": [
+          true
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_r",
+    "method": "ishermitian",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          1.0,
+          0.0,
+          1.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [],
+        "values": [
+          true
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_r_batch",
+    "method": "bandwidth",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {},
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          3.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          4.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "lower": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "category": "i"
+      },
+      "upper": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          1
+        ],
+        "category": "i"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_r_batch",
+    "method": "issymmetric",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          3.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          4.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [
+          2
+        ],
+        "values": [
+          true,
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_r_batch",
+    "method": "ishermitian",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          2.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          3.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          4.0,
+          4.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [
+          2
+        ],
+        "values": [
+          true,
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_c",
+    "method": "bandwidth",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {},
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.2,
+          0.0,
+          0.0,
+          1.0,
+          0.2,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "lower": {
+        "shape": [],
+        "values": [
+          1
+        ],
+        "category": "i"
+      },
+      "upper": {
+        "shape": [],
+        "values": [
+          1
+        ],
+        "category": "i"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_c",
+    "method": "issymmetric",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.2,
+          0.0,
+          0.0,
+          1.0,
+          0.2,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [],
+        "values": [
+          true
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_c",
+    "method": "ishermitian",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.2,
+          0.0,
+          0.0,
+          1.0,
+          0.2,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [],
+        "values": [
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_c_batch",
+    "method": "bandwidth",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {},
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          2.0,
+          0.0,
+          1.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.2,
+          1.0,
+          0.2,
+          3.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          4.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "lower": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "category": "i"
+      },
+      "upper": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          1
+        ],
+        "category": "i"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_c_batch",
+    "method": "issymmetric",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          2.0,
+          0.0,
+          1.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.2,
+          1.0,
+          0.2,
+          3.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          4.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [
+          2
+        ],
+        "values": [
+          true,
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "matrix_inspect_c_batch",
+    "method": "ishermitian",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 3,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "atol": 0.0,
+      "rtol": 0.0
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "values": [
+          2.0,
+          0.0,
+          2.0,
+          0.0,
+          1.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.2,
+          1.0,
+          0.2,
+          3.0,
+          0.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          4.0,
+          0.0,
+          4.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "result_value": {
+        "shape": [
+          2
+        ],
+        "values": [
+          false,
+          false
+        ],
+        "category": "l"
+      }
+    }
+  },
+  {
+    "group": "indefinite_real_matrix",
+    "method": "ldl_solve",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true
+    },
+    "inputs": {
+      "b": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          1.0,
+          4.0,
+          2.0
+        ],
+        "category": "r"
+      },
+      "lu": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "category": "r"
+      },
+      "d": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "category": "r"
+      },
+      "perm": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "category": "i"
+      }
+    },
+    "expected": {
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          2.0,
+          4.0
+        ],
+        "category": "r"
+      }
+    }
+  },
+  {
+    "group": "indefinite_real_matrix",
+    "method": "solve_indefinite",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true
+    },
+    "inputs": {
+      "b": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          1.0,
+          4.0,
+          2.0
+        ],
+        "category": "r"
+      },
+      "a": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          2.0,
+          2.0,
+          4.0
+        ],
+        "category": "r"
+      }
+    }
+  },
+  {
+    "group": "indefinite_real_vector",
+    "method": "ldl_solve",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true
+    },
+    "inputs": {
+      "b": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          1.0
+        ],
+        "category": "r"
+      },
+      "lu": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "category": "r"
+      },
+      "d": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "category": "r"
+      },
+      "perm": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "category": "i"
+      }
+    },
+    "expected": {
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "category": "r"
+      }
+    }
+  },
+  {
+    "group": "indefinite_real_vector",
+    "method": "solve_indefinite",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true
+    },
+    "inputs": {
+      "b": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          1.0
+        ],
+        "category": "r"
+      },
+      "a": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          2.0
+        ],
+        "category": "r"
+      }
+    }
+  },
+  {
+    "group": "band_reduce_real",
+    "method": "band_to_tridiagonal",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true
+    },
+    "inputs": {
+      "ab": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          1.0,
+          3.0,
+          0.0
+        ],
+        "category": "r"
+      }
+    },
+    "expected": {
+      "d": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          3.0
+        ],
+        "category": "r"
+      },
+      "e": {
+        "shape": [
+          1
+        ],
+        "values": [
+          1.0
+        ],
+        "category": "r"
+      }
+    }
+  },
+  {
+    "group": "indefinite_complex_matrix",
+    "method": "ldl_solve",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true,
+      "hermitian": true
+    },
+    "inputs": {
+      "b": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.9,
+          -0.9,
+          0.95,
+          0.45,
+          3.8,
+          -1.8,
+          1.9,
+          0.9
+        ],
+        "category": "c"
+      },
+      "lu": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "category": "c"
+      },
+      "d": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          0.0,
+          1.0,
+          0.2,
+          1.0,
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "category": "c"
+      },
+      "perm": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "category": "i"
+      }
+    },
+    "expected": {
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          2.0,
+          -0.5,
+          2.0,
+          0.5,
+          4.0,
+          -1.0
+        ],
+        "category": "c"
+      }
+    }
+  },
+  {
+    "group": "indefinite_complex_matrix",
+    "method": "solve_indefinite",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true,
+      "hermitian": true
+    },
+    "inputs": {
+      "b": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.9,
+          -0.9,
+          0.95,
+          0.45,
+          3.8,
+          -1.8,
+          1.9,
+          0.9
+        ],
+        "category": "c"
+      },
+      "a": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          0.0,
+          1.0,
+          0.2,
+          1.0,
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "x": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          2.0,
+          -0.5,
+          2.0,
+          0.5,
+          4.0,
+          -1.0
+        ],
+        "category": "c"
+      }
+    }
+  },
+  {
+    "group": "indefinite_complex_vector",
+    "method": "ldl_solve",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true,
+      "hermitian": true
+    },
+    "inputs": {
+      "b": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.9,
+          -0.9,
+          0.95,
+          0.45
+        ],
+        "category": "c"
+      },
+      "lu": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "category": "c"
+      },
+      "d": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          0.0,
+          1.0,
+          0.2,
+          1.0,
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "category": "c"
+      },
+      "perm": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1,
+          2
+        ],
+        "category": "i"
+      }
+    },
+    "expected": {
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          2.0,
+          -0.5
+        ],
+        "category": "c"
+      }
+    }
+  },
+  {
+    "group": "indefinite_complex_vector",
+    "method": "solve_indefinite",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true,
+      "hermitian": true
+    },
+    "inputs": {
+      "b": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.9,
+          -0.9,
+          0.95,
+          0.45
+        ],
+        "category": "c"
+      },
+      "a": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          0.0,
+          1.0,
+          0.2,
+          1.0,
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "x": {
+        "shape": [
+          2
+        ],
+        "values": [
+          1.0,
+          0.25,
+          2.0,
+          -0.5
+        ],
+        "category": "c"
+      }
+    }
+  },
+  {
+    "group": "band_reduce_complex",
+    "method": "band_to_tridiagonal",
+    "dimensions": {
+      "batch": 2,
+      "m": 3,
+      "n": 2,
+      "nrhs": 2,
+      "ld": 2,
+      "ne": 1
+    },
+    "options": {
+      "lower": true
+    },
+    "inputs": {
+      "ab": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          0.2,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "category": "c"
+      }
+    },
+    "expected": {
+      "d": {
+        "shape": [
+          2
+        ],
+        "values": [
+          2.0,
+          3.0
+        ],
+        "category": "r"
+      },
+      "e": {
+        "shape": [
+          1
+        ],
+        "values": [
+          1.019803902718557
+        ],
+        "category": "r"
+      }
+    }
+  }
+]

@@ -21,11 +21,21 @@ module scifort_linalg_banded_tridiagonal
 contains
 
     subroutine band_to_tridiagonal_real(ab, d, e, status, q, lower)
-        real(dp), intent(in) :: ab(:, :) !! SciPy upper/lower packed symmetric matrix, (kd+1,n)
-        real(dp), intent(out) :: d(:) !! tridiagonal diagonal, shape (n)
-        real(dp), intent(out) :: e(:) !! nonnegative tridiagonal offdiagonal, shape (n-1)
+        !! Reduce a packed symmetric/Hermitian band to real tridiagonal form by Givens bulge chasing.
+        !! @dimension ld = size(ab,1)
+        !! @require ld >= 1
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension ne = size(e,1)
+        !! @require ne >= 0
+        !! ld=size(ab,1)>=1; n=size(ab,2)>=0; ne=max(0,n-1).
+        !! AB follows upper/lower packed storage; unused packed slots are ignored.
+        !! Optional Q is square of order n, including zero; e is nonnegative on success.
+        real(dp), intent(in) :: ab(:, :) !! shape (ld,n); SciPy upper/lower packed symmetric matrix, (kd+1,n)
+        real(dp), intent(out) :: d(:) !! shape (n); tridiagonal diagonal
+        real(dp), intent(out) :: e(:) !! shape (ne); nonnegative tridiagonal offdiagonal
         integer, intent(out) :: status !! SciFort linalg status
-        real(dp), intent(out), optional :: q(:, :) !! orthogonal similarity matrix, shape (n,n)
+        real(dp), intent(out), optional :: q(:, :) !! shape (n,n); orthogonal similarity matrix
         logical, intent(in), optional :: lower !! lower-packed storage, default false
 
         real(dp), allocatable :: work(:, :), phases(:)
@@ -135,11 +145,21 @@ contains
     end subroutine band_to_tridiagonal_real
 
     subroutine band_to_tridiagonal_complex(ab, d, e, status, q, lower)
-        complex(dp), intent(in) :: ab(:, :) !! SciPy-packed Hermitian bands, shape (kd+1,n)
-        real(dp), intent(out) :: d(:) !! real diagonal of reduced tridiagonal, shape (n)
-        real(dp), intent(out) :: e(:) !! nonnegative offdiagonal, shape (n-1)
+        !! Reduce a packed symmetric/Hermitian band to real tridiagonal form by Givens bulge chasing.
+        !! @dimension ld = size(ab,1)
+        !! @require ld >= 1
+        !! @dimension n = size(ab,2)
+        !! @require n >= 0
+        !! @dimension ne = size(e,1)
+        !! @require ne >= 0
+        !! ld=size(ab,1)>=1; n=size(ab,2)>=0; ne=max(0,n-1).
+        !! AB follows upper/lower packed storage; unused packed slots are ignored.
+        !! Optional Q is square of order n, including zero; e is nonnegative on success.
+        complex(dp), intent(in) :: ab(:, :) !! shape (ld,n); SciPy-packed Hermitian bands
+        real(dp), intent(out) :: d(:) !! shape (n); real diagonal of reduced tridiagonal
+        real(dp), intent(out) :: e(:) !! shape (ne); nonnegative offdiagonal
         integer, intent(out) :: status !! SciFort linalg status
-        complex(dp), intent(out), optional :: q(:, :) !! unitary similarity factor, shape (n,n)
+        complex(dp), intent(out), optional :: q(:, :) !! shape (n,n); unitary similarity factor
         logical, intent(in), optional :: lower !! use lower packed storage, default false
 
         complex(dp), allocatable :: work(:, :), phases(:)
@@ -260,7 +280,10 @@ contains
     end subroutine band_to_tridiagonal_complex
 
     pure function get_band_real(work,i,j) result(value)
-        real(dp), intent(in) :: work(0:,:) !! lower symmetric band including bulge
+        !! Read an entry using symmetric/Hermitian packed band storage.
+        !! width=size(work,1)>=0; n=size(work,2)>=0; 1<=i,j<=n.
+        !! The first work index runs from 0 through width-1.
+        real(dp), intent(in) :: work(0:,:) !! shape (width,n); lower symmetric band including bulge
         integer, intent(in) :: i !! row index
         integer, intent(in) :: j !! column index
         real(dp) :: value
@@ -277,7 +300,10 @@ contains
     end function get_band_real
 
     subroutine put_band_real(work,i,j,value,status)
-        real(dp), intent(inout) :: work(0:,:) !! lower symmetric band including bulge
+        !! Write an entry using symmetric/Hermitian packed band storage.
+        !! width=size(work,1)>=0; n=size(work,2)>=0; 1<=i,j<=n.
+        !! The first work index runs from 0 through width-1.
+        real(dp), intent(inout) :: work(0:,:) !! shape (width,n); lower symmetric band including bulge
         integer, intent(in) :: i !! row index
         integer, intent(in) :: j !! column index
         real(dp), intent(in) :: value !! symmetric matrix entry (i,j)
@@ -298,7 +324,10 @@ contains
     end subroutine put_band_real
 
     subroutine apply_rotation_real(work,p,c,s,status)
-        real(dp), intent(inout) :: work(0:,:) !! lower symmetric band plus transient bulge
+        !! Apply a two-column Givens similarity within the active band and transient bulge.
+        !! width=size(work,1)>=2; n=size(work,2)>=2; 1<=p<n.
+        !! The first work index runs from 0 through width-1.
+        real(dp), intent(inout) :: work(0:,:) !! shape (width,n); lower symmetric band plus transient bulge
         integer, intent(in) :: p !! first rotated column, followed by p+1
         real(dp), intent(in) :: c !! cosine parameter of the Givens rotation
         real(dp), intent(in) :: s !! sine parameter of the Givens rotation
@@ -342,7 +371,10 @@ contains
     end subroutine apply_rotation_real
 
     pure function get_band(work,i,j) result(value)
-        complex(dp), intent(in) :: work(0:,:) !! lower Hermitian band including bulge row
+        !! Read an entry using symmetric/Hermitian packed band storage.
+        !! width=size(work,1)>=0; n=size(work,2)>=0; 1<=i,j<=n.
+        !! The first work index runs from 0 through width-1.
+        complex(dp), intent(in) :: work(0:,:) !! shape (width,n); lower Hermitian band including bulge row
         integer, intent(in) :: i !! row index
         integer, intent(in) :: j !! column index
         complex(dp) :: value
@@ -359,7 +391,10 @@ contains
     end function get_band
 
     subroutine put_band(work,i,j,value,status)
-        complex(dp), intent(inout) :: work(0:,:) !! lower Hermitian band including bulge row
+        !! Write an entry using symmetric/Hermitian packed band storage.
+        !! width=size(work,1)>=0; n=size(work,2)>=0; 1<=i,j<=n.
+        !! The first work index runs from 0 through width-1.
+        complex(dp), intent(inout) :: work(0:,:) !! shape (width,n); lower Hermitian band including bulge row
         integer, intent(in) :: i !! row index
         integer, intent(in) :: j !! column index
         complex(dp), intent(in) :: value !! matrix entry A(i,j)
@@ -382,7 +417,10 @@ contains
     end subroutine put_band
 
     subroutine apply_rotation(work,p,c,s,status)
-        complex(dp), intent(inout) :: work(0:,:) !! lower Hermitian band plus transient bulge
+        !! Apply a two-column Givens similarity within the active band and transient bulge.
+        !! width=size(work,1)>=2; n=size(work,2)>=2; 1<=p<n.
+        !! The first work index runs from 0 through width-1.
+        complex(dp), intent(inout) :: work(0:,:) !! shape (width,n); lower Hermitian band plus transient bulge
         integer, intent(in) :: p !! first rotated column, second is p+1
         complex(dp), intent(in) :: c !! G(1,1)=c, G(2,2)=conjg(c)
         complex(dp), intent(in) :: s !! G(2,1)=s, G(1,2)=-conjg(s)

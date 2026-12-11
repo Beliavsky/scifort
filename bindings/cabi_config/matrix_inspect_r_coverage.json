@@ -1,0 +1,171 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "lower",
+        "upper",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "n"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "bandwidth_r_2",
+      "optional_promoted_to_required": [],
+      "procedure": "bandwidth",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_inspect_r_bandwidth"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "result_value",
+        "status",
+        "has_atol",
+        "atol",
+        "has_rtol",
+        "rtol"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "result_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "ishermitian_r_2",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "rtol": "has_rtol"
+      },
+      "procedure": "ishermitian",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_inspect_r_ishermitian"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "result_value",
+        "status",
+        "has_atol",
+        "atol",
+        "has_rtol",
+        "rtol"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "result_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "issymmetric_r_2",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "rtol": "has_rtol"
+      },
+      "procedure": "issymmetric",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_inspect_r_issymmetric"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_structure.f90",
+  "source_sha256": "6bbed04fdc5c7e19c0d8c5f9b4c4b296b33111ddb570419656ee2228ba05949d"
+}

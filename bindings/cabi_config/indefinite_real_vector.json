@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_indefinite_solve.f90",
+  "module": "scifort_linalg_indefinite_solve",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_indefinite_real_vector",
+  "header_guard": "SCIFORT_GENERATED_INDEFINITE_REAL_VECTOR_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "ldl_solve": "ldl_solve_real_vector",
+    "solve_indefinite": "solve_indefinite_real_vector"
+  },
+  "subroutines": {
+    "ldl_solve": {
+      "symbol": "scifort_indefinite_real_vector_ldl_solve",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "lu": [
+          "n",
+          "n"
+        ],
+        "d": [
+          "n",
+          "n"
+        ],
+        "perm": [
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve an indefinite symmetric/Hermitian system using reusable LDL factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "lu": "unpermuted LDL outer factor",
+        "d": "1x1/2x2-block diagonal factor",
+        "perm": "one-based row permutation from ldl",
+        "b": "right-hand-side vector",
+        "x": "solution vector; zero on error",
+        "status": "linalg_status_* outcome",
+        "lower": "true for lower LDL (default)"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "solve_indefinite": {
+      "symbol": "scifort_indefinite_real_vector_solve_indefinite",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Solve an indefinite symmetric/Hermitian system by factoring and substituting.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "symmetric matrix; selected triangle authoritative",
+        "b": "right-hand side",
+        "x": "solution; zero on failure",
+        "status": "linalg_status_* outcome",
+        "lower": "true for lower input triangle (default)"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "candidate n extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/indefinite_real_vector_generated.f90",
+    "header": "include/scifort_generated_indefinite_real_vector.h",
+    "coverage": "bindings/cabi_config/indefinite_real_vector_coverage.json",
+    "shape_documentation": "docs/indefinite_real_vector_shapes.md"
+  }
+}

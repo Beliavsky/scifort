@@ -3,6 +3,8 @@
 !
 ! Scalar and single-batch structural matrix inspection.
 ! Independent implementation of the defining diagonal and symmetry tests.
+! Explicit recursion permits independent callers with debug recursion checks;
+! every procedure uses local state and reads only immutable module constants.
 module scifort_linalg_structure
     use, intrinsic :: iso_fortran_env, only : int32, int64
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
@@ -47,7 +49,7 @@ module scifort_linalg_structure
 
 contains
 
-    pure logical function valid_tolerances(atol, rtol) result(ok)
+    pure recursive logical function valid_tolerances(atol, rtol) result(ok)
         real(dp), intent(in), optional :: atol !! absolute comparison tolerance, finite >=0
         real(dp), intent(in), optional :: rtol !! relative comparison tolerance, finite >=0
 
@@ -62,7 +64,7 @@ contains
         end if
     end function valid_tolerances
 
-    pure logical function close_i32(a, b) result(ok)
+    pure recursive logical function close_i32(a, b) result(ok)
         integer(int32), intent(in) :: a !! first entry
         integer(int32), intent(in) :: b !! reference entry
 
@@ -71,7 +73,7 @@ contains
         ok = a == b
     end function close_i32
 
-    pure logical function close_i64(a, b) result(ok)
+    pure recursive logical function close_i64(a, b) result(ok)
         integer(int64), intent(in) :: a !! first entry
         integer(int64), intent(in) :: b !! reference entry
 
@@ -79,7 +81,7 @@ contains
         ok = a == b
     end function close_i64
 
-    pure logical function close_r(a, b, at, rt, approximate) result(ok)
+    pure recursive logical function close_r(a, b, at, rt, approximate) result(ok)
         real(dp), intent(in) :: a !! first entry
         real(dp), intent(in) :: b !! reference entry
         real(dp), intent(in) :: at !! nonnegative absolute tolerance
@@ -105,7 +107,7 @@ contains
         end if
     end function close_r
 
-    pure logical function close_c(a, b, at, rt, approximate) result(ok)
+    pure recursive logical function close_c(a, b, at, rt, approximate) result(ok)
         complex(dp), intent(in) :: a !! first entry
         complex(dp), intent(in) :: b !! reference entry
         real(dp), intent(in) :: at !! nonnegative absolute tolerance
@@ -133,8 +135,10 @@ contains
         end if
     end function close_c
 
-    pure logical function inspect_i32(a) result(ok)
-        integer(int32), intent(in) :: a(:, :) !! square input matrix
+    pure recursive logical function inspect_i32(a) result(ok)
+        !! Inspect a square matrix after caller validation of shape and tolerances.
+        !! n=size(a,1)=size(a,2)>=0; empty matrices satisfy the symmetry test.
+        integer(int32), intent(in) :: a(:, :) !! shape (n,n); square input matrix
         integer :: i, j, n
 
         ok = .false.
@@ -148,8 +152,10 @@ contains
         ok = .true.
     end function inspect_i32
 
-    pure logical function inspect_i64(a) result(ok)
-        integer(int64), intent(in) :: a(:, :) !! square input matrix
+    pure recursive logical function inspect_i64(a) result(ok)
+        !! Inspect a square matrix after caller validation of shape and tolerances.
+        !! n=size(a,1)=size(a,2)>=0; empty matrices satisfy the symmetry test.
+        integer(int64), intent(in) :: a(:, :) !! shape (n,n); square input matrix
         integer :: i, j, n
 
         ok = .false.
@@ -163,8 +169,10 @@ contains
         ok = .true.
     end function inspect_i64
 
-    pure logical function inspect_r(a, at, rt, approximate) result(ok)
-        real(dp), intent(in) :: a(:, :) !! square input matrix
+    pure recursive logical function inspect_r(a, at, rt, approximate) result(ok)
+        !! Inspect a square matrix after caller validation of shape and tolerances.
+        !! n=size(a,1)=size(a,2)>=0; empty matrices satisfy the symmetry test.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square input matrix
         real(dp), intent(in) :: at !! nonnegative absolute tolerance
         real(dp), intent(in) :: rt !! nonnegative relative tolerance
         logical, intent(in) :: approximate !! true if any tolerance is positive
@@ -190,8 +198,10 @@ contains
         ok = .true.
     end function inspect_r
 
-    pure logical function inspect_c(a, hermitian, at, rt, approximate) result(ok)
-        complex(dp), intent(in) :: a(:, :) !! square input matrix
+    pure recursive logical function inspect_c(a, hermitian, at, rt, approximate) result(ok)
+        !! Inspect a square matrix after caller validation of shape and tolerances.
+        !! n=size(a,1)=size(a,2)>=0; empty matrices satisfy the symmetry test.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square input matrix
         logical, intent(in) :: hermitian !! conjugate transpose instead of transpose
         real(dp), intent(in) :: at !! nonnegative absolute tolerance
         real(dp), intent(in) :: rt !! nonnegative relative tolerance
@@ -225,8 +235,14 @@ contains
         ok = .true.
     end function inspect_c
 
-    pure subroutine bandwidth_i32_2(a, lower, upper, status)
-        integer(int32), intent(in) :: a(:, :) !! matrix or one-batch matrix array
+    pure recursive subroutine bandwidth_i32_2(a, lower, upper, status)
+        !! Measure lower and upper matrix bandwidth using the native structural inspection convention.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! m,n>=0; arbitrary rectangular matrices, including empty/singleton extents, are permitted.
+        integer(int32), intent(in) :: a(:, :) !! shape (m,n); matrix or one-batch matrix array
         integer, intent(out) :: lower !! lower bandwidth(s), >=0
         integer, intent(out) :: upper !! upper bandwidth(s), >=0
         integer, intent(out) :: status !! success or invalid_shape
@@ -252,10 +268,19 @@ contains
         end do
     end subroutine bandwidth_i32_2
 
-    pure subroutine bandwidth_i32_3(a, lower, upper, status)
-        integer(int32), intent(in) :: a(:, :, :) !! matrix or one-batch matrix array
-        integer, intent(out) :: lower(:) !! lower bandwidth(s), >=0
-        integer, intent(out) :: upper(:) !! upper bandwidth(s), >=0
+    pure recursive subroutine bandwidth_i32_3(a, lower, upper, status)
+        !! Measure lower and upper matrix bandwidth using the native structural inspection convention.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension n = size(a,3)
+        !! @require n >= 0
+        !! m,n>=0; arbitrary rectangular matrices, including empty/singleton extents, are permitted.
+        !! batch>=1; lower and upper have one result per matrix.
+        integer(int32), intent(in) :: a(:, :, :) !! shape (batch,m,n); matrix or one-batch matrix array
+        integer, intent(out) :: lower(:) !! shape (batch); lower bandwidth(s), >=0
+        integer, intent(out) :: upper(:) !! shape (batch); upper bandwidth(s), >=0
         integer, intent(out) :: status !! success or invalid_shape
         integer :: batch, b, status_one
 
@@ -271,8 +296,14 @@ contains
         status = linalg_status_success
     end subroutine bandwidth_i32_3
 
-    pure subroutine bandwidth_i64_2(a, lower, upper, status)
-        integer(int64), intent(in) :: a(:, :) !! matrix or one-batch matrix array
+    pure recursive subroutine bandwidth_i64_2(a, lower, upper, status)
+        !! Measure lower and upper matrix bandwidth using the native structural inspection convention.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! m,n>=0; arbitrary rectangular matrices, including empty/singleton extents, are permitted.
+        integer(int64), intent(in) :: a(:, :) !! shape (m,n); matrix or one-batch matrix array
         integer, intent(out) :: lower !! lower bandwidth(s), >=0
         integer, intent(out) :: upper !! upper bandwidth(s), >=0
         integer, intent(out) :: status !! success or invalid_shape
@@ -298,10 +329,19 @@ contains
         end do
     end subroutine bandwidth_i64_2
 
-    pure subroutine bandwidth_i64_3(a, lower, upper, status)
-        integer(int64), intent(in) :: a(:, :, :) !! matrix or one-batch matrix array
-        integer, intent(out) :: lower(:) !! lower bandwidth(s), >=0
-        integer, intent(out) :: upper(:) !! upper bandwidth(s), >=0
+    pure recursive subroutine bandwidth_i64_3(a, lower, upper, status)
+        !! Measure lower and upper matrix bandwidth using the native structural inspection convention.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension n = size(a,3)
+        !! @require n >= 0
+        !! m,n>=0; arbitrary rectangular matrices, including empty/singleton extents, are permitted.
+        !! batch>=1; lower and upper have one result per matrix.
+        integer(int64), intent(in) :: a(:, :, :) !! shape (batch,m,n); matrix or one-batch matrix array
+        integer, intent(out) :: lower(:) !! shape (batch); lower bandwidth(s), >=0
+        integer, intent(out) :: upper(:) !! shape (batch); upper bandwidth(s), >=0
         integer, intent(out) :: status !! success or invalid_shape
         integer :: batch, b, status_one
 
@@ -317,8 +357,14 @@ contains
         status = linalg_status_success
     end subroutine bandwidth_i64_3
 
-    pure subroutine bandwidth_r_2(a, lower, upper, status)
-        real(dp), intent(in) :: a(:, :) !! matrix or one-batch matrix array
+    pure recursive subroutine bandwidth_r_2(a, lower, upper, status)
+        !! Measure lower and upper matrix bandwidth using the native structural inspection convention.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! m,n>=0; arbitrary rectangular matrices, including empty/singleton extents, are permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); matrix or one-batch matrix array
         integer, intent(out) :: lower !! lower bandwidth(s), >=0
         integer, intent(out) :: upper !! upper bandwidth(s), >=0
         integer, intent(out) :: status !! success or invalid_shape
@@ -344,10 +390,19 @@ contains
         end do
     end subroutine bandwidth_r_2
 
-    pure subroutine bandwidth_r_3(a, lower, upper, status)
-        real(dp), intent(in) :: a(:, :, :) !! matrix or one-batch matrix array
-        integer, intent(out) :: lower(:) !! lower bandwidth(s), >=0
-        integer, intent(out) :: upper(:) !! upper bandwidth(s), >=0
+    pure recursive subroutine bandwidth_r_3(a, lower, upper, status)
+        !! Measure lower and upper matrix bandwidth using the native structural inspection convention.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension n = size(a,3)
+        !! @require n >= 0
+        !! m,n>=0; arbitrary rectangular matrices, including empty/singleton extents, are permitted.
+        !! batch>=1; lower and upper have one result per matrix.
+        real(dp), intent(in) :: a(:, :, :) !! shape (batch,m,n); matrix or one-batch matrix array
+        integer, intent(out) :: lower(:) !! shape (batch); lower bandwidth(s), >=0
+        integer, intent(out) :: upper(:) !! shape (batch); upper bandwidth(s), >=0
         integer, intent(out) :: status !! success or invalid_shape
         integer :: batch, b, status_one
 
@@ -363,8 +418,14 @@ contains
         status = linalg_status_success
     end subroutine bandwidth_r_3
 
-    pure subroutine bandwidth_c_2(a, lower, upper, status)
-        complex(dp), intent(in) :: a(:, :) !! matrix or one-batch matrix array
+    pure recursive subroutine bandwidth_c_2(a, lower, upper, status)
+        !! Measure lower and upper matrix bandwidth using the native structural inspection convention.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! m,n>=0; arbitrary rectangular matrices, including empty/singleton extents, are permitted.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); matrix or one-batch matrix array
         integer, intent(out) :: lower !! lower bandwidth(s), >=0
         integer, intent(out) :: upper !! upper bandwidth(s), >=0
         integer, intent(out) :: status !! success or invalid_shape
@@ -390,10 +451,19 @@ contains
         end do
     end subroutine bandwidth_c_2
 
-    pure subroutine bandwidth_c_3(a, lower, upper, status)
-        complex(dp), intent(in) :: a(:, :, :) !! matrix or one-batch matrix array
-        integer, intent(out) :: lower(:) !! lower bandwidth(s), >=0
-        integer, intent(out) :: upper(:) !! upper bandwidth(s), >=0
+    pure recursive subroutine bandwidth_c_3(a, lower, upper, status)
+        !! Measure lower and upper matrix bandwidth using the native structural inspection convention.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension n = size(a,3)
+        !! @require n >= 0
+        !! m,n>=0; arbitrary rectangular matrices, including empty/singleton extents, are permitted.
+        !! batch>=1; lower and upper have one result per matrix.
+        complex(dp), intent(in) :: a(:, :, :) !! shape (batch,m,n); matrix or one-batch matrix array
+        integer, intent(out) :: lower(:) !! shape (batch); lower bandwidth(s), >=0
+        integer, intent(out) :: upper(:) !! shape (batch); upper bandwidth(s), >=0
         integer, intent(out) :: status !! success or invalid_shape
         integer :: batch, b, status_one
 
@@ -409,8 +479,13 @@ contains
         status = linalg_status_success
     end subroutine bandwidth_c_3
 
-    pure subroutine issymmetric_i32_2(a, result_value, status, atol, rtol)
-        integer(int32), intent(in) :: a(:, :) !! square matrix or batch of square matrices
+    pure recursive subroutine issymmetric_i32_2(a, result_value, status, atol, rtol)
+        !! Check transpose-symmetric structure with reviewed native tolerance semantics.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        integer(int32), intent(in) :: a(:, :) !! shape (n,n); square matrix or batch of square matrices
         logical, intent(out) :: result_value !! symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
@@ -424,9 +499,17 @@ contains
         status = linalg_status_success
     end subroutine issymmetric_i32_2
 
-    pure subroutine issymmetric_i32_3(a, result_value, status, atol, rtol)
-        integer(int32), intent(in) :: a(:, :, :) !! square matrix or batch of square matrices
-        logical, intent(out) :: result_value(:) !! symmetry/Hermitian result(s)
+    pure recursive subroutine issymmetric_i32_3(a, result_value, status, atol, rtol)
+        !! Check transpose-symmetric structure with reviewed native tolerance semantics.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        !! batch>=1; result_value has one flag per matrix.
+        integer(int32), intent(in) :: a(:, :, :) !! shape (batch,n,n); square matrix or batch of square matrices
+        logical, intent(out) :: result_value(:) !! shape (batch); symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
         real(dp), intent(in), optional :: rtol !! finite relative tolerance, >=0
@@ -445,8 +528,13 @@ contains
         status = linalg_status_success
     end subroutine issymmetric_i32_3
 
-    pure subroutine issymmetric_i64_2(a, result_value, status, atol, rtol)
-        integer(int64), intent(in) :: a(:, :) !! square matrix or batch of square matrices
+    pure recursive subroutine issymmetric_i64_2(a, result_value, status, atol, rtol)
+        !! Check transpose-symmetric structure with reviewed native tolerance semantics.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        integer(int64), intent(in) :: a(:, :) !! shape (n,n); square matrix or batch of square matrices
         logical, intent(out) :: result_value !! symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
@@ -460,9 +548,17 @@ contains
         status = linalg_status_success
     end subroutine issymmetric_i64_2
 
-    pure subroutine issymmetric_i64_3(a, result_value, status, atol, rtol)
-        integer(int64), intent(in) :: a(:, :, :) !! square matrix or batch of square matrices
-        logical, intent(out) :: result_value(:) !! symmetry/Hermitian result(s)
+    pure recursive subroutine issymmetric_i64_3(a, result_value, status, atol, rtol)
+        !! Check transpose-symmetric structure with reviewed native tolerance semantics.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        !! batch>=1; result_value has one flag per matrix.
+        integer(int64), intent(in) :: a(:, :, :) !! shape (batch,n,n); square matrix or batch of square matrices
+        logical, intent(out) :: result_value(:) !! shape (batch); symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
         real(dp), intent(in), optional :: rtol !! finite relative tolerance, >=0
@@ -481,8 +577,13 @@ contains
         status = linalg_status_success
     end subroutine issymmetric_i64_3
 
-    pure subroutine issymmetric_r_2(a, result_value, status, atol, rtol)
-        real(dp), intent(in) :: a(:, :) !! square matrix or batch of square matrices
+    pure recursive subroutine issymmetric_r_2(a, result_value, status, atol, rtol)
+        !! Check transpose-symmetric structure with reviewed native tolerance semantics.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square matrix or batch of square matrices
         logical, intent(out) :: result_value !! symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
@@ -501,9 +602,17 @@ contains
         status = linalg_status_success
     end subroutine issymmetric_r_2
 
-    pure subroutine issymmetric_r_3(a, result_value, status, atol, rtol)
-        real(dp), intent(in) :: a(:, :, :) !! square matrix or batch of square matrices
-        logical, intent(out) :: result_value(:) !! symmetry/Hermitian result(s)
+    pure recursive subroutine issymmetric_r_3(a, result_value, status, atol, rtol)
+        !! Check transpose-symmetric structure with reviewed native tolerance semantics.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        !! batch>=1; result_value has one flag per matrix.
+        real(dp), intent(in) :: a(:, :, :) !! shape (batch,n,n); square matrix or batch of square matrices
+        logical, intent(out) :: result_value(:) !! shape (batch); symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
         real(dp), intent(in), optional :: rtol !! finite relative tolerance, >=0
@@ -527,8 +636,13 @@ contains
         status = linalg_status_success
     end subroutine issymmetric_r_3
 
-    pure subroutine issymmetric_c_2(a, result_value, status, atol, rtol)
-        complex(dp), intent(in) :: a(:, :) !! square matrix or batch of square matrices
+    pure recursive subroutine issymmetric_c_2(a, result_value, status, atol, rtol)
+        !! Check transpose-symmetric structure with reviewed native tolerance semantics.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square matrix or batch of square matrices
         logical, intent(out) :: result_value !! symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
@@ -547,9 +661,17 @@ contains
         status = linalg_status_success
     end subroutine issymmetric_c_2
 
-    pure subroutine issymmetric_c_3(a, result_value, status, atol, rtol)
-        complex(dp), intent(in) :: a(:, :, :) !! square matrix or batch of square matrices
-        logical, intent(out) :: result_value(:) !! symmetry/Hermitian result(s)
+    pure recursive subroutine issymmetric_c_3(a, result_value, status, atol, rtol)
+        !! Check transpose-symmetric structure with reviewed native tolerance semantics.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        !! batch>=1; result_value has one flag per matrix.
+        complex(dp), intent(in) :: a(:, :, :) !! shape (batch,n,n); square matrix or batch of square matrices
+        logical, intent(out) :: result_value(:) !! shape (batch); symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
         real(dp), intent(in), optional :: rtol !! finite relative tolerance, >=0
@@ -573,8 +695,13 @@ contains
         status = linalg_status_success
     end subroutine issymmetric_c_3
 
-    pure subroutine ishermitian_i32_2(a, result_value, status, atol, rtol)
-        integer(int32), intent(in) :: a(:, :) !! square matrix or batch of square matrices
+    pure recursive subroutine ishermitian_i32_2(a, result_value, status, atol, rtol)
+        !! Check Hermitian structure with reviewed native tolerance semantics.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        integer(int32), intent(in) :: a(:, :) !! shape (n,n); square matrix or batch of square matrices
         logical, intent(out) :: result_value !! symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
@@ -588,9 +715,17 @@ contains
         status = linalg_status_success
     end subroutine ishermitian_i32_2
 
-    pure subroutine ishermitian_i32_3(a, result_value, status, atol, rtol)
-        integer(int32), intent(in) :: a(:, :, :) !! square matrix or batch of square matrices
-        logical, intent(out) :: result_value(:) !! symmetry/Hermitian result(s)
+    pure recursive subroutine ishermitian_i32_3(a, result_value, status, atol, rtol)
+        !! Check Hermitian structure with reviewed native tolerance semantics.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        !! batch>=1; result_value has one flag per matrix.
+        integer(int32), intent(in) :: a(:, :, :) !! shape (batch,n,n); square matrix or batch of square matrices
+        logical, intent(out) :: result_value(:) !! shape (batch); symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
         real(dp), intent(in), optional :: rtol !! finite relative tolerance, >=0
@@ -609,8 +744,13 @@ contains
         status = linalg_status_success
     end subroutine ishermitian_i32_3
 
-    pure subroutine ishermitian_i64_2(a, result_value, status, atol, rtol)
-        integer(int64), intent(in) :: a(:, :) !! square matrix or batch of square matrices
+    pure recursive subroutine ishermitian_i64_2(a, result_value, status, atol, rtol)
+        !! Check Hermitian structure with reviewed native tolerance semantics.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        integer(int64), intent(in) :: a(:, :) !! shape (n,n); square matrix or batch of square matrices
         logical, intent(out) :: result_value !! symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
@@ -624,9 +764,17 @@ contains
         status = linalg_status_success
     end subroutine ishermitian_i64_2
 
-    pure subroutine ishermitian_i64_3(a, result_value, status, atol, rtol)
-        integer(int64), intent(in) :: a(:, :, :) !! square matrix or batch of square matrices
-        logical, intent(out) :: result_value(:) !! symmetry/Hermitian result(s)
+    pure recursive subroutine ishermitian_i64_3(a, result_value, status, atol, rtol)
+        !! Check Hermitian structure with reviewed native tolerance semantics.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        !! batch>=1; result_value has one flag per matrix.
+        integer(int64), intent(in) :: a(:, :, :) !! shape (batch,n,n); square matrix or batch of square matrices
+        logical, intent(out) :: result_value(:) !! shape (batch); symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
         real(dp), intent(in), optional :: rtol !! finite relative tolerance, >=0
@@ -645,8 +793,13 @@ contains
         status = linalg_status_success
     end subroutine ishermitian_i64_3
 
-    pure subroutine ishermitian_r_2(a, result_value, status, atol, rtol)
-        real(dp), intent(in) :: a(:, :) !! square matrix or batch of square matrices
+    pure recursive subroutine ishermitian_r_2(a, result_value, status, atol, rtol)
+        !! Check Hermitian structure with reviewed native tolerance semantics.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square matrix or batch of square matrices
         logical, intent(out) :: result_value !! symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
@@ -665,9 +818,17 @@ contains
         status = linalg_status_success
     end subroutine ishermitian_r_2
 
-    pure subroutine ishermitian_r_3(a, result_value, status, atol, rtol)
-        real(dp), intent(in) :: a(:, :, :) !! square matrix or batch of square matrices
-        logical, intent(out) :: result_value(:) !! symmetry/Hermitian result(s)
+    pure recursive subroutine ishermitian_r_3(a, result_value, status, atol, rtol)
+        !! Check Hermitian structure with reviewed native tolerance semantics.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        !! batch>=1; result_value has one flag per matrix.
+        real(dp), intent(in) :: a(:, :, :) !! shape (batch,n,n); square matrix or batch of square matrices
+        logical, intent(out) :: result_value(:) !! shape (batch); symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
         real(dp), intent(in), optional :: rtol !! finite relative tolerance, >=0
@@ -691,8 +852,13 @@ contains
         status = linalg_status_success
     end subroutine ishermitian_r_3
 
-    pure subroutine ishermitian_c_2(a, result_value, status, atol, rtol)
-        complex(dp), intent(in) :: a(:, :) !! square matrix or batch of square matrices
+    pure recursive subroutine ishermitian_c_2(a, result_value, status, atol, rtol)
+        !! Check Hermitian structure with reviewed native tolerance semantics.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); square matrix or batch of square matrices
         logical, intent(out) :: result_value !! symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
@@ -711,9 +877,17 @@ contains
         status = linalg_status_success
     end subroutine ishermitian_c_2
 
-    pure subroutine ishermitian_c_3(a, result_value, status, atol, rtol)
-        complex(dp), intent(in) :: a(:, :, :) !! square matrix or batch of square matrices
-        logical, intent(out) :: result_value(:) !! symmetry/Hermitian result(s)
+    pure recursive subroutine ishermitian_c_3(a, result_value, status, atol, rtol)
+        !! Check Hermitian structure with reviewed native tolerance semantics.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! n>=0; each input matrix is square, including the empty square matrix.
+        !! Optional atol/rtol are finite and nonnegative; integer comparisons remain exact.
+        !! batch>=1; result_value has one flag per matrix.
+        complex(dp), intent(in) :: a(:, :, :) !! shape (batch,n,n); square matrix or batch of square matrices
+        logical, intent(out) :: result_value(:) !! shape (batch); symmetry/Hermitian result(s)
         integer, intent(out) :: status !! success or invalid_shape
         real(dp), intent(in), optional :: atol !! finite absolute tolerance, >=0
         real(dp), intent(in), optional :: rtol !! finite relative tolerance, >=0

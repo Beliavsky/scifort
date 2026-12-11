@@ -1,0 +1,95 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "ab",
+        "d",
+        "e",
+        "status",
+        "want_q",
+        "q",
+        "lower"
+      ],
+      "complex_arrays": {
+        "ab": "interleaved_f64",
+        "q": "interleaved_f64"
+      },
+      "dimension_order": [
+        "ld",
+        "n",
+        "ne"
+      ],
+      "dimensions": {
+        "ld": 1,
+        "n": 0,
+        "ne": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "band_to_tridiagonal_complex",
+      "optional_outputs": {
+        "q": "want_q"
+      },
+      "optional_promoted_to_required": [
+        "lower"
+      ],
+      "output_error_status": 9,
+      "procedure": "band_to_tridiagonal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ld": {
+            "argument": "ab",
+            "axis": 1
+          },
+          "n": {
+            "argument": "ab",
+            "axis": 2
+          },
+          "ne": {
+            "argument": "e",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ld": 1,
+          "n": 0,
+          "ne": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ab": [
+          "ld",
+          "n"
+        ],
+        "d": [
+          "n"
+        ],
+        "e": [
+          "ne"
+        ],
+        "q": [
+          "n",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_band_reduce_complex_band_to_tridiagonal"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_banded_tridiagonal.f90",
+  "source_sha256": "fad3b4453b2a08a04a7511dbb62eb5dcd3cb225cf4701a98936742e9157779b0"
+}

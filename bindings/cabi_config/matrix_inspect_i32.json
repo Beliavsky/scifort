@@ -1,0 +1,157 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_structure.f90",
+  "module": "scifort_linalg_structure",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_inspect_i32",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_INSPECT_I32_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "bandwidth": "bandwidth_i32_2",
+    "issymmetric": "issymmetric_i32_2",
+    "ishermitian": "ishermitian_i32_2"
+  },
+  "subroutines": {
+    "bandwidth": {
+      "symbol": "scifort_matrix_inspect_i32_bandwidth",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Measure lower and upper matrix bandwidth using the native structural inspection convention.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "matrix or one-batch matrix array",
+        "lower": "lower bandwidth(s), >=0",
+        "upper": "upper bandwidth(s), >=0",
+        "status": "success or invalid_shape"
+      },
+      "integer_kinds": {
+        "a": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        }
+      },
+      "recursive_adapter": true
+    },
+    "issymmetric": {
+      "symbol": "scifort_matrix_inspect_i32_issymmetric",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Check transpose-symmetric structure with reviewed native tolerance semantics.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square matrix or batch of square matrices",
+        "result_value": "symmetry/Hermitian result(s)",
+        "status": "success or invalid_shape",
+        "atol": "finite absolute tolerance, >=0",
+        "rtol": "finite relative tolerance, >=0",
+        "has_atol": "0 absent; 1 present",
+        "has_rtol": "0 absent; 1 present"
+      },
+      "integer_kinds": {
+        "a": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        }
+      },
+      "logical_outputs": {
+        "result_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "atol": "has_atol",
+        "rtol": "has_rtol"
+      },
+      "recursive_adapter": true
+    },
+    "ishermitian": {
+      "symbol": "scifort_matrix_inspect_i32_ishermitian",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Check Hermitian structure with reviewed native tolerance semantics.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "square matrix or batch of square matrices",
+        "result_value": "symmetry/Hermitian result(s)",
+        "status": "success or invalid_shape",
+        "atol": "finite absolute tolerance, >=0",
+        "rtol": "finite relative tolerance, >=0",
+        "has_atol": "0 absent; 1 present",
+        "has_rtol": "0 absent; 1 present"
+      },
+      "integer_kinds": {
+        "a": {
+          "module": "iso_fortran_env",
+          "kind": "int32",
+          "bits": 32
+        }
+      },
+      "logical_outputs": {
+        "result_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "atol": "has_atol",
+        "rtol": "has_rtol"
+      },
+      "recursive_adapter": true
+    }
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_inspect_i32_generated.f90",
+    "header": "include/scifort_generated_matrix_inspect_i32.h",
+    "coverage": "bindings/cabi_config/matrix_inspect_i32_coverage.json",
+    "shape_documentation": "docs/matrix_inspect_i32_shapes.md"
+  }
+}

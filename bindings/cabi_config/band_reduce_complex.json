@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_banded_tridiagonal.f90",
+  "module": "scifort_linalg_banded_tridiagonal",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_band_reduce_complex",
+  "header_guard": "SCIFORT_GENERATED_BAND_REDUCE_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "generic_specifics": {
+    "band_to_tridiagonal": "band_to_tridiagonal_complex"
+  },
+  "subroutines": {
+    "band_to_tridiagonal": {
+      "symbol": "scifort_band_reduce_complex_band_to_tridiagonal",
+      "dimensions": [
+        {
+          "name": "ld",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "ne",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "ab": [
+          "ld",
+          "n"
+        ],
+        "d": [
+          "n"
+        ],
+        "e": [
+          "ne"
+        ],
+        "q": [
+          "n",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Reduce a packed symmetric/Hermitian band to real tridiagonal form by Givens bulge chasing.",
+      "shape_contract": true,
+      "argument_docs": {
+        "ab": "SciPy-packed Hermitian bands",
+        "d": "real diagonal of reduced tridiagonal",
+        "e": "nonnegative offdiagonal",
+        "status": "SciFort linalg status",
+        "q": "unitary similarity factor",
+        "lower": "use lower packed storage, default false",
+        "want_q": "0 absent; 1 present"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_outputs": {
+        "q": "want_q"
+      },
+      "output_error_status": 9
+    }
+  },
+  "argument_docs": {
+    "ld": "candidate ld extent",
+    "n": "candidate n extent",
+    "ne": "candidate ne extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/band_reduce_complex_generated.f90",
+    "header": "include/scifort_generated_band_reduce_complex.h",
+    "coverage": "bindings/cabi_config/band_reduce_complex_coverage.json",
+    "shape_documentation": "docs/band_reduce_complex_shapes.md"
+  }
+}

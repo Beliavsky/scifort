@@ -526,5 +526,19 @@
   "svd_diagonal_r.json",
   "svd_diagonal_r_batch.json",
   "svd_diagonal_c.json",
-  "svd_diagonal_c_batch.json"
+  "svd_diagonal_c_batch.json",
+  "matrix_inspect_i32.json",
+  "matrix_inspect_i32_batch.json",
+  "matrix_inspect_i64.json",
+  "matrix_inspect_i64_batch.json",
+  "matrix_inspect_r.json",
+  "matrix_inspect_r_batch.json",
+  "matrix_inspect_c.json",
+  "matrix_inspect_c_batch.json",
+  "indefinite_real_matrix.json",
+  "indefinite_real_vector.json",
+  "band_reduce_real.json",
+  "indefinite_complex_matrix.json",
+  "indefinite_complex_vector.json",
+  "band_reduce_complex.json"
 ]

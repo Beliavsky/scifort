@@ -1,3 +1,23 @@
+## Structural inspection, band reduction and indefinite-solve interfaces
+
+The 14 configurations, generated Fortran/C/Python adapters, project convenience
+layer and independent agreement/concurrency fixtures are original MIT interface
+code. All numerical arithmetic remains in the existing native structural
+inspection, packed band reduction and LDL solve providers. Existing numerical
+references, copyright notices and license records remain authoritative. No
+third-party implementation, numerical coefficient or dependency is imported.
+SciPy 1.15.3 provides independent solve/spectrum comparisons without translation.
+
+Purpose and shape comments preserve executable statements, imports and type
+declarations in all three reviewed providers. The 33 pure structural inspection
+procedures also gain explicit recursive attributes after checked concurrent
+calls exposed compiler recursion guards in both the adapter and native entry.
+Their reviewed state is local and their module inputs are immutable constants;
+no numerical statement changes. The existing generic recursive-adapter option
+is enabled in the consuming configurations. Native/C agreement covers all 34
+methods, and the original native regression programs remain part of validation.
+See `docs/structure_solves_c_api.md` for numerical and buffer contracts.
+
 ## Generator logical array transport
 
 The logical-array output support, policies and independent fixtures are original

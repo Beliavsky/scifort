@@ -160,6 +160,8 @@ Never trade away correctness or provenance merely to add more functions.
   and real/complex Spence value bridges, Lambert/Wright value bridges and
   reviewed rank-one through rank-fifteen real/complex reduction bridges, including
   kept-dimension and explicit-axis-list methods.
+  Reviewed structural inspection, packed band reduction and indefinite-system
+  solve procedures also opt into the prototype.
   Reviewed paired incomplete-beta value/inverse bridges also opt into the prototype.
   Reviewed descriptive-statistics slice bridges also opt into the prototype.
   Reviewed hypothesis-test, built-in/custom-statistic/custom-generator resampling,

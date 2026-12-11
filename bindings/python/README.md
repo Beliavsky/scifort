@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [structural inspection and solve interfaces](../../docs/structure_solves_c_api.md)
+add 34 generated methods for exact typed matrix inspection, compact band
+reduction and indefinite solves with reusable native LDL factors.
+
 The [factor application and conversion interfaces](../../docs/factor_maps_c_api.md)
 add 30 generated methods for compact/mixed QR products, cosine-sine factors,
 real eigenbasis conversion and exact typed rectangular diagonal construction.

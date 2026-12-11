@@ -1,0 +1,152 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "lu",
+        "d",
+        "perm",
+        "b",
+        "x",
+        "status",
+        "lower"
+      ],
+      "dimension_order": [
+        "n",
+        "nrhs"
+      ],
+      "dimensions": {
+        "n": 0,
+        "nrhs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "ldl_solve_real_matrix",
+      "optional_promoted_to_required": [
+        "lower"
+      ],
+      "procedure": "ldl_solve",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "lu",
+            "axis": 1
+          },
+          "nrhs": {
+            "argument": "b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "nrhs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n",
+          "nrhs"
+        ],
+        "d": [
+          "n",
+          "n"
+        ],
+        "lu": [
+          "n",
+          "n"
+        ],
+        "perm": [
+          "n"
+        ],
+        "x": [
+          "n",
+          "nrhs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_indefinite_real_matrix_ldl_solve"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "status",
+        "lower"
+      ],
+      "dimension_order": [
+        "n",
+        "nrhs"
+      ],
+      "dimensions": {
+        "n": 0,
+        "nrhs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "solve_indefinite_real_matrix",
+      "optional_promoted_to_required": [
+        "lower"
+      ],
+      "procedure": "solve_indefinite",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          },
+          "nrhs": {
+            "argument": "b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "nrhs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "nrhs"
+        ],
+        "x": [
+          "n",
+          "nrhs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_indefinite_real_matrix_solve_indefinite"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/linalg_indefinite_solve.f90",
+  "source_sha256": "b054ba823ea38958b447f3d8c93de04e15478e71fb437dbad4ade7044b1b68c8"
+}

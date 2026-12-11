@@ -26010,6 +26010,142 @@
         "bindings/cabi_config/svd_diagonal_c_batch.json"
       ],
       "defaults": {}
+    },
+    "matrix_inspect_i32": {
+      "manifests": [
+        "bindings/cabi_config/matrix_inspect_i32.json"
+      ],
+      "defaults": {}
+    },
+    "matrix_inspect_i32_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_inspect_i32_batch.json"
+      ],
+      "defaults": {}
+    },
+    "matrix_inspect_i64": {
+      "manifests": [
+        "bindings/cabi_config/matrix_inspect_i64.json"
+      ],
+      "defaults": {}
+    },
+    "matrix_inspect_i64_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_inspect_i64_batch.json"
+      ],
+      "defaults": {}
+    },
+    "matrix_inspect_r": {
+      "manifests": [
+        "bindings/cabi_config/matrix_inspect_r.json"
+      ],
+      "defaults": {}
+    },
+    "matrix_inspect_r_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_inspect_r_batch.json"
+      ],
+      "defaults": {}
+    },
+    "matrix_inspect_c": {
+      "manifests": [
+        "bindings/cabi_config/matrix_inspect_c.json"
+      ],
+      "defaults": {}
+    },
+    "matrix_inspect_c_batch": {
+      "manifests": [
+        "bindings/cabi_config/matrix_inspect_c_batch.json"
+      ],
+      "defaults": {}
+    },
+    "indefinite_real_matrix": {
+      "manifests": [
+        "bindings/cabi_config/indefinite_real_matrix.json"
+      ],
+      "defaults": {
+        "ldl_solve": {
+          "lower": true
+        },
+        "solve_indefinite": {
+          "lower": true
+        }
+      }
+    },
+    "indefinite_real_vector": {
+      "manifests": [
+        "bindings/cabi_config/indefinite_real_vector.json"
+      ],
+      "defaults": {
+        "ldl_solve": {
+          "lower": true
+        },
+        "solve_indefinite": {
+          "lower": true
+        }
+      }
+    },
+    "band_reduce_real": {
+      "manifests": [
+        "bindings/cabi_config/band_reduce_real.json"
+      ],
+      "defaults": {
+        "band_to_tridiagonal": {
+          "lower": false,
+          "want_q": 0
+        }
+      },
+      "output_dimensions": {
+        "band_to_tridiagonal": {
+          "ne": 0
+        }
+      }
+    },
+    "indefinite_complex_matrix": {
+      "manifests": [
+        "bindings/cabi_config/indefinite_complex_matrix.json"
+      ],
+      "defaults": {
+        "ldl_solve": {
+          "lower": true,
+          "hermitian": true
+        },
+        "solve_indefinite": {
+          "lower": true,
+          "hermitian": true
+        }
+      }
+    },
+    "indefinite_complex_vector": {
+      "manifests": [
+        "bindings/cabi_config/indefinite_complex_vector.json"
+      ],
+      "defaults": {
+        "ldl_solve": {
+          "lower": true,
+          "hermitian": true
+        },
+        "solve_indefinite": {
+          "lower": true,
+          "hermitian": true
+        }
+      }
+    },
+    "band_reduce_complex": {
+      "manifests": [
+        "bindings/cabi_config/band_reduce_complex.json"
+      ],
+      "defaults": {
+        "band_to_tridiagonal": {
+          "lower": false,
+          "want_q": 0
+        }
+      },
+      "output_dimensions": {
+        "band_to_tridiagonal": {
+          "ne": 0
+        }
+      }
     }
   },
   "reduction_facades": {
