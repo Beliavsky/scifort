@@ -170,3 +170,8 @@ All 216 generator tests are covered by the original 162 passing cases plus
 after a Windows restart interrupted discovery. The rerun passed; no failing
 generator case remains. This generator checkpoint is separate from the required
 full native `fpm test` checkpoint.
+
+The post-restart full `fpm test` run passed for the native source state of commit
+`1b0652f`, using GNU Fortran 17.0.0 experimental 20261129 and FPM's default debug
+configuration. That completes the BVP shared-SVD recursion checkpoint; later
+native implementation changes require their own appropriate validation.
