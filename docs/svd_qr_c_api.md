@@ -103,9 +103,9 @@ confirmed all 1,319 pipeline artifacts were current. Native AST review confirmed
 unchanged numerical statements, imports, argument lists and expanded declarations.
 
 A full `fpm test` run began at the `52425c1` numerical/generated source state.
-It remains in progress and does not cover subsequently added adapters or the
-adapter declaration fix below. Final-state full-suite verification remains
-required before merge or release.
+It completed successfully on December 11, 2026. It does not cover subsequently
+added adapters or the adapter declaration fix below. Final-state full-suite
+verification remains required before merge or release.
 
 A repeated checked concurrent regression subsequently exposed an intermittent
 nonrecursive guard in the generated QR adapter itself. Reviewed SVD/QR manifests
@@ -116,6 +116,9 @@ both profiles. After regeneration all twelve consuming interface tests passed
 again in each profile, including a strengthened four-thread concurrency check
 with sixteen 60-by-12 matrix problems and synchronized starts. Review confirmed
 that the generated source changes only the 27 adapter recursion attributes.
+The complete generator suite subsequently passed all 224 tests, and the refreshed
+1,351-artifact pipeline check passed. This is the generator state containing the
+recursive-adapter policy, before the Hermitian input-array extensions.
 
 Run both interface profiles from CMD:
 

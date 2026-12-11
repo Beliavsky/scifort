@@ -109,9 +109,11 @@ used `-std=c11`/`-std=c++11 -Wall -Wextra -Werror`.
 AST review preserved native executable statements, imports, signatures and
 expanded declarations. Existing public C declarations are unchanged.
 
-The full Fortran run currently executing began before these generated adapters
-were added. Its result cannot establish full-suite coverage of this new build
-state. A full final-state run remains required before merge or release.
+The full Fortran run begun before these generated adapters were added completed
+successfully on December 11, 2026. It does not establish full-suite coverage of
+this new build state. A full final-state run remains required before merge or
+release. The generator's 224-test checkpoint and refreshed 1,351-artifact
+freshness check also passed before the Hermitian input-array extensions.
 
 The next part of the dense eigenvalue batch is symmetric/Hermitian `eigh` and
 `eigvalsh`, including generalized definite problems and index/value selections.
