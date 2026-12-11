@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Small, non-executing shape-contract prototype for explicit-array adapters."""
 import re
+import entry_docs
 
 
 def dimension_input_expression(rule):
@@ -113,6 +114,7 @@ def markdown(config, entries):
              'These declared contracts are checked against reviewed C adapter policies.',
              'They do not prove that the numerical implementation obeys the contract.', '']
     for entry in entries:
+        docs = entry_docs.merged(config, entry['policy'])
         specific = config.get('generic_specifics', {}).get(entry['name'])
         if specific:
             lines += [f"Public generic `{entry['name']}`: reviewed specific `{specific}`.", '']
@@ -138,7 +140,7 @@ def markdown(config, entries):
             required = ','.join(entry['policy']['shapes'][arg])
             declared = ','.join(entry['result_extents'] if arg == entry.get('result_argument')
                                 and 'result_extents' in entry else [':']*rank)
-            meaning = config['argument_docs'][arg].replace('|', r'\|')
+            meaning = docs[arg].replace('|', r'\|')
             lines.append(f"| `{arg}` | `({declared})` | `({required})` | {meaning} |")
         lines.append('')
         for arg, info in entry['metadata'].items():

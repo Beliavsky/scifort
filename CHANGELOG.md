@@ -1,3 +1,11 @@
+## 2026-12-10 - Scoped generated argument documentation
+
+- Allow reviewed subroutine and array-function policies to override argument
+  descriptions per procedure while retaining manifest-wide defaults.
+- Use the same descriptions in generated declaration comments and shape reports;
+  validate override scope and printable single-line ASCII text.
+- Verify scope isolation, fallback and unchanged executable adapters/C headers.
+
 ## 2026-12-10 - Checked Gauss-Legendre concurrency
 
 - Mark the Gauss-Legendre/Jacobi construction path and symmetric eigenpair

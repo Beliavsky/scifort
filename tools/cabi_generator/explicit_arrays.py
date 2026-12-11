@@ -5,6 +5,7 @@ import re
 import shape_contracts
 import callbacks as callback_support
 import callback_handles
+import entry_docs
 
 from fparser.two import Fortran2003 as F
 
@@ -22,7 +23,7 @@ def prepare(config, api, identifier, source_lines):
                            'integer_limits', 'integer_sums', 'synthetic_status', 'optional_arrays',
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
-                           'output_error_status', 'dimension_inputs', 'callbacks'}
+                           'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
         allocated_outputs = policy.get('allocatable_outputs', [])
@@ -394,10 +395,7 @@ def prepare(config, api, identifier, source_lines):
                         or shapes[source][(axis or 1)-1] != dim):
                     raise ValueError(f'{name}: native result extent disagrees with reviewed result shape')
                 result_extents.append(text)
-        for arg in [*dimensions, *args]:
-            doc = config["argument_docs"].get(arg)
-            if not isinstance(doc, str) or not doc or not doc.isascii() or "\n" in doc:
-                raise ValueError(f"{name}: argument_docs needs one ASCII line for {arg}")
+        entry_docs.validate(config, policy, [*dimensions, *args], name)
         review = []
         for arg, expected in shapes.items():
             declaration = declarations[arg]
@@ -510,6 +508,7 @@ def module_imports(entries, reserved=()):
 
 def emit(entry, index, config):
     name, policy, args, metadata = (entry[key] for key in ("name", "policy", "args", "metadata"))
+    docs = entry_docs.merged(config, policy)
     symbol, status = policy["symbol"], policy["status_argument"]
     dimensions, shapes = entry["dimensions"], policy["shapes"]
     formal = "        " + ", ".join([*dimensions, *args]) + ") &"
@@ -530,7 +529,7 @@ def emit(entry, index, config):
     state_aliases = entry.get('state_import_aliases', {})
     cargs = []
     for dim in dimensions:
-        lines.append(f"        integer(c_int), value, intent(in) :: {dim} !! {config['argument_docs'][dim]}")
+        lines.append(f"        integer(c_int), value, intent(in) :: {dim} !! {docs[dim]}")
         cargs.append(f"int arg_{dim}")
     for arg in args:
         if arg == status:
@@ -575,7 +574,7 @@ def emit(entry, index, config):
                      '(2,' + ','.join(shapes[arg]) + ')')
         if arg in entry.get('state_codecs', {}):
             shape = f"({entry['state_codecs'][arg]['length']})"
-        doc = config['argument_docs'][arg]
+        doc = docs[arg]
         # Explicit extents already document the shape; retain the argument's meaning.
         match = re.match(r"(?:shape\s*)?(\([^()]+\))\s*;\s*(.+)", doc, re.I) if shape else None
         if match and re.sub(r"\s+", "", match[1]).lower() == shape.lower():

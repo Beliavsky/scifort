@@ -63,6 +63,15 @@ class ArrayFunctionTests(unittest.TestCase):
         self.assertEqual(record['optional_promoted_to_required'],['mean','cov','enabled'])
         self.assertEqual(generate.generate(self.config,self.root),outputs)
 
+    def test_entry_descriptions_override_manifest_defaults(self):
+        baseline = generate.generate(self.config,self.root)
+        self.config['array_functions']['vector_score']['argument_docs'] = dict(
+            x='observations for this score', value='weighted score result')
+        outputs = generate.generate(self.config,self.root)
+        self.assertIn('!! observations for this score',outputs[self.root/'adapter.f90'])
+        self.assertIn('!! weighted score result',outputs[self.root/'adapter.f90'])
+        self.assertEqual(baseline[self.root/'adapter.h'],outputs[self.root/'adapter.h'])
+
     def test_rejects_unsupported_and_conflicting_policies(self):
         original = copy.deepcopy(self.config)
         for update in (dict(result_argument='x'),dict(result_argument='status'),

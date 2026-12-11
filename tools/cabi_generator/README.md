@@ -2456,3 +2456,30 @@ unchanged. Read-only verification checked all 1279 generated artifacts with zero
 cache misses or parses. Python ASCII/syntax, documentation links and Git
 whitespace checks passed. These results do not claim a full production DLL build
 or `fpm test`.
+
+### Per-procedure argument descriptions
+
+Reviewed `subroutines` and `array_functions` entries may provide an optional
+`argument_docs` object. Its descriptions override manifest-wide `argument_docs`
+only for that entry; other arguments retain their manifest-wide defaults.
+For example, a trajectory query can describe `times` as stored output times
+while a dense query in the same manifest describes `times` as evaluation points.
+
+```json
+"argument_docs": {
+  "times": "evaluation points within the retained solution interval"
+}
+```
+
+Override keys must name arguments or configured dimensions of that entry.
+Overrides must be a nonempty object of nonblank, single-line printable ASCII
+strings. An entry may supply a description missing from the global defaults;
+every emitted argument and dimension still needs a description. The policy is
+not currently supported by scalar `functions` entries.
+
+Generated Fortran declaration comments and shape-report meaning columns use
+the same merged descriptions. Explicit-shape declarations continue to omit a
+redundant leading `shape (...)` annotation. This policy changes documentation;
+it does not change C declarations, argument order, shape validation or numerical
+execution. Independent tests check scope isolation, fallback, malformed inputs,
+Markdown escaping and unchanged executable adapters and C headers.

@@ -1,3 +1,11 @@
+## Scoped interface argument documentation
+
+The per-entry argument-description policy, validation and independent generator
+tests are original MIT code. They import no external implementation or numerical
+algorithm. Procedure-specific descriptions and meanings remain consuming-project
+configuration; the reusable generator only validates and renders those strings.
+Existing numerical algorithms, C declarations and ABI contracts are unchanged.
+
 ## Checked Gauss-Legendre concurrency
 
 The checked concurrent fixed-quadrature regression exposed a nonrecursive
