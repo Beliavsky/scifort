@@ -146,6 +146,8 @@
     "khatri_rao_r_r_32",
     "khatri_rao_r_r_33",
     "lambert_values",
+    "ldl_complex",
+    "ldl_real",
     "legendre_elliptic_values",
     "likelihood_bridge",
     "likelihood_nd",
@@ -276,6 +278,10 @@
     "qmc_sampler",
     "qr_complex",
     "qr_complex_matrix",
+    "qr_edit_complex_matrix",
+    "qr_edit_complex_vector",
+    "qr_edit_real_matrix",
+    "qr_edit_real_vector",
     "qr_real",
     "qr_real_matrix",
     "quadrature",
@@ -292,6 +298,10 @@
     "resampling_simulation_callbacks",
     "resampling_slices",
     "riccati_bessel",
+    "rq_complex",
+    "rq_complex_batch",
+    "rq_real",
+    "rq_real_batch",
     "sampling_bridge",
     "sampling_nd",
     "schur_complex",
@@ -2225,6 +2235,14 @@
       "src/kinds.f90",
       "src/stats/laplace.f90"
     ],
+    "src/c_api/generated/ldl_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_ldl.f90"
+    ],
+    "src/c_api/generated/ldl_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_ldl.f90"
+    ],
     "src/c_api/generated/legendre_elliptic_values_generated.f90": [
       "src/c_api/legendre_elliptic_values_bridge.f90",
       "src/kinds.f90"
@@ -2921,6 +2939,22 @@
       "src/kinds.f90",
       "src/linalg_qr.f90"
     ],
+    "src/c_api/generated/qr_edit_complex_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_updates.f90"
+    ],
+    "src/c_api/generated/qr_edit_complex_vector_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_updates.f90"
+    ],
+    "src/c_api/generated/qr_edit_real_matrix_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_updates.f90"
+    ],
+    "src/c_api/generated/qr_edit_real_vector_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_qr_updates.f90"
+    ],
     "src/c_api/generated/qr_real_generated.f90": [
       "src/kinds.f90",
       "src/linalg_qr.f90"
@@ -3036,6 +3070,22 @@
     "src/c_api/generated/rice_generated.f90": [
       "src/c_api/rice_probability_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/generated/rq_complex_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_rq.f90"
+    ],
+    "src/c_api/generated/rq_complex_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_rq.f90"
+    ],
+    "src/c_api/generated/rq_real_batch_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_rq.f90"
+    ],
+    "src/c_api/generated/rq_real_generated.f90": [
+      "src/kinds.f90",
+      "src/linalg_rq.f90"
     ],
     "src/c_api/generated/sampling_generated.f90": [
       "src/c_api/rng_bridge.f90",
@@ -4622,6 +4672,10 @@
       "src/kinds.f90",
       "src/linalg.f90"
     ],
+    "src/linalg_ldl.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/linalg_leslie.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
@@ -4692,6 +4746,11 @@
       "src/linalg.f90",
       "src/linalg_svd.f90"
     ],
+    "src/linalg_qr_updates.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_qr.f90"
+    ],
     "src/linalg_qz.f90": [
       "src/kinds.f90",
       "src/linalg.f90",
@@ -4715,6 +4774,11 @@
       "src/kinds.f90",
       "src/linalg.f90",
       "src/linalg_matrix_equations.f90"
+    ],
+    "src/linalg_rq.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_qr.f90"
     ],
     "src/linalg_schur.f90": [
       "src/kinds.f90",
@@ -6778,6 +6842,8 @@
     "scifort_c_api_generated_landau": "src/c_api/generated/landau_generated.f90",
     "scifort_c_api_generated_laplace": "src/c_api/generated/laplace_generated.f90",
     "scifort_c_api_generated_laplace_asymmetric": "src/c_api/generated/laplace_asymmetric_generated.f90",
+    "scifort_c_api_generated_ldl_complex": "src/c_api/generated/ldl_complex_generated.f90",
+    "scifort_c_api_generated_ldl_real": "src/c_api/generated/ldl_real_generated.f90",
     "scifort_c_api_generated_legendre_elliptic_values": "src/c_api/generated/legendre_elliptic_values_generated.f90",
     "scifort_c_api_generated_levy": "src/c_api/generated/levy_generated.f90",
     "scifort_c_api_generated_levy_l": "src/c_api/generated/levy_l_generated.f90",
@@ -6945,6 +7011,10 @@
     "scifort_c_api_generated_qmc_sampler": "src/c_api/generated/qmc_sampler_generated.f90",
     "scifort_c_api_generated_qr_complex": "src/c_api/generated/qr_complex_generated.f90",
     "scifort_c_api_generated_qr_complex_matrix": "src/c_api/generated/qr_complex_matrix_generated.f90",
+    "scifort_c_api_generated_qr_edit_complex_matrix": "src/c_api/generated/qr_edit_complex_matrix_generated.f90",
+    "scifort_c_api_generated_qr_edit_complex_vector": "src/c_api/generated/qr_edit_complex_vector_generated.f90",
+    "scifort_c_api_generated_qr_edit_real_matrix": "src/c_api/generated/qr_edit_real_matrix_generated.f90",
+    "scifort_c_api_generated_qr_edit_real_vector": "src/c_api/generated/qr_edit_real_vector_generated.f90",
     "scifort_c_api_generated_qr_real": "src/c_api/generated/qr_real_generated.f90",
     "scifort_c_api_generated_qr_real_matrix": "src/c_api/generated/qr_real_matrix_generated.f90",
     "scifort_c_api_generated_quadrature": "src/c_api/generated/quadrature_generated.f90",
@@ -6971,6 +7041,10 @@
     "scifort_c_api_generated_riccati_limits": "src/c_api/generated/riccati_limits_generated.f90",
     "scifort_c_api_generated_riccati_real": "src/c_api/generated/riccati_real_generated.f90",
     "scifort_c_api_generated_rice": "src/c_api/generated/rice_generated.f90",
+    "scifort_c_api_generated_rq_complex": "src/c_api/generated/rq_complex_generated.f90",
+    "scifort_c_api_generated_rq_complex_batch": "src/c_api/generated/rq_complex_batch_generated.f90",
+    "scifort_c_api_generated_rq_real": "src/c_api/generated/rq_real_generated.f90",
+    "scifort_c_api_generated_rq_real_batch": "src/c_api/generated/rq_real_batch_generated.f90",
     "scifort_c_api_generated_sampling": "src/c_api/generated/sampling_generated.f90",
     "scifort_c_api_generated_sampling_nd": "src/c_api/generated/sampling_nd_generated.f90",
     "scifort_c_api_generated_schur_complex": "src/c_api/generated/schur_complex_generated.f90",
@@ -7327,6 +7401,7 @@
     "scifort_linalg_hessenberg": "src/linalg_hessenberg.f90",
     "scifort_linalg_hilbert": "src/linalg_hilbert.f90",
     "scifort_linalg_khatri_rao": "src/linalg_khatri_rao.f90",
+    "scifort_linalg_ldl": "src/linalg_ldl.f90",
     "scifort_linalg_leslie": "src/linalg_leslie.f90",
     "scifort_linalg_logarithm": "src/linalg_logarithm.f90",
     "scifort_linalg_lu": "src/linalg_lu.f90",
@@ -7341,10 +7416,12 @@
     "scifort_linalg_polar": "src/linalg_polar.f90",
     "scifort_linalg_procrustes": "src/linalg_procrustes.f90",
     "scifort_linalg_qr": "src/linalg_qr.f90",
+    "scifort_linalg_qr_updates": "src/linalg_qr_updates.f90",
     "scifort_linalg_qz": "src/linalg_qz.f90",
     "scifort_linalg_qz_lapack": "src/linalg_qz_lapack.f90",
     "scifort_linalg_real_qz": "src/linalg_real_qz.f90",
     "scifort_linalg_riccati": "src/linalg_riccati.f90",
+    "scifort_linalg_rq": "src/linalg_rq.f90",
     "scifort_linalg_schur": "src/linalg_schur.f90",
     "scifort_linalg_subspaces": "src/linalg_subspaces.f90",
     "scifort_linalg_svd": "src/linalg_svd.f90",
@@ -8036,6 +8113,8 @@
     "src/c_api/generated/landau_generated.f90": "7c5d86f6eb8f6bcb30ece9ec2f4c4203702df7df639ce5dd9d079754b8b92f6c",
     "src/c_api/generated/laplace_asymmetric_generated.f90": "80fd2c8dd02f2cc1f9ed247a9a0994985f1c24b460c4588df54303f5b9d6d61c",
     "src/c_api/generated/laplace_generated.f90": "5b0bf36703d45e03211e0f6b86f0a3429c6a9e93ae1a9209e6360d4f13510042",
+    "src/c_api/generated/ldl_complex_generated.f90": "d07fdd7235b72ba2404c75d176b0a6f24c015eae4077051a8d0fc23a0017ab6b",
+    "src/c_api/generated/ldl_real_generated.f90": "3029d46d60ed816a4da2be109cb41b7c4919646957e7591b95dbf581a8db7834",
     "src/c_api/generated/legendre_elliptic_values_generated.f90": "4cd5bde303cd7dee190dc8452fcce092756600c2da0e48d1ecfc383e32533928",
     "src/c_api/generated/levy_generated.f90": "e64c5246d70e52c387e5dc60a234e23d569494a119f6e864bede805cf034d248",
     "src/c_api/generated/levy_l_generated.f90": "c9d042cf0ad52ef474bcf04cb93a69c70f3d3d365033f4d17252088498713091",
@@ -8203,6 +8282,10 @@
     "src/c_api/generated/qmc_sampler_generated.f90": "d2048317599593fe6e6a9cf77c5a1025dcd99fd7e97840183f5c2543944fc661",
     "src/c_api/generated/qr_complex_generated.f90": "94829d5b9a58eb78f570ab473d56e00dda22aaf8d9542c801b10669fc583d5fc",
     "src/c_api/generated/qr_complex_matrix_generated.f90": "9c1bb72a6d7e29d0e42b8077e991ff94757e469bbc4017b9093146d00ae5b434",
+    "src/c_api/generated/qr_edit_complex_matrix_generated.f90": "7ae7bbc3b2e720f1129de84ad0a10a2652c1abd0cfea36615194991c70f56dfc",
+    "src/c_api/generated/qr_edit_complex_vector_generated.f90": "e01e0f26392494e346fe85dbf9e9fdef2333ef565f2eaa4fc18d6bf65ed27669",
+    "src/c_api/generated/qr_edit_real_matrix_generated.f90": "a836324e7a011b5b0b2cf4b514e68cf9e14ec0b42f5ccdd1596175f7592b7c1c",
+    "src/c_api/generated/qr_edit_real_vector_generated.f90": "1bd2f4ae0f72e7ae410b74cb87b37bd93ab74b19395d69befc786e608af4c267",
     "src/c_api/generated/qr_real_generated.f90": "d8db2a38fc374c4a27b00f2881849d80bf9a9d86fc1b02c738a26562fbc0bc64",
     "src/c_api/generated/qr_real_matrix_generated.f90": "eb441b00d222ad477f4f1458ec9764b686e30320775f6bb87d30a5c47261f123",
     "src/c_api/generated/quadrature_generated.f90": "d184478bd531c331c3c342775c1831f2a102feb6d959cffa9fd0a94aa0301933",
@@ -8229,6 +8312,10 @@
     "src/c_api/generated/riccati_limits_generated.f90": "c10edb109bea3a66a9c97dd26608a47d5fcbb0b5d05b08531a2e94af8b2bb99b",
     "src/c_api/generated/riccati_real_generated.f90": "f7c9fc8d0461c302aadb83d859c2010d152e6a59e235f5cbdcbccc840446f6c6",
     "src/c_api/generated/rice_generated.f90": "40aa5c6159d17fb35b397b90329eb968f8d8aa4fb0992e2156b6a59c443c9a8e",
+    "src/c_api/generated/rq_complex_batch_generated.f90": "859eaa6f8d000c4bbd85c3a1e0bab506afd081fffd591987b4e30c129167373f",
+    "src/c_api/generated/rq_complex_generated.f90": "1bc32dfe3d88aede10bb765fb9f83475391fb046b0d3649fd438f370e41d54cb",
+    "src/c_api/generated/rq_real_batch_generated.f90": "cbfd91e35e4d238ce20fee68e689a1f8d610e53483aeef8ac7fa63a15f48ae97",
+    "src/c_api/generated/rq_real_generated.f90": "b9dfad501bc407aae0934dd8ac60b26fb476ba0ac2312f9599405e931408743f",
     "src/c_api/generated/sampling_generated.f90": "91236bc734ce318d95382f987453a8fd2d1188377b2f5c31b926ab5e5e1cc604",
     "src/c_api/generated/sampling_nd_generated.f90": "06dccbdc5e655f0d3da882e00416ef2b2308cb932961c508aba45c13444fc97c",
     "src/c_api/generated/schur_complex_generated.f90": "6c4a7c5bb747138fdcec9df0341d3e496923da90ce4cd64c0767221c390a0cae",
@@ -8532,6 +8619,7 @@
     "src/linalg_hessenberg.f90": "1fa8df45b2d34cb60a87d8871f63aa1b89abe8a34b7ca31313262d83032d47c2",
     "src/linalg_hilbert.f90": "2c490a580484c1d24d0b70436fe66e8ae2bf9419c80c83e073e0809b8b766d74",
     "src/linalg_khatri_rao.f90": "aeb2fac35d7d572439b3222617c334da51ae9fa5960e98a7ddc28fd9b20cefc8",
+    "src/linalg_ldl.f90": "64c9bf04998d6d7bb0666299a35691d6ed3008affa6df8e97845f49fa820df94",
     "src/linalg_leslie.f90": "0352b4b978d324d4f54e9f966dcc2cb2bf3a373073f49cdc27c50a2dccef02a4",
     "src/linalg_logarithm.f90": "d90215962f9c34f70aa2fb37ddf1c0eb1d6510e6320199e6c848c4cdb52b8759",
     "src/linalg_lu.f90": "992c81c73ec66b5f5668b00a787599d3243d0fda5e670e1187454015a46de0f6",
@@ -8546,10 +8634,12 @@
     "src/linalg_polar.f90": "0ea514a9803e73d7c9e49590c9a929dd7b106ff783e11eeaec48e3a2c063cd6c",
     "src/linalg_procrustes.f90": "7a89a16cc790e5bf544dc11c943bc8120790ddb9707c3c71edcdb7c7aa2318de",
     "src/linalg_qr.f90": "2c1b9dc4e2b9650eff83f6cb4f65db46ace0f6b97dc2d0f87e6a7838c78819a6",
+    "src/linalg_qr_updates.f90": "276872dc10e5726a858ae35adc5c60d497442259cc2a1f7f1fe2e32ef2a89065",
     "src/linalg_qz.f90": "9ba75f34218b6b6aac9a801ca142f7321b3815bd33dba1f140965f92aafd80a2",
     "src/linalg_qz_lapack.f90": "2639088eb90059e442d2315eb02090b1f215cad7dfdee77d62c3c5a1d6dba2fd",
     "src/linalg_real_qz.f90": "9cfe625a0247f9142b47ae0f3f0caaf0526c2aeee206aca6965b02a576b5eb77",
     "src/linalg_riccati.f90": "b3f1a7530678562767a7bfb8064ab0e3b95d2beafa7f94f8fdbff2ad2f9779fa",
+    "src/linalg_rq.f90": "49c7da21cee4da266cda7728f4b17ae0cf238bc4ced276aff78bdbb7b85675d9",
     "src/linalg_schur.f90": "f39934d8413195bc69026e642844512fc4e4933b22f02138e7deed5be5ff4f0c",
     "src/linalg_subspaces.f90": "a8d5611118a454ec2117bc7d504c2bd912f424fa22b4def8f6ef8ddd2cbcac36",
     "src/linalg_svd.f90": "bc44fa7886c930c233ac2c7580b9d92a96d3afaaf73e20370494451da611fb95",
@@ -9632,6 +9722,9 @@
     "src/c_api/generated/landau_generated.f90",
     "src/c_api/generated/laplace_asymmetric_generated.f90",
     "src/c_api/generated/laplace_generated.f90",
+    "src/linalg_ldl.f90",
+    "src/c_api/generated/ldl_complex_generated.f90",
+    "src/c_api/generated/ldl_real_generated.f90",
     "src/c_api/legendre_elliptic_values_bridge.f90",
     "src/c_api/generated/legendre_elliptic_values_generated.f90",
     "src/c_api/generated/levy_generated.f90",
@@ -9872,6 +9965,11 @@
     "src/c_api/generated/qmc_sampler_generated.f90",
     "src/c_api/generated/qr_complex_generated.f90",
     "src/c_api/generated/qr_complex_matrix_generated.f90",
+    "src/linalg_qr_updates.f90",
+    "src/c_api/generated/qr_edit_complex_matrix_generated.f90",
+    "src/c_api/generated/qr_edit_complex_vector_generated.f90",
+    "src/c_api/generated/qr_edit_real_matrix_generated.f90",
+    "src/c_api/generated/qr_edit_real_vector_generated.f90",
     "src/c_api/generated/qr_real_generated.f90",
     "src/c_api/generated/qr_real_matrix_generated.f90",
     "src/c_api/quadrature_bridge.f90",
@@ -9907,6 +10005,11 @@
     "src/c_api/generated/riccati_limits_generated.f90",
     "src/c_api/generated/riccati_real_generated.f90",
     "src/c_api/generated/rice_generated.f90",
+    "src/linalg_rq.f90",
+    "src/c_api/generated/rq_complex_batch_generated.f90",
+    "src/c_api/generated/rq_complex_generated.f90",
+    "src/c_api/generated/rq_real_batch_generated.f90",
+    "src/c_api/generated/rq_real_generated.f90",
     "src/c_api/sampling_bridge.f90",
     "src/c_api/generated/sampling_generated.f90",
     "src/c_api/sampling_nd_bridge.f90",

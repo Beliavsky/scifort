@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_rq.f90",
+  "module": "scifort_linalg_rq",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_rq_complex_batch",
+  "header_guard": "SCIFORT_GENERATED_RQ_COMPLEX_BATCH_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "rq": {
+      "symbol": "scifort_rq_complex_batch_rq",
+      "dimensions": [
+        {
+          "name": "batch",
+          "minimum": 1
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "nq",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "batch",
+          "m",
+          "n"
+        ],
+        "r": [
+          "batch",
+          "m",
+          "nq"
+        ],
+        "q": [
+          "batch",
+          "nq",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute rectangular RQ factors with orthonormal/unitary rows in Q.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "batch-by-m-by-n complex matrices",
+        "r": "batch-by-m-by-n or batch-by-m-by-k",
+        "q": "batch-by-n-by-n or batch-by-k-by-n",
+        "status": "linalg_status_* outcome",
+        "mode": "'full' or 'economic'",
+        "check_finite": "whether to check input"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "economic": 1
+        }
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "rq_r": {
+      "symbol": "scifort_rq_complex_batch_rq_r",
+      "dimensions": [
+        {
+          "name": "batch",
+          "minimum": 1
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "batch",
+          "m",
+          "n"
+        ],
+        "r": [
+          "batch",
+          "m",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute the full-shape R factor without constructing Q.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "batch-by-m-by-n matrices",
+        "r": "same shape as a",
+        "status": "linalg_status_* outcome",
+        "check_finite": "whether to check input"
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "generic_specifics": {
+    "rq": "rq_complex_batch",
+    "rq_r": "rq_r_complex_batch"
+  },
+  "argument_docs": {
+    "batch": "candidate batch extent",
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "nq": "candidate nq extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/rq_complex_batch_generated.f90",
+    "header": "include/scifort_generated_rq_complex_batch.h",
+    "coverage": "bindings/cabi_config/rq_complex_batch_coverage.json",
+    "shape_documentation": "docs/rq_complex_batch_shapes.md"
+  }
+}

@@ -107640,6 +107640,59 @@ class Lambert_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('wrightomega_real_array', {'x': x}, out)
 
+class Ldl_complex(ArrayGroup):
+    _specs = {'ldl': {'arguments': ['a', 'lu', 'd', 'perm', 'status', 'lower', 'hermitian'],
+             'definitions': {'n': {'argument': 'a', 'axis': 1}},
+             'dimensions': ['n'],
+             'inputs': ['a', 'lower', 'hermitian'],
+             'logical_inputs': {'hermitian': {'false': 0, 'true': 1},
+                                'lower': {'false': 0, 'true': 1}},
+             'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                          'd': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                          'hermitian': {'category': 'logical',
+                                        'intent': 'in',
+                                        'optional': True,
+                                        'rank': 0},
+                          'lower': {'category': 'logical',
+                                    'intent': 'in',
+                                    'optional': True,
+                                    'rank': 0},
+                          'lu': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                          'perm': {'category': 'integer', 'intent': 'out', 'rank': 1}},
+             'minimums': {'n': 0},
+             'outputs': ['lu', 'd', 'perm'],
+             'shapes': {'a': ['n', 'n'], 'd': ['n', 'n'], 'lu': ['n', 'n'], 'perm': ['n']},
+             'status': 'status',
+             'symbol': 'scifort_ldl_complex_ldl'}}
+
+    def ldl(self, a, lower=True, hermitian=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ldl', {'a': a, 'lower': lower, 'hermitian': hermitian}, out)
+
+class Ldl_real(ArrayGroup):
+    _specs = {'ldl': {'arguments': ['a', 'lu', 'd', 'perm', 'status', 'lower'],
+             'definitions': {'n': {'argument': 'a', 'axis': 1}},
+             'dimensions': ['n'],
+             'inputs': ['a', 'lower'],
+             'logical_inputs': {'lower': {'false': 0, 'true': 1}},
+             'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                          'd': {'category': 'real', 'intent': 'out', 'rank': 2},
+                          'lower': {'category': 'logical',
+                                    'intent': 'in',
+                                    'optional': True,
+                                    'rank': 0},
+                          'lu': {'category': 'real', 'intent': 'out', 'rank': 2},
+                          'perm': {'category': 'integer', 'intent': 'out', 'rank': 1}},
+             'minimums': {'n': 0},
+             'outputs': ['lu', 'd', 'perm'],
+             'shapes': {'a': ['n', 'n'], 'd': ['n', 'n'], 'lu': ['n', 'n'], 'perm': ['n']},
+             'status': 'status',
+             'symbol': 'scifort_ldl_real_ldl'}}
+
+    def ldl(self, a, lower=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ldl', {'a': a, 'lower': lower}, out)
+
 class Legendre_elliptic_values(ArrayGroup):
     _specs = {'ellipe': {'arguments': ['m', 'value', 'status'],
                 'definitions': {},
@@ -147992,6 +148045,374 @@ class Qr_complex_matrix(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('qr_solve', {'af': af, 'tau': tau, 'pivots': pivots, 'b': b, 'want_rank': want_rank, 'rcond': rcond}, out)
 
+class Qr_edit_complex_matrix(ArrayGroup):
+    _specs = {'qr_insert': {'arguments': ['q', 'r', 'u', 'k', 'qnew', 'rnew', 'status', 'which'],
+                   'character_inputs': {'which': {'col': 1, 'row': 0}},
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'hnew': {'argument': 'qnew', 'axis': 2},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'mnew': {'argument': 'qnew', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2},
+                                   'nnew': {'argument': 'rnew', 'axis': 2},
+                                   'ucols': {'argument': 'u', 'axis': 2},
+                                   'urows': {'argument': 'u', 'axis': 1}},
+                   'dimensions': ['m', 'h', 'n', 'urows', 'ucols', 'mnew', 'hnew', 'nnew'],
+                   'inputs': ['q', 'r', 'u', 'k', 'which'],
+                   'logical_inputs': {},
+                   'metadata': {'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'q': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'u': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'which': {'category': 'integer',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0}},
+                   'minimums': {'h': 1,
+                                'hnew': 0,
+                                'm': 1,
+                                'mnew': 0,
+                                'n': 1,
+                                'nnew': 0,
+                                'ucols': 0,
+                                'urows': 0},
+                   'output_dimensions': {'hnew': 0, 'mnew': 0, 'nnew': 0},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['mnew', 'hnew'],
+                              'r': ['h', 'n'],
+                              'rnew': ['hnew', 'nnew'],
+                              'u': ['urows', 'ucols']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_complex_matrix_qr_insert'},
+     'qr_update': {'arguments': ['q', 'r', 'u', 'v', 'qnew', 'rnew', 'status'],
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2},
+                                   'rank': {'argument': 'u', 'axis': 2}},
+                   'dimensions': ['m', 'h', 'n', 'rank'],
+                   'inputs': ['q', 'r', 'u', 'v'],
+                   'logical_inputs': {},
+                   'metadata': {'q': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'u': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'v': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                   'minimums': {'h': 1, 'm': 1, 'n': 1, 'rank': 0},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['m', 'h'],
+                              'r': ['h', 'n'],
+                              'rnew': ['h', 'n'],
+                              'u': ['m', 'rank'],
+                              'v': ['n', 'rank']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_complex_matrix_qr_update'}}
+
+    def qr_insert(self, q, r, u, k, which='row', *, mnew=0, hnew=0, nnew=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_insert', {'q': q, 'r': r, 'u': u, 'k': k, 'which': which, 'mnew': mnew, 'hnew': hnew, 'nnew': nnew}, out)
+
+    def qr_update(self, q, r, u, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_update', {'q': q, 'r': r, 'u': u, 'v': v}, out)
+
+class Qr_edit_complex_vector(ArrayGroup):
+    _specs = {'qr_delete': {'arguments': ['q', 'r', 'k', 'qnew', 'rnew', 'status', 'has_p', 'p', 'which'],
+                   'character_inputs': {'which': {'col': 1, 'row': 0}},
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'hnew': {'argument': 'qnew', 'axis': 2},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'mnew': {'argument': 'qnew', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2},
+                                   'nnew': {'argument': 'rnew', 'axis': 2}},
+                   'dimensions': ['m', 'h', 'n', 'mnew', 'hnew', 'nnew'],
+                   'inputs': ['q', 'r', 'k', 'p', 'which'],
+                   'logical_inputs': {},
+                   'metadata': {'has_p': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'p': {'category': 'integer',
+                                      'intent': 'in',
+                                      'optional': True,
+                                      'rank': 0},
+                                'q': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'which': {'category': 'integer',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0}},
+                   'minimums': {'h': 1, 'hnew': 0, 'm': 1, 'mnew': 0, 'n': 1, 'nnew': 0},
+                   'optional_scalars': {'p': 'has_p'},
+                   'output_dimensions': {'hnew': 0, 'mnew': 0, 'nnew': 0},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['mnew', 'hnew'],
+                              'r': ['h', 'n'],
+                              'rnew': ['hnew', 'nnew']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_complex_vector_qr_delete'},
+     'qr_insert': {'arguments': ['q', 'r', 'u', 'k', 'qnew', 'rnew', 'status', 'which'],
+                   'character_inputs': {'which': {'col': 1, 'row': 0}},
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'hnew': {'argument': 'qnew', 'axis': 2},
+                                   'length': {'argument': 'u', 'axis': 1},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'mnew': {'argument': 'qnew', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2},
+                                   'nnew': {'argument': 'rnew', 'axis': 2}},
+                   'dimensions': ['m', 'h', 'n', 'length', 'mnew', 'hnew', 'nnew'],
+                   'inputs': ['q', 'r', 'u', 'k', 'which'],
+                   'logical_inputs': {},
+                   'metadata': {'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'q': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'u': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                'which': {'category': 'integer',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0}},
+                   'minimums': {'h': 1,
+                                'hnew': 0,
+                                'length': 0,
+                                'm': 1,
+                                'mnew': 0,
+                                'n': 1,
+                                'nnew': 0},
+                   'output_dimensions': {'hnew': 0, 'mnew': 0, 'nnew': 0},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['mnew', 'hnew'],
+                              'r': ['h', 'n'],
+                              'rnew': ['hnew', 'nnew'],
+                              'u': ['length']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_complex_vector_qr_insert'},
+     'qr_update': {'arguments': ['q', 'r', 'u', 'v', 'qnew', 'rnew', 'status'],
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2}},
+                   'dimensions': ['m', 'h', 'n'],
+                   'inputs': ['q', 'r', 'u', 'v'],
+                   'logical_inputs': {},
+                   'metadata': {'q': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                'u': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                'v': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'h': 1, 'm': 1, 'n': 1},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['m', 'h'],
+                              'r': ['h', 'n'],
+                              'rnew': ['h', 'n'],
+                              'u': ['m'],
+                              'v': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_complex_vector_qr_update'}}
+
+    def qr_delete(self, q, r, k, p=None, which='row', *, mnew=0, hnew=0, nnew=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_delete', {'q': q, 'r': r, 'k': k, 'p': p, 'which': which, 'mnew': mnew, 'hnew': hnew, 'nnew': nnew}, out)
+
+    def qr_insert(self, q, r, u, k, which='row', *, mnew=0, hnew=0, nnew=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_insert', {'q': q, 'r': r, 'u': u, 'k': k, 'which': which, 'mnew': mnew, 'hnew': hnew, 'nnew': nnew}, out)
+
+    def qr_update(self, q, r, u, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_update', {'q': q, 'r': r, 'u': u, 'v': v}, out)
+
+class Qr_edit_real_matrix(ArrayGroup):
+    _specs = {'qr_insert': {'arguments': ['q', 'r', 'u', 'k', 'qnew', 'rnew', 'status', 'which'],
+                   'character_inputs': {'which': {'col': 1, 'row': 0}},
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'hnew': {'argument': 'qnew', 'axis': 2},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'mnew': {'argument': 'qnew', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2},
+                                   'nnew': {'argument': 'rnew', 'axis': 2},
+                                   'ucols': {'argument': 'u', 'axis': 2},
+                                   'urows': {'argument': 'u', 'axis': 1}},
+                   'dimensions': ['m', 'h', 'n', 'urows', 'ucols', 'mnew', 'hnew', 'nnew'],
+                   'inputs': ['q', 'r', 'u', 'k', 'which'],
+                   'logical_inputs': {},
+                   'metadata': {'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'q': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'u': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'which': {'category': 'integer',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0}},
+                   'minimums': {'h': 1,
+                                'hnew': 0,
+                                'm': 1,
+                                'mnew': 0,
+                                'n': 1,
+                                'nnew': 0,
+                                'ucols': 0,
+                                'urows': 0},
+                   'output_dimensions': {'hnew': 0, 'mnew': 0, 'nnew': 0},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['mnew', 'hnew'],
+                              'r': ['h', 'n'],
+                              'rnew': ['hnew', 'nnew'],
+                              'u': ['urows', 'ucols']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_real_matrix_qr_insert'},
+     'qr_update': {'arguments': ['q', 'r', 'u', 'v', 'qnew', 'rnew', 'status'],
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2},
+                                   'rank': {'argument': 'u', 'axis': 2}},
+                   'dimensions': ['m', 'h', 'n', 'rank'],
+                   'inputs': ['q', 'r', 'u', 'v'],
+                   'logical_inputs': {},
+                   'metadata': {'q': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'u': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                   'minimums': {'h': 1, 'm': 1, 'n': 1, 'rank': 0},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['m', 'h'],
+                              'r': ['h', 'n'],
+                              'rnew': ['h', 'n'],
+                              'u': ['m', 'rank'],
+                              'v': ['n', 'rank']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_real_matrix_qr_update'}}
+
+    def qr_insert(self, q, r, u, k, which='row', *, mnew=0, hnew=0, nnew=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_insert', {'q': q, 'r': r, 'u': u, 'k': k, 'which': which, 'mnew': mnew, 'hnew': hnew, 'nnew': nnew}, out)
+
+    def qr_update(self, q, r, u, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_update', {'q': q, 'r': r, 'u': u, 'v': v}, out)
+
+class Qr_edit_real_vector(ArrayGroup):
+    _specs = {'qr_delete': {'arguments': ['q', 'r', 'k', 'qnew', 'rnew', 'status', 'has_p', 'p', 'which'],
+                   'character_inputs': {'which': {'col': 1, 'row': 0}},
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'hnew': {'argument': 'qnew', 'axis': 2},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'mnew': {'argument': 'qnew', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2},
+                                   'nnew': {'argument': 'rnew', 'axis': 2}},
+                   'dimensions': ['m', 'h', 'n', 'mnew', 'hnew', 'nnew'],
+                   'inputs': ['q', 'r', 'k', 'p', 'which'],
+                   'logical_inputs': {},
+                   'metadata': {'has_p': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'p': {'category': 'integer',
+                                      'intent': 'in',
+                                      'optional': True,
+                                      'rank': 0},
+                                'q': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'which': {'category': 'integer',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0}},
+                   'minimums': {'h': 1, 'hnew': 0, 'm': 1, 'mnew': 0, 'n': 1, 'nnew': 0},
+                   'optional_scalars': {'p': 'has_p'},
+                   'output_dimensions': {'hnew': 0, 'mnew': 0, 'nnew': 0},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['mnew', 'hnew'],
+                              'r': ['h', 'n'],
+                              'rnew': ['hnew', 'nnew']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_real_vector_qr_delete'},
+     'qr_insert': {'arguments': ['q', 'r', 'u', 'k', 'qnew', 'rnew', 'status', 'which'],
+                   'character_inputs': {'which': {'col': 1, 'row': 0}},
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'hnew': {'argument': 'qnew', 'axis': 2},
+                                   'length': {'argument': 'u', 'axis': 1},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'mnew': {'argument': 'qnew', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2},
+                                   'nnew': {'argument': 'rnew', 'axis': 2}},
+                   'dimensions': ['m', 'h', 'n', 'length', 'mnew', 'hnew', 'nnew'],
+                   'inputs': ['q', 'r', 'u', 'k', 'which'],
+                   'logical_inputs': {},
+                   'metadata': {'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'q': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'u': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'which': {'category': 'integer',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0}},
+                   'minimums': {'h': 1,
+                                'hnew': 0,
+                                'length': 0,
+                                'm': 1,
+                                'mnew': 0,
+                                'n': 1,
+                                'nnew': 0},
+                   'output_dimensions': {'hnew': 0, 'mnew': 0, 'nnew': 0},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['mnew', 'hnew'],
+                              'r': ['h', 'n'],
+                              'rnew': ['hnew', 'nnew'],
+                              'u': ['length']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_real_vector_qr_insert'},
+     'qr_update': {'arguments': ['q', 'r', 'u', 'v', 'qnew', 'rnew', 'status'],
+                   'definitions': {'h': {'argument': 'q', 'axis': 2},
+                                   'm': {'argument': 'q', 'axis': 1},
+                                   'n': {'argument': 'r', 'axis': 2}},
+                   'dimensions': ['m', 'h', 'n'],
+                   'inputs': ['q', 'r', 'u', 'v'],
+                   'logical_inputs': {},
+                   'metadata': {'q': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'qnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'r': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'rnew': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'u': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'h': 1, 'm': 1, 'n': 1},
+                   'outputs': ['qnew', 'rnew'],
+                   'shapes': {'q': ['m', 'h'],
+                              'qnew': ['m', 'h'],
+                              'r': ['h', 'n'],
+                              'rnew': ['h', 'n'],
+                              'u': ['m'],
+                              'v': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_qr_edit_real_vector_qr_update'}}
+
+    def qr_delete(self, q, r, k, p=None, which='row', *, mnew=0, hnew=0, nnew=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_delete', {'q': q, 'r': r, 'k': k, 'p': p, 'which': which, 'mnew': mnew, 'hnew': hnew, 'nnew': nnew}, out)
+
+    def qr_insert(self, q, r, u, k, which='row', *, mnew=0, hnew=0, nnew=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_insert', {'q': q, 'r': r, 'u': u, 'k': k, 'which': which, 'mnew': mnew, 'hnew': hnew, 'nnew': nnew}, out)
+
+    def qr_update(self, q, r, u, v, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('qr_update', {'q': q, 'r': r, 'u': u, 'v': v}, out)
+
 class Qr_real(ArrayGroup):
     _specs = {'lstsq': {'arguments': ['a',
                              'b',
@@ -155595,6 +156016,220 @@ class Riccati_bessel(ArrayGroup):
     def riccati_yn(self, n, x, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('riccati_yn', {'n': n, 'x': x}, out)
+
+class Rq_complex(ArrayGroup):
+    _specs = {'rq': {'arguments': ['a', 'r', 'q', 'status', 'mode', 'check_finite'],
+            'character_inputs': {'mode': {'economic': 1, 'full': 0}},
+            'definitions': {'m': {'argument': 'a', 'axis': 1},
+                            'n': {'argument': 'a', 'axis': 2},
+                            'nq': {'argument': 'r', 'axis': 2}},
+            'dimensions': ['m', 'n', 'nq'],
+            'inputs': ['a', 'mode', 'check_finite'],
+            'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+            'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                         'check_finite': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0},
+                         'mode': {'category': 'integer',
+                                  'intent': 'in',
+                                  'optional': True,
+                                  'rank': 0},
+                         'q': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                         'r': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+            'minimums': {'m': 0, 'n': 0, 'nq': 0},
+            'output_dimensions': {'nq': 0},
+            'outputs': ['r', 'q'],
+            'shapes': {'a': ['m', 'n'], 'q': ['nq', 'n'], 'r': ['m', 'nq']},
+            'status': 'status',
+            'symbol': 'scifort_rq_complex_rq'},
+     'rq_r': {'arguments': ['a', 'r', 'status', 'check_finite'],
+              'definitions': {'m': {'argument': 'a', 'axis': 1}, 'n': {'argument': 'a', 'axis': 2}},
+              'dimensions': ['m', 'n'],
+              'inputs': ['a', 'check_finite'],
+              'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+              'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                           'check_finite': {'category': 'logical',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 0},
+                           'r': {'category': 'complex', 'intent': 'out', 'rank': 2}},
+              'minimums': {'m': 0, 'n': 0},
+              'outputs': ['r'],
+              'shapes': {'a': ['m', 'n'], 'r': ['m', 'n']},
+              'status': 'status',
+              'symbol': 'scifort_rq_complex_rq_r'}}
+
+    def rq(self, a, mode='full', check_finite=True, *, nq=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rq', {'a': a, 'mode': mode, 'check_finite': check_finite, 'nq': nq}, out)
+
+    def rq_r(self, a, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rq_r', {'a': a, 'check_finite': check_finite}, out)
+
+class Rq_complex_batch(ArrayGroup):
+    _specs = {'rq': {'arguments': ['a', 'r', 'q', 'status', 'mode', 'check_finite'],
+            'character_inputs': {'mode': {'economic': 1, 'full': 0}},
+            'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                            'm': {'argument': 'a', 'axis': 2},
+                            'n': {'argument': 'a', 'axis': 3},
+                            'nq': {'argument': 'r', 'axis': 3}},
+            'dimensions': ['batch', 'm', 'n', 'nq'],
+            'inputs': ['a', 'mode', 'check_finite'],
+            'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+            'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                         'check_finite': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0},
+                         'mode': {'category': 'integer',
+                                  'intent': 'in',
+                                  'optional': True,
+                                  'rank': 0},
+                         'q': {'category': 'complex', 'intent': 'out', 'rank': 3},
+                         'r': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+            'minimums': {'batch': 1, 'm': 0, 'n': 0, 'nq': 0},
+            'output_dimensions': {'nq': 0},
+            'outputs': ['r', 'q'],
+            'shapes': {'a': ['batch', 'm', 'n'],
+                       'q': ['batch', 'nq', 'n'],
+                       'r': ['batch', 'm', 'nq']},
+            'status': 'status',
+            'symbol': 'scifort_rq_complex_batch_rq'},
+     'rq_r': {'arguments': ['a', 'r', 'status', 'check_finite'],
+              'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                              'm': {'argument': 'a', 'axis': 2},
+                              'n': {'argument': 'a', 'axis': 3}},
+              'dimensions': ['batch', 'm', 'n'],
+              'inputs': ['a', 'check_finite'],
+              'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+              'metadata': {'a': {'category': 'complex', 'intent': 'in', 'rank': 3},
+                           'check_finite': {'category': 'logical',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 0},
+                           'r': {'category': 'complex', 'intent': 'out', 'rank': 3}},
+              'minimums': {'batch': 1, 'm': 0, 'n': 0},
+              'outputs': ['r'],
+              'shapes': {'a': ['batch', 'm', 'n'], 'r': ['batch', 'm', 'n']},
+              'status': 'status',
+              'symbol': 'scifort_rq_complex_batch_rq_r'}}
+
+    def rq(self, a, mode='full', check_finite=True, *, nq=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rq', {'a': a, 'mode': mode, 'check_finite': check_finite, 'nq': nq}, out)
+
+    def rq_r(self, a, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rq_r', {'a': a, 'check_finite': check_finite}, out)
+
+class Rq_real(ArrayGroup):
+    _specs = {'rq': {'arguments': ['a', 'r', 'q', 'status', 'mode', 'check_finite'],
+            'character_inputs': {'mode': {'economic': 1, 'full': 0}},
+            'definitions': {'m': {'argument': 'a', 'axis': 1},
+                            'n': {'argument': 'a', 'axis': 2},
+                            'nq': {'argument': 'r', 'axis': 2}},
+            'dimensions': ['m', 'n', 'nq'],
+            'inputs': ['a', 'mode', 'check_finite'],
+            'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+            'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                         'check_finite': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0},
+                         'mode': {'category': 'integer',
+                                  'intent': 'in',
+                                  'optional': True,
+                                  'rank': 0},
+                         'q': {'category': 'real', 'intent': 'out', 'rank': 2},
+                         'r': {'category': 'real', 'intent': 'out', 'rank': 2}},
+            'minimums': {'m': 0, 'n': 0, 'nq': 0},
+            'output_dimensions': {'nq': 0},
+            'outputs': ['r', 'q'],
+            'shapes': {'a': ['m', 'n'], 'q': ['nq', 'n'], 'r': ['m', 'nq']},
+            'status': 'status',
+            'symbol': 'scifort_rq_real_rq'},
+     'rq_r': {'arguments': ['a', 'r', 'status', 'check_finite'],
+              'definitions': {'m': {'argument': 'a', 'axis': 1}, 'n': {'argument': 'a', 'axis': 2}},
+              'dimensions': ['m', 'n'],
+              'inputs': ['a', 'check_finite'],
+              'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+              'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 2},
+                           'check_finite': {'category': 'logical',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 0},
+                           'r': {'category': 'real', 'intent': 'out', 'rank': 2}},
+              'minimums': {'m': 0, 'n': 0},
+              'outputs': ['r'],
+              'shapes': {'a': ['m', 'n'], 'r': ['m', 'n']},
+              'status': 'status',
+              'symbol': 'scifort_rq_real_rq_r'}}
+
+    def rq(self, a, mode='full', check_finite=True, *, nq=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rq', {'a': a, 'mode': mode, 'check_finite': check_finite, 'nq': nq}, out)
+
+    def rq_r(self, a, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rq_r', {'a': a, 'check_finite': check_finite}, out)
+
+class Rq_real_batch(ArrayGroup):
+    _specs = {'rq': {'arguments': ['a', 'r', 'q', 'status', 'mode', 'check_finite'],
+            'character_inputs': {'mode': {'economic': 1, 'full': 0}},
+            'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                            'm': {'argument': 'a', 'axis': 2},
+                            'n': {'argument': 'a', 'axis': 3},
+                            'nq': {'argument': 'r', 'axis': 3}},
+            'dimensions': ['batch', 'm', 'n', 'nq'],
+            'inputs': ['a', 'mode', 'check_finite'],
+            'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+            'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                         'check_finite': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': True,
+                                          'rank': 0},
+                         'mode': {'category': 'integer',
+                                  'intent': 'in',
+                                  'optional': True,
+                                  'rank': 0},
+                         'q': {'category': 'real', 'intent': 'out', 'rank': 3},
+                         'r': {'category': 'real', 'intent': 'out', 'rank': 3}},
+            'minimums': {'batch': 1, 'm': 0, 'n': 0, 'nq': 0},
+            'output_dimensions': {'nq': 0},
+            'outputs': ['r', 'q'],
+            'shapes': {'a': ['batch', 'm', 'n'],
+                       'q': ['batch', 'nq', 'n'],
+                       'r': ['batch', 'm', 'nq']},
+            'status': 'status',
+            'symbol': 'scifort_rq_real_batch_rq'},
+     'rq_r': {'arguments': ['a', 'r', 'status', 'check_finite'],
+              'definitions': {'batch': {'argument': 'a', 'axis': 1},
+                              'm': {'argument': 'a', 'axis': 2},
+                              'n': {'argument': 'a', 'axis': 3}},
+              'dimensions': ['batch', 'm', 'n'],
+              'inputs': ['a', 'check_finite'],
+              'logical_inputs': {'check_finite': {'false': 0, 'true': 1}},
+              'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 3},
+                           'check_finite': {'category': 'logical',
+                                            'intent': 'in',
+                                            'optional': True,
+                                            'rank': 0},
+                           'r': {'category': 'real', 'intent': 'out', 'rank': 3}},
+              'minimums': {'batch': 1, 'm': 0, 'n': 0},
+              'outputs': ['r'],
+              'shapes': {'a': ['batch', 'm', 'n'], 'r': ['batch', 'm', 'n']},
+              'status': 'status',
+              'symbol': 'scifort_rq_real_batch_rq_r'}}
+
+    def rq(self, a, mode='full', check_finite=True, *, nq=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rq', {'a': a, 'mode': mode, 'check_finite': check_finite, 'nq': nq}, out)
+
+    def rq_r(self, a, check_finite=True, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rq_r', {'a': a, 'check_finite': check_finite}, out)
 
 class Sampling_bridge(ArrayGroup):
     _specs = {'alpha': {'arguments': ['state', 'samples', 'a', 'loc', 'scale', 'status'],
@@ -168165,6 +168800,8 @@ class API(Library):
         self.khatri_rao_r_r_32 = Khatri_rao_r_r_32(self._library)
         self.khatri_rao_r_r_33 = Khatri_rao_r_r_33(self._library)
         self.lambert_values = Lambert_values(self._library)
+        self.ldl_complex = Ldl_complex(self._library)
+        self.ldl_real = Ldl_real(self._library)
         self.legendre_elliptic_values = Legendre_elliptic_values(self._library)
         self.likelihood_bridge = Likelihood_bridge(self._library)
         self.likelihood_nd = Likelihood_nd(self._library)
@@ -168295,6 +168932,10 @@ class API(Library):
         self.qmc_sampler = Qmc_sampler(self._library)
         self.qr_complex = Qr_complex(self._library)
         self.qr_complex_matrix = Qr_complex_matrix(self._library)
+        self.qr_edit_complex_matrix = Qr_edit_complex_matrix(self._library)
+        self.qr_edit_complex_vector = Qr_edit_complex_vector(self._library)
+        self.qr_edit_real_matrix = Qr_edit_real_matrix(self._library)
+        self.qr_edit_real_vector = Qr_edit_real_vector(self._library)
         self.qr_real = Qr_real(self._library)
         self.qr_real_matrix = Qr_real_matrix(self._library)
         self.quadrature = Quadrature(self._library)
@@ -168311,6 +168952,10 @@ class API(Library):
         self.resampling_simulation_callbacks = Resampling_simulation_callbacks(self._library)
         self.resampling_slices = Resampling_slices(self._library)
         self.riccati_bessel = Riccati_bessel(self._library)
+        self.rq_complex = Rq_complex(self._library)
+        self.rq_complex_batch = Rq_complex_batch(self._library)
+        self.rq_real = Rq_real(self._library)
+        self.rq_real_batch = Rq_real_batch(self._library)
         self.sampling_bridge = Sampling_bridge(self._library)
         self.sampling_nd = Sampling_nd(self._library)
         self.schur_complex = Schur_complex(self._library)

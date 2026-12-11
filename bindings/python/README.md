@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [LDL/RQ and QR edit interfaces](../../docs/factor_edits_c_api.md) add 20
+generated real/complex methods, native RQ batches and rank-one/rank-k QR edits.
+Python converts permutations and edit positions to zero-based indexing.
+
 The [Khatri-Rao and block assembly interfaces](../../docs/matrix_products_c_api.md)
 add 78 generated methods, exact signed-integer channels, leading-batch products
 and heterogeneous block-diagonal assembly with explicit native object ownership.

@@ -1,0 +1,305 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "q",
+        "r",
+        "k",
+        "qnew",
+        "rnew",
+        "status",
+        "has_p",
+        "p",
+        "which"
+      ],
+      "character_inputs": {
+        "which": {
+          "col": 1,
+          "row": 0
+        }
+      },
+      "dimension_order": [
+        "m",
+        "h",
+        "n",
+        "mnew",
+        "hnew",
+        "nnew"
+      ],
+      "dimensions": {
+        "h": 1,
+        "hnew": 0,
+        "m": 1,
+        "mnew": 0,
+        "n": 1,
+        "nnew": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_delete_real",
+      "optional_promoted_to_required": [
+        "which"
+      ],
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "procedure": "qr_delete",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "q",
+            "axis": 2
+          },
+          "hnew": {
+            "argument": "qnew",
+            "axis": 2
+          },
+          "m": {
+            "argument": "q",
+            "axis": 1
+          },
+          "mnew": {
+            "argument": "qnew",
+            "axis": 1
+          },
+          "n": {
+            "argument": "r",
+            "axis": 2
+          },
+          "nnew": {
+            "argument": "rnew",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "h": 1,
+          "hnew": 0,
+          "m": 1,
+          "mnew": 0,
+          "n": 1,
+          "nnew": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "qnew": [
+          "mnew",
+          "hnew"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "rnew": [
+          "hnew",
+          "nnew"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_edit_real_vector_qr_delete"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "r",
+        "u",
+        "k",
+        "qnew",
+        "rnew",
+        "status",
+        "which"
+      ],
+      "character_inputs": {
+        "which": {
+          "col": 1,
+          "row": 0
+        }
+      },
+      "dimension_order": [
+        "m",
+        "h",
+        "n",
+        "length",
+        "mnew",
+        "hnew",
+        "nnew"
+      ],
+      "dimensions": {
+        "h": 1,
+        "hnew": 0,
+        "length": 0,
+        "m": 1,
+        "mnew": 0,
+        "n": 1,
+        "nnew": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_insert_real_vector",
+      "optional_promoted_to_required": [
+        "which"
+      ],
+      "procedure": "qr_insert",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "q",
+            "axis": 2
+          },
+          "hnew": {
+            "argument": "qnew",
+            "axis": 2
+          },
+          "length": {
+            "argument": "u",
+            "axis": 1
+          },
+          "m": {
+            "argument": "q",
+            "axis": 1
+          },
+          "mnew": {
+            "argument": "qnew",
+            "axis": 1
+          },
+          "n": {
+            "argument": "r",
+            "axis": 2
+          },
+          "nnew": {
+            "argument": "rnew",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "h": 1,
+          "hnew": 0,
+          "length": 0,
+          "m": 1,
+          "mnew": 0,
+          "n": 1,
+          "nnew": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "qnew": [
+          "mnew",
+          "hnew"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "rnew": [
+          "hnew",
+          "nnew"
+        ],
+        "u": [
+          "length"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_edit_real_vector_qr_insert"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "r",
+        "u",
+        "v",
+        "qnew",
+        "rnew",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "h",
+        "n"
+      ],
+      "dimensions": {
+        "h": 1,
+        "m": 1,
+        "n": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_update_real_vector",
+      "optional_promoted_to_required": [],
+      "procedure": "qr_update",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "q",
+            "axis": 2
+          },
+          "m": {
+            "argument": "q",
+            "axis": 1
+          },
+          "n": {
+            "argument": "r",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "h": 1,
+          "m": 1,
+          "n": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "qnew": [
+          "m",
+          "h"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "rnew": [
+          "h",
+          "n"
+        ],
+        "u": [
+          "m"
+        ],
+        "v": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_edit_real_vector_qr_update"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_qr_updates.f90",
+  "source_sha256": "276872dc10e5726a858ae35adc5c60d497442259cc2a1f7f1fe2e32ef2a89065"
+}

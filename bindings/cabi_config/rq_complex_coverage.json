@@ -1,0 +1,162 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "r",
+        "q",
+        "status",
+        "mode",
+        "check_finite"
+      ],
+      "character_inputs": {
+        "mode": {
+          "economic": 1,
+          "full": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "q": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n",
+        "nq"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0,
+        "nq": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "rq_complex",
+      "optional_promoted_to_required": [
+        "mode",
+        "check_finite"
+      ],
+      "procedure": "rq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          },
+          "nq": {
+            "argument": "r",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0,
+          "nq": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "q": [
+          "nq",
+          "n"
+        ],
+        "r": [
+          "m",
+          "nq"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_rq_complex_rq"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "r",
+        "status",
+        "check_finite"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "n"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "rq_r_complex",
+      "optional_promoted_to_required": [
+        "check_finite"
+      ],
+      "procedure": "rq_r",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "r": [
+          "m",
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_rq_complex_rq_r"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/linalg_rq.f90",
+  "source_sha256": "49c7da21cee4da266cda7728f4b17ae0cf238bc4ced276aff78bdbb7b85675d9"
+}

@@ -492,5 +492,15 @@
   "khatri_rao_c_c_22.json",
   "khatri_rao_c_c_33.json",
   "khatri_rao_c_c_23.json",
-  "khatri_rao_c_c_32.json"
+  "khatri_rao_c_c_32.json",
+  "ldl_real.json",
+  "rq_real.json",
+  "rq_real_batch.json",
+  "qr_edit_real_vector.json",
+  "qr_edit_real_matrix.json",
+  "ldl_complex.json",
+  "rq_complex.json",
+  "rq_complex_batch.json",
+  "qr_edit_complex_vector.json",
+  "qr_edit_complex_matrix.json"
 ]

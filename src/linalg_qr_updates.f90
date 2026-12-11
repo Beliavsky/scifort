@@ -38,6 +38,9 @@ contains
     end function finite_real
 
     pure logical function valid_factors_real(q, r) result(ok)
+        !! Test candidate factors without assuming valid input shapes.
+        !! True requires m=size(q,1)>=1, n=size(r,2)>=1, h=size(q,2)=size(r,1).
+        !! Additionally h=m or min(m,n); arbitrary candidate extents are accepted.
         real(dp), intent(in) :: q(:, :) !! existing orthonormal QR columns
         real(dp), intent(in) :: r(:, :) !! existing upper trapezoidal factor
         integer :: m, h, n
@@ -49,12 +52,22 @@ contains
     end function valid_factors_real
 
     subroutine qr_update_real_vector(q, r, u, v, qnew, rnew, status)
-        real(dp), intent(in) :: q(:, :) !! m-by-h full or economic Q
-        real(dp), intent(in) :: r(:, :) !! h-by-n upper trapezoidal R
-        real(dp), intent(in) :: u(:) !! m-vector for rank-one update
-        real(dp), intent(in) :: v(:) !! n-vector; update with v transpose/conjugate transpose
-        real(dp), intent(out) :: qnew(:, :) !! updated m-by-h Q
-        real(dp), intent(out) :: rnew(:, :) !! updated h-by-n R
+        !! Update QR factors for A+U*V^H (complex) or A+U*V^T (real).
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! U has m entries and V has n entries for a rank-one update.
+        real(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h full or economic Q
+        real(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n upper trapezoidal R
+        real(dp), intent(in) :: u(:) !! shape (m); m-vector for rank-one update
+        real(dp), intent(in) :: v(:) !! shape (n); n-vector; update with v transpose/conjugate transpose
+        real(dp), intent(out) :: qnew(:, :) !! shape (m,h); updated m-by-h Q
+        real(dp), intent(out) :: rnew(:, :) !! shape (h,n); updated h-by-n R
         integer, intent(out) :: status !! linalg_status_* code
         qnew = 0.0_dp
         rnew = 0.0_dp
@@ -65,12 +78,24 @@ contains
     end subroutine qr_update_real_vector
 
     subroutine qr_update_real_matrix(q, r, u, v, qnew, rnew, status)
-        real(dp), intent(in) :: q(:, :) !! m-by-h full or economic Q
-        real(dp), intent(in) :: r(:, :) !! h-by-n upper trapezoidal R
-        real(dp), intent(in) :: u(:, :) !! m-by-k rank-k left update
-        real(dp), intent(in) :: v(:, :) !! n-by-k rank-k right update
-        real(dp), intent(out) :: qnew(:, :) !! updated m-by-h Q
-        real(dp), intent(out) :: rnew(:, :) !! updated h-by-n R
+        !! Update QR factors for A+U*V^H (complex) or A+U*V^T (real).
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! @dimension rank = size(u,2)
+        !! @require rank >= 0
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! rank=size(u,2)>=0; V has the same rank columns; rank zero copies Q and R.
+        real(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h full or economic Q
+        real(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n upper trapezoidal R
+        real(dp), intent(in) :: u(:, :) !! shape (m,rank); m-by-k rank-k left update
+        real(dp), intent(in) :: v(:, :) !! shape (n,rank); n-by-k rank-k right update
+        real(dp), intent(out) :: qnew(:, :) !! shape (m,h); updated m-by-h Q
+        real(dp), intent(out) :: rnew(:, :) !! shape (h,n); updated h-by-n R
         integer, intent(out) :: status !! linalg_status_* code
         real(dp), allocatable :: w(:, :), residual(:, :), basis(:, :)
         real(dp), allocatable :: augmented(:, :), core(:, :), qcore(:, :), rcore(:, :)
@@ -143,12 +168,15 @@ contains
     ! projections of u. If the new columns do not expand the thin Q basis
     ! enough, fall back to a complete (but still correct) refactorization.
     subroutine qr_insert_cols_real(q, r, u, k, qnew, rnew, status)
-        real(dp), intent(in) :: q(:, :) !! original Q (already validated)
-        real(dp), intent(in) :: r(:, :) !! original R (already validated)
-        real(dp), intent(in) :: u(:, :) !! m-by-p columns to insert
+        !! Insert validated columns using an augmented QR core, with refactorization fallback.
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2); p=size(u,2)>=1.
+        !! h=m or min(m,n); 1<=k<=n+1; nnew=n+p; hnew=m when h=m, otherwise min(m,nnew).
+        real(dp), intent(in) :: q(:, :) !! shape (m,h); original Q (already validated)
+        real(dp), intent(in) :: r(:, :) !! shape (h,n); original R (already validated)
+        real(dp), intent(in) :: u(:, :) !! shape (m,p); m-by-p columns to insert
         integer, intent(in) :: k !! one-based insertion location
-        real(dp), intent(out) :: qnew(:, :) !! m-by-hnew updated Q
-        real(dp), intent(out) :: rnew(:, :) !! hnew-by-(n+p) updated R
+        real(dp), intent(out) :: qnew(:, :) !! shape (m,hnew); m-by-hnew updated Q
+        real(dp), intent(out) :: rnew(:, :) !! shape (hnew,nnew); hnew-by-(n+p) updated R
         integer, intent(out) :: status !! linalg_status_* code
         real(dp), allocatable :: w(:, :), residual(:, :), basis(:, :), trial(:), proj(:)
         real(dp), allocatable :: augmented(:, :), core(:, :), qcore(:, :), rcore(:, :)
@@ -214,12 +242,33 @@ contains
     end subroutine qr_insert_cols_real
 
     subroutine qr_insert_real_vector(q, r, u, k, qnew, rnew, status, which)
-        real(dp), intent(in) :: q(:, :) !! m-by-h original Q
-        real(dp), intent(in) :: r(:, :) !! h-by-n original R
-        real(dp), intent(in) :: u(:) !! one row (n entries) or column (m entries)
+        !! Insert rows or columns into the matrix represented by existing QR factors.
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! @dimension length = size(u,1)
+        !! @require length >= 0
+        !! @dimension mnew = size(qnew,1)
+        !! @require mnew >= 0
+        !! @dimension hnew = size(qnew,2)
+        !! @require hnew >= 0
+        !! @dimension nnew = size(rnew,2)
+        !! @require nnew >= 0
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! For row insertion U has n entries; for column insertion U has m entries.
+        !! Let count be the number of inserted rows/columns (one for vector U); k is one-based.
+        !! Rows: mnew=m+count, nnew=n, 1<=k<=m+1; columns: mnew=m, nnew=n+count, 1<=k<=n+1.
+        !! hnew=mnew when h=m, otherwise hnew=min(mnew,nnew); zero-count matrix edits are permitted.
+        real(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h original Q
+        real(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n original R
+        real(dp), intent(in) :: u(:) !! shape (length); one row (n entries) or column (m entries)
         integer, intent(in) :: k !! one-based insertion position, 1 through dimension+1
-        real(dp), intent(out) :: qnew(:, :) !! updated orthonormal factor
-        real(dp), intent(out) :: rnew(:, :) !! updated upper trapezoidal factor
+        real(dp), intent(out) :: qnew(:, :) !! shape (mnew,hnew); updated orthonormal factor
+        real(dp), intent(out) :: rnew(:, :) !! shape (hnew,nnew); updated upper trapezoidal factor
         integer, intent(out) :: status !! linalg_status_* code
         character(len=*), intent(in), optional :: which !! 'row' default or 'col'
         character(len=:), allocatable :: direction
@@ -239,12 +288,35 @@ contains
     end subroutine qr_insert_real_vector
 
     subroutine qr_insert_real_matrix(q, r, u, k, qnew, rnew, status, which)
-        real(dp), intent(in) :: q(:, :) !! m-by-h original Q
-        real(dp), intent(in) :: r(:, :) !! h-by-n original R
-        real(dp), intent(in) :: u(:, :) !! p-by-n row block or m-by-p column block
+        !! Insert rows or columns into the matrix represented by existing QR factors.
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! @dimension urows = size(u,1)
+        !! @require urows >= 0
+        !! @dimension ucols = size(u,2)
+        !! @require ucols >= 0
+        !! @dimension mnew = size(qnew,1)
+        !! @require mnew >= 0
+        !! @dimension hnew = size(qnew,2)
+        !! @require hnew >= 0
+        !! @dimension nnew = size(rnew,2)
+        !! @require nnew >= 0
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! For row insertion U is (urows,n); for column insertion U is (m,ucols).
+        !! Let count be the number of inserted rows/columns (one for vector U); k is one-based.
+        !! Rows: mnew=m+count, nnew=n, 1<=k<=m+1; columns: mnew=m, nnew=n+count, 1<=k<=n+1.
+        !! hnew=mnew when h=m, otherwise hnew=min(mnew,nnew); zero-count matrix edits are permitted.
+        real(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h original Q
+        real(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n original R
+        real(dp), intent(in) :: u(:, :) !! shape (urows,ucols); p-by-n row block or m-by-p column block
         integer, intent(in) :: k !! one-based insertion position
-        real(dp), intent(out) :: qnew(:, :) !! new full or economic Q
-        real(dp), intent(out) :: rnew(:, :) !! new matching R
+        real(dp), intent(out) :: qnew(:, :) !! shape (mnew,hnew); new full or economic Q
+        real(dp), intent(out) :: rnew(:, :) !! shape (hnew,nnew); new matching R
         integer, intent(out) :: status !! linalg_status_* code
         character(len=*), intent(in), optional :: which !! 'row' default or 'col'
         real(dp), allocatable :: original(:, :), edited(:, :)
@@ -311,11 +383,29 @@ contains
     end subroutine qr_insert_real_matrix
 
     subroutine qr_delete_real(q, r, k, qnew, rnew, status, p, which)
-        real(dp), intent(in) :: q(:, :) !! m-by-h original Q
-        real(dp), intent(in) :: r(:, :) !! h-by-n original R
+        !! Delete consecutive rows or columns from a matrix represented by QR factors.
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! @dimension mnew = size(qnew,1)
+        !! @require mnew >= 0
+        !! @dimension hnew = size(qnew,2)
+        !! @require hnew >= 0
+        !! @dimension nnew = size(rnew,2)
+        !! @require nnew >= 0
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! count=p when present, otherwise 1; count>=1; k is a valid one-based start.
+        !! Rows: count<=m-k+1, mnew=m-count, nnew=n; columns: count<=n-k+1, mnew=m, nnew=n-count.
+        !! hnew=mnew when h=m, otherwise hnew=min(mnew,nnew); deleting an entire axis is permitted.
+        real(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h original Q
+        real(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n original R
         integer, intent(in) :: k !! one-based first row or column to remove
-        real(dp), intent(out) :: qnew(:, :) !! updated full or economic Q
-        real(dp), intent(out) :: rnew(:, :) !! updated upper trapezoidal R
+        real(dp), intent(out) :: qnew(:, :) !! shape (mnew,hnew); updated full or economic Q
+        real(dp), intent(out) :: rnew(:, :) !! shape (hnew,nnew); updated upper trapezoidal R
         integer, intent(out) :: status !! linalg_status_* code
         integer, intent(in), optional :: p !! number of rows/columns to delete, default 1
         character(len=*), intent(in), optional :: which !! 'row' default or 'col'
@@ -384,6 +474,9 @@ contains
     end function finite_complex
 
     pure logical function valid_factors_complex(q, r) result(ok)
+        !! Test candidate factors without assuming valid input shapes.
+        !! True requires m=size(q,1)>=1, n=size(r,2)>=1, h=size(q,2)=size(r,1).
+        !! Additionally h=m or min(m,n); arbitrary candidate extents are accepted.
         complex(dp), intent(in) :: q(:, :) !! existing orthonormal QR columns
         complex(dp), intent(in) :: r(:, :) !! existing upper trapezoidal factor
         integer :: m, h, n
@@ -395,12 +488,22 @@ contains
     end function valid_factors_complex
 
     subroutine qr_update_complex_vector(q, r, u, v, qnew, rnew, status)
-        complex(dp), intent(in) :: q(:, :) !! m-by-h full or economic Q
-        complex(dp), intent(in) :: r(:, :) !! h-by-n upper trapezoidal R
-        complex(dp), intent(in) :: u(:) !! m-vector for rank-one update
-        complex(dp), intent(in) :: v(:) !! n-vector; update with v transpose/conjugate transpose
-        complex(dp), intent(out) :: qnew(:, :) !! updated m-by-h Q
-        complex(dp), intent(out) :: rnew(:, :) !! updated h-by-n R
+        !! Update QR factors for A+U*V^H (complex) or A+U*V^T (real).
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! U has m entries and V has n entries for a rank-one update.
+        complex(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h full or economic Q
+        complex(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n upper trapezoidal R
+        complex(dp), intent(in) :: u(:) !! shape (m); m-vector for rank-one update
+        complex(dp), intent(in) :: v(:) !! shape (n); n-vector; update with v transpose/conjugate transpose
+        complex(dp), intent(out) :: qnew(:, :) !! shape (m,h); updated m-by-h Q
+        complex(dp), intent(out) :: rnew(:, :) !! shape (h,n); updated h-by-n R
         integer, intent(out) :: status !! linalg_status_* code
         qnew = 0.0_dp
         rnew = 0.0_dp
@@ -411,12 +514,24 @@ contains
     end subroutine qr_update_complex_vector
 
     subroutine qr_update_complex_matrix(q, r, u, v, qnew, rnew, status)
-        complex(dp), intent(in) :: q(:, :) !! m-by-h full or economic Q
-        complex(dp), intent(in) :: r(:, :) !! h-by-n upper trapezoidal R
-        complex(dp), intent(in) :: u(:, :) !! m-by-k rank-k left update
-        complex(dp), intent(in) :: v(:, :) !! n-by-k rank-k right update
-        complex(dp), intent(out) :: qnew(:, :) !! updated m-by-h Q
-        complex(dp), intent(out) :: rnew(:, :) !! updated h-by-n R
+        !! Update QR factors for A+U*V^H (complex) or A+U*V^T (real).
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! @dimension rank = size(u,2)
+        !! @require rank >= 0
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! rank=size(u,2)>=0; V has the same rank columns; rank zero copies Q and R.
+        complex(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h full or economic Q
+        complex(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n upper trapezoidal R
+        complex(dp), intent(in) :: u(:, :) !! shape (m,rank); m-by-k rank-k left update
+        complex(dp), intent(in) :: v(:, :) !! shape (n,rank); n-by-k rank-k right update
+        complex(dp), intent(out) :: qnew(:, :) !! shape (m,h); updated m-by-h Q
+        complex(dp), intent(out) :: rnew(:, :) !! shape (h,n); updated h-by-n R
         integer, intent(out) :: status !! linalg_status_* code
         complex(dp), allocatable :: w(:, :), residual(:, :), basis(:, :)
         complex(dp), allocatable :: augmented(:, :), core(:, :), qcore(:, :), rcore(:, :)
@@ -489,12 +604,15 @@ contains
     ! projections of u. If the new columns do not expand the thin Q basis
     ! enough, fall back to a complete (but still correct) refactorization.
     subroutine qr_insert_cols_complex(q, r, u, k, qnew, rnew, status)
-        complex(dp), intent(in) :: q(:, :) !! original Q (already validated)
-        complex(dp), intent(in) :: r(:, :) !! original R (already validated)
-        complex(dp), intent(in) :: u(:, :) !! m-by-p columns to insert
+        !! Insert validated columns using an augmented QR core, with refactorization fallback.
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2); p=size(u,2)>=1.
+        !! h=m or min(m,n); 1<=k<=n+1; nnew=n+p; hnew=m when h=m, otherwise min(m,nnew).
+        complex(dp), intent(in) :: q(:, :) !! shape (m,h); original Q (already validated)
+        complex(dp), intent(in) :: r(:, :) !! shape (h,n); original R (already validated)
+        complex(dp), intent(in) :: u(:, :) !! shape (m,p); m-by-p columns to insert
         integer, intent(in) :: k !! one-based insertion location
-        complex(dp), intent(out) :: qnew(:, :) !! m-by-hnew updated Q
-        complex(dp), intent(out) :: rnew(:, :) !! hnew-by-(n+p) updated R
+        complex(dp), intent(out) :: qnew(:, :) !! shape (m,hnew); m-by-hnew updated Q
+        complex(dp), intent(out) :: rnew(:, :) !! shape (hnew,nnew); hnew-by-(n+p) updated R
         integer, intent(out) :: status !! linalg_status_* code
         complex(dp), allocatable :: w(:, :), residual(:, :), basis(:, :), trial(:), proj(:)
         complex(dp), allocatable :: augmented(:, :), core(:, :), qcore(:, :), rcore(:, :)
@@ -560,12 +678,33 @@ contains
     end subroutine qr_insert_cols_complex
 
     subroutine qr_insert_complex_vector(q, r, u, k, qnew, rnew, status, which)
-        complex(dp), intent(in) :: q(:, :) !! m-by-h original Q
-        complex(dp), intent(in) :: r(:, :) !! h-by-n original R
-        complex(dp), intent(in) :: u(:) !! one row (n entries) or column (m entries)
+        !! Insert rows or columns into the matrix represented by existing QR factors.
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! @dimension length = size(u,1)
+        !! @require length >= 0
+        !! @dimension mnew = size(qnew,1)
+        !! @require mnew >= 0
+        !! @dimension hnew = size(qnew,2)
+        !! @require hnew >= 0
+        !! @dimension nnew = size(rnew,2)
+        !! @require nnew >= 0
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! For row insertion U has n entries; for column insertion U has m entries.
+        !! Let count be the number of inserted rows/columns (one for vector U); k is one-based.
+        !! Rows: mnew=m+count, nnew=n, 1<=k<=m+1; columns: mnew=m, nnew=n+count, 1<=k<=n+1.
+        !! hnew=mnew when h=m, otherwise hnew=min(mnew,nnew); zero-count matrix edits are permitted.
+        complex(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h original Q
+        complex(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n original R
+        complex(dp), intent(in) :: u(:) !! shape (length); one row (n entries) or column (m entries)
         integer, intent(in) :: k !! one-based insertion position, 1 through dimension+1
-        complex(dp), intent(out) :: qnew(:, :) !! updated orthonormal factor
-        complex(dp), intent(out) :: rnew(:, :) !! updated upper trapezoidal factor
+        complex(dp), intent(out) :: qnew(:, :) !! shape (mnew,hnew); updated orthonormal factor
+        complex(dp), intent(out) :: rnew(:, :) !! shape (hnew,nnew); updated upper trapezoidal factor
         integer, intent(out) :: status !! linalg_status_* code
         character(len=*), intent(in), optional :: which !! 'row' default or 'col'
         character(len=:), allocatable :: direction
@@ -585,12 +724,35 @@ contains
     end subroutine qr_insert_complex_vector
 
     subroutine qr_insert_complex_matrix(q, r, u, k, qnew, rnew, status, which)
-        complex(dp), intent(in) :: q(:, :) !! m-by-h original Q
-        complex(dp), intent(in) :: r(:, :) !! h-by-n original R
-        complex(dp), intent(in) :: u(:, :) !! p-by-n row block or m-by-p column block
+        !! Insert rows or columns into the matrix represented by existing QR factors.
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! @dimension urows = size(u,1)
+        !! @require urows >= 0
+        !! @dimension ucols = size(u,2)
+        !! @require ucols >= 0
+        !! @dimension mnew = size(qnew,1)
+        !! @require mnew >= 0
+        !! @dimension hnew = size(qnew,2)
+        !! @require hnew >= 0
+        !! @dimension nnew = size(rnew,2)
+        !! @require nnew >= 0
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! For row insertion U is (urows,n); for column insertion U is (m,ucols).
+        !! Let count be the number of inserted rows/columns (one for vector U); k is one-based.
+        !! Rows: mnew=m+count, nnew=n, 1<=k<=m+1; columns: mnew=m, nnew=n+count, 1<=k<=n+1.
+        !! hnew=mnew when h=m, otherwise hnew=min(mnew,nnew); zero-count matrix edits are permitted.
+        complex(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h original Q
+        complex(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n original R
+        complex(dp), intent(in) :: u(:, :) !! shape (urows,ucols); p-by-n row block or m-by-p column block
         integer, intent(in) :: k !! one-based insertion position
-        complex(dp), intent(out) :: qnew(:, :) !! new full or economic Q
-        complex(dp), intent(out) :: rnew(:, :) !! new matching R
+        complex(dp), intent(out) :: qnew(:, :) !! shape (mnew,hnew); new full or economic Q
+        complex(dp), intent(out) :: rnew(:, :) !! shape (hnew,nnew); new matching R
         integer, intent(out) :: status !! linalg_status_* code
         character(len=*), intent(in), optional :: which !! 'row' default or 'col'
         complex(dp), allocatable :: original(:, :), edited(:, :)
@@ -657,11 +819,29 @@ contains
     end subroutine qr_insert_complex_matrix
 
     subroutine qr_delete_complex(q, r, k, qnew, rnew, status, p, which)
-        complex(dp), intent(in) :: q(:, :) !! m-by-h original Q
-        complex(dp), intent(in) :: r(:, :) !! h-by-n original R
+        !! Delete consecutive rows or columns from a matrix represented by QR factors.
+        !! @dimension m = size(q,1)
+        !! @require m >= 1
+        !! @dimension h = size(q,2)
+        !! @require h >= 1
+        !! @dimension n = size(r,2)
+        !! @require n >= 1
+        !! @dimension mnew = size(qnew,1)
+        !! @require mnew >= 0
+        !! @dimension hnew = size(qnew,2)
+        !! @require hnew >= 0
+        !! @dimension nnew = size(rnew,2)
+        !! @require nnew >= 0
+        !! m=size(q,1)>=1; n=size(r,2)>=1; h=size(q,2) is m or min(m,n).
+        !! R has h rows; callers supply orthonormal Q and its matching upper trapezoidal R.
+        !! count=p when present, otherwise 1; count>=1; k is a valid one-based start.
+        !! Rows: count<=m-k+1, mnew=m-count, nnew=n; columns: count<=n-k+1, mnew=m, nnew=n-count.
+        !! hnew=mnew when h=m, otherwise hnew=min(mnew,nnew); deleting an entire axis is permitted.
+        complex(dp), intent(in) :: q(:, :) !! shape (m,h); m-by-h original Q
+        complex(dp), intent(in) :: r(:, :) !! shape (h,n); h-by-n original R
         integer, intent(in) :: k !! one-based first row or column to remove
-        complex(dp), intent(out) :: qnew(:, :) !! updated full or economic Q
-        complex(dp), intent(out) :: rnew(:, :) !! updated upper trapezoidal R
+        complex(dp), intent(out) :: qnew(:, :) !! shape (mnew,hnew); updated full or economic Q
+        complex(dp), intent(out) :: rnew(:, :) !! shape (hnew,nnew); updated upper trapezoidal R
         integer, intent(out) :: status !! linalg_status_* code
         integer, intent(in), optional :: p !! number of rows/columns to delete, default 1
         character(len=*), intent(in), optional :: which !! 'row' default or 'col'

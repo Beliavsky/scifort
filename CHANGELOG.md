@@ -1,3 +1,12 @@
+## 2026-12-11 - Generated LDL/RQ and QR edit interfaces
+
+- Generate all 20 real/complex LDL, RQ/R-only and QR update/insertion/deletion
+  methods from ten reviewed manifests.
+- Preserve native full/economic shapes, leading RQ batches, rank-k and empty
+  edits, optional deletion-count absence and complex conjugate-transpose rules.
+- Add Python geometry/index conventions and native purpose/shape documentation,
+  with native/C, strict C/C++ and reconstruction/orthogonality integration tests.
+
 ## 2026-12-11 - Safe QR deletion bounds
 
 - Reject large deletion starts/counts without overflowing their sum, for real

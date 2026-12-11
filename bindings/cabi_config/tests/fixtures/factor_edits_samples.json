@@ -1,0 +1,1600 @@
+[
+  {
+    "group": "ldl_real",
+    "method": "ldl",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "lower": true
+    },
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "rq_real",
+    "method": "rq",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          4.0,
+          2.0,
+          2.0,
+          3.0,
+          1.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "check_finite": true,
+      "mode": "economic"
+    },
+    "expected": {
+      "shape": [
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        4.0,
+        2.0,
+        2.0,
+        3.0,
+        1.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "rq_real",
+    "method": "rq_r",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          4.0,
+          2.0,
+          2.0,
+          3.0,
+          1.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "check_finite": true
+    },
+    "expected": {
+      "shape": [
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        4.0,
+        2.0,
+        2.0,
+        3.0,
+        1.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "rq_real_batch",
+    "method": "rq",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          2.0,
+          4.0,
+          2.0,
+          4.0,
+          3.0,
+          6.0,
+          1.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "check_finite": true,
+      "mode": "economic"
+    },
+    "expected": {
+      "shape": [
+        2,
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        2.0,
+        4.0,
+        3.0,
+        6.0,
+        1.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "rq_real_batch",
+    "method": "rq_r",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          2.0,
+          4.0,
+          2.0,
+          4.0,
+          3.0,
+          6.0,
+          1.0,
+          2.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "check_finite": true
+    },
+    "expected": {
+      "shape": [
+        2,
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        2.0,
+        4.0,
+        2.0,
+        4.0,
+        3.0,
+        6.0,
+        1.0,
+        2.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_edit_real_vector",
+    "method": "qr_update",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "u": {
+        "shape": [
+          3
+        ],
+        "values": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "complex": false
+      },
+      "v": {
+        "shape": [
+          2
+        ],
+        "values": [
+          0.2,
+          -0.1
+        ],
+        "complex": false
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        2.02,
+        0.04000000000000001,
+        0.06,
+        0.99,
+        2.98,
+        -0.03
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_edit_real_vector",
+    "method": "qr_insert",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 3,
+      "hnew": 3
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "u": {
+        "shape": [
+          3
+        ],
+        "values": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "k": 2,
+      "which": "col"
+    },
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        2.0,
+        0.0,
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        1.0,
+        3.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_edit_real_vector",
+    "method": "qr_delete",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 2,
+      "nnew": 2,
+      "hnew": 2
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          3.0
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "k": 2,
+      "which": "row",
+      "p": null
+    },
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        2.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_edit_real_matrix",
+    "method": "qr_update",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "u": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          0.1,
+          0.2,
+          0.3,
+          0.3,
+          -0.2,
+          0.1
+        ],
+        "complex": false
+      },
+      "v": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.2,
+          -0.1,
+          0.1,
+          0.2
+        ],
+        "complex": false
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        2.05,
+        0.020000000000000004,
+        0.06999999999999999,
+        1.05,
+        2.94,
+        -0.009999999999999997
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "qr_edit_real_matrix",
+    "method": "qr_insert",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "complex": false
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          1.0,
+          3.0
+        ],
+        "complex": false
+      },
+      "u": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          0.1,
+          0.2,
+          0.3,
+          0.3,
+          -0.2,
+          0.1
+        ],
+        "complex": false
+      }
+    },
+    "options": {
+      "k": 2,
+      "which": "col"
+    },
+    "expected": {
+      "shape": [
+        3,
+        4
+      ],
+      "values": [
+        2.0,
+        0.0,
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.3,
+        -0.2,
+        0.1,
+        1.0,
+        3.0,
+        0.0
+      ],
+      "complex": false
+    }
+  },
+  {
+    "group": "ldl_complex",
+    "method": "ldl",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.0,
+          0.0,
+          1.0,
+          -1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "lower": true,
+      "hermitian": true
+    },
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        0.0,
+        0.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "rq_complex",
+    "method": "rq",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          0.2,
+          4.0,
+          0.4,
+          2.0,
+          -0.3,
+          2.0,
+          0.2,
+          3.0,
+          0.1,
+          1.0,
+          -0.1
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "check_finite": true,
+      "mode": "economic"
+    },
+    "expected": {
+      "shape": [
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        0.2,
+        4.0,
+        0.4,
+        2.0,
+        -0.3,
+        2.0,
+        0.2,
+        3.0,
+        0.1,
+        1.0,
+        -0.1
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "rq_complex",
+    "method": "rq_r",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          0.2,
+          4.0,
+          0.4,
+          2.0,
+          -0.3,
+          2.0,
+          0.2,
+          3.0,
+          0.1,
+          1.0,
+          -0.1
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "check_finite": true
+    },
+    "expected": {
+      "shape": [
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        0.2,
+        4.0,
+        0.4,
+        2.0,
+        -0.3,
+        2.0,
+        0.2,
+        3.0,
+        0.1,
+        1.0,
+        -0.1
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "rq_complex_batch",
+    "method": "rq",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          0.2,
+          2.0,
+          0.4,
+          4.0,
+          0.4,
+          8.0,
+          0.8,
+          2.0,
+          -0.3,
+          4.0,
+          -0.6,
+          2.0,
+          0.2,
+          4.0,
+          0.4,
+          3.0,
+          0.1,
+          6.0,
+          0.2,
+          1.0,
+          -0.1,
+          2.0,
+          -0.2
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "check_finite": true,
+      "mode": "economic"
+    },
+    "expected": {
+      "shape": [
+        2,
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        0.2,
+        2.0,
+        0.4,
+        4.0,
+        0.4,
+        8.0,
+        0.8,
+        2.0,
+        -0.3,
+        4.0,
+        -0.6,
+        2.0,
+        0.2,
+        4.0,
+        0.4,
+        3.0,
+        0.1,
+        6.0,
+        0.2,
+        1.0,
+        -0.1,
+        2.0,
+        -0.2
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "rq_complex_batch",
+    "method": "rq_r",
+    "dimensions": {
+      "n": 3,
+      "m": 2,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "a": {
+        "shape": [
+          2,
+          2,
+          3
+        ],
+        "values": [
+          1.0,
+          0.2,
+          2.0,
+          0.4,
+          4.0,
+          0.4,
+          8.0,
+          0.8,
+          2.0,
+          -0.3,
+          4.0,
+          -0.6,
+          2.0,
+          0.2,
+          4.0,
+          0.4,
+          3.0,
+          0.1,
+          6.0,
+          0.2,
+          1.0,
+          -0.1,
+          2.0,
+          -0.2
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "check_finite": true
+    },
+    "expected": {
+      "shape": [
+        2,
+        2,
+        3
+      ],
+      "values": [
+        1.0,
+        0.2,
+        2.0,
+        0.4,
+        4.0,
+        0.4,
+        8.0,
+        0.8,
+        2.0,
+        -0.3,
+        4.0,
+        -0.6,
+        2.0,
+        0.2,
+        4.0,
+        0.4,
+        3.0,
+        0.1,
+        6.0,
+        0.2,
+        1.0,
+        -0.1,
+        2.0,
+        -0.2
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_edit_complex_vector",
+    "method": "qr_update",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "u": {
+        "shape": [
+          3
+        ],
+        "values": [
+          0.1,
+          0.025,
+          0.2,
+          0.05,
+          0.3,
+          0.075
+        ],
+        "complex": true
+      },
+      "v": {
+        "shape": [
+          2
+        ],
+        "values": [
+          0.2,
+          -0.025,
+          -0.1,
+          0.0125
+        ],
+        "complex": true
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        2.019375,
+        0.0075000000000000015,
+        0.03875000000000001,
+        0.015000000000000003,
+        0.058125,
+        0.0225,
+        0.9903125,
+        -0.0037500000000000007,
+        2.980625,
+        -0.0075000000000000015,
+        -0.0290625,
+        -0.01125
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_edit_complex_vector",
+    "method": "qr_insert",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 3,
+      "hnew": 3
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "u": {
+        "shape": [
+          3
+        ],
+        "values": [
+          0.1,
+          0.025,
+          0.2,
+          0.05,
+          0.3,
+          0.075
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "k": 2,
+      "which": "col"
+    },
+    "expected": {
+      "shape": [
+        3,
+        3
+      ],
+      "values": [
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.025,
+        0.2,
+        0.05,
+        0.3,
+        0.075,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_edit_complex_vector",
+    "method": "qr_delete",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 2,
+      "nnew": 2,
+      "hnew": 2
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "k": 2,
+      "which": "row",
+      "p": null
+    },
+    "expected": {
+      "shape": [
+        2,
+        2
+      ],
+      "values": [
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_edit_complex_matrix",
+    "method": "qr_update",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "u": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          0.1,
+          0.025,
+          0.2,
+          0.05,
+          0.3,
+          0.075,
+          0.3,
+          0.075,
+          -0.2,
+          -0.05,
+          0.1,
+          0.025
+        ],
+        "complex": true
+      },
+      "v": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          0.2,
+          -0.025,
+          -0.1,
+          0.0125,
+          0.1,
+          -0.0125,
+          0.2,
+          -0.025
+        ],
+        "complex": true
+      }
+    },
+    "options": {},
+    "expected": {
+      "shape": [
+        3,
+        2
+      ],
+      "values": [
+        2.0484375,
+        0.018750000000000003,
+        0.019375000000000003,
+        0.0075000000000000015,
+        0.0678125,
+        0.02625,
+        1.0484375,
+        0.01875,
+        2.941875,
+        -0.022500000000000003,
+        -0.0096875,
+        -0.003749999999999998
+      ],
+      "complex": true
+    }
+  },
+  {
+    "group": "qr_edit_complex_matrix",
+    "method": "qr_insert",
+    "dimensions": {
+      "n": 2,
+      "m": 3,
+      "h": 2,
+      "rank": 2,
+      "batch": 2,
+      "nq": 2,
+      "length": 3,
+      "urows": 3,
+      "ucols": 2,
+      "mnew": 3,
+      "nnew": 4,
+      "hnew": 3
+    },
+    "inputs": {
+      "q": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "r": {
+        "shape": [
+          2,
+          2
+        ],
+        "values": [
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          3.0,
+          0.0
+        ],
+        "complex": true
+      },
+      "u": {
+        "shape": [
+          3,
+          2
+        ],
+        "values": [
+          0.1,
+          0.025,
+          0.2,
+          0.05,
+          0.3,
+          0.075,
+          0.3,
+          0.075,
+          -0.2,
+          -0.05,
+          0.1,
+          0.025
+        ],
+        "complex": true
+      }
+    },
+    "options": {
+      "k": 2,
+      "which": "col"
+    },
+    "expected": {
+      "shape": [
+        3,
+        4
+      ],
+      "values": [
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.025,
+        0.2,
+        0.05,
+        0.3,
+        0.075,
+        0.3,
+        0.075,
+        -0.2,
+        -0.05,
+        0.1,
+        0.025,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "complex": true
+    }
+  }
+]

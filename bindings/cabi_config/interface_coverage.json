@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2914,
+    "array_adapters": 2920,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4208,
-    "python": 4106,
+    "exports": 4214,
+    "python": 4112,
     "scalar": 1192
   },
   "procedures": [
@@ -20358,6 +20358,12 @@
       "python": "khatri_rao_c_c_32.khatri_rao"
     },
     {
+      "array_adapter": "scifort_ldl_complex_ldl",
+      "module": "scifort_linalg_ldl",
+      "procedure": "ldl",
+      "python": "ldl_complex.ldl"
+    },
+    {
       "array_adapter": "scifort_matrix_leslie_cc_batch_leslie_f64",
       "module": "scifort_linalg_leslie",
       "procedure": "leslie",
@@ -20608,6 +20614,24 @@
       "python": "qr_complex.qr_unpack"
     },
     {
+      "array_adapter": "scifort_qr_edit_complex_vector_qr_delete",
+      "module": "scifort_linalg_qr_updates",
+      "procedure": "qr_delete",
+      "python": "qr_edit_complex_vector.qr_delete"
+    },
+    {
+      "array_adapter": "scifort_qr_edit_complex_matrix_qr_insert",
+      "module": "scifort_linalg_qr_updates",
+      "procedure": "qr_insert",
+      "python": "qr_edit_complex_matrix.qr_insert"
+    },
+    {
+      "array_adapter": "scifort_qr_edit_complex_matrix_qr_update",
+      "module": "scifort_linalg_qr_updates",
+      "procedure": "qr_update",
+      "python": "qr_edit_complex_matrix.qr_update"
+    },
+    {
       "array_adapter": "scifort_qz_cc_qz_f64",
       "module": "scifort_linalg_qz",
       "procedure": "qz",
@@ -20649,6 +20673,18 @@
       "module": "scifort_linalg_riccati",
       "procedure": "solve_discrete_are",
       "python": "matrix_solvers_complex.solve_discrete_are"
+    },
+    {
+      "array_adapter": "scifort_rq_complex_batch_rq",
+      "module": "scifort_linalg_rq",
+      "procedure": "rq",
+      "python": "rq_complex_batch.rq"
+    },
+    {
+      "array_adapter": "scifort_rq_complex_batch_rq_r",
+      "module": "scifort_linalg_rq",
+      "procedure": "rq_r",
+      "python": "rq_complex_batch.rq_r"
     },
     {
       "array_adapter": "scifort_schur_real_rsf2csf_f64",

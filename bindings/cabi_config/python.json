@@ -25511,6 +25511,187 @@
           "batch": 1
         }
       }
+    },
+    "ldl_real": {
+      "manifests": [
+        "bindings/cabi_config/ldl_real.json"
+      ],
+      "defaults": {
+        "ldl": {
+          "lower": true
+        }
+      }
+    },
+    "rq_real": {
+      "manifests": [
+        "bindings/cabi_config/rq_real.json"
+      ],
+      "defaults": {
+        "rq": {
+          "mode": "full",
+          "check_finite": true
+        },
+        "rq_r": {
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "rq": {
+          "nq": 0
+        }
+      }
+    },
+    "rq_real_batch": {
+      "manifests": [
+        "bindings/cabi_config/rq_real_batch.json"
+      ],
+      "defaults": {
+        "rq": {
+          "mode": "full",
+          "check_finite": true
+        },
+        "rq_r": {
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "rq": {
+          "nq": 0
+        }
+      }
+    },
+    "qr_edit_real_vector": {
+      "manifests": [
+        "bindings/cabi_config/qr_edit_real_vector.json"
+      ],
+      "defaults": {
+        "qr_insert": {
+          "which": "row"
+        },
+        "qr_delete": {
+          "which": "row"
+        }
+      },
+      "output_dimensions": {
+        "qr_insert": {
+          "mnew": 0,
+          "hnew": 0,
+          "nnew": 0
+        },
+        "qr_delete": {
+          "mnew": 0,
+          "hnew": 0,
+          "nnew": 0
+        }
+      }
+    },
+    "qr_edit_real_matrix": {
+      "manifests": [
+        "bindings/cabi_config/qr_edit_real_matrix.json"
+      ],
+      "defaults": {
+        "qr_insert": {
+          "which": "row"
+        }
+      },
+      "output_dimensions": {
+        "qr_insert": {
+          "mnew": 0,
+          "hnew": 0,
+          "nnew": 0
+        }
+      }
+    },
+    "ldl_complex": {
+      "manifests": [
+        "bindings/cabi_config/ldl_complex.json"
+      ],
+      "defaults": {
+        "ldl": {
+          "lower": true,
+          "hermitian": true
+        }
+      }
+    },
+    "rq_complex": {
+      "manifests": [
+        "bindings/cabi_config/rq_complex.json"
+      ],
+      "defaults": {
+        "rq": {
+          "mode": "full",
+          "check_finite": true
+        },
+        "rq_r": {
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "rq": {
+          "nq": 0
+        }
+      }
+    },
+    "rq_complex_batch": {
+      "manifests": [
+        "bindings/cabi_config/rq_complex_batch.json"
+      ],
+      "defaults": {
+        "rq": {
+          "mode": "full",
+          "check_finite": true
+        },
+        "rq_r": {
+          "check_finite": true
+        }
+      },
+      "output_dimensions": {
+        "rq": {
+          "nq": 0
+        }
+      }
+    },
+    "qr_edit_complex_vector": {
+      "manifests": [
+        "bindings/cabi_config/qr_edit_complex_vector.json"
+      ],
+      "defaults": {
+        "qr_insert": {
+          "which": "row"
+        },
+        "qr_delete": {
+          "which": "row"
+        }
+      },
+      "output_dimensions": {
+        "qr_insert": {
+          "mnew": 0,
+          "hnew": 0,
+          "nnew": 0
+        },
+        "qr_delete": {
+          "mnew": 0,
+          "hnew": 0,
+          "nnew": 0
+        }
+      }
+    },
+    "qr_edit_complex_matrix": {
+      "manifests": [
+        "bindings/cabi_config/qr_edit_complex_matrix.json"
+      ],
+      "defaults": {
+        "qr_insert": {
+          "which": "row"
+        }
+      },
+      "output_dimensions": {
+        "qr_insert": {
+          "mnew": 0,
+          "hnew": 0,
+          "nnew": 0
+        }
+      }
     }
   },
   "reduction_facades": {

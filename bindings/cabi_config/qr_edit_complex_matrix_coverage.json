@@ -1,0 +1,236 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "qr_delete",
+      "reason": "The rank-independent deletion method is generated in the matching vector group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "q",
+        "r",
+        "u",
+        "k",
+        "qnew",
+        "rnew",
+        "status",
+        "which"
+      ],
+      "character_inputs": {
+        "which": {
+          "col": 1,
+          "row": 0
+        }
+      },
+      "complex_arrays": {
+        "q": "interleaved_f64",
+        "qnew": "interleaved_f64",
+        "r": "interleaved_f64",
+        "rnew": "interleaved_f64",
+        "u": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "h",
+        "n",
+        "urows",
+        "ucols",
+        "mnew",
+        "hnew",
+        "nnew"
+      ],
+      "dimensions": {
+        "h": 1,
+        "hnew": 0,
+        "m": 1,
+        "mnew": 0,
+        "n": 1,
+        "nnew": 0,
+        "ucols": 0,
+        "urows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_insert_complex_matrix",
+      "optional_promoted_to_required": [
+        "which"
+      ],
+      "procedure": "qr_insert",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "q",
+            "axis": 2
+          },
+          "hnew": {
+            "argument": "qnew",
+            "axis": 2
+          },
+          "m": {
+            "argument": "q",
+            "axis": 1
+          },
+          "mnew": {
+            "argument": "qnew",
+            "axis": 1
+          },
+          "n": {
+            "argument": "r",
+            "axis": 2
+          },
+          "nnew": {
+            "argument": "rnew",
+            "axis": 2
+          },
+          "ucols": {
+            "argument": "u",
+            "axis": 2
+          },
+          "urows": {
+            "argument": "u",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "h": 1,
+          "hnew": 0,
+          "m": 1,
+          "mnew": 0,
+          "n": 1,
+          "nnew": 0,
+          "ucols": 0,
+          "urows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "qnew": [
+          "mnew",
+          "hnew"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "rnew": [
+          "hnew",
+          "nnew"
+        ],
+        "u": [
+          "urows",
+          "ucols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_edit_complex_matrix_qr_insert"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "r",
+        "u",
+        "v",
+        "qnew",
+        "rnew",
+        "status"
+      ],
+      "complex_arrays": {
+        "q": "interleaved_f64",
+        "qnew": "interleaved_f64",
+        "r": "interleaved_f64",
+        "rnew": "interleaved_f64",
+        "u": "interleaved_f64",
+        "v": "interleaved_f64"
+      },
+      "dimension_order": [
+        "m",
+        "h",
+        "n",
+        "rank"
+      ],
+      "dimensions": {
+        "h": 1,
+        "m": 1,
+        "n": 1,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "qr_update_complex_matrix",
+      "optional_promoted_to_required": [],
+      "procedure": "qr_update",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "h": {
+            "argument": "q",
+            "axis": 2
+          },
+          "m": {
+            "argument": "q",
+            "axis": 1
+          },
+          "n": {
+            "argument": "r",
+            "axis": 2
+          },
+          "rank": {
+            "argument": "u",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "h": 1,
+          "m": 1,
+          "n": 1,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "qnew": [
+          "m",
+          "h"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "rnew": [
+          "h",
+          "n"
+        ],
+        "u": [
+          "m",
+          "rank"
+        ],
+        "v": [
+          "n",
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qr_edit_complex_matrix_qr_update"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/linalg_qr_updates.f90",
+  "source_sha256": "276872dc10e5726a858ae35adc5c60d497442259cc2a1f7f1fe2e32ef2a89065"
+}

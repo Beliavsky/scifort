@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4208 |
+| exports | 4214 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2914 |
+| array_adapters | 2920 |
 | elementwise | 1192 |
-| python | 4106 |
+| python | 4112 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2907,6 +2907,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_hilbert | invhilbert |  |  | scifort_matrix_hilbert_i64_invhilbert_i64 |  | matrix_hilbert_i64.invhilbert |
 | scifort_linalg_hilbert | invhilbert_exact_decimal |  |  |  |  |  |
 | scifort_linalg_khatri_rao | khatri_rao |  |  | scifort_khatri_rao_c_c_32 |  | khatri_rao_c_c_32.khatri_rao |
+| scifort_linalg_ldl | ldl |  |  | scifort_ldl_complex_ldl |  | ldl_complex.ldl |
 | scifort_linalg_leslie | leslie |  |  | scifort_matrix_leslie_cc_batch_leslie_f64 |  | matrix_leslie_cc_batch.leslie |
 | scifort_linalg_logarithm | fractional_matrix_power |  |  | scifort_logarithm_complex_fractional_matrix_power_f64 |  | matrix_analysis_complex.fractional_matrix_power |
 | scifort_linalg_logarithm | fractional_matrix_power_real |  |  | scifort_logarithm_real_fractional_matrix_power_real_f64 |  | matrix_analysis_real.fractional_matrix_power_real |
@@ -2947,6 +2948,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_qr | qr_factor |  |  | scifort_complex_qr_factor_f64 |  | qr_complex.qr_factor |
 | scifort_linalg_qr | qr_solve |  |  | scifort_complex_qr_solve_matrix_f64 |  | qr_complex_matrix.qr_solve |
 | scifort_linalg_qr | qr_unpack |  |  | scifort_complex_qr_unpack_f64 |  | qr_complex.qr_unpack |
+| scifort_linalg_qr_updates | qr_delete |  |  | scifort_qr_edit_complex_vector_qr_delete |  | qr_edit_complex_vector.qr_delete |
+| scifort_linalg_qr_updates | qr_insert |  |  | scifort_qr_edit_complex_matrix_qr_insert |  | qr_edit_complex_matrix.qr_insert |
+| scifort_linalg_qr_updates | qr_update |  |  | scifort_qr_edit_complex_matrix_qr_update |  | qr_edit_complex_matrix.qr_update |
 | scifort_linalg_qz | qz |  |  | scifort_qz_cc_qz_f64 |  | qz_cc.qz |
 | scifort_linalg_real_qz | real_qz |  |  | scifort_qz_real_real_qz_f64 |  | qz_real.real_qz |
 | scifort_linalg_real_qz | real_qz_check |  |  | scifort_qz_real_real_qz_check_f64 |  | qz_real.real_qz_check |
@@ -2954,6 +2958,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_riccati | riccati_max_states |  |  | scifort_riccati_max_states_i32 |  | matrix_limits.riccati_max_states |
 | scifort_linalg_riccati | solve_continuous_are |  |  | scifort_riccati_complex_solve_continuous_are_f64 |  | matrix_solvers_complex.solve_continuous_are |
 | scifort_linalg_riccati | solve_discrete_are |  |  | scifort_riccati_complex_solve_discrete_are_f64 |  | matrix_solvers_complex.solve_discrete_are |
+| scifort_linalg_rq | rq |  |  | scifort_rq_complex_batch_rq |  | rq_complex_batch.rq |
+| scifort_linalg_rq | rq_r |  |  | scifort_rq_complex_batch_rq_r |  | rq_complex_batch.rq_r |
 | scifort_linalg_schur | rsf2csf |  |  | scifort_schur_real_rsf2csf_f64 |  | schur_real.rsf2csf |
 | scifort_linalg_schur | schur |  |  | scifort_schur_complex_schur_f64 |  | schur_complex.schur |
 | scifort_linalg_schur | schur_selector |  |  |  |  |  |

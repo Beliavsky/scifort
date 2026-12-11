@@ -1,0 +1,232 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_qr_updates.f90",
+  "module": "scifort_linalg_qr_updates",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qr_edit_complex_vector",
+  "header_guard": "SCIFORT_GENERATED_QR_EDIT_COMPLEX_VECTOR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "qr_update": {
+      "symbol": "scifort_qr_edit_complex_vector_qr_update",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "h",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "u": [
+          "m"
+        ],
+        "v": [
+          "n"
+        ],
+        "qnew": [
+          "m",
+          "h"
+        ],
+        "rnew": [
+          "h",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Update QR factors for A+U*V^H (complex) or A+U*V^T (real).",
+      "shape_contract": true,
+      "argument_docs": {
+        "q": "m-by-h full or economic Q",
+        "r": "h-by-n upper trapezoidal R",
+        "u": "m-vector for rank-one update",
+        "v": "n-vector; update with v transpose/conjugate transpose",
+        "qnew": "updated m-by-h Q",
+        "rnew": "updated h-by-n R",
+        "status": "linalg_status_* code"
+      }
+    },
+    "qr_insert": {
+      "symbol": "scifort_qr_edit_complex_vector_qr_insert",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "h",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "length",
+          "minimum": 0
+        },
+        {
+          "name": "mnew",
+          "minimum": 0
+        },
+        {
+          "name": "hnew",
+          "minimum": 0
+        },
+        {
+          "name": "nnew",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "u": [
+          "length"
+        ],
+        "qnew": [
+          "mnew",
+          "hnew"
+        ],
+        "rnew": [
+          "hnew",
+          "nnew"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Insert rows or columns into the matrix represented by existing QR factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "q": "m-by-h original Q",
+        "r": "h-by-n original R",
+        "u": "one row (n entries) or column (m entries)",
+        "k": "one-based insertion position, 1 through dimension+1",
+        "qnew": "updated orthonormal factor",
+        "rnew": "updated upper trapezoidal factor",
+        "status": "linalg_status_* code",
+        "which": "'row' default or 'col'"
+      },
+      "character_inputs": {
+        "which": {
+          "row": 0,
+          "col": 1
+        }
+      }
+    },
+    "qr_delete": {
+      "symbol": "scifort_qr_edit_complex_vector_qr_delete",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "h",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "mnew",
+          "minimum": 0
+        },
+        {
+          "name": "hnew",
+          "minimum": 0
+        },
+        {
+          "name": "nnew",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "qnew": [
+          "mnew",
+          "hnew"
+        ],
+        "rnew": [
+          "hnew",
+          "nnew"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Delete consecutive rows or columns from a matrix represented by QR factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "q": "m-by-h original Q",
+        "r": "h-by-n original R",
+        "k": "one-based first row or column to remove",
+        "qnew": "updated full or economic Q",
+        "rnew": "updated upper trapezoidal R",
+        "status": "linalg_status_* code",
+        "p": "number of rows/columns to delete, default 1",
+        "which": "'row' default or 'col'",
+        "has_p": "0 absent; 1 present"
+      },
+      "character_inputs": {
+        "which": {
+          "row": 0,
+          "col": 1
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p"
+      }
+    }
+  },
+  "generic_specifics": {
+    "qr_update": "qr_update_complex_vector",
+    "qr_insert": "qr_insert_complex_vector",
+    "qr_delete": "qr_delete_complex"
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "h": "candidate h extent",
+    "n": "candidate n extent",
+    "length": "candidate length extent",
+    "mnew": "candidate mnew extent",
+    "hnew": "candidate hnew extent",
+    "nnew": "candidate nnew extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qr_edit_complex_vector_generated.f90",
+    "header": "include/scifort_generated_qr_edit_complex_vector.h",
+    "coverage": "bindings/cabi_config/qr_edit_complex_vector_coverage.json",
+    "shape_documentation": "docs/qr_edit_complex_vector_shapes.md"
+  }
+}

@@ -33,9 +33,17 @@ module scifort_linalg_rq
 contains
 
     subroutine rq_real(a, r, q, status, mode, check_finite)
-        real(dp), intent(in) :: a(:, :) !! m-by-n input matrix; zero dimensions allowed
-        real(dp), intent(out) :: r(:, :) !! m-by-n (full) or m-by-k (economic)
-        real(dp), intent(out) :: q(:, :) !! n-by-n (full) or k-by-n (economic)
+        !! Compute rectangular RQ factors with orthonormal/unitary rows in Q.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension nq = size(r,2)
+        !! @require nq >= 0
+        !! m and n are matrix extents, including zero; nq=n for full mode and min(m,n) for economic mode.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n input matrix; zero dimensions allowed
+        real(dp), intent(out) :: r(:, :) !! shape (m,nq); m-by-n (full) or m-by-k (economic)
+        real(dp), intent(out) :: q(:, :) !! shape (nq,n); n-by-n (full) or k-by-n (economic)
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default) or 'economic'
         logical, intent(in), optional :: check_finite !! whether to check input; default true
@@ -105,9 +113,17 @@ contains
     end subroutine rq_real
 
     subroutine rq_complex(a, r, q, status, mode, check_finite)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n complex input; zero dimensions allowed
-        complex(dp), intent(out) :: r(:, :) !! m-by-n or m-by-k R factor
-        complex(dp), intent(out) :: q(:, :) !! n-by-n or k-by-n unitary-row Q factor
+        !! Compute rectangular RQ factors with orthonormal/unitary rows in Q.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! @dimension nq = size(r,2)
+        !! @require nq >= 0
+        !! m and n are matrix extents, including zero; nq=n for full mode and min(m,n) for economic mode.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n complex input; zero dimensions allowed
+        complex(dp), intent(out) :: r(:, :) !! shape (m,nq); m-by-n or m-by-k R factor
+        complex(dp), intent(out) :: q(:, :) !! shape (nq,n); n-by-n or k-by-n unitary-row Q factor
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' (default) or 'economic'
         logical, intent(in), optional :: check_finite !! whether to check input; default true
@@ -178,8 +194,14 @@ contains
 
     ! The R-only path avoids allocating/building the unitary factor.
     subroutine rq_r_real(a, r, status, check_finite)
-        real(dp), intent(in) :: a(:, :) !! m-by-n input matrix
-        real(dp), intent(out) :: r(:, :) !! m-by-n full-mode R factor
+        !! Compute the full-shape R factor without constructing Q.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! m and n are matrix extents, including zero; R has exactly the input shape.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n input matrix
+        real(dp), intent(out) :: r(:, :) !! shape (m,n); m-by-n full-mode R factor
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! whether to check input
         real(dp), allocatable :: b(:, :), af(:, :), tau(:)
@@ -223,8 +245,14 @@ contains
     end subroutine rq_r_real
 
     subroutine rq_r_complex(a, r, status, check_finite)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n complex input matrix
-        complex(dp), intent(out) :: r(:, :) !! m-by-n R factor
+        !! Compute the full-shape R factor without constructing Q.
+        !! @dimension m = size(a,1)
+        !! @require m >= 0
+        !! @dimension n = size(a,2)
+        !! @require n >= 0
+        !! m and n are matrix extents, including zero; R has exactly the input shape.
+        complex(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n complex input matrix
+        complex(dp), intent(out) :: r(:, :) !! shape (m,n); m-by-n R factor
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! whether to check input
         complex(dp), allocatable :: b(:, :), af(:, :), tau(:)
@@ -275,9 +303,20 @@ contains
     end function finite_complex
 
     subroutine rq_real_batch(a, r, q, status, mode, check_finite)
-        real(dp), intent(in) :: a(:, :, :) !! batch-by-m-by-n real matrices
-        real(dp), intent(out) :: r(:, :, :) !! batch-by-m-by-n or batch-by-m-by-k
-        real(dp), intent(out) :: q(:, :, :) !! batch-by-n-by-n or batch-by-k-by-n
+        !! Compute rectangular RQ factors with orthonormal/unitary rows in Q.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension n = size(a,3)
+        !! @require n >= 0
+        !! @dimension nq = size(r,3)
+        !! @require nq >= 0
+        !! m and n are matrix extents, including zero; nq=n for full mode and min(m,n) for economic mode.
+        !! batch=size(a,1)>=1; empty leading batches are invalid.
+        real(dp), intent(in) :: a(:, :, :) !! shape (batch,m,n); batch-by-m-by-n real matrices
+        real(dp), intent(out) :: r(:, :, :) !! shape (batch,m,nq); batch-by-m-by-n or batch-by-m-by-k
+        real(dp), intent(out) :: q(:, :, :) !! shape (batch,nq,n); batch-by-n-by-n or batch-by-k-by-n
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' or 'economic'
         logical, intent(in), optional :: check_finite !! whether to check input
@@ -313,9 +352,20 @@ contains
     end subroutine rq_real_batch
 
     subroutine rq_complex_batch(a, r, q, status, mode, check_finite)
-        complex(dp), intent(in) :: a(:, :, :) !! batch-by-m-by-n complex matrices
-        complex(dp), intent(out) :: r(:, :, :) !! batch-by-m-by-n or batch-by-m-by-k
-        complex(dp), intent(out) :: q(:, :, :) !! batch-by-n-by-n or batch-by-k-by-n
+        !! Compute rectangular RQ factors with orthonormal/unitary rows in Q.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension n = size(a,3)
+        !! @require n >= 0
+        !! @dimension nq = size(r,3)
+        !! @require nq >= 0
+        !! m and n are matrix extents, including zero; nq=n for full mode and min(m,n) for economic mode.
+        !! batch=size(a,1)>=1; empty leading batches are invalid.
+        complex(dp), intent(in) :: a(:, :, :) !! shape (batch,m,n); batch-by-m-by-n complex matrices
+        complex(dp), intent(out) :: r(:, :, :) !! shape (batch,m,nq); batch-by-m-by-n or batch-by-m-by-k
+        complex(dp), intent(out) :: q(:, :, :) !! shape (batch,nq,n); batch-by-n-by-n or batch-by-k-by-n
         integer, intent(out) :: status !! linalg_status_* outcome
         character(*), intent(in), optional :: mode !! 'full' or 'economic'
         logical, intent(in), optional :: check_finite !! whether to check input
@@ -351,8 +401,17 @@ contains
     end subroutine rq_complex_batch
 
     subroutine rq_r_real_batch(a, r, status, check_finite)
-        real(dp), intent(in) :: a(:, :, :) !! batch-by-m-by-n matrices
-        real(dp), intent(out) :: r(:, :, :) !! same shape as a
+        !! Compute the full-shape R factor without constructing Q.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension n = size(a,3)
+        !! @require n >= 0
+        !! m and n are matrix extents, including zero; R has exactly the input shape.
+        !! batch=size(a,1)>=1; empty leading batches are invalid.
+        real(dp), intent(in) :: a(:, :, :) !! shape (batch,m,n); batch-by-m-by-n matrices
+        real(dp), intent(out) :: r(:, :, :) !! shape (batch,m,n); same shape as a
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! whether to check input
         integer :: nb, i
@@ -371,8 +430,17 @@ contains
     end subroutine rq_r_real_batch
 
     subroutine rq_r_complex_batch(a, r, status, check_finite)
-        complex(dp), intent(in) :: a(:, :, :) !! batch-by-m-by-n matrices
-        complex(dp), intent(out) :: r(:, :, :) !! same shape as a
+        !! Compute the full-shape R factor without constructing Q.
+        !! @dimension batch = size(a,1)
+        !! @require batch >= 1
+        !! @dimension m = size(a,2)
+        !! @require m >= 0
+        !! @dimension n = size(a,3)
+        !! @require n >= 0
+        !! m and n are matrix extents, including zero; R has exactly the input shape.
+        !! batch=size(a,1)>=1; empty leading batches are invalid.
+        complex(dp), intent(in) :: a(:, :, :) !! shape (batch,m,n); batch-by-m-by-n matrices
+        complex(dp), intent(out) :: r(:, :, :) !! shape (batch,m,n); same shape as a
         integer, intent(out) :: status !! linalg_status_* outcome
         logical, intent(in), optional :: check_finite !! whether to check input
         integer :: nb, i

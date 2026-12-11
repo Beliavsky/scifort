@@ -24,10 +24,15 @@ module scifort_linalg_ldl
 contains
 
     subroutine ldl_real(a, lu, d, perm, status, lower)
-        real(dp), intent(in) :: a(:, :) !! symmetric n-by-n matrix; selected triangle used
-        real(dp), intent(out) :: lu(:, :) !! n-by-n outer factor; lu(perm,:) is triangular
-        real(dp), intent(out) :: d(:, :) !! block-diagonal n-by-n factor, blocks of order 1 or 2
-        integer, intent(out) :: perm(:) !! one-based row indices for triangular lu(perm,:)
+        !! Factor a symmetric/Hermitian matrix into an outer factor and block-diagonal pivots.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n=size(a,1)>=0; every matrix is square of order n; empty order zero is permitted.
+        !! The selected triangle is authoritative; perm is one-based and triangularizes rows of lu.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); symmetric n-by-n matrix; selected triangle used
+        real(dp), intent(out) :: lu(:, :) !! shape (n,n); n-by-n outer factor; lu(perm,:) is triangular
+        real(dp), intent(out) :: d(:, :) !! shape (n,n); block-diagonal n-by-n factor, blocks of order 1 or 2
+        integer, intent(out) :: perm(:) !! shape (n); one-based row indices for triangular lu(perm,:)
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in), optional :: lower !! use lower triangle (default true), else upper
         complex(dp), allocatable :: luc(:, :), dc(:, :)
@@ -53,10 +58,16 @@ contains
     end subroutine ldl_real
 
     subroutine ldl_complex(a, lu, d, perm, status, lower, hermitian)
-        complex(dp), intent(in) :: a(:, :) !! symmetric or Hermitian n-by-n matrix
-        complex(dp), intent(out) :: lu(:, :) !! outer factor; lu(perm,:) is unit triangular
-        complex(dp), intent(out) :: d(:, :) !! block-diagonal factor, at most 2-by-2 blocks
-        integer, intent(out) :: perm(:) !! one-based permutation that triangularizes lu
+        !! Factor a symmetric/Hermitian matrix into an outer factor and block-diagonal pivots.
+        !! @dimension n = size(a,1)
+        !! @require n >= 0
+        !! n=size(a,1)>=0; every matrix is square of order n; empty order zero is permitted.
+        !! The selected triangle is authoritative; perm is one-based and triangularizes rows of lu.
+        !! Hermitian input requires an exactly real diagonal; a nonzero imaginary part is invalid.
+        complex(dp), intent(in) :: a(:, :) !! shape (n,n); symmetric or Hermitian n-by-n matrix
+        complex(dp), intent(out) :: lu(:, :) !! shape (n,n); outer factor; lu(perm,:) is unit triangular
+        complex(dp), intent(out) :: d(:, :) !! shape (n,n); block-diagonal factor, at most 2-by-2 blocks
+        integer, intent(out) :: perm(:) !! shape (n); one-based permutation that triangularizes lu
         integer, intent(out) :: status !! linalg_status_* result
         logical, intent(in), optional :: lower !! use input lower triangle (default true)
         logical, intent(in), optional :: hermitian !! use conjugate transpose (default true)
@@ -275,7 +286,9 @@ contains
     end subroutine ldl_complex
 
     pure subroutine set_mirror(w, i, j, hermitian)
-        complex(dp), intent(inout) :: w(:, :) !! updated symmetric/Hermitian matrix
+        !! Fill a symmetric/Hermitian partner entry in the active square workspace.
+        !! n=size(w,1)=size(w,2)>=1; i and j are in 1:n.
+        complex(dp), intent(inout) :: w(:, :) !! shape (n,n); updated symmetric/Hermitian workspace
         integer, intent(in) :: i !! active row
         integer, intent(in) :: j !! active column
         logical, intent(in) :: hermitian !! conjugate when filling upper triangle

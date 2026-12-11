@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_qr_updates.f90",
+  "module": "scifort_linalg_qr_updates",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qr_edit_real_matrix",
+  "header_guard": "SCIFORT_GENERATED_QR_EDIT_REAL_MATRIX_H",
+  "functions": {},
+  "excluded": {
+    "qr_delete": "The rank-independent deletion method is generated in the matching vector group."
+  },
+  "subroutines": {
+    "qr_update": {
+      "symbol": "scifort_qr_edit_real_matrix_qr_update",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "h",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "u": [
+          "m",
+          "rank"
+        ],
+        "v": [
+          "n",
+          "rank"
+        ],
+        "qnew": [
+          "m",
+          "h"
+        ],
+        "rnew": [
+          "h",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Update QR factors for A+U*V^H (complex) or A+U*V^T (real).",
+      "shape_contract": true,
+      "argument_docs": {
+        "q": "m-by-h full or economic Q",
+        "r": "h-by-n upper trapezoidal R",
+        "u": "m-by-k rank-k left update",
+        "v": "n-by-k rank-k right update",
+        "qnew": "updated m-by-h Q",
+        "rnew": "updated h-by-n R",
+        "status": "linalg_status_* code"
+      }
+    },
+    "qr_insert": {
+      "symbol": "scifort_qr_edit_real_matrix_qr_insert",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "h",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "urows",
+          "minimum": 0
+        },
+        {
+          "name": "ucols",
+          "minimum": 0
+        },
+        {
+          "name": "mnew",
+          "minimum": 0
+        },
+        {
+          "name": "hnew",
+          "minimum": 0
+        },
+        {
+          "name": "nnew",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "m",
+          "h"
+        ],
+        "r": [
+          "h",
+          "n"
+        ],
+        "u": [
+          "urows",
+          "ucols"
+        ],
+        "qnew": [
+          "mnew",
+          "hnew"
+        ],
+        "rnew": [
+          "hnew",
+          "nnew"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Insert rows or columns into the matrix represented by existing QR factors.",
+      "shape_contract": true,
+      "argument_docs": {
+        "q": "m-by-h original Q",
+        "r": "h-by-n original R",
+        "u": "p-by-n row block or m-by-p column block",
+        "k": "one-based insertion position",
+        "qnew": "new full or economic Q",
+        "rnew": "new matching R",
+        "status": "linalg_status_* code",
+        "which": "'row' default or 'col'"
+      },
+      "character_inputs": {
+        "which": {
+          "row": 0,
+          "col": 1
+        }
+      }
+    }
+  },
+  "generic_specifics": {
+    "qr_update": "qr_update_real_matrix",
+    "qr_insert": "qr_insert_real_matrix"
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "h": "candidate h extent",
+    "n": "candidate n extent",
+    "rank": "candidate rank extent",
+    "urows": "candidate urows extent",
+    "ucols": "candidate ucols extent",
+    "mnew": "candidate mnew extent",
+    "hnew": "candidate hnew extent",
+    "nnew": "candidate nnew extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qr_edit_real_matrix_generated.f90",
+    "header": "include/scifort_generated_qr_edit_real_matrix.h",
+    "coverage": "bindings/cabi_config/qr_edit_real_matrix_coverage.json",
+    "shape_documentation": "docs/qr_edit_real_matrix_shapes.md"
+  }
+}

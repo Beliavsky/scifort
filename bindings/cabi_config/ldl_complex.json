@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_ldl.f90",
+  "module": "scifort_linalg_ldl",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ldl_complex",
+  "header_guard": "SCIFORT_GENERATED_LDL_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "ldl": {
+      "symbol": "scifort_ldl_complex_ldl",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "lu": [
+          "n",
+          "n"
+        ],
+        "d": [
+          "n",
+          "n"
+        ],
+        "perm": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Factor a symmetric/Hermitian matrix into an outer factor and block-diagonal pivots.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "symmetric or Hermitian n-by-n matrix",
+        "lu": "outer factor; lu(perm,:) is unit triangular",
+        "d": "block-diagonal factor, at most 2-by-2 blocks",
+        "perm": "one-based permutation that triangularizes lu",
+        "status": "linalg_status_* result",
+        "lower": "use input lower triangle (default true)",
+        "hermitian": "use conjugate transpose (default true)"
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "generic_specifics": {
+    "ldl": "ldl_complex"
+  },
+  "argument_docs": {
+    "n": "candidate n extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ldl_complex_generated.f90",
+    "header": "include/scifort_generated_ldl_complex.h",
+    "coverage": "bindings/cabi_config/ldl_complex_coverage.json",
+    "shape_documentation": "docs/ldl_complex_shapes.md"
+  }
+}

@@ -1,3 +1,20 @@
+## LDL/RQ and QR edit language interfaces
+
+The ten consuming manifests, generated adapters/headers, Python geometry/index
+facade and independent agreement fixtures are original MIT interface code.
+They call the existing native LDL, RQ and QR edit implementations; no numerical
+factorization is implemented in the generator or Python layer. Existing
+references, copyright notices and licenses remain authoritative. No third-party
+implementation, coefficient or dependency is imported. SciPy 1.15.3 provides
+independent reconstruction/reference comparisons without source translation.
+
+Purpose and shape comments preserve all native executable statements, imports,
+signatures and declarations in the three reviewed modules after the separately
+recorded deletion-range correction. Native/C tests compare all twenty methods
+directly; mathematical reconstruction and orthogonality avoid requiring identical
+signs, phases or pivot choices from different backends. See
+`docs/factor_edits_c_api.md` for dimensions, options and numerical limitations.
+
 ## QR deletion integer bounds
 
 The subtraction-based deletion-range checks and boundary tests are original MIT

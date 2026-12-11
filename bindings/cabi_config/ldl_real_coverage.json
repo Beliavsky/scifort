@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "lu",
+        "d",
+        "perm",
+        "status",
+        "lower"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "native_specific": "ldl_real",
+      "optional_promoted_to_required": [
+        "lower"
+      ],
+      "procedure": "ldl",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "d": [
+          "n",
+          "n"
+        ],
+        "lu": [
+          "n",
+          "n"
+        ],
+        "perm": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ldl_real_ldl"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/linalg_ldl.f90",
+  "source_sha256": "64c9bf04998d6d7bb0666299a35691d6ed3008affa6df8e97845f49fa820df94"
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_rq.f90",
+  "module": "scifort_linalg_rq",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_rq_complex",
+  "header_guard": "SCIFORT_GENERATED_RQ_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "rq": {
+      "symbol": "scifort_rq_complex_rq",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "nq",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "r": [
+          "m",
+          "nq"
+        ],
+        "q": [
+          "nq",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute rectangular RQ factors with orthonormal/unitary rows in Q.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "m-by-n complex input; zero dimensions allowed",
+        "r": "m-by-n or m-by-k R factor",
+        "q": "n-by-n or k-by-n unitary-row Q factor",
+        "status": "linalg_status_* outcome",
+        "mode": "'full' (default) or 'economic'",
+        "check_finite": "whether to check input; default true"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "economic": 1
+        }
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "rq_r": {
+      "symbol": "scifort_rq_complex_rq_r",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "m",
+          "n"
+        ],
+        "r": [
+          "m",
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Compute the full-shape R factor without constructing Q.",
+      "shape_contract": true,
+      "argument_docs": {
+        "a": "m-by-n complex input matrix",
+        "r": "m-by-n R factor",
+        "status": "linalg_status_* outcome",
+        "check_finite": "whether to check input"
+      },
+      "logical_inputs": {
+        "check_finite": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "generic_specifics": {
+    "rq": "rq_complex",
+    "rq_r": "rq_r_complex"
+  },
+  "argument_docs": {
+    "m": "candidate m extent",
+    "n": "candidate n extent",
+    "nq": "candidate nq extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/rq_complex_generated.f90",
+    "header": "include/scifort_generated_rq_complex.h",
+    "coverage": "bindings/cabi_config/rq_complex_coverage.json",
+    "shape_documentation": "docs/rq_complex_shapes.md"
+  }
+}
