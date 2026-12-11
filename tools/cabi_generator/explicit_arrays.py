@@ -6,6 +6,9 @@ import shape_contracts
 import callbacks as callback_support
 import callback_handles
 import entry_docs
+import optional_outputs as optional_output_support
+import character_inputs as character_input_support
+import optional_scalars as optional_scalar_support
 
 from fparser.two import Fortran2003 as F
 
@@ -23,7 +26,8 @@ def prepare(config, api, identifier, source_lines):
                            'integer_limits', 'integer_sums', 'synthetic_status', 'optional_arrays',
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
-                           'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs'}
+                           'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
+                           'optional_outputs', 'character_inputs', 'optional_scalars'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
         allocated_outputs = policy.get('allocatable_outputs', [])
@@ -31,12 +35,12 @@ def prepare(config, api, identifier, source_lines):
                 or len(set(allocated_outputs)) != len(allocated_outputs)
                 or ('allocatable_outputs' in policy and not allocated_outputs)):
             raise ValueError(f'{name}: allocatable_outputs needs distinct argument names')
-        if allocated_outputs:
+        if allocated_outputs or policy.get('optional_outputs'):
             if is_function or type(policy.get('output_error_status')) is not int or not (
                     1 <= policy['output_error_status'] <= 2147483647):
                 raise ValueError(f'{name}: allocatable outputs need a positive output_error_status')
         elif 'output_error_status' in policy:
-            raise ValueError(f'{name}: output_error_status requires allocatable_outputs')
+            raise ValueError(f'{name}: output_error_status requires allocatable_outputs or optional_outputs')
         integer_kinds = policy.get('integer_kinds', {})
         if not isinstance(integer_kinds, dict):
             raise ValueError(f'{name}: integer_kinds must be an object')
@@ -88,6 +92,8 @@ def prepare(config, api, identifier, source_lines):
             raise ValueError(f"{name}: expected a directly defined non-bind(c) subroutine")
         args = [identifier(str(a).lower()) for a in node.content[0].items[2].items]
         native_args = args[:]
+        character_inputs = character_input_support.prepare(policy,native_args,identifier)
+        optional_scalars = optional_scalar_support.prepare(policy,native_args,identifier)
         callbacks, optional_callbacks = callback_support.prepare(
             policy, node, native_args, identifier, config['kind_name'])
         if callbacks and is_function:
@@ -106,6 +112,7 @@ def prepare(config, api, identifier, source_lines):
         if set(codecs) - set(native_args):
             raise ValueError(f'{name}: state codecs must name native arguments')
         optional_arrays = policy.get('optional_arrays', {})
+        optional_outputs = optional_output_support.prepare(policy,native_args,identifier)
         if (not isinstance(optional_arrays, dict)
                 or ('optional_arrays' in policy and not optional_arrays)
                 or set(optional_arrays) - set(native_args)):
@@ -116,13 +123,14 @@ def prepare(config, api, identifier, source_lines):
                 or len(set(promoted)) != len(promoted) or is_function and promoted):
             raise ValueError(f'{name}: required_optional_scalars needs distinct native subroutine inputs')
         flags = []
-        for arg, flag in optional_arrays.items():
+        presence_arrays = dict(optional_arrays,**optional_outputs,**optional_scalars)
+        for arg, flag in presence_arrays.items():
             identifier(flag)
             if flag in args or flag in flags or flag.startswith('cg_'):
                 raise ValueError(f'{name}: optional presence flags must be distinct new argument names')
             flags.append(flag)
         args = [item for arg in args for item in
-                ([optional_arrays[arg], arg] if arg in optional_arrays else [arg])]
+                ([presence_arrays[arg], arg] if arg in presence_arrays else [arg])]
         contexts = {r['context'] for r in callbacks.values()}
         if contexts & set(args + flags):
             raise ValueError('callback contexts conflict with presence flags')
@@ -251,7 +259,7 @@ def prepare(config, api, identifier, source_lines):
                     metadata[arg]['optional'] = True
                 continue
             intent = next((value for value in ("in", "out", "inout") if f"intent({value})" in attrs), None)
-            optional_policy = (arg in logical_inputs or is_function or arg in optional_arrays
+            optional_policy = (arg in logical_inputs or arg in character_inputs or is_function or arg in presence_arrays
                                or arg in promoted)
             base_attrs = attrs - {"optional"} if optional_policy else attrs
             expected_attrs = {f"intent({intent})"}
@@ -261,6 +269,12 @@ def prepare(config, api, identifier, source_lines):
                 raise ValueError(f"{name}: {arg} requires intent and no unconfigured optional attributes")
             if is_function and intent != 'in':
                 raise ValueError(f'{name}: array functions require intent(in) inputs')
+            if arg in character_inputs:
+                if (str(dtype).lower().replace(' ','') not in ('character(*)','character(len=*)')
+                        or intent!='in' or any(entity.items[1:])):
+                    raise ValueError('character enum inputs require scalar character(*) intent(in)')
+                metadata[arg]=dict(intent='in',rank=0,category='integer',optional='optional' in attrs)
+                continue
             if str(dtype).lower() == "logical":
                 if (arg not in logical_inputs or intent != "in" or any(entity.items[1:])):
                     raise ValueError(f"{name}: logical inputs need an explicit scalar mapping")
@@ -305,7 +319,7 @@ def prepare(config, api, identifier, source_lines):
             metadata[arg] = dict(intent=intent, rank=rank, category=category)
             if arg in integer_kinds:
                 metadata[arg]['integer_bits'] = integer_kinds[arg]['bits']
-            if (is_function or arg in optional_arrays or arg in promoted) and 'optional' in attrs:
+            if (is_function or arg in presence_arrays or arg in promoted) and 'optional' in attrs:
                 metadata[arg]['optional'] = True
         if set(allocated_outputs) - {a for a, info in metadata.items()
                                      if info.get('intent') == 'out' and info.get('rank')}:
@@ -347,6 +361,8 @@ def prepare(config, api, identifier, source_lines):
             if (info.get('category') != 'real' or not info.get('rank')
                     or info.get('intent') != 'in' or not info.get('optional')):
                 raise ValueError(f'{name}: optional arrays must be real rank-one/two/three optional intent(in)')
+        optional_output_support.validate(optional_outputs,metadata)
+        optional_scalar_support.validate(optional_scalars,metadata)
         shapes = policy["shapes"]
         array_names = {a for a, value in metadata.items() if value["rank"]}
         if scalar_only and (array_names or shapes):
@@ -428,6 +444,12 @@ def prepare(config, api, identifier, source_lines):
             entry.update(native_args=native_args, synthetic_status=True)
         if optional_arrays:
             entry.update(native_args=native_args, optional_arrays=optional_arrays)
+        if optional_outputs:
+            entry.update(native_args=native_args, optional_outputs=optional_outputs)
+        if character_inputs:
+            entry['character_inputs']=character_inputs
+        if optional_scalars:
+            entry.update(native_args=native_args,optional_scalars=optional_scalars)
         if is_function:
             entry.update(native_args=native_args, result_argument=result)
             if result_extents:
@@ -595,7 +617,7 @@ def emit(entry, index, config):
     allocated_outputs = entry.get('allocatable_outputs', [])
     staged_outputs = [a for a in args if has_fill and a != status
                       and metadata.get(a, {}).get('intent') == 'out'
-                      and a not in allocated_outputs
+                      and a not in allocated_outputs and a not in entry.get('optional_outputs',{})
                       and metadata[a]['category'] in ('real', 'integer')]
     for arg in staged_outputs:
         info = metadata[arg]
@@ -617,10 +639,11 @@ def emit(entry, index, config):
         shape = ','.join([':']*info['rank'])
         lines.append(f'        {declaration}, allocatable :: cg_allocated_{arg}({shape})')
     complex_args = [a for a in args if metadata.get(a, {}).get('category') == 'complex']
+    counts={arg:optional_output_support.count(entry,arg) for arg in complex_args}
     for arg in complex_args:
         if metadata[arg]['rank'] == 15:
-            lines.append(f'        integer :: cg_count_{arg}')
-        if arg in allocated_outputs:
+            lines.append(f'        integer :: {counts[arg]}')
+        if arg in allocated_outputs or arg in entry.get('optional_outputs',{}):
             continue
         rank = ','.join([':']*metadata[arg]['rank'])
         lines.append(f'        complex(cg_kind), allocatable :: cg_complex_{arg}({rank})')
@@ -633,6 +656,9 @@ def emit(entry, index, config):
     for arg in entry.get('optional_arrays', {}):
         shape = ','.join([':']*metadata[arg]['rank'])
         lines.append(f'        real(c_double), allocatable :: cg_optional_{arg}({shape})')
+    lines += optional_output_support.declarations(entry)
+    lines += character_input_support.declarations(entry)
+    lines += optional_scalar_support.declarations(entry)
     lines += ["        ! Direct array association requires matching native and C kinds.",
               "        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)",
               "        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)", "",
@@ -688,9 +714,14 @@ def emit(entry, index, config):
     for arg, ceiling in policy.get('integer_sums', {}).items():
         lines += [f'        if (sum(abs(int({arg},c_int64_t))) > {ceiling}_c_int64_t) then',
                   f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
-    for flag in entry.get('optional_arrays', {}).values():
-        lines += [f'        if ({flag} /= 0_c_int .and. {flag} /= 1_c_int) then',
+    for flag in (list(entry.get('optional_arrays', {}).values())+list(entry.get('optional_outputs',{}).values())
+                 +list(entry.get('optional_scalars',{}).values())):
+        check=f'        if ({flag} /= 0_c_int .and. {flag} /= 1_c_int) then'
+        lines += ([check] if len(check)<=120 else [f'        if ({flag} /= 0_c_int .and. &',
+                                                  f'            {flag} /= 1_c_int) then'])
+        lines += [
                   f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
+    lines += character_input_support.decode(entry)
     for arg, codec in entry.get('state_codecs', {}).items():
         lines += [f"        call {state_aliases[arg]['load']}({arg},cg_state_{arg},cg_state_status)",
                   '        if (cg_state_status /= 0) then',
@@ -700,7 +731,7 @@ def emit(entry, index, config):
     for arg in complex_args:
         if metadata[arg]['rank'] != 15:
             continue
-        count = f'cg_count_{arg}'
+        count = counts[arg]
         extents = shapes[arg]
         lines += [f'        {count}=0',
                   '        if (all([' + ','.join(extents) + '] > 0)) then',
@@ -712,7 +743,7 @@ def emit(entry, index, config):
                       f'            {count}={count}*{extent}']
         lines.append('        end if')
     for arg in complex_args:
-        if arg in allocated_outputs:
+        if arg in allocated_outputs or arg in entry.get('optional_outputs',{}):
             continue
         extents = ','.join(shapes[arg])
         section = ','.join([':']*metadata[arg]['rank'])
@@ -720,7 +751,7 @@ def emit(entry, index, config):
         if metadata[arg]['intent'] == 'in':
             if metadata[arg]['rank'] == 15:
                 lines += [f'        cg_complex_{arg}=reshape(cmplx( &',
-                          f'            {arg}(1:2*cg_count_{arg}:2), {arg}(2:2*cg_count_{arg}:2), &',
+                          f'            {arg}(1:2*{counts[arg]}:2), {arg}(2:2*{counts[arg]}:2), &',
                           f'            kind=cg_kind), shape(cg_complex_{arg}))']
             else:
                 lines.append(f'        cg_complex_{arg}=cmplx({arg}(1,{section}), {arg}(2,{section}), kind=cg_kind)')
@@ -729,6 +760,8 @@ def emit(entry, index, config):
     for arg, flag in entry.get('optional_arrays', {}).items():
         lines += [f'        if ({flag} == 1_c_int) then',
                   f'            allocate(cg_optional_{arg}, source={arg})', '        end if']
+    lines += optional_output_support.allocate(entry)
+    lines += optional_scalar_support.allocate(entry)
     native_args = entry.get('native_args', args)
     for arg in staged_outputs:
         if metadata[arg]['rank']:
@@ -753,6 +786,12 @@ def emit(entry, index, config):
             actual = f'cg_staged_{arg}'
         if arg in callback_handles.outputs(entry):
             actual = f'cg_owned_{arg}'
+        if arg in entry.get('optional_outputs',{}):
+            actual = optional_output_support.local(entry,arg)
+        if arg in entry.get('character_inputs',{}):
+            actual = character_input_support.local(entry,arg)
+        if arg in entry.get('optional_scalars',{}):
+            actual = optional_scalar_support.local(entry,arg)
         if arg in entry.get('callbacks', {}):
             actual = callback_support.local_name(entry['callbacks'], arg, 'callback')
         lines.append(f"            {arg}={actual}" + (", &" if i < len(native_args)-1 else ")"))
@@ -781,31 +820,32 @@ def emit(entry, index, config):
             if metadata[arg]['category'] == 'complex':
                 section = ','.join([':']*metadata[arg]['rank'])
                 if metadata[arg]['rank'] == 15:
-                    lines += [f'        {arg}(1:2*cg_count_{arg}:2)= &',
-                              f'            reshape(real(cg_allocated_{arg},c_double),[cg_count_{arg}])',
-                              f'        {arg}(2:2*cg_count_{arg}:2)= &',
-                              f'            reshape(aimag(cg_allocated_{arg}),[cg_count_{arg}])']
+                    lines += [f'        {arg}(1:2*{counts[arg]}:2)= &',
+                              f'            reshape(real(cg_allocated_{arg},c_double),[{counts[arg]}])',
+                              f'        {arg}(2:2*{counts[arg]}:2)= &',
+                              f'            reshape(aimag(cg_allocated_{arg}),[{counts[arg]}])']
                 else:
                     lines += [f'        {arg}(1,{section})=real(cg_allocated_{arg},c_double)',
                               f'        {arg}(2,{section})=aimag(cg_allocated_{arg})']
             else:
                 lines.append(f'        {arg}=cg_allocated_{arg}')
     complex_outputs = [a for a in complex_args if metadata[a]['intent'] == 'out'
-                       and a not in allocated_outputs]
+                       and a not in allocated_outputs and a not in entry.get('optional_outputs',{})]
     if complex_outputs:
         # Native intent(out) buffers can be undefined/partial on failure: publish only success.
         lines.append(f'        if ({status} == 0_c_int) then')
         for arg in complex_outputs:
             section = ','.join([':']*metadata[arg]['rank'])
             if metadata[arg]['rank'] == 15:
-                lines += [f'            {arg}(1:2*cg_count_{arg}:2)= &',
-                          f'                reshape(real(cg_complex_{arg},c_double),[cg_count_{arg}])',
-                          f'            {arg}(2:2*cg_count_{arg}:2)= &',
-                          f'                reshape(aimag(cg_complex_{arg}),[cg_count_{arg}])']
+                lines += [f'            {arg}(1:2*{counts[arg]}:2)= &',
+                          f'                reshape(real(cg_complex_{arg},c_double),[{counts[arg]}])',
+                          f'            {arg}(2:2*{counts[arg]}:2)= &',
+                          f'                reshape(aimag(cg_complex_{arg}),[{counts[arg]}])']
             else:
                 lines += [f'            {arg}(1,{section})=real(cg_complex_{arg},c_double)',
                           f'            {arg}(2,{section})=aimag(cg_complex_{arg})']
         lines.append('        end if')
+    lines += optional_output_support.publish(entry)
     lines += callback_support.adapters(entry.get('callbacks', {}), entry)
     lines += [f"    end subroutine {symbol}", ""]
     header = [f"/* {policy['description']}",
@@ -839,7 +879,9 @@ def emit(entry, index, config):
     record = dict(procedure=name, state="generated", symbols=[symbol], interface="explicit_shape_subroutine",
                   dimensions=dimensions, dimension_order=list(dimensions), shapes=shapes, status_argument=status,
                   optional_promoted_to_required=[a for a in args if metadata.get(a, {}).get('optional')
-                                                and a not in entry.get('optional_arrays', {})],
+                                                and a not in entry.get('optional_arrays', {})
+                                                and a not in entry.get('optional_outputs', {})
+                                                and a not in entry.get('optional_scalars', {})],
                   arguments=args,
                   native_shape_documentation_review=entry["documentation_review"])
     if entry.get('callbacks'):
@@ -931,6 +973,20 @@ def emit(entry, index, config):
         record['optional_arrays'] = entry['optional_arrays']
         header[-3:-3] = [' * Optional-array flags: 0 absent, 1 present; other values preserve outputs and return invalid status.',
                         ' * Buffers remain required and fully sized when absent, but are not read.']
+    if entry.get('optional_outputs'):
+        record['optional_outputs'] = entry['optional_outputs']
+        header[-3:-3] = [
+            ' * Optional-output flags: 0 absent, 1 present; other values return invalid status unchanged.',
+            ' * Output buffers remain valid/full-sized when absent and are never accessed in that case.',
+            ' * Optional outputs publish only on native success; absence and failure preserve caller buffers.']
+    if entry.get('character_inputs'):
+        record['character_inputs']=entry['character_inputs']
+        header[-3:-3] = [' * Character inputs use reviewed integer enums; no character buffers cross the ABI.',
+                        ' * Unknown enum values return invalid status without native execution or output writes.']
+    if entry.get('optional_scalars'):
+        record['optional_scalars']=entry['optional_scalars']
+        header[-3:-3] = [' * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.',
+                        ' * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.']
     if entry.get('state_codecs'):
         record['state_codecs'] = entry['state_codecs']
         for arg, codec in entry['state_codecs'].items():

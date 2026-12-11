@@ -17,7 +17,8 @@ def prepare(policy, node, native_args, identifier, kind):
     contexts, optional = set(), set()
     for arg, rule in callbacks.items():
         if arg == policy['status_argument'] or any(arg in policy.get(key, {}) for key in (
-                'logical_inputs', 'optional_arrays', 'required_optional_scalars',
+                'logical_inputs', 'optional_arrays', 'required_optional_scalars', 'optional_outputs', 'character_inputs',
+                'optional_scalars',
                 'opaque_handles', 'state_codecs', 'integer_kinds', 'allocatable_outputs')):
             raise ValueError(f'{arg}: callback cannot also have another argument policy')
         if not isinstance(rule, dict):

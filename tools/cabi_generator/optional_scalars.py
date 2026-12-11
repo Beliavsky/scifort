@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MIT
+"""Preserve PRESENT semantics for real/integer scalar input defaults."""
+
+
+def prepare(policy,native_args,identifier):
+    mapping=policy.get('optional_scalars',{})
+    if (not isinstance(mapping,dict) or ('optional_scalars' in policy and not mapping)
+            or set(mapping)-set(native_args)):
+        raise ValueError('optional_scalars must map native scalar inputs to distinct presence flags')
+    for arg,flag in mapping.items():
+        identifier(arg);identifier(flag)
+        if arg==policy['status_argument'] or any(isinstance(policy.get(key), (dict,list)) and arg in policy[key] for key in (
+                'logical_inputs','optional_arrays','optional_outputs','character_inputs','required_optional_scalars',
+                'opaque_handles','state_codecs','callbacks','allocatable_outputs')):
+            raise ValueError('optional scalar inputs cannot have conflicting argument policies')
+    return mapping
+
+
+def validate(mapping,metadata):
+    for arg in mapping:
+        info=metadata.get(arg,{})
+        if (info.get('intent')!='in' or info.get('rank')!=0 or not info.get('optional')
+                or info.get('category') not in ('real','integer')):
+            raise ValueError('optional scalars require native optional real/integer intent(in)')
+
+
+def local(entry,arg):return 'cg_optional_scalar_'+str(list(entry['optional_scalars']).index(arg))
+
+
+def declarations(entry):
+    lines=[]
+    for arg in entry.get('optional_scalars',{}):
+        info=entry['metadata'][arg];bits=info.get('integer_bits')
+        dtype=('real(cg_kind)' if info['category']=='real' else f'integer(c_int{bits}_t)' if bits else 'integer')
+        lines += [f'        {dtype}, allocatable :: {local(entry,arg)}']
+    return lines
+
+
+def allocate(entry):
+    lines=[]
+    for arg,flag in entry.get('optional_scalars',{}).items():
+        lines += [f'        if ({flag} == 1_c_int) then',
+                  f'            allocate({local(entry,arg)},source= &',
+                  f'                {arg})','        end if']
+    return lines

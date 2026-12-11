@@ -1,5 +1,55 @@
 # C ABI generator prototype
 
+## Native optional outputs, scalar inputs and character choices
+
+Reviewed subroutine policies can combine the following independent mappings:
+
+```json
+{
+  "optional_outputs": {"rank": "want_rank", "pivots": "want_pivots"},
+  "output_error_status": 6,
+  "optional_scalars": {"rcond": "has_rcond"},
+  "character_inputs": {"method": {"auto": 0, "qr": 1, "svd": 2}}
+}
+```
+
+`optional_outputs` requires native OPTIONAL INTENT(OUT) numeric arguments:
+real/integer scalars or real/integer/complex arrays of rank 1 through 15.
+Complex scalar outputs remain unsupported. Supply a positive C-int
+`output_error_status` for temporary allocation failures. Presence flags are new,
+distinct C inputs accepting exactly 0 or 1. Absent native arguments receive
+unallocated allocatable actuals. Present outputs use local storage and publish
+only after native success and other output validation. Absence, native failure
+and callback/transport failure preserve optional caller buffers. Buffers must
+remain valid and full-sized even when absent; they must not alias other buffers.
+Python returns `None` for absent or unsuccessful optional results, preserving
+any supplied buffer; successful selected arrays preserve supplied-buffer identity.
+
+`optional_scalars` requires native OPTIONAL INTENT(IN) real/integer scalars.
+The C signature includes a presence flag and a by-value placeholder. Zero means
+absent and ignores the placeholder; one means present, including an explicit
+numeric zero. Python hides the flags and accepts `None` for absence. Do not
+configure Python defaults for these inputs: the native implementation owns its
+default calculation. Existing default/fixed-width integer policies still apply.
+
+`character_inputs` requires a native scalar CHARACTER(*) INTENT(IN) argument,
+which may be optional. Each reviewed literal maps to a unique signed 32-bit C
+integer. There must be 1 through 256 choices, each 1 through 128 printable ASCII
+characters. Invalid enums return the configured invalid status before native
+execution. A deferred-length local preserves the selected literal's exact length,
+including trailing blanks. Character representations never cross C. Python accepts
+a configured literal or integer enum, rejects booleans/nonintegers/unknown choices,
+and permits a configured literal or integer default. Every selected character
+argument is passed to native code; this policy does not model character absence.
+
+The generator validates native category/rank/intent and rejects conflicting
+argument policies. The independent `test_optional_outputs.py`,
+`test_optional_scalars.py` and `test_character_inputs.py` fixtures compile checked
+and optimized Fortran plus strict C11/C++11 clients. They cover presence
+combinations, zero extents, failure canaries, long names/literals, exact character
+lengths, integer extrema, native defaults and concurrent calls. SciFort's SVD/QR
+configuration is a consuming integration of these reusable transport features.
+
 This is an original MIT-licensed, project-independent generator under development
 inside SciFort. All project names, source paths, symbol names, kind names, and
 argument policies come from a JSON manifest. Its independent arithmetic fixture

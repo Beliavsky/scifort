@@ -65,7 +65,8 @@ def prepare(policy, root, py_name):
                 status = entry['policy']['status_argument']
                 metadata = entry['metadata']
                 optional_arrays = entry.get('optional_arrays', {})
-                flags = set(optional_arrays.values())
+                optional_scalars = entry.get('optional_scalars',{})
+                flags = set(optional_arrays.values()) | set(optional_scalars.values())
                 contexts = {r['context'] for r in entry.get('callbacks', {}).values()}
                 inputs = [a for a in entry['args'] if a != status and a not in flags | contexts
                           and (metadata[a]['intent'] == 'in' or metadata[a]['category'] in ('state', 'handle')
@@ -108,10 +109,18 @@ def prepare(policy, root, py_name):
                 if not isinstance(values, dict) or set(values) - set(inputs):
                     raise ValueError(f'{name}: defaults must name scalar inputs')
                 for arg, value in values.items():
+                    if arg in entry.get('character_inputs',{}):
+                        choices=entry['character_inputs'][arg]
+                        if ((isinstance(value,str) and value in choices)
+                                or type(value) is int and value in choices.values()):
+                            continue
+                        raise ValueError('character enum defaults must name a reviewed literal or integer value')
                     if metadata[arg]['category'] in ('state', 'handle', 'callback', 'callback_context'):
                         raise ValueError('state/handle/callback arguments cannot have defaults')
                     if arg in optional_arrays:
                         raise ValueError('presence-controlled arrays use None, not configured fills/defaults')
+                    if arg in optional_scalars:
+                        raise ValueError('presence-controlled scalars use None, not configured defaults')
                     info = metadata[arg]
                     if info['rank']:
                         fill = value.get('fill') if isinstance(value, dict) else None
@@ -129,7 +138,7 @@ def prepare(policy, root, py_name):
                         raise ValueError(f'{name}: defaults must match scalar input types')
                 parameters, seen_default = [], False
                 for arg in inputs:
-                    if arg in optional_arrays:
+                    if arg in optional_arrays or arg in optional_scalars:
                         parameters.append(f'{arg}=None')
                         seen_default = True
                     elif arg in values:
@@ -147,6 +156,12 @@ def prepare(policy, root, py_name):
                             logical_inputs=entry['policy'].get('logical_inputs', {}))
                 if optional_arrays:
                     spec['optional_arrays'] = optional_arrays
+                if entry.get('optional_outputs'):
+                    spec['optional_outputs'] = entry['optional_outputs']
+                if entry.get('character_inputs'):
+                    spec['character_inputs'] = entry['character_inputs']
+                if optional_scalars:
+                    spec['optional_scalars'] = optional_scalars
                 if entry.get('state_codecs'):
                     spec['state_codecs'] = entry['state_codecs']
                 if entry.get('callbacks'):

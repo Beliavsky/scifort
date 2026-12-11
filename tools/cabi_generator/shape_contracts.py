@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Small, non-executing shape-contract prototype for explicit-array adapters."""
 import re
+import json
 import entry_docs
 
 
@@ -177,6 +178,20 @@ def markdown(config, entries):
             for arg, flag in entry['optional_arrays'].items():
                 lines += [f'`{arg}` is optional natively: C flag `{flag}` is 0 absent or 1 present.',
                           'The C buffer remains required/full-sized when absent, but its values are ignored.', '']
+        for arg, flag in entry.get('optional_outputs',{}).items():
+            lines += [f'`{arg}` is optional natively: C flag `{flag}` is 0 absent or 1 present.',
+                      'Its buffer remains valid/full-sized when absent; absence and native failure leave it unchanged.',
+                      'The Python result is None when absent. Publication requires native status 0.', '']
+        for arg,choices in entry.get('character_inputs',{}).items():
+            lines += [f'`{arg}` uses an integer enum selecting a native character literal:', '']
+            for text,value in choices.items():
+                literal=json.dumps(text,ensure_ascii=True)
+                fence='`'*(max([len(m) for m in re.findall(r'`+',literal)]+[0])+1)
+                lines.append(f'- `{value}`: {fence}{literal}{fence}')
+            lines += ['', 'Unknown enums fail before native execution; no C character storage is exposed.', '']
+        for arg,flag in entry.get('optional_scalars',{}).items():
+            lines += [f'`{arg}` is an optional native scalar: C flag `{flag}` is 0 absent or 1 present.',
+                      'The by-value C input is ignored when absent. Python None preserves native defaults.', '']
         if entry.get('result_extents'):
             lines += [f"`{entry['result_argument']}` is the adapter output for the native array-valued result.", '']
         for dim, rule in contract.get('length_choices', {}).items():
