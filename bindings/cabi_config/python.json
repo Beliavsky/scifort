@@ -26254,6 +26254,178 @@
         "bindings/cabi_config/id_svd_random_complex.json"
       ],
       "defaults": {}
+    },
+    "operator_id_real": {
+      "manifests": [
+        "bindings/cabi_config/operator_id_real.json"
+      ],
+      "defaults": {
+        "id_fixed": {
+          "want_skeleton": 0
+        },
+        "id_adaptive": {
+          "want_skeleton": 0,
+          "want_error": 0
+        }
+      },
+      "output_dimensions": {
+        "id_fixed": {
+          "cap": 0
+        },
+        "id_adaptive": {
+          "cap": 0
+        }
+      }
+    },
+    "operator_svd_real": {
+      "manifests": [
+        "bindings/cabi_config/operator_svd_real.json"
+      ],
+      "defaults": {
+        "svd_adaptive": {
+          "want_error": 0
+        }
+      },
+      "output_dimensions": {
+        "svd_fixed": {
+          "cap": 0
+        },
+        "svd_adaptive": {
+          "cap": 0
+        }
+      }
+    },
+    "operator_id_complex": {
+      "manifests": [
+        "bindings/cabi_config/operator_id_complex.json"
+      ],
+      "defaults": {
+        "id_fixed": {
+          "want_skeleton": 0
+        },
+        "id_adaptive": {
+          "want_skeleton": 0,
+          "want_error": 0
+        }
+      },
+      "output_dimensions": {
+        "id_fixed": {
+          "cap": 0
+        },
+        "id_adaptive": {
+          "cap": 0
+        }
+      }
+    },
+    "operator_svd_complex": {
+      "manifests": [
+        "bindings/cabi_config/operator_svd_complex.json"
+      ],
+      "defaults": {
+        "svd_adaptive": {
+          "want_error": 0
+        }
+      },
+      "output_dimensions": {
+        "svd_fixed": {
+          "cap": 0
+        },
+        "svd_adaptive": {
+          "cap": 0
+        }
+      }
+    },
+    "spectral_dense_real": {
+      "manifests": [
+        "bindings/cabi_config/spectral_dense_real.json"
+      ],
+      "defaults": {
+        "estimate_spectral_norm": {
+          "seed": 20261110
+        },
+        "estimate_spectral_norm_diff": {
+          "seed": 20261110
+        }
+      }
+    },
+    "spectral_operator_real": {
+      "manifests": [
+        "bindings/cabi_config/spectral_operator_real.json"
+      ],
+      "defaults": {
+        "estimate_spectral_norm_operator": {
+          "seed": 20261110
+        },
+        "estimate_spectral_norm_diff_operator": {
+          "seed": 20261110
+        }
+      }
+    },
+    "rank_dense_real": {
+      "manifests": [
+        "bindings/cabi_config/rank_dense_real.json"
+      ],
+      "defaults": {
+        "estimate_rank": {
+          "seed": 20261110
+        }
+      }
+    },
+    "rank_operator_real": {
+      "manifests": [
+        "bindings/cabi_config/rank_operator_real.json"
+      ],
+      "defaults": {
+        "estimate_rank_operator": {
+          "seed": 20261110
+        }
+      }
+    },
+    "spectral_dense_complex": {
+      "manifests": [
+        "bindings/cabi_config/spectral_dense_complex.json"
+      ],
+      "defaults": {
+        "estimate_spectral_norm": {
+          "seed": 20261110
+        },
+        "estimate_spectral_norm_diff": {
+          "seed": 20261110
+        }
+      }
+    },
+    "spectral_operator_complex": {
+      "manifests": [
+        "bindings/cabi_config/spectral_operator_complex.json"
+      ],
+      "defaults": {
+        "estimate_spectral_norm_operator_complex": {
+          "seed": 20261110
+        },
+        "estimate_spectral_norm_diff_operator_complex": {
+          "seed": 20261110
+        }
+      }
+    },
+    "rank_dense_complex": {
+      "manifests": [
+        "bindings/cabi_config/rank_dense_complex.json"
+      ],
+      "defaults": {
+        "estimate_rank": {
+          "seed": 20261110
+        }
+      }
+    },
+    "rank_operator_complex": {
+      "manifests": [
+        "bindings/cabi_config/rank_operator_complex.json"
+      ],
+      "defaults": {
+        "estimate_rank_operator_complex": {
+          "seed": 20261110
+        }
+      }
     }
   },
   "reduction_facades": {

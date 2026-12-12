@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_estimate_rank.f90",
+  "module": "scifort_linalg_estimate_rank",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_rank_operator_real",
+  "header_guard": "SCIFORT_GENERATED_RANK_OPERATOR_REAL_H",
+  "functions": {},
+  "excluded": {
+    "estimate_rank": "Other typed/method manifest or callback interface.",
+    "estimate_rank_operator_complex": "Other typed/method manifest or callback interface.",
+    "rank_real_matvec": "Native abstract callback interface; transported by callback policy.",
+    "rank_complex_matvec": "Native abstract callback interface; transported by callback policy."
+  },
+  "generic_specifics": {},
+  "subroutines": {
+    "estimate_rank_operator": {
+      "symbol": "scifort_rank_op_real_estimate",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Estimate implicit-operator rank using randomized relative image-residual probes.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "number of rows, >= 0",
+        "n": "number of columns, >= 0",
+        "mv": "callback implementing y = A*x",
+        "eps": "relative residual tolerance, 0 <= eps < 1",
+        "rank": "estimated rank",
+        "status": "linalg_status_* outcome",
+        "seed": "deterministic local seed",
+        "oversampling": "consecutive small probes, default 8",
+        "has_oversampling": "0 absent; 1 present",
+        "mv_context": "borrowed callback context"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "required_optional_scalars": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "oversampling": "has_oversampling"
+      },
+      "scalar_only": true,
+      "callbacks": {
+        "mv": {
+          "interface": "rank_real_matvec",
+          "signature": "arrays_to_arrays",
+          "context": "mv_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/rank_operator_real_generated.f90",
+    "header": "include/scifort_generated_rank_operator_real.h",
+    "coverage": "bindings/cabi_config/rank_operator_real_coverage.json",
+    "shape_documentation": "docs/rank_operator_real_shapes.md"
+  }
+}

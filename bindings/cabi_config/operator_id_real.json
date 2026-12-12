@@ -1,0 +1,262 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/operator_bridge.f90",
+  "module": "scifort_operator_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_operator_id_real",
+  "header_guard": "SCIFORT_GENERATED_OPERATOR_ID_REAL_H",
+  "functions": {},
+  "excluded": {
+    "svd_fixed": "Other typed/method manifest or callback interface.",
+    "svd_adaptive": "Other typed/method manifest or callback interface."
+  },
+  "generic_specifics": {
+    "id_fixed": "id_fixed_real",
+    "id_adaptive": "id_adaptive_real"
+  },
+  "subroutines": {
+    "id_fixed": {
+      "symbol": "scifort_operator_id_real_id_fixed",
+      "dimensions": [
+        {
+          "name": "cols",
+          "minimum": 0
+        },
+        {
+          "name": "cap",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "idx": [
+          "cols"
+        ],
+        "proj": [
+          "cap",
+          "cols"
+        ],
+        "skeleton": [
+          "rows",
+          "cap"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy fixed-rank matrix-free interpolative factors into caller-capacity buffers.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "operator row count, >=0",
+        "n": "operator column count, >=0",
+        "k": "requested rank, 0<=k<=min(m,n)",
+        "matvec": "A*x; input length n, output length m",
+        "rmatvec": "adjoint(A)*x; input length m, output length n",
+        "idx": "one-based column permutation",
+        "proj": "leading (k,n-k) weights",
+        "status": "native result; 9 shape/capacity failure",
+        "seed": "local RNG seed; native default 20261110",
+        "oversampling": "extra sketch rows, >=0; default 8",
+        "skeleton": "leading k selected columns",
+        "has_seed": "0 absent; 1 present",
+        "has_oversampling": "0 absent; 1 present",
+        "want_skeleton": "0 absent; 1 present",
+        "matvec_context": "borrowed callback context",
+        "rmatvec_context": "borrowed callback context"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "optional_scalars": {
+        "seed": "has_seed",
+        "oversampling": "has_oversampling"
+      },
+      "optional_outputs": {
+        "skeleton": "want_skeleton"
+      },
+      "dimension_inputs": {
+        "rows": "m",
+        "cols": "n"
+      },
+      "callbacks": {
+        "matvec": {
+          "interface": "operator_real",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "rmatvec": {
+          "interface": "operator_real",
+          "signature": "arrays_to_arrays",
+          "context": "rmatvec_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "output_error_status": 9
+    },
+    "id_adaptive": {
+      "symbol": "scifort_operator_id_real_id_adaptive",
+      "dimensions": [
+        {
+          "name": "cols",
+          "minimum": 0
+        },
+        {
+          "name": "cap",
+          "minimum": 0
+        },
+        {
+          "name": "rows",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "idx": [
+          "cols"
+        ],
+        "proj": [
+          "cap",
+          "cols"
+        ],
+        "skeleton": [
+          "rows",
+          "cap"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy adaptive matrix-free interpolative factors into caller-capacity buffers.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "operator row count, >=0",
+        "n": "operator column count, >=0",
+        "eps": "finite relative Frobenius target, 0<=eps<1",
+        "matvec": "A*x; input length n, output length m",
+        "rmatvec": "adjoint(A)*x; input length m, output length n",
+        "k": "selected rank; required capacity on status 9",
+        "idx": "one-based column permutation",
+        "proj": "leading (k,n-k) weights",
+        "status": "native result; 9 shape/capacity failure",
+        "seed": "local RNG seed; native default 20261110",
+        "oversampling": "extra sketch rows, >=0; default 8",
+        "verification_probes": "residual probes, >=1; default 16",
+        "skeleton": "leading k selected columns",
+        "estimated_error": "sampled relative Frobenius residual",
+        "has_seed": "0 absent; 1 present",
+        "has_oversampling": "0 absent; 1 present",
+        "has_verification_probes": "0 absent; 1 present",
+        "want_skeleton": "0 absent; 1 present",
+        "want_error": "0 absent; 1 present",
+        "matvec_context": "borrowed callback context",
+        "rmatvec_context": "borrowed callback context"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "optional_scalars": {
+        "seed": "has_seed",
+        "oversampling": "has_oversampling",
+        "verification_probes": "has_verification_probes"
+      },
+      "optional_outputs": {
+        "skeleton": "want_skeleton",
+        "estimated_error": "want_error"
+      },
+      "dimension_inputs": {
+        "rows": "m",
+        "cols": "n"
+      },
+      "callbacks": {
+        "matvec": {
+          "interface": "operator_real",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "rmatvec": {
+          "interface": "operator_real",
+          "signature": "arrays_to_arrays",
+          "context": "rmatvec_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "output_error_status": 9
+    }
+  },
+  "argument_docs": {
+    "cols": "candidate cols extent",
+    "cap": "candidate cap extent",
+    "rows": "candidate rows extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/operator_id_real_generated.f90",
+    "header": "include/scifort_generated_operator_id_real.h",
+    "coverage": "bindings/cabi_config/operator_id_real_coverage.json",
+    "shape_documentation": "docs/operator_id_real_shapes.md"
+  }
+}

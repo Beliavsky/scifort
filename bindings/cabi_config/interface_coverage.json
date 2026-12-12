@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2944,
+    "array_adapters": 2957,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4238,
-    "python": 4136,
+    "exports": 4255,
+    "python": 4149,
     "scalar": 1192
   },
   "procedures": [
@@ -20282,6 +20282,38 @@
       "python": "svd_diagonal_c_batch.diagsvd"
     },
     {
+      "array_adapter": "scifort_rank_dense_complex_estimate",
+      "module": "scifort_linalg_estimate_rank",
+      "procedure": "estimate_rank",
+      "python": "rank_dense_complex.estimate_rank"
+    },
+    {
+      "array_adapter": "scifort_rank_op_real_estimate",
+      "module": "scifort_linalg_estimate_rank",
+      "procedure": "estimate_rank_operator",
+      "python": "rank_operator_real.estimate_rank_operator"
+    },
+    {
+      "array_adapter": "scifort_rank_op_complex_estimate",
+      "module": "scifort_linalg_estimate_rank",
+      "procedure": "estimate_rank_operator_complex",
+      "python": "rank_operator_complex.estimate_rank_operator_complex"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Native abstract callback interface; transported by callback policy.",
+      "module": "scifort_linalg_estimate_rank",
+      "procedure": "rank_complex_matvec",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Native abstract callback interface; transported by callback policy.",
+      "module": "scifort_linalg_estimate_rank",
+      "procedure": "rank_real_matvec",
+      "scalar_generated": false
+    },
+    {
       "array_adapter": "scifort_expm_complex_batch_f64",
       "module": "scifort_linalg_expm",
       "procedure": "expm",
@@ -20829,6 +20861,56 @@
       "c_manifest_exclusion": "Callback interface or selected by another reviewed Schur/QZ manifest.",
       "module": "scifort_linalg_schur",
       "procedure": "schur_selector",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_spectral_dense_complex_norm",
+      "module": "scifort_linalg_spectral_norm",
+      "procedure": "estimate_spectral_norm",
+      "python": "spectral_dense_complex.estimate_spectral_norm"
+    },
+    {
+      "array_adapter": "scifort_spectral_dense_complex_norm_diff",
+      "module": "scifort_linalg_spectral_norm",
+      "procedure": "estimate_spectral_norm_diff",
+      "python": "spectral_dense_complex.estimate_spectral_norm_diff"
+    },
+    {
+      "array_adapter": "scifort_spectral_op_real_norm_diff",
+      "module": "scifort_linalg_spectral_norm",
+      "procedure": "estimate_spectral_norm_diff_operator",
+      "python": "spectral_operator_real.estimate_spectral_norm_diff_operator"
+    },
+    {
+      "array_adapter": "scifort_spectral_op_complex_norm_diff",
+      "module": "scifort_linalg_spectral_norm",
+      "procedure": "estimate_spectral_norm_diff_operator_complex",
+      "python": "spectral_operator_complex.estimate_spectral_norm_diff_operator_complex"
+    },
+    {
+      "array_adapter": "scifort_spectral_op_real_norm",
+      "module": "scifort_linalg_spectral_norm",
+      "procedure": "estimate_spectral_norm_operator",
+      "python": "spectral_operator_real.estimate_spectral_norm_operator"
+    },
+    {
+      "array_adapter": "scifort_spectral_op_complex_norm",
+      "module": "scifort_linalg_spectral_norm",
+      "procedure": "estimate_spectral_norm_operator_complex",
+      "python": "spectral_operator_complex.estimate_spectral_norm_operator_complex"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Native abstract callback interface; transported by callback policy.",
+      "module": "scifort_linalg_spectral_norm",
+      "procedure": "spectral_complex_matvec",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Native abstract callback interface; transported by callback policy.",
+      "module": "scifort_linalg_spectral_norm",
+      "procedure": "spectral_real_matvec",
       "scalar_generated": false
     },
     {
@@ -23502,6 +23584,30 @@
       "module": "scifort_ode_bridge",
       "procedure": "ode_solve_sparse",
       "python": "ode.solve_sparse"
+    },
+    {
+      "array_adapter": "scifort_operator_id_complex_id_adaptive",
+      "module": "scifort_operator_bridge",
+      "procedure": "id_adaptive",
+      "python": "operator_id_complex.id_adaptive"
+    },
+    {
+      "array_adapter": "scifort_operator_id_complex_id_fixed",
+      "module": "scifort_operator_bridge",
+      "procedure": "id_fixed",
+      "python": "operator_id_complex.id_fixed"
+    },
+    {
+      "array_adapter": "scifort_operator_svd_complex_svd_adaptive",
+      "module": "scifort_operator_bridge",
+      "procedure": "svd_adaptive",
+      "python": "operator_svd_complex.svd_adaptive"
+    },
+    {
+      "array_adapter": "scifort_operator_svd_complex_svd_fixed",
+      "module": "scifort_operator_bridge",
+      "procedure": "svd_fixed",
+      "python": "operator_svd_complex.svd_fixed"
     },
     {
       "array_adapter": "scifort_ortho_group_rvs_f64",

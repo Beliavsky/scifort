@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_estimate_rank.f90",
+  "module": "scifort_linalg_estimate_rank",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_rank_dense_real",
+  "header_guard": "SCIFORT_GENERATED_RANK_DENSE_REAL_H",
+  "functions": {},
+  "excluded": {
+    "estimate_rank_operator": "Other typed/method manifest or callback interface.",
+    "estimate_rank_operator_complex": "Other typed/method manifest or callback interface.",
+    "rank_real_matvec": "Native abstract callback interface; transported by callback policy.",
+    "rank_complex_matvec": "Native abstract callback interface; transported by callback policy."
+  },
+  "generic_specifics": {
+    "estimate_rank": "rank_real_dense"
+  },
+  "subroutines": {
+    "estimate_rank": {
+      "symbol": "scifort_rank_dense_real_estimate",
+      "dimensions": [
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Estimate numerical rank using randomized relative image-residual probes.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "dense real m-by-n input",
+        "eps": "relative residual tolerance, 0 <= eps < 1",
+        "rank": "estimated rank, 0..min(m,n)",
+        "status": "linalg_status_* outcome",
+        "seed": "reproducible local seed",
+        "oversampling": "consecutive small probes, default 8",
+        "has_oversampling": "0 absent; 1 present"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "required_optional_scalars": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "oversampling": "has_oversampling"
+      }
+    }
+  },
+  "argument_docs": {
+    "rows": "candidate rows extent",
+    "cols": "candidate cols extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/rank_dense_real_generated.f90",
+    "header": "include/scifort_generated_rank_dense_real.h",
+    "coverage": "bindings/cabi_config/rank_dense_real_coverage.json",
+    "shape_documentation": "docs/rank_dense_real_shapes.md"
+  }
+}

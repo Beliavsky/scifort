@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4238 |
+| exports | 4255 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2944 |
+| array_adapters | 2957 |
 | elementwise | 1192 |
-| python | 4136 |
+| python | 4149 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2895,6 +2895,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_det_inv | inv |  |  | scifort_complex_inv_f64 |  | det_inv_complex.inv |
 | scifort_linalg_dft | dft |  |  | scifort_matrix_dft_dft_f64 |  | matrix_dft.dft |
 | scifort_linalg_diagsvd | diagsvd |  |  | scifort_svd_diagonal_c_batch_diagsvd |  | svd_diagonal_c_batch.diagsvd |
+| scifort_linalg_estimate_rank | estimate_rank |  |  | scifort_rank_dense_complex_estimate |  | rank_dense_complex.estimate_rank |
+| scifort_linalg_estimate_rank | estimate_rank_operator |  |  | scifort_rank_op_real_estimate |  | rank_operator_real.estimate_rank_operator |
+| scifort_linalg_estimate_rank | estimate_rank_operator_complex |  |  | scifort_rank_op_complex_estimate |  | rank_operator_complex.estimate_rank_operator_complex |
+| scifort_linalg_estimate_rank | rank_complex_matvec |  |  |  |  |  |
+| scifort_linalg_estimate_rank | rank_real_matvec |  |  |  |  |  |
 | scifort_linalg_expm | expm |  |  | scifort_expm_complex_batch_f64 |  | matrix_methods_complex_batch.expm |
 | scifort_linalg_expm_condition | expm_cond |  |  | scifort_expm_condition_complex_expm_cond_f64 |  | matrix_analysis_complex.expm_cond |
 | scifort_linalg_expm_frechet | expm_frechet |  |  | scifort_expm_frechet_complex_f64 |  | matrix_methods_complex.expm_frechet |
@@ -2984,6 +2989,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_schur | rsf2csf |  |  | scifort_schur_real_rsf2csf_f64 |  | schur_real.rsf2csf |
 | scifort_linalg_schur | schur |  |  | scifort_schur_complex_schur_f64 |  | schur_complex.schur |
 | scifort_linalg_schur | schur_selector |  |  |  |  |  |
+| scifort_linalg_spectral_norm | estimate_spectral_norm |  |  | scifort_spectral_dense_complex_norm |  | spectral_dense_complex.estimate_spectral_norm |
+| scifort_linalg_spectral_norm | estimate_spectral_norm_diff |  |  | scifort_spectral_dense_complex_norm_diff |  | spectral_dense_complex.estimate_spectral_norm_diff |
+| scifort_linalg_spectral_norm | estimate_spectral_norm_diff_operator |  |  | scifort_spectral_op_real_norm_diff |  | spectral_operator_real.estimate_spectral_norm_diff_operator |
+| scifort_linalg_spectral_norm | estimate_spectral_norm_diff_operator_complex |  |  | scifort_spectral_op_complex_norm_diff |  | spectral_operator_complex.estimate_spectral_norm_diff_operator_complex |
+| scifort_linalg_spectral_norm | estimate_spectral_norm_operator |  |  | scifort_spectral_op_real_norm |  | spectral_operator_real.estimate_spectral_norm_operator |
+| scifort_linalg_spectral_norm | estimate_spectral_norm_operator_complex |  |  | scifort_spectral_op_complex_norm |  | spectral_operator_complex.estimate_spectral_norm_operator_complex |
+| scifort_linalg_spectral_norm | spectral_complex_matvec |  |  |  |  |  |
+| scifort_linalg_spectral_norm | spectral_real_matvec |  |  |  |  |  |
 | scifort_linalg_structure | bandwidth |  |  | scifort_matrix_inspect_c_batch_bandwidth |  | matrix_inspect_c_batch.bandwidth |
 | scifort_linalg_structure | ishermitian |  |  | scifort_matrix_inspect_c_batch_ishermitian |  | matrix_inspect_c_batch.ishermitian |
 | scifort_linalg_structure | issymmetric |  |  | scifort_matrix_inspect_c_batch_issymmetric |  | matrix_inspect_c_batch.issymmetric |
@@ -3317,6 +3330,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ode_bridge | ode_odeint |  |  | scifort_ode_odeint_f64 |  | ode.odeint |
 | scifort_ode_bridge | ode_solve |  |  | scifort_ode_solve_f64 |  | ode.solve |
 | scifort_ode_bridge | ode_solve_sparse |  |  | scifort_ode_solve_sparse_f64 |  | ode.solve_sparse |
+| scifort_operator_bridge | id_adaptive |  |  | scifort_operator_id_complex_id_adaptive |  | operator_id_complex.id_adaptive |
+| scifort_operator_bridge | id_fixed |  |  | scifort_operator_id_complex_id_fixed |  | operator_id_complex.id_fixed |
+| scifort_operator_bridge | svd_adaptive |  |  | scifort_operator_svd_complex_svd_adaptive |  | operator_svd_complex.svd_adaptive |
+| scifort_operator_bridge | svd_fixed |  |  | scifort_operator_svd_complex_svd_fixed |  | operator_svd_complex.svd_fixed |
 | scifort_ortho_group | ortho_group_rvs |  |  | scifort_ortho_group_rvs_f64 |  | ortho_group.rvs |
 | scifort_ortho_group | ortho_group_rvs_array |  |  | scifort_ortho_group_rvs_array_f64 |  | ortho_group.rvs_array |
 | scifort_ortho_group | ortho_group_status_invalid_shape |  |  |  |  |  |

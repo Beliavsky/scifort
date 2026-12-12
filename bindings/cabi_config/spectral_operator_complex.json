@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_spectral_norm.f90",
+  "module": "scifort_linalg_spectral_norm",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spectral_operator_complex",
+  "header_guard": "SCIFORT_GENERATED_SPECTRAL_OPERATOR_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "estimate_spectral_norm": "Other typed/method manifest or callback interface.",
+    "estimate_spectral_norm_diff": "Other typed/method manifest or callback interface.",
+    "estimate_spectral_norm_operator": "Other typed/method manifest or callback interface.",
+    "estimate_spectral_norm_diff_operator": "Other typed/method manifest or callback interface.",
+    "spectral_real_matvec": "Native abstract callback interface; transported by callback policy.",
+    "spectral_complex_matvec": "Native abstract callback interface; transported by callback policy."
+  },
+  "generic_specifics": {},
+  "subroutines": {
+    "estimate_spectral_norm_operator_complex": {
+      "symbol": "scifort_spectral_op_complex_norm",
+      "dimensions": [
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "start": [
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Estimate the spectral norm of implicit A by power iteration.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "matrix rows",
+        "n": "matrix columns",
+        "matvec": "computes A*x",
+        "rmatvec": "computes A^H*y",
+        "estimate": "estimated spectral norm",
+        "status": "linalg_status_* result",
+        "its": "power iterations, default 20",
+        "seed": "deterministic local seed",
+        "start": "starting n-vector",
+        "has_its": "0 absent; 1 present",
+        "has_start": "0 absent; 1 present",
+        "matvec_context": "borrowed callback context",
+        "rmatvec_context": "borrowed callback context"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "required_optional_scalars": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "its": "has_its"
+      },
+      "optional_arrays": {
+        "start": "has_start"
+      },
+      "dimension_inputs": {
+        "cols": "n"
+      },
+      "callbacks": {
+        "matvec": {
+          "interface": "spectral_complex_matvec",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "rmatvec": {
+          "interface": "spectral_complex_matvec",
+          "signature": "arrays_to_arrays",
+          "context": "rmatvec_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    "estimate_spectral_norm_diff_operator_complex": {
+      "symbol": "scifort_spectral_op_complex_norm_diff",
+      "dimensions": [
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "start": [
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Estimate the spectral norm of implicit A-B by power iteration.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "matrix rows",
+        "n": "matrix columns",
+        "matvec_a": "computes A*x",
+        "rmatvec_a": "computes A^H*y",
+        "matvec_b": "computes B*x",
+        "rmatvec_b": "computes B^H*y",
+        "estimate": "estimated norm of A-B",
+        "status": "linalg_status_* result",
+        "its": "power iterations, default 20",
+        "seed": "deterministic local seed",
+        "start": "starting n-vector",
+        "has_its": "0 absent; 1 present",
+        "has_start": "0 absent; 1 present",
+        "matvec_a_context": "borrowed callback context",
+        "rmatvec_a_context": "borrowed callback context",
+        "matvec_b_context": "borrowed callback context",
+        "rmatvec_b_context": "borrowed callback context"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "required_optional_scalars": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "its": "has_its"
+      },
+      "optional_arrays": {
+        "start": "has_start"
+      },
+      "dimension_inputs": {
+        "cols": "n"
+      },
+      "callbacks": {
+        "matvec_a": {
+          "interface": "spectral_complex_matvec",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_a_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "rmatvec_a": {
+          "interface": "spectral_complex_matvec",
+          "signature": "arrays_to_arrays",
+          "context": "rmatvec_a_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "matvec_b": {
+          "interface": "spectral_complex_matvec",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_b_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "rmatvec_b": {
+          "interface": "spectral_complex_matvec",
+          "signature": "arrays_to_arrays",
+          "context": "rmatvec_b_context",
+          "error_status": 8,
+          "native_status_argument": "status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "cols": "candidate cols extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spectral_operator_complex_generated.f90",
+    "header": "include/scifort_generated_spectral_operator_complex.h",
+    "coverage": "bindings/cabi_config/spectral_operator_complex_coverage.json",
+    "shape_documentation": "docs/spectral_operator_complex_shapes.md"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "source": "src/linalg_spectral_norm.f90",
+  "module": "scifort_linalg_spectral_norm",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spectral_dense_real",
+  "header_guard": "SCIFORT_GENERATED_SPECTRAL_DENSE_REAL_H",
+  "functions": {},
+  "excluded": {
+    "estimate_spectral_norm_operator": "Other typed/method manifest or callback interface.",
+    "estimate_spectral_norm_operator_complex": "Other typed/method manifest or callback interface.",
+    "estimate_spectral_norm_diff_operator": "Other typed/method manifest or callback interface.",
+    "estimate_spectral_norm_diff_operator_complex": "Other typed/method manifest or callback interface.",
+    "spectral_real_matvec": "Native abstract callback interface; transported by callback policy.",
+    "spectral_complex_matvec": "Native abstract callback interface; transported by callback policy."
+  },
+  "generic_specifics": {
+    "estimate_spectral_norm": "spectral_real_dense",
+    "estimate_spectral_norm_diff": "spectral_real_diff_dense"
+  },
+  "subroutines": {
+    "estimate_spectral_norm": {
+      "symbol": "scifort_spectral_dense_real_norm",
+      "dimensions": [
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ],
+        "start": [
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Estimate the spectral norm of A by power iteration.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "m-by-n real matrix",
+        "estimate": "estimated spectral norm",
+        "status": "linalg_status_* result",
+        "its": "power iterations, default 20",
+        "seed": "deterministic local seed",
+        "start": "starting n-vector",
+        "has_its": "0 absent; 1 present",
+        "has_start": "0 absent; 1 present"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "required_optional_scalars": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "its": "has_its"
+      },
+      "optional_arrays": {
+        "start": "has_start"
+      }
+    },
+    "estimate_spectral_norm_diff": {
+      "symbol": "scifort_spectral_dense_real_norm_diff",
+      "dimensions": [
+        {
+          "name": "rows",
+          "minimum": 0
+        },
+        {
+          "name": "cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ],
+        "start": [
+          "cols"
+        ],
+        "b": [
+          "rows",
+          "cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Estimate the spectral norm of A-B by power iteration.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "first m-by-n matrix",
+        "b": "second m-by-n matrix",
+        "estimate": "estimated 2-norm of A-B",
+        "status": "linalg_status_* result",
+        "its": "power iterations, default 20",
+        "seed": "deterministic local seed",
+        "start": "starting n-vector",
+        "has_its": "0 absent; 1 present",
+        "has_start": "0 absent; 1 present"
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "required_optional_scalars": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "its": "has_its"
+      },
+      "optional_arrays": {
+        "start": "has_start"
+      }
+    }
+  },
+  "argument_docs": {
+    "rows": "candidate rows extent",
+    "cols": "candidate cols extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spectral_dense_real_generated.f90",
+    "header": "include/scifort_generated_spectral_dense_real.h",
+    "coverage": "bindings/cabi_config/spectral_dense_real_coverage.json",
+    "shape_documentation": "docs/spectral_dense_real_shapes.md"
+  }
+}

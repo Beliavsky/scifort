@@ -1,0 +1,301 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "id_adaptive",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "id_fixed",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "m",
+        "n",
+        "eps",
+        "matvec",
+        "matvec_context",
+        "rmatvec",
+        "rmatvec_context",
+        "k",
+        "u",
+        "s",
+        "v",
+        "status",
+        "has_seed",
+        "seed",
+        "has_oversampling",
+        "oversampling",
+        "has_verification_probes",
+        "verification_probes",
+        "want_error",
+        "estimated_error"
+      ],
+      "callbacks": {
+        "matvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_context",
+          "error_status": 8,
+          "interface": "operator_complex",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        },
+        "rmatvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "rmatvec_context",
+          "error_status": 8,
+          "interface": "operator_complex",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "u": "interleaved_f64",
+        "v": "interleaved_f64"
+      },
+      "dimension_inputs": {
+        "cols": "n",
+        "rows": "m"
+      },
+      "dimension_order": [
+        "rows",
+        "cap",
+        "cols"
+      ],
+      "dimensions": {
+        "cap": 0,
+        "cols": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "svd_adaptive_complex",
+      "optional_outputs": {
+        "estimated_error": "want_error"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "oversampling": "has_oversampling",
+        "seed": "has_seed",
+        "verification_probes": "has_verification_probes"
+      },
+      "output_error_status": 9,
+      "procedure": "svd_adaptive",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cap": {
+            "argument": "u",
+            "axis": 2
+          },
+          "cols": {
+            "argument": "n",
+            "axis": null,
+            "scalar": true
+          },
+          "rows": {
+            "argument": "m",
+            "axis": null,
+            "scalar": true
+          }
+        },
+        "minimums": {
+          "cap": 0,
+          "cols": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "s": [
+          "cap"
+        ],
+        "u": [
+          "rows",
+          "cap"
+        ],
+        "v": [
+          "cols",
+          "cap"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_operator_svd_complex_svd_adaptive"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "n",
+        "k",
+        "matvec",
+        "matvec_context",
+        "rmatvec",
+        "rmatvec_context",
+        "u",
+        "s",
+        "v",
+        "status",
+        "has_seed",
+        "seed",
+        "has_oversampling",
+        "oversampling"
+      ],
+      "callbacks": {
+        "matvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_context",
+          "error_status": 8,
+          "interface": "operator_complex",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        },
+        "rmatvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "rmatvec_context",
+          "error_status": 8,
+          "interface": "operator_complex",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "u": "interleaved_f64",
+        "v": "interleaved_f64"
+      },
+      "dimension_inputs": {
+        "cols": "n",
+        "rows": "m"
+      },
+      "dimension_order": [
+        "rows",
+        "cap",
+        "cols"
+      ],
+      "dimensions": {
+        "cap": 0,
+        "cols": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "svd_fixed_complex",
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "oversampling": "has_oversampling",
+        "seed": "has_seed"
+      },
+      "procedure": "svd_fixed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cap": {
+            "argument": "u",
+            "axis": 2
+          },
+          "cols": {
+            "argument": "n",
+            "axis": null,
+            "scalar": true
+          },
+          "rows": {
+            "argument": "m",
+            "axis": null,
+            "scalar": true
+          }
+        },
+        "minimums": {
+          "cap": 0,
+          "cols": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "s": [
+          "cap"
+        ],
+        "u": [
+          "rows",
+          "cap"
+        ],
+        "v": [
+          "cols",
+          "cap"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_operator_svd_complex_svd_fixed"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/operator_bridge.f90",
+  "source_sha256": "c4e57782cc2a5191f7e7eb20da73dbf18f437223bb756f3da55c3ffd960753eb"
+}

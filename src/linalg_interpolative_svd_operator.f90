@@ -36,13 +36,16 @@ module scifort_linalg_interpolative_svd_operator
 
 contains
 
-    subroutine convert_real(b, idx, proj, u, s, v, status)
-        real(dp), intent(in) :: b(:, :) !! m-by-k exact selected columns of A
-        integer, intent(in) :: idx(:) !! one-based permutation of 1:n
-        real(dp), intent(in) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
-        real(dp), intent(out) :: u(:, :) !! m-by-k left singular vectors
-        real(dp), intent(out) :: s(:) !! k singular values in descending order
-        real(dp), intent(out) :: v(:, :) !! n-by-k right singular vectors
+    recursive subroutine convert_real(b, idx, proj, u, s, v, status)
+        !! Convert skeleton columns and interpolation weights to thin SVD factors.
+        !! m=size(b,1)>=0; n=size(idx)>=0; k=size(b,2), 0<=k<=min(m,n).
+        !! idx is a one-based permutation of 1..n; V contains right vectors, not their adjoint.
+        real(dp), intent(in) :: b(:, :) !! shape (m,k); m-by-k exact selected columns of A
+        integer, intent(in) :: idx(:) !! shape (n); one-based permutation of 1:n
+        real(dp), intent(in) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) interpolation coefficients
+        real(dp), intent(out) :: u(:, :) !! shape (m,k); m-by-k left singular vectors
+        real(dp), intent(out) :: s(:) !! shape (k); k singular values in descending order
+        real(dp), intent(out) :: v(:, :) !! shape (n,k); n-by-k right singular vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp) :: scale
 
@@ -73,13 +76,16 @@ contains
         end if
     end subroutine convert_real
 
-    subroutine convert_complex(b, idx, proj, u, s, v, status)
-        complex(dp), intent(in) :: b(:, :) !! m-by-k exact selected columns
-        integer, intent(in) :: idx(:) !! one-based permutation of 1:n
-        complex(dp), intent(in) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
-        complex(dp), intent(out) :: u(:, :) !! m-by-k left singular vectors
-        real(dp), intent(out) :: s(:) !! k nonnegative singular values, descending
-        complex(dp), intent(out) :: v(:, :) !! n-by-k right singular vectors
+    recursive subroutine convert_complex(b, idx, proj, u, s, v, status)
+        !! Convert skeleton columns and interpolation weights to thin SVD factors.
+        !! m=size(b,1)>=0; n=size(idx)>=0; k=size(b,2), 0<=k<=min(m,n).
+        !! idx is a one-based permutation of 1..n; V contains right vectors, not their adjoint.
+        complex(dp), intent(in) :: b(:, :) !! shape (m,k); m-by-k exact selected columns
+        integer, intent(in) :: idx(:) !! shape (n); one-based permutation of 1:n
+        complex(dp), intent(in) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) interpolation coefficients
+        complex(dp), intent(out) :: u(:, :) !! shape (m,k); m-by-k left singular vectors
+        real(dp), intent(out) :: s(:) !! shape (k); k nonnegative singular values, descending
+        complex(dp), intent(out) :: v(:, :) !! shape (n,k); n-by-k right singular vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp) :: scale
 
@@ -112,15 +118,21 @@ contains
         end if
     end subroutine convert_complex
 
-    subroutine real_fixed(m, n, k, matvec, rmatvec, u, s, v, status, seed, oversampling)
+    recursive subroutine real_fixed(m, n, k, matvec, rmatvec, u, s, v, status, seed, oversampling)
+        !! Compute fixed-rank matrix-free interpolative SVD factors.
+        !! m,n>=0; 0<=k<=min(m,n); empty extents are permitted.
+        !! matvec maps length n to m; rmatvec maps length m to n using the adjoint.
+        !! Array shapes describe successful results; failed allocated results may be empty.
+        !! Local seed defaults to 20261110; oversampling>=0 defaults to 8.
+        !! V contains right singular vectors, not their adjoint.
         integer, intent(in) :: m !! number of operator rows
         integer, intent(in) :: n !! number of operator columns
         integer, intent(in) :: k !! target rank, 0..min(m,n)
         procedure(id_real_matvec) :: matvec !! computes A*x, length n to m
         procedure(id_real_matvec) :: rmatvec !! computes A^T*x, length m to n
-        real(dp), intent(out) :: u(:, :) !! caller-allocated (m,k) left vectors
-        real(dp), intent(out) :: s(:) !! caller-allocated (k) singular values
-        real(dp), intent(out) :: v(:, :) !! caller-allocated (n,k) right vectors
+        real(dp), intent(out) :: u(:, :) !! shape (m,k); caller-allocated (m,k) left vectors
+        real(dp), intent(out) :: s(:) !! shape (k); caller-allocated (k) singular values
+        real(dp), intent(out) :: v(:, :) !! shape (n,k); caller-allocated (n,k) right vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! local reproducible random seed
         integer, intent(in), optional :: oversampling !! sketch oversampling, default 8
@@ -140,15 +152,21 @@ contains
         call convert_real(b,idx,proj,u,s,v,status)
     end subroutine real_fixed
 
-    subroutine complex_fixed(m, n, k, matvec, rmatvec, u, s, v, status, seed, oversampling)
+    recursive subroutine complex_fixed(m, n, k, matvec, rmatvec, u, s, v, status, seed, oversampling)
+        !! Compute fixed-rank matrix-free interpolative SVD factors.
+        !! m,n>=0; 0<=k<=min(m,n); empty extents are permitted.
+        !! matvec maps length n to m; rmatvec maps length m to n using the adjoint.
+        !! Array shapes describe successful results; failed allocated results may be empty.
+        !! Local seed defaults to 20261110; oversampling>=0 defaults to 8.
+        !! V contains right singular vectors, not their adjoint.
         integer, intent(in) :: m !! number of operator rows
         integer, intent(in) :: n !! number of operator columns
         integer, intent(in) :: k !! target rank, 0..min(m,n)
         procedure(id_complex_matvec) :: matvec !! computes A*x, length n to m
         procedure(id_complex_matvec) :: rmatvec !! computes A^H*x, length m to n
-        complex(dp), intent(out) :: u(:, :) !! caller-allocated (m,k) left vectors
-        real(dp), intent(out) :: s(:) !! caller-allocated (k) singular values
-        complex(dp), intent(out) :: v(:, :) !! caller-allocated (n,k) right vectors
+        complex(dp), intent(out) :: u(:, :) !! shape (m,k); caller-allocated (m,k) left vectors
+        real(dp), intent(out) :: s(:) !! shape (k); caller-allocated (k) singular values
+        complex(dp), intent(out) :: v(:, :) !! shape (n,k); caller-allocated (n,k) right vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! reproducible local seed
         integer, intent(in), optional :: oversampling !! sketch oversampling, default 8
@@ -168,17 +186,24 @@ contains
         call convert_complex(b,idx,proj,u,s,v,status)
     end subroutine complex_fixed
 
-    subroutine real_tolerance(m, n, eps, matvec, rmatvec, k, u, s, v, status, &
+    recursive subroutine real_tolerance(m, n, eps, matvec, rmatvec, k, u, s, v, status, &
         seed, oversampling, verification_probes, estimated_error)
+        !! Select a rank by sampled relative Frobenius residual and compute matrix-free interpolative SVD factors.
+        !! m,n>=0; 0<=k<=min(m,n); empty extents are permitted.
+        !! matvec maps length n to m; rmatvec maps length m to n using the adjoint.
+        !! Array shapes describe successful results; failed allocated results may be empty.
+        !! Local seed defaults to 20261110; oversampling>=0 defaults to 8.
+        !! verification_probes>=1 defaults to 16; error estimates are sampled, not certified.
+        !! V contains right singular vectors, not their adjoint.
         integer, intent(in) :: m !! number of operator rows
         integer, intent(in) :: n !! number of operator columns
         real(dp), intent(in) :: eps !! relative Frobenius tolerance, [0,1)
         procedure(id_real_matvec) :: matvec !! computes A*x
         procedure(id_real_matvec) :: rmatvec !! computes A^T*x
         integer, intent(out) :: k !! selected rank
-        real(dp), allocatable, intent(out) :: u(:, :) !! allocated (m,k) left vectors
-        real(dp), allocatable, intent(out) :: s(:) !! allocated (k) singular values
-        real(dp), allocatable, intent(out) :: v(:, :) !! allocated (n,k) right vectors
+        real(dp), allocatable, intent(out) :: u(:, :) !! shape (m,k); allocated (m,k) left vectors
+        real(dp), allocatable, intent(out) :: s(:) !! shape (k); allocated (k) singular values
+        real(dp), allocatable, intent(out) :: v(:, :) !! shape (n,k); allocated (n,k) right vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! local reproducible random seed
         integer, intent(in), optional :: oversampling !! sketch oversampling, default 8
@@ -212,17 +237,24 @@ contains
         end if
     end subroutine real_tolerance
 
-    subroutine complex_tolerance(m, n, eps, matvec, rmatvec, k, u, s, v, status, &
+    recursive subroutine complex_tolerance(m, n, eps, matvec, rmatvec, k, u, s, v, status, &
         seed, oversampling, verification_probes, estimated_error)
+        !! Select a rank by sampled relative Frobenius residual and compute matrix-free interpolative SVD factors.
+        !! m,n>=0; 0<=k<=min(m,n); empty extents are permitted.
+        !! matvec maps length n to m; rmatvec maps length m to n using the adjoint.
+        !! Array shapes describe successful results; failed allocated results may be empty.
+        !! Local seed defaults to 20261110; oversampling>=0 defaults to 8.
+        !! verification_probes>=1 defaults to 16; error estimates are sampled, not certified.
+        !! V contains right singular vectors, not their adjoint.
         integer, intent(in) :: m !! number of operator rows
         integer, intent(in) :: n !! number of operator columns
         real(dp), intent(in) :: eps !! relative Frobenius tolerance, [0,1)
         procedure(id_complex_matvec) :: matvec !! computes A*x
         procedure(id_complex_matvec) :: rmatvec !! computes A^H*x
         integer, intent(out) :: k !! selected rank
-        complex(dp), allocatable, intent(out) :: u(:, :) !! allocated (m,k) left vectors
-        real(dp), allocatable, intent(out) :: s(:) !! allocated (k) singular values
-        complex(dp), allocatable, intent(out) :: v(:, :) !! allocated (n,k) right vectors
+        complex(dp), allocatable, intent(out) :: u(:, :) !! shape (m,k); allocated (m,k) left vectors
+        real(dp), allocatable, intent(out) :: s(:) !! shape (k); allocated (k) singular values
+        complex(dp), allocatable, intent(out) :: v(:, :) !! shape (n,k); allocated (n,k) right vectors
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! local reproducible random seed
         integer, intent(in), optional :: oversampling !! sketch oversampling, default 8

@@ -28,15 +28,21 @@ module scifort_linalg_spectral_norm
     ! the estimate with linalg_status_no_convergence.
     abstract interface
         subroutine spectral_real_matvec(x, y, status)
+            !! Apply the requested linear operator to a borrowed vector.
+            !! For an m-by-n operator, input/output lengths are n/m forward and m/n adjoint.
+            !! m,n>=0; the caller provides the result buffer.
             import dp
-            real(dp), intent(in) :: x(:) !! input vector, either n or m elements
-            real(dp), intent(out) :: y(:) !! result of op*x, either m or n elements
+            real(dp), intent(in) :: x(:) !! shape (input_length); input vector, either n or m elements
+            real(dp), intent(out) :: y(:) !! shape (output_length); result of op*x, either m or n elements
             integer, intent(out) :: status !! zero indicates successful product
         end subroutine spectral_real_matvec
         subroutine spectral_complex_matvec(x, y, status)
+            !! Apply the requested linear operator to a borrowed vector.
+            !! For an m-by-n operator, input/output lengths are n/m forward and m/n adjoint.
+            !! m,n>=0; the caller provides the result buffer.
             import dp
-            complex(dp), intent(in) :: x(:) !! input vector
-            complex(dp), intent(out) :: y(:) !! result of op*x
+            complex(dp), intent(in) :: x(:) !! shape (input_length); input vector
+            complex(dp), intent(out) :: y(:) !! shape (output_length); result of op*x
             integer, intent(out) :: status !! zero indicates successful product
         end subroutine spectral_complex_matvec
     end interface
@@ -61,17 +67,17 @@ module scifort_linalg_spectral_norm
 
 contains
 
-    pure logical function finite_complex_matrix(a) result(ok)
+    recursive pure logical function finite_complex_matrix(a) result(ok)
         complex(dp), intent(in) :: a(:, :) !! matrix to check
         ok = all(ieee_is_finite(real(a,dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_complex_matrix
 
-    pure logical function finite_complex_vector(x) result(ok)
+    recursive pure logical function finite_complex_vector(x) result(ok)
         complex(dp), intent(in) :: x(:) !! vector to check
         ok = all(ieee_is_finite(real(x,dp))) .and. all(ieee_is_finite(aimag(x)))
     end function finite_complex_vector
 
-    pure real(dp) function real_vector_norm(x) result(r)
+    recursive pure real(dp) function real_vector_norm(x) result(r)
         real(dp), intent(in) :: x(:) !! input vector
         real(dp) :: scale
         r = 0.0_dp
@@ -85,7 +91,7 @@ contains
         r = scale * sqrt(sum((x / scale)**2))
     end function real_vector_norm
 
-    pure real(dp) function complex_vector_norm(x) result(r)
+    recursive pure real(dp) function complex_vector_norm(x) result(r)
         complex(dp), intent(in) :: x(:) !! input vector
         real(dp) :: scale
         r = 0.0_dp
@@ -101,13 +107,15 @@ contains
 
     ! This generator does not change Fortran's global RNG when a seed is given.
     ! It is deliberately not bit-compatible with NumPy's Generator.
-    real(dp) function seeded_draw(state) result(draw)
+    recursive real(dp) function seeded_draw(state) result(draw)
         integer(int64), intent(inout) :: state !! Park-Miller state, 1..modulus-1
         state = modulo(state * rng_multiplier, rng_modulus)
         draw = 2.0_dp * real(state,dp) / real(rng_modulus,dp) - 1.0_dp
     end function seeded_draw
 
-    subroutine init_real_start(x, seed)
+    recursive subroutine init_real_start(x, seed)
+        !! Initialize a power-iteration vector using local seeded or legacy intrinsic randomness.
+        !! The requested vector length is unrestricted; a present seed uses caller-local state.
         real(dp), intent(out) :: x(:) !! randomized starting vector
         integer(int64), intent(in), optional :: seed !! local deterministic seed
         integer(int64) :: state
@@ -129,7 +137,9 @@ contains
         end if
     end subroutine init_real_start
 
-    subroutine init_complex_start(x, seed)
+    recursive subroutine init_complex_start(x, seed)
+        !! Initialize a power-iteration vector using local seeded or legacy intrinsic randomness.
+        !! The requested vector length is unrestricted; a present seed uses caller-local state.
         complex(dp), intent(out) :: x(:) !! randomized complex starting vector
         integer(int64), intent(in), optional :: seed !! local deterministic seed
         integer(int64) :: state
@@ -157,16 +167,19 @@ contains
     ! Real/complex power iterations share the same convention: `its` counts
     ! complete forward/adjoint cycles and the output uses one final forward
     ! multiply. This is an estimator, not a guaranteed error bound.
-    subroutine real_power(m, n, estimate, status, its, seed, start, a, b, mv, rmv, mv_b, rmv_b)
+    recursive subroutine real_power(m, n, estimate, status, its, seed, start, a, b, mv, rmv, mv_b, rmv_b)
+        !! Run scaled forward/adjoint power iterations on dense matrices or operator actions.
+        !! m,n>=0; its>=0 defaults to 20; present start is finite and nonzero for nonempty input.
+        !! Optional dense matrices have matching m-by-n shapes; callbacks use forward n/m, adjoint m/n lengths.
         integer, intent(in) :: m !! operator rows, >= 0
         integer, intent(in) :: n !! operator columns, >= 0
         real(dp), intent(out) :: estimate !! estimated operator 2-norm
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: its !! number of iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        real(dp), intent(in), optional :: start(:) !! optional initial n-vector
-        real(dp), intent(in), optional :: a(:, :) !! scaled dense first matrix
-        real(dp), intent(in), optional :: b(:, :) !! scaled dense second matrix
+        real(dp), intent(in), optional :: start(:) !! shape (n); optional initial n-vector
+        real(dp), intent(in), optional :: a(:, :) !! shape (m,n); scaled dense first matrix
+        real(dp), intent(in), optional :: b(:, :) !! shape (m,n); scaled dense second matrix
         procedure(spectral_real_matvec), optional :: mv !! first forward product
         procedure(spectral_real_matvec), optional :: rmv !! first adjoint product
         procedure(spectral_real_matvec), optional :: mv_b !! second forward product
@@ -226,11 +239,13 @@ contains
         status = linalg_status_success
 
     contains
-        subroutine forward(xin, yout, istat, mv, mv_b)
+        recursive subroutine forward(xin, yout, istat, mv, mv_b)
+            !! Apply the enclosing forward operator or operator difference.
+            !! m,n>=0 are inherited from the enclosing power iteration.
             procedure(spectral_real_matvec), optional :: mv !! first forward product
             procedure(spectral_real_matvec), optional :: mv_b !! second forward product
-            real(dp), intent(in) :: xin(:) !! input n-vector
-            real(dp), intent(out) :: yout(:) !! output m-vector
+            real(dp), intent(in) :: xin(:) !! shape (n); input n-vector
+            real(dp), intent(out) :: yout(:) !! shape (m); output m-vector
             integer, intent(out) :: istat !! zero means success
             istat = 0
             if (present(a)) then
@@ -251,11 +266,13 @@ contains
             if (.not. all(ieee_is_finite(yout))) istat = 1
         end subroutine forward
 
-        subroutine adjoint(yin, zout, istat, rmv, rmv_b)
+        recursive subroutine adjoint(yin, zout, istat, rmv, rmv_b)
+            !! Apply the enclosing adjoint operator or adjoint difference.
+            !! m,n>=0 are inherited from the enclosing power iteration.
             procedure(spectral_real_matvec), optional :: rmv !! first adjoint product
             procedure(spectral_real_matvec), optional :: rmv_b !! second adjoint product
-            real(dp), intent(in) :: yin(:) !! input m-vector
-            real(dp), intent(out) :: zout(:) !! output n-vector
+            real(dp), intent(in) :: yin(:) !! shape (m); input m-vector
+            real(dp), intent(out) :: zout(:) !! shape (n); output n-vector
             integer, intent(out) :: istat !! zero means success
             istat = 0
             if (present(a)) then
@@ -277,16 +294,19 @@ contains
         end subroutine adjoint
     end subroutine real_power
 
-    subroutine complex_power(m, n, estimate, status, its, seed, start, a, b, mv, rmv, mv_b, rmv_b)
+    recursive subroutine complex_power(m, n, estimate, status, its, seed, start, a, b, mv, rmv, mv_b, rmv_b)
+        !! Run scaled forward/adjoint power iterations on dense matrices or operator actions.
+        !! m,n>=0; its>=0 defaults to 20; present start is finite and nonzero for nonempty input.
+        !! Optional dense matrices have matching m-by-n shapes; callbacks use forward n/m, adjoint m/n lengths.
         integer, intent(in) :: m !! operator rows, >= 0
         integer, intent(in) :: n !! operator columns, >= 0
         real(dp), intent(out) :: estimate !! estimated operator 2-norm
         integer, intent(out) :: status !! linalg_status_* outcome
         integer, intent(in), optional :: its !! number of iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        complex(dp), intent(in), optional :: start(:) !! optional initial n-vector
-        complex(dp), intent(in), optional :: a(:, :) !! scaled dense first matrix
-        complex(dp), intent(in), optional :: b(:, :) !! scaled dense second matrix
+        complex(dp), intent(in), optional :: start(:) !! shape (n); optional initial n-vector
+        complex(dp), intent(in), optional :: a(:, :) !! shape (m,n); scaled dense first matrix
+        complex(dp), intent(in), optional :: b(:, :) !! shape (m,n); scaled dense second matrix
         procedure(spectral_complex_matvec), optional :: mv !! first forward product
         procedure(spectral_complex_matvec), optional :: rmv !! first adjoint product
         procedure(spectral_complex_matvec), optional :: mv_b !! second forward product
@@ -346,11 +366,13 @@ contains
         status = linalg_status_success
 
     contains
-        subroutine forward(xin, yout, istat, mv, mv_b)
+        recursive subroutine forward(xin, yout, istat, mv, mv_b)
+            !! Apply the enclosing forward operator or operator difference.
+            !! m,n>=0 are inherited from the enclosing power iteration.
             procedure(spectral_complex_matvec), optional :: mv !! first forward product
             procedure(spectral_complex_matvec), optional :: mv_b !! second forward product
-            complex(dp), intent(in) :: xin(:) !! input n-vector
-            complex(dp), intent(out) :: yout(:) !! output m-vector
+            complex(dp), intent(in) :: xin(:) !! shape (n); input n-vector
+            complex(dp), intent(out) :: yout(:) !! shape (m); output m-vector
             integer, intent(out) :: istat !! zero means success
             istat = 0
             if (present(a)) then
@@ -371,11 +393,13 @@ contains
             if (.not. finite_complex_vector(yout)) istat = 1
         end subroutine forward
 
-        subroutine adjoint(yin, zout, istat, rmv, rmv_b)
+        recursive subroutine adjoint(yin, zout, istat, rmv, rmv_b)
+            !! Apply the enclosing adjoint operator or adjoint difference.
+            !! m,n>=0 are inherited from the enclosing power iteration.
             procedure(spectral_complex_matvec), optional :: rmv !! first adjoint product
             procedure(spectral_complex_matvec), optional :: rmv_b !! second adjoint product
-            complex(dp), intent(in) :: yin(:) !! input m-vector
-            complex(dp), intent(out) :: zout(:) !! output n-vector
+            complex(dp), intent(in) :: yin(:) !! shape (m); input m-vector
+            complex(dp), intent(out) :: zout(:) !! shape (n); output n-vector
             integer, intent(out) :: istat !! zero means success
             istat = 0
             if (present(a)) then
@@ -397,13 +421,21 @@ contains
         end subroutine adjoint
     end subroutine complex_power
 
-    subroutine spectral_real_dense(a, estimate, status, its, seed, start)
-        real(dp), intent(in) :: a(:, :) !! m-by-n real matrix
+    recursive subroutine spectral_real_dense(a, estimate, status, its, seed, start)
+        !! Estimate the spectral norm of A by power iteration.
+        !! @dimension rows = size(a,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(a,2)
+        !! @require cols >= 0
+        !! its>=0 counts forward/adjoint cycles plus a final forward product; default 20.
+        !! start, when present, is finite and nonzero for nonempty operators.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
+        real(dp), intent(in) :: a(:, :) !! shape (rows,cols); m-by-n real matrix
         real(dp), intent(out) :: estimate !! estimated spectral norm
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in), optional :: its !! power iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        real(dp), intent(in), optional :: start(:) !! starting n-vector
+        real(dp), intent(in), optional :: start(:) !! shape (cols); starting n-vector
         real(dp) :: scale
         estimate = 0.0_dp
         status = linalg_status_no_convergence
@@ -424,13 +456,21 @@ contains
         end if
     end subroutine spectral_real_dense
 
-    subroutine spectral_complex_dense(a, estimate, status, its, seed, start)
-        complex(dp), intent(in) :: a(:, :) !! m-by-n complex matrix
+    recursive subroutine spectral_complex_dense(a, estimate, status, its, seed, start)
+        !! Estimate the spectral norm of A by power iteration.
+        !! @dimension rows = size(a,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(a,2)
+        !! @require cols >= 0
+        !! its>=0 counts forward/adjoint cycles plus a final forward product; default 20.
+        !! start, when present, is finite and nonzero for nonempty operators.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
+        complex(dp), intent(in) :: a(:, :) !! shape (rows,cols); m-by-n complex matrix
         real(dp), intent(out) :: estimate !! estimated spectral norm
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in), optional :: its !! power iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        complex(dp), intent(in), optional :: start(:) !! starting n-vector
+        complex(dp), intent(in), optional :: start(:) !! shape (cols); starting n-vector
         real(dp) :: scale
         estimate = 0.0_dp
         status = linalg_status_no_convergence
@@ -451,14 +491,22 @@ contains
         end if
     end subroutine spectral_complex_dense
 
-    subroutine spectral_real_diff_dense(a, b, estimate, status, its, seed, start)
-        real(dp), intent(in) :: a(:, :) !! first m-by-n matrix
-        real(dp), intent(in) :: b(:, :) !! second m-by-n matrix
+    recursive subroutine spectral_real_diff_dense(a, b, estimate, status, its, seed, start)
+        !! Estimate the spectral norm of A-B by power iteration.
+        !! @dimension rows = size(a,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(a,2)
+        !! @require cols >= 0
+        !! its>=0 counts forward/adjoint cycles plus a final forward product; default 20.
+        !! start, when present, is finite and nonzero for nonempty operators.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
+        real(dp), intent(in) :: a(:, :) !! shape (rows,cols); first m-by-n matrix
+        real(dp), intent(in) :: b(:, :) !! shape (rows,cols); second m-by-n matrix
         real(dp), intent(out) :: estimate !! estimated 2-norm of A-B
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in), optional :: its !! power iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        real(dp), intent(in), optional :: start(:) !! starting n-vector
+        real(dp), intent(in), optional :: start(:) !! shape (cols); starting n-vector
         real(dp) :: scale, max_input
         real(dp), allocatable :: difference(:, :)
         estimate = 0.0_dp
@@ -493,14 +541,22 @@ contains
         end if
     end subroutine spectral_real_diff_dense
 
-    subroutine spectral_complex_diff_dense(a, b, estimate, status, its, seed, start)
-        complex(dp), intent(in) :: a(:, :) !! first m-by-n matrix
-        complex(dp), intent(in) :: b(:, :) !! second m-by-n matrix
+    recursive subroutine spectral_complex_diff_dense(a, b, estimate, status, its, seed, start)
+        !! Estimate the spectral norm of A-B by power iteration.
+        !! @dimension rows = size(a,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(a,2)
+        !! @require cols >= 0
+        !! its>=0 counts forward/adjoint cycles plus a final forward product; default 20.
+        !! start, when present, is finite and nonzero for nonempty operators.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
+        complex(dp), intent(in) :: a(:, :) !! shape (rows,cols); first m-by-n matrix
+        complex(dp), intent(in) :: b(:, :) !! shape (rows,cols); second m-by-n matrix
         real(dp), intent(out) :: estimate !! estimated 2-norm of A-B
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in), optional :: its !! power iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        complex(dp), intent(in), optional :: start(:) !! starting n-vector
+        complex(dp), intent(in), optional :: start(:) !! shape (cols); starting n-vector
         real(dp) :: scale, max_input
         complex(dp), allocatable :: difference(:, :)
         estimate = 0.0_dp
@@ -533,7 +589,13 @@ contains
         end if
     end subroutine spectral_complex_diff_dense
 
-    subroutine spectral_real_operator(m, n, matvec, rmatvec, estimate, status, its, seed, start)
+    recursive subroutine spectral_real_operator(m, n, matvec, rmatvec, estimate, status, its, seed, start)
+        !! Estimate the spectral norm of implicit A by power iteration.
+        !! @dimension cols = n
+        !! @require cols >= 0
+        !! its>=0 counts forward/adjoint cycles plus a final forward product; default 20.
+        !! start, when present, is finite and nonzero for nonempty operators.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
         integer, intent(in) :: m !! matrix rows
         integer, intent(in) :: n !! matrix columns
         procedure(spectral_real_matvec) :: matvec !! computes A*x
@@ -542,11 +604,17 @@ contains
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in), optional :: its !! power iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        real(dp), intent(in), optional :: start(:) !! starting n-vector
+        real(dp), intent(in), optional :: start(:) !! shape (cols); starting n-vector
         call real_power(m,n,estimate,status,its,seed,start,mv=matvec,rmv=rmatvec)
     end subroutine spectral_real_operator
 
-    subroutine estimate_spectral_norm_operator_complex(m, n, matvec, rmatvec, estimate, status, its, seed, start)
+    recursive subroutine estimate_spectral_norm_operator_complex(m, n, matvec, rmatvec, estimate, status, its, seed, start)
+        !! Estimate the spectral norm of implicit A by power iteration.
+        !! @dimension cols = n
+        !! @require cols >= 0
+        !! its>=0 counts forward/adjoint cycles plus a final forward product; default 20.
+        !! start, when present, is finite and nonzero for nonempty operators.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
         integer, intent(in) :: m !! matrix rows
         integer, intent(in) :: n !! matrix columns
         procedure(spectral_complex_matvec) :: matvec !! computes A*x
@@ -555,12 +623,18 @@ contains
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in), optional :: its !! power iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        complex(dp), intent(in), optional :: start(:) !! starting n-vector
+        complex(dp), intent(in), optional :: start(:) !! shape (cols); starting n-vector
         call complex_power(m,n,estimate,status,its,seed,start,mv=matvec,rmv=rmatvec)
     end subroutine estimate_spectral_norm_operator_complex
 
-    subroutine spectral_real_diff_operator(m, n, matvec_a, rmatvec_a, matvec_b, &
+    recursive subroutine spectral_real_diff_operator(m, n, matvec_a, rmatvec_a, matvec_b, &
         rmatvec_b, estimate, status, its, seed, start)
+        !! Estimate the spectral norm of implicit A-B by power iteration.
+        !! @dimension cols = n
+        !! @require cols >= 0
+        !! its>=0 counts forward/adjoint cycles plus a final forward product; default 20.
+        !! start, when present, is finite and nonzero for nonempty operators.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
         integer, intent(in) :: m !! matrix rows
         integer, intent(in) :: n !! matrix columns
         procedure(spectral_real_matvec) :: matvec_a !! computes A*x
@@ -571,13 +645,19 @@ contains
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in), optional :: its !! power iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        real(dp), intent(in), optional :: start(:) !! starting n-vector
+        real(dp), intent(in), optional :: start(:) !! shape (cols); starting n-vector
         call real_power(m,n,estimate,status,its,seed,start, &
             mv=matvec_a,rmv=rmatvec_a,mv_b=matvec_b,rmv_b=rmatvec_b)
     end subroutine spectral_real_diff_operator
 
-    subroutine estimate_spectral_norm_diff_operator_complex(m, n, matvec_a, rmatvec_a, matvec_b, &
+    recursive subroutine estimate_spectral_norm_diff_operator_complex(m, n, matvec_a, rmatvec_a, matvec_b, &
         rmatvec_b, estimate, status, its, seed, start)
+        !! Estimate the spectral norm of implicit A-B by power iteration.
+        !! @dimension cols = n
+        !! @require cols >= 0
+        !! its>=0 counts forward/adjoint cycles plus a final forward product; default 20.
+        !! start, when present, is finite and nonzero for nonempty operators.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
         integer, intent(in) :: m !! matrix rows
         integer, intent(in) :: n !! matrix columns
         procedure(spectral_complex_matvec) :: matvec_a !! computes A*x
@@ -588,7 +668,7 @@ contains
         integer, intent(out) :: status !! linalg_status_* result
         integer, intent(in), optional :: its !! power iterations, default 20
         integer(int64), intent(in), optional :: seed !! deterministic local seed
-        complex(dp), intent(in), optional :: start(:) !! starting n-vector
+        complex(dp), intent(in), optional :: start(:) !! shape (cols); starting n-vector
         call complex_power(m,n,estimate,status,its,seed,start, &
             mv=matvec_a,rmv=rmatvec_a,mv_b=matvec_b,rmv_b=rmatvec_b)
     end subroutine estimate_spectral_norm_diff_operator_complex

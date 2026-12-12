@@ -1,0 +1,197 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "estimate",
+        "status",
+        "has_its",
+        "its",
+        "seed",
+        "has_start",
+        "start"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "start": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "cols": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "spectral_complex_dense",
+      "optional_arrays": {
+        "start": "has_start"
+      },
+      "optional_promoted_to_required": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "its": "has_its"
+      },
+      "procedure": "estimate_spectral_norm",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cols": {
+            "argument": "a",
+            "axis": 2
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "cols": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ],
+        "start": [
+          "cols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spectral_dense_complex_norm"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "estimate",
+        "status",
+        "has_its",
+        "its",
+        "seed",
+        "has_start",
+        "start"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "start": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rows",
+        "cols"
+      ],
+      "dimensions": {
+        "cols": 0,
+        "rows": 0
+      },
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "spectral_complex_diff_dense",
+      "optional_arrays": {
+        "start": "has_start"
+      },
+      "optional_promoted_to_required": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "its": "has_its"
+      },
+      "procedure": "estimate_spectral_norm_diff",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cols": {
+            "argument": "a",
+            "axis": 2
+          },
+          "rows": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "cols": 0,
+          "rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "rows",
+          "cols"
+        ],
+        "b": [
+          "rows",
+          "cols"
+        ],
+        "start": [
+          "cols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spectral_dense_complex_norm_diff"
+      ]
+    },
+    {
+      "procedure": "estimate_spectral_norm_diff_operator",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "estimate_spectral_norm_diff_operator_complex",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "estimate_spectral_norm_operator",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "estimate_spectral_norm_operator_complex",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spectral_complex_matvec",
+      "reason": "Native abstract callback interface; transported by callback policy.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spectral_real_matvec",
+      "reason": "Native abstract callback interface; transported by callback policy.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/linalg_spectral_norm.f90",
+  "source_sha256": "02214c3d096a62b2db782baf780de635389dfd963ac1df66723bb830bbf36913"
+}

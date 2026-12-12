@@ -8,6 +8,7 @@ from ._factor_edits import FactorEdits
 from ._factor_maps import FactorMaps
 from ._structure_solves import StructureSolves
 from ._interpolative import Interpolative
+from ._matrixfree import MatrixFree
 
 
 class LeastSquaresResult(NamedTuple):
@@ -132,7 +133,7 @@ def _numeric(value,name,rank):
     return array
 
 
-class LinearAlgebra(StructuredMatrices,MatrixProducts,FactorEdits,FactorMaps,StructureSolves,Interpolative):
+class LinearAlgebra(StructuredMatrices,MatrixProducts,FactorEdits,FactorMaps,StructureSolves,Interpolative,MatrixFree):
     """Native dense SVD/QR operations and unchanged access to earlier linalg helpers.
 
     New convenience methods return arrays/tuples and raise LinAlgError on native

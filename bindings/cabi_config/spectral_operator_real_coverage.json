@@ -1,0 +1,301 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "estimate_spectral_norm",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "estimate_spectral_norm_diff",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "m",
+        "n",
+        "matvec_a",
+        "matvec_a_context",
+        "rmatvec_a",
+        "rmatvec_a_context",
+        "matvec_b",
+        "matvec_b_context",
+        "rmatvec_b",
+        "rmatvec_b_context",
+        "estimate",
+        "status",
+        "has_its",
+        "its",
+        "seed",
+        "has_start",
+        "start"
+      ],
+      "callbacks": {
+        "matvec_a": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_a_context",
+          "error_status": 8,
+          "interface": "spectral_real_matvec",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        },
+        "matvec_b": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_b_context",
+          "error_status": 8,
+          "interface": "spectral_real_matvec",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        },
+        "rmatvec_a": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "rmatvec_a_context",
+          "error_status": 8,
+          "interface": "spectral_real_matvec",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        },
+        "rmatvec_b": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "rmatvec_b_context",
+          "error_status": 8,
+          "interface": "spectral_real_matvec",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_inputs": {
+        "cols": "n"
+      },
+      "dimension_order": [
+        "cols"
+      ],
+      "dimensions": {
+        "cols": 0
+      },
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "spectral_real_diff_operator",
+      "optional_arrays": {
+        "start": "has_start"
+      },
+      "optional_promoted_to_required": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "its": "has_its"
+      },
+      "procedure": "estimate_spectral_norm_diff_operator",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cols": {
+            "argument": "n",
+            "axis": null,
+            "scalar": true
+          }
+        },
+        "minimums": {
+          "cols": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "start": [
+          "cols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spectral_op_real_norm_diff"
+      ]
+    },
+    {
+      "procedure": "estimate_spectral_norm_diff_operator_complex",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "m",
+        "n",
+        "matvec",
+        "matvec_context",
+        "rmatvec",
+        "rmatvec_context",
+        "estimate",
+        "status",
+        "has_its",
+        "its",
+        "seed",
+        "has_start",
+        "start"
+      ],
+      "callbacks": {
+        "matvec": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_context",
+          "error_status": 8,
+          "interface": "spectral_real_matvec",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        },
+        "rmatvec": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "rmatvec_context",
+          "error_status": 8,
+          "interface": "spectral_real_matvec",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_inputs": {
+        "cols": "n"
+      },
+      "dimension_order": [
+        "cols"
+      ],
+      "dimensions": {
+        "cols": 0
+      },
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "spectral_real_operator",
+      "optional_arrays": {
+        "start": "has_start"
+      },
+      "optional_promoted_to_required": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "its": "has_its"
+      },
+      "procedure": "estimate_spectral_norm_operator",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "cols": {
+            "argument": "n",
+            "axis": null,
+            "scalar": true
+          }
+        },
+        "minimums": {
+          "cols": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "start": [
+          "cols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spectral_op_real_norm"
+      ]
+    },
+    {
+      "procedure": "estimate_spectral_norm_operator_complex",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spectral_complex_matvec",
+      "reason": "Native abstract callback interface; transported by callback policy.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spectral_real_matvec",
+      "reason": "Native abstract callback interface; transported by callback policy.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/linalg_spectral_norm.f90",
+  "source_sha256": "02214c3d096a62b2db782baf780de635389dfd963ac1df66723bb830bbf36913"
+}

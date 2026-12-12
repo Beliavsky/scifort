@@ -550,5 +550,17 @@
   "id_fixed_complex.json",
   "id_svd_complex.json",
   "id_random_complex.json",
-  "id_svd_random_complex.json"
+  "id_svd_random_complex.json",
+  "operator_id_real.json",
+  "operator_svd_real.json",
+  "operator_id_complex.json",
+  "operator_svd_complex.json",
+  "spectral_dense_real.json",
+  "spectral_operator_real.json",
+  "rank_dense_real.json",
+  "rank_operator_real.json",
+  "spectral_dense_complex.json",
+  "spectral_operator_complex.json",
+  "rank_dense_complex.json",
+  "rank_operator_complex.json"
 ]

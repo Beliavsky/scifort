@@ -29,15 +29,21 @@ module scifort_linalg_interpolative_operator
 
     abstract interface
         subroutine id_real_matvec(x, y, status)
+            !! Supply the forward or adjoint action of the caller-owned linear operator.
+            !! For an m-by-n operator, input/output lengths are n/m forward and m/n adjoint.
+            !! m,n>=0; the result buffer is supplied by the caller.
             import dp
-            real(dp), intent(in) :: x(:) !! input of length n (forward) or m (adjoint)
-            real(dp), intent(out) :: y(:) !! output of length m (forward) or n (adjoint)
+            real(dp), intent(in) :: x(:) !! shape (input_length); input of length n (forward) or m (adjoint)
+            real(dp), intent(out) :: y(:) !! shape (output_length); output of length m (forward) or n (adjoint)
             integer, intent(out) :: status !! 0 on success; nonzero on failure
         end subroutine id_real_matvec
         subroutine id_complex_matvec(x, y, status)
+            !! Supply the forward or adjoint action of the caller-owned linear operator.
+            !! For an m-by-n operator, input/output lengths are n/m forward and m/n adjoint.
+            !! m,n>=0; the result buffer is supplied by the caller.
             import dp
-            complex(dp), intent(in) :: x(:) !! input of length n (forward) or m (adjoint)
-            complex(dp), intent(out) :: y(:) !! output of length m (forward) or n (adjoint)
+            complex(dp), intent(in) :: x(:) !! shape (input_length); input of length n (forward) or m (adjoint)
+            complex(dp), intent(out) :: y(:) !! shape (output_length); output of length m (forward) or n (adjoint)
             integer, intent(out) :: status !! 0 on success; nonzero on failure
         end subroutine id_complex_matvec
     end interface
@@ -58,7 +64,7 @@ module scifort_linalg_interpolative_operator
 
 contains
 
-    pure integer(int64) function seed_state(seed) result(state)
+    recursive pure integer(int64) function seed_state(seed) result(state)
         integer(int64), intent(in), optional :: seed !! reproducible local seed
         ! Normalize a negative remainder without negating the seed.
         state = mod(default_seed, rng_modulus - 1_int64)
@@ -67,7 +73,7 @@ contains
         state = state + 1_int64
     end function seed_state
 
-    real(dp) function normal_draw(state) result(value)
+    recursive real(dp) function normal_draw(state) result(value)
         integer(int64), intent(inout) :: state !! local Park-Miller RNG state
         real(dp) :: u, v
         state = modulo(state*rng_multiplier,rng_modulus)
@@ -77,13 +83,13 @@ contains
         value = sqrt(-2.0_dp*log(u))*cos(2.0_dp*pi*v)
     end function normal_draw
 
-    pure logical function finite_complex(x) result(ok)
+    recursive pure logical function finite_complex(x) result(ok)
         complex(dp), intent(in) :: x(:) !! input vector
         ok = all(ieee_is_finite(real(x,dp))) .and. all(ieee_is_finite(aimag(x)))
     end function finite_complex
 
     ! Scaled sum of squares; avoids overflow in probing very large matrices.
-    pure subroutine add_square(x, scale, ssq)
+    recursive pure subroutine add_square(x, scale, ssq)
         real(dp), intent(in) :: x !! one real component to accumulate
         real(dp), intent(inout) :: scale !! largest magnitude so far
         real(dp), intent(inout) :: ssq !! scaled sum of squares, initially 1
@@ -98,13 +104,15 @@ contains
         end if
     end subroutine add_square
 
-    subroutine build_sketch_real(m, n, rows, adjoint, state, y, status)
+    recursive subroutine build_sketch_real(m, n, rows, adjoint, state, y, status)
+        !! Apply the adjoint to local Gaussian probes to construct a row sketch.
+        !! m,n>=0; 1<=rows<=min(m,n); adjoint maps length m to n.
         integer, intent(in) :: m !! original number of rows
         integer, intent(in) :: n !! original number of columns
         integer, intent(in) :: rows !! number of sketch rows, positive
         procedure(id_real_matvec) :: adjoint !! A^T vector product
         integer(int64), intent(inout) :: state !! local RNG state
-        real(dp), allocatable, intent(out) :: y(:, :) !! random row sketch, rows-by-n
+        real(dp), allocatable, intent(out) :: y(:, :) !! shape (rows,n); random row sketch, rows-by-n
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), allocatable :: omega(:), z(:)
         integer :: i, j, callback_status
@@ -122,13 +130,15 @@ contains
         status = linalg_status_success
     end subroutine build_sketch_real
 
-    subroutine build_sketch_complex(m, n, rows, adjoint, state, y, status)
+    recursive subroutine build_sketch_complex(m, n, rows, adjoint, state, y, status)
+        !! Apply the adjoint to local Gaussian probes to construct a row sketch.
+        !! m,n>=0; 1<=rows<=min(m,n); adjoint maps length m to n.
         integer, intent(in) :: m !! original number of rows
         integer, intent(in) :: n !! original number of columns
         integer, intent(in) :: rows !! number of sketch rows, positive
         procedure(id_complex_matvec) :: adjoint !! A^H vector product
         integer(int64), intent(inout) :: state !! local RNG state
-        complex(dp), allocatable, intent(out) :: y(:, :) !! random row sketch, rows-by-n
+        complex(dp), allocatable, intent(out) :: y(:, :) !! shape (rows,n); random row sketch, rows-by-n
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp), allocatable :: omega(:), z(:)
         integer :: i, j, callback_status
@@ -147,15 +157,18 @@ contains
         status = linalg_status_success
     end subroutine build_sketch_complex
 
-    subroutine refit_real(m, n, k, idx, forward, adjoint, proj, skeleton, status)
+    recursive subroutine refit_real(m, n, k, idx, forward, adjoint, proj, skeleton, status)
+        !! Fetch selected columns and fit interpolation weights through operator actions.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based permutation of 1..n.
+        !! forward maps length n to m; adjoint maps length m to n.
         integer, intent(in) :: m !! operator row count
         integer, intent(in) :: n !! operator column count
         integer, intent(in) :: k !! selected column count
-        integer, intent(in) :: idx(:) !! one-based column permutation
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
         procedure(id_real_matvec) :: forward !! forward product callback
         procedure(id_real_matvec) :: adjoint !! adjoint product callback
-        real(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) coefficients
-        real(dp), allocatable, intent(out) :: skeleton(:, :) !! selected original columns
+        real(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) coefficients
+        real(dp), allocatable, intent(out) :: skeleton(:, :) !! shape (m,k); selected original columns
         integer, intent(out) :: status !! linalg_status_* outcome
         real(dp), allocatable :: e(:), z(:), bscaled(:, :), q(:, :), r(:, :), h(:, :)
         real(dp) :: scale
@@ -207,15 +220,18 @@ contains
         call svd_lstsq(h(:,idx(1:k)),h(:,idx(k+1:n)),proj,status)
     end subroutine refit_real
 
-    subroutine refit_complex(m, n, k, idx, forward, adjoint, proj, skeleton, status)
+    recursive subroutine refit_complex(m, n, k, idx, forward, adjoint, proj, skeleton, status)
+        !! Fetch selected columns and fit interpolation weights through operator actions.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based permutation of 1..n.
+        !! forward maps length n to m; adjoint maps length m to n.
         integer, intent(in) :: m !! operator row count
         integer, intent(in) :: n !! operator column count
         integer, intent(in) :: k !! selected column count
-        integer, intent(in) :: idx(:) !! one-based column permutation
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
         procedure(id_complex_matvec) :: forward !! forward product callback
         procedure(id_complex_matvec) :: adjoint !! Hermitian-adjoint callback
-        complex(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) coefficients
-        complex(dp), allocatable, intent(out) :: skeleton(:, :) !! selected original columns
+        complex(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) coefficients
+        complex(dp), allocatable, intent(out) :: skeleton(:, :) !! shape (m,k); selected original columns
         integer, intent(out) :: status !! linalg_status_* outcome
         complex(dp), allocatable :: e(:), z(:), bscaled(:, :), q(:, :), r(:, :), h(:, :)
         real(dp) :: scale
@@ -267,13 +283,16 @@ contains
         call svd_lstsq(h(:,idx(1:k)),h(:,idx(k+1:n)),proj,status)
     end subroutine refit_complex
 
-    subroutine probe_real(m, n, k, idx, proj, skeleton, forward, state, probes, err, status)
+    recursive subroutine probe_real(m, n, k, idx, proj, skeleton, forward, state, probes, err, status)
+        !! Estimate relative Frobenius reconstruction error from independent Gaussian probes.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based permutation of 1..n.
+        !! probes>=1; forward maps length n to m; the estimate is not a certified bound.
         integer, intent(in) :: m !! operator row count
         integer, intent(in) :: n !! operator column count
         integer, intent(in) :: k !! selected column count
-        integer, intent(in) :: idx(:) !! one-based column permutation
-        real(dp), intent(in) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
-        real(dp), intent(in) :: skeleton(:, :) !! m-by-k selected original columns
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
+        real(dp), intent(in) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) interpolation coefficients
+        real(dp), intent(in) :: skeleton(:, :) !! shape (m,k); m-by-k selected original columns
         procedure(id_real_matvec) :: forward !! A*x callback
         integer(int64), intent(inout) :: state !! local RNG state
         integer, intent(in) :: probes !! independent Gaussian test vectors
@@ -315,13 +334,16 @@ contains
         status = linalg_status_success
     end subroutine probe_real
 
-    subroutine probe_complex(m, n, k, idx, proj, skeleton, forward, state, probes, err, status)
+    recursive subroutine probe_complex(m, n, k, idx, proj, skeleton, forward, state, probes, err, status)
+        !! Estimate relative Frobenius reconstruction error from independent Gaussian probes.
+        !! m,n>=0; 0<=k<=min(m,n); idx is a one-based permutation of 1..n.
+        !! probes>=1; forward maps length n to m; the estimate is not a certified bound.
         integer, intent(in) :: m !! operator row count
         integer, intent(in) :: n !! operator column count
         integer, intent(in) :: k !! selected column count
-        integer, intent(in) :: idx(:) !! one-based column permutation
-        complex(dp), intent(in) :: proj(:, :) !! k-by-(n-k) interpolation coefficients
-        complex(dp), intent(in) :: skeleton(:, :) !! m-by-k selected original columns
+        integer, intent(in) :: idx(:) !! shape (n); one-based column permutation
+        complex(dp), intent(in) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) interpolation coefficients
+        complex(dp), intent(in) :: skeleton(:, :) !! shape (m,k); m-by-k selected original columns
         procedure(id_complex_matvec) :: forward !! A*x callback
         integer(int64), intent(inout) :: state !! local RNG state
         integer, intent(in) :: probes !! independent Gaussian test vectors
@@ -365,18 +387,23 @@ contains
         status = linalg_status_success
     end subroutine probe_complex
 
-    subroutine real_fixed(m, n, k, matvec, rmatvec, idx, proj, status, seed, oversampling, skeleton)
+    recursive subroutine real_fixed(m, n, k, matvec, rmatvec, idx, proj, status, seed, oversampling, skeleton)
+        !! Compute fixed-rank matrix-free interpolative factors.
+        !! m,n>=0; 0<=k<=min(m,n); empty extents are permitted.
+        !! matvec maps length n to m; rmatvec maps length m to n using the adjoint.
+        !! Array shapes describe successful results; failed allocated results may be empty.
+        !! Local seed defaults to 20261110; oversampling>=0 defaults to 8.
         integer, intent(in) :: m !! number of rows of the implicit A
         integer, intent(in) :: n !! number of columns of the implicit A
         integer, intent(in) :: k !! desired skeleton size, 0..min(m,n)
         procedure(id_real_matvec) :: matvec !! A*x callback
         procedure(id_real_matvec) :: rmatvec !! A^T*x callback
-        integer, allocatable, intent(out) :: idx(:) !! one-based n-column permutation
-        real(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) coefficients
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); one-based n-column permutation
+        real(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! reproducible local seed
         integer, intent(in), optional :: oversampling !! extra sketch rows, default 8
-        real(dp), allocatable, intent(out), optional :: skeleton(:, :) !! m-by-k exact selected columns
+        real(dp), allocatable, intent(out), optional :: skeleton(:, :) !! shape (m,k); m-by-k exact selected columns
         real(dp), allocatable :: y(:, :), af(:, :), tau(:), tproj(:, :), b(:, :)
         integer, allocatable :: p(:)
         integer(int64) :: state
@@ -416,18 +443,23 @@ contains
         end if
     end subroutine real_fixed
 
-    subroutine complex_fixed(m, n, k, matvec, rmatvec, idx, proj, status, seed, oversampling, skeleton)
+    recursive subroutine complex_fixed(m, n, k, matvec, rmatvec, idx, proj, status, seed, oversampling, skeleton)
+        !! Compute fixed-rank matrix-free interpolative factors.
+        !! m,n>=0; 0<=k<=min(m,n); empty extents are permitted.
+        !! matvec maps length n to m; rmatvec maps length m to n using the adjoint.
+        !! Array shapes describe successful results; failed allocated results may be empty.
+        !! Local seed defaults to 20261110; oversampling>=0 defaults to 8.
         integer, intent(in) :: m !! number of rows of implicit A
         integer, intent(in) :: n !! number of columns of implicit A
         integer, intent(in) :: k !! desired skeleton size, 0..min(m,n)
         procedure(id_complex_matvec) :: matvec !! A*x callback
         procedure(id_complex_matvec) :: rmatvec !! A^H*x callback
-        integer, allocatable, intent(out) :: idx(:) !! one-based n-column permutation
-        complex(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) coefficients
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); one-based n-column permutation
+        complex(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! reproducible local seed
         integer, intent(in), optional :: oversampling !! extra sketch rows, default 8
-        complex(dp), allocatable, intent(out), optional :: skeleton(:, :) !! m-by-k exact selected columns
+        complex(dp), allocatable, intent(out), optional :: skeleton(:, :) !! shape (m,k); m-by-k exact selected columns
         complex(dp), allocatable :: y(:, :), af(:, :), tau(:), tproj(:, :), b(:, :)
         integer, allocatable :: p(:)
         integer(int64) :: state
@@ -467,21 +499,27 @@ contains
         end if
     end subroutine complex_fixed
 
-    subroutine real_tolerance(m, n, eps, matvec, rmatvec, k, idx, proj, status, &
+    recursive subroutine real_tolerance(m, n, eps, matvec, rmatvec, k, idx, proj, status, &
         seed, oversampling, verification_probes, skeleton, estimated_error)
+        !! Select a rank by sampled relative Frobenius residual and compute matrix-free interpolative factors.
+        !! m,n>=0; 0<=k<=min(m,n); empty extents are permitted.
+        !! matvec maps length n to m; rmatvec maps length m to n using the adjoint.
+        !! Array shapes describe successful results; failed allocated results may be empty.
+        !! Local seed defaults to 20261110; oversampling>=0 defaults to 8.
+        !! verification_probes>=1 defaults to 16; error estimates are sampled, not certified.
         integer, intent(in) :: m !! number of rows of implicit A
         integer, intent(in) :: n !! number of columns of implicit A
         real(dp), intent(in) :: eps !! relative Frobenius error target, 0 <= eps < 1
         procedure(id_real_matvec) :: matvec !! A*x callback
         procedure(id_real_matvec) :: rmatvec !! A^T*x callback
         integer, intent(out) :: k !! selected numerical rank
-        integer, allocatable, intent(out) :: idx(:) !! one-based n-column permutation
-        real(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) coefficients
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); one-based n-column permutation
+        real(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! reproducible local seed
         integer, intent(in), optional :: oversampling !! initial sketch size hint, default 8
         integer, intent(in), optional :: verification_probes !! Gaussian residual probes, default 16
-        real(dp), allocatable, intent(out), optional :: skeleton(:, :) !! m-by-k exact selected columns
+        real(dp), allocatable, intent(out), optional :: skeleton(:, :) !! shape (m,k); m-by-k exact selected columns
         real(dp), intent(out), optional :: estimated_error !! sampled relative Frobenius residual
         real(dp), allocatable :: y(:, :), unused(:, :), tproj(:, :), b(:, :)
         integer, allocatable :: p(:)
@@ -574,7 +612,9 @@ contains
         if (present(estimated_error)) estimated_error = err
 
     contains
-        subroutine empty_result()
+        recursive subroutine empty_result()
+            !! Initialize empty failure results for the enclosing adaptive decomposition.
+            !! The enclosing call owns every allocated output and optional skeleton.
             deallocate(idx,proj)
             allocate(idx(n),proj(0,n))
             idx = [(j,j=1,n)]
@@ -587,21 +627,27 @@ contains
         end subroutine empty_result
     end subroutine real_tolerance
 
-    subroutine complex_tolerance(m, n, eps, matvec, rmatvec, k, idx, proj, status, &
+    recursive subroutine complex_tolerance(m, n, eps, matvec, rmatvec, k, idx, proj, status, &
         seed, oversampling, verification_probes, skeleton, estimated_error)
+        !! Select a rank by sampled relative Frobenius residual and compute matrix-free interpolative factors.
+        !! m,n>=0; 0<=k<=min(m,n); empty extents are permitted.
+        !! matvec maps length n to m; rmatvec maps length m to n using the adjoint.
+        !! Array shapes describe successful results; failed allocated results may be empty.
+        !! Local seed defaults to 20261110; oversampling>=0 defaults to 8.
+        !! verification_probes>=1 defaults to 16; error estimates are sampled, not certified.
         integer, intent(in) :: m !! number of rows of implicit A
         integer, intent(in) :: n !! number of columns of implicit A
         real(dp), intent(in) :: eps !! relative Frobenius error target, 0 <= eps < 1
         procedure(id_complex_matvec) :: matvec !! A*x callback
         procedure(id_complex_matvec) :: rmatvec !! A^H*x callback
         integer, intent(out) :: k !! selected numerical rank
-        integer, allocatable, intent(out) :: idx(:) !! one-based n-column permutation
-        complex(dp), allocatable, intent(out) :: proj(:, :) !! k-by-(n-k) coefficients
+        integer, allocatable, intent(out) :: idx(:) !! shape (n); one-based n-column permutation
+        complex(dp), allocatable, intent(out) :: proj(:, :) !! shape (k,n-k); k-by-(n-k) coefficients
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! reproducible local seed
         integer, intent(in), optional :: oversampling !! initial sketch size hint, default 8
         integer, intent(in), optional :: verification_probes !! Gaussian residual probes, default 16
-        complex(dp), allocatable, intent(out), optional :: skeleton(:, :) !! m-by-k exact selected columns
+        complex(dp), allocatable, intent(out), optional :: skeleton(:, :) !! shape (m,k); m-by-k exact selected columns
         real(dp), intent(out), optional :: estimated_error !! sampled relative Frobenius residual
         complex(dp), allocatable :: y(:, :), unused(:, :), tproj(:, :), b(:, :)
         integer, allocatable :: p(:)
@@ -689,7 +735,9 @@ contains
         if (present(estimated_error)) estimated_error = err
 
     contains
-        subroutine empty_result()
+        recursive subroutine empty_result()
+            !! Initialize empty failure results for the enclosing adaptive decomposition.
+            !! The enclosing call owns every allocated output and optional skeleton.
             deallocate(idx,proj)
             allocate(idx(n),proj(0,n))
             idx = [(j,j=1,n)]

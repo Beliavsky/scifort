@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [matrix-free interfaces](../../docs/matrixfree_c_api.md) add 20 generated
+real/complex methods for operator ID/SVD, dense/operator spectral norms and
+randomized rank estimates. Callbacks carry explicit lengths and local contexts.
+
 The [dense interpolative interfaces](../../docs/interpolative_c_api.md) add 24
 generated real/complex methods for fixed/adaptive ID, reconstruction helpers
 and deterministic/randomized interpolative SVD, with native local-seed behavior.

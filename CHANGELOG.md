@@ -1,3 +1,16 @@
+## 2026-12-11 - Generated matrix-free interfaces
+
+- Generate 20 real/complex operator ID/SVD, dense/operator spectral-norm and
+  randomized-rank methods from twelve configurations.
+- Extend generic callback transport with reviewed trailing native status outputs
+  and support checked scalar extent aliases in structured shape contracts.
+- Preserve native allocation algorithms through small caller-capacity bridges;
+  add operator-protocol Python methods, optional skeleton/error results and
+  explicit local estimator seeds.
+- Document native constrained arrays and reviewed local-state recursion.
+- Add all-method native comparisons, C/C++ clients, mathematical references,
+  callback failures, capacities, seed limits and concurrent/reentrant checks.
+
 ## 2026-12-11 - Safe randomized estimator seed bounds
 
 - Apply the bounded remainder correction to spectral-norm and rank estimator

@@ -1,3 +1,23 @@
+## Matrix-free linear algebra language interfaces
+
+The twelve reviewed configurations, generated Fortran/C/Python interfaces,
+operator-protocol facade, capacity-copy bridge and independent fixtures are
+original MIT interface code. All sketching, refitting, rank selection, spectral
+iteration and SVD arithmetic remains in the existing native implementations;
+their notices and numerical provenance remain authoritative. No external
+implementation, coefficient or dependency is imported. NumPy and SciPy provide
+independent comparisons and operator-protocol compatibility checks without
+implementation translation.
+
+The generic generator additions transport a trailing native integer callback
+status and validate scalar dimension aliases against explicit dimension-input
+configuration. Neither addition contains SciFort names, numerical policies or
+defaults. The SciFort integration alone chooses estimator seeds and converts
+operator products and capacities. See `docs/matrixfree_c_api.md` for sampled
+residual, RNG, status and memory contracts. Native procedure edits after the
+separate seed-boundary correction change only comments and explicit recursive
+attributes, verified against the seed-fixed source.
+
 ## Randomized estimator seed bounds
 
 The four local normalization replacements in spectral-norm and rank estimation,

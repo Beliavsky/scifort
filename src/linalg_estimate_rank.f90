@@ -25,15 +25,21 @@ module scifort_linalg_estimate_rank
 
     abstract interface
         subroutine rank_real_matvec(x, y, status)
+            !! Apply the requested linear operator to a borrowed vector.
+            !! For an m-by-n operator, input_length=n and output_length=m.
+            !! m,n>=0; the caller provides the result buffer.
             import dp
-            real(dp), intent(in) :: x(:) !! input vector, size n
-            real(dp), intent(out) :: y(:) !! output vector, size m
+            real(dp), intent(in) :: x(:) !! shape (input_length); input vector, size n
+            real(dp), intent(out) :: y(:) !! shape (output_length); output vector, size m
             integer, intent(out) :: status !! zero for success
         end subroutine rank_real_matvec
         subroutine rank_complex_matvec(x, y, status)
+            !! Apply the requested linear operator to a borrowed vector.
+            !! For an m-by-n operator, input_length=n and output_length=m.
+            !! m,n>=0; the caller provides the result buffer.
             import dp
-            complex(dp), intent(in) :: x(:) !! input vector, size n
-            complex(dp), intent(out) :: y(:) !! output vector, size m
+            complex(dp), intent(in) :: x(:) !! shape (input_length); input vector, size n
+            complex(dp), intent(out) :: y(:) !! shape (output_length); output vector, size m
             integer, intent(out) :: status !! zero for success
         end subroutine rank_complex_matvec
     end interface
@@ -48,13 +54,15 @@ module scifort_linalg_estimate_rank
 
 contains
 
-    real(dp) function rng_draw(state) result(x)
+    recursive real(dp) function rng_draw(state) result(x)
         integer(int64), intent(inout) :: state !! local state, 1..modulus-1
         state = modulo(state * rng_multiplier, rng_modulus)
         x = 2.0_dp * real(state,dp) / real(rng_modulus,dp) - 1.0_dp
     end function rng_draw
 
-    subroutine random_real(x, state, seeded)
+    recursive subroutine random_real(x, state, seeded)
+        !! Fill a probe vector from local seeded or legacy intrinsic randomness.
+        !! The requested vector length is unrestricted.
         real(dp), intent(out) :: x(:) !! random probe vector
         integer(int64), intent(inout) :: state !! deterministic RNG state
         logical, intent(in) :: seeded !! true to use local state
@@ -70,7 +78,9 @@ contains
         end do
     end subroutine random_real
 
-    subroutine random_complex(x, state, seeded)
+    recursive subroutine random_complex(x, state, seeded)
+        !! Fill a probe vector from local seeded or legacy intrinsic randomness.
+        !! The requested vector length is unrestricted.
         complex(dp), intent(out) :: x(:) !! random complex probe
         integer(int64), intent(inout) :: state !! deterministic RNG state
         logical, intent(in) :: seeded !! true to use local state
@@ -90,17 +100,17 @@ contains
         end do
     end subroutine random_complex
 
-    pure logical function finite_complex(a) result(ok)
+    recursive pure logical function finite_complex(a) result(ok)
         complex(dp), intent(in) :: a(:, :) !! matrix to validate
         ok = all(ieee_is_finite(real(a,dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_complex
 
-    pure logical function finite_complex_vector(a) result(ok)
+    recursive pure logical function finite_complex_vector(a) result(ok)
         complex(dp), intent(in) :: a(:) !! vector to validate
         ok = all(ieee_is_finite(real(a,dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_complex_vector
 
-    pure real(dp) function norm_real(x) result(r)
+    recursive pure real(dp) function norm_real(x) result(r)
         real(dp), intent(in) :: x(:) !! real vector
         real(dp) :: s
         r = 0.0_dp
@@ -110,7 +120,7 @@ contains
         r = s * sqrt(sum((x/s)**2))
     end function norm_real
 
-    pure real(dp) function norm_complex(x) result(r)
+    recursive pure real(dp) function norm_complex(x) result(r)
         complex(dp), intent(in) :: x(:) !! complex vector
         real(dp) :: s
         r = 0.0_dp
@@ -120,8 +130,16 @@ contains
         r = s * sqrt(sum(abs(x/s)**2))
     end function norm_complex
 
-    subroutine rank_real_dense(a, eps, rank, status, seed, oversampling)
-        real(dp), intent(in) :: a(:, :) !! dense real m-by-n input
+    recursive subroutine rank_real_dense(a, eps, rank, status, seed, oversampling)
+        !! Estimate numerical rank using randomized relative image-residual probes.
+        !! @dimension rows = size(a,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(a,2)
+        !! @require cols >= 0
+        !! eps is finite, 0<=eps<1; oversampling>=1 defaults to 8 consecutive rejected probes.
+        !! This randomized estimate is not a certified spectral rank or a SciPy-identical result.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
+        real(dp), intent(in) :: a(:, :) !! shape (rows,cols); dense real m-by-n input
         real(dp), intent(in) :: eps !! relative residual tolerance, 0 <= eps < 1
         integer, intent(out) :: rank !! estimated rank, 0..min(m,n)
         integer, intent(out) :: status !! linalg_status_* outcome
@@ -153,8 +171,16 @@ contains
         call rank_real_core(size(a,1),size(a,2),eps,rank,status,seed,oversampling,a=scaled)
     end subroutine rank_real_dense
 
-    subroutine rank_complex_dense(a, eps, rank, status, seed, oversampling)
-        complex(dp), intent(in) :: a(:, :) !! dense complex m-by-n input
+    recursive subroutine rank_complex_dense(a, eps, rank, status, seed, oversampling)
+        !! Estimate numerical rank using randomized relative image-residual probes.
+        !! @dimension rows = size(a,1)
+        !! @require rows >= 0
+        !! @dimension cols = size(a,2)
+        !! @require cols >= 0
+        !! eps is finite, 0<=eps<1; oversampling>=1 defaults to 8 consecutive rejected probes.
+        !! This randomized estimate is not a certified spectral rank or a SciPy-identical result.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
+        complex(dp), intent(in) :: a(:, :) !! shape (rows,cols); dense complex m-by-n input
         real(dp), intent(in) :: eps !! relative residual tolerance, 0 <= eps < 1
         integer, intent(out) :: rank !! estimated rank, 0..min(m,n)
         integer, intent(out) :: status !! linalg_status_* outcome
@@ -188,7 +214,11 @@ contains
         call rank_complex_core(size(a,1),size(a,2),eps,rank,status,seed,oversampling,a=scaled)
     end subroutine rank_complex_dense
 
-    subroutine estimate_rank_operator(m, n, mv, eps, rank, status, seed, oversampling)
+    recursive subroutine estimate_rank_operator(m, n, mv, eps, rank, status, seed, oversampling)
+        !! Estimate implicit-operator rank using randomized relative image-residual probes.
+        !! eps is finite, 0<=eps<1; oversampling>=1 defaults to 8 consecutive rejected probes.
+        !! This randomized estimate is not a certified spectral rank or a SciPy-identical result.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
         integer, intent(in) :: m !! number of rows, >= 0
         integer, intent(in) :: n !! number of columns, >= 0
         procedure(rank_real_matvec) :: mv !! callback implementing y = A*x
@@ -200,7 +230,11 @@ contains
         call rank_real_core(m,n,eps,rank,status,seed,oversampling,mv=mv)
     end subroutine estimate_rank_operator
 
-    subroutine estimate_rank_operator_complex(m, n, mv, eps, rank, status, seed, oversampling)
+    recursive subroutine estimate_rank_operator_complex(m, n, mv, eps, rank, status, seed, oversampling)
+        !! Estimate implicit-operator rank using randomized relative image-residual probes.
+        !! eps is finite, 0<=eps<1; oversampling>=1 defaults to 8 consecutive rejected probes.
+        !! This randomized estimate is not a certified spectral rank or a SciPy-identical result.
+        !! A present seed uses local RNG state; native absence retains legacy intrinsic RNG behavior.
         integer, intent(in) :: m !! number of rows, >= 0
         integer, intent(in) :: n !! number of columns, >= 0
         procedure(rank_complex_matvec) :: mv !! callback implementing y = A*x
@@ -212,7 +246,10 @@ contains
         call rank_complex_core(m,n,eps,rank,status,seed,oversampling,mv=mv)
     end subroutine estimate_rank_operator_complex
 
-    subroutine rank_real_core(m, n, eps, rank, status, seed, oversampling, a, mv)
+    recursive subroutine rank_real_core(m, n, eps, rank, status, seed, oversampling, a, mv)
+        !! Build a sampled column-space basis until enough relative residual probes are rejected.
+        !! m,n>=0; eps is finite, 0<=eps<1; oversampling>=1 defaults to 8.
+        !! The optional dense matrix has shape (m,n); mv maps length n to m when dense input is absent.
         integer, intent(in) :: m !! number of output rows
         integer, intent(in) :: n !! number of input columns
         real(dp), intent(in) :: eps !! relative tolerance, 0 <= eps < 1
@@ -220,7 +257,7 @@ contains
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! deterministic seed
         integer, intent(in), optional :: oversampling !! consecutive rejected probes
-        real(dp), intent(in), optional :: a(:, :) !! scaled dense matrix
+        real(dp), intent(in), optional :: a(:, :) !! shape (m,n); scaled dense matrix
         procedure(rank_real_matvec), optional :: mv !! matrix-free forward action
         real(dp), allocatable :: basis(:, :), x(:), y(:), work(:)
         real(dp) :: ref, r, alpha
@@ -270,7 +307,9 @@ contains
             if (rank == maxrank .or. misses >= extra) return
         end do
     contains
-        subroutine take_probe(mv)
+        recursive subroutine take_probe(mv)
+            !! Test one random image against the enclosing accumulated column-space basis.
+            !! All working arrays and m,n dimensions belong to the enclosing rank-estimation call.
             procedure(rank_real_matvec), optional :: mv !! matrix-free forward action
             call random_real(x,state,seeded)
             r = norm_real(x)
@@ -324,7 +363,10 @@ contains
         end subroutine take_probe
     end subroutine rank_real_core
 
-    subroutine rank_complex_core(m, n, eps, rank, status, seed, oversampling, a, mv)
+    recursive subroutine rank_complex_core(m, n, eps, rank, status, seed, oversampling, a, mv)
+        !! Build a sampled column-space basis until enough relative residual probes are rejected.
+        !! m,n>=0; eps is finite, 0<=eps<1; oversampling>=1 defaults to 8.
+        !! The optional dense matrix has shape (m,n); mv maps length n to m when dense input is absent.
         integer, intent(in) :: m !! number of output rows
         integer, intent(in) :: n !! number of input columns
         real(dp), intent(in) :: eps !! relative tolerance, 0 <= eps < 1
@@ -332,7 +374,7 @@ contains
         integer, intent(out) :: status !! linalg_status_* outcome
         integer(int64), intent(in), optional :: seed !! deterministic seed
         integer, intent(in), optional :: oversampling !! consecutive rejected probes
-        complex(dp), intent(in), optional :: a(:, :) !! scaled dense matrix
+        complex(dp), intent(in), optional :: a(:, :) !! shape (m,n); scaled dense matrix
         procedure(rank_complex_matvec), optional :: mv !! matrix-free forward action
         complex(dp), allocatable :: basis(:, :), x(:), y(:), work(:)
         complex(dp) :: alpha
@@ -378,7 +420,9 @@ contains
             if (rank == maxrank .or. misses >= extra) return
         end do
     contains
-        subroutine take_probe(mv)
+        recursive subroutine take_probe(mv)
+            !! Test one random image against the enclosing accumulated column-space basis.
+            !! All working arrays and m,n dimensions belong to the enclosing rank-estimation call.
             procedure(rank_complex_matvec), optional :: mv !! matrix-free forward action
             call random_complex(x,state,seeded)
             r = norm_complex(x)

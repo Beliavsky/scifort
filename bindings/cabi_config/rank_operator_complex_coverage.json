@@ -1,0 +1,94 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "estimate_rank",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "estimate_rank_operator",
+      "reason": "Other typed/method manifest or callback interface.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "m",
+        "n",
+        "mv",
+        "mv_context",
+        "eps",
+        "rank",
+        "status",
+        "seed",
+        "has_oversampling",
+        "oversampling"
+      ],
+      "callbacks": {
+        "mv": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "mv_context",
+          "error_status": 8,
+          "interface": "rank_complex_matvec",
+          "native_status_argument": "status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "seed"
+      ],
+      "optional_scalars": {
+        "oversampling": "has_oversampling"
+      },
+      "procedure": "estimate_rank_operator_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_rank_op_complex_estimate"
+      ]
+    },
+    {
+      "procedure": "rank_complex_matvec",
+      "reason": "Native abstract callback interface; transported by callback policy.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "rank_real_matvec",
+      "reason": "Native abstract callback interface; transported by callback policy.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/linalg_estimate_rank.f90",
+  "source_sha256": "739e5baf322d0c0c3364f46c20c640fc743247b4391fd802395896389163e6d1"
+}
