@@ -98,3 +98,16 @@ and non-native-endian inputs, and caller-input protection on callback errors.
 The existing window constructor/factory integration also passed its focused
 checked regression. No full native `fpm test` was run for this bounded batch;
 it remains required before release or merge.
+
+The full generator regression suite passed all 268 tests for the interface
+implementation committed in `e2ce266` and consumed by `0c12cc8`:
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools\cabi_generator\tests -v
+build\cabi-generator-venv\Scripts\python.exe bindings\cabi_config\generate_signal_interfaces.py --check --timing
+```
+
+The freshness check verified all 2,579 pipeline artifacts. Source fingerprints
+confirmed both compiled closures and the full generator run covered their final
+source files. All 576 existing individual C headers and 4,860 existing generated
+Python signatures were preserved.
