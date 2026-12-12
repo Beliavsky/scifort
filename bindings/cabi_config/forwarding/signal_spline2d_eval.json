@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_spline2d_eval.f90",
+  "native_module": "scifort_signal_spline2d_eval",
+  "module": "scifort_signal_spline2d_eval_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "c_eval_real_vector",
+      "target": "cspline2d_eval",
+      "description": "Forward native c_eval_real_vector.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "c_eval_real_vector"
+    },
+    {
+      "name": "c_eval_real_matrix",
+      "target": "cspline2d_eval",
+      "description": "Forward native c_eval_real_matrix.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1",
+          "n_rows2"
+        ],
+        "cols": [
+          "n_cols1",
+          "n_cols2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "c_eval_real_matrix"
+    },
+    {
+      "name": "c_eval_real_scalar",
+      "target": "cspline2d_eval",
+      "description": "Forward native c_eval_real_scalar.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "c_eval_real_scalar"
+    },
+    {
+      "name": "c_eval_complex_vector",
+      "target": "cspline2d_eval",
+      "description": "Forward native c_eval_complex_vector.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "c_eval_complex_vector"
+    },
+    {
+      "name": "c_eval_complex_matrix",
+      "target": "cspline2d_eval",
+      "description": "Forward native c_eval_complex_matrix.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1",
+          "n_rows2"
+        ],
+        "cols": [
+          "n_cols1",
+          "n_cols2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "c_eval_complex_matrix"
+    },
+    {
+      "name": "c_eval_complex_scalar",
+      "target": "cspline2d_eval",
+      "description": "Forward native c_eval_complex_scalar.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "c_eval_complex_scalar"
+    },
+    {
+      "name": "c_grid_real_matrix",
+      "target": "cspline2d_grid",
+      "description": "Forward native c_grid_real_matrix.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "c_grid_real_matrix"
+    },
+    {
+      "name": "c_grid_complex_matrix",
+      "target": "cspline2d_grid",
+      "description": "Forward native c_grid_complex_matrix.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "c_grid_complex_matrix"
+    },
+    {
+      "name": "q_eval_real_vector",
+      "target": "qspline2d_eval",
+      "description": "Forward native q_eval_real_vector.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "q_eval_real_vector"
+    },
+    {
+      "name": "q_eval_real_matrix",
+      "target": "qspline2d_eval",
+      "description": "Forward native q_eval_real_matrix.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1",
+          "n_rows2"
+        ],
+        "cols": [
+          "n_cols1",
+          "n_cols2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "q_eval_real_matrix"
+    },
+    {
+      "name": "q_eval_real_scalar",
+      "target": "qspline2d_eval",
+      "description": "Forward native q_eval_real_scalar.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "q_eval_real_scalar"
+    },
+    {
+      "name": "q_eval_complex_vector",
+      "target": "qspline2d_eval",
+      "description": "Forward native q_eval_complex_vector.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "q_eval_complex_vector"
+    },
+    {
+      "name": "q_eval_complex_matrix",
+      "target": "qspline2d_eval",
+      "description": "Forward native q_eval_complex_matrix.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1",
+          "n_rows2"
+        ],
+        "cols": [
+          "n_cols1",
+          "n_cols2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "q_eval_complex_matrix"
+    },
+    {
+      "name": "q_eval_complex_scalar",
+      "target": "qspline2d_eval",
+      "description": "Forward native q_eval_complex_scalar.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "q_eval_complex_scalar"
+    },
+    {
+      "name": "q_grid_real_matrix",
+      "target": "qspline2d_grid",
+      "description": "Forward native q_grid_real_matrix.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "q_grid_real_matrix"
+    },
+    {
+      "name": "q_grid_complex_matrix",
+      "target": "qspline2d_grid",
+      "description": "Forward native q_grid_complex_matrix.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "spline coefficient image",
+        "rows": "one-based row coordinates",
+        "cols": "one-based column coordinates",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "q_grid_complex_matrix"
+    }
+  ],
+  "output": "src/c_api/generated/signal_spline2d_eval_bridge.f90"
+}

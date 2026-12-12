@@ -1,0 +1,381 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_spline2d_bridge.f90",
+  "module": "scifort_signal_spline2d_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_spline2d",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_SPLINE2D_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "cspline2d_real": {
+      "symbol": "scifort_signal_spline2d_cspline2d_real",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cspline2d_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "real sampled image",
+        "lamb": "smoothing parameter, default zero",
+        "precision": "mirror-boundary truncation tolerance",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lamb": "one when lamb is present",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "precision": "has_precision"
+      }
+    },
+    "cspline2d_complex": {
+      "symbol": "scifort_signal_spline2d_cspline2d_complex",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cspline2d_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "complex sampled image",
+        "lamb": "smoothing parameter, default zero",
+        "precision": "mirror-boundary truncation tolerance",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lamb": "one when lamb is present",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "precision": "has_precision"
+      }
+    },
+    "qspline2d_real": {
+      "symbol": "scifort_signal_spline2d_qspline2d_real",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native qspline2d_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "real sampled image",
+        "lamb": "quadratic smoothing must be zero",
+        "precision": "mirror-boundary truncation tolerance",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lamb": "one when lamb is present",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "precision": "has_precision"
+      }
+    },
+    "qspline2d_complex": {
+      "symbol": "scifort_signal_spline2d_qspline2d_complex",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native qspline2d_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "complex sampled image",
+        "lamb": "quadratic smoothing must be zero",
+        "precision": "mirror-boundary truncation tolerance",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lamb": "one when lamb is present",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "precision": "has_precision"
+      }
+    },
+    "spline_filter_real": {
+      "symbol": "scifort_signal_spline2d_spline_filter_real",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spline_filter_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "image to smooth",
+        "lmbda": "cubic smoothing parameter, default five",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lmbda": "one when lmbda is present"
+      },
+      "optional_scalars": {
+        "lmbda": "has_lmbda"
+      }
+    },
+    "spline_filter_complex": {
+      "symbol": "scifort_signal_spline2d_spline_filter_complex",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spline_filter_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "complex image to smooth",
+        "lmbda": "cubic smoothing parameter, default five",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lmbda": "one when lmbda is present"
+      },
+      "optional_scalars": {
+        "lmbda": "has_lmbda"
+      }
+    },
+    "symmetric_iir1": {
+      "symbol": "scifort_signal_spline2d_symmetric_iir1",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 1
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symmetric_iir1.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "signal with symmetric endpoints",
+        "r": "finite stable real pole, abs(r)<1",
+        "gain": "finite numerator of the symmetric filter",
+        "eps": "finite stopping threshold; nonpositive disables early truncation",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      }
+    },
+    "symmetric_iir2": {
+      "symbol": "scifort_signal_spline2d_symmetric_iir2",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 2
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symmetric_iir2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "input signal",
+        "r": "finite nonzero pole factor, 0<abs(r)<1",
+        "omega": "finite pole angle in radians with nonzero sine",
+        "eps": "finite stopping threshold; nonpositive disables early truncation",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_signal1": "caller dimension or exact result extent",
+    "n_signal2": "caller dimension or exact result extent",
+    "n_value1": "caller dimension or exact result extent",
+    "n_value2": "caller dimension or exact result extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_spline2d_generated.f90",
+    "header": "include/scifort_generated_signal_spline2d.h",
+    "coverage": "bindings/cabi_config/signal_spline2d_coverage.json",
+    "shape_documentation": "docs/signal_spline2d_shapes.md"
+  }
+}

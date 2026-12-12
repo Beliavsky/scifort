@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [signal-spline interfaces](../../docs/signal_spline_c_api.md) add all 36
+native real/complex coefficient, evaluation/grid, filtering and symmetric-IIR
+methods, with 13 conveniences and explicit 1D/2D coordinate conventions.
+
 The [relative-extrema and FIR-design interfaces](../../docs/extrema_design_c_api.md)
 add nine raw methods and eight conveniences, including pure comparisons,
 rank-one through rank-fifteen masks, 2D FIR design and Remez diagnostics.

@@ -262,7 +262,7 @@ contains
 
     ! SciPy sepfir2d uses edge-repeating (half-sample symmetric) reflection.
     ! The modulo also handles filters longer than the input dimension.
-    integer function mirror_index(i, n) result(j)
+    recursive integer function mirror_index(i, n) result(j)
         integer, intent(in) :: i !! possibly outside one-based index
         integer, intent(in) :: n !! nonempty dimension length
         integer :: q
@@ -275,10 +275,12 @@ contains
         end if
     end function mirror_index
 
-    function sepfir2d_real_core(x, hrow, hcol, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! real input image
-        real(dp), intent(in) :: hrow(:) !! odd horizontal FIR taps
-        real(dp), intent(in) :: hcol(:) !! odd vertical FIR taps
+    recursive function sepfir2d_real_core(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the successful result retains that shape.
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 are odd FIR lengths.
+        real(dp), intent(in) :: x(:,:) !! shape (nr,nc); real input image
+        real(dp), intent(in) :: hrow(:) !! shape (rh); odd horizontal FIR taps
+        real(dp), intent(in) :: hcol(:) !! shape (ch); odd vertical FIR taps
         integer, intent(out) :: status !! zero on success
         real(dp), allocatable :: y(:,:) !! filtered image
         real(dp), allocatable :: temp(:,:)
@@ -313,10 +315,12 @@ contains
         status = spatial_status_success
     end function sepfir2d_real_core
 
-    function sepfir2d_complex_core(x, hrow, hcol, status) result(y)
-        complex(dp), intent(in) :: x(:,:) !! complex input image
-        complex(dp), intent(in) :: hrow(:) !! odd horizontal FIR taps
-        complex(dp), intent(in) :: hcol(:) !! odd vertical FIR taps
+    recursive function sepfir2d_complex_core(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the successful result retains that shape.
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 are odd FIR lengths.
+        complex(dp), intent(in) :: x(:,:) !! shape (nr,nc); complex input image
+        complex(dp), intent(in) :: hrow(:) !! shape (rh); odd horizontal FIR taps
+        complex(dp), intent(in) :: hcol(:) !! shape (ch); odd vertical FIR taps
         integer, intent(out) :: status !! zero on success
         complex(dp), allocatable :: y(:,:) !! filtered image
         complex(dp), allocatable :: temp(:,:)
@@ -639,10 +643,12 @@ contains
         if (present(status)) status = code
     end function order_int_logical_3d
 
-    function sep_real_real_real(x, hrow, hcol, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! input image
-        real(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        real(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_real_real_real(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the successful result retains that shape.
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 are odd FIR lengths.
+        real(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
+        real(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        real(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -691,10 +697,12 @@ contains
         if (present(status)) status = code
     end function sep_real_complex_complex
 
-    function sep_complex_real_real(x, hrow, hcol, status) result(y)
-        complex(dp), intent(in) :: x(:,:) !! input image
-        real(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        real(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_complex_real_real(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the successful result retains that shape.
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 are odd FIR lengths.
+        complex(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
+        real(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        real(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code

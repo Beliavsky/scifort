@@ -426,6 +426,9 @@
     "signal_spectral_nd_complex",
     "signal_spectral_nd_real",
     "signal_spectral_real",
+    "signal_spline",
+    "signal_spline2d",
+    "signal_spline2d_eval",
     "signal_state_space",
     "signal_tf_normalize",
     "signal_timefreq_nd",
@@ -4006,6 +4009,30 @@
       "src/c_api/generated/signal_spectral_real_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_spline2d_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spline2d.f90"
+    ],
+    "src/c_api/generated/signal_spline2d_eval_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spline2d_eval.f90"
+    ],
+    "src/c_api/generated/signal_spline2d_eval_generated.f90": [
+      "src/c_api/generated/signal_spline2d_eval_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_spline2d_generated.f90": [
+      "src/c_api/generated/signal_spline2d_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_spline_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spline.f90"
+    ],
+    "src/c_api/generated/signal_spline_generated.f90": [
+      "src/c_api/generated/signal_spline_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_state_space_bridge.f90": [
       "src/kinds.f90",
       "src/signal_state_space.f90",
@@ -6288,6 +6315,9 @@
       "src/kinds.f90",
       "src/signal_lfilter.f90"
     ],
+    "src/signal_spatial.f90": [
+      "src/kinds.f90"
+    ],
     "src/signal_spectral.f90": [
       "src/kinds.f90",
       "src/signal_dpss.f90",
@@ -6301,6 +6331,18 @@
       "src/kinds.f90",
       "src/signal_spectral.f90",
       "src/signal_spectral_complex.f90"
+    ],
+    "src/signal_spline.f90": [
+      "src/kinds.f90"
+    ],
+    "src/signal_spline2d.f90": [
+      "src/kinds.f90",
+      "src/signal_spatial.f90",
+      "src/signal_spline.f90"
+    ],
+    "src/signal_spline2d_eval.f90": [
+      "src/kinds.f90",
+      "src/signal_spline.f90"
     ],
     "src/signal_state_space.f90": [
       "src/kinds.f90",
@@ -8544,6 +8586,9 @@
     "scifort_c_api_generated_signal_spectral_nd_complex": "src/c_api/generated/signal_spectral_nd_complex_generated.f90",
     "scifort_c_api_generated_signal_spectral_nd_real": "src/c_api/generated/signal_spectral_nd_real_generated.f90",
     "scifort_c_api_generated_signal_spectral_real": "src/c_api/generated/signal_spectral_real_generated.f90",
+    "scifort_c_api_generated_signal_spline": "src/c_api/generated/signal_spline_generated.f90",
+    "scifort_c_api_generated_signal_spline2d": "src/c_api/generated/signal_spline2d_generated.f90",
+    "scifort_c_api_generated_signal_spline2d_eval": "src/c_api/generated/signal_spline2d_eval_generated.f90",
     "scifort_c_api_generated_signal_state_space": "src/c_api/generated/signal_state_space_generated.f90",
     "scifort_c_api_generated_signal_tf_normalize": "src/c_api/generated/signal_tf_normalize_generated.f90",
     "scifort_c_api_generated_signal_timefreq_nd": "src/c_api/generated/signal_timefreq_nd_generated.f90",
@@ -9198,6 +9243,7 @@
     "scifort_signal_short_time_fft_bridge": "src/c_api/generated/signal_short_time_fft_bridge.f90",
     "scifort_signal_sos": "src/signal_sos.f90",
     "scifort_signal_sos_filter_bridge": "src/c_api/generated/signal_sos_filter_bridge.f90",
+    "scifort_signal_spatial": "src/signal_spatial.f90",
     "scifort_signal_spectral": "src/signal_spectral.f90",
     "scifort_signal_spectral_complex": "src/signal_spectral_complex.f90",
     "scifort_signal_spectral_complex_bridge": "src/c_api/generated/signal_spectral_complex_bridge.f90",
@@ -9205,6 +9251,12 @@
     "scifort_signal_spectral_nd_complex_bridge": "src/c_api/generated/signal_spectral_nd_complex_bridge.f90",
     "scifort_signal_spectral_nd_real_bridge": "src/c_api/generated/signal_spectral_nd_real_bridge.f90",
     "scifort_signal_spectral_real_bridge": "src/c_api/generated/signal_spectral_real_bridge.f90",
+    "scifort_signal_spline": "src/signal_spline.f90",
+    "scifort_signal_spline2d": "src/signal_spline2d.f90",
+    "scifort_signal_spline2d_bridge": "src/c_api/generated/signal_spline2d_bridge.f90",
+    "scifort_signal_spline2d_eval": "src/signal_spline2d_eval.f90",
+    "scifort_signal_spline2d_eval_bridge": "src/c_api/generated/signal_spline2d_eval_bridge.f90",
+    "scifort_signal_spline_bridge": "src/c_api/generated/signal_spline_bridge.f90",
     "scifort_signal_state_space": "src/signal_state_space.f90",
     "scifort_signal_state_space_bridge": "src/c_api/generated/signal_state_space_bridge.f90",
     "scifort_signal_stft_stream": "src/signal_stft_stream.f90",
@@ -10169,6 +10221,12 @@
     "src/c_api/generated/signal_spectral_nd_real_generated.f90": "edb22ac5abe853a6f0105215903c8abd792a0bcef38550ab5de933846999a609",
     "src/c_api/generated/signal_spectral_real_bridge.f90": "be51d343cf8bdd3d66a3d18a218d0d367ca0cc2300505aac54de1ee2880b605a",
     "src/c_api/generated/signal_spectral_real_generated.f90": "aa77f2514287fd2c11a2fd97a48f797a7d83ebade137c7ecbc469776eaa667b4",
+    "src/c_api/generated/signal_spline2d_bridge.f90": "68b78ec851548db0e65f632cc1f2537ddcfa849d1c798762d855fcd44c0ed073",
+    "src/c_api/generated/signal_spline2d_eval_bridge.f90": "b16bb5c4911f6f409845908170d7a088278e1c1dc89a83cfec0c34ec01b75ae1",
+    "src/c_api/generated/signal_spline2d_eval_generated.f90": "92d2d728a96196cfcf1abbd6419a6911696e0ba17b75eec3bc6ea40a83b8ba7e",
+    "src/c_api/generated/signal_spline2d_generated.f90": "cdf756b528f895347ea24fcbc29f2af39eaa13824a557b98b36e7cd0222a403f",
+    "src/c_api/generated/signal_spline_bridge.f90": "c26dc9f3327b359f4ad240b508e543791ccfa8f75d7a001094865bbcc9337387",
+    "src/c_api/generated/signal_spline_generated.f90": "75dc618f9e2f73fdb3002d9c38543ba76bc0e55f72195729f50514da6c2c540e",
     "src/c_api/generated/signal_state_space_bridge.f90": "071556ef116c79676bcfa2e33e7f376bdd1959971e53b29e124832b722f15a86",
     "src/c_api/generated/signal_state_space_generated.f90": "ce50b9e11cf271934019934681d478cd689d1a12654adc33ef8ae16b642e2f7b",
     "src/c_api/generated/signal_tf_normalize_bridge.f90": "8eaf95ed765208f3663c8b2ce17bef7a89a301b12e20d9e824c0b7eed0461d6f",
@@ -10592,9 +10650,13 @@
     "src/signal_savgol.f90": "90263d339bf86742ade42a1766cfc286d3a3043fdf5bffb9f4d0a542ce119baa",
     "src/signal_short_time_fft.f90": "21e854a619e78bf3ab2fa82548acb628c35c62b658dc50eeebc80981c87082cb",
     "src/signal_sos.f90": "767722254950ff90a192555e9debf518928c5ca2a331fda23a59c71c8e47629f",
+    "src/signal_spatial.f90": "b115c0b3fcdb39e4b57f6cc3050411688ffbce1e17f645f43dd5d654f298c86d",
     "src/signal_spectral.f90": "b315920e040d1441038bd3af9be435c5cfbbfce1075cdc1a9d46ffc991c10ccc",
     "src/signal_spectral_complex.f90": "8fd4ec33639f39032b25e2ad02926cc0157201642301aab6722ceb0b7cb3773d",
     "src/signal_spectral_nd.f90": "4ede28283566f877aaeb71b264d6a6e7b0840e557facc4994805ed41299deaca",
+    "src/signal_spline.f90": "aa5f4caa3c9bdd746d66c772a3ebc2152fdc5da75b4b74e8157e08a5a1498de8",
+    "src/signal_spline2d.f90": "80ba55265b4d7a42ced50052dba3b14cfc43a8c41ebaedf8e92a0e9b55140968",
+    "src/signal_spline2d_eval.f90": "b09295b552417bd1d7c3b86acc14fcef80d6ee54ac507b59d87696f896ea9de0",
     "src/signal_state_space.f90": "2b337f25cd8bc3ceb3f40d1cc059a09e3da83fca3fa318c016baa7a13068c492",
     "src/signal_stft_stream.f90": "8ea43d15f3e0bdbbf2b6137b208cd6969bc6cc8f53ec494d44a99d58ce78d33d",
     "src/signal_stream_multi.f90": "bde54f330dfb46592f42f0ce725b5ab5d197f938a7c5700d672a191d63d291e4",
@@ -12227,6 +12289,16 @@
     "src/c_api/generated/signal_spectral_nd_real_generated.f90",
     "src/c_api/generated/signal_spectral_real_bridge.f90",
     "src/c_api/generated/signal_spectral_real_generated.f90",
+    "src/signal_spline.f90",
+    "src/signal_spline2d_eval.f90",
+    "src/c_api/generated/signal_spline2d_eval_bridge.f90",
+    "src/c_api/generated/signal_spline2d_eval_generated.f90",
+    "src/signal_spatial.f90",
+    "src/signal_spline2d.f90",
+    "src/c_api/generated/signal_spline2d_bridge.f90",
+    "src/c_api/generated/signal_spline2d_generated.f90",
+    "src/c_api/generated/signal_spline_bridge.f90",
+    "src/c_api/generated/signal_spline_generated.f90",
     "src/c_api/generated/signal_state_space_bridge.f90",
     "src/c_api/generated/signal_state_space_generated.f90",
     "src/signal_tf_normalize.f90",

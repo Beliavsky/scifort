@@ -34543,6 +34543,128 @@
           "n_weight1": 0
         }
       }
+    },
+    "signal_spline": {
+      "manifests": [
+        "bindings/cabi_config/signal_spline.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "cubic_coeff_real": {
+          "n_value1": 0
+        },
+        "cubic_coeff_complex": {
+          "n_value1": 0
+        },
+        "quadratic_coeff_real": {
+          "n_value1": 0
+        },
+        "quadratic_coeff_complex": {
+          "n_value1": 0
+        },
+        "cubic_eval_real": {
+          "n_value1": 0
+        },
+        "cubic_eval_complex": {
+          "n_value1": 0
+        },
+        "quadratic_eval_real": {
+          "n_value1": 0
+        },
+        "quadratic_eval_complex": {
+          "n_value1": 0
+        }
+      }
+    },
+    "signal_spline2d": {
+      "manifests": [
+        "bindings/cabi_config/signal_spline2d.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "cspline2d_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "cspline2d_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "qspline2d_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "qspline2d_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "spline_filter_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "spline_filter_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "symmetric_iir1": {
+          "n_value1": 0
+        },
+        "symmetric_iir2": {
+          "n_value1": 0
+        }
+      }
+    },
+    "signal_spline2d_eval": {
+      "manifests": [
+        "bindings/cabi_config/signal_spline2d_eval.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "c_eval_real_vector": {
+          "n_value1": 0
+        },
+        "c_eval_real_matrix": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "c_eval_complex_vector": {
+          "n_value1": 0
+        },
+        "c_eval_complex_matrix": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "c_grid_real_matrix": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "c_grid_complex_matrix": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "q_eval_real_vector": {
+          "n_value1": 0
+        },
+        "q_eval_real_matrix": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "q_eval_complex_vector": {
+          "n_value1": 0
+        },
+        "q_eval_complex_matrix": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "q_grid_real_matrix": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "q_grid_complex_matrix": {
+          "n_value1": 0,
+          "n_value2": 0
+        }
+      }
     }
   },
   "reduction_facades": {

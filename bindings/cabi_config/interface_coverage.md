@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5280 |
+| exports | 5316 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3974 |
+| array_adapters | 4010 |
 | elementwise | 1192 |
-| python | 5166 |
+| python | 5202 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4937,6 +4937,42 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_spectral_real_bridge | spectrogram |  |  | scifort_signal_spectral_real_spectrogram |  | signal_spectral_real.spectrogram |
 | scifort_signal_spectral_real_bridge | stft |  |  | scifort_signal_spectral_real_stft |  | signal_spectral_real.stft |
 | scifort_signal_spectral_real_bridge | welch |  |  | scifort_signal_spectral_real_welch |  | signal_spectral_real.welch |
+| scifort_signal_spline2d_bridge | cspline2d_complex |  |  | scifort_signal_spline2d_cspline2d_complex |  | signal_spline2d.cspline2d_complex |
+| scifort_signal_spline2d_bridge | cspline2d_real |  |  | scifort_signal_spline2d_cspline2d_real |  | signal_spline2d.cspline2d_real |
+| scifort_signal_spline2d_bridge | qspline2d_complex |  |  | scifort_signal_spline2d_qspline2d_complex |  | signal_spline2d.qspline2d_complex |
+| scifort_signal_spline2d_bridge | qspline2d_real |  |  | scifort_signal_spline2d_qspline2d_real |  | signal_spline2d.qspline2d_real |
+| scifort_signal_spline2d_bridge | spline_filter_complex |  |  | scifort_signal_spline2d_spline_filter_complex |  | signal_spline2d.spline_filter_complex |
+| scifort_signal_spline2d_bridge | spline_filter_real |  |  | scifort_signal_spline2d_spline_filter_real |  | signal_spline2d.spline_filter_real |
+| scifort_signal_spline2d_bridge | symmetric_iir1 |  |  | scifort_signal_spline2d_symmetric_iir1 |  | signal_spline2d.symmetric_iir1 |
+| scifort_signal_spline2d_bridge | symmetric_iir2 |  |  | scifort_signal_spline2d_symmetric_iir2 |  | signal_spline2d.symmetric_iir2 |
+| scifort_signal_spline2d_eval_bridge | c_eval_complex_matrix |  |  | scifort_signal_spline2d_eval_c_eval_complex_matrix |  | signal_spline2d_eval.c_eval_complex_matrix |
+| scifort_signal_spline2d_eval_bridge | c_eval_complex_scalar |  |  | scifort_signal_spline2d_eval_c_eval_complex_scalar |  | signal_spline2d_eval.c_eval_complex_scalar |
+| scifort_signal_spline2d_eval_bridge | c_eval_complex_vector |  |  | scifort_signal_spline2d_eval_c_eval_complex_vector |  | signal_spline2d_eval.c_eval_complex_vector |
+| scifort_signal_spline2d_eval_bridge | c_eval_real_matrix |  |  | scifort_signal_spline2d_eval_c_eval_real_matrix |  | signal_spline2d_eval.c_eval_real_matrix |
+| scifort_signal_spline2d_eval_bridge | c_eval_real_scalar |  |  | scifort_signal_spline2d_eval_c_eval_real_scalar |  | signal_spline2d_eval.c_eval_real_scalar |
+| scifort_signal_spline2d_eval_bridge | c_eval_real_vector |  |  | scifort_signal_spline2d_eval_c_eval_real_vector |  | signal_spline2d_eval.c_eval_real_vector |
+| scifort_signal_spline2d_eval_bridge | c_grid_complex_matrix |  |  | scifort_signal_spline2d_eval_c_grid_complex_matrix |  | signal_spline2d_eval.c_grid_complex_matrix |
+| scifort_signal_spline2d_eval_bridge | c_grid_real_matrix |  |  | scifort_signal_spline2d_eval_c_grid_real_matrix |  | signal_spline2d_eval.c_grid_real_matrix |
+| scifort_signal_spline2d_eval_bridge | q_eval_complex_matrix |  |  | scifort_signal_spline2d_eval_q_eval_complex_matrix |  | signal_spline2d_eval.q_eval_complex_matrix |
+| scifort_signal_spline2d_eval_bridge | q_eval_complex_scalar |  |  | scifort_signal_spline2d_eval_q_eval_complex_scalar |  | signal_spline2d_eval.q_eval_complex_scalar |
+| scifort_signal_spline2d_eval_bridge | q_eval_complex_vector |  |  | scifort_signal_spline2d_eval_q_eval_complex_vector |  | signal_spline2d_eval.q_eval_complex_vector |
+| scifort_signal_spline2d_eval_bridge | q_eval_real_matrix |  |  | scifort_signal_spline2d_eval_q_eval_real_matrix |  | signal_spline2d_eval.q_eval_real_matrix |
+| scifort_signal_spline2d_eval_bridge | q_eval_real_scalar |  |  | scifort_signal_spline2d_eval_q_eval_real_scalar |  | signal_spline2d_eval.q_eval_real_scalar |
+| scifort_signal_spline2d_eval_bridge | q_eval_real_vector |  |  | scifort_signal_spline2d_eval_q_eval_real_vector |  | signal_spline2d_eval.q_eval_real_vector |
+| scifort_signal_spline2d_eval_bridge | q_grid_complex_matrix |  |  | scifort_signal_spline2d_eval_q_grid_complex_matrix |  | signal_spline2d_eval.q_grid_complex_matrix |
+| scifort_signal_spline2d_eval_bridge | q_grid_real_matrix |  |  | scifort_signal_spline2d_eval_q_grid_real_matrix |  | signal_spline2d_eval.q_grid_real_matrix |
+| scifort_signal_spline_bridge | cubic_coeff_complex |  |  | scifort_signal_spline_cubic_coeff_complex |  | signal_spline.cubic_coeff_complex |
+| scifort_signal_spline_bridge | cubic_coeff_real |  |  | scifort_signal_spline_cubic_coeff_real |  | signal_spline.cubic_coeff_real |
+| scifort_signal_spline_bridge | cubic_eval_complex |  |  | scifort_signal_spline_cubic_eval_complex |  | signal_spline.cubic_eval_complex |
+| scifort_signal_spline_bridge | cubic_eval_complex_scalar |  |  | scifort_signal_spline_cubic_eval_complex_scalar |  | signal_spline.cubic_eval_complex_scalar |
+| scifort_signal_spline_bridge | cubic_eval_real |  |  | scifort_signal_spline_cubic_eval_real |  | signal_spline.cubic_eval_real |
+| scifort_signal_spline_bridge | cubic_eval_real_scalar |  |  | scifort_signal_spline_cubic_eval_real_scalar |  | signal_spline.cubic_eval_real_scalar |
+| scifort_signal_spline_bridge | quadratic_coeff_complex |  |  | scifort_signal_spline_quadratic_coeff_complex |  | signal_spline.quadratic_coeff_complex |
+| scifort_signal_spline_bridge | quadratic_coeff_real |  |  | scifort_signal_spline_quadratic_coeff_real |  | signal_spline.quadratic_coeff_real |
+| scifort_signal_spline_bridge | quadratic_eval_complex |  |  | scifort_signal_spline_quadratic_eval_complex |  | signal_spline.quadratic_eval_complex |
+| scifort_signal_spline_bridge | quadratic_eval_complex_scalar |  |  | scifort_signal_spline_quadratic_eval_complex_scalar |  | signal_spline.quadratic_eval_complex_scalar |
+| scifort_signal_spline_bridge | quadratic_eval_real |  |  | scifort_signal_spline_quadratic_eval_real |  | signal_spline.quadratic_eval_real |
+| scifort_signal_spline_bridge | quadratic_eval_real_scalar |  |  | scifort_signal_spline_quadratic_eval_real_scalar |  | signal_spline.quadratic_eval_real_scalar |
 | scifort_signal_state_space_bridge | ss2tf_complex |  |  | scifort_signal_state_space_ss2tf_complex |  | signal_state_space.ss2tf_complex |
 | scifort_signal_state_space_bridge | ss2tf_real |  |  | scifort_signal_state_space_ss2tf_real |  | signal_state_space.ss2tf_real |
 | scifort_signal_state_space_bridge | ss2zpk_complex |  |  | scifort_signal_state_space_ss2zpk_complex |  | signal_state_space.ss2zpk_complex |

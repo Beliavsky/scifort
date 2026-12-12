@@ -1,0 +1,1333 @@
+{
+  "generated_symbol_count": 16,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "coeff": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_rows2",
+        "n_cols1",
+        "n_cols2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_cols2": 0,
+        "n_rows1": 0,
+        "n_rows2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "c_eval_complex_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_cols2": {
+            "argument": "cols",
+            "axis": 2
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_rows2": {
+            "argument": "rows",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_cols2": 0,
+          "n_rows1": 0,
+          "n_rows2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1",
+          "n_cols2"
+        ],
+        "rows": [
+          "n_rows1",
+          "n_rows2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_c_eval_complex_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "coeff": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "c_eval_complex_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_c_eval_complex_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "coeff": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_cols1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_rows1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "c_eval_complex_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_rows1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_c_eval_complex_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_rows2",
+        "n_cols1",
+        "n_cols2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_cols2": 0,
+        "n_rows1": 0,
+        "n_rows2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "c_eval_real_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_cols2": {
+            "argument": "cols",
+            "axis": 2
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_rows2": {
+            "argument": "rows",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_cols2": 0,
+          "n_rows1": 0,
+          "n_rows2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1",
+          "n_cols2"
+        ],
+        "rows": [
+          "n_rows1",
+          "n_rows2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_c_eval_real_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "c_eval_real_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_c_eval_real_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_cols1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_rows1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "c_eval_real_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_rows1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_c_eval_real_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "coeff": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_cols1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_rows1": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "c_grid_complex_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_rows1": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_c_grid_complex_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_cols1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_rows1": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "c_grid_real_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_rows1": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_c_grid_real_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "coeff": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_rows2",
+        "n_cols1",
+        "n_cols2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_cols2": 0,
+        "n_rows1": 0,
+        "n_rows2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "q_eval_complex_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_cols2": {
+            "argument": "cols",
+            "axis": 2
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_rows2": {
+            "argument": "rows",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_cols2": 0,
+          "n_rows1": 0,
+          "n_rows2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1",
+          "n_cols2"
+        ],
+        "rows": [
+          "n_rows1",
+          "n_rows2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_q_eval_complex_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "coeff": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "q_eval_complex_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_q_eval_complex_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "coeff": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_cols1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_rows1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "q_eval_complex_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_rows1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_q_eval_complex_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_rows2",
+        "n_cols1",
+        "n_cols2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_cols2": 0,
+        "n_rows1": 0,
+        "n_rows2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "q_eval_real_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_cols2": {
+            "argument": "cols",
+            "axis": 2
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_rows2": {
+            "argument": "rows",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_cols2": 0,
+          "n_rows1": 0,
+          "n_rows2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1",
+          "n_cols2"
+        ],
+        "rows": [
+          "n_rows1",
+          "n_rows2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_q_eval_real_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "q_eval_real_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_q_eval_real_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_cols1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_rows1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "q_eval_real_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_rows1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_q_eval_real_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "coeff": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_cols1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_rows1": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "q_grid_complex_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_rows1": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_q_grid_complex_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "coeff",
+        "rows",
+        "cols",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_coeff1",
+        "n_coeff2",
+        "n_rows1",
+        "n_cols1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_coeff1": 0,
+        "n_coeff2": 0,
+        "n_cols1": 0,
+        "n_rows1": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "q_grid_real_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coeff1": {
+            "argument": "coeff",
+            "axis": 1
+          },
+          "n_coeff2": {
+            "argument": "coeff",
+            "axis": 2
+          },
+          "n_cols1": {
+            "argument": "cols",
+            "axis": 1
+          },
+          "n_rows1": {
+            "argument": "rows",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_coeff1": 0,
+          "n_coeff2": 0,
+          "n_cols1": 0,
+          "n_rows1": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "n_coeff1",
+          "n_coeff2"
+        ],
+        "cols": [
+          "n_cols1"
+        ],
+        "rows": [
+          "n_rows1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_eval_q_grid_real_matrix"
+      ]
+    }
+  ],
+  "public_api_count": 16,
+  "source": "src/c_api/generated/signal_spline2d_eval_bridge.f90",
+  "source_sha256": "b16bb5c4911f6f409845908170d7a088278e1c1dc89a83cfec0c34ec01b75ae1"
+}

@@ -1,0 +1,573 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "precision": "has_precision"
+      },
+      "procedure": "cspline2d_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_cspline2d_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "precision": "has_precision"
+      },
+      "procedure": "cspline2d_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_cspline2d_real"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "precision": "has_precision"
+      },
+      "procedure": "qspline2d_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_qspline2d_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "precision": "has_precision"
+      },
+      "procedure": "qspline2d_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_qspline2d_real"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "has_lmbda",
+        "lmbda",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lmbda": "has_lmbda"
+      },
+      "procedure": "spline_filter_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_spline_filter_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "has_lmbda",
+        "lmbda",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lmbda": "has_lmbda"
+      },
+      "procedure": "spline_filter_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_spline_filter_real"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "r",
+        "gain",
+        "eps",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 1,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "symmetric_iir1",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 1,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_symmetric_iir1"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "r",
+        "omega",
+        "eps",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 2,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "symmetric_iir2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 2,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline2d_symmetric_iir2"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/signal_spline2d_bridge.f90",
+  "source_sha256": "68b78ec851548db0e65f632cc1f2537ddcfa849d1c798762d855fcd44c0ed073"
+}

@@ -37,8 +37,10 @@ module scifort_signal_spline
 
 contains
 
-    function cubic_coeff_real(signal, lamb, status) result(coeff)
-        real(dp), intent(in) :: signal(:) !! sampled real signal
+    recursive function cubic_coeff_real(signal, lamb, status) result(coeff)
+        !! n=size(signal)>=1; a successful coefficient result has n entries.
+        !! Positive cubic smoothing requires n>=3 and lamb>1/144; unstable derived poles are rejected.
+        real(dp), intent(in) :: signal(:) !! shape (n); sampled real signal
         real(dp), intent(in), optional :: lamb !! nonnegative cubic smoothing parameter, default zero
         integer, intent(out), optional :: status !! status, zero on success
         real(dp), allocatable :: coeff(:)
@@ -50,8 +52,9 @@ contains
         if (present(status)) status = code
     end function cubic_coeff_real
 
-    function quadratic_coeff_real(signal, lamb, status) result(coeff)
-        real(dp), intent(in) :: signal(:) !! sampled real signal
+    recursive function quadratic_coeff_real(signal, lamb, status) result(coeff)
+        !! n=size(signal)>=1; a successful coefficient result has n entries.
+        real(dp), intent(in) :: signal(:) !! shape (n); sampled real signal
         real(dp), intent(in), optional :: lamb !! must be zero, as in SciPy
         integer, intent(out), optional :: status !! status, zero on success
         real(dp), allocatable :: coeff(:)
@@ -63,8 +66,10 @@ contains
         if (present(status)) status = code
     end function quadratic_coeff_real
 
-    function cubic_coeff_complex(signal, lamb, status) result(coeff)
-        complex(dp), intent(in) :: signal(:) !! sampled complex signal
+    recursive function cubic_coeff_complex(signal, lamb, status) result(coeff)
+        !! n=size(signal)>=1; a successful coefficient result has n entries.
+        !! Positive cubic smoothing requires n>=3 and lamb>1/144; unstable derived poles are rejected.
+        complex(dp), intent(in) :: signal(:) !! shape (n); sampled complex signal
         real(dp), intent(in), optional :: lamb !! nonnegative cubic smoothing parameter, default zero
         integer, intent(out), optional :: status !! status, zero on success
         complex(dp), allocatable :: coeff(:)
@@ -74,8 +79,9 @@ contains
         if (present(status)) status = code
     end function cubic_coeff_complex
 
-    function quadratic_coeff_complex(signal, lamb, status) result(coeff)
-        complex(dp), intent(in) :: signal(:) !! sampled complex signal
+    recursive function quadratic_coeff_complex(signal, lamb, status) result(coeff)
+        !! n=size(signal)>=1; a successful coefficient result has n entries.
+        complex(dp), intent(in) :: signal(:) !! shape (n); sampled complex signal
         real(dp), intent(in), optional :: lamb !! must be zero, as in SciPy
         integer, intent(out), optional :: status !! status, zero on success
         complex(dp), allocatable :: coeff(:)
@@ -85,8 +91,10 @@ contains
         if (present(status)) status = code
     end function quadratic_coeff_complex
 
-    function spline_coeff_core(signal, degree, lamb, status) result(coeff)
-        complex(dp), intent(in) :: signal(:) !! sampled values
+    recursive function spline_coeff_core(signal, degree, lamb, status) result(coeff)
+        !! n=size(signal)>=1; a successful coefficient result has n entries.
+        !! Positive cubic smoothing requires n>=3 and lamb>1/144; unstable derived poles are rejected.
+        complex(dp), intent(in) :: signal(:) !! shape (n); sampled values
         integer, intent(in) :: degree !! spline degree, two or three
         real(dp), intent(in), optional :: lamb !! cubic smoothing, or zero for interpolation
         integer, intent(out) :: status !! zero on success
@@ -156,8 +164,9 @@ contains
         status = spline_status_success
     end function spline_coeff_core
 
-    function smooth_cubic(signal, lam) result(coeff)
-        complex(dp), intent(in) :: signal(:) !! sampled signal
+    recursive function smooth_cubic(signal, lam) result(coeff)
+        !! n=size(signal)>=2; callers use n>=3 for the public smoothing API.
+        complex(dp), intent(in) :: signal(:) !! shape (n); sampled signal
         real(dp), intent(in) :: lam !! cubic smoothing coefficient above 1/144
         complex(dp), allocatable :: coeff(:)
         complex(dp), allocatable :: forward(:)
@@ -214,7 +223,7 @@ contains
             coeff(i) = gain * forward(i) + a * coeff(i+1) - b * coeff(i+2)
         end do
     contains
-        real(dp) function hs(k) result(value)
+        recursive real(dp) function hs(k) result(value)
             integer, intent(in) :: k !! offset from spline knot
             integer :: m
             m = abs(k)
@@ -222,9 +231,11 @@ contains
         end function hs
     end function smooth_cubic
 
-    function cubic_eval_real(cj, newx, dx, x0, status) result(res)
-        real(dp), intent(in) :: cj(:) !! cubic spline coefficients
-        real(dp), intent(in) :: newx(:) !! positions at which to evaluate
+    recursive function cubic_eval_real(cj, newx, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        !! m=size(newx)>=0; empty query vectors are permitted and return empty results.
+        real(dp), intent(in) :: cj(:) !! shape (n); cubic spline coefficients
+        real(dp), intent(in) :: newx(:) !! shape (m); positions at which to evaluate
         real(dp), intent(in), optional :: dx !! original knot spacing, default one
         real(dp), intent(in), optional :: x0 !! original knot origin, default zero
         integer, intent(out), optional :: status !! zero on success
@@ -236,9 +247,11 @@ contains
         if (present(status)) status = code
     end function cubic_eval_real
 
-    function quadratic_eval_real(cj, newx, dx, x0, status) result(res)
-        real(dp), intent(in) :: cj(:) !! quadratic spline coefficients
-        real(dp), intent(in) :: newx(:) !! positions at which to evaluate
+    recursive function quadratic_eval_real(cj, newx, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        !! m=size(newx)>=0; empty query vectors are permitted and return empty results.
+        real(dp), intent(in) :: cj(:) !! shape (n); quadratic spline coefficients
+        real(dp), intent(in) :: newx(:) !! shape (m); positions at which to evaluate
         real(dp), intent(in), optional :: dx !! original knot spacing, default one
         real(dp), intent(in), optional :: x0 !! original knot origin, default zero
         integer, intent(out), optional :: status !! zero on success
@@ -250,9 +263,11 @@ contains
         if (present(status)) status = code
     end function quadratic_eval_real
 
-    function cubic_eval_complex(cj, newx, dx, x0, status) result(res)
-        complex(dp), intent(in) :: cj(:) !! cubic spline coefficients
-        real(dp), intent(in) :: newx(:) !! positions at which to evaluate
+    recursive function cubic_eval_complex(cj, newx, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        !! m=size(newx)>=0; empty query vectors are permitted and return empty results.
+        complex(dp), intent(in) :: cj(:) !! shape (n); cubic spline coefficients
+        real(dp), intent(in) :: newx(:) !! shape (m); positions at which to evaluate
         real(dp), intent(in), optional :: dx !! original knot spacing, default one
         real(dp), intent(in), optional :: x0 !! original knot origin, default zero
         integer, intent(out), optional :: status !! zero on success
@@ -262,9 +277,11 @@ contains
         if (present(status)) status = code
     end function cubic_eval_complex
 
-    function quadratic_eval_complex(cj, newx, dx, x0, status) result(res)
-        complex(dp), intent(in) :: cj(:) !! quadratic spline coefficients
-        real(dp), intent(in) :: newx(:) !! positions at which to evaluate
+    recursive function quadratic_eval_complex(cj, newx, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        !! m=size(newx)>=0; empty query vectors are permitted and return empty results.
+        complex(dp), intent(in) :: cj(:) !! shape (n); quadratic spline coefficients
+        real(dp), intent(in) :: newx(:) !! shape (m); positions at which to evaluate
         real(dp), intent(in), optional :: dx !! original knot spacing, default one
         real(dp), intent(in), optional :: x0 !! original knot origin, default zero
         integer, intent(out), optional :: status !! zero on success
@@ -274,9 +291,11 @@ contains
         if (present(status)) status = code
     end function quadratic_eval_complex
 
-    function spline_eval_core(cj, newx, degree, dx, x0, status) result(res)
-        complex(dp), intent(in) :: cj(:) !! spline coefficients
-        real(dp), intent(in) :: newx(:) !! physical knot locations for evaluation
+    recursive function spline_eval_core(cj, newx, degree, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        !! m=size(newx)>=0; empty query vectors are permitted and return empty results.
+        complex(dp), intent(in) :: cj(:) !! shape (n); spline coefficients
+        real(dp), intent(in) :: newx(:) !! shape (m); physical knot locations for evaluation
         integer, intent(in) :: degree !! spline degree
         real(dp), intent(in), optional :: dx !! knot spacing, default one
         real(dp), intent(in), optional :: x0 !! origin, default zero
@@ -318,8 +337,9 @@ contains
         status = spline_status_success
     end function spline_eval_core
 
-    pure complex(dp) function eval_at(cj, x, degree) result(value)
-        complex(dp), intent(in) :: cj(:) !! spline coefficients
+    recursive pure complex(dp) function eval_at(cj, x, degree) result(value)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        complex(dp), intent(in) :: cj(:) !! shape (n); spline coefficients
         real(dp), intent(in) :: x !! reflected coordinate in [0, n-1]
         integer, intent(in) :: degree !! spline order
         real(dp) :: t
@@ -349,8 +369,9 @@ contains
         end do
     end function eval_at
 
-    function cubic_eval_real_scalar(cj, newx, dx, x0, status) result(res)
-        real(dp), intent(in) :: cj(:) !! cubic spline coefficients
+    recursive function cubic_eval_real_scalar(cj, newx, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        real(dp), intent(in) :: cj(:) !! shape (n); cubic spline coefficients
         real(dp), intent(in) :: newx !! evaluation coordinate
         real(dp), intent(in), optional :: dx !! knot spacing
         real(dp), intent(in), optional :: x0 !! knot origin
@@ -364,8 +385,9 @@ contains
         if (present(status)) status = code
     end function cubic_eval_real_scalar
 
-    function quadratic_eval_real_scalar(cj, newx, dx, x0, status) result(res)
-        real(dp), intent(in) :: cj(:) !! quadratic spline coefficients
+    recursive function quadratic_eval_real_scalar(cj, newx, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        real(dp), intent(in) :: cj(:) !! shape (n); quadratic spline coefficients
         real(dp), intent(in) :: newx !! evaluation coordinate
         real(dp), intent(in), optional :: dx !! knot spacing
         real(dp), intent(in), optional :: x0 !! knot origin
@@ -379,8 +401,9 @@ contains
         if (present(status)) status = code
     end function quadratic_eval_real_scalar
 
-    function cubic_eval_complex_scalar(cj, newx, dx, x0, status) result(res)
-        complex(dp), intent(in) :: cj(:) !! cubic spline coefficients
+    recursive function cubic_eval_complex_scalar(cj, newx, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        complex(dp), intent(in) :: cj(:) !! shape (n); cubic spline coefficients
         real(dp), intent(in) :: newx !! evaluation coordinate
         real(dp), intent(in), optional :: dx !! knot spacing
         real(dp), intent(in), optional :: x0 !! knot origin
@@ -394,8 +417,9 @@ contains
         if (present(status)) status = code
     end function cubic_eval_complex_scalar
 
-    function quadratic_eval_complex_scalar(cj, newx, dx, x0, status) result(res)
-        complex(dp), intent(in) :: cj(:) !! quadratic spline coefficients
+    recursive function quadratic_eval_complex_scalar(cj, newx, dx, x0, status) result(res)
+        !! n=size(cj)>=1; coefficient values must be finite.
+        complex(dp), intent(in) :: cj(:) !! shape (n); quadratic spline coefficients
         real(dp), intent(in) :: newx !! evaluation coordinate
         real(dp), intent(in), optional :: dx !! knot spacing
         real(dp), intent(in), optional :: x0 !! knot origin

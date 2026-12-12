@@ -1,0 +1,489 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_spline_bridge.f90",
+  "module": "scifort_signal_spline_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_spline",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_SPLINE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "cubic_coeff_real": {
+      "symbol": "scifort_signal_spline_cubic_coeff_real",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cubic_coeff_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "sampled real signal",
+        "lamb": "nonnegative cubic smoothing parameter, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lamb": "one when lamb is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb"
+      }
+    },
+    "cubic_coeff_complex": {
+      "symbol": "scifort_signal_spline_cubic_coeff_complex",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cubic_coeff_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "sampled complex signal",
+        "lamb": "nonnegative cubic smoothing parameter, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lamb": "one when lamb is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb"
+      }
+    },
+    "quadratic_coeff_real": {
+      "symbol": "scifort_signal_spline_quadratic_coeff_real",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native quadratic_coeff_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "sampled real signal",
+        "lamb": "must be zero, as in SciPy",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lamb": "one when lamb is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb"
+      }
+    },
+    "quadratic_coeff_complex": {
+      "symbol": "scifort_signal_spline_quadratic_coeff_complex",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native quadratic_coeff_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "sampled complex signal",
+        "lamb": "must be zero, as in SciPy",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_lamb": "one when lamb is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb"
+      }
+    },
+    "cubic_eval_real": {
+      "symbol": "scifort_signal_spline_cubic_eval_real",
+      "dimensions": [
+        {
+          "name": "n_cj1",
+          "minimum": 0
+        },
+        {
+          "name": "n_newx1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cubic_eval_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cj": "cubic spline coefficients",
+        "newx": "positions at which to evaluate",
+        "dx": "original knot spacing, default one",
+        "x0": "original knot origin, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_dx": "one when dx is present",
+        "has_x0": "one when x0 is present"
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      }
+    },
+    "cubic_eval_complex": {
+      "symbol": "scifort_signal_spline_cubic_eval_complex",
+      "dimensions": [
+        {
+          "name": "n_cj1",
+          "minimum": 0
+        },
+        {
+          "name": "n_newx1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cubic_eval_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cj": "cubic spline coefficients",
+        "newx": "positions at which to evaluate",
+        "dx": "original knot spacing, default one",
+        "x0": "original knot origin, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_dx": "one when dx is present",
+        "has_x0": "one when x0 is present"
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      }
+    },
+    "cubic_eval_real_scalar": {
+      "symbol": "scifort_signal_spline_cubic_eval_real_scalar",
+      "dimensions": [
+        {
+          "name": "n_cj1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cubic_eval_real_scalar.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cj": "cubic spline coefficients",
+        "newx": "evaluation coordinate",
+        "dx": "knot spacing",
+        "x0": "knot origin",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_dx": "one when dx is present",
+        "has_x0": "one when x0 is present"
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      }
+    },
+    "cubic_eval_complex_scalar": {
+      "symbol": "scifort_signal_spline_cubic_eval_complex_scalar",
+      "dimensions": [
+        {
+          "name": "n_cj1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cubic_eval_complex_scalar.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cj": "cubic spline coefficients",
+        "newx": "evaluation coordinate",
+        "dx": "knot spacing",
+        "x0": "knot origin",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_dx": "one when dx is present",
+        "has_x0": "one when x0 is present"
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      }
+    },
+    "quadratic_eval_real": {
+      "symbol": "scifort_signal_spline_quadratic_eval_real",
+      "dimensions": [
+        {
+          "name": "n_cj1",
+          "minimum": 0
+        },
+        {
+          "name": "n_newx1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native quadratic_eval_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cj": "quadratic spline coefficients",
+        "newx": "positions at which to evaluate",
+        "dx": "original knot spacing, default one",
+        "x0": "original knot origin, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_dx": "one when dx is present",
+        "has_x0": "one when x0 is present"
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      }
+    },
+    "quadratic_eval_complex": {
+      "symbol": "scifort_signal_spline_quadratic_eval_complex",
+      "dimensions": [
+        {
+          "name": "n_cj1",
+          "minimum": 0
+        },
+        {
+          "name": "n_newx1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native quadratic_eval_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cj": "quadratic spline coefficients",
+        "newx": "positions at which to evaluate",
+        "dx": "original knot spacing, default one",
+        "x0": "original knot origin, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_dx": "one when dx is present",
+        "has_x0": "one when x0 is present"
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      }
+    },
+    "quadratic_eval_real_scalar": {
+      "symbol": "scifort_signal_spline_quadratic_eval_real_scalar",
+      "dimensions": [
+        {
+          "name": "n_cj1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native quadratic_eval_real_scalar.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cj": "quadratic spline coefficients",
+        "newx": "evaluation coordinate",
+        "dx": "knot spacing",
+        "x0": "knot origin",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_dx": "one when dx is present",
+        "has_x0": "one when x0 is present"
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      }
+    },
+    "quadratic_eval_complex_scalar": {
+      "symbol": "scifort_signal_spline_quadratic_eval_complex_scalar",
+      "dimensions": [
+        {
+          "name": "n_cj1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native quadratic_eval_complex_scalar.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "cj": "quadratic spline coefficients",
+        "newx": "evaluation coordinate",
+        "dx": "knot spacing",
+        "x0": "knot origin",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result",
+        "has_dx": "one when dx is present",
+        "has_x0": "one when x0 is present"
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_signal1": "caller dimension or exact result extent",
+    "n_value1": "caller dimension or exact result extent",
+    "n_cj1": "caller dimension or exact result extent",
+    "n_newx1": "caller dimension or exact result extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_spline_generated.f90",
+    "header": "include/scifort_generated_signal_spline.h",
+    "coverage": "bindings/cabi_config/signal_spline_coverage.json",
+    "shape_documentation": "docs/signal_spline_shapes.md"
+  }
+}

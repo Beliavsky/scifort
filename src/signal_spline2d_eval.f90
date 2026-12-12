@@ -43,20 +43,24 @@ module scifort_signal_spline2d_eval
 
 contains
 
-    pure logical function valid_real(coeff) result(ok)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficients
+    recursive pure logical function valid_real(coeff) result(ok)
+        !! nr=size(coeff,1)>=0; nc=size(coeff,2)>=0; empty matrices are valid inputs to this validator.
+        !! The result is true only for positive extents and finite coefficient values.
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficients
         ok = size(coeff, 1) > 0 .and. size(coeff, 2) > 0
         if (ok) ok = all(ieee_is_finite(coeff))
     end function valid_real
 
-    pure logical function valid_complex(coeff) result(ok)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficients
+    recursive pure logical function valid_complex(coeff) result(ok)
+        !! nr=size(coeff,1)>=0; nc=size(coeff,2)>=0; empty matrices are valid inputs to this validator.
+        !! The result is true only for positive extents and finite coefficient values.
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficients
         ok = size(coeff, 1) > 0 .and. size(coeff, 2) > 0
         if (ok) ok = all(ieee_is_finite(real(coeff, dp))) .and. &
             all(ieee_is_finite(aimag(coeff)))
     end function valid_complex
 
-    pure subroutine spline_support(x, n, degree, indices, weights, count)
+    recursive pure subroutine spline_support(x, n, degree, indices, weights, count)
         real(dp), intent(in) :: x !! one-based sample coordinate
         integer, intent(in) :: n !! number of coefficients
         integer, intent(in) :: degree !! quadratic (2) or cubic (3)
@@ -105,7 +109,7 @@ contains
         end if
     end subroutine spline_support
 
-    pure integer function mirror_index(raw, n) result(index)
+    recursive pure integer function mirror_index(raw, n) result(index)
         integer, intent(in) :: raw !! zero-based source index
         integer, intent(in) :: n !! axis length
         integer :: t, period
@@ -117,8 +121,9 @@ contains
         index = t + 1
     end function mirror_index
 
-    pure real(dp) function eval_real(coeff, row, col, degree) result(value)
-        real(dp), intent(in) :: coeff(:,:) !! real spline coefficient matrix
+    recursive pure real(dp) function eval_real(coeff, row, col, degree) result(value)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); real spline coefficient matrix
         real(dp), intent(in) :: row !! one-based row coordinate
         real(dp), intent(in) :: col !! one-based column coordinate
         integer, intent(in) :: degree !! 2 or 3
@@ -134,8 +139,9 @@ contains
         end do
     end function eval_real
 
-    pure complex(dp) function eval_complex(coeff, row, col, degree) result(value)
-        complex(dp), intent(in) :: coeff(:,:) !! complex spline coefficient matrix
+    recursive pure complex(dp) function eval_complex(coeff, row, col, degree) result(value)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); complex spline coefficient matrix
         real(dp), intent(in) :: row !! one-based row coordinate
         real(dp), intent(in) :: col !! one-based column coordinate
         integer, intent(in) :: degree !! 2 or 3
@@ -151,8 +157,9 @@ contains
         end do
     end function eval_complex
 
-    function c_eval_real_scalar(coeff, rows, cols, status) result(values)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficient image
+    recursive function c_eval_real_scalar(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
         real(dp), intent(in) :: rows !! one-based row coordinates
         real(dp), intent(in) :: cols !! one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
@@ -169,10 +176,12 @@ contains
 900     if (present(status)) status = code
     end function c_eval_real_scalar
 
-    function c_eval_real_vector(coeff, rows, cols, status) result(values)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:) !! one-based column coordinates
+    recursive function c_eval_real_vector(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! rows and cols have identical shapes; query extents may be zero; the result has that same shape.
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:) !! shape (m); one-based row coordinates
+        real(dp), intent(in) :: cols(:) !! shape (m); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         real(dp), allocatable :: values(:)
         integer :: code, i
@@ -192,10 +201,12 @@ contains
 900     if (present(status)) status = code
     end function c_eval_real_vector
 
-    function c_eval_real_matrix(coeff, rows, cols, status) result(values)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:,:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:,:) !! one-based column coordinates
+    recursive function c_eval_real_matrix(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! rows and cols have identical shapes; query extents may be zero; the result has that same shape.
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:,:) !! shape (m1,m2); one-based row coordinates
+        real(dp), intent(in) :: cols(:,:) !! shape (m1,m2); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         real(dp), allocatable :: values(:,:)
         integer :: code, i, j
@@ -217,10 +228,12 @@ contains
 900     if (present(status)) status = code
     end function c_eval_real_matrix
 
-    function c_grid_real_matrix(coeff, rows, cols, status) result(values)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:) !! one-based column coordinates
+    recursive function c_grid_real_matrix(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! mr=size(rows)>=0 and mc=size(cols)>=0 are independent; result shape is (mr,mc).
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:) !! shape (mr); one-based row coordinates
+        real(dp), intent(in) :: cols(:) !! shape (mc); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         real(dp), allocatable :: values(:,:)
         integer :: code, i, j
@@ -241,8 +254,9 @@ contains
 900     if (present(status)) status = code
     end function c_grid_real_matrix
 
-    function c_eval_complex_scalar(coeff, rows, cols, status) result(values)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficient image
+    recursive function c_eval_complex_scalar(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
         real(dp), intent(in) :: rows !! one-based row coordinates
         real(dp), intent(in) :: cols !! one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
@@ -259,10 +273,12 @@ contains
 900     if (present(status)) status = code
     end function c_eval_complex_scalar
 
-    function c_eval_complex_vector(coeff, rows, cols, status) result(values)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:) !! one-based column coordinates
+    recursive function c_eval_complex_vector(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! rows and cols have identical shapes; query extents may be zero; the result has that same shape.
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:) !! shape (m); one-based row coordinates
+        real(dp), intent(in) :: cols(:) !! shape (m); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         complex(dp), allocatable :: values(:)
         integer :: code, i
@@ -282,10 +298,12 @@ contains
 900     if (present(status)) status = code
     end function c_eval_complex_vector
 
-    function c_eval_complex_matrix(coeff, rows, cols, status) result(values)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:,:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:,:) !! one-based column coordinates
+    recursive function c_eval_complex_matrix(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! rows and cols have identical shapes; query extents may be zero; the result has that same shape.
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:,:) !! shape (m1,m2); one-based row coordinates
+        real(dp), intent(in) :: cols(:,:) !! shape (m1,m2); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         complex(dp), allocatable :: values(:,:)
         integer :: code, i, j
@@ -307,10 +325,12 @@ contains
 900     if (present(status)) status = code
     end function c_eval_complex_matrix
 
-    function c_grid_complex_matrix(coeff, rows, cols, status) result(values)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:) !! one-based column coordinates
+    recursive function c_grid_complex_matrix(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! mr=size(rows)>=0 and mc=size(cols)>=0 are independent; result shape is (mr,mc).
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:) !! shape (mr); one-based row coordinates
+        real(dp), intent(in) :: cols(:) !! shape (mc); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         complex(dp), allocatable :: values(:,:)
         integer :: code, i, j
@@ -331,8 +351,9 @@ contains
 900     if (present(status)) status = code
     end function c_grid_complex_matrix
 
-    function q_eval_real_scalar(coeff, rows, cols, status) result(values)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficient image
+    recursive function q_eval_real_scalar(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
         real(dp), intent(in) :: rows !! one-based row coordinates
         real(dp), intent(in) :: cols !! one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
@@ -349,10 +370,12 @@ contains
 900     if (present(status)) status = code
     end function q_eval_real_scalar
 
-    function q_eval_real_vector(coeff, rows, cols, status) result(values)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:) !! one-based column coordinates
+    recursive function q_eval_real_vector(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! rows and cols have identical shapes; query extents may be zero; the result has that same shape.
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:) !! shape (m); one-based row coordinates
+        real(dp), intent(in) :: cols(:) !! shape (m); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         real(dp), allocatable :: values(:)
         integer :: code, i
@@ -372,10 +395,12 @@ contains
 900     if (present(status)) status = code
     end function q_eval_real_vector
 
-    function q_eval_real_matrix(coeff, rows, cols, status) result(values)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:,:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:,:) !! one-based column coordinates
+    recursive function q_eval_real_matrix(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! rows and cols have identical shapes; query extents may be zero; the result has that same shape.
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:,:) !! shape (m1,m2); one-based row coordinates
+        real(dp), intent(in) :: cols(:,:) !! shape (m1,m2); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         real(dp), allocatable :: values(:,:)
         integer :: code, i, j
@@ -397,10 +422,12 @@ contains
 900     if (present(status)) status = code
     end function q_eval_real_matrix
 
-    function q_grid_real_matrix(coeff, rows, cols, status) result(values)
-        real(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:) !! one-based column coordinates
+    recursive function q_grid_real_matrix(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! mr=size(rows)>=0 and mc=size(cols)>=0 are independent; result shape is (mr,mc).
+        real(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:) !! shape (mr); one-based row coordinates
+        real(dp), intent(in) :: cols(:) !! shape (mc); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         real(dp), allocatable :: values(:,:)
         integer :: code, i, j
@@ -421,8 +448,9 @@ contains
 900     if (present(status)) status = code
     end function q_grid_real_matrix
 
-    function q_eval_complex_scalar(coeff, rows, cols, status) result(values)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficient image
+    recursive function q_eval_complex_scalar(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
         real(dp), intent(in) :: rows !! one-based row coordinates
         real(dp), intent(in) :: cols !! one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
@@ -439,10 +467,12 @@ contains
 900     if (present(status)) status = code
     end function q_eval_complex_scalar
 
-    function q_eval_complex_vector(coeff, rows, cols, status) result(values)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:) !! one-based column coordinates
+    recursive function q_eval_complex_vector(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! rows and cols have identical shapes; query extents may be zero; the result has that same shape.
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:) !! shape (m); one-based row coordinates
+        real(dp), intent(in) :: cols(:) !! shape (m); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         complex(dp), allocatable :: values(:)
         integer :: code, i
@@ -462,10 +492,12 @@ contains
 900     if (present(status)) status = code
     end function q_eval_complex_vector
 
-    function q_eval_complex_matrix(coeff, rows, cols, status) result(values)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:,:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:,:) !! one-based column coordinates
+    recursive function q_eval_complex_matrix(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! rows and cols have identical shapes; query extents may be zero; the result has that same shape.
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:,:) !! shape (m1,m2); one-based row coordinates
+        real(dp), intent(in) :: cols(:,:) !! shape (m1,m2); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         complex(dp), allocatable :: values(:,:)
         integer :: code, i, j
@@ -487,10 +519,12 @@ contains
 900     if (present(status)) status = code
     end function q_eval_complex_matrix
 
-    function q_grid_complex_matrix(coeff, rows, cols, status) result(values)
-        complex(dp), intent(in) :: coeff(:,:) !! spline coefficient image
-        real(dp), intent(in) :: rows(:) !! one-based row coordinates
-        real(dp), intent(in) :: cols(:) !! one-based column coordinates
+    recursive function q_grid_complex_matrix(coeff, rows, cols, status) result(values)
+        !! nr=size(coeff,1)>=1; nc=size(coeff,2)>=1; coordinates are one-based.
+        !! mr=size(rows)>=0 and mc=size(cols)>=0 are independent; result shape is (mr,mc).
+        complex(dp), intent(in) :: coeff(:,:) !! shape (nr,nc); spline coefficient image
+        real(dp), intent(in) :: rows(:) !! shape (mr); one-based row coordinates
+        real(dp), intent(in) :: cols(:) !! shape (mc); one-based column coordinates
         integer, optional, intent(out) :: status !! zero on success
         complex(dp), allocatable :: values(:,:)
         integer :: code, i, j

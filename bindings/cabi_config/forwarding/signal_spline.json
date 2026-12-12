@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_spline.f90",
+  "native_module": "scifort_signal_spline",
+  "module": "scifort_signal_spline_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "cubic_coeff_real",
+      "target": "cspline1d",
+      "description": "Forward native cubic_coeff_real.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "sampled real signal",
+        "lamb": "nonnegative cubic smoothing parameter, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "cubic_coeff_real"
+    },
+    {
+      "name": "cubic_coeff_complex",
+      "target": "cspline1d",
+      "description": "Forward native cubic_coeff_complex.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "sampled complex signal",
+        "lamb": "nonnegative cubic smoothing parameter, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "cubic_coeff_complex"
+    },
+    {
+      "name": "quadratic_coeff_real",
+      "target": "qspline1d",
+      "description": "Forward native quadratic_coeff_real.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "sampled real signal",
+        "lamb": "must be zero, as in SciPy",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "quadratic_coeff_real"
+    },
+    {
+      "name": "quadratic_coeff_complex",
+      "target": "qspline1d",
+      "description": "Forward native quadratic_coeff_complex.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "sampled complex signal",
+        "lamb": "must be zero, as in SciPy",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "quadratic_coeff_complex"
+    },
+    {
+      "name": "cubic_eval_real",
+      "target": "cspline1d_eval",
+      "description": "Forward native cubic_eval_real.",
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "cj": "cubic spline coefficients",
+        "newx": "positions at which to evaluate",
+        "dx": "original knot spacing, default one",
+        "x0": "original knot origin, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "cubic_eval_real"
+    },
+    {
+      "name": "cubic_eval_complex",
+      "target": "cspline1d_eval",
+      "description": "Forward native cubic_eval_complex.",
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "cj": "cubic spline coefficients",
+        "newx": "positions at which to evaluate",
+        "dx": "original knot spacing, default one",
+        "x0": "original knot origin, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "cubic_eval_complex"
+    },
+    {
+      "name": "cubic_eval_real_scalar",
+      "target": "cspline1d_eval",
+      "description": "Forward native cubic_eval_real_scalar.",
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "argument_docs": {
+        "cj": "cubic spline coefficients",
+        "newx": "evaluation coordinate",
+        "dx": "knot spacing",
+        "x0": "knot origin",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "cubic_eval_real_scalar"
+    },
+    {
+      "name": "cubic_eval_complex_scalar",
+      "target": "cspline1d_eval",
+      "description": "Forward native cubic_eval_complex_scalar.",
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "argument_docs": {
+        "cj": "cubic spline coefficients",
+        "newx": "evaluation coordinate",
+        "dx": "knot spacing",
+        "x0": "knot origin",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "cubic_eval_complex_scalar"
+    },
+    {
+      "name": "quadratic_eval_real",
+      "target": "qspline1d_eval",
+      "description": "Forward native quadratic_eval_real.",
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "cj": "quadratic spline coefficients",
+        "newx": "positions at which to evaluate",
+        "dx": "original knot spacing, default one",
+        "x0": "original knot origin, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "quadratic_eval_real"
+    },
+    {
+      "name": "quadratic_eval_complex",
+      "target": "qspline1d_eval",
+      "description": "Forward native quadratic_eval_complex.",
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "cj": "quadratic spline coefficients",
+        "newx": "positions at which to evaluate",
+        "dx": "original knot spacing, default one",
+        "x0": "original knot origin, default zero",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "quadratic_eval_complex"
+    },
+    {
+      "name": "quadratic_eval_real_scalar",
+      "target": "qspline1d_eval",
+      "description": "Forward native quadratic_eval_real_scalar.",
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "argument_docs": {
+        "cj": "quadratic spline coefficients",
+        "newx": "evaluation coordinate",
+        "dx": "knot spacing",
+        "x0": "knot origin",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "quadratic_eval_real_scalar"
+    },
+    {
+      "name": "quadratic_eval_complex_scalar",
+      "target": "qspline1d_eval",
+      "description": "Forward native quadratic_eval_complex_scalar.",
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "argument_docs": {
+        "cj": "quadratic spline coefficients",
+        "newx": "evaluation coordinate",
+        "dx": "knot spacing",
+        "x0": "knot origin",
+        "status": "zero success; native invalid input 1; transport/precondition/shape failure 9",
+        "value": "native coefficient, filtered or evaluated result"
+      },
+      "result_argument": "value",
+      "specific": "quadratic_eval_complex_scalar"
+    }
+  ],
+  "output": "src/c_api/generated/signal_spline_bridge.f90"
+}

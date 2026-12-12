@@ -30,8 +30,10 @@ module scifort_signal_spline2d
 
 contains
 
-    function cspline2d_real(signal, lamb, precision, status) result(coeff)
-        real(dp), intent(in) :: signal(:,:) !! real sampled image
+    recursive function cspline2d_real(signal, lamb, precision, status) result(coeff)
+        !! nr=size(signal,1)>=1; nc=size(signal,2)>=1; successful results retain that shape.
+        !! Cubic smoothing above 1/144 requires both extents >=2; one-pixel interpolation axes are supported.
+        real(dp), intent(in) :: signal(:,:) !! shape (nr,nc); real sampled image
         real(dp), optional, intent(in) :: lamb !! smoothing parameter, default zero
         real(dp), optional, intent(in) :: precision !! mirror-boundary truncation tolerance
         integer, optional, intent(out) :: status !! zero for success
@@ -44,8 +46,10 @@ contains
         if (present(status)) status = code
     end function cspline2d_real
 
-    function cspline2d_complex(signal, lamb, precision, status) result(coeff)
-        complex(dp), intent(in) :: signal(:,:) !! complex sampled image
+    recursive function cspline2d_complex(signal, lamb, precision, status) result(coeff)
+        !! nr=size(signal,1)>=1; nc=size(signal,2)>=1; successful results retain that shape.
+        !! Cubic smoothing above 1/144 requires both extents >=2; one-pixel interpolation axes are supported.
+        complex(dp), intent(in) :: signal(:,:) !! shape (nr,nc); complex sampled image
         real(dp), optional, intent(in) :: lamb !! smoothing parameter, default zero
         real(dp), optional, intent(in) :: precision !! mirror-boundary truncation tolerance
         integer, optional, intent(out) :: status !! zero for success
@@ -56,8 +60,10 @@ contains
         if (present(status)) status = code
     end function cspline2d_complex
 
-    function qspline2d_real(signal, lamb, precision, status) result(coeff)
-        real(dp), intent(in) :: signal(:,:) !! real sampled image
+    recursive function qspline2d_real(signal, lamb, precision, status) result(coeff)
+        !! nr=size(signal,1)>=1; nc=size(signal,2)>=1; successful results retain that shape.
+        !! Cubic smoothing above 1/144 requires both extents >=2; one-pixel interpolation axes are supported.
+        real(dp), intent(in) :: signal(:,:) !! shape (nr,nc); real sampled image
         real(dp), optional, intent(in) :: lamb !! quadratic smoothing must be zero
         real(dp), optional, intent(in) :: precision !! mirror-boundary truncation tolerance
         integer, optional, intent(out) :: status !! zero for success
@@ -70,8 +76,10 @@ contains
         if (present(status)) status = code
     end function qspline2d_real
 
-    function qspline2d_complex(signal, lamb, precision, status) result(coeff)
-        complex(dp), intent(in) :: signal(:,:) !! complex sampled image
+    recursive function qspline2d_complex(signal, lamb, precision, status) result(coeff)
+        !! nr=size(signal,1)>=1; nc=size(signal,2)>=1; successful results retain that shape.
+        !! Cubic smoothing above 1/144 requires both extents >=2; one-pixel interpolation axes are supported.
+        complex(dp), intent(in) :: signal(:,:) !! shape (nr,nc); complex sampled image
         real(dp), optional, intent(in) :: lamb !! quadratic smoothing must be zero
         real(dp), optional, intent(in) :: precision !! mirror-boundary truncation tolerance
         integer, optional, intent(out) :: status !! zero for success
@@ -82,8 +90,10 @@ contains
         if (present(status)) status = code
     end function qspline2d_complex
 
-    function spline_filter_real(signal, lmbda, status) result(filtered)
-        real(dp), intent(in) :: signal(:,:) !! image to smooth
+    recursive function spline_filter_real(signal, lmbda, status) result(filtered)
+        !! nr=size(signal,1)>=1; nc=size(signal,2)>=1; successful results retain that shape.
+        !! Cubic smoothing above 1/144 requires both extents >=2; one-pixel interpolation axes are supported.
+        real(dp), intent(in) :: signal(:,:) !! shape (nr,nc); image to smooth
         real(dp), optional, intent(in) :: lmbda !! cubic smoothing parameter, default five
         integer, optional, intent(out) :: status !! zero for success
         real(dp), allocatable :: filtered(:,:), coeff(:,:)
@@ -102,8 +112,10 @@ contains
         if (present(status)) status = code
     end function spline_filter_real
 
-    function spline_filter_complex(signal, lmbda, status) result(filtered)
-        complex(dp), intent(in) :: signal(:,:) !! complex image to smooth
+    recursive function spline_filter_complex(signal, lmbda, status) result(filtered)
+        !! nr=size(signal,1)>=1; nc=size(signal,2)>=1; successful results retain that shape.
+        !! Cubic smoothing above 1/144 requires both extents >=2; one-pixel interpolation axes are supported.
+        complex(dp), intent(in) :: signal(:,:) !! shape (nr,nc); complex image to smooth
         real(dp), optional, intent(in) :: lmbda !! cubic smoothing parameter, default five
         integer, optional, intent(out) :: status !! zero for success
         complex(dp), allocatable :: filtered(:,:), coeff(:,:)
@@ -122,8 +134,10 @@ contains
         if (present(status)) status = code
     end function spline_filter_complex
 
-    function spline2d_core(signal, degree, lamb, precision, status) result(coeff)
-        complex(dp), intent(in) :: signal(:,:) !! 2-D input image
+    recursive function spline2d_core(signal, degree, lamb, precision, status) result(coeff)
+        !! nr=size(signal,1)>=1; nc=size(signal,2)>=1; successful results retain that shape.
+        !! Cubic smoothing above 1/144 requires both extents >=2; one-pixel interpolation axes are supported.
+        complex(dp), intent(in) :: signal(:,:) !! shape (nr,nc); 2-D input image
         integer, intent(in) :: degree !! degree two or three
         real(dp), optional, intent(in) :: lamb !! optional smoothing strength
         real(dp), optional, intent(in) :: precision !! boundary-series tolerance
@@ -179,8 +193,9 @@ contains
         status = spline_status_success
     end function spline2d_core
 
-    function spline_line(signal, degree, lam, eps, status) result(coeff)
-        complex(dp), intent(in) :: signal(:) !! one row or column
+    recursive function spline_line(signal, degree, lam, eps, status) result(coeff)
+        !! n=size(signal)>=1; successful results retain n entries.
+        complex(dp), intent(in) :: signal(:) !! shape (n); one row or column
         integer, intent(in) :: degree !! two or three
         real(dp), intent(in) :: lam !! cubic smoothing strength
         real(dp), intent(in) :: eps !! truncation tolerance for the IIR tail
@@ -221,11 +236,12 @@ contains
         end if
     end function spline_line
 
-    function symmetric_iir1(signal, r, gain, eps) result(y)
-        complex(dp), intent(in) :: signal(:) !! signal with symmetric endpoints
-        real(dp), intent(in) :: r !! stable real IIR pole
-        real(dp), intent(in) :: gain !! numerator of the symmetric filter
-        real(dp), intent(in) :: eps !! boundary truncation tolerance
+    recursive function symmetric_iir1(signal, r, gain, eps) result(y)
+        !! n=size(signal)>=1; successful results retain n entries.
+        complex(dp), intent(in) :: signal(:) !! shape (n); signal with symmetric endpoints
+        real(dp), intent(in) :: r !! finite stable real pole, abs(r)<1
+        real(dp), intent(in) :: gain !! finite numerator of the symmetric filter
+        real(dp), intent(in) :: eps !! finite stopping threshold; nonpositive disables early truncation
         complex(dp), allocatable :: y(:), causal(:)
         complex(dp) :: init
         real(dp) :: p
@@ -250,11 +266,12 @@ contains
         end do
     end function symmetric_iir1
 
-    function symmetric_iir2(signal, r, omega, eps) result(y)
-        complex(dp), intent(in) :: signal(:) !! input signal
-        real(dp), intent(in) :: r !! stable complex-pole radius
-        real(dp), intent(in) :: omega !! pole angle in radians
-        real(dp), intent(in) :: eps !! boundary truncation tolerance
+    recursive function symmetric_iir2(signal, r, omega, eps) result(y)
+        !! n=size(signal)>=2; successful results retain n entries.
+        complex(dp), intent(in) :: signal(:) !! shape (n); input signal
+        real(dp), intent(in) :: r !! finite nonzero pole factor, 0<abs(r)<1
+        real(dp), intent(in) :: omega !! finite pole angle in radians with nonzero sine
+        real(dp), intent(in) :: eps !! finite stopping threshold; nonpositive disables early truncation
         complex(dp), allocatable :: y(:), causal(:)
         complex(dp) :: initial0, initial1, back0, back1
         logical :: done0, done1

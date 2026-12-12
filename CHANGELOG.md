@@ -1,3 +1,14 @@
+## 2026-12-12 - Generated signal-spline interfaces
+
+- Generate all 36 public real/complex coefficient, scalar/vector/matrix evaluation,
+  tensor-grid, smoothing-filter and symmetric-IIR entry points across three providers.
+- Add 13 Python conveniences with physical 1D coordinates, zero-based 2D
+  coordinates, query broadcasting/reshaping and independent grid axes.
+- Add reviewed length/scalar guards for bare symmetric-IIR helpers; document
+  constrained public/private arrays without changing numerical recurrences.
+- Make the reviewed spline and separable-filter dependency procedures recursive;
+  validate checked/optimized SciPy, C11/C++11, concurrency and five native programs.
+
 ## 2026-12-12 - Generated scalar precondition checks
 
 - Add reviewed finite/exclusive-bound/magnitude/nonzero-sine guards for required

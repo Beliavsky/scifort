@@ -639,5 +639,8 @@
   "signal_cwt_peaks.json",
   "signal_relative_extrema.json",
   "signal_fir2d.json",
-  "signal_remez.json"
+  "signal_remez.json",
+  "signal_spline.json",
+  "signal_spline2d.json",
+  "signal_spline2d_eval.json"
 ]

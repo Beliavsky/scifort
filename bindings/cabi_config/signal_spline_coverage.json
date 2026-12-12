@@ -1,0 +1,729 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb"
+      },
+      "procedure": "cubic_coeff_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_cubic_coeff_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb"
+      },
+      "procedure": "cubic_coeff_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_cubic_coeff_real"
+      ]
+    },
+    {
+      "arguments": [
+        "cj",
+        "newx",
+        "has_dx",
+        "dx",
+        "has_x0",
+        "x0",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "cj": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_cj1",
+        "n_newx1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_cj1": 0,
+        "n_newx1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      },
+      "procedure": "cubic_eval_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cj1": {
+            "argument": "cj",
+            "axis": 1
+          },
+          "n_newx1": {
+            "argument": "newx",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cj1": 0,
+          "n_newx1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_cubic_eval_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "cj",
+        "newx",
+        "has_dx",
+        "dx",
+        "has_x0",
+        "x0",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "cj": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_cj1"
+      ],
+      "dimensions": {
+        "n_cj1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      },
+      "procedure": "cubic_eval_complex_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cj1": {
+            "argument": "cj",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cj1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_cubic_eval_complex_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "cj",
+        "newx",
+        "has_dx",
+        "dx",
+        "has_x0",
+        "x0",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_cj1",
+        "n_newx1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_cj1": 0,
+        "n_newx1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      },
+      "procedure": "cubic_eval_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cj1": {
+            "argument": "cj",
+            "axis": 1
+          },
+          "n_newx1": {
+            "argument": "newx",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cj1": 0,
+          "n_newx1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_cubic_eval_real"
+      ]
+    },
+    {
+      "arguments": [
+        "cj",
+        "newx",
+        "has_dx",
+        "dx",
+        "has_x0",
+        "x0",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_cj1"
+      ],
+      "dimensions": {
+        "n_cj1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      },
+      "procedure": "cubic_eval_real_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cj1": {
+            "argument": "cj",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cj1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_cubic_eval_real_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb"
+      },
+      "procedure": "quadratic_coeff_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_quadratic_coeff_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb"
+      },
+      "procedure": "quadratic_coeff_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_quadratic_coeff_real"
+      ]
+    },
+    {
+      "arguments": [
+        "cj",
+        "newx",
+        "has_dx",
+        "dx",
+        "has_x0",
+        "x0",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "cj": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_cj1",
+        "n_newx1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_cj1": 0,
+        "n_newx1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      },
+      "procedure": "quadratic_eval_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cj1": {
+            "argument": "cj",
+            "axis": 1
+          },
+          "n_newx1": {
+            "argument": "newx",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cj1": 0,
+          "n_newx1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_quadratic_eval_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "cj",
+        "newx",
+        "has_dx",
+        "dx",
+        "has_x0",
+        "x0",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "cj": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_cj1"
+      ],
+      "dimensions": {
+        "n_cj1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      },
+      "procedure": "quadratic_eval_complex_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cj1": {
+            "argument": "cj",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cj1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_quadratic_eval_complex_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "cj",
+        "newx",
+        "has_dx",
+        "dx",
+        "has_x0",
+        "x0",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_cj1",
+        "n_newx1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_cj1": 0,
+        "n_newx1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      },
+      "procedure": "quadratic_eval_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cj1": {
+            "argument": "cj",
+            "axis": 1
+          },
+          "n_newx1": {
+            "argument": "newx",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cj1": 0,
+          "n_newx1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ],
+        "newx": [
+          "n_newx1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_quadratic_eval_real"
+      ]
+    },
+    {
+      "arguments": [
+        "cj",
+        "newx",
+        "has_dx",
+        "dx",
+        "has_x0",
+        "x0",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_cj1"
+      ],
+      "dimensions": {
+        "n_cj1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "x0": "has_x0"
+      },
+      "procedure": "quadratic_eval_real_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cj1": {
+            "argument": "cj",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cj1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cj": [
+          "n_cj1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_spline_quadratic_eval_real_scalar"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/signal_spline_bridge.f90",
+  "source_sha256": "c26dc9f3327b359f4ad240b508e543791ccfa8f75d7a001094865bbcc9337387"
+}

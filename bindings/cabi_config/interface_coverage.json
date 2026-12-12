@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3974,
+    "array_adapters": 4010,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5280,
-    "python": 5166,
+    "exports": 5316,
+    "python": 5202,
     "scalar": 1192
   },
   "procedures": [
@@ -33693,6 +33693,222 @@
       "module": "scifort_signal_spectral_real_bridge",
       "procedure": "welch",
       "python": "signal_spectral_real.welch"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_cspline2d_complex",
+      "module": "scifort_signal_spline2d_bridge",
+      "procedure": "cspline2d_complex",
+      "python": "signal_spline2d.cspline2d_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_cspline2d_real",
+      "module": "scifort_signal_spline2d_bridge",
+      "procedure": "cspline2d_real",
+      "python": "signal_spline2d.cspline2d_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_qspline2d_complex",
+      "module": "scifort_signal_spline2d_bridge",
+      "procedure": "qspline2d_complex",
+      "python": "signal_spline2d.qspline2d_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_qspline2d_real",
+      "module": "scifort_signal_spline2d_bridge",
+      "procedure": "qspline2d_real",
+      "python": "signal_spline2d.qspline2d_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_spline_filter_complex",
+      "module": "scifort_signal_spline2d_bridge",
+      "procedure": "spline_filter_complex",
+      "python": "signal_spline2d.spline_filter_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_spline_filter_real",
+      "module": "scifort_signal_spline2d_bridge",
+      "procedure": "spline_filter_real",
+      "python": "signal_spline2d.spline_filter_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_symmetric_iir1",
+      "module": "scifort_signal_spline2d_bridge",
+      "procedure": "symmetric_iir1",
+      "python": "signal_spline2d.symmetric_iir1"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_symmetric_iir2",
+      "module": "scifort_signal_spline2d_bridge",
+      "procedure": "symmetric_iir2",
+      "python": "signal_spline2d.symmetric_iir2"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_c_eval_complex_matrix",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "c_eval_complex_matrix",
+      "python": "signal_spline2d_eval.c_eval_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_c_eval_complex_scalar",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "c_eval_complex_scalar",
+      "python": "signal_spline2d_eval.c_eval_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_c_eval_complex_vector",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "c_eval_complex_vector",
+      "python": "signal_spline2d_eval.c_eval_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_c_eval_real_matrix",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "c_eval_real_matrix",
+      "python": "signal_spline2d_eval.c_eval_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_c_eval_real_scalar",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "c_eval_real_scalar",
+      "python": "signal_spline2d_eval.c_eval_real_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_c_eval_real_vector",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "c_eval_real_vector",
+      "python": "signal_spline2d_eval.c_eval_real_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_c_grid_complex_matrix",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "c_grid_complex_matrix",
+      "python": "signal_spline2d_eval.c_grid_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_c_grid_real_matrix",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "c_grid_real_matrix",
+      "python": "signal_spline2d_eval.c_grid_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_q_eval_complex_matrix",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "q_eval_complex_matrix",
+      "python": "signal_spline2d_eval.q_eval_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_q_eval_complex_scalar",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "q_eval_complex_scalar",
+      "python": "signal_spline2d_eval.q_eval_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_q_eval_complex_vector",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "q_eval_complex_vector",
+      "python": "signal_spline2d_eval.q_eval_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_q_eval_real_matrix",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "q_eval_real_matrix",
+      "python": "signal_spline2d_eval.q_eval_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_q_eval_real_scalar",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "q_eval_real_scalar",
+      "python": "signal_spline2d_eval.q_eval_real_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_q_eval_real_vector",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "q_eval_real_vector",
+      "python": "signal_spline2d_eval.q_eval_real_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_q_grid_complex_matrix",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "q_grid_complex_matrix",
+      "python": "signal_spline2d_eval.q_grid_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_spline2d_eval_q_grid_real_matrix",
+      "module": "scifort_signal_spline2d_eval_bridge",
+      "procedure": "q_grid_real_matrix",
+      "python": "signal_spline2d_eval.q_grid_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_cubic_coeff_complex",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "cubic_coeff_complex",
+      "python": "signal_spline.cubic_coeff_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_cubic_coeff_real",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "cubic_coeff_real",
+      "python": "signal_spline.cubic_coeff_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_cubic_eval_complex",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "cubic_eval_complex",
+      "python": "signal_spline.cubic_eval_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_cubic_eval_complex_scalar",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "cubic_eval_complex_scalar",
+      "python": "signal_spline.cubic_eval_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_cubic_eval_real",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "cubic_eval_real",
+      "python": "signal_spline.cubic_eval_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_cubic_eval_real_scalar",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "cubic_eval_real_scalar",
+      "python": "signal_spline.cubic_eval_real_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_quadratic_coeff_complex",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "quadratic_coeff_complex",
+      "python": "signal_spline.quadratic_coeff_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_quadratic_coeff_real",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "quadratic_coeff_real",
+      "python": "signal_spline.quadratic_coeff_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_quadratic_eval_complex",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "quadratic_eval_complex",
+      "python": "signal_spline.quadratic_eval_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_quadratic_eval_complex_scalar",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "quadratic_eval_complex_scalar",
+      "python": "signal_spline.quadratic_eval_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_quadratic_eval_real",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "quadratic_eval_real",
+      "python": "signal_spline.quadratic_eval_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spline_quadratic_eval_real_scalar",
+      "module": "scifort_signal_spline_bridge",
+      "procedure": "quadratic_eval_real_scalar",
+      "python": "signal_spline.quadratic_eval_real_scalar"
     },
     {
       "array_adapter": "scifort_signal_state_space_ss2tf_complex",

@@ -1,3 +1,28 @@
+## Signal-spline interfaces and scalar guards (2026-12-12)
+
+The generated C/Python adapters, required-scalar guard protocol, Python shape and
+coordinate conversions, and interface tests are original MIT integration code.
+No third-party numerical implementation is imported or replaced. Existing SciPy
+BSD provenance and notices for `src/signal_spline.f90`, `src/signal_spline2d.f90`
+and `src/signal_spline2d_eval.f90` are retained. The existing independent provenance
+for the separable-filter dependency in `src/signal_spatial.f90` is unchanged.
+
+Spline procedures receive constrained-array documentation and recursive
+qualifiers, including the nested smoothing helper. The two reviewed real/complex
+separable-filter overloads, their two numerical cores and mirror-index helper
+also receive recursive qualifiers; their arrays receive shape documentation.
+Numerical statements are unchanged. Native symmetric-IIR preconditions are
+reviewed against their actual indexing and denominators; generated bridges guard
+minimum lengths and finite/stable/nonsingular scalar domains before invocation.
+The original native functions and signatures remain unchanged.
+
+Tests call installed SciPy only as an external reference and compare 2D
+evaluation with `ndimage.map_coordinates(..., mode='mirror', prefilter=False)`.
+Native 2D coordinates are one-based; the Python convenience layer adds one to
+zero-based caller coordinates. Physical 1D coordinates retain their native
+spacing/origin convention. No SciPy implementation source is copied into these
+interface tests or Python conventions.
+
 ## Relative-extrema and FIR interface maintenance (2026-12-12)
 
 The generated adapters, pure predicate protocol, logical output rank remapping,
