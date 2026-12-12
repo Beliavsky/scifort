@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4971 |
+| exports | 5026 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3673 |
+| array_adapters | 3728 |
 | elementwise | 1192 |
-| python | 4865 |
+| python | 4920 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4341,6 +4341,61 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_inverse_stream_multi_bridge | initialize |  |  | scifort_signal_inverse_stream_multi_initialize |  | signal_inverse_stream_multi.initialize |
 | scifort_signal_inverse_stream_multi_bridge | push_complex |  |  | scifort_signal_inverse_stream_multi_push_complex |  | signal_inverse_stream_multi.push_complex |
 | scifort_signal_inverse_stream_multi_bridge | push_real |  |  | scifort_signal_inverse_stream_multi_push_real |  | signal_inverse_stream_multi.push_real |
+| scifort_signal_lti_frequency_bridge | bode_complex_ss |  |  | scifort_signal_lti_frequency_bode_complex_ss |  | signal_lti_frequency.bode_complex_ss |
+| scifort_signal_lti_frequency_bridge | bode_complex_tf |  |  | scifort_signal_lti_frequency_bode_complex_tf |  | signal_lti_frequency.bode_complex_tf |
+| scifort_signal_lti_frequency_bridge | bode_mimo_complex |  |  | scifort_signal_lti_frequency_bode_mimo_complex |  | signal_lti_frequency.bode_mimo_complex |
+| scifort_signal_lti_frequency_bridge | bode_mimo_plan |  |  | scifort_signal_lti_frequency_bode_mimo_plan |  | signal_lti_frequency.bode_mimo_plan |
+| scifort_signal_lti_frequency_bridge | bode_mimo_real |  |  | scifort_signal_lti_frequency_bode_mimo_real |  | signal_lti_frequency.bode_mimo_real |
+| scifort_signal_lti_frequency_bridge | bode_real_ss |  |  | scifort_signal_lti_frequency_bode_real_ss |  | signal_lti_frequency.bode_real_ss |
+| scifort_signal_lti_frequency_bridge | bode_real_tf |  |  | scifort_signal_lti_frequency_bode_real_tf |  | signal_lti_frequency.bode_real_tf |
+| scifort_signal_lti_frequency_bridge | bode_zpk_cc |  |  | scifort_signal_lti_frequency_bode_zpk_cc |  | signal_lti_frequency.bode_zpk_cc |
+| scifort_signal_lti_frequency_bridge | bode_zpk_cr |  |  | scifort_signal_lti_frequency_bode_zpk_cr |  | signal_lti_frequency.bode_zpk_cr |
+| scifort_signal_lti_frequency_bridge | bode_zpk_rc |  |  | scifort_signal_lti_frequency_bode_zpk_rc |  | signal_lti_frequency.bode_zpk_rc |
+| scifort_signal_lti_frequency_bridge | bode_zpk_rr |  |  | scifort_signal_lti_frequency_bode_zpk_rr |  | signal_lti_frequency.bode_zpk_rr |
+| scifort_signal_lti_frequency_bridge | dbode_complex_ss |  |  | scifort_signal_lti_frequency_dbode_complex_ss |  | signal_lti_frequency.dbode_complex_ss |
+| scifort_signal_lti_frequency_bridge | dbode_complex_tf |  |  | scifort_signal_lti_frequency_dbode_complex_tf |  | signal_lti_frequency.dbode_complex_tf |
+| scifort_signal_lti_frequency_bridge | dbode_mimo_complex |  |  | scifort_signal_lti_frequency_dbode_mimo_complex |  | signal_lti_frequency.dbode_mimo_complex |
+| scifort_signal_lti_frequency_bridge | dbode_mimo_plan |  |  | scifort_signal_lti_frequency_dbode_mimo_plan |  | signal_lti_frequency.dbode_mimo_plan |
+| scifort_signal_lti_frequency_bridge | dbode_mimo_real |  |  | scifort_signal_lti_frequency_dbode_mimo_real |  | signal_lti_frequency.dbode_mimo_real |
+| scifort_signal_lti_frequency_bridge | dbode_real_ss |  |  | scifort_signal_lti_frequency_dbode_real_ss |  | signal_lti_frequency.dbode_real_ss |
+| scifort_signal_lti_frequency_bridge | dbode_real_tf |  |  | scifort_signal_lti_frequency_dbode_real_tf |  | signal_lti_frequency.dbode_real_tf |
+| scifort_signal_lti_frequency_bridge | dbode_zpk_cc |  |  | scifort_signal_lti_frequency_dbode_zpk_cc |  | signal_lti_frequency.dbode_zpk_cc |
+| scifort_signal_lti_frequency_bridge | dbode_zpk_cr |  |  | scifort_signal_lti_frequency_dbode_zpk_cr |  | signal_lti_frequency.dbode_zpk_cr |
+| scifort_signal_lti_frequency_bridge | dbode_zpk_rc |  |  | scifort_signal_lti_frequency_dbode_zpk_rc |  | signal_lti_frequency.dbode_zpk_rc |
+| scifort_signal_lti_frequency_bridge | dbode_zpk_rr |  |  | scifort_signal_lti_frequency_dbode_zpk_rr |  | signal_lti_frequency.dbode_zpk_rr |
+| scifort_signal_lti_frequency_bridge | dfreqresp_complex_ss |  |  | scifort_signal_lti_frequency_dfreqresp_complex_ss |  | signal_lti_frequency.dfreqresp_complex_ss |
+| scifort_signal_lti_frequency_bridge | dfreqresp_complex_tf |  |  | scifort_signal_lti_frequency_dfreqresp_complex_tf |  | signal_lti_frequency.dfreqresp_complex_tf |
+| scifort_signal_lti_frequency_bridge | dfreqresp_mimo_complex |  |  | scifort_signal_lti_frequency_dfreqresp_mimo_complex |  | signal_lti_frequency.dfreqresp_mimo_complex |
+| scifort_signal_lti_frequency_bridge | dfreqresp_mimo_plan |  |  | scifort_signal_lti_frequency_dfreqresp_mimo_plan |  | signal_lti_frequency.dfreqresp_mimo_plan |
+| scifort_signal_lti_frequency_bridge | dfreqresp_mimo_real |  |  | scifort_signal_lti_frequency_dfreqresp_mimo_real |  | signal_lti_frequency.dfreqresp_mimo_real |
+| scifort_signal_lti_frequency_bridge | dfreqresp_real_ss |  |  | scifort_signal_lti_frequency_dfreqresp_real_ss |  | signal_lti_frequency.dfreqresp_real_ss |
+| scifort_signal_lti_frequency_bridge | dfreqresp_real_tf |  |  | scifort_signal_lti_frequency_dfreqresp_real_tf |  | signal_lti_frequency.dfreqresp_real_tf |
+| scifort_signal_lti_frequency_bridge | dfreqresp_zpk_cc |  |  | scifort_signal_lti_frequency_dfreqresp_zpk_cc |  | signal_lti_frequency.dfreqresp_zpk_cc |
+| scifort_signal_lti_frequency_bridge | dfreqresp_zpk_cr |  |  | scifort_signal_lti_frequency_dfreqresp_zpk_cr |  | signal_lti_frequency.dfreqresp_zpk_cr |
+| scifort_signal_lti_frequency_bridge | dfreqresp_zpk_rc |  |  | scifort_signal_lti_frequency_dfreqresp_zpk_rc |  | signal_lti_frequency.dfreqresp_zpk_rc |
+| scifort_signal_lti_frequency_bridge | dfreqresp_zpk_rr |  |  | scifort_signal_lti_frequency_dfreqresp_zpk_rr |  | signal_lti_frequency.dfreqresp_zpk_rr |
+| scifort_signal_lti_frequency_bridge | freqresp_complex_ss |  |  | scifort_signal_lti_frequency_freqresp_complex_ss |  | signal_lti_frequency.freqresp_complex_ss |
+| scifort_signal_lti_frequency_bridge | freqresp_complex_tf |  |  | scifort_signal_lti_frequency_freqresp_complex_tf |  | signal_lti_frequency.freqresp_complex_tf |
+| scifort_signal_lti_frequency_bridge | freqresp_mimo_complex |  |  | scifort_signal_lti_frequency_freqresp_mimo_complex |  | signal_lti_frequency.freqresp_mimo_complex |
+| scifort_signal_lti_frequency_bridge | freqresp_mimo_plan |  |  | scifort_signal_lti_frequency_freqresp_mimo_plan |  | signal_lti_frequency.freqresp_mimo_plan |
+| scifort_signal_lti_frequency_bridge | freqresp_mimo_real |  |  | scifort_signal_lti_frequency_freqresp_mimo_real |  | signal_lti_frequency.freqresp_mimo_real |
+| scifort_signal_lti_frequency_bridge | freqresp_real_ss |  |  | scifort_signal_lti_frequency_freqresp_real_ss |  | signal_lti_frequency.freqresp_real_ss |
+| scifort_signal_lti_frequency_bridge | freqresp_real_tf |  |  | scifort_signal_lti_frequency_freqresp_real_tf |  | signal_lti_frequency.freqresp_real_tf |
+| scifort_signal_lti_frequency_bridge | freqresp_zpk_cc |  |  | scifort_signal_lti_frequency_freqresp_zpk_cc |  | signal_lti_frequency.freqresp_zpk_cc |
+| scifort_signal_lti_frequency_bridge | freqresp_zpk_cr |  |  | scifort_signal_lti_frequency_freqresp_zpk_cr |  | signal_lti_frequency.freqresp_zpk_cr |
+| scifort_signal_lti_frequency_bridge | freqresp_zpk_rc |  |  | scifort_signal_lti_frequency_freqresp_zpk_rc |  | signal_lti_frequency.freqresp_zpk_rc |
+| scifort_signal_lti_frequency_bridge | freqresp_zpk_rr |  |  | scifort_signal_lti_frequency_freqresp_zpk_rr |  | signal_lti_frequency.freqresp_zpk_rr |
+| scifort_signal_lti_frequency_bridge | plan_analog_log_range |  |  | scifort_signal_lti_frequency_plan_analog_log_range |  | signal_lti_frequency.plan_analog_log_range |
+| scifort_signal_lti_frequency_bridge | plan_br |  |  | scifort_signal_lti_frequency_plan_br |  | signal_lti_frequency.plan_br |
+| scifort_signal_lti_frequency_bridge | plan_cr |  |  | scifort_signal_lti_frequency_plan_cr |  | signal_lti_frequency.plan_cr |
+| scifort_signal_lti_frequency_bridge | plan_create |  |  | scifort_signal_lti_frequency_plan_create |  | signal_lti_frequency.plan_create |
+| scifort_signal_lti_frequency_bridge | plan_d |  |  | scifort_signal_lti_frequency_plan_d |  | signal_lti_frequency.plan_d |
+| scifort_signal_lti_frequency_bridge | plan_destroy |  |  | scifort_signal_lti_frequency_plan_destroy |  | signal_lti_frequency.plan_destroy |
+| scifort_signal_lti_frequency_bridge | plan_h |  |  | scifort_signal_lti_frequency_plan_h |  | signal_lti_frequency.plan_h |
+| scifort_signal_lti_frequency_bridge | plan_method |  |  | scifort_signal_lti_frequency_plan_method |  | signal_lti_frequency.plan_method |
+| scifort_signal_lti_frequency_bridge | plan_status |  |  | scifort_signal_lti_frequency_plan_status |  | signal_lti_frequency.plan_status |
+| scifort_signal_lti_frequency_bridge | prepare_mimo_frequency_complex |  |  | scifort_signal_lti_frequency_prepare_mimo_frequency_complex |  | signal_lti_frequency.prepare_mimo_frequency_complex |
+| scifort_signal_lti_frequency_bridge | prepare_mimo_frequency_real |  |  | scifort_signal_lti_frequency_prepare_mimo_frequency_real |  | signal_lti_frequency.prepare_mimo_frequency_real |
 | scifort_signal_matrix_exp_bridge | matrix_exp_pade |  |  | scifort_signal_matrix_exp_matrix_exp_pade |  | signal_matrix_exp.matrix_exp_pade |
 | scifort_signal_multirate_bridge | decimate_complex |  |  | scifort_signal_multirate_decimate_complex |  | signal_multirate.decimate_complex |
 | scifort_signal_multirate_bridge | decimate_complex_sos |  |  | scifort_signal_multirate_decimate_complex_sos |  | signal_multirate.decimate_complex_sos |

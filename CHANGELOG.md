@@ -1,3 +1,16 @@
+## 2026-12-12 - Generated LTI frequency records and reusable plans
+
+- Generate all 46 native LTI frequency/Bode and plan-preparation interfaces,
+  two plan lifecycle methods and seven read-only properties.
+- Add Python SISO/MIMO frequency conveniences and context-managed reusable
+  plans, preserving native solver fallback, units and status behavior.
+- Use transactional generated function results for plan preparation; failed
+  replacement preserves the existing plan.
+- Document native constrained arrays and make the provider recursive without
+  changing numerical arithmetic.
+- Add checked/optimized raw/facade, rollback, capacity, concurrency, C/C++ and
+  native/C regression coverage.
+
 ## 2026-12-12 - Transactional generated native function results
 
 - Add opt-in owned function results that replace a live opaque box only after

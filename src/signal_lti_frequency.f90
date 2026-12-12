@@ -106,7 +106,7 @@ module scifort_signal_lti_frequency
 
 contains
 
-    pure logical function valid_dt(dt) result(ok)
+    recursive pure logical function valid_dt(dt) result(ok)
         real(dp), intent(in), optional :: dt !! positive sampling interval (seconds)
         ok = .true.
         if (present(dt)) ok = ieee_is_finite(dt) .and. dt > 0.0_dp
@@ -115,10 +115,13 @@ contains
     ! Evaluate descending-power z polynomials via the existing ascending-power
     ! delay-coefficient evaluator.  The common degree padding is essential:
     ! H(z) = b(z)/a(z) = bpad(z**-1)/apad(z**-1).
-    function discrete_tf(b, a, w, n, whole, dt) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator in descending z powers
-        complex(dp), intent(in) :: a(:) !! denominator in descending z powers
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, radians/sample
+    recursive function discrete_tf(b, a, w, n, whole, dt) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator in descending z powers
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator in descending z powers
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, radians/sample
         integer, intent(in), optional :: n !! automatic frequency-bin count (default 10000)
         logical, intent(in), optional :: whole !! entire unit circle, default false
         real(dp), intent(in), optional :: dt !! positive sample interval for validation
@@ -139,10 +142,13 @@ contains
         out = freqz(bp,ap,worn=count,whole=whole,w=w)
     end function discrete_tf
 
-    function freqresp_real_tf(b, a, w, n) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients, descending s powers
-        real(dp), intent(in) :: a(:) !! denominator coefficients, descending s powers
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, rad/s
+    recursive function freqresp_real_tf(b, a, w, n) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, descending s powers
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, descending s powers
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, intent(in), optional :: n !! automatic log-frequency count, default 10000
         type(frequency_response) :: out
         integer :: count
@@ -151,10 +157,13 @@ contains
         out = freqs(b,a,worn=count,w=w)
     end function freqresp_real_tf
 
-    function freqresp_complex_tf(b, a, w, n) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, descending s powers
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, descending s powers
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, rad/s
+    recursive function freqresp_complex_tf(b, a, w, n) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, descending s powers
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, descending s powers
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, intent(in), optional :: n !! automatic log-frequency count, default 10000
         type(frequency_response) :: out
         integer :: count
@@ -163,10 +172,13 @@ contains
         out = freqs(b,a,worn=count,w=w)
     end function freqresp_complex_tf
 
-    function dfreqresp_real_tf(b, a, w, n, whole, dt) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients, descending z powers
-        real(dp), intent(in) :: a(:) !! denominator coefficients, descending z powers
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, radians/sample
+    recursive function dfreqresp_real_tf(b, a, w, n, whole, dt) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, descending z powers
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, descending z powers
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, radians/sample
         integer, intent(in), optional :: n !! automatic frequency count, default 10000
         logical, intent(in), optional :: whole !! full circle rather than [0,pi)
         real(dp), intent(in), optional :: dt !! positive sample interval
@@ -174,10 +186,13 @@ contains
         out = discrete_tf(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),w,n,whole,dt)
     end function dfreqresp_real_tf
 
-    function dfreqresp_complex_tf(b, a, w, n, whole, dt) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, descending z powers
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, descending z powers
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, radians/sample
+    recursive function dfreqresp_complex_tf(b, a, w, n, whole, dt) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, descending z powers
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, descending z powers
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, radians/sample
         integer, intent(in), optional :: n !! automatic frequency count, default 10000
         logical, intent(in), optional :: whole !! full circle rather than [0,pi)
         real(dp), intent(in), optional :: dt !! positive sample interval
@@ -188,18 +203,19 @@ contains
     ! State-space frequency responses are evaluated using shifted linear
     ! systems rather than expanding det(z*I-A) and C*adj(z*I-A)*B.
     ! Polynomial coefficients become extremely ill-conditioned at high order.
-    pure logical function finite_complex_matrix(x) result(ok)
+    recursive pure logical function finite_complex_matrix(x) result(ok)
         complex(dp), intent(in) :: x(:,:) !! matrix to validate
         ok = all(ieee_is_finite(real(x,dp))) .and. all(ieee_is_finite(aimag(x)))
     end function finite_complex_matrix
 
-    subroutine shifted_solve(a, b, z, x, ok)
+    recursive subroutine shifted_solve(a, b, z, x, ok)
+        !! ns=size(b)>=0; empty extents are permitted.
         ! Solve (z*I-A)*x=b by Gaussian elimination with partial pivoting.
         ! No polynomial coefficients, determinants, or external LAPACK needed.
-        complex(dp), intent(in) :: a(:,:) !! square state matrix
-        complex(dp), intent(in) :: b(:) !! right hand side
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); square state matrix
+        complex(dp), intent(in) :: b(:) !! shape (ns); right hand side
         complex(dp), intent(in) :: z !! complex Laplace or z-domain argument
-        complex(dp), intent(out) :: x(:) !! solution if ok
+        complex(dp), intent(out) :: x(:) !! shape (ns); solution if ok
         logical, intent(out) :: ok !! true when a finite solution exists
         complex(dp), allocatable :: work(:,:), rhs(:)
         complex(dp) :: factor, tmp
@@ -242,13 +258,14 @@ contains
     end subroutine shifted_solve
 
 
-    subroutine shifted_solve_multiple(a, b, z, x, ok)
+    recursive subroutine shifted_solve_multiple(a, b, z, x, ok)
+        !! ns=size(b,1)>=0; ni=size(b,2)>=0; empty extents are permitted.
         ! Factor z*I-A once and solve simultaneously for every input column.
         ! Partial pivoting is shared across right-hand sides; no LAPACK needed.
-        complex(dp), intent(in) :: a(:,:) !! state matrix (nstate,nstate)
-        complex(dp), intent(in) :: b(:,:) !! input columns (nstate,ninput)
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input columns
         complex(dp), intent(in) :: z !! s or z evaluation argument
-        complex(dp), intent(out) :: x(:,:) !! solutions (nstate,ninput)
+        complex(dp), intent(out) :: x(:,:) !! shape (ns,ni); solutions
         logical, intent(out) :: ok !! true if solve is finite and nonsingular
         complex(dp), allocatable :: work(:,:), rhs(:,:), swap_row(:), swap_rhs(:)
         complex(dp) :: factor
@@ -292,16 +309,18 @@ contains
         ok = finite_complex_matrix(x)
     end subroutine shifted_solve_multiple
 
-    subroutine reduce_to_hessenberg(a, b, c, h, br, cr, ok)
+    recursive subroutine reduce_to_hessenberg(a, b, c, h, br, cr, ok)
+        !! ns=size(b,1)>=0; ni=size(b,2)>=0; no=size(c,1)>=0.
+        !! Empty extents are permitted; allocated outputs retain these shapes.
         ! Unitary Householder similarity: h=Q**H*A*Q, br=Q**H*B, cr=C*Q.
         ! A is reduced once for a complete frequency grid.  In contrast to
         ! an eigenvector basis, unitary Q does not amplify conditioning.
-        complex(dp), intent(in) :: a(:,:) !! original state matrix
-        complex(dp), intent(in) :: b(:,:) !! original input matrix
-        complex(dp), intent(in) :: c(:,:) !! original output matrix
-        complex(dp), allocatable, intent(out) :: h(:,:) !! upper Hessenberg matrix
-        complex(dp), allocatable, intent(out) :: br(:,:) !! transformed inputs
-        complex(dp), allocatable, intent(out) :: cr(:,:) !! transformed outputs
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); original state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); original input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); original output matrix
+        complex(dp), allocatable, intent(out) :: h(:,:) !! shape (ns,ns); upper Hessenberg matrix
+        complex(dp), allocatable, intent(out) :: br(:,:) !! shape (ns,ni); transformed inputs
+        complex(dp), allocatable, intent(out) :: cr(:,:) !! shape (no,ns); transformed outputs
         logical, intent(out) :: ok !! true if all reduced matrices are finite
         complex(dp), allocatable :: v(:), column(:)
         complex(dp) :: phase, projection
@@ -347,14 +366,15 @@ contains
             finite_complex_matrix(cr)
     end subroutine reduce_to_hessenberg
 
-    subroutine hessenberg_solve_multiple(h, b, z, x, ok)
+    recursive subroutine hessenberg_solve_multiple(h, b, z, x, ok)
+        !! ns=size(b,1)>=0; ni=size(b,2)>=0; empty extents are permitted.
         ! Pivoted solve of (z*I-H)*X=B for upper Hessenberg H.
         ! Only adjacent rows require pivoting; O(n**2) work per frequency
         ! plus O(n**2*nin) for multiple right-hand sides.
-        complex(dp), intent(in) :: h(:,:) !! Hessenberg state matrix
-        complex(dp), intent(in) :: b(:,:) !! input columns
+        complex(dp), intent(in) :: h(:,:) !! shape (ns,ns); Hessenberg state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input columns
         complex(dp), intent(in) :: z !! complex frequency argument
-        complex(dp), intent(out) :: x(:,:) !! state responses
+        complex(dp), intent(out) :: x(:,:) !! shape (ns,ni); state responses
         logical, intent(out) :: ok !! solution available and finite
         complex(dp), allocatable :: work(:,:), rhs(:,:), saved_row(:), saved_rhs(:)
         complex(dp) :: factor
@@ -398,12 +418,13 @@ contains
         ok = finite_complex_matrix(x)
     end subroutine hessenberg_solve_multiple
 
-    subroutine state_space_analog_grid(a, count, grid, log_range)
+    recursive subroutine state_space_analog_grid(a, count, grid, log_range)
+        !! ns=size(a,1)>=0; count>=1; an empty state matrix is permitted.
         ! A pole-scale estimate avoids characteristic-polynomial formation.
         ! The grid is logarithmic, covering nonzero row and diagonal scales.
-        complex(dp), intent(in) :: a(:,:) !! state matrix
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
         integer, intent(in) :: count !! requested frequency count, at least 1
-        real(dp), allocatable, intent(out) :: grid(:) !! frequencies in rad/s
+        real(dp), allocatable, intent(out) :: grid(:) !! shape (count); frequencies in rad/s
         real(dp), intent(out), optional :: log_range(2) !! grid decade bounds
         real(dp) :: low, high, scale, magnitude
         integer :: i, j, nstate
@@ -431,10 +452,11 @@ contains
         call fill_mimo_log_grid([low,high],count,grid)
     end subroutine state_space_analog_grid
 
-    subroutine fill_mimo_log_grid(log_range,count,grid)
+    recursive subroutine fill_mimo_log_grid(log_range,count,grid)
+        !! count>=1.
         real(dp), intent(in) :: log_range(2) !! start and end decades
         integer, intent(in) :: count !! at least one frequency
-        real(dp), allocatable, intent(out) :: grid(:) !! generated frequencies
+        real(dp), allocatable, intent(out) :: grid(:) !! shape (count); generated frequencies
         real(dp) :: width
         integer :: i
         width = max(0.0_dp,log_range(2)-log_range(1))
@@ -448,12 +470,15 @@ contains
         end do
     end subroutine fill_mimo_log_grid
 
-    function state_space_response(a,b,c,d,w,n,discrete,whole,dt) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix, one column
-        complex(dp), intent(in) :: c(:,:) !! output matrix, one row
-        complex(dp), intent(in) :: d(:,:) !! direct feedthrough, 1 by 1
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies
+    recursive function state_space_response(a,b,c,d,w,n,discrete,whole,dt) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,1); input matrix, one column
+        complex(dp), intent(in) :: c(:,:) !! shape (1,ns); output matrix, one row
+        complex(dp), intent(in) :: d(:,:) !! shape (1,1); direct feedthrough, 1 by 1
+        real(dp), intent(in), optional :: w(:) !! shape (nw); explicit angular frequencies
         integer, intent(in), optional :: n !! automatic frequency count
         logical, intent(in) :: discrete !! false: analog, true: digital
         logical, intent(in), optional :: whole !! full unit circle for digital grids
@@ -519,35 +544,44 @@ contains
         end do
     end function state_space_response
 
-    function freqresp_real_ss(a, b, c, d, w, n) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! direct feedthrough
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, rad/s
+    recursive function freqresp_real_ss(a, b, c, d, w, n) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,1); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (1,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (1,1); direct feedthrough
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, intent(in), optional :: n !! automatic frequency count
         type(frequency_response) :: out
         out = state_space_response(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
             cmplx(c,0.0_dp,dp),cmplx(d,0.0_dp,dp),w,n,.false.)
     end function freqresp_real_ss
 
-    function freqresp_complex_ss(a, b, c, d, w, n) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! direct feedthrough
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, rad/s
+    recursive function freqresp_complex_ss(a, b, c, d, w, n) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,1); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (1,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (1,1); direct feedthrough
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, intent(in), optional :: n !! automatic frequency count
         type(frequency_response) :: out
         out = state_space_response(a,b,c,d,w,n,.false.)
     end function freqresp_complex_ss
 
-    function dfreqresp_real_ss(a, b, c, d, w, n, whole, dt) result(out)
-        real(dp), intent(in) :: a(:,:) !! discrete state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! direct feedthrough
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, radians/sample
+    recursive function dfreqresp_real_ss(a, b, c, d, w, n, whole, dt) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); discrete state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,1); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (1,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (1,1); direct feedthrough
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, radians/sample
         integer, intent(in), optional :: n !! automatic frequency count
         logical, intent(in), optional :: whole !! full unit-circle response
         real(dp), intent(in), optional :: dt !! positive sampling interval
@@ -556,12 +590,15 @@ contains
             cmplx(c,0.0_dp,dp),cmplx(d,0.0_dp,dp),w,n,.true.,whole,dt)
     end function dfreqresp_real_ss
 
-    function dfreqresp_complex_ss(a, b, c, d, w, n, whole, dt) result(out)
-        complex(dp), intent(in) :: a(:,:) !! discrete state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! direct feedthrough
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, radians/sample
+    recursive function dfreqresp_complex_ss(a, b, c, d, w, n, whole, dt) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); discrete state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,1); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (1,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (1,1); direct feedthrough
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, radians/sample
         integer, intent(in), optional :: n !! automatic frequency count
         logical, intent(in), optional :: whole !! full unit-circle response
         real(dp), intent(in), optional :: dt !! positive sampling interval
@@ -569,7 +606,7 @@ contains
         out = state_space_response(a,b,c,d,w,n,.true.,whole,dt)
     end function dfreqresp_complex_ss
 
-    function bode_from_response(response, dt) result(out)
+    recursive function bode_from_response(response, dt) result(out)
         type(frequency_response), intent(in) :: response !! complex frequency response
         real(dp), intent(in), optional :: dt !! scale output axis to rad/s
         type(bode_result) :: out
@@ -609,10 +646,13 @@ contains
             previous = current
         end do
     end function bode_from_response
-    function bode_real_tf(b, a, w, n) result(out)
-        real(dp), intent(in) :: b(:) !! transfer coefficients
-        real(dp), intent(in) :: a(:) !! transfer coefficients
-        real(dp), intent(in), optional :: w(:) !! evaluation frequency grid
+    recursive function bode_real_tf(b, a, w, n) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: b(:) !! shape (nb); transfer coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); transfer coefficients
+        real(dp), intent(in), optional :: w(:) !! shape (nw); evaluation frequency grid
         integer, intent(in), optional :: n !! automatic grid size, default 100
         type(bode_result) :: out
         type(frequency_response) :: response
@@ -623,10 +663,13 @@ contains
         out = bode_from_response(response)
     end function bode_real_tf
 
-    function dbode_real_tf(b, a, w, n, dt) result(out)
-        real(dp), intent(in) :: b(:) !! transfer coefficients
-        real(dp), intent(in) :: a(:) !! transfer coefficients
-        real(dp), intent(in), optional :: w(:) !! evaluation frequency grid
+    recursive function dbode_real_tf(b, a, w, n, dt) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: b(:) !! shape (nb); transfer coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); transfer coefficients
+        real(dp), intent(in), optional :: w(:) !! shape (nw); evaluation frequency grid
         integer, intent(in), optional :: n !! automatic grid size, default 100
         real(dp), intent(in), optional :: dt !! positive sample interval, default 1
         type(bode_result) :: out
@@ -638,12 +681,15 @@ contains
         out = bode_from_response(response,dt)
     end function dbode_real_tf
 
-    function bode_real_ss(a, b, c, d, w, n) result(out)
-        real(dp), intent(in) :: a(:,:) !! state-space matrix
-        real(dp), intent(in) :: b(:,:) !! state-space matrix
-        real(dp), intent(in) :: c(:,:) !! state-space matrix
-        real(dp), intent(in) :: d(:,:) !! state-space matrix
-        real(dp), intent(in), optional :: w(:) !! evaluation frequency grid
+    recursive function bode_real_ss(a, b, c, d, w, n) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state-space matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,1); state-space matrix
+        real(dp), intent(in) :: c(:,:) !! shape (1,ns); state-space matrix
+        real(dp), intent(in) :: d(:,:) !! shape (1,1); state-space matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); evaluation frequency grid
         integer, intent(in), optional :: n !! automatic grid size, default 100
         type(bode_result) :: out
         type(frequency_response) :: response
@@ -654,12 +700,15 @@ contains
         out = bode_from_response(response)
     end function bode_real_ss
 
-    function dbode_real_ss(a, b, c, d, w, n, dt) result(out)
-        real(dp), intent(in) :: a(:,:) !! state-space matrix
-        real(dp), intent(in) :: b(:,:) !! state-space matrix
-        real(dp), intent(in) :: c(:,:) !! state-space matrix
-        real(dp), intent(in) :: d(:,:) !! state-space matrix
-        real(dp), intent(in), optional :: w(:) !! evaluation frequency grid
+    recursive function dbode_real_ss(a, b, c, d, w, n, dt) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state-space matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,1); state-space matrix
+        real(dp), intent(in) :: c(:,:) !! shape (1,ns); state-space matrix
+        real(dp), intent(in) :: d(:,:) !! shape (1,1); state-space matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); evaluation frequency grid
         integer, intent(in), optional :: n !! automatic grid size, default 100
         real(dp), intent(in), optional :: dt !! positive sample interval, default 1
         type(bode_result) :: out
@@ -671,10 +720,13 @@ contains
         out = bode_from_response(response,dt)
     end function dbode_real_ss
 
-    function bode_complex_tf(b, a, w, n) result(out)
-        complex(dp), intent(in) :: b(:) !! transfer coefficients
-        complex(dp), intent(in) :: a(:) !! transfer coefficients
-        real(dp), intent(in), optional :: w(:) !! evaluation frequency grid
+    recursive function bode_complex_tf(b, a, w, n) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: b(:) !! shape (nb); transfer coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); transfer coefficients
+        real(dp), intent(in), optional :: w(:) !! shape (nw); evaluation frequency grid
         integer, intent(in), optional :: n !! automatic grid size, default 100
         type(bode_result) :: out
         type(frequency_response) :: response
@@ -685,10 +737,13 @@ contains
         out = bode_from_response(response)
     end function bode_complex_tf
 
-    function dbode_complex_tf(b, a, w, n, dt) result(out)
-        complex(dp), intent(in) :: b(:) !! transfer coefficients
-        complex(dp), intent(in) :: a(:) !! transfer coefficients
-        real(dp), intent(in), optional :: w(:) !! evaluation frequency grid
+    recursive function dbode_complex_tf(b, a, w, n, dt) result(out)
+        !! na=size(a)>=1; nb=size(b)>=1; coefficient lengths are independent.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: b(:) !! shape (nb); transfer coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); transfer coefficients
+        real(dp), intent(in), optional :: w(:) !! shape (nw); evaluation frequency grid
         integer, intent(in), optional :: n !! automatic grid size, default 100
         real(dp), intent(in), optional :: dt !! positive sample interval, default 1
         type(bode_result) :: out
@@ -700,12 +755,15 @@ contains
         out = bode_from_response(response,dt)
     end function dbode_complex_tf
 
-    function bode_complex_ss(a, b, c, d, w, n) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state-space matrix
-        complex(dp), intent(in) :: b(:,:) !! state-space matrix
-        complex(dp), intent(in) :: c(:,:) !! state-space matrix
-        complex(dp), intent(in) :: d(:,:) !! state-space matrix
-        real(dp), intent(in), optional :: w(:) !! evaluation frequency grid
+    recursive function bode_complex_ss(a, b, c, d, w, n) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state-space matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,1); state-space matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (1,ns); state-space matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (1,1); state-space matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); evaluation frequency grid
         integer, intent(in), optional :: n !! automatic grid size, default 100
         type(bode_result) :: out
         type(frequency_response) :: response
@@ -716,12 +774,15 @@ contains
         out = bode_from_response(response)
     end function bode_complex_ss
 
-    function dbode_complex_ss(a, b, c, d, w, n, dt) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state-space matrix
-        complex(dp), intent(in) :: b(:,:) !! state-space matrix
-        complex(dp), intent(in) :: c(:,:) !! state-space matrix
-        complex(dp), intent(in) :: d(:,:) !! state-space matrix
-        real(dp), intent(in), optional :: w(:) !! evaluation frequency grid
+    recursive function dbode_complex_ss(a, b, c, d, w, n, dt) result(out)
+        !! ns=size(a,1)>=0; these SISO methods require one input and one output.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state-space matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,1); state-space matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (1,ns); state-space matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (1,1); state-space matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); evaluation frequency grid
         integer, intent(in), optional :: n !! automatic grid size, default 100
         real(dp), intent(in), optional :: dt !! positive sample interval, default 1
         type(bode_result) :: out
@@ -733,11 +794,14 @@ contains
         out = bode_from_response(response,dt)
     end function dbode_complex_ss
 
-    function freqresp_zpk_rr(z,p,k,w,n) result(out)
-        real(dp), intent(in) :: z(:) !! system zeros
-        real(dp), intent(in) :: p(:) !! system poles
+    recursive function freqresp_zpk_rr(z,p,k,w,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        real(dp), intent(in) :: p(:) !! shape (np); system poles
         real(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 10000
         type(frequency_response) :: out
         integer :: count
@@ -746,11 +810,14 @@ contains
         out = freqs_zpk(z,p,k,worn=count,w=w)
     end function freqresp_zpk_rr
 
-    function bode_zpk_rr(z,p,k,w,n) result(out)
-        real(dp), intent(in) :: z(:) !! system zeros
-        real(dp), intent(in) :: p(:) !! system poles
+    recursive function bode_zpk_rr(z,p,k,w,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        real(dp), intent(in) :: p(:) !! shape (np); system poles
         real(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 100
         type(bode_result) :: out
         type(frequency_response) :: response
@@ -761,11 +828,14 @@ contains
         out = bode_from_response(response)
     end function bode_zpk_rr
 
-    function dfreqresp_zpk_rr(z,p,k,w,n,whole,dt) result(out)
-        real(dp), intent(in) :: z(:) !! system zeros
-        real(dp), intent(in) :: p(:) !! system poles
+    recursive function dfreqresp_zpk_rr(z,p,k,w,n,whole,dt) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        real(dp), intent(in) :: p(:) !! shape (np); system poles
         real(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 10000
         logical, intent(in), optional :: whole !! evaluate complete unit circle
         real(dp), intent(in), optional :: dt !! positive sampling interval
@@ -777,11 +847,14 @@ contains
         out = freqz_zpk(z,p,k,worn=count,whole=whole,fs=2.0_dp*pi,w=w)
     end function dfreqresp_zpk_rr
 
-    function dbode_zpk_rr(z,p,k,w,n,dt) result(out)
-        real(dp), intent(in) :: z(:) !! system zeros
-        real(dp), intent(in) :: p(:) !! system poles
+    recursive function dbode_zpk_rr(z,p,k,w,n,dt) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        real(dp), intent(in) :: p(:) !! shape (np); system poles
         real(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 100
         real(dp), intent(in), optional :: dt !! sampling interval, default 1
         type(bode_result) :: out
@@ -793,11 +866,14 @@ contains
         out = bode_from_response(response,dt)
     end function dbode_zpk_rr
 
-    function freqresp_zpk_rc(z,p,k,w,n) result(out)
-        real(dp), intent(in) :: z(:) !! system zeros
-        real(dp), intent(in) :: p(:) !! system poles
+    recursive function freqresp_zpk_rc(z,p,k,w,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        real(dp), intent(in) :: p(:) !! shape (np); system poles
         complex(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 10000
         type(frequency_response) :: out
         integer :: count
@@ -806,11 +882,14 @@ contains
         out = freqs_zpk(z,p,k,worn=count,w=w)
     end function freqresp_zpk_rc
 
-    function bode_zpk_rc(z,p,k,w,n) result(out)
-        real(dp), intent(in) :: z(:) !! system zeros
-        real(dp), intent(in) :: p(:) !! system poles
+    recursive function bode_zpk_rc(z,p,k,w,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        real(dp), intent(in) :: p(:) !! shape (np); system poles
         complex(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 100
         type(bode_result) :: out
         type(frequency_response) :: response
@@ -821,11 +900,14 @@ contains
         out = bode_from_response(response)
     end function bode_zpk_rc
 
-    function dfreqresp_zpk_rc(z,p,k,w,n,whole,dt) result(out)
-        real(dp), intent(in) :: z(:) !! system zeros
-        real(dp), intent(in) :: p(:) !! system poles
+    recursive function dfreqresp_zpk_rc(z,p,k,w,n,whole,dt) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        real(dp), intent(in) :: p(:) !! shape (np); system poles
         complex(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 10000
         logical, intent(in), optional :: whole !! evaluate complete unit circle
         real(dp), intent(in), optional :: dt !! positive sampling interval
@@ -837,11 +919,14 @@ contains
         out = freqz_zpk(z,p,k,worn=count,whole=whole,fs=2.0_dp*pi,w=w)
     end function dfreqresp_zpk_rc
 
-    function dbode_zpk_rc(z,p,k,w,n,dt) result(out)
-        real(dp), intent(in) :: z(:) !! system zeros
-        real(dp), intent(in) :: p(:) !! system poles
+    recursive function dbode_zpk_rc(z,p,k,w,n,dt) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        real(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        real(dp), intent(in) :: p(:) !! shape (np); system poles
         complex(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 100
         real(dp), intent(in), optional :: dt !! sampling interval, default 1
         type(bode_result) :: out
@@ -853,11 +938,14 @@ contains
         out = bode_from_response(response,dt)
     end function dbode_zpk_rc
 
-    function freqresp_zpk_cr(z,p,k,w,n) result(out)
-        complex(dp), intent(in) :: z(:) !! system zeros
-        complex(dp), intent(in) :: p(:) !! system poles
+    recursive function freqresp_zpk_cr(z,p,k,w,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); system poles
         real(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 10000
         type(frequency_response) :: out
         integer :: count
@@ -866,11 +954,14 @@ contains
         out = freqs_zpk(z,p,k,worn=count,w=w)
     end function freqresp_zpk_cr
 
-    function bode_zpk_cr(z,p,k,w,n) result(out)
-        complex(dp), intent(in) :: z(:) !! system zeros
-        complex(dp), intent(in) :: p(:) !! system poles
+    recursive function bode_zpk_cr(z,p,k,w,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); system poles
         real(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 100
         type(bode_result) :: out
         type(frequency_response) :: response
@@ -881,11 +972,14 @@ contains
         out = bode_from_response(response)
     end function bode_zpk_cr
 
-    function dfreqresp_zpk_cr(z,p,k,w,n,whole,dt) result(out)
-        complex(dp), intent(in) :: z(:) !! system zeros
-        complex(dp), intent(in) :: p(:) !! system poles
+    recursive function dfreqresp_zpk_cr(z,p,k,w,n,whole,dt) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); system poles
         real(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 10000
         logical, intent(in), optional :: whole !! evaluate complete unit circle
         real(dp), intent(in), optional :: dt !! positive sampling interval
@@ -897,11 +991,14 @@ contains
         out = freqz_zpk(z,p,k,worn=count,whole=whole,fs=2.0_dp*pi,w=w)
     end function dfreqresp_zpk_cr
 
-    function dbode_zpk_cr(z,p,k,w,n,dt) result(out)
-        complex(dp), intent(in) :: z(:) !! system zeros
-        complex(dp), intent(in) :: p(:) !! system poles
+    recursive function dbode_zpk_cr(z,p,k,w,n,dt) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); system poles
         real(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 100
         real(dp), intent(in), optional :: dt !! sampling interval, default 1
         type(bode_result) :: out
@@ -913,11 +1010,14 @@ contains
         out = bode_from_response(response,dt)
     end function dbode_zpk_cr
 
-    function freqresp_zpk_cc(z,p,k,w,n) result(out)
-        complex(dp), intent(in) :: z(:) !! system zeros
-        complex(dp), intent(in) :: p(:) !! system poles
+    recursive function freqresp_zpk_cc(z,p,k,w,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); system poles
         complex(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 10000
         type(frequency_response) :: out
         integer :: count
@@ -926,11 +1026,14 @@ contains
         out = freqs_zpk(z,p,k,worn=count,w=w)
     end function freqresp_zpk_cc
 
-    function bode_zpk_cc(z,p,k,w,n) result(out)
-        complex(dp), intent(in) :: z(:) !! system zeros
-        complex(dp), intent(in) :: p(:) !! system poles
+    recursive function bode_zpk_cc(z,p,k,w,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); system poles
         complex(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 100
         type(bode_result) :: out
         type(frequency_response) :: response
@@ -941,11 +1044,14 @@ contains
         out = bode_from_response(response)
     end function bode_zpk_cc
 
-    function dfreqresp_zpk_cc(z,p,k,w,n,whole,dt) result(out)
-        complex(dp), intent(in) :: z(:) !! system zeros
-        complex(dp), intent(in) :: p(:) !! system poles
+    recursive function dfreqresp_zpk_cc(z,p,k,w,n,whole,dt) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); system poles
         complex(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 10000
         logical, intent(in), optional :: whole !! evaluate complete unit circle
         real(dp), intent(in), optional :: dt !! positive sampling interval
@@ -957,11 +1063,14 @@ contains
         out = freqz_zpk(z,p,k,worn=count,whole=whole,fs=2.0_dp*pi,w=w)
     end function dfreqresp_zpk_cc
 
-    function dbode_zpk_cc(z,p,k,w,n,dt) result(out)
-        complex(dp), intent(in) :: z(:) !! system zeros
-        complex(dp), intent(in) :: p(:) !! system poles
+    recursive function dbode_zpk_cc(z,p,k,w,n,dt) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        complex(dp), intent(in) :: z(:) !! shape (nz); system zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); system poles
         complex(dp), intent(in) :: k !! scalar system gain
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! frequency point count, default 100
         real(dp), intent(in), optional :: dt !! sampling interval, default 1
         type(bode_result) :: out
@@ -974,7 +1083,7 @@ contains
     end function dbode_zpk_cc
 
 
-    subroutine complex_givens(f,g,cs,sn)
+    recursive subroutine complex_givens(f,g,cs,sn)
         ! Unitary rotation [cs,sn;-conjg(sn),cs] annihilates g.
         complex(dp), intent(in) :: f !! leading value
         complex(dp), intent(in) :: g !! value to eliminate
@@ -998,16 +1107,18 @@ contains
         end if
     end subroutine complex_givens
 
-    subroutine schur_from_hessenberg(h,b,c,t,bt,ct,ok)
+    recursive subroutine schur_from_hessenberg(h,b,c,t,bt,ct,ok)
+        !! ns=size(b,1)>=0; ni=size(b,2)>=0; no=size(c,1)>=0.
+        !! Empty extents are permitted; allocated outputs retain these shapes.
         ! Shifted implicit single-shift QR sweeps on upper Hessenberg H.
         ! Each rotation is applied to T, Q**H*B and C*Q simultaneously;
         ! accumulated Q is never stored. Failure leaves the caller's H intact.
-        complex(dp), intent(in) :: h(:,:) !! upper Hessenberg state matrix
-        complex(dp), intent(in) :: b(:,:) !! transformed inputs
-        complex(dp), intent(in) :: c(:,:) !! transformed outputs
-        complex(dp), allocatable, intent(out) :: t(:,:) !! upper triangular Schur form
-        complex(dp), allocatable, intent(out) :: bt(:,:) !! Schur-basis input matrix
-        complex(dp), allocatable, intent(out) :: ct(:,:) !! Schur-basis output matrix
+        complex(dp), intent(in) :: h(:,:) !! shape (ns,ns); upper Hessenberg state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); transformed inputs
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); transformed outputs
+        complex(dp), allocatable, intent(out) :: t(:,:) !! shape (ns,ns); upper triangular Schur form
+        complex(dp), allocatable, intent(out) :: bt(:,:) !! shape (ns,ni); Schur-basis input matrix
+        complex(dp), allocatable, intent(out) :: ct(:,:) !! shape (no,ns); Schur-basis output matrix
         logical, intent(out) :: ok !! true if QR iterations converged
         complex(dp) :: f, g, sn, mu, ev1, ev2, disc
         complex(dp), allocatable :: temp(:)
@@ -1078,12 +1189,13 @@ contains
         ok = finite_complex_matrix(bt) .and. finite_complex_matrix(ct)
     end subroutine schur_from_hessenberg
 
-    subroutine triangular_solve_multiple(t,b,z,x,ok)
+    recursive subroutine triangular_solve_multiple(t,b,z,x,ok)
+        !! ns=size(b,1)>=0; ni=size(b,2)>=0; empty extents are permitted.
         ! Back substitutions in z*I-T for already prepared complex Schur T.
-        complex(dp), intent(in) :: t(:,:) !! upper triangular state matrix
-        complex(dp), intent(in) :: b(:,:) !! right hand sides
+        complex(dp), intent(in) :: t(:,:) !! shape (ns,ns); upper triangular state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); right hand sides
         complex(dp), intent(in) :: z !! Laplace/z-domain evaluation point
-        complex(dp), intent(out) :: x(:,:) !! response states
+        complex(dp), intent(out) :: x(:,:) !! shape (ns,ni); response states
         logical, intent(out) :: ok !! true if all pivots and results are finite
         complex(dp) :: pivot
         integer :: k, j, ns
@@ -1103,17 +1215,22 @@ contains
         ok = finite_complex_matrix(x)
     end subroutine triangular_solve_multiple
 
-    subroutine select_mimo_channels(a,b,c,d,inputs,outputs,bs,cs,ds,ok)
+    recursive subroutine select_mimo_channels(a,b,c,d,inputs,outputs,bs,cs,ds,ok)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! nsi=size(inputs)>=1 when present, otherwise ni; nso is analogously no.
+        !! Present output selections have nso=size(outputs)>=1.
+        !! One-based channel indices must be in range; repeated/reordered indices are allowed.
+        !! Allocated outputs have the documented shapes when ok is true.
         ! Channels are one-based and may be reordered or repeated.
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        integer, intent(in), optional :: inputs(:) !! selected input indices
-        integer, intent(in), optional :: outputs(:) !! selected output indices
-        complex(dp), allocatable, intent(out) :: bs(:,:) !! chosen input columns
-        complex(dp), allocatable, intent(out) :: cs(:,:) !! chosen output rows
-        complex(dp), allocatable, intent(out) :: ds(:,:) !! chosen direct terms
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); selected input indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); selected output indices
+        complex(dp), allocatable, intent(out) :: bs(:,:) !! shape (ns,nsi); chosen input columns
+        complex(dp), allocatable, intent(out) :: cs(:,:) !! shape (nso,ns); chosen output rows
+        complex(dp), allocatable, intent(out) :: ds(:,:) !! shape (nso,nsi); chosen direct terms
         logical, intent(out) :: ok !! true if dimensions and indices are valid
         integer, allocatable :: ii(:), oo(:)
         integer :: i, ns, ni, no
@@ -1140,12 +1257,13 @@ contains
         ok = .true.
     end subroutine select_mimo_channels
 
-    function prepare_mimo_frequency_complex(a,b,c,d,solver) result(plan)
+    recursive function prepare_mimo_frequency_complex(a,b,c,d,solver) result(plan)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
         ! Prepare Q**H*A*Q once, reusable for analog/digital and Bode grids.
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! direct feedthrough matrix
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (no,ni); direct feedthrough matrix
         character(len=*), intent(in), optional :: solver !! hessenberg (default) or schur
         type(mimo_frequency_plan) :: plan
         complex(dp), allocatable :: bs(:,:), cs(:,:), ds(:,:)
@@ -1176,31 +1294,38 @@ contains
         plan%status = design_status_success
     end function prepare_mimo_frequency_complex
 
-    function prepare_mimo_frequency_real(a,b,c,d,solver) result(plan)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
+    recursive function prepare_mimo_frequency_real(a,b,c,d,solver) result(plan)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
         character(len=*), intent(in), optional :: solver !! hessenberg (default) or schur
         type(mimo_frequency_plan) :: plan
         plan = prepare_mimo_frequency_complex(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
             cmplx(c,0.0_dp,dp),cmplx(d,0.0_dp,dp),solver)
     end function prepare_mimo_frequency_real
 
-    function state_space_response_mimo(a,b,c,d,w,n,discrete,whole,dt,solver,inputs,outputs,pre_reduced) result(out)
+    recursive function state_space_response_mimo(a,b,c,d,w,n,discrete,whole,dt,solver,inputs,outputs,pre_reduced) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
         ! Evaluate C*(z*I-A)**(-1)*B+D at each frequency (all I/O pairs).
-        complex(dp), intent(in) :: a(:,:) !! state matrix (nstate,nstate)
-        complex(dp), intent(in) :: b(:,:) !! input matrix (nstate,ninput)
-        complex(dp), intent(in) :: c(:,:) !! output matrix (noutput,nstate)
-        complex(dp), intent(in) :: d(:,:) !! direct terms (noutput,ninput)
-        real(dp), intent(in), optional :: w(:) !! explicit rad/s or rad/sample
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (no,ni); direct terms
+        real(dp), intent(in), optional :: w(:) !! shape (nw); explicit rad/s or rad/sample
         integer, intent(in), optional :: n !! auto frequency count (default 10000)
         logical, intent(in) :: discrete !! digital if true
         logical, intent(in), optional :: whole !! digital full unit circle
         real(dp), intent(in), optional :: dt !! positive sample interval
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channels
-        integer, intent(in), optional :: outputs(:) !! one-based output channels
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channels
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channels
         logical, intent(in), optional :: pre_reduced !! state matrix is already reduced
         type(mimo_frequency_response) :: out
         complex(dp), allocatable :: x(:,:), h(:,:), br(:,:), cr(:,:)
@@ -1327,75 +1452,104 @@ contains
         end do
     end function state_space_response_mimo
 
-    function freqresp_mimo_real(a,b,c,d,w,n,solver,inputs,outputs) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: w(:) !! angular frequency, rad/s
+    recursive function freqresp_mimo_real(a,b,c,d,w,n,solver,inputs,outputs) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency, rad/s
         integer, intent(in), optional :: n !! frequency count
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channel indices
-        integer, intent(in), optional :: outputs(:) !! one-based output channel indices
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channel indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channel indices
         type(mimo_frequency_response) :: out
         out = state_space_response_mimo(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
             cmplx(c,0.0_dp,dp),cmplx(d,0.0_dp,dp),w,n,.false., &
             solver=solver,inputs=inputs,outputs=outputs)
     end function freqresp_mimo_real
 
-    function freqresp_mimo_complex(a,b,c,d,w,n,solver,inputs,outputs) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: w(:) !! angular frequency, rad/s
+    recursive function freqresp_mimo_complex(a,b,c,d,w,n,solver,inputs,outputs) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency, rad/s
         integer, intent(in), optional :: n !! frequency count
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channel indices
-        integer, intent(in), optional :: outputs(:) !! one-based output channel indices
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channel indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channel indices
         type(mimo_frequency_response) :: out
         out = state_space_response_mimo(a,b,c,d,w,n,.false.,solver=solver,inputs=inputs,outputs=outputs)
     end function freqresp_mimo_complex
 
-    function dfreqresp_mimo_real(a,b,c,d,w,n,whole,dt,solver,inputs,outputs) result(out)
-        real(dp), intent(in) :: a(:,:) !! discrete state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: w(:) !! radians per sample
+    recursive function dfreqresp_mimo_real(a,b,c,d,w,n,whole,dt,solver,inputs,outputs) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); discrete state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); radians per sample
         integer, intent(in), optional :: n !! frequency count
         logical, intent(in), optional :: whole !! full-circle grid
         real(dp), intent(in), optional :: dt !! positive sample interval
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channel indices
-        integer, intent(in), optional :: outputs(:) !! one-based output channel indices
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channel indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channel indices
         type(mimo_frequency_response) :: out
         out = state_space_response_mimo(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
             cmplx(c,0.0_dp,dp),cmplx(d,0.0_dp,dp),w,n,.true.,whole,dt,solver,inputs,outputs)
     end function dfreqresp_mimo_real
 
-    function dfreqresp_mimo_complex(a,b,c,d,w,n,whole,dt,solver,inputs,outputs) result(out)
-        complex(dp), intent(in) :: a(:,:) !! discrete state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: w(:) !! radians per sample
+    recursive function dfreqresp_mimo_complex(a,b,c,d,w,n,whole,dt,solver,inputs,outputs) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); discrete state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); radians per sample
         integer, intent(in), optional :: n !! frequency count
         logical, intent(in), optional :: whole !! full-circle grid
         real(dp), intent(in), optional :: dt !! positive sample interval
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channel indices
-        integer, intent(in), optional :: outputs(:) !! one-based output channel indices
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channel indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channel indices
         type(mimo_frequency_response) :: out
         out = state_space_response_mimo(a,b,c,d,w,n,.true.,whole,dt,solver,inputs,outputs)
     end function dfreqresp_mimo_complex
 
-    function freqresp_mimo_plan(plan,w,n,inputs,outputs) result(out)
+    recursive function freqresp_mimo_plan(plan,w,n,inputs,outputs) result(out)
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
         type(mimo_frequency_plan), intent(in) :: plan !! precomputed reduction
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, rad/s
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, intent(in), optional :: n !! automatic frequency count
-        integer, intent(in), optional :: inputs(:) !! one-based input channels
-        integer, intent(in), optional :: outputs(:) !! one-based output channels
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channels
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channels
         type(mimo_frequency_response) :: out
         real(dp), allocatable :: auto_grid(:)
         integer :: count
@@ -1414,21 +1568,26 @@ contains
         end if
     end function freqresp_mimo_plan
 
-    function dfreqresp_mimo_plan(plan,w,n,whole,dt,inputs,outputs) result(out)
+    recursive function dfreqresp_mimo_plan(plan,w,n,whole,dt,inputs,outputs) result(out)
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
         type(mimo_frequency_plan), intent(in) :: plan !! precomputed reduction
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, rad/sample
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, rad/sample
         integer, intent(in), optional :: n !! automatic frequency count
         logical, intent(in), optional :: whole !! full-circle frequency grid
         real(dp), intent(in), optional :: dt !! positive sample interval
-        integer, intent(in), optional :: inputs(:) !! one-based input channels
-        integer, intent(in), optional :: outputs(:) !! one-based output channels
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channels
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channels
         type(mimo_frequency_response) :: out
         if (plan%status /= design_status_success) return
         out = state_space_response_mimo(plan%h,plan%br,plan%cr,plan%d,w,n,.true.,whole,dt, &
             plan%method,inputs,outputs,pre_reduced=.true.)
     end function dfreqresp_mimo_plan
 
-    function bode_from_mimo(response,dt) result(out)
+    recursive function bode_from_mimo(response,dt) result(out)
         ! Unwrap phase independently for each input/output channel.
         type(mimo_frequency_response), intent(in) :: response !! complex responses
         real(dp), intent(in), optional :: dt !! scale digital axis to rad/s
@@ -1490,16 +1649,22 @@ contains
         end do
     end function bode_from_mimo
 
-    function bode_mimo_real(a,b,c,d,w,n,solver,inputs,outputs) result(out)
-        real(dp), intent(in) :: a(:,:) !! continuous state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, rad/s
+    recursive function bode_mimo_real(a,b,c,d,w,n,solver,inputs,outputs) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); continuous state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, intent(in), optional :: n !! sample count, default 100
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channel indices
-        integer, intent(in), optional :: outputs(:) !! one-based output channel indices
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channel indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channel indices
         type(mimo_bode_result) :: out
         type(mimo_frequency_response) :: response
         integer :: count
@@ -1509,16 +1674,22 @@ contains
         out = bode_from_mimo(response)
     end function bode_mimo_real
 
-    function bode_mimo_complex(a,b,c,d,w,n,solver,inputs,outputs) result(out)
-        complex(dp), intent(in) :: a(:,:) !! continuous state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: w(:) !! angular frequencies, rad/s
+    recursive function bode_mimo_complex(a,b,c,d,w,n,solver,inputs,outputs) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); continuous state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, intent(in), optional :: n !! sample count, default 100
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channel indices
-        integer, intent(in), optional :: outputs(:) !! one-based output channel indices
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channel indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channel indices
         type(mimo_bode_result) :: out
         type(mimo_frequency_response) :: response
         integer :: count
@@ -1528,17 +1699,23 @@ contains
         out = bode_from_mimo(response)
     end function bode_mimo_complex
 
-    function dbode_mimo_real(a,b,c,d,w,n,dt,solver,inputs,outputs) result(out)
-        real(dp), intent(in) :: a(:,:) !! discrete state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: w(:) !! radians per sample
+    recursive function dbode_mimo_real(a,b,c,d,w,n,dt,solver,inputs,outputs) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); discrete state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); radians per sample
         integer, intent(in), optional :: n !! sample count, default 100
         real(dp), intent(in), optional :: dt !! sample interval, default one
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channel indices
-        integer, intent(in), optional :: outputs(:) !! one-based output channel indices
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channel indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channel indices
         type(mimo_bode_result) :: out
         type(mimo_frequency_response) :: response
         integer :: count
@@ -1548,17 +1725,23 @@ contains
         out = bode_from_mimo(response,dt)
     end function dbode_mimo_real
 
-    function dbode_mimo_complex(a,b,c,d,w,n,dt,solver,inputs,outputs) result(out)
-        complex(dp), intent(in) :: a(:,:) !! discrete state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: w(:) !! radians per sample
+    recursive function dbode_mimo_complex(a,b,c,d,w,n,dt,solver,inputs,outputs) result(out)
+        !! ns=size(a,1)>=0; ni=size(b,2)>=1; no=size(c,1)>=1.
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); discrete state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,ni); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (no,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (no,ni); feedthrough matrix
+        real(dp), intent(in), optional :: w(:) !! shape (nw); radians per sample
         integer, intent(in), optional :: n !! sample count, default 100
         real(dp), intent(in), optional :: dt !! sample interval, default one
         character(len=*), intent(in), optional :: solver !! auto, direct, hessenberg, schur
-        integer, intent(in), optional :: inputs(:) !! one-based input channel indices
-        integer, intent(in), optional :: outputs(:) !! one-based output channel indices
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channel indices
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channel indices
         type(mimo_bode_result) :: out
         type(mimo_frequency_response) :: response
         integer :: count
@@ -1568,12 +1751,17 @@ contains
         out = bode_from_mimo(response,dt)
     end function dbode_mimo_complex
 
-    function bode_mimo_plan(plan,w,n,inputs,outputs) result(out)
+    recursive function bode_mimo_plan(plan,w,n,inputs,outputs) result(out)
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
         type(mimo_frequency_plan), intent(in) :: plan !! precomputed reduction
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! number of frequency samples
-        integer, intent(in), optional :: inputs(:) !! one-based input channels
-        integer, intent(in), optional :: outputs(:) !! one-based output channels
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channels
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channels
         type(mimo_bode_result) :: out
         type(mimo_frequency_response) :: response
         integer :: count
@@ -1583,13 +1771,18 @@ contains
         out = bode_from_mimo(response)
     end function bode_mimo_plan
 
-    function dbode_mimo_plan(plan,w,n,dt,inputs,outputs) result(out)
+    recursive function dbode_mimo_plan(plan,w,n,dt,inputs,outputs) result(out)
+        !! When present, nw=size(w)>=0; explicit empty frequency grids are permitted.
+        !! Without w the automatic count n must be positive.
+        !! When present, nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! Input/output indices are one-based, in range, and may repeat or reorder.
+        !! Absent selections include all channels; plan dimensions come from preparation.
         type(mimo_frequency_plan), intent(in) :: plan !! precomputed reduction
-        real(dp), intent(in), optional :: w(:) !! angular frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (nw); angular frequency grid
         integer, intent(in), optional :: n !! number of frequency samples
         real(dp), intent(in), optional :: dt !! sample interval
-        integer, intent(in), optional :: inputs(:) !! one-based input channels
-        integer, intent(in), optional :: outputs(:) !! one-based output channels
+        integer, intent(in), optional :: inputs(:) !! shape (nsi); one-based input channels
+        integer, intent(in), optional :: outputs(:) !! shape (nso); one-based output channels
         type(mimo_bode_result) :: out
         type(mimo_frequency_response) :: response
         integer :: count

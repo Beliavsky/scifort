@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3673,
+    "array_adapters": 3728,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4971,
-    "python": 4865,
+    "exports": 5026,
+    "python": 4920,
     "scalar": 1192
   },
   "procedures": [
@@ -30109,6 +30109,336 @@
       "module": "scifort_signal_inverse_stream_multi_bridge",
       "procedure": "push_real",
       "python": "signal_inverse_stream_multi.push_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_complex_ss",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_complex_ss",
+      "python": "signal_lti_frequency.bode_complex_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_complex_tf",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_complex_tf",
+      "python": "signal_lti_frequency.bode_complex_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_mimo_complex",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_mimo_complex",
+      "python": "signal_lti_frequency.bode_mimo_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_mimo_plan",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_mimo_plan",
+      "python": "signal_lti_frequency.bode_mimo_plan"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_mimo_real",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_mimo_real",
+      "python": "signal_lti_frequency.bode_mimo_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_real_ss",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_real_ss",
+      "python": "signal_lti_frequency.bode_real_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_real_tf",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_real_tf",
+      "python": "signal_lti_frequency.bode_real_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_zpk_cc",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_zpk_cc",
+      "python": "signal_lti_frequency.bode_zpk_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_zpk_cr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_zpk_cr",
+      "python": "signal_lti_frequency.bode_zpk_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_zpk_rc",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_zpk_rc",
+      "python": "signal_lti_frequency.bode_zpk_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_bode_zpk_rr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "bode_zpk_rr",
+      "python": "signal_lti_frequency.bode_zpk_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_complex_ss",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_complex_ss",
+      "python": "signal_lti_frequency.dbode_complex_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_complex_tf",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_complex_tf",
+      "python": "signal_lti_frequency.dbode_complex_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_mimo_complex",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_mimo_complex",
+      "python": "signal_lti_frequency.dbode_mimo_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_mimo_plan",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_mimo_plan",
+      "python": "signal_lti_frequency.dbode_mimo_plan"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_mimo_real",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_mimo_real",
+      "python": "signal_lti_frequency.dbode_mimo_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_real_ss",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_real_ss",
+      "python": "signal_lti_frequency.dbode_real_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_real_tf",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_real_tf",
+      "python": "signal_lti_frequency.dbode_real_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_zpk_cc",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_zpk_cc",
+      "python": "signal_lti_frequency.dbode_zpk_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_zpk_cr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_zpk_cr",
+      "python": "signal_lti_frequency.dbode_zpk_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_zpk_rc",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_zpk_rc",
+      "python": "signal_lti_frequency.dbode_zpk_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dbode_zpk_rr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dbode_zpk_rr",
+      "python": "signal_lti_frequency.dbode_zpk_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_complex_ss",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_complex_ss",
+      "python": "signal_lti_frequency.dfreqresp_complex_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_complex_tf",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_complex_tf",
+      "python": "signal_lti_frequency.dfreqresp_complex_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_mimo_complex",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_mimo_complex",
+      "python": "signal_lti_frequency.dfreqresp_mimo_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_mimo_plan",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_mimo_plan",
+      "python": "signal_lti_frequency.dfreqresp_mimo_plan"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_mimo_real",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_mimo_real",
+      "python": "signal_lti_frequency.dfreqresp_mimo_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_real_ss",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_real_ss",
+      "python": "signal_lti_frequency.dfreqresp_real_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_real_tf",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_real_tf",
+      "python": "signal_lti_frequency.dfreqresp_real_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_zpk_cc",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_zpk_cc",
+      "python": "signal_lti_frequency.dfreqresp_zpk_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_zpk_cr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_zpk_cr",
+      "python": "signal_lti_frequency.dfreqresp_zpk_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_zpk_rc",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_zpk_rc",
+      "python": "signal_lti_frequency.dfreqresp_zpk_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_dfreqresp_zpk_rr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "dfreqresp_zpk_rr",
+      "python": "signal_lti_frequency.dfreqresp_zpk_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_complex_ss",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_complex_ss",
+      "python": "signal_lti_frequency.freqresp_complex_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_complex_tf",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_complex_tf",
+      "python": "signal_lti_frequency.freqresp_complex_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_mimo_complex",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_mimo_complex",
+      "python": "signal_lti_frequency.freqresp_mimo_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_mimo_plan",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_mimo_plan",
+      "python": "signal_lti_frequency.freqresp_mimo_plan"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_mimo_real",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_mimo_real",
+      "python": "signal_lti_frequency.freqresp_mimo_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_real_ss",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_real_ss",
+      "python": "signal_lti_frequency.freqresp_real_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_real_tf",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_real_tf",
+      "python": "signal_lti_frequency.freqresp_real_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_zpk_cc",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_zpk_cc",
+      "python": "signal_lti_frequency.freqresp_zpk_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_zpk_cr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_zpk_cr",
+      "python": "signal_lti_frequency.freqresp_zpk_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_zpk_rc",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_zpk_rc",
+      "python": "signal_lti_frequency.freqresp_zpk_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_freqresp_zpk_rr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "freqresp_zpk_rr",
+      "python": "signal_lti_frequency.freqresp_zpk_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_analog_log_range",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_analog_log_range",
+      "python": "signal_lti_frequency.plan_analog_log_range"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_br",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_br",
+      "python": "signal_lti_frequency.plan_br"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_cr",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_cr",
+      "python": "signal_lti_frequency.plan_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_create",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_create",
+      "python": "signal_lti_frequency.plan_create"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_d",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_d",
+      "python": "signal_lti_frequency.plan_d"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_destroy",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_destroy",
+      "python": "signal_lti_frequency.plan_destroy"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_h",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_h",
+      "python": "signal_lti_frequency.plan_h"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_method",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_method",
+      "python": "signal_lti_frequency.plan_method"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_plan_status",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "plan_status",
+      "python": "signal_lti_frequency.plan_status"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_prepare_mimo_frequency_complex",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "prepare_mimo_frequency_complex",
+      "python": "signal_lti_frequency.prepare_mimo_frequency_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lti_frequency_prepare_mimo_frequency_real",
+      "module": "scifort_signal_lti_frequency_bridge",
+      "procedure": "prepare_mimo_frequency_real",
+      "python": "signal_lti_frequency.prepare_mimo_frequency_real"
     },
     {
       "array_adapter": "scifort_signal_matrix_exp_matrix_exp_pade",

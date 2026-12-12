@@ -1,5 +1,8 @@
 # Generated state-space and discretization interfaces
 
+The [LTI frequency guide](lti_frequency_c_api.md) covers frequency/Bode sweeps
+and reusable MIMO frequency plans built from these representations.
+
 Five providers expose 34 raw C/Python methods for 32 native procedures:
 
 | Python group | Methods | Coverage |

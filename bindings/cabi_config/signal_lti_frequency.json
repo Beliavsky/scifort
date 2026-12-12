@@ -1,0 +1,4848 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_lti_frequency_bridge.f90",
+  "module": "scifort_signal_lti_frequency_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_lti_frequency",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_LTI_FREQUENCY_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "prepare_mimo_frequency_real": {
+      "symbol": "scifort_signal_lti_frequency_prepare_mimo_frequency_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native prepare_mimo_frequency.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "solver": "hessenberg (default) or schur",
+        "destination": "live destination plan; unchanged on failure",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_solver": "zero absent; one present"
+      },
+      "character_inputs": {
+        "solver": {
+          "hessenberg": 0,
+          "schur": 1
+        }
+      },
+      "optional_scalars": {
+        "solver": "has_solver"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "prepare_mimo_frequency_complex": {
+      "symbol": "scifort_signal_lti_frequency_prepare_mimo_frequency_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native prepare_mimo_frequency.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough matrix",
+        "solver": "hessenberg (default) or schur",
+        "destination": "live destination plan; unchanged on failure",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_solver": "zero absent; one present"
+      },
+      "character_inputs": {
+        "solver": {
+          "hessenberg": 0,
+          "schur": 1
+        }
+      },
+      "optional_scalars": {
+        "solver": "has_solver"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "freqresp_mimo_real": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_mimo_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "angular frequency, rad/s",
+        "n": "frequency count",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "freqresp_mimo_complex": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_mimo_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "angular frequency, rad/s",
+        "n": "frequency count",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "freqresp_mimo_plan": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_mimo_plan",
+      "dimensions": [
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "precomputed reduction",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic frequency count",
+        "inputs": "one-based input channels",
+        "outputs": "one-based output channels",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "dfreqresp_mimo_real": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_mimo_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "radians per sample",
+        "n": "frequency count",
+        "whole": "full-circle grid",
+        "dt": "positive sample interval",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt",
+        "solver": "has_solver"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "dfreqresp_mimo_complex": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_mimo_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "radians per sample",
+        "n": "frequency count",
+        "whole": "full-circle grid",
+        "dt": "positive sample interval",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt",
+        "solver": "has_solver"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "dfreqresp_mimo_plan": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_mimo_plan",
+      "dimensions": [
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "precomputed reduction",
+        "w": "angular frequencies, rad/sample",
+        "n": "automatic frequency count",
+        "whole": "full-circle frequency grid",
+        "dt": "positive sample interval",
+        "inputs": "one-based input channels",
+        "outputs": "one-based output channels",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "bode_mimo_real": {
+      "symbol": "scifort_signal_lti_frequency_bode_mimo_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "continuous state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "angular frequencies, rad/s",
+        "n": "sample count, default 100",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "bode_mimo_complex": {
+      "symbol": "scifort_signal_lti_frequency_bode_mimo_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "continuous state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "angular frequencies, rad/s",
+        "n": "sample count, default 100",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "bode_mimo_plan": {
+      "symbol": "scifort_signal_lti_frequency_bode_mimo_plan",
+      "dimensions": [
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "precomputed reduction",
+        "w": "angular frequency grid",
+        "n": "number of frequency samples",
+        "inputs": "one-based input channels",
+        "outputs": "one-based output channels",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "dbode_mimo_real": {
+      "symbol": "scifort_signal_lti_frequency_dbode_mimo_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "radians per sample",
+        "n": "sample count, default 100",
+        "dt": "sample interval, default one",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt",
+        "solver": "has_solver"
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "dbode_mimo_complex": {
+      "symbol": "scifort_signal_lti_frequency_dbode_mimo_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "radians per sample",
+        "n": "sample count, default 100",
+        "dt": "sample interval, default one",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt",
+        "solver": "has_solver"
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "dbode_mimo_plan": {
+      "symbol": "scifort_signal_lti_frequency_dbode_mimo_plan",
+      "dimensions": [
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode_mimo.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "precomputed reduction",
+        "w": "angular frequency grid",
+        "n": "number of frequency samples",
+        "dt": "sample interval",
+        "inputs": "one-based input channels",
+        "outputs": "one-based output channels",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "freqresp_real_tf": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_real_tf",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, descending s powers",
+        "a": "denominator coefficients, descending s powers",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic log-frequency count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "freqresp_complex_tf": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_complex_tf",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, descending s powers",
+        "a": "denominator coefficients, descending s powers",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic log-frequency count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "freqresp_real_ss": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_real_ss",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic frequency count",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "freqresp_complex_ss": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_complex_ss",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic frequency count",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "bode_real_tf": {
+      "symbol": "scifort_signal_lti_frequency_bode_real_tf",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "transfer coefficients",
+        "a": "transfer coefficients",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "bode_complex_tf": {
+      "symbol": "scifort_signal_lti_frequency_bode_complex_tf",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "transfer coefficients",
+        "a": "transfer coefficients",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "bode_real_ss": {
+      "symbol": "scifort_signal_lti_frequency_bode_real_ss",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state-space matrix",
+        "b": "state-space matrix",
+        "c": "state-space matrix",
+        "d": "state-space matrix",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "bode_complex_ss": {
+      "symbol": "scifort_signal_lti_frequency_bode_complex_ss",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state-space matrix",
+        "b": "state-space matrix",
+        "c": "state-space matrix",
+        "d": "state-space matrix",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dfreqresp_real_tf": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_real_tf",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, descending z powers",
+        "a": "denominator coefficients, descending z powers",
+        "w": "angular frequencies, radians/sample",
+        "n": "automatic frequency count, default 10000",
+        "whole": "full circle rather than [0,pi)",
+        "dt": "positive sample interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dfreqresp_complex_tf": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_complex_tf",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, descending z powers",
+        "a": "denominator coefficients, descending z powers",
+        "w": "angular frequencies, radians/sample",
+        "n": "automatic frequency count, default 10000",
+        "whole": "full circle rather than [0,pi)",
+        "dt": "positive sample interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dfreqresp_real_ss": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_real_ss",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough",
+        "w": "angular frequencies, radians/sample",
+        "n": "automatic frequency count",
+        "whole": "full unit-circle response",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dfreqresp_complex_ss": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_complex_ss",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough",
+        "w": "angular frequencies, radians/sample",
+        "n": "automatic frequency count",
+        "whole": "full unit-circle response",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dbode_real_tf": {
+      "symbol": "scifort_signal_lti_frequency_dbode_real_tf",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "transfer coefficients",
+        "a": "transfer coefficients",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "dt": "positive sample interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      }
+    },
+    "dbode_complex_tf": {
+      "symbol": "scifort_signal_lti_frequency_dbode_complex_tf",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "transfer coefficients",
+        "a": "transfer coefficients",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "dt": "positive sample interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      }
+    },
+    "dbode_real_ss": {
+      "symbol": "scifort_signal_lti_frequency_dbode_real_ss",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state-space matrix",
+        "b": "state-space matrix",
+        "c": "state-space matrix",
+        "d": "state-space matrix",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "dt": "positive sample interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      }
+    },
+    "dbode_complex_ss": {
+      "symbol": "scifort_signal_lti_frequency_dbode_complex_ss",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state-space matrix",
+        "b": "state-space matrix",
+        "c": "state-space matrix",
+        "d": "state-space matrix",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "dt": "positive sample interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      }
+    },
+    "freqresp_zpk_rr": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_zpk_rr",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "freqresp_zpk_rc": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_zpk_rc",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "freqresp_zpk_cr": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_zpk_cr",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "freqresp_zpk_cc": {
+      "symbol": "scifort_signal_lti_frequency_freqresp_zpk_cc",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqresp_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dfreqresp_zpk_rr": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_zpk_rr",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "whole": "evaluate complete unit circle",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dfreqresp_zpk_rc": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_zpk_rc",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "whole": "evaluate complete unit circle",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dfreqresp_zpk_cr": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_zpk_cr",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "whole": "evaluate complete unit circle",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dfreqresp_zpk_cc": {
+      "symbol": "scifort_signal_lti_frequency_dfreqresp_zpk_cc",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dfreqresp_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "whole": "evaluate complete unit circle",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "dt": "has_dt"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "bode_zpk_rr": {
+      "symbol": "scifort_signal_lti_frequency_bode_zpk_rr",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "bode_zpk_rc": {
+      "symbol": "scifort_signal_lti_frequency_bode_zpk_rc",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "bode_zpk_cr": {
+      "symbol": "scifort_signal_lti_frequency_bode_zpk_cr",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "bode_zpk_cc": {
+      "symbol": "scifort_signal_lti_frequency_bode_zpk_cc",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bode_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dbode_zpk_rr": {
+      "symbol": "scifort_signal_lti_frequency_dbode_zpk_rr",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "dt": "sampling interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      }
+    },
+    "dbode_zpk_rc": {
+      "symbol": "scifort_signal_lti_frequency_dbode_zpk_rc",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "dt": "sampling interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      }
+    },
+    "dbode_zpk_cr": {
+      "symbol": "scifort_signal_lti_frequency_dbode_zpk_cr",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "dt": "sampling interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      }
+    },
+    "dbode_zpk_cc": {
+      "symbol": "scifort_signal_lti_frequency_dbode_zpk_cc",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dbode_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "dt": "sampling interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_dt": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "dt": "has_dt"
+      }
+    },
+    "plan_create": {
+      "symbol": "scifort_signal_lti_frequency_plan_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "scalar_only": true,
+      "description": "Own a native frequency plan.",
+      "opaque_handles": {
+        "handle": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning plan slot",
+        "status": "zero on success; allocation failure 8"
+      }
+    },
+    "plan_destroy": {
+      "symbol": "scifort_signal_lti_frequency_plan_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "scalar_only": true,
+      "description": "Own a native frequency plan.",
+      "opaque_handles": {
+        "handle": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning plan slot",
+        "status": "zero on success; allocation failure 8"
+      }
+    },
+    "plan_h": {
+      "symbol": "scifort_signal_lti_frequency_plan_h",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the native plan h.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native h",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "plan_br": {
+      "symbol": "scifort_signal_lti_frequency_plan_br",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the native plan br.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native br",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "plan_cr": {
+      "symbol": "scifort_signal_lti_frequency_plan_cr",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the native plan cr.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native cr",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "plan_d": {
+      "symbol": "scifort_signal_lti_frequency_plan_d",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the native plan d.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native d",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "plan_analog_log_range": {
+      "symbol": "scifort_signal_lti_frequency_plan_analog_log_range",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the native plan analog_log_range.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native analog_log_range",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      }
+    },
+    "plan_status": {
+      "symbol": "scifort_signal_lti_frequency_plan_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the native plan status.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native status",
+        "status": "zero success; 9 for invalid handle/capacity"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "plan_method": {
+      "symbol": "scifort_signal_lti_frequency_plan_method",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the native plan method.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native method",
+        "status": "zero success; 9 for invalid handle/capacity"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "lti_frequency_plan",
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {
+    "n_a1": "caller buffer extent",
+    "n_a2": "caller buffer extent",
+    "n_b1": "caller buffer extent",
+    "n_b2": "caller buffer extent",
+    "n_c1": "caller buffer extent",
+    "n_c2": "caller buffer extent",
+    "n_d1": "caller buffer extent",
+    "n_d2": "caller buffer extent",
+    "n_w1": "caller buffer extent",
+    "n_inputs1": "caller buffer extent",
+    "n_outputs1": "caller buffer extent",
+    "n_out_frequencies1": "caller buffer extent",
+    "n_out_response1": "caller buffer extent",
+    "n_out_response2": "caller buffer extent",
+    "n_out_response3": "caller buffer extent",
+    "n_out_magnitude1": "caller buffer extent",
+    "n_out_magnitude2": "caller buffer extent",
+    "n_out_magnitude3": "caller buffer extent",
+    "n_out_phase1": "caller buffer extent",
+    "n_out_phase2": "caller buffer extent",
+    "n_out_phase3": "caller buffer extent",
+    "n_z1": "caller buffer extent",
+    "n_p1": "caller buffer extent",
+    "capacity1": "caller result capacity",
+    "capacity2": "caller result capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_lti_frequency_generated.f90",
+    "header": "include/scifort_generated_signal_lti_frequency.h",
+    "coverage": "bindings/cabi_config/signal_lti_frequency_coverage.json",
+    "shape_documentation": "docs/signal_lti_frequency_shapes.md"
+  }
+}

@@ -540,6 +540,7 @@
 #include "scifort_generated_signal_inverse_stft_nd.h"
 #include "scifort_generated_signal_inverse_stream.h"
 #include "scifort_generated_signal_inverse_stream_multi.h"
+#include "scifort_generated_signal_lti_frequency.h"
 #include "scifort_generated_signal_matrix_exp.h"
 #include "scifort_generated_signal_multirate.h"
 #include "scifort_generated_signal_overlap_checks.h"

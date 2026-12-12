@@ -619,5 +619,6 @@
   "signal_tf_normalize.json",
   "signal_abcd_normalize.json",
   "signal_matrix_exp.json",
-  "signal_cont2discrete.json"
+  "signal_cont2discrete.json",
+  "signal_lti_frequency.json"
 ]

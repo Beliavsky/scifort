@@ -1,0 +1,6939 @@
+{
+  "generated_symbol_count": 55,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_complex_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_complex_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_complex_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_complex_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_magnitude_used2",
+        "out_magnitude_used3",
+        "out_phase",
+        "out_phase_used1",
+        "out_phase_used2",
+        "out_phase_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_magnitude2",
+        "n_out_magnitude3",
+        "n_out_phase1",
+        "n_out_phase2",
+        "n_out_phase3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_magnitude2": 0,
+        "n_out_magnitude3": 0,
+        "n_out_phase1": 0,
+        "n_out_phase2": 0,
+        "n_out_phase3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "procedure": "bode_mimo_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_magnitude2": {
+            "argument": "out_magnitude",
+            "axis": 2
+          },
+          "n_out_magnitude3": {
+            "argument": "out_magnitude",
+            "axis": 3
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_out_phase2": {
+            "argument": "out_phase",
+            "axis": 2
+          },
+          "n_out_phase3": {
+            "argument": "out_phase",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_mimo_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_magnitude_used2",
+        "out_magnitude_used3",
+        "out_phase",
+        "out_phase_used1",
+        "out_phase_used2",
+        "out_phase_used3",
+        "status"
+      ],
+      "dimension_order": [
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_magnitude2",
+        "n_out_magnitude3",
+        "n_out_phase1",
+        "n_out_phase2",
+        "n_out_phase3"
+      ],
+      "dimensions": {
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_magnitude2": 0,
+        "n_out_magnitude3": 0,
+        "n_out_phase1": 0,
+        "n_out_phase2": 0,
+        "n_out_phase3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_mimo_plan",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_magnitude2": {
+            "argument": "out_magnitude",
+            "axis": 2
+          },
+          "n_out_magnitude3": {
+            "argument": "out_magnitude",
+            "axis": 3
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_out_phase2": {
+            "argument": "out_phase",
+            "axis": 2
+          },
+          "n_out_phase3": {
+            "argument": "out_phase",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_mimo_plan"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_magnitude_used2",
+        "out_magnitude_used3",
+        "out_phase",
+        "out_phase_used1",
+        "out_phase_used2",
+        "out_phase_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_magnitude2",
+        "n_out_magnitude3",
+        "n_out_phase1",
+        "n_out_phase2",
+        "n_out_phase3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_magnitude2": 0,
+        "n_out_magnitude3": 0,
+        "n_out_phase1": 0,
+        "n_out_phase2": 0,
+        "n_out_phase3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "procedure": "bode_mimo_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_magnitude2": {
+            "argument": "out_magnitude",
+            "axis": 2
+          },
+          "n_out_magnitude3": {
+            "argument": "out_magnitude",
+            "axis": 3
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_out_phase2": {
+            "argument": "out_phase",
+            "axis": 2
+          },
+          "n_out_phase3": {
+            "argument": "out_phase",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_mimo_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_real_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_real_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_real_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_real_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_zpk_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_zpk_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_zpk_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_zpk_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_zpk_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_zpk_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode_zpk_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_bode_zpk_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_complex_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_complex_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_complex_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_complex_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_magnitude_used2",
+        "out_magnitude_used3",
+        "out_phase",
+        "out_phase_used1",
+        "out_phase_used2",
+        "out_phase_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_magnitude2",
+        "n_out_magnitude3",
+        "n_out_phase1",
+        "n_out_phase2",
+        "n_out_phase3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_magnitude2": 0,
+        "n_out_magnitude3": 0,
+        "n_out_phase1": 0,
+        "n_out_phase2": 0,
+        "n_out_phase3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "procedure": "dbode_mimo_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_magnitude2": {
+            "argument": "out_magnitude",
+            "axis": 2
+          },
+          "n_out_magnitude3": {
+            "argument": "out_magnitude",
+            "axis": 3
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_out_phase2": {
+            "argument": "out_phase",
+            "axis": 2
+          },
+          "n_out_phase3": {
+            "argument": "out_phase",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_mimo_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_magnitude_used2",
+        "out_magnitude_used3",
+        "out_phase",
+        "out_phase_used1",
+        "out_phase_used2",
+        "out_phase_used3",
+        "status"
+      ],
+      "dimension_order": [
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_magnitude2",
+        "n_out_magnitude3",
+        "n_out_phase1",
+        "n_out_phase2",
+        "n_out_phase3"
+      ],
+      "dimensions": {
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_magnitude2": 0,
+        "n_out_magnitude3": 0,
+        "n_out_phase1": 0,
+        "n_out_phase2": 0,
+        "n_out_phase3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_mimo_plan",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_magnitude2": {
+            "argument": "out_magnitude",
+            "axis": 2
+          },
+          "n_out_magnitude3": {
+            "argument": "out_magnitude",
+            "axis": 3
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_out_phase2": {
+            "argument": "out_phase",
+            "axis": 2
+          },
+          "n_out_phase3": {
+            "argument": "out_phase",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_mimo_plan"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_magnitude_used2",
+        "out_magnitude_used3",
+        "out_phase",
+        "out_phase_used1",
+        "out_phase_used2",
+        "out_phase_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_magnitude2",
+        "n_out_magnitude3",
+        "n_out_phase1",
+        "n_out_phase2",
+        "n_out_phase3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_magnitude2": 0,
+        "n_out_magnitude3": 0,
+        "n_out_phase1": 0,
+        "n_out_phase2": 0,
+        "n_out_phase3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "procedure": "dbode_mimo_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_magnitude2": {
+            "argument": "out_magnitude",
+            "axis": 2
+          },
+          "n_out_magnitude3": {
+            "argument": "out_magnitude",
+            "axis": 3
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_out_phase2": {
+            "argument": "out_phase",
+            "axis": 2
+          },
+          "n_out_phase3": {
+            "argument": "out_phase",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_mimo_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_real_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_real_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_real_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_real_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_zpk_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_zpk_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_zpk_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_zpk_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_zpk_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_zpk_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n"
+      },
+      "procedure": "dbode_zpk_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dbode_zpk_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_complex_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_complex_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_complex_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_complex_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "out_response_used2",
+        "out_response_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_response1",
+        "n_out_response2",
+        "n_out_response3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_out_response2": 0,
+        "n_out_response3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "solver": "has_solver",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_mimo_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_out_response2": {
+            "argument": "out_response",
+            "axis": 2
+          },
+          "n_out_response3": {
+            "argument": "out_response",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_mimo_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "out_response_used2",
+        "out_response_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_response1",
+        "n_out_response2",
+        "n_out_response3"
+      ],
+      "dimensions": {
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_out_response2": 0,
+        "n_out_response3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_mimo_plan",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_out_response2": {
+            "argument": "out_response",
+            "axis": 2
+          },
+          "n_out_response3": {
+            "argument": "out_response",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_mimo_plan"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "out_response_used2",
+        "out_response_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_response1",
+        "n_out_response2",
+        "n_out_response3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_out_response2": 0,
+        "n_out_response3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "solver": "has_solver",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_mimo_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_out_response2": {
+            "argument": "out_response",
+            "axis": 2
+          },
+          "n_out_response3": {
+            "argument": "out_response",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_mimo_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_real_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_real_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_real_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_real_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_zpk_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_zpk_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_zpk_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_zpk_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_zpk_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_zpk_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_dt",
+        "dt",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt",
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "dfreqresp_zpk_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_dfreqresp_zpk_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_complex_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_complex_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_complex_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_complex_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "out_response_used2",
+        "out_response_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_response1",
+        "n_out_response2",
+        "n_out_response3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_out_response2": 0,
+        "n_out_response3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "procedure": "freqresp_mimo_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_out_response2": {
+            "argument": "out_response",
+            "axis": 2
+          },
+          "n_out_response3": {
+            "argument": "out_response",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_mimo_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "out_response_used2",
+        "out_response_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_response1",
+        "n_out_response2",
+        "n_out_response3"
+      ],
+      "dimensions": {
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_out_response2": 0,
+        "n_out_response3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_mimo_plan",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_out_response2": {
+            "argument": "out_response",
+            "axis": 2
+          },
+          "n_out_response3": {
+            "argument": "out_response",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_mimo_plan"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "out_response_used2",
+        "out_response_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_response1",
+        "n_out_response2",
+        "n_out_response3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_out_response2": 0,
+        "n_out_response3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "procedure": "freqresp_mimo_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_out_response2": {
+            "argument": "out_response",
+            "axis": 2
+          },
+          "n_out_response3": {
+            "argument": "out_response",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_mimo_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_real_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_real_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_real_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_real_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_zpk_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_zpk_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_zpk_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_zpk_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_zpk_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_zpk_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "freqresp_zpk_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_freqresp_zpk_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "value",
+        "used1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity1"
+      ],
+      "dimensions": {
+        "capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_analog_log_range",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_analog_log_range"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "value",
+        "used1",
+        "used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1",
+        "capacity2"
+      ],
+      "dimensions": {
+        "capacity1": 0,
+        "capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_br",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "capacity2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_br"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "value",
+        "used1",
+        "used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1",
+        "capacity2"
+      ],
+      "dimensions": {
+        "capacity1": 0,
+        "capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "capacity2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_create"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "value",
+        "used1",
+        "used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1",
+        "capacity2"
+      ],
+      "dimensions": {
+        "capacity1": 0,
+        "capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "capacity2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_d"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_destroy"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "value",
+        "used1",
+        "used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1",
+        "capacity2"
+      ],
+      "dimensions": {
+        "capacity1": 0,
+        "capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_h",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "capacity2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_h"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_method",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_method"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_status",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_plan_status"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_solver",
+        "solver",
+        "destination",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "hessenberg": 0,
+          "schur": 1
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "solver": "has_solver"
+      },
+      "procedure": "prepare_mimo_frequency_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_prepare_mimo_frequency_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_solver",
+        "solver",
+        "destination",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "hessenberg": 0,
+          "schur": 1
+        }
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_signal_lti_frequency_plan_destroy",
+          "type": "lti_frequency_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "solver": "has_solver"
+      },
+      "procedure": "prepare_mimo_frequency_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_lti_frequency_prepare_mimo_frequency_real"
+      ]
+    }
+  ],
+  "public_api_count": 55,
+  "source": "src/c_api/generated/signal_lti_frequency_bridge.f90",
+  "source_sha256": "ddab06fa1196f889b3cc336155a3107374b53455ace0285a2b68a09b2eac5ada"
+}

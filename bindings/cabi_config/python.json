@@ -32316,6 +32316,425 @@
           "n_out_poles1": 0
         }
       }
+    },
+    "signal_lti_frequency": {
+      "manifests": [
+        "bindings/cabi_config/signal_lti_frequency.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "freqresp_mimo_real": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0
+        },
+        "freqresp_mimo_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0
+        },
+        "freqresp_mimo_plan": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0
+        },
+        "dfreqresp_mimo_real": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0
+        },
+        "dfreqresp_mimo_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0
+        },
+        "dfreqresp_mimo_plan": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0
+        },
+        "bode_mimo_real": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0
+        },
+        "bode_mimo_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0
+        },
+        "bode_mimo_plan": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0
+        },
+        "dbode_mimo_real": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0
+        },
+        "dbode_mimo_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0
+        },
+        "dbode_mimo_plan": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0
+        },
+        "freqresp_real_tf": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqresp_complex_tf": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqresp_real_ss": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqresp_complex_ss": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "bode_real_tf": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "bode_complex_tf": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "bode_real_ss": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "bode_complex_ss": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "dfreqresp_real_tf": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "dfreqresp_complex_tf": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "dfreqresp_real_ss": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "dfreqresp_complex_ss": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "dbode_real_tf": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "dbode_complex_tf": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "dbode_real_ss": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "dbode_complex_ss": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "freqresp_zpk_rr": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqresp_zpk_rc": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqresp_zpk_cr": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqresp_zpk_cc": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "dfreqresp_zpk_rr": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "dfreqresp_zpk_rc": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "dfreqresp_zpk_cr": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "dfreqresp_zpk_cc": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "bode_zpk_rr": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "bode_zpk_rc": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "bode_zpk_cr": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "bode_zpk_cc": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "dbode_zpk_rr": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "dbode_zpk_rc": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "dbode_zpk_cr": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "dbode_zpk_cc": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "plan_h": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "plan_br": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "plan_cr": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "plan_d": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "plan_analog_log_range": {
+          "capacity1": 0
+        }
+      },
+      "dimension_defaults": {
+        "freqresp_mimo_real": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "freqresp_mimo_complex": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "freqresp_mimo_plan": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "dfreqresp_mimo_real": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "dfreqresp_mimo_complex": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "dfreqresp_mimo_plan": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "bode_mimo_real": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "bode_mimo_complex": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "bode_mimo_plan": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "dbode_mimo_real": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "dbode_mimo_complex": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "dbode_mimo_plan": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "freqresp_real_tf": {
+          "n_w1": 0
+        },
+        "freqresp_complex_tf": {
+          "n_w1": 0
+        },
+        "freqresp_real_ss": {
+          "n_w1": 0
+        },
+        "freqresp_complex_ss": {
+          "n_w1": 0
+        },
+        "bode_real_tf": {
+          "n_w1": 0
+        },
+        "bode_complex_tf": {
+          "n_w1": 0
+        },
+        "bode_real_ss": {
+          "n_w1": 0
+        },
+        "bode_complex_ss": {
+          "n_w1": 0
+        },
+        "dfreqresp_real_tf": {
+          "n_w1": 0
+        },
+        "dfreqresp_complex_tf": {
+          "n_w1": 0
+        },
+        "dfreqresp_real_ss": {
+          "n_w1": 0
+        },
+        "dfreqresp_complex_ss": {
+          "n_w1": 0
+        },
+        "dbode_real_tf": {
+          "n_w1": 0
+        },
+        "dbode_complex_tf": {
+          "n_w1": 0
+        },
+        "dbode_real_ss": {
+          "n_w1": 0
+        },
+        "dbode_complex_ss": {
+          "n_w1": 0
+        },
+        "freqresp_zpk_rr": {
+          "n_w1": 0
+        },
+        "freqresp_zpk_rc": {
+          "n_w1": 0
+        },
+        "freqresp_zpk_cr": {
+          "n_w1": 0
+        },
+        "freqresp_zpk_cc": {
+          "n_w1": 0
+        },
+        "dfreqresp_zpk_rr": {
+          "n_w1": 0
+        },
+        "dfreqresp_zpk_rc": {
+          "n_w1": 0
+        },
+        "dfreqresp_zpk_cr": {
+          "n_w1": 0
+        },
+        "dfreqresp_zpk_cc": {
+          "n_w1": 0
+        },
+        "bode_zpk_rr": {
+          "n_w1": 0
+        },
+        "bode_zpk_rc": {
+          "n_w1": 0
+        },
+        "bode_zpk_cr": {
+          "n_w1": 0
+        },
+        "bode_zpk_cc": {
+          "n_w1": 0
+        },
+        "dbode_zpk_rr": {
+          "n_w1": 0
+        },
+        "dbode_zpk_rc": {
+          "n_w1": 0
+        },
+        "dbode_zpk_cr": {
+          "n_w1": 0
+        },
+        "dbode_zpk_cc": {
+          "n_w1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

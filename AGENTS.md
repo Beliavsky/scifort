@@ -221,6 +221,8 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed analog-frequency-grid and polynomial-root capacity bridges also opt in.
   Reviewed state-space, transfer-function/ABCD normalization, continuous-to-discrete
   and matrix-exponential bridges also opt in.
+  Reviewed LTI frequency/Bode, MIMO-plan preparation, evaluation and property
+  bridges also opt in.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

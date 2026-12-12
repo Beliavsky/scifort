@@ -1,0 +1,3437 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_lti_frequency.f90",
+  "native_module": "scifort_signal_lti_frequency",
+  "module": "scifort_signal_lti_frequency_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "prepare_mimo_frequency_real",
+      "target": "prepare_mimo_frequency",
+      "description": "Forward native prepare_mimo_frequency.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "solver": "hessenberg (default) or schur",
+        "destination": "live destination plan; unchanged on failure",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "prepare_mimo_frequency_real",
+      "owned_result": {
+        "argument": "destination",
+        "type": "plan",
+        "completion": {
+          "component": "status"
+        }
+      }
+    },
+    {
+      "name": "prepare_mimo_frequency_complex",
+      "target": "prepare_mimo_frequency",
+      "description": "Forward native prepare_mimo_frequency.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough matrix",
+        "solver": "hessenberg (default) or schur",
+        "destination": "live destination plan; unchanged on failure",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "prepare_mimo_frequency_complex",
+      "owned_result": {
+        "argument": "destination",
+        "type": "plan",
+        "completion": {
+          "component": "status"
+        }
+      }
+    },
+    {
+      "name": "freqresp_mimo_real",
+      "target": "freqresp_mimo",
+      "description": "Forward native freqresp_mimo.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "angular frequency, rad/s",
+        "n": "frequency count",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_mimo_real",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1",
+              "out_response_used2",
+              "out_response_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_mimo_complex",
+      "target": "freqresp_mimo",
+      "description": "Forward native freqresp_mimo.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "angular frequency, rad/s",
+        "n": "frequency count",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_mimo_complex",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1",
+              "out_response_used2",
+              "out_response_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_mimo_plan",
+      "target": "freqresp_mimo",
+      "description": "Forward native freqresp_mimo.",
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "argument_docs": {
+        "plan": "precomputed reduction",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic frequency count",
+        "inputs": "one-based input channels",
+        "outputs": "one-based output channels",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_mimo_plan",
+      "owned_arguments": {
+        "plan": {
+          "type": "plan",
+          "access": "read"
+        }
+      },
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1",
+              "out_response_used2",
+              "out_response_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_mimo_real",
+      "target": "dfreqresp_mimo",
+      "description": "Forward native dfreqresp_mimo.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "radians per sample",
+        "n": "frequency count",
+        "whole": "full-circle grid",
+        "dt": "positive sample interval",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_mimo_real",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1",
+              "out_response_used2",
+              "out_response_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_mimo_complex",
+      "target": "dfreqresp_mimo",
+      "description": "Forward native dfreqresp_mimo.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "radians per sample",
+        "n": "frequency count",
+        "whole": "full-circle grid",
+        "dt": "positive sample interval",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_mimo_complex",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1",
+              "out_response_used2",
+              "out_response_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_mimo_plan",
+      "target": "dfreqresp_mimo",
+      "description": "Forward native dfreqresp_mimo.",
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "argument_docs": {
+        "plan": "precomputed reduction",
+        "w": "angular frequencies, rad/sample",
+        "n": "automatic frequency count",
+        "whole": "full-circle frequency grid",
+        "dt": "positive sample interval",
+        "inputs": "one-based input channels",
+        "outputs": "one-based output channels",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_mimo_plan",
+      "owned_arguments": {
+        "plan": {
+          "type": "plan",
+          "access": "read"
+        }
+      },
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1",
+              "out_response_used2",
+              "out_response_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_mimo_real",
+      "target": "bode_mimo",
+      "description": "Forward native bode_mimo.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "argument_docs": {
+        "a": "continuous state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "angular frequencies, rad/s",
+        "n": "sample count, default 100",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_mimo_real",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1",
+              "out_magnitude_used2",
+              "out_magnitude_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1",
+              "out_phase_used2",
+              "out_phase_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_mimo_complex",
+      "target": "bode_mimo",
+      "description": "Forward native bode_mimo.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "argument_docs": {
+        "a": "continuous state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "angular frequencies, rad/s",
+        "n": "sample count, default 100",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_mimo_complex",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1",
+              "out_magnitude_used2",
+              "out_magnitude_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1",
+              "out_phase_used2",
+              "out_phase_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_mimo_plan",
+      "target": "bode_mimo",
+      "description": "Forward native bode_mimo.",
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "argument_docs": {
+        "plan": "precomputed reduction",
+        "w": "angular frequency grid",
+        "n": "number of frequency samples",
+        "inputs": "one-based input channels",
+        "outputs": "one-based output channels",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_mimo_plan",
+      "owned_arguments": {
+        "plan": {
+          "type": "plan",
+          "access": "read"
+        }
+      },
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1",
+              "out_magnitude_used2",
+              "out_magnitude_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1",
+              "out_phase_used2",
+              "out_phase_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_mimo_real",
+      "target": "dbode_mimo",
+      "description": "Forward native dbode_mimo.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "radians per sample",
+        "n": "sample count, default 100",
+        "dt": "sample interval, default one",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_mimo_real",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1",
+              "out_magnitude_used2",
+              "out_magnitude_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1",
+              "out_phase_used2",
+              "out_phase_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_mimo_complex",
+      "target": "dbode_mimo",
+      "description": "Forward native dbode_mimo.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "w": "radians per sample",
+        "n": "sample count, default 100",
+        "dt": "sample interval, default one",
+        "solver": "auto, direct, hessenberg, schur",
+        "inputs": "one-based input channel indices",
+        "outputs": "one-based output channel indices",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_mimo_complex",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1",
+              "out_magnitude_used2",
+              "out_magnitude_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1",
+              "out_phase_used2",
+              "out_phase_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_mimo_plan",
+      "target": "dbode_mimo",
+      "description": "Forward native dbode_mimo.",
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "argument_docs": {
+        "plan": "precomputed reduction",
+        "w": "angular frequency grid",
+        "n": "number of frequency samples",
+        "dt": "sample interval",
+        "inputs": "one-based input channels",
+        "outputs": "one-based output channels",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_mimo_plan",
+      "owned_arguments": {
+        "plan": {
+          "type": "plan",
+          "access": "read"
+        }
+      },
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "mimo_bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1",
+              "out_magnitude_used2",
+              "out_magnitude_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1",
+              "out_phase_used2",
+              "out_phase_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_real_tf",
+      "target": "freqresp",
+      "description": "Forward native freqresp.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, descending s powers",
+        "a": "denominator coefficients, descending s powers",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic log-frequency count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_real_tf",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_complex_tf",
+      "target": "freqresp",
+      "description": "Forward native freqresp.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, descending s powers",
+        "a": "denominator coefficients, descending s powers",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic log-frequency count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_complex_tf",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_real_ss",
+      "target": "freqresp",
+      "description": "Forward native freqresp.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic frequency count",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_real_ss",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_complex_ss",
+      "target": "freqresp",
+      "description": "Forward native freqresp.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough",
+        "w": "angular frequencies, rad/s",
+        "n": "automatic frequency count",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_complex_ss",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_real_tf",
+      "target": "bode",
+      "description": "Forward native bode.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "b": "transfer coefficients",
+        "a": "transfer coefficients",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_real_tf",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_complex_tf",
+      "target": "bode",
+      "description": "Forward native bode.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "b": "transfer coefficients",
+        "a": "transfer coefficients",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_complex_tf",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_real_ss",
+      "target": "bode",
+      "description": "Forward native bode.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "a": "state-space matrix",
+        "b": "state-space matrix",
+        "c": "state-space matrix",
+        "d": "state-space matrix",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_real_ss",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_complex_ss",
+      "target": "bode",
+      "description": "Forward native bode.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "a": "state-space matrix",
+        "b": "state-space matrix",
+        "c": "state-space matrix",
+        "d": "state-space matrix",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_complex_ss",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_real_tf",
+      "target": "dfreqresp",
+      "description": "Forward native dfreqresp.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, descending z powers",
+        "a": "denominator coefficients, descending z powers",
+        "w": "angular frequencies, radians/sample",
+        "n": "automatic frequency count, default 10000",
+        "whole": "full circle rather than [0,pi)",
+        "dt": "positive sample interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_real_tf",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_complex_tf",
+      "target": "dfreqresp",
+      "description": "Forward native dfreqresp.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, descending z powers",
+        "a": "denominator coefficients, descending z powers",
+        "w": "angular frequencies, radians/sample",
+        "n": "automatic frequency count, default 10000",
+        "whole": "full circle rather than [0,pi)",
+        "dt": "positive sample interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_complex_tf",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_real_ss",
+      "target": "dfreqresp",
+      "description": "Forward native dfreqresp.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough",
+        "w": "angular frequencies, radians/sample",
+        "n": "automatic frequency count",
+        "whole": "full unit-circle response",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_real_ss",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_complex_ss",
+      "target": "dfreqresp",
+      "description": "Forward native dfreqresp.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "a": "discrete state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "direct feedthrough",
+        "w": "angular frequencies, radians/sample",
+        "n": "automatic frequency count",
+        "whole": "full unit-circle response",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_complex_ss",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_real_tf",
+      "target": "dbode",
+      "description": "Forward native dbode.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "b": "transfer coefficients",
+        "a": "transfer coefficients",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "dt": "positive sample interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_real_tf",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_complex_tf",
+      "target": "dbode",
+      "description": "Forward native dbode.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "b": "transfer coefficients",
+        "a": "transfer coefficients",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "dt": "positive sample interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_complex_tf",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_real_ss",
+      "target": "dbode",
+      "description": "Forward native dbode.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "a": "state-space matrix",
+        "b": "state-space matrix",
+        "c": "state-space matrix",
+        "d": "state-space matrix",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "dt": "positive sample interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_real_ss",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_complex_ss",
+      "target": "dbode",
+      "description": "Forward native dbode.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "a": "state-space matrix",
+        "b": "state-space matrix",
+        "c": "state-space matrix",
+        "d": "state-space matrix",
+        "w": "evaluation frequency grid",
+        "n": "automatic grid size, default 100",
+        "dt": "positive sample interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_complex_ss",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_zpk_rr",
+      "target": "freqresp_zpk",
+      "description": "Forward native freqresp_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_zpk_rr",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_zpk_rc",
+      "target": "freqresp_zpk",
+      "description": "Forward native freqresp_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_zpk_rc",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_zpk_cr",
+      "target": "freqresp_zpk",
+      "description": "Forward native freqresp_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_zpk_cr",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqresp_zpk_cc",
+      "target": "freqresp_zpk",
+      "description": "Forward native freqresp_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqresp_zpk_cc",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_zpk_rr",
+      "target": "dfreqresp_zpk",
+      "description": "Forward native dfreqresp_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "whole": "evaluate complete unit circle",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_zpk_rr",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_zpk_rc",
+      "target": "dfreqresp_zpk",
+      "description": "Forward native dfreqresp_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "whole": "evaluate complete unit circle",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_zpk_rc",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_zpk_cr",
+      "target": "dfreqresp_zpk",
+      "description": "Forward native dfreqresp_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "whole": "evaluate complete unit circle",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_zpk_cr",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dfreqresp_zpk_cc",
+      "target": "dfreqresp_zpk",
+      "description": "Forward native dfreqresp_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 10000",
+        "whole": "evaluate complete unit circle",
+        "dt": "positive sampling interval",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dfreqresp_zpk_cc",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_zpk_rr",
+      "target": "bode_zpk",
+      "description": "Forward native bode_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_zpk_rr",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_zpk_rc",
+      "target": "bode_zpk",
+      "description": "Forward native bode_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_zpk_rc",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_zpk_cr",
+      "target": "bode_zpk",
+      "description": "Forward native bode_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_zpk_cr",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bode_zpk_cc",
+      "target": "bode_zpk",
+      "description": "Forward native bode_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bode_zpk_cc",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_zpk_rr",
+      "target": "dbode_zpk",
+      "description": "Forward native dbode_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "dt": "sampling interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_zpk_rr",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_zpk_rc",
+      "target": "dbode_zpk",
+      "description": "Forward native dbode_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "dt": "sampling interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_zpk_rc",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_zpk_cr",
+      "target": "dbode_zpk",
+      "description": "Forward native dbode_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "dt": "sampling interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_zpk_cr",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dbode_zpk_cc",
+      "target": "dbode_zpk",
+      "description": "Forward native dbode_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "argument_docs": {
+        "z": "system zeros",
+        "p": "system poles",
+        "k": "scalar system gain",
+        "w": "angular frequency grid",
+        "n": "frequency point count, default 100",
+        "dt": "sampling interval, default 1",
+        "out_frequencies": "selected angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "magnitude in decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped phase in degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "dbode_zpk_cc",
+      "result_record": {
+        "source": "src/signal_lti_frequency.f90",
+        "module": "scifort_signal_lti_frequency",
+        "type": "bode_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "magnitude": {
+            "argument": "out_magnitude",
+            "sizes": [
+              "out_magnitude_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "phase": {
+            "argument": "out_phase",
+            "sizes": [
+              "out_phase_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_lti_frequency_bridge.f90",
+  "owned_types": {
+    "plan": {
+      "source": "src/signal_lti_frequency.f90",
+      "module": "scifort_signal_lti_frequency",
+      "type": "mimo_frequency_plan",
+      "create": "plan_create",
+      "destroy": "plan_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  },
+  "properties": [
+    {
+      "name": "plan_h",
+      "type": "plan",
+      "component": "h",
+      "argument": "plan",
+      "output": "value",
+      "shape": [
+        "capacity1",
+        "capacity2"
+      ],
+      "sizes": [
+        "used1",
+        "used2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read the native plan h.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native h",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      }
+    },
+    {
+      "name": "plan_br",
+      "type": "plan",
+      "component": "br",
+      "argument": "plan",
+      "output": "value",
+      "shape": [
+        "capacity1",
+        "capacity2"
+      ],
+      "sizes": [
+        "used1",
+        "used2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read the native plan br.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native br",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      }
+    },
+    {
+      "name": "plan_cr",
+      "type": "plan",
+      "component": "cr",
+      "argument": "plan",
+      "output": "value",
+      "shape": [
+        "capacity1",
+        "capacity2"
+      ],
+      "sizes": [
+        "used1",
+        "used2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read the native plan cr.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native cr",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      }
+    },
+    {
+      "name": "plan_d",
+      "type": "plan",
+      "component": "d",
+      "argument": "plan",
+      "output": "value",
+      "shape": [
+        "capacity1",
+        "capacity2"
+      ],
+      "sizes": [
+        "used1",
+        "used2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read the native plan d.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native d",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      }
+    },
+    {
+      "name": "plan_analog_log_range",
+      "type": "plan",
+      "component": "analog_log_range",
+      "argument": "plan",
+      "output": "value",
+      "shape": [
+        "capacity1"
+      ],
+      "sizes": [
+        "used1"
+      ],
+      "allow_unallocated": false,
+      "description": "Read the native plan analog_log_range.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native analog_log_range",
+        "status": "zero success; 9 for invalid handle/capacity",
+        "used1": "used result extent"
+      }
+    },
+    {
+      "name": "plan_status",
+      "type": "plan",
+      "component": "status",
+      "argument": "plan",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Read the native plan status.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native status",
+        "status": "zero success; 9 for invalid handle/capacity"
+      }
+    },
+    {
+      "name": "plan_method",
+      "type": "plan",
+      "component": "method",
+      "argument": "plan",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Read the native plan method.",
+      "argument_docs": {
+        "plan": "live plan handle",
+        "value": "copied native method",
+        "status": "zero success; 9 for invalid handle/capacity"
+      },
+      "choices": {
+        "hessenberg": 0,
+        "schur": 1
+      }
+    }
+  ]
+}
