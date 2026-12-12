@@ -1,0 +1,1331 @@
+{
+  "generated_symbol_count": 13,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_pos",
+        "pos",
+        "has_use",
+        "use",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "use": {
+          "conv": 0,
+          "dot": 1
+        }
+      },
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "pos": "has_pos",
+        "use": "has_use"
+      },
+      "procedure": "savgol_coeffs",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_coeffs"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_complex_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_complex_1d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_complex_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_complex_2d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_complex_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_complex_3d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_x4",
+        "n_values1",
+        "n_values2",
+        "n_values3",
+        "n_values4"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_values4": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_x4": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_complex_4d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_values4": {
+            "argument": "values",
+            "axis": 4
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_x4": {
+            "argument": "x",
+            "axis": 4
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_values4": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_x4": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3",
+          "n_x4"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_complex_4d"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_nd_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_nd_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_nd_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_nd_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_real_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_real_1d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_real_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_real_2d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_real_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_real_3d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_delta",
+        "delta",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "interp": 4,
+          "mirror": 0,
+          "nearest": 2,
+          "wrap": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_x4",
+        "n_values1",
+        "n_values2",
+        "n_values3",
+        "n_values4"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_values4": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_x4": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "delta": "has_delta",
+        "deriv": "has_deriv",
+        "mode": "has_mode"
+      },
+      "procedure": "savgol_filter_real_4d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_values4": {
+            "argument": "values",
+            "axis": 4
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_x4": {
+            "argument": "x",
+            "axis": 4
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_values4": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_x4": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3",
+          "n_x4"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_filter_real_4d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_weights",
+        "weights",
+        "has_query",
+        "query",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_weights1",
+        "n_query1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_query1": 0,
+        "n_values1": 0,
+        "n_weights1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "query": "has_query",
+        "weights": "has_weights"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "deriv": "has_deriv"
+      },
+      "procedure": "savgol_irregular_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_query1": {
+            "argument": "query",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_query1": 0,
+          "n_values1": 0,
+          "n_weights1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "query": [
+          "n_query1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_irregular_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "window_length",
+        "polyorder",
+        "has_deriv",
+        "deriv",
+        "has_weights",
+        "weights",
+        "has_query",
+        "query",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_weights1",
+        "n_query1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_query1": 0,
+        "n_values1": 0,
+        "n_weights1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "query": "has_query",
+        "weights": "has_weights"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "deriv": "has_deriv"
+      },
+      "procedure": "savgol_irregular_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_query1": {
+            "argument": "query",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_query1": 0,
+          "n_values1": 0,
+          "n_weights1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "query": [
+          "n_query1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_polynomial_savgol_irregular_real"
+      ]
+    }
+  ],
+  "public_api_count": 13,
+  "source": "src/c_api/generated/signal_polynomial_bridge.f90",
+  "source_sha256": "f07c4d23eaa5d22f29ba6744335a4685215b89362f66a985b58cf9af9b91ac7a"
+}

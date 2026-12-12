@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_hilbert.f90",
+  "native_module": "scifort_signal_hilbert",
+  "module": "scifort_signal_analytic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "hilbert",
+      "target": "hilbert",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native hilbert.",
+      "argument_docs": {
+        "x": "input samples",
+        "n": "FFT length, truncates or zero-pads input",
+        "status": "success or invalid input",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "hilbert2_shape",
+      "target": "hilbert2",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "n": [
+          "n_n1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native hilbert2_shape.",
+      "argument_docs": {
+        "x": "input samples",
+        "n": "positive transform lengths",
+        "status": "success or invalid input",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "hilbert2_shape",
+      "result_argument": "values"
+    },
+    {
+      "name": "hilbert2_square",
+      "target": "hilbert2",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native hilbert2_square.",
+      "argument_docs": {
+        "x": "input samples",
+        "n": "common FFT length for both axes",
+        "status": "success or invalid input",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "hilbert2_square",
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_analytic_bridge.f90"
+}

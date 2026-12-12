@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4730 |
+| exports | 4816 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3432 |
+| array_adapters | 3518 |
 | elementwise | 1192 |
-| python | 4624 |
+| python | 4710 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4036,6 +4036,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_pdf | scifort_semicircular_pdf_f64 | scifort_semicircular_pdf_vec_f64 |  | scifort_semicircular_pdf_elementwise_f64 | semicircular.pdf |
 | scifort_semicircular_probability_bridge | semicircular_ppf | scifort_semicircular_ppf_f64 | scifort_semicircular_ppf_vec_f64 |  | scifort_semicircular_ppf_elementwise_f64 | semicircular.ppf |
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
+| scifort_signal_analytic_bridge | hilbert |  |  | scifort_signal_analytic_hilbert |  | signal_analytic.hilbert |
+| scifort_signal_analytic_bridge | hilbert2_shape |  |  | scifort_signal_analytic_hilbert2_shape |  | signal_analytic.hilbert2_shape |
+| scifort_signal_analytic_bridge | hilbert2_square |  |  | scifort_signal_analytic_hilbert2_square |  | signal_analytic.hilbert2_square |
+| scifort_signal_analytic_nd_bridge | hilbert2_into |  |  | scifort_signal_analytic_nd_hilbert2_into |  | signal_analytic_nd.hilbert2_into |
+| scifort_signal_analytic_nd_bridge | hilbert_into |  |  | scifort_signal_analytic_nd_hilbert_into |  | signal_analytic_nd.hilbert_into |
 | scifort_signal_convolution2d_bridge | convolve2d_complex |  |  | scifort_signal_convolution2d_convolve2d_complex |  | signal_convolution2d.convolve2d_complex |
 | scifort_signal_convolution2d_bridge | convolve2d_complex_real |  |  | scifort_signal_convolution2d_convolve2d_complex_real |  | signal_convolution2d.convolve2d_complex_real |
 | scifort_signal_convolution2d_bridge | convolve2d_real |  |  | scifort_signal_convolution2d_convolve2d_real |  | signal_convolution2d.convolve2d_real |
@@ -4066,6 +4071,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_convolution_nd_bridge | correlate_nd_cr |  |  | scifort_signal_convolution_nd_correlate_nd_cr |  | signal_convolution_nd.correlate_nd_cr |
 | scifort_signal_convolution_nd_bridge | correlate_nd_rc |  |  | scifort_signal_convolution_nd_correlate_nd_rc |  | signal_convolution_nd.correlate_nd_rc |
 | scifort_signal_convolution_nd_bridge | correlate_nd_rr |  |  | scifort_signal_convolution_nd_correlate_nd_rr |  | signal_convolution_nd.correlate_nd_rr |
+| scifort_signal_detrending_bridge | detrend_complex_1d |  |  | scifort_signal_detrending_detrend_complex_1d |  | signal_detrending.detrend_complex_1d |
+| scifort_signal_detrending_bridge | detrend_complex_2d |  |  | scifort_signal_detrending_detrend_complex_2d |  | signal_detrending.detrend_complex_2d |
+| scifort_signal_detrending_bridge | detrend_complex_3d |  |  | scifort_signal_detrending_detrend_complex_3d |  | signal_detrending.detrend_complex_3d |
+| scifort_signal_detrending_bridge | detrend_real_1d |  |  | scifort_signal_detrending_detrend_real_1d |  | signal_detrending.detrend_real_1d |
+| scifort_signal_detrending_bridge | detrend_real_2d |  |  | scifort_signal_detrending_detrend_real_2d |  | signal_detrending.detrend_real_2d |
+| scifort_signal_detrending_bridge | detrend_real_3d |  |  | scifort_signal_detrending_detrend_real_3d |  | signal_detrending.detrend_real_3d |
 | scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
 | scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
 | scifort_signal_fftconvolution_bridge | fftconvolve_complex |  |  | scifort_signal_fftconvolution_fftconvolve_complex |  | signal_fftconvolution.fftconvolve_complex |
@@ -4177,6 +4188,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_forward_stream_multi_bridge | spectrogram_finish |  |  | scifort_signal_forward_stream_multi_spectrogram_finish |  | signal_forward_stream_multi.spectrogram_finish |
 | scifort_signal_forward_stream_multi_bridge | spectrogram_push_complex |  |  | scifort_signal_forward_stream_multi_spectrogram_push_complex |  | signal_forward_stream_multi.spectrogram_push_complex |
 | scifort_signal_forward_stream_multi_bridge | spectrogram_push_real |  |  | scifort_signal_forward_stream_multi_spectrogram_push_real |  | signal_forward_stream_multi.spectrogram_push_real |
+| scifort_signal_fourier_rate_bridge | evaluate_complex_frequency_window |  |  | scifort_signal_fourier_rate_evaluate_complex_frequency_window |  | signal_fourier_rate.evaluate_complex_frequency_window |
+| scifort_signal_fourier_rate_bridge | evaluate_real_frequency_window |  |  | scifort_signal_fourier_rate_evaluate_real_frequency_window |  | signal_fourier_rate.evaluate_real_frequency_window |
+| scifort_signal_fourier_rate_bridge | resample_complex |  |  | scifort_signal_fourier_rate_resample_complex |  | signal_fourier_rate.resample_complex |
+| scifort_signal_fourier_rate_bridge | resample_nd_c2 |  |  | scifort_signal_fourier_rate_resample_nd_c2 |  | signal_fourier_rate.resample_nd_c2 |
+| scifort_signal_fourier_rate_bridge | resample_nd_c3 |  |  | scifort_signal_fourier_rate_resample_nd_c3 |  | signal_fourier_rate.resample_nd_c3 |
+| scifort_signal_fourier_rate_bridge | resample_nd_r2 |  |  | scifort_signal_fourier_rate_resample_nd_r2 |  | signal_fourier_rate.resample_nd_r2 |
+| scifort_signal_fourier_rate_bridge | resample_nd_r3 |  |  | scifort_signal_fourier_rate_resample_nd_r3 |  | signal_fourier_rate.resample_nd_r3 |
+| scifort_signal_fourier_rate_bridge | resample_real |  |  | scifort_signal_fourier_rate_resample_real |  | signal_fourier_rate.resample_real |
 | scifort_signal_gust_filter_bridge | gust_complex |  |  | scifort_signal_gust_filter_gust_complex |  | signal_gust_filter.gust_complex |
 | scifort_signal_gust_filter_bridge | gust_complex_coeff_real_signal |  |  | scifort_signal_gust_filter_gust_complex_coeff_real_signal |  | signal_gust_filter.gust_complex_coeff_real_signal |
 | scifort_signal_gust_filter_bridge | gust_real |  |  | scifort_signal_gust_filter_gust_real |  | signal_gust_filter.gust_real |
@@ -4203,10 +4222,77 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_inverse_stream_multi_bridge | initialize |  |  | scifort_signal_inverse_stream_multi_initialize |  | signal_inverse_stream_multi.initialize |
 | scifort_signal_inverse_stream_multi_bridge | push_complex |  |  | scifort_signal_inverse_stream_multi_push_complex |  | signal_inverse_stream_multi.push_complex |
 | scifort_signal_inverse_stream_multi_bridge | push_real |  |  | scifort_signal_inverse_stream_multi_push_real |  | signal_inverse_stream_multi.push_real |
+| scifort_signal_multirate_bridge | decimate_complex |  |  | scifort_signal_multirate_decimate_complex |  | signal_multirate.decimate_complex |
+| scifort_signal_multirate_bridge | decimate_complex_sos |  |  | scifort_signal_multirate_decimate_complex_sos |  | signal_multirate.decimate_complex_sos |
+| scifort_signal_multirate_bridge | decimate_nd_c2 |  |  | scifort_signal_multirate_decimate_nd_c2 |  | signal_multirate.decimate_nd_c2 |
+| scifort_signal_multirate_bridge | decimate_nd_c3 |  |  | scifort_signal_multirate_decimate_nd_c3 |  | signal_multirate.decimate_nd_c3 |
+| scifort_signal_multirate_bridge | decimate_nd_complex_sos2 |  |  | scifort_signal_multirate_decimate_nd_complex_sos2 |  | signal_multirate.decimate_nd_complex_sos2 |
+| scifort_signal_multirate_bridge | decimate_nd_complex_sos3 |  |  | scifort_signal_multirate_decimate_nd_complex_sos3 |  | signal_multirate.decimate_nd_complex_sos3 |
+| scifort_signal_multirate_bridge | decimate_nd_r2 |  |  | scifort_signal_multirate_decimate_nd_r2 |  | signal_multirate.decimate_nd_r2 |
+| scifort_signal_multirate_bridge | decimate_nd_r3 |  |  | scifort_signal_multirate_decimate_nd_r3 |  | signal_multirate.decimate_nd_r3 |
+| scifort_signal_multirate_bridge | decimate_nd_rc2 |  |  | scifort_signal_multirate_decimate_nd_rc2 |  | signal_multirate.decimate_nd_rc2 |
+| scifort_signal_multirate_bridge | decimate_nd_rc3 |  |  | scifort_signal_multirate_decimate_nd_rc3 |  | signal_multirate.decimate_nd_rc3 |
+| scifort_signal_multirate_bridge | decimate_nd_real_complex_sos2 |  |  | scifort_signal_multirate_decimate_nd_real_complex_sos2 |  | signal_multirate.decimate_nd_real_complex_sos2 |
+| scifort_signal_multirate_bridge | decimate_nd_real_complex_sos3 |  |  | scifort_signal_multirate_decimate_nd_real_complex_sos3 |  | signal_multirate.decimate_nd_real_complex_sos3 |
+| scifort_signal_multirate_bridge | decimate_real |  |  | scifort_signal_multirate_decimate_real |  | signal_multirate.decimate_real |
+| scifort_signal_multirate_bridge | decimate_real_complex_sos |  |  | scifort_signal_multirate_decimate_real_complex_sos |  | signal_multirate.decimate_real_complex_sos |
+| scifort_signal_multirate_bridge | decimate_real_complex_tf |  |  | scifort_signal_multirate_decimate_real_complex_tf |  | signal_multirate.decimate_real_complex_tf |
+| scifort_signal_multirate_bridge | resample_poly_complex |  |  | scifort_signal_multirate_resample_poly_complex |  | signal_multirate.resample_poly_complex |
+| scifort_signal_multirate_bridge | resample_poly_complex_taps |  |  | scifort_signal_multirate_resample_poly_complex_taps |  | signal_multirate.resample_poly_complex_taps |
+| scifort_signal_multirate_bridge | resample_poly_ctaps_nd_c2 |  |  | scifort_signal_multirate_resample_poly_ctaps_nd_c2 |  | signal_multirate.resample_poly_ctaps_nd_c2 |
+| scifort_signal_multirate_bridge | resample_poly_ctaps_nd_c3 |  |  | scifort_signal_multirate_resample_poly_ctaps_nd_c3 |  | signal_multirate.resample_poly_ctaps_nd_c3 |
+| scifort_signal_multirate_bridge | resample_poly_ctaps_nd_r2 |  |  | scifort_signal_multirate_resample_poly_ctaps_nd_r2 |  | signal_multirate.resample_poly_ctaps_nd_r2 |
+| scifort_signal_multirate_bridge | resample_poly_ctaps_nd_r3 |  |  | scifort_signal_multirate_resample_poly_ctaps_nd_r3 |  | signal_multirate.resample_poly_ctaps_nd_r3 |
+| scifort_signal_multirate_bridge | resample_poly_nd_c2 |  |  | scifort_signal_multirate_resample_poly_nd_c2 |  | signal_multirate.resample_poly_nd_c2 |
+| scifort_signal_multirate_bridge | resample_poly_nd_c3 |  |  | scifort_signal_multirate_resample_poly_nd_c3 |  | signal_multirate.resample_poly_nd_c3 |
+| scifort_signal_multirate_bridge | resample_poly_nd_r2 |  |  | scifort_signal_multirate_resample_poly_nd_r2 |  | signal_multirate.resample_poly_nd_r2 |
+| scifort_signal_multirate_bridge | resample_poly_nd_r3 |  |  | scifort_signal_multirate_resample_poly_nd_r3 |  | signal_multirate.resample_poly_nd_r3 |
+| scifort_signal_multirate_bridge | resample_poly_real |  |  | scifort_signal_multirate_resample_poly_real |  | signal_multirate.resample_poly_real |
+| scifort_signal_multirate_bridge | resample_poly_real_taps |  |  | scifort_signal_multirate_resample_poly_real_taps |  | signal_multirate.resample_poly_real_taps |
+| scifort_signal_multirate_bridge | upfirdn_cc |  |  | scifort_signal_multirate_upfirdn_cc |  | signal_multirate.upfirdn_cc |
+| scifort_signal_multirate_bridge | upfirdn_cr |  |  | scifort_signal_multirate_upfirdn_cr |  | signal_multirate.upfirdn_cr |
+| scifort_signal_multirate_bridge | upfirdn_nd_cc2 |  |  | scifort_signal_multirate_upfirdn_nd_cc2 |  | signal_multirate.upfirdn_nd_cc2 |
+| scifort_signal_multirate_bridge | upfirdn_nd_cc3 |  |  | scifort_signal_multirate_upfirdn_nd_cc3 |  | signal_multirate.upfirdn_nd_cc3 |
+| scifort_signal_multirate_bridge | upfirdn_nd_cr2 |  |  | scifort_signal_multirate_upfirdn_nd_cr2 |  | signal_multirate.upfirdn_nd_cr2 |
+| scifort_signal_multirate_bridge | upfirdn_nd_cr3 |  |  | scifort_signal_multirate_upfirdn_nd_cr3 |  | signal_multirate.upfirdn_nd_cr3 |
+| scifort_signal_multirate_bridge | upfirdn_nd_rc2 |  |  | scifort_signal_multirate_upfirdn_nd_rc2 |  | signal_multirate.upfirdn_nd_rc2 |
+| scifort_signal_multirate_bridge | upfirdn_nd_rc3 |  |  | scifort_signal_multirate_upfirdn_nd_rc3 |  | signal_multirate.upfirdn_nd_rc3 |
+| scifort_signal_multirate_bridge | upfirdn_nd_rr2 |  |  | scifort_signal_multirate_upfirdn_nd_rr2 |  | signal_multirate.upfirdn_nd_rr2 |
+| scifort_signal_multirate_bridge | upfirdn_nd_rr3 |  |  | scifort_signal_multirate_upfirdn_nd_rr3 |  | signal_multirate.upfirdn_nd_rr3 |
+| scifort_signal_multirate_bridge | upfirdn_rc |  |  | scifort_signal_multirate_upfirdn_rc |  | signal_multirate.upfirdn_rc |
+| scifort_signal_multirate_bridge | upfirdn_rr |  |  | scifort_signal_multirate_upfirdn_rr |  | signal_multirate.upfirdn_rr |
 | scifort_signal_overlap_checks_bridge | check_cola_named |  |  | scifort_signal_overlap_checks_check_cola_named |  | signal_overlap_checks.check_cola_named |
 | scifort_signal_overlap_checks_bridge | check_cola_values |  |  | scifort_signal_overlap_checks_check_cola_values |  | signal_overlap_checks.check_cola_values |
 | scifort_signal_overlap_checks_bridge | check_nola_named |  |  | scifort_signal_overlap_checks_check_nola_named |  | signal_overlap_checks.check_nola_named |
 | scifort_signal_overlap_checks_bridge | check_nola_values |  |  | scifort_signal_overlap_checks_check_nola_values |  | signal_overlap_checks.check_nola_values |
+| scifort_signal_polynomial_bridge | savgol_coeffs |  |  | scifort_signal_polynomial_savgol_coeffs |  | signal_polynomial.savgol_coeffs |
+| scifort_signal_polynomial_bridge | savgol_filter_complex_1d |  |  | scifort_signal_polynomial_savgol_filter_complex_1d |  | signal_polynomial.savgol_filter_complex_1d |
+| scifort_signal_polynomial_bridge | savgol_filter_complex_2d |  |  | scifort_signal_polynomial_savgol_filter_complex_2d |  | signal_polynomial.savgol_filter_complex_2d |
+| scifort_signal_polynomial_bridge | savgol_filter_complex_3d |  |  | scifort_signal_polynomial_savgol_filter_complex_3d |  | signal_polynomial.savgol_filter_complex_3d |
+| scifort_signal_polynomial_bridge | savgol_filter_complex_4d |  |  | scifort_signal_polynomial_savgol_filter_complex_4d |  | signal_polynomial.savgol_filter_complex_4d |
+| scifort_signal_polynomial_bridge | savgol_filter_nd_complex |  |  | scifort_signal_polynomial_savgol_filter_nd_complex |  | signal_polynomial.savgol_filter_nd_complex |
+| scifort_signal_polynomial_bridge | savgol_filter_nd_real |  |  | scifort_signal_polynomial_savgol_filter_nd_real |  | signal_polynomial.savgol_filter_nd_real |
+| scifort_signal_polynomial_bridge | savgol_filter_real_1d |  |  | scifort_signal_polynomial_savgol_filter_real_1d |  | signal_polynomial.savgol_filter_real_1d |
+| scifort_signal_polynomial_bridge | savgol_filter_real_2d |  |  | scifort_signal_polynomial_savgol_filter_real_2d |  | signal_polynomial.savgol_filter_real_2d |
+| scifort_signal_polynomial_bridge | savgol_filter_real_3d |  |  | scifort_signal_polynomial_savgol_filter_real_3d |  | signal_polynomial.savgol_filter_real_3d |
+| scifort_signal_polynomial_bridge | savgol_filter_real_4d |  |  | scifort_signal_polynomial_savgol_filter_real_4d |  | signal_polynomial.savgol_filter_real_4d |
+| scifort_signal_polynomial_bridge | savgol_irregular_complex |  |  | scifort_signal_polynomial_savgol_irregular_complex |  | signal_polynomial.savgol_irregular_complex |
+| scifort_signal_polynomial_bridge | savgol_irregular_real |  |  | scifort_signal_polynomial_savgol_irregular_real |  | signal_polynomial.savgol_irregular_real |
+| scifort_signal_rate_nd_bridge | decimate_into_complex |  |  | scifort_signal_rate_nd_decimate_into_complex |  | signal_rate_nd.decimate_into_complex |
+| scifort_signal_rate_nd_bridge | decimate_into_complex_sos |  |  | scifort_signal_rate_nd_decimate_into_complex_sos |  | signal_rate_nd.decimate_into_complex_sos |
+| scifort_signal_rate_nd_bridge | decimate_into_real |  |  | scifort_signal_rate_nd_decimate_into_real |  | signal_rate_nd.decimate_into_real |
+| scifort_signal_rate_nd_bridge | decimate_into_real_complex_sos |  |  | scifort_signal_rate_nd_decimate_into_real_complex_sos |  | signal_rate_nd.decimate_into_real_complex_sos |
+| scifort_signal_rate_nd_bridge | decimate_into_real_complex_tf |  |  | scifort_signal_rate_nd_decimate_into_real_complex_tf |  | signal_rate_nd.decimate_into_real_complex_tf |
+| scifort_signal_rate_nd_bridge | poly_into_cc |  |  | scifort_signal_rate_nd_poly_into_cc |  | signal_rate_nd.poly_into_cc |
+| scifort_signal_rate_nd_bridge | poly_into_cr |  |  | scifort_signal_rate_nd_poly_into_cr |  | signal_rate_nd.poly_into_cr |
+| scifort_signal_rate_nd_bridge | poly_into_rc |  |  | scifort_signal_rate_nd_poly_into_rc |  | signal_rate_nd.poly_into_rc |
+| scifort_signal_rate_nd_bridge | poly_into_rr |  |  | scifort_signal_rate_nd_poly_into_rr |  | signal_rate_nd.poly_into_rr |
+| scifort_signal_rate_nd_bridge | resample_into_complex |  |  | scifort_signal_rate_nd_resample_into_complex |  | signal_rate_nd.resample_into_complex |
+| scifort_signal_rate_nd_bridge | resample_into_real |  |  | scifort_signal_rate_nd_resample_into_real |  | signal_rate_nd.resample_into_real |
+| scifort_signal_rate_nd_bridge | upfirdn_into_cc |  |  | scifort_signal_rate_nd_upfirdn_into_cc |  | signal_rate_nd.upfirdn_into_cc |
+| scifort_signal_rate_nd_bridge | upfirdn_into_cr |  |  | scifort_signal_rate_nd_upfirdn_into_cr |  | signal_rate_nd.upfirdn_into_cr |
+| scifort_signal_rate_nd_bridge | upfirdn_into_rc |  |  | scifort_signal_rate_nd_upfirdn_into_rc |  | signal_rate_nd.upfirdn_into_rc |
+| scifort_signal_rate_nd_bridge | upfirdn_into_rr |  |  | scifort_signal_rate_nd_upfirdn_into_rr |  | signal_rate_nd.upfirdn_into_rr |
 | scifort_signal_short_time_fft_bridge | create |  |  | scifort_signal_short_time_fft_create |  | signal_short_time_fft.create |
 | scifort_signal_short_time_fft_bridge | cross_spectrogram_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_complex |  | signal_short_time_fft.cross_spectrogram_complex |
 | scifort_signal_short_time_fft_bridge | cross_spectrogram_complex_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_complex_real |  | signal_short_time_fft.cross_spectrogram_complex_real |

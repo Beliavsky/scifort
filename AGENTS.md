@@ -214,6 +214,8 @@ Never trade away correctness or provenance merely to add more functions.
   opt into the prototype.
   Reviewed compact QR application/multiplication, cosine-sine decomposition,
   real eigenbasis conversion and SVD diagonal construction overloads also opt in.
+  Reviewed multirate/Fourier-resampling, Hilbert, detrending and
+  Savitzky-Golay utility bridge procedures also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

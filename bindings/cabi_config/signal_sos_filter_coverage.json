@@ -1751,5 +1751,5 @@
   ],
   "public_api_count": 12,
   "source": "src/c_api/generated/signal_sos_filter_bridge.f90",
-  "source_sha256": "10e0189a4ef46916e1f973de6800a30506eb85699602c133731cad62db49f8c9"
+  "source_sha256": "a262859d89e6a820698e0869b9788b0299f1ed5faad512a837414796b7b7a7a7"
 }

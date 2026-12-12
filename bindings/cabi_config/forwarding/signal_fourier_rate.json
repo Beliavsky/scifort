@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_fourier_resample.f90",
+  "native_module": "scifort_signal_fourier_resample",
+  "module": "scifort_signal_fourier_rate_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "resample_nd_r2",
+      "target": "resample",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native resample_nd_r2.",
+      "argument_docs": {
+        "x": "input samples",
+        "num": "output length along the transform axis",
+        "window": "periodic spectral window",
+        "t": "original sample-time coordinates",
+        "output_times": "allocated resampled time coordinates",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "frequency_window": "FFT-bin multipliers",
+        "window_function": "map FFT frequencies to window weights",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_nd_r2",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "callback_adapters": {
+        "window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "resample_nd_c2",
+      "target": "resample",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "complex_window": [
+          "n_complex_window1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native resample_nd_c2.",
+      "argument_docs": {
+        "x": "input samples",
+        "num": "output length along the transform axis",
+        "window": "periodic spectral window",
+        "t": "original sample-time coordinates",
+        "output_times": "allocated resampled time coordinates",
+        "domain": "time or freq",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "frequency_window": "FFT-bin multipliers",
+        "complex_window": "FFT-bin multipliers",
+        "window_function": "map FFT frequencies to window weights",
+        "complex_window_function": "map FFT frequencies to window weights",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_nd_c2",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "callback_adapters": {
+        "window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        },
+        "complex_window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "complex_frequency_window_callback",
+          "category": "real",
+          "result_category": "complex",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "resample_nd_r3",
+      "target": "resample",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native resample_nd_r3.",
+      "argument_docs": {
+        "x": "input samples",
+        "num": "output length along the transform axis",
+        "window": "periodic spectral window",
+        "t": "original sample-time coordinates",
+        "output_times": "allocated resampled time coordinates",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "frequency_window": "FFT-bin multipliers",
+        "window_function": "map FFT frequencies to window weights",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_nd_r3",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "callback_adapters": {
+        "window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "resample_nd_c3",
+      "target": "resample",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "complex_window": [
+          "n_complex_window1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native resample_nd_c3.",
+      "argument_docs": {
+        "x": "input samples",
+        "num": "output length along the transform axis",
+        "window": "periodic spectral window",
+        "t": "original sample-time coordinates",
+        "output_times": "allocated resampled time coordinates",
+        "domain": "time or freq",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "frequency_window": "FFT-bin multipliers",
+        "complex_window": "FFT-bin multipliers",
+        "window_function": "map FFT frequencies to window weights",
+        "complex_window_function": "map FFT frequencies to window weights",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_nd_c3",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "callback_adapters": {
+        "window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        },
+        "complex_window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "complex_frequency_window_callback",
+          "category": "real",
+          "result_category": "complex",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "resample_real",
+      "target": "resample",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native resample_real.",
+      "argument_docs": {
+        "x": "input samples",
+        "num": "desired number of samples",
+        "window": "optional spectral taper",
+        "t": "original sample-time coordinates",
+        "output_times": "allocated resampled time coordinates",
+        "status": "zero on success",
+        "frequency_window": "FFT-bin multipliers",
+        "window_function": "map FFT frequencies to window weights",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_real",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "callback_adapters": {
+        "window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "resample_complex",
+      "target": "resample",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "complex_window": [
+          "n_complex_window1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native resample_complex.",
+      "argument_docs": {
+        "x": "input samples",
+        "num": "desired positive output sample count",
+        "window": "periodic spectral taper, optional",
+        "t": "original sample-time coordinates",
+        "output_times": "allocated resampled time coordinates",
+        "domain": "time (default) or freq",
+        "status": "zero on success",
+        "frequency_window": "FFT-order real bin weights",
+        "complex_window": "FFT-bin multipliers",
+        "real_input": "internal flag for real-input folding",
+        "window_function": "map FFT frequencies to window weights",
+        "complex_window_function": "map FFT frequencies to window weights",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_complex",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "callback_adapters": {
+        "window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        },
+        "complex_window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "complex_frequency_window_callback",
+          "category": "real",
+          "result_category": "complex",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "evaluate_real_frequency_window",
+      "target": "evaluate_real_frequency_window",
+      "shapes": {
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "description": "Invoke native evaluate_real_frequency_window.",
+      "argument_docs": {
+        "nx": "positive FFT length",
+        "callback": "map FFT frequencies to window weights",
+        "weights": "allocated FFT-bin multipliers",
+        "status": "zero if all sampled weights are finite"
+      },
+      "allocatable_outputs": [
+        "weights"
+      ],
+      "callback_adapters": {
+        "callback": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "evaluate_complex_frequency_window",
+      "target": "evaluate_complex_frequency_window",
+      "shapes": {
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "description": "Invoke native evaluate_complex_frequency_window.",
+      "argument_docs": {
+        "nx": "positive FFT length",
+        "callback": "map FFT frequencies to window weights",
+        "weights": "allocated FFT-bin multipliers",
+        "status": "zero if all sampled weights are finite"
+      },
+      "allocatable_outputs": [
+        "weights"
+      ],
+      "callback_adapters": {
+        "callback": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "complex_frequency_window_callback",
+          "category": "real",
+          "result_category": "complex",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_fourier_rate_bridge.f90"
+}

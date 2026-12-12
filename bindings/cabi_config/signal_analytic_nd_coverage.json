@@ -1,0 +1,215 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_axes",
+        "axes",
+        "has_n",
+        "n",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_axes1",
+        "n_n1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_n1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "n": "has_n"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "hilbert2_into",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_n1": {
+            "argument": "n",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_n1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "n": [
+          "n_n1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analytic_nd_hilbert2_into"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_axis",
+        "axis",
+        "has_n",
+        "n",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "n": "has_n"
+      },
+      "procedure": "hilbert_into",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analytic_nd_hilbert_into"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/signal_analytic_nd_bridge.f90",
+  "source_sha256": "1f1b4c70ff79b7de91d7bfe6f8fa7088e1590daa08978ea37cbcc2052ac4920f"
+}

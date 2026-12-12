@@ -1,0 +1,424 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_detrending_bridge.f90",
+  "module": "scifort_signal_detrending_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_detrending",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_DETRENDING_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "detrend_real_1d": {
+      "symbol": "scifort_signal_detrending_detrend_real_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_breaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native detrend_real_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "'linear' (default) or 'constant'",
+        "breaks": "one-based linear segment starts",
+        "status": "zero if valid, one otherwise",
+        "values": "native result in an exact-size caller buffer",
+        "has_kind": "zero absent; one present",
+        "has_breaks": "zero absent; one present"
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "constant": 1
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind"
+      },
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      }
+    },
+    "detrend_complex_1d": {
+      "symbol": "scifort_signal_detrending_detrend_complex_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_breaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native detrend_complex_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear or constant",
+        "breaks": "one-based linear segment starts",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_kind": "zero absent; one present",
+        "has_breaks": "zero absent; one present"
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "constant": 1
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind"
+      },
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      }
+    },
+    "detrend_real_2d": {
+      "symbol": "scifort_signal_detrending_detrend_real_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_breaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native detrend_real_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear (default) or constant",
+        "breaks": "one-based linear segment starts",
+        "axis": "one-based axis, default 2",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_kind": "zero absent; one present",
+        "has_breaks": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "constant": 1
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind",
+        "axis": "has_axis"
+      },
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      }
+    },
+    "detrend_complex_2d": {
+      "symbol": "scifort_signal_detrending_detrend_complex_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_breaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native detrend_complex_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear (default) or constant",
+        "breaks": "one-based linear segment starts",
+        "axis": "one-based axis, default 2",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_kind": "zero absent; one present",
+        "has_breaks": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "constant": 1
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind",
+        "axis": "has_axis"
+      },
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      }
+    },
+    "detrend_real_3d": {
+      "symbol": "scifort_signal_detrending_detrend_real_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_breaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native detrend_real_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear (default) or constant",
+        "breaks": "one-based linear segment starts",
+        "axis": "one-based axis, default 3",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_kind": "zero absent; one present",
+        "has_breaks": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "constant": 1
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind",
+        "axis": "has_axis"
+      },
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      }
+    },
+    "detrend_complex_3d": {
+      "symbol": "scifort_signal_detrending_detrend_complex_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_breaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native detrend_complex_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear (default) or constant",
+        "breaks": "one-based linear segment starts",
+        "axis": "one-based axis, default 3",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_kind": "zero absent; one present",
+        "has_breaks": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "constant": 1
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind",
+        "axis": "has_axis"
+      },
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "caller buffer extent",
+    "n_breaks1": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_x2": "caller buffer extent",
+    "n_values2": "caller buffer extent",
+    "n_x3": "caller buffer extent",
+    "n_values3": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_detrending_generated.f90",
+    "header": "include/scifort_generated_signal_detrending.h",
+    "coverage": "bindings/cabi_config/signal_detrending_coverage.json",
+    "shape_documentation": "docs/signal_detrending_shapes.md"
+  }
+}

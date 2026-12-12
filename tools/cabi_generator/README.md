@@ -1,5 +1,15 @@
 # C ABI generator prototype
 
+## Contiguous reconstructed array views
+
+Rank-dispatch bridges reconstruct native array pointers with `c_f_pointer` over
+flat, contiguous transport buffers. Generated nonscalar pointers carry the
+`contiguous` attribute so native contiguous dummies can use the original buffer
+without argument copies. Scalar pointer reconstructions omit that attribute.
+The guarantee comes from the transport layout; it does not impose additional
+constraints on unrelated native assumed-shape procedures. Empty and optional
+views retain the existing validity and presence checks.
+
 ## Array-returning native callbacks
 
 A reviewed `callback_adapters` member can use `mode: "array_function"`:

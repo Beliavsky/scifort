@@ -1,0 +1,157 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_analytic_bridge.f90",
+  "module": "scifort_signal_analytic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_analytic",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_ANALYTIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "hilbert": {
+      "symbol": "scifort_signal_analytic_hilbert",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native hilbert.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "n": "FFT length, truncates or zero-pads input",
+        "status": "success or invalid input",
+        "values": "native result in an exact-size caller buffer",
+        "has_n": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "hilbert2_shape": {
+      "symbol": "scifort_signal_analytic_hilbert2_shape",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_n1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "n": [
+          "n_n1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native hilbert2_shape.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "n": "positive transform lengths",
+        "status": "success or invalid input",
+        "values": "native result in an exact-size caller buffer",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "n": "has_n"
+      }
+    },
+    "hilbert2_square": {
+      "symbol": "scifort_signal_analytic_hilbert2_square",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native hilbert2_square.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "n": "common FFT length for both axes",
+        "status": "success or invalid input",
+        "values": "native result in an exact-size caller buffer"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_x2": "caller buffer extent",
+    "n_n1": "caller buffer extent",
+    "n_values2": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_analytic_generated.f90",
+    "header": "include/scifort_generated_signal_analytic.h",
+    "coverage": "bindings/cabi_config/signal_analytic_coverage.json",
+    "shape_documentation": "docs/signal_analytic_shapes.md"
+  }
+}

@@ -1,0 +1,1689 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "weights"
+      ],
+      "arguments": [
+        "nx",
+        "callback",
+        "callback_context",
+        "weights",
+        "status"
+      ],
+      "callbacks": {
+        "callback": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "callback_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_complex_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "weights": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_weights1"
+      ],
+      "dimensions": {
+        "n_weights1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "evaluate_complex_frequency_window",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_weights1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fourier_rate_evaluate_complex_frequency_window"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "weights"
+      ],
+      "arguments": [
+        "nx",
+        "callback",
+        "callback_context",
+        "weights",
+        "status"
+      ],
+      "callbacks": {
+        "callback": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "callback_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "n_weights1"
+      ],
+      "dimensions": {
+        "n_weights1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "evaluate_real_frequency_window",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_weights1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fourier_rate_evaluate_real_frequency_window"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "arguments": [
+        "x",
+        "num",
+        "has_window",
+        "window",
+        "has_t",
+        "t",
+        "output_times",
+        "has_domain",
+        "domain",
+        "status",
+        "has_frequency_window",
+        "frequency_window",
+        "has_complex_window",
+        "complex_window",
+        "has_real_input",
+        "real_input",
+        "window_function",
+        "window_function_context",
+        "complex_window_function",
+        "complex_window_function_context",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients",
+        "values"
+      ],
+      "callbacks": {
+        "complex_window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "complex_window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_complex_1",
+          "signature": "arrays_to_arrays"
+        },
+        "window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "domain": {
+          "freq": 1,
+          "time": 0
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "complex_arrays": {
+        "complex_window": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_t1",
+        "n_output_times1",
+        "n_frequency_window1",
+        "n_complex_window1",
+        "n_window_coefficients1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_complex_window1": 0,
+        "n_frequency_window1": 0,
+        "n_output_times1": 0,
+        "n_t1": 0,
+        "n_values1": 0,
+        "n_window_coefficients1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "real_input": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "window_function",
+        "complex_window_function"
+      ],
+      "optional_arrays": {
+        "complex_window": "has_complex_window",
+        "frequency_window": "has_frequency_window",
+        "t": "has_t",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "domain": "has_domain",
+        "real_input": "has_real_input",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "output_error_status": 11,
+      "procedure": "resample_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_complex_window1": {
+            "argument": "complex_window",
+            "axis": 1
+          },
+          "n_frequency_window1": {
+            "argument": "frequency_window",
+            "axis": 1
+          },
+          "n_output_times1": {
+            "argument": "output_times",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_complex_window1": 0,
+          "n_frequency_window1": 0,
+          "n_output_times1": 0,
+          "n_t1": 0,
+          "n_values1": 0,
+          "n_window_coefficients1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "complex_window": [
+          "n_complex_window1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fourier_rate_resample_complex"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "arguments": [
+        "x",
+        "num",
+        "has_window",
+        "window",
+        "has_t",
+        "t",
+        "output_times",
+        "has_domain",
+        "domain",
+        "has_axis",
+        "axis",
+        "status",
+        "has_frequency_window",
+        "frequency_window",
+        "has_complex_window",
+        "complex_window",
+        "window_function",
+        "window_function_context",
+        "complex_window_function",
+        "complex_window_function_context",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients",
+        "values"
+      ],
+      "callbacks": {
+        "complex_window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "complex_window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_complex_1",
+          "signature": "arrays_to_arrays"
+        },
+        "window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "domain": {
+          "freq": 1,
+          "time": 0
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "complex_arrays": {
+        "complex_window": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_t1",
+        "n_output_times1",
+        "n_frequency_window1",
+        "n_complex_window1",
+        "n_window_coefficients1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_complex_window1": 0,
+        "n_frequency_window1": 0,
+        "n_output_times1": 0,
+        "n_t1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_window_coefficients1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "window_function",
+        "complex_window_function"
+      ],
+      "optional_arrays": {
+        "complex_window": "has_complex_window",
+        "frequency_window": "has_frequency_window",
+        "t": "has_t",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "domain": "has_domain",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "output_error_status": 11,
+      "procedure": "resample_nd_c2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_complex_window1": {
+            "argument": "complex_window",
+            "axis": 1
+          },
+          "n_frequency_window1": {
+            "argument": "frequency_window",
+            "axis": 1
+          },
+          "n_output_times1": {
+            "argument": "output_times",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_complex_window1": 0,
+          "n_frequency_window1": 0,
+          "n_output_times1": 0,
+          "n_t1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_window_coefficients1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "complex_window": [
+          "n_complex_window1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fourier_rate_resample_nd_c2"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "arguments": [
+        "x",
+        "num",
+        "has_window",
+        "window",
+        "has_t",
+        "t",
+        "output_times",
+        "has_domain",
+        "domain",
+        "has_axis",
+        "axis",
+        "status",
+        "has_frequency_window",
+        "frequency_window",
+        "has_complex_window",
+        "complex_window",
+        "window_function",
+        "window_function_context",
+        "complex_window_function",
+        "complex_window_function_context",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients",
+        "values"
+      ],
+      "callbacks": {
+        "complex_window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "complex_window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_complex_1",
+          "signature": "arrays_to_arrays"
+        },
+        "window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "domain": {
+          "freq": 1,
+          "time": 0
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "complex_arrays": {
+        "complex_window": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_t1",
+        "n_output_times1",
+        "n_frequency_window1",
+        "n_complex_window1",
+        "n_window_coefficients1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_complex_window1": 0,
+        "n_frequency_window1": 0,
+        "n_output_times1": 0,
+        "n_t1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_window_coefficients1": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "window_function",
+        "complex_window_function"
+      ],
+      "optional_arrays": {
+        "complex_window": "has_complex_window",
+        "frequency_window": "has_frequency_window",
+        "t": "has_t",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "domain": "has_domain",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "output_error_status": 11,
+      "procedure": "resample_nd_c3",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_complex_window1": {
+            "argument": "complex_window",
+            "axis": 1
+          },
+          "n_frequency_window1": {
+            "argument": "frequency_window",
+            "axis": 1
+          },
+          "n_output_times1": {
+            "argument": "output_times",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_complex_window1": 0,
+          "n_frequency_window1": 0,
+          "n_output_times1": 0,
+          "n_t1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_window_coefficients1": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "complex_window": [
+          "n_complex_window1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fourier_rate_resample_nd_c3"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "arguments": [
+        "x",
+        "num",
+        "has_window",
+        "window",
+        "has_t",
+        "t",
+        "output_times",
+        "has_axis",
+        "axis",
+        "status",
+        "has_frequency_window",
+        "frequency_window",
+        "window_function",
+        "window_function_context",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients",
+        "values"
+      ],
+      "callbacks": {
+        "window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_t1",
+        "n_output_times1",
+        "n_frequency_window1",
+        "n_window_coefficients1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_frequency_window1": 0,
+        "n_output_times1": 0,
+        "n_t1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_window_coefficients1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "window_function"
+      ],
+      "optional_arrays": {
+        "frequency_window": "has_frequency_window",
+        "t": "has_t",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "output_error_status": 11,
+      "procedure": "resample_nd_r2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_frequency_window1": {
+            "argument": "frequency_window",
+            "axis": 1
+          },
+          "n_output_times1": {
+            "argument": "output_times",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_frequency_window1": 0,
+          "n_output_times1": 0,
+          "n_t1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_window_coefficients1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fourier_rate_resample_nd_r2"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "arguments": [
+        "x",
+        "num",
+        "has_window",
+        "window",
+        "has_t",
+        "t",
+        "output_times",
+        "has_axis",
+        "axis",
+        "status",
+        "has_frequency_window",
+        "frequency_window",
+        "window_function",
+        "window_function_context",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients",
+        "values"
+      ],
+      "callbacks": {
+        "window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_t1",
+        "n_output_times1",
+        "n_frequency_window1",
+        "n_window_coefficients1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_frequency_window1": 0,
+        "n_output_times1": 0,
+        "n_t1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_window_coefficients1": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "window_function"
+      ],
+      "optional_arrays": {
+        "frequency_window": "has_frequency_window",
+        "t": "has_t",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "output_error_status": 11,
+      "procedure": "resample_nd_r3",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_frequency_window1": {
+            "argument": "frequency_window",
+            "axis": 1
+          },
+          "n_output_times1": {
+            "argument": "output_times",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_frequency_window1": 0,
+          "n_output_times1": 0,
+          "n_t1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_window_coefficients1": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fourier_rate_resample_nd_r3"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "arguments": [
+        "x",
+        "num",
+        "has_window",
+        "window",
+        "has_t",
+        "t",
+        "output_times",
+        "status",
+        "has_frequency_window",
+        "frequency_window",
+        "window_function",
+        "window_function_context",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients",
+        "values"
+      ],
+      "callbacks": {
+        "window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_t1",
+        "n_output_times1",
+        "n_frequency_window1",
+        "n_window_coefficients1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_frequency_window1": 0,
+        "n_output_times1": 0,
+        "n_t1": 0,
+        "n_values1": 0,
+        "n_window_coefficients1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "window_function"
+      ],
+      "optional_arrays": {
+        "frequency_window": "has_frequency_window",
+        "t": "has_t",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "output_error_status": 11,
+      "procedure": "resample_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_frequency_window1": {
+            "argument": "frequency_window",
+            "axis": 1
+          },
+          "n_output_times1": {
+            "argument": "output_times",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_frequency_window1": 0,
+          "n_output_times1": 0,
+          "n_t1": 0,
+          "n_values1": 0,
+          "n_window_coefficients1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fourier_rate_resample_real"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/signal_fourier_rate_bridge.f90",
+  "source_sha256": "fd3d109a7c6b113225779711d8c47a1f16f6d3ab1f037b176dab2034ac27ca5c"
+}

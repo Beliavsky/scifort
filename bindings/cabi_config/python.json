@@ -30720,6 +30720,597 @@
           "n_y": 0
         }
       }
+    },
+    "signal_multirate": {
+      "manifests": [
+        "bindings/cabi_config/signal_multirate.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "upfirdn_nd_rr2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "upfirdn_nd_rc2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "upfirdn_nd_cr2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "upfirdn_nd_cc2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "upfirdn_nd_rr3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "upfirdn_nd_rc3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "upfirdn_nd_cr3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "upfirdn_nd_cc3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "upfirdn_rr": {
+          "n_values1": 0
+        },
+        "upfirdn_rc": {
+          "n_values1": 0
+        },
+        "upfirdn_cr": {
+          "n_values1": 0
+        },
+        "upfirdn_cc": {
+          "n_values1": 0
+        },
+        "resample_poly_nd_r2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "resample_poly_nd_c2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "resample_poly_nd_r3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "resample_poly_nd_c3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "resample_poly_ctaps_nd_r2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "resample_poly_ctaps_nd_c2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "resample_poly_ctaps_nd_r3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "resample_poly_ctaps_nd_c3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "resample_poly_complex_taps": {
+          "n_values1": 0
+        },
+        "resample_poly_real_taps": {
+          "n_values1": 0
+        },
+        "resample_poly_real": {
+          "n_values1": 0
+        },
+        "resample_poly_complex": {
+          "n_values1": 0
+        },
+        "decimate_nd_r2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "decimate_nd_c2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "decimate_nd_r3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "decimate_nd_c3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "decimate_real": {
+          "n_values1": 0
+        },
+        "decimate_complex": {
+          "n_values1": 0
+        },
+        "decimate_real_complex_tf": {
+          "n_values1": 0
+        },
+        "decimate_nd_rc2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "decimate_nd_rc3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "decimate_complex_sos": {
+          "n_values1": 0
+        },
+        "decimate_real_complex_sos": {
+          "n_values1": 0
+        },
+        "decimate_nd_complex_sos2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "decimate_nd_complex_sos3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "decimate_nd_real_complex_sos2": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "decimate_nd_real_complex_sos3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        }
+      },
+      "dimension_defaults": {
+        "resample_poly_nd_r2": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_nd_c2": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_nd_r3": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_nd_c3": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_ctaps_nd_r2": {
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_ctaps_nd_c2": {
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_ctaps_nd_r3": {
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_ctaps_nd_c3": {
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_complex_taps": {
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_real_taps": {
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_real": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_poly_complex": {
+          "n_taps1": 0,
+          "n_ctaps1": 0,
+          "n_window_coefficients1": 0
+        },
+        "decimate_nd_r2": {
+          "n_taps1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_b1": 0,
+          "n_a1": 0
+        },
+        "decimate_nd_c2": {
+          "n_taps1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_b1": 0,
+          "n_a1": 0
+        },
+        "decimate_nd_r3": {
+          "n_taps1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_b1": 0,
+          "n_a1": 0
+        },
+        "decimate_nd_c3": {
+          "n_taps1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_b1": 0,
+          "n_a1": 0
+        },
+        "decimate_real": {
+          "n_taps1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_b1": 0,
+          "n_a1": 0
+        },
+        "decimate_complex": {
+          "n_taps1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_b1": 0,
+          "n_a1": 0
+        }
+      }
+    },
+    "signal_fourier_rate": {
+      "manifests": [
+        "bindings/cabi_config/signal_fourier_rate.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "resample_nd_r2": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_output_times1": 0
+        },
+        "resample_nd_c2": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_output_times1": 0
+        },
+        "resample_nd_r3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_output_times1": 0
+        },
+        "resample_nd_c3": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_output_times1": 0
+        },
+        "resample_real": {
+          "n_values1": 0,
+          "n_output_times1": 0
+        },
+        "resample_complex": {
+          "n_values1": 0,
+          "n_output_times1": 0
+        },
+        "evaluate_real_frequency_window": {
+          "n_weights1": 0
+        },
+        "evaluate_complex_frequency_window": {
+          "n_weights1": 0
+        }
+      },
+      "dimension_defaults": {
+        "resample_nd_r2": {
+          "n_t1": 0,
+          "n_frequency_window1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_nd_c2": {
+          "n_t1": 0,
+          "n_frequency_window1": 0,
+          "n_complex_window1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_nd_r3": {
+          "n_t1": 0,
+          "n_frequency_window1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_nd_c3": {
+          "n_t1": 0,
+          "n_frequency_window1": 0,
+          "n_complex_window1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_real": {
+          "n_t1": 0,
+          "n_frequency_window1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_complex": {
+          "n_t1": 0,
+          "n_frequency_window1": 0,
+          "n_complex_window1": 0,
+          "n_window_coefficients1": 0
+        }
+      }
+    },
+    "signal_analytic": {
+      "manifests": [
+        "bindings/cabi_config/signal_analytic.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "hilbert": {
+          "n_values1": 0
+        },
+        "hilbert2_shape": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "hilbert2_square": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {
+        "hilbert2_shape": {
+          "n_n1": 0
+        }
+      }
+    },
+    "signal_analytic_nd": {
+      "manifests": [
+        "bindings/cabi_config/signal_analytic_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "hilbert_into": {
+          "n_y": 0
+        },
+        "hilbert2_into": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "hilbert2_into": {
+          "n_axes1": 0,
+          "n_n1": 0
+        }
+      }
+    },
+    "signal_detrending": {
+      "manifests": [
+        "bindings/cabi_config/signal_detrending.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "detrend_real_1d": {
+          "n_values1": 0
+        },
+        "detrend_complex_1d": {
+          "n_values1": 0
+        },
+        "detrend_real_2d": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "detrend_complex_2d": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "detrend_real_3d": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "detrend_complex_3d": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        }
+      },
+      "dimension_defaults": {
+        "detrend_real_1d": {
+          "n_breaks1": 0
+        },
+        "detrend_complex_1d": {
+          "n_breaks1": 0
+        },
+        "detrend_real_2d": {
+          "n_breaks1": 0
+        },
+        "detrend_complex_2d": {
+          "n_breaks1": 0
+        },
+        "detrend_real_3d": {
+          "n_breaks1": 0
+        },
+        "detrend_complex_3d": {
+          "n_breaks1": 0
+        }
+      }
+    },
+    "signal_polynomial": {
+      "manifests": [
+        "bindings/cabi_config/signal_polynomial.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "savgol_coeffs": {
+          "n_values1": 0
+        },
+        "savgol_filter_real_1d": {
+          "n_values1": 0
+        },
+        "savgol_filter_real_2d": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "savgol_filter_real_3d": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "savgol_filter_real_4d": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_values4": 0
+        },
+        "savgol_filter_complex_1d": {
+          "n_values1": 0
+        },
+        "savgol_filter_complex_2d": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "savgol_filter_complex_3d": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "savgol_filter_complex_4d": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_values4": 0
+        },
+        "savgol_filter_nd_real": {
+          "n_y": 0
+        },
+        "savgol_filter_nd_complex": {
+          "n_y": 0
+        },
+        "savgol_irregular_real": {
+          "n_values1": 0
+        },
+        "savgol_irregular_complex": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {
+        "savgol_irregular_real": {
+          "n_weights1": 0,
+          "n_query1": 0
+        },
+        "savgol_irregular_complex": {
+          "n_weights1": 0,
+          "n_query1": 0
+        }
+      }
+    },
+    "signal_rate_nd": {
+      "manifests": [
+        "bindings/cabi_config/signal_rate_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "resample_into_real": {
+          "n_output_times1": 0,
+          "n_y": 0
+        },
+        "resample_into_complex": {
+          "n_output_times1": 0,
+          "n_y": 0
+        },
+        "poly_into_rr": {
+          "n_y": 0
+        },
+        "poly_into_cc": {
+          "n_y": 0
+        },
+        "poly_into_rc": {
+          "n_y": 0
+        },
+        "poly_into_cr": {
+          "n_y": 0
+        },
+        "upfirdn_into_rr": {
+          "n_y": 0
+        },
+        "upfirdn_into_rc": {
+          "n_y": 0
+        },
+        "upfirdn_into_cr": {
+          "n_y": 0
+        },
+        "upfirdn_into_cc": {
+          "n_y": 0
+        },
+        "decimate_into_real": {
+          "n_y": 0
+        },
+        "decimate_into_complex": {
+          "n_y": 0
+        },
+        "decimate_into_real_complex_tf": {
+          "n_y": 0
+        },
+        "decimate_into_complex_sos": {
+          "n_y": 0
+        },
+        "decimate_into_real_complex_sos": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "resample_into_real": {
+          "n_t1": 0,
+          "n_frequency_window1": 0,
+          "n_window_coefficients1": 0
+        },
+        "resample_into_complex": {
+          "n_t1": 0,
+          "n_frequency_window1": 0,
+          "n_complex_window1": 0,
+          "n_window_coefficients1": 0
+        },
+        "poly_into_rr": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0
+        },
+        "poly_into_cc": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0
+        },
+        "poly_into_rc": {
+          "n_window_coefficients1": 0
+        },
+        "poly_into_cr": {
+          "n_window_coefficients1": 0
+        },
+        "decimate_into_real": {
+          "n_taps1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_b1": 0,
+          "n_a1": 0
+        },
+        "decimate_into_complex": {
+          "n_taps1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_b1": 0,
+          "n_a1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

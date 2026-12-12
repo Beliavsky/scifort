@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_analytic_nd_bridge.f90",
+  "module": "scifort_signal_analytic_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_analytic_nd",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_ANALYTIC_ND_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "hilbert_into": {
+      "symbol": "scifort_signal_analytic_nd_hilbert_into",
+      "dimensions": [
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native hilbert_into.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "axis": "one-based or negative axis, default last",
+        "n": "transform length, default input axis length",
+        "status": "zero if destination updated",
+        "has_axis": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "axis": "has_axis",
+        "n": "has_n"
+      }
+    },
+    "hilbert2_into": {
+      "symbol": "scifort_signal_analytic_nd_hilbert2_into",
+      "dimensions": [
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_n1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "n": [
+          "n_n1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native hilbert2_into.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "axes": "distinct transform axes",
+        "n": "positive transform lengths",
+        "status": "zero if destination updated",
+        "has_axes": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "axes": "has_axes",
+        "n": "has_n"
+      }
+    }
+  },
+  "argument_docs": {
+    "rank_x": "caller buffer extent",
+    "n_x": "caller buffer extent",
+    "rank_y": "caller buffer extent",
+    "n_y": "caller buffer extent",
+    "n_axes1": "caller buffer extent",
+    "n_n1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_analytic_nd_generated.f90",
+    "header": "include/scifort_generated_signal_analytic_nd.h",
+    "coverage": "bindings/cabi_config/signal_analytic_nd_coverage.json",
+    "shape_documentation": "docs/signal_analytic_nd_shapes.md"
+  }
+}

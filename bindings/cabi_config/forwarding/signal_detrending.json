@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_detrend.f90",
+  "native_module": "scifort_signal_detrend",
+  "module": "scifort_signal_detrending_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "detrend_real_1d",
+      "target": "detrend",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native detrend_real_1d.",
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "'linear' (default) or 'constant'",
+        "breaks": "one-based linear segment starts",
+        "status": "zero if valid, one otherwise",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "detrend_real_1d",
+      "result_argument": "values"
+    },
+    {
+      "name": "detrend_complex_1d",
+      "target": "detrend",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native detrend_complex_1d.",
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear or constant",
+        "breaks": "one-based linear segment starts",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "detrend_complex_1d",
+      "result_argument": "values"
+    },
+    {
+      "name": "detrend_real_2d",
+      "target": "detrend",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native detrend_real_2d.",
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear (default) or constant",
+        "breaks": "one-based linear segment starts",
+        "axis": "one-based axis, default 2",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "detrend_real_2d",
+      "result_argument": "values"
+    },
+    {
+      "name": "detrend_complex_2d",
+      "target": "detrend",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native detrend_complex_2d.",
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear (default) or constant",
+        "breaks": "one-based linear segment starts",
+        "axis": "one-based axis, default 2",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "detrend_complex_2d",
+      "result_argument": "values"
+    },
+    {
+      "name": "detrend_real_3d",
+      "target": "detrend",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native detrend_real_3d.",
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear (default) or constant",
+        "breaks": "one-based linear segment starts",
+        "axis": "one-based axis, default 3",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "detrend_real_3d",
+      "result_argument": "values"
+    },
+    {
+      "name": "detrend_complex_3d",
+      "target": "detrend",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native detrend_complex_3d.",
+      "argument_docs": {
+        "x": "input samples",
+        "kind": "linear (default) or constant",
+        "breaks": "one-based linear segment starts",
+        "axis": "one-based axis, default 3",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "detrend_complex_3d",
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_detrending_bridge.f90"
+}

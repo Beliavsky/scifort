@@ -1024,7 +1024,7 @@ contains
         character(*), intent(in), optional :: domain !! time or freq
         integer, intent(in), optional :: axis !! one-based or negative axis; default 1
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real bin weights
+        real(dp), intent(in), optional :: frequency_window(:) !! shape (nx); real FFT-order bin weights
         complex(dp), intent(in), optional :: complex_window(:) !! shape (nx); FFT-bin multipliers
         procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
         procedure(complex_frequency_window_callback), optional :: complex_window_function !! map FFT frequencies to window weights

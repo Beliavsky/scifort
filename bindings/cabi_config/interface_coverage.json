@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3432,
+    "array_adapters": 3518,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4730,
-    "python": 4624,
+    "exports": 4816,
+    "python": 4710,
     "scalar": 1192
   },
   "procedures": [
@@ -28281,6 +28281,36 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_signal_analytic_hilbert",
+      "module": "scifort_signal_analytic_bridge",
+      "procedure": "hilbert",
+      "python": "signal_analytic.hilbert"
+    },
+    {
+      "array_adapter": "scifort_signal_analytic_hilbert2_shape",
+      "module": "scifort_signal_analytic_bridge",
+      "procedure": "hilbert2_shape",
+      "python": "signal_analytic.hilbert2_shape"
+    },
+    {
+      "array_adapter": "scifort_signal_analytic_hilbert2_square",
+      "module": "scifort_signal_analytic_bridge",
+      "procedure": "hilbert2_square",
+      "python": "signal_analytic.hilbert2_square"
+    },
+    {
+      "array_adapter": "scifort_signal_analytic_nd_hilbert2_into",
+      "module": "scifort_signal_analytic_nd_bridge",
+      "procedure": "hilbert2_into",
+      "python": "signal_analytic_nd.hilbert2_into"
+    },
+    {
+      "array_adapter": "scifort_signal_analytic_nd_hilbert_into",
+      "module": "scifort_signal_analytic_nd_bridge",
+      "procedure": "hilbert_into",
+      "python": "signal_analytic_nd.hilbert_into"
+    },
+    {
       "array_adapter": "scifort_signal_convolution2d_convolve2d_complex",
       "module": "scifort_signal_convolution2d_bridge",
       "procedure": "convolve2d_complex",
@@ -28459,6 +28489,42 @@
       "module": "scifort_signal_convolution_nd_bridge",
       "procedure": "correlate_nd_rr",
       "python": "signal_convolution_nd.correlate_nd_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_detrending_detrend_complex_1d",
+      "module": "scifort_signal_detrending_bridge",
+      "procedure": "detrend_complex_1d",
+      "python": "signal_detrending.detrend_complex_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_detrending_detrend_complex_2d",
+      "module": "scifort_signal_detrending_bridge",
+      "procedure": "detrend_complex_2d",
+      "python": "signal_detrending.detrend_complex_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_detrending_detrend_complex_3d",
+      "module": "scifort_signal_detrending_bridge",
+      "procedure": "detrend_complex_3d",
+      "python": "signal_detrending.detrend_complex_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_detrending_detrend_real_1d",
+      "module": "scifort_signal_detrending_bridge",
+      "procedure": "detrend_real_1d",
+      "python": "signal_detrending.detrend_real_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_detrending_detrend_real_2d",
+      "module": "scifort_signal_detrending_bridge",
+      "procedure": "detrend_real_2d",
+      "python": "signal_detrending.detrend_real_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_detrending_detrend_real_3d",
+      "module": "scifort_signal_detrending_bridge",
+      "procedure": "detrend_real_3d",
+      "python": "signal_detrending.detrend_real_3d"
     },
     {
       "array_adapter": "scifort_signal_dpss_dpss",
@@ -29127,6 +29193,54 @@
       "python": "signal_forward_stream_multi.spectrogram_push_real"
     },
     {
+      "array_adapter": "scifort_signal_fourier_rate_evaluate_complex_frequency_window",
+      "module": "scifort_signal_fourier_rate_bridge",
+      "procedure": "evaluate_complex_frequency_window",
+      "python": "signal_fourier_rate.evaluate_complex_frequency_window"
+    },
+    {
+      "array_adapter": "scifort_signal_fourier_rate_evaluate_real_frequency_window",
+      "module": "scifort_signal_fourier_rate_bridge",
+      "procedure": "evaluate_real_frequency_window",
+      "python": "signal_fourier_rate.evaluate_real_frequency_window"
+    },
+    {
+      "array_adapter": "scifort_signal_fourier_rate_resample_complex",
+      "module": "scifort_signal_fourier_rate_bridge",
+      "procedure": "resample_complex",
+      "python": "signal_fourier_rate.resample_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_fourier_rate_resample_nd_c2",
+      "module": "scifort_signal_fourier_rate_bridge",
+      "procedure": "resample_nd_c2",
+      "python": "signal_fourier_rate.resample_nd_c2"
+    },
+    {
+      "array_adapter": "scifort_signal_fourier_rate_resample_nd_c3",
+      "module": "scifort_signal_fourier_rate_bridge",
+      "procedure": "resample_nd_c3",
+      "python": "signal_fourier_rate.resample_nd_c3"
+    },
+    {
+      "array_adapter": "scifort_signal_fourier_rate_resample_nd_r2",
+      "module": "scifort_signal_fourier_rate_bridge",
+      "procedure": "resample_nd_r2",
+      "python": "signal_fourier_rate.resample_nd_r2"
+    },
+    {
+      "array_adapter": "scifort_signal_fourier_rate_resample_nd_r3",
+      "module": "scifort_signal_fourier_rate_bridge",
+      "procedure": "resample_nd_r3",
+      "python": "signal_fourier_rate.resample_nd_r3"
+    },
+    {
+      "array_adapter": "scifort_signal_fourier_rate_resample_real",
+      "module": "scifort_signal_fourier_rate_bridge",
+      "procedure": "resample_real",
+      "python": "signal_fourier_rate.resample_real"
+    },
+    {
       "array_adapter": "scifort_signal_gust_filter_gust_complex",
       "module": "scifort_signal_gust_filter_bridge",
       "procedure": "gust_complex",
@@ -29283,6 +29397,240 @@
       "python": "signal_inverse_stream_multi.push_real"
     },
     {
+      "array_adapter": "scifort_signal_multirate_decimate_complex",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_complex",
+      "python": "signal_multirate.decimate_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_complex_sos",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_complex_sos",
+      "python": "signal_multirate.decimate_complex_sos"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_c2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_c2",
+      "python": "signal_multirate.decimate_nd_c2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_c3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_c3",
+      "python": "signal_multirate.decimate_nd_c3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_complex_sos2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_complex_sos2",
+      "python": "signal_multirate.decimate_nd_complex_sos2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_complex_sos3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_complex_sos3",
+      "python": "signal_multirate.decimate_nd_complex_sos3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_r2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_r2",
+      "python": "signal_multirate.decimate_nd_r2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_r3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_r3",
+      "python": "signal_multirate.decimate_nd_r3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_rc2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_rc2",
+      "python": "signal_multirate.decimate_nd_rc2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_rc3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_rc3",
+      "python": "signal_multirate.decimate_nd_rc3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_real_complex_sos2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_real_complex_sos2",
+      "python": "signal_multirate.decimate_nd_real_complex_sos2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_nd_real_complex_sos3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_nd_real_complex_sos3",
+      "python": "signal_multirate.decimate_nd_real_complex_sos3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_real",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_real",
+      "python": "signal_multirate.decimate_real"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_real_complex_sos",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_real_complex_sos",
+      "python": "signal_multirate.decimate_real_complex_sos"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_decimate_real_complex_tf",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "decimate_real_complex_tf",
+      "python": "signal_multirate.decimate_real_complex_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_complex",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_complex",
+      "python": "signal_multirate.resample_poly_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_complex_taps",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_complex_taps",
+      "python": "signal_multirate.resample_poly_complex_taps"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_ctaps_nd_c2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_ctaps_nd_c2",
+      "python": "signal_multirate.resample_poly_ctaps_nd_c2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_ctaps_nd_c3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_ctaps_nd_c3",
+      "python": "signal_multirate.resample_poly_ctaps_nd_c3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_ctaps_nd_r2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_ctaps_nd_r2",
+      "python": "signal_multirate.resample_poly_ctaps_nd_r2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_ctaps_nd_r3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_ctaps_nd_r3",
+      "python": "signal_multirate.resample_poly_ctaps_nd_r3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_nd_c2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_nd_c2",
+      "python": "signal_multirate.resample_poly_nd_c2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_nd_c3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_nd_c3",
+      "python": "signal_multirate.resample_poly_nd_c3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_nd_r2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_nd_r2",
+      "python": "signal_multirate.resample_poly_nd_r2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_nd_r3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_nd_r3",
+      "python": "signal_multirate.resample_poly_nd_r3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_real",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_real",
+      "python": "signal_multirate.resample_poly_real"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_resample_poly_real_taps",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "resample_poly_real_taps",
+      "python": "signal_multirate.resample_poly_real_taps"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_cc",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_cc",
+      "python": "signal_multirate.upfirdn_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_cr",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_cr",
+      "python": "signal_multirate.upfirdn_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_nd_cc2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_nd_cc2",
+      "python": "signal_multirate.upfirdn_nd_cc2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_nd_cc3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_nd_cc3",
+      "python": "signal_multirate.upfirdn_nd_cc3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_nd_cr2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_nd_cr2",
+      "python": "signal_multirate.upfirdn_nd_cr2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_nd_cr3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_nd_cr3",
+      "python": "signal_multirate.upfirdn_nd_cr3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_nd_rc2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_nd_rc2",
+      "python": "signal_multirate.upfirdn_nd_rc2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_nd_rc3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_nd_rc3",
+      "python": "signal_multirate.upfirdn_nd_rc3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_nd_rr2",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_nd_rr2",
+      "python": "signal_multirate.upfirdn_nd_rr2"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_nd_rr3",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_nd_rr3",
+      "python": "signal_multirate.upfirdn_nd_rr3"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_rc",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_rc",
+      "python": "signal_multirate.upfirdn_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_multirate_upfirdn_rr",
+      "module": "scifort_signal_multirate_bridge",
+      "procedure": "upfirdn_rr",
+      "python": "signal_multirate.upfirdn_rr"
+    },
+    {
       "array_adapter": "scifort_signal_overlap_checks_check_cola_named",
       "module": "scifort_signal_overlap_checks_bridge",
       "procedure": "check_cola_named",
@@ -29305,6 +29653,174 @@
       "module": "scifort_signal_overlap_checks_bridge",
       "procedure": "check_nola_values",
       "python": "signal_overlap_checks.check_nola_values"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_coeffs",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_coeffs",
+      "python": "signal_polynomial.savgol_coeffs"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_complex_1d",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_complex_1d",
+      "python": "signal_polynomial.savgol_filter_complex_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_complex_2d",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_complex_2d",
+      "python": "signal_polynomial.savgol_filter_complex_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_complex_3d",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_complex_3d",
+      "python": "signal_polynomial.savgol_filter_complex_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_complex_4d",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_complex_4d",
+      "python": "signal_polynomial.savgol_filter_complex_4d"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_nd_complex",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_nd_complex",
+      "python": "signal_polynomial.savgol_filter_nd_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_nd_real",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_nd_real",
+      "python": "signal_polynomial.savgol_filter_nd_real"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_real_1d",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_real_1d",
+      "python": "signal_polynomial.savgol_filter_real_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_real_2d",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_real_2d",
+      "python": "signal_polynomial.savgol_filter_real_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_real_3d",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_real_3d",
+      "python": "signal_polynomial.savgol_filter_real_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_filter_real_4d",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_filter_real_4d",
+      "python": "signal_polynomial.savgol_filter_real_4d"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_irregular_complex",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_irregular_complex",
+      "python": "signal_polynomial.savgol_irregular_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_polynomial_savgol_irregular_real",
+      "module": "scifort_signal_polynomial_bridge",
+      "procedure": "savgol_irregular_real",
+      "python": "signal_polynomial.savgol_irregular_real"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_decimate_into_complex",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "decimate_into_complex",
+      "python": "signal_rate_nd.decimate_into_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_decimate_into_complex_sos",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "decimate_into_complex_sos",
+      "python": "signal_rate_nd.decimate_into_complex_sos"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_decimate_into_real",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "decimate_into_real",
+      "python": "signal_rate_nd.decimate_into_real"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_decimate_into_real_complex_sos",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "decimate_into_real_complex_sos",
+      "python": "signal_rate_nd.decimate_into_real_complex_sos"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_decimate_into_real_complex_tf",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "decimate_into_real_complex_tf",
+      "python": "signal_rate_nd.decimate_into_real_complex_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_poly_into_cc",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "poly_into_cc",
+      "python": "signal_rate_nd.poly_into_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_poly_into_cr",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "poly_into_cr",
+      "python": "signal_rate_nd.poly_into_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_poly_into_rc",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "poly_into_rc",
+      "python": "signal_rate_nd.poly_into_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_poly_into_rr",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "poly_into_rr",
+      "python": "signal_rate_nd.poly_into_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_resample_into_complex",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "resample_into_complex",
+      "python": "signal_rate_nd.resample_into_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_resample_into_real",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "resample_into_real",
+      "python": "signal_rate_nd.resample_into_real"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_upfirdn_into_cc",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "upfirdn_into_cc",
+      "python": "signal_rate_nd.upfirdn_into_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_upfirdn_into_cr",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "upfirdn_into_cr",
+      "python": "signal_rate_nd.upfirdn_into_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_upfirdn_into_rc",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "upfirdn_into_rc",
+      "python": "signal_rate_nd.upfirdn_into_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_rate_nd_upfirdn_into_rr",
+      "module": "scifort_signal_rate_nd_bridge",
+      "procedure": "upfirdn_into_rr",
+      "python": "signal_rate_nd.upfirdn_into_rr"
     },
     {
       "array_adapter": "scifort_signal_short_time_fft_create",

@@ -23,5 +23,12 @@
   "forwarding/signal_sos_filter.json",
   "forwarding/signal_filtfilt.json",
   "forwarding/signal_gust_filter.json",
-  "forwarding/signal_filt_nd.json"
+  "forwarding/signal_filt_nd.json",
+  "forwarding/signal_multirate.json",
+  "forwarding/signal_fourier_rate.json",
+  "forwarding/signal_analytic.json",
+  "forwarding/signal_analytic_nd.json",
+  "forwarding/signal_detrending.json",
+  "forwarding/signal_polynomial.json",
+  "forwarding/signal_rate_nd.json"
 ]

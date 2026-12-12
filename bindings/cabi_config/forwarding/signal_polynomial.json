@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_savgol.f90",
+  "native_module": "scifort_signal_savgol",
+  "module": "scifort_signal_polynomial_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "savgol_coeffs",
+      "target": "savgol_coeffs",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native savgol_coeffs.",
+      "argument_docs": {
+        "window_length": "number of samples, at least one",
+        "polyorder": "fitting polynomial degree, [0, window_length)",
+        "deriv": "derivative order, default zero",
+        "delta": "sampling interval, default 1",
+        "pos": "one-based evaluation position, default center",
+        "use": "'conv' (default) or 'dot'",
+        "status": "zero on success; nonzero on error",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_real_1d",
+      "target": "savgol_filter",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native savgol_filter_real_1d.",
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_filter_real_1d",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_real_2d",
+      "target": "savgol_filter",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native savgol_filter_real_2d.",
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 2",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_filter_real_2d",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_real_3d",
+      "target": "savgol_filter",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native savgol_filter_real_3d.",
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 3",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_filter_real_3d",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_real_4d",
+      "target": "savgol_filter",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3",
+          "n_x4"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "description": "Invoke native savgol_filter_real_4d.",
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 4",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_filter_real_4d",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_complex_1d",
+      "target": "savgol_filter",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native savgol_filter_complex_1d.",
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_filter_complex_1d",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_complex_2d",
+      "target": "savgol_filter",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native savgol_filter_complex_2d.",
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 2",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_filter_complex_2d",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_complex_3d",
+      "target": "savgol_filter",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native savgol_filter_complex_3d.",
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 3",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_filter_complex_3d",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_complex_4d",
+      "target": "savgol_filter",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3",
+          "n_x4"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "description": "Invoke native savgol_filter_complex_4d.",
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 4",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_filter_complex_4d",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_filter_nd_real",
+      "target": "savgol_filter_nd",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native savgol_filter_nd_real.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "window_length": "number of samples in a fitting window",
+        "polyorder": "fitting polynomial degree",
+        "deriv": "derivative order, default zero",
+        "delta": "sample spacing, default one",
+        "mode": "interp, mirror, nearest, wrap or constant",
+        "cval": "constant extension, default zero",
+        "status": "success or invalid/singular status",
+        "axis": "one-based axis, default last"
+      },
+      "specific": "savgol_filter_nd_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "savgol_filter_nd_complex",
+      "target": "savgol_filter_nd",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native savgol_filter_nd_complex.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "window_length": "number of samples in a fitting window",
+        "polyorder": "fitting polynomial degree",
+        "deriv": "derivative order, default zero",
+        "delta": "sample spacing, default one",
+        "mode": "interp, mirror, nearest, wrap or constant",
+        "cval": "constant extension, default zero",
+        "status": "success or invalid/singular status",
+        "axis": "one-based axis, default last"
+      },
+      "specific": "savgol_filter_nd_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "savgol_irregular_real",
+      "target": "savgol_irregular",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "query": [
+          "n_query1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native savgol_irregular_real.",
+      "argument_docs": {
+        "x": "observation times",
+        "y": "observed samples",
+        "window_length": "number of nearest neighbors in each polynomial fit",
+        "polyorder": "polynomial degree in [0,window_length)",
+        "deriv": "derivative with respect to time, default zero",
+        "weights": "relative precisions",
+        "query": "evaluation times",
+        "status": "success, invalid input, or singular local fit",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_irregular_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "savgol_irregular_complex",
+      "target": "savgol_irregular",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "query": [
+          "n_query1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native savgol_irregular_complex.",
+      "argument_docs": {
+        "x": "observation times",
+        "y": "observed samples",
+        "window_length": "number of nearest neighbors in each polynomial fit",
+        "polyorder": "polynomial degree in [0,window_length)",
+        "deriv": "derivative with respect to time, default zero",
+        "weights": "relative precisions",
+        "query": "evaluation times",
+        "status": "success, invalid input, or singular local fit",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "savgol_irregular_complex",
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_polynomial_bridge.f90"
+}

@@ -1,5 +1,11 @@
 # SciFort Python interface
 
+The [resampling and signal utility interfaces](../../docs/signal_utilities_c_api.md)
+provide 86 generated entry points and Python methods for upfirdn, polyphase and
+Fourier resampling, decimation, Hilbert transforms, detrending and polynomial
+filtering. The guide describes ranks, axes, windows, timestamps and native
+compatibility limits.
+
 The [digital-filter interfaces](../../docs/filtering_c_api.md) provide 82 generated
 entry points and `api.signal.lfilter`, `sosfilt`, `lfilter_zi`, `sosfilt_zi`,
 `lfiltic`, `filtfilt` and `sosfiltfilt`. The guide covers ranks 1 through 15,

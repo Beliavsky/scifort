@@ -10,6 +10,22 @@ extents. Allocated empty arrays remain present and retain native validation.
 Numerical formulas, public signatures and existing status conventions remain
 unchanged. No external implementation or new dependency is introduced.
 
+## Generated resampling and signal utility integration
+
+The seven utility forwarding recipes, C/Python configuration, generated adapters,
+Python array/axis facade, shape records and integration tests are original MIT
+SciFort transport code. Numerical implementations and their existing notices
+remain in the native providers. The independent two-axis Hilbert test reference
+uses the native documented FFT multiplier convention through installed NumPy;
+other references call installed SciPy or elementary polynomial identities. No
+third-party implementation, numerical constants or new dependency is imported.
+
+The generator's contiguous pointer declaration is original MIT maintenance.
+Its guarantee follows from the existing flat contiguous buffer contract and
+`c_f_pointer` reconstruction. Scalar pointers omit the attribute. This records
+an existing storage property and avoids unnecessary native argument copies;
+it is separate from the ND provider's explicit optional-array omission fix.
+
 ## Named resampling-window call boundaries
 
 The explicit coefficient-presence branches and native regression are original

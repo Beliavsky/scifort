@@ -360,7 +360,11 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             for base_rank in base_ranks:
                 rank=forward_dispatch.rank(dispatch,n,base_rank)
                 extents='('+','.join(':' for _ in range(rank))+')' if rank else ''
-                lines+=['        '+typ+', pointer :: fb_'+n+'_'+str(rank)+extents]
+                # c_f_pointer reconstructs views of the contiguous flat transport.
+                # Preserve that fact when a native dummy requires contiguous storage;
+                # otherwise the compiler may create unnecessary argument temporaries.
+                attrs=', contiguous, pointer' if rank else ', pointer'
+                lines+=['        '+typ+attrs+' :: fb_'+n+'_'+str(rank)+extents]
         lines+=callbacks['initialize']+initial
         lines+=['        '+status+'='+str(config['invalid_status'])]
         first=next(iter(dispatch['arrays'].values()))

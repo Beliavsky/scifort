@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_hilbert_nd.f90",
+  "native_module": "scifort_signal_hilbert_nd",
+  "module": "scifort_signal_analytic_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "hilbert_into",
+      "target": "hilbert_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native hilbert_into.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "axis": "one-based or negative axis, default last",
+        "n": "transform length, default input axis length",
+        "status": "zero if destination updated"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "hilbert2_into",
+      "target": "hilbert2_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "n": [
+          "n_n1"
+        ]
+      },
+      "description": "Invoke native hilbert2_into.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "axes": "distinct transform axes",
+        "n": "positive transform lengths",
+        "status": "zero if destination updated"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_analytic_nd_bridge.f90"
+}

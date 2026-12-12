@@ -1,0 +1,973 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_polynomial_bridge.f90",
+  "module": "scifort_signal_polynomial_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_polynomial",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_POLYNOMIAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "savgol_coeffs": {
+      "symbol": "scifort_signal_polynomial_savgol_coeffs",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_coeffs.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "window_length": "number of samples, at least one",
+        "polyorder": "fitting polynomial degree, [0, window_length)",
+        "deriv": "derivative order, default zero",
+        "delta": "sampling interval, default 1",
+        "pos": "one-based evaluation position, default center",
+        "use": "'conv' (default) or 'dot'",
+        "status": "zero on success; nonzero on error",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_pos": "zero absent; one present",
+        "has_use": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "pos": "has_pos",
+        "use": "has_use"
+      },
+      "character_inputs": {
+        "use": {
+          "conv": 0,
+          "dot": 1
+        }
+      }
+    },
+    "savgol_filter_real_1d": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_real_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_real_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_real_2d": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_real_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_real_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_real_3d": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_real_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_real_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_real_4d": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_real_4d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_x4",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values4",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3",
+          "n_x4"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_real_4d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 4",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_complex_1d": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_complex_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_complex_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_complex_2d": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_complex_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_complex_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_complex_3d": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_complex_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_complex_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_complex_4d": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_complex_4d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_x4",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values4",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3",
+          "n_x4"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_complex_4d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "window_length": "number of samples in the fitting window",
+        "polyorder": "polynomial degree",
+        "deriv": "derivative order",
+        "delta": "sample spacing",
+        "mode": "extension mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "axis": "one-based axis, default 4",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_nd_real": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_nd_real",
+      "dimensions": [
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_nd_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "window_length": "number of samples in a fitting window",
+        "polyorder": "fitting polynomial degree",
+        "deriv": "derivative order, default zero",
+        "delta": "sample spacing, default one",
+        "mode": "interp, mirror, nearest, wrap or constant",
+        "cval": "constant extension, default zero",
+        "status": "success or invalid/singular status",
+        "axis": "one-based axis, default last",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_filter_nd_complex": {
+      "symbol": "scifort_signal_polynomial_savgol_filter_nd_complex",
+      "dimensions": [
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_filter_nd_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "window_length": "number of samples in a fitting window",
+        "polyorder": "fitting polynomial degree",
+        "deriv": "derivative order, default zero",
+        "delta": "sample spacing, default one",
+        "mode": "interp, mirror, nearest, wrap or constant",
+        "cval": "constant extension, default zero",
+        "status": "success or invalid/singular status",
+        "axis": "one-based axis, default last",
+        "has_deriv": "zero absent; one present",
+        "has_delta": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv",
+        "delta": "has_delta",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "nearest": 2,
+          "wrap": 3,
+          "interp": 4
+        }
+      }
+    },
+    "savgol_irregular_real": {
+      "symbol": "scifort_signal_polynomial_savgol_irregular_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_query1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "query": [
+          "n_query1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_irregular_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "observation times",
+        "y": "observed samples",
+        "window_length": "number of nearest neighbors in each polynomial fit",
+        "polyorder": "polynomial degree in [0,window_length)",
+        "deriv": "derivative with respect to time, default zero",
+        "weights": "relative precisions",
+        "query": "evaluation times",
+        "status": "success, invalid input, or singular local fit",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_weights": "zero absent; one present",
+        "has_query": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv"
+      },
+      "optional_arrays": {
+        "weights": "has_weights",
+        "query": "has_query"
+      }
+    },
+    "savgol_irregular_complex": {
+      "symbol": "scifort_signal_polynomial_savgol_irregular_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_query1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "query": [
+          "n_query1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native savgol_irregular_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "observation times",
+        "y": "observed samples",
+        "window_length": "number of nearest neighbors in each polynomial fit",
+        "polyorder": "polynomial degree in [0,window_length)",
+        "deriv": "derivative with respect to time, default zero",
+        "weights": "relative precisions",
+        "query": "evaluation times",
+        "status": "success, invalid input, or singular local fit",
+        "values": "native result in an exact-size caller buffer",
+        "has_deriv": "zero absent; one present",
+        "has_weights": "zero absent; one present",
+        "has_query": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "deriv": "has_deriv"
+      },
+      "optional_arrays": {
+        "weights": "has_weights",
+        "query": "has_query"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_values1": "caller buffer extent",
+    "n_x1": "caller buffer extent",
+    "n_x2": "caller buffer extent",
+    "n_values2": "caller buffer extent",
+    "n_x3": "caller buffer extent",
+    "n_values3": "caller buffer extent",
+    "n_x4": "caller buffer extent",
+    "n_values4": "caller buffer extent",
+    "rank_x": "caller buffer extent",
+    "n_x": "caller buffer extent",
+    "rank_y": "caller buffer extent",
+    "n_y": "caller buffer extent",
+    "n_y1": "caller buffer extent",
+    "n_weights1": "caller buffer extent",
+    "n_query1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_polynomial_generated.f90",
+    "header": "include/scifort_generated_signal_polynomial.h",
+    "coverage": "bindings/cabi_config/signal_polynomial_coverage.json",
+    "shape_documentation": "docs/signal_polynomial_shapes.md"
+  }
+}

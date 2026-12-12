@@ -1,0 +1,4410 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_multirate_bridge.f90",
+  "module": "scifort_signal_multirate_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_multirate",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_MULTIRATE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "upfirdn_nd_rr2": {
+      "symbol": "scifort_signal_multirate_upfirdn_nd_rr2",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_nd_rr2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_nd_rc2": {
+      "symbol": "scifort_signal_multirate_upfirdn_nd_rc2",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_nd_rc2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_nd_cr2": {
+      "symbol": "scifort_signal_multirate_upfirdn_nd_cr2",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_nd_cr2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_nd_cc2": {
+      "symbol": "scifort_signal_multirate_upfirdn_nd_cc2",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_nd_cc2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_nd_rr3": {
+      "symbol": "scifort_signal_multirate_upfirdn_nd_rr3",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_nd_rr3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_nd_rc3": {
+      "symbol": "scifort_signal_multirate_upfirdn_nd_rc3",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_nd_rc3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_nd_cr3": {
+      "symbol": "scifort_signal_multirate_upfirdn_nd_cr3",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_nd_cr3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_nd_cc3": {
+      "symbol": "scifort_signal_multirate_upfirdn_nd_cc3",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_nd_cc3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_rr": {
+      "symbol": "scifort_signal_multirate_upfirdn_rr",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_rr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "boundary mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_rc": {
+      "symbol": "scifort_signal_multirate_upfirdn_rc",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_rc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "boundary mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_cr": {
+      "symbol": "scifort_signal_multirate_upfirdn_cr",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_cr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "boundary mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "upfirdn_cc": {
+      "symbol": "scifort_signal_multirate_upfirdn_cc",
+      "dimensions": [
+        {
+          "name": "n_h1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native upfirdn_cc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor, default 1",
+        "down": "integer downsampling factor, default 1",
+        "mode": "boundary mode (see mode_valid)",
+        "cval": "constant extension value, default zero",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_up": "zero absent; one present",
+        "has_down": "zero absent; one present",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "up": "has_up",
+        "down": "has_down",
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "character_inputs": {
+        "mode": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      }
+    },
+    "resample_poly_nd_r2": {
+      "symbol": "scifort_signal_multirate_resample_poly_nd_r2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_nd_r2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_taps": "zero absent; one present",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      }
+    },
+    "resample_poly_nd_c2": {
+      "symbol": "scifort_signal_multirate_resample_poly_nd_c2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_nd_c2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_taps": "zero absent; one present",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      }
+    },
+    "resample_poly_nd_r3": {
+      "symbol": "scifort_signal_multirate_resample_poly_nd_r3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_nd_r3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_taps": "zero absent; one present",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      }
+    },
+    "resample_poly_nd_c3": {
+      "symbol": "scifort_signal_multirate_resample_poly_nd_c3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_nd_c3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_taps": "zero absent; one present",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      }
+    },
+    "resample_poly_ctaps_nd_r2": {
+      "symbol": "scifort_signal_multirate_resample_poly_ctaps_nd_r2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_ctaps_nd_r2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      }
+    },
+    "resample_poly_ctaps_nd_c2": {
+      "symbol": "scifort_signal_multirate_resample_poly_ctaps_nd_c2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_ctaps_nd_c2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      }
+    },
+    "resample_poly_ctaps_nd_r3": {
+      "symbol": "scifort_signal_multirate_resample_poly_ctaps_nd_r3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_ctaps_nd_r3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      }
+    },
+    "resample_poly_ctaps_nd_c3": {
+      "symbol": "scifort_signal_multirate_resample_poly_ctaps_nd_c3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_ctaps_nd_c3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      }
+    },
+    "resample_poly_complex_taps": {
+      "symbol": "scifort_signal_multirate_resample_poly_complex_taps",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_complex_taps.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "used only for designed filters",
+        "beta": "used only for designed filters",
+        "padtype": "boundary mode",
+        "cval": "constant boundary value",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      }
+    },
+    "resample_poly_real_taps": {
+      "symbol": "scifort_signal_multirate_resample_poly_real_taps",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_real_taps.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "used only for designed filters",
+        "beta": "used only for designed filters",
+        "padtype": "boundary mode",
+        "cval": "constant boundary value",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      }
+    },
+    "resample_poly_real": {
+      "symbol": "scifort_signal_multirate_resample_poly_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window name",
+        "beta": "Kaiser shape",
+        "padtype": "boundary extension mode",
+        "cval": "constant boundary value",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_taps": "zero absent; one present",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      }
+    },
+    "resample_poly_complex": {
+      "symbol": "scifort_signal_multirate_resample_poly_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_ctaps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "ctaps": [
+          "n_ctaps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native resample_poly_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling ratio numerator",
+        "down": "integer downsampling ratio denominator",
+        "taps": "custom FIR coefficients",
+        "window": "'kaiser' (default) or window name",
+        "beta": "Kaiser parameter, default 5",
+        "padtype": "constant (default), mean, edge, line, etc.",
+        "cval": "constant boundary value",
+        "status": "zero on success",
+        "ctaps": "custom FIR coefficients",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer",
+        "has_taps": "zero absent; one present",
+        "has_window": "zero absent; one present",
+        "has_beta": "zero absent; one present",
+        "has_padtype": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_ctaps": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_window_parameter2": "zero absent; one present",
+        "has_window_coefficients": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "ctaps": "has_ctaps",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "padtype": {
+          "constant": 0,
+          "edge": 1,
+          "wrap": 2,
+          "reflect": 3,
+          "symmetric": 4,
+          "antisymmetric": 5,
+          "antireflect": 6,
+          "line": 7,
+          "smooth": 8,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "maximum": 12
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "beta": "has_beta",
+        "padtype": "has_padtype",
+        "cval": "has_cval",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      }
+    },
+    "decimate_nd_r2": {
+      "symbol": "scifort_signal_multirate_decimate_nd_r2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_r2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "decimation factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "noncausal if true",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer",
+        "has_n": "zero absent; one present",
+        "has_ftype": "zero absent; one present",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_taps": "zero absent; one present",
+        "has_sos": "zero absent; one present",
+        "has_b": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "ftype": "has_ftype",
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "sos": "has_sos",
+        "b": "has_b",
+        "a": "has_a"
+      }
+    },
+    "decimate_nd_c2": {
+      "symbol": "scifort_signal_multirate_decimate_nd_c2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_c2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "decimation factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "noncausal if true",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer",
+        "has_n": "zero absent; one present",
+        "has_ftype": "zero absent; one present",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_taps": "zero absent; one present",
+        "has_sos": "zero absent; one present",
+        "has_b": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "ftype": "has_ftype",
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "sos": "has_sos",
+        "b": "has_b",
+        "a": "has_a"
+      }
+    },
+    "decimate_nd_r3": {
+      "symbol": "scifort_signal_multirate_decimate_nd_r3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_r3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "decimation factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "noncausal if true",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer",
+        "has_n": "zero absent; one present",
+        "has_ftype": "zero absent; one present",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_taps": "zero absent; one present",
+        "has_sos": "zero absent; one present",
+        "has_b": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "ftype": "has_ftype",
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "sos": "has_sos",
+        "b": "has_b",
+        "a": "has_a"
+      }
+    },
+    "decimate_nd_c3": {
+      "symbol": "scifort_signal_multirate_decimate_nd_c3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_c3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "decimation factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "noncausal if true",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer",
+        "has_n": "zero absent; one present",
+        "has_ftype": "zero absent; one present",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_taps": "zero absent; one present",
+        "has_sos": "zero absent; one present",
+        "has_b": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "ftype": "has_ftype",
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "sos": "has_sos",
+        "b": "has_b",
+        "a": "has_a"
+      }
+    },
+    "decimate_real": {
+      "symbol": "scifort_signal_multirate_decimate_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive downsampling factor",
+        "n": "designed-filter order",
+        "ftype": "'fir' or 'iir' (default)",
+        "zero_phase": "compensate FIR delay or filter IIR both ways",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer",
+        "has_n": "zero absent; one present",
+        "has_ftype": "zero absent; one present",
+        "has_zero_phase": "zero absent; one present",
+        "has_taps": "zero absent; one present",
+        "has_sos": "zero absent; one present",
+        "has_b": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "ftype": "has_ftype",
+        "zero_phase": "has_zero_phase"
+      },
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "sos": "has_sos",
+        "b": "has_b",
+        "a": "has_a"
+      }
+    },
+    "decimate_complex": {
+      "symbol": "scifort_signal_multirate_decimate_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_taps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive downsampling factor",
+        "n": "designed-filter order",
+        "ftype": "'fir' or 'iir' (default)",
+        "zero_phase": "compensate group delay or filter both ways",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer",
+        "has_n": "zero absent; one present",
+        "has_ftype": "zero absent; one present",
+        "has_zero_phase": "zero absent; one present",
+        "has_taps": "zero absent; one present",
+        "has_sos": "zero absent; one present",
+        "has_b": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "ftype": "has_ftype",
+        "zero_phase": "has_zero_phase"
+      },
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "taps": "has_taps",
+        "sos": "has_sos",
+        "b": "has_b",
+        "a": "has_a"
+      }
+    },
+    "decimate_real_complex_tf": {
+      "symbol": "scifort_signal_multirate_decimate_real_complex_tf",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_real_complex_tf.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "zero_phase": "zero-phase filtering if true",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase"
+      }
+    },
+    "decimate_nd_rc2": {
+      "symbol": "scifort_signal_multirate_decimate_nd_rc2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_rc2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "downsampling factor",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "zero_phase": "zero-phase filtering if true",
+        "axis": "selected axis (one-based or negative)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      }
+    },
+    "decimate_nd_rc3": {
+      "symbol": "scifort_signal_multirate_decimate_nd_rc3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_rc3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "downsampling factor",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "zero_phase": "zero-phase filtering if true",
+        "axis": "selected axis (one-based or negative)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      }
+    },
+    "decimate_complex_sos": {
+      "symbol": "scifort_signal_multirate_decimate_complex_sos",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_complex_sos.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward IIR filtering (default true)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase"
+      }
+    },
+    "decimate_real_complex_sos": {
+      "symbol": "scifort_signal_multirate_decimate_real_complex_sos",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_real_complex_sos.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase"
+      }
+    },
+    "decimate_nd_complex_sos2": {
+      "symbol": "scifort_signal_multirate_decimate_nd_complex_sos2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_complex_sos2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "one-based or negative axis (default last)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      }
+    },
+    "decimate_nd_complex_sos3": {
+      "symbol": "scifort_signal_multirate_decimate_nd_complex_sos3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_complex_sos3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "one-based or negative axis (default last)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      }
+    },
+    "decimate_nd_real_complex_sos2": {
+      "symbol": "scifort_signal_multirate_decimate_nd_real_complex_sos2",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_real_complex_sos2.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "one-based or negative axis (default last)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      }
+    },
+    "decimate_nd_real_complex_sos3": {
+      "symbol": "scifort_signal_multirate_decimate_nd_real_complex_sos3",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native decimate_nd_real_complex_sos3.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "one-based or negative axis (default last)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_zero_phase": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "zero_phase": "has_zero_phase",
+        "axis": "has_axis"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_h1": "caller buffer extent",
+    "n_x1": "caller buffer extent",
+    "n_x2": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_values2": "caller buffer extent",
+    "n_x3": "caller buffer extent",
+    "n_values3": "caller buffer extent",
+    "n_taps1": "caller buffer extent",
+    "n_window_coefficients1": "caller buffer extent",
+    "n_ctaps1": "caller buffer extent",
+    "n_sos1": "caller buffer extent",
+    "n_sos2": "caller buffer extent",
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_multirate_generated.f90",
+    "header": "include/scifort_generated_signal_multirate.h",
+    "coverage": "bindings/cabi_config/signal_multirate_coverage.json",
+    "shape_documentation": "docs/signal_multirate_shapes.md"
+  }
+}

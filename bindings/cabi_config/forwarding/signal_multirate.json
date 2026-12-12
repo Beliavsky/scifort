@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_resample.f90",
+  "native_module": "scifort_signal_resample",
+  "module": "scifort_signal_multirate_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "upfirdn_nd_rr2",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native upfirdn_nd_rr2.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_nd_rr2",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_nd_rc2",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native upfirdn_nd_rc2.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_nd_rc2",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_nd_cr2",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native upfirdn_nd_cr2.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_nd_cr2",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_nd_cc2",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native upfirdn_nd_cc2.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_nd_cc2",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_nd_rr3",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native upfirdn_nd_rr3.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_nd_rr3",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_nd_rc3",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native upfirdn_nd_rc3.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_nd_rc3",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_nd_cr3",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native upfirdn_nd_cr3.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_nd_cr3",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_nd_cc3",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native upfirdn_nd_cc3.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "mode": "extension mode",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_nd_cc3",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_rr",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native upfirdn_rr.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "boundary mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_rr",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_rc",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native upfirdn_rc.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "boundary mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_rc",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_cr",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native upfirdn_cr.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "boundary mode",
+        "cval": "constant extension value",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_cr",
+      "result_argument": "values"
+    },
+    {
+      "name": "upfirdn_cc",
+      "target": "upfirdn",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native upfirdn_cc.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "up": "integer upsampling factor, default 1",
+        "down": "integer downsampling factor, default 1",
+        "mode": "boundary mode (see mode_valid)",
+        "cval": "constant extension value, default zero",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "upfirdn_cc",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_nd_r2",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native resample_poly_nd_r2.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_nd_r2",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_nd_c2",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native resample_poly_nd_c2.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_nd_c2",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_nd_r3",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native resample_poly_nd_r3.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_nd_r3",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_nd_c3",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native resample_poly_nd_c3.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_nd_c3",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_ctaps_nd_r2",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native resample_poly_ctaps_nd_r2.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_ctaps_nd_r2",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_ctaps_nd_c2",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native resample_poly_ctaps_nd_c2.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_ctaps_nd_c2",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_ctaps_nd_r3",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native resample_poly_ctaps_nd_r3.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_ctaps_nd_r3",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_ctaps_nd_c3",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native resample_poly_ctaps_nd_c3.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling factor",
+        "down": "integer downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser parameter",
+        "padtype": "boundary extension",
+        "cval": "constant padding value",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_ctaps_nd_c3",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_complex_taps",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native resample_poly_complex_taps.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "used only for designed filters",
+        "beta": "used only for designed filters",
+        "padtype": "boundary mode",
+        "cval": "constant boundary value",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_complex_taps",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_real_taps",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native resample_poly_real_taps.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "used only for designed filters",
+        "beta": "used only for designed filters",
+        "padtype": "boundary mode",
+        "cval": "constant boundary value",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_real_taps",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_real",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native resample_poly_real.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window name",
+        "beta": "Kaiser shape",
+        "padtype": "boundary extension mode",
+        "cval": "constant boundary value",
+        "status": "zero on success",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "resample_poly_complex",
+      "target": "resample_poly",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "ctaps": [
+          "n_ctaps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native resample_poly_complex.",
+      "argument_docs": {
+        "x": "input samples",
+        "up": "integer upsampling ratio numerator",
+        "down": "integer downsampling ratio denominator",
+        "taps": "custom FIR coefficients",
+        "window": "'kaiser' (default) or window name",
+        "beta": "Kaiser parameter, default 5",
+        "padtype": "constant (default), mean, edge, line, etc.",
+        "cval": "constant boundary value",
+        "status": "zero on success",
+        "ctaps": "custom FIR coefficients",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "resample_poly_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_r2",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native decimate_nd_r2.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "decimation factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "noncausal if true",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_r2",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_c2",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native decimate_nd_c2.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "decimation factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "noncausal if true",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_c2",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_r3",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native decimate_nd_r3.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "decimation factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "noncausal if true",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_r3",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_c3",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native decimate_nd_c3.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "decimation factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "noncausal if true",
+        "axis": "one-based or negative axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_c3",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_real",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native decimate_real.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive downsampling factor",
+        "n": "designed-filter order",
+        "ftype": "'fir' or 'iir' (default)",
+        "zero_phase": "compensate FIR delay or filter IIR both ways",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_complex",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native decimate_complex.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive downsampling factor",
+        "n": "designed-filter order",
+        "ftype": "'fir' or 'iir' (default)",
+        "zero_phase": "compensate group delay or filter both ways",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_real_complex_tf",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native decimate_real_complex_tf.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "zero_phase": "zero-phase filtering if true",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_real_complex_tf",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_rc2",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native decimate_nd_rc2.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "downsampling factor",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "zero_phase": "zero-phase filtering if true",
+        "axis": "selected axis (one-based or negative)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_rc2",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_rc3",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native decimate_nd_rc3.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "downsampling factor",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "zero_phase": "zero-phase filtering if true",
+        "axis": "selected axis (one-based or negative)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_rc3",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_complex_sos",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native decimate_complex_sos.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward IIR filtering (default true)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_complex_sos",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_real_complex_sos",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native decimate_real_complex_sos.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_real_complex_sos",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_complex_sos2",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native decimate_nd_complex_sos2.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "one-based or negative axis (default last)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_complex_sos2",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_complex_sos3",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native decimate_nd_complex_sos3.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "one-based or negative axis (default last)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_complex_sos3",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_real_complex_sos2",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native decimate_nd_real_complex_sos2.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "one-based or negative axis (default last)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_real_complex_sos2",
+      "result_argument": "values"
+    },
+    {
+      "name": "decimate_nd_real_complex_sos3",
+      "target": "decimate",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native decimate_nd_real_complex_sos3.",
+      "argument_docs": {
+        "x": "input samples",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "one-based or negative axis (default last)",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "decimate_nd_real_complex_sos3",
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_multirate_bridge.f90"
+}

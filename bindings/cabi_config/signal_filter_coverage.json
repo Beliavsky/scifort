@@ -5157,5 +5157,5 @@
   ],
   "public_api_count": 36,
   "source": "src/c_api/generated/signal_filter_bridge.f90",
-  "source_sha256": "d4ea30ecd28e8a4a2b81442eb92c36f0e9a6a19df5b08b9ecca967bf5b47fa24"
+  "source_sha256": "6f2595dd96de9e64dd3d906d1dd91d42506ae8f2fbde32447217084a608f1400"
 }

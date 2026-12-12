@@ -1,0 +1,585 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "has_kind",
+        "kind",
+        "has_breaks",
+        "breaks",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "kind": {
+          "constant": 1,
+          "linear": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_breaks1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_breaks1": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "kind": "has_kind"
+      },
+      "procedure": "detrend_complex_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_breaks1": {
+            "argument": "breaks",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_breaks1": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_detrending_detrend_complex_1d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_kind",
+        "kind",
+        "has_breaks",
+        "breaks",
+        "has_axis",
+        "axis",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "kind": {
+          "constant": 1,
+          "linear": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_breaks1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_breaks1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "kind": "has_kind"
+      },
+      "procedure": "detrend_complex_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_breaks1": {
+            "argument": "breaks",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_breaks1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_detrending_detrend_complex_2d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_kind",
+        "kind",
+        "has_breaks",
+        "breaks",
+        "has_axis",
+        "axis",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "kind": {
+          "constant": 1,
+          "linear": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_breaks1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_breaks1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "kind": "has_kind"
+      },
+      "procedure": "detrend_complex_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_breaks1": {
+            "argument": "breaks",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_breaks1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_detrending_detrend_complex_3d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_kind",
+        "kind",
+        "has_breaks",
+        "breaks",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "kind": {
+          "constant": 1,
+          "linear": 0
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_breaks1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_breaks1": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "kind": "has_kind"
+      },
+      "procedure": "detrend_real_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_breaks1": {
+            "argument": "breaks",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_breaks1": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_detrending_detrend_real_1d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_kind",
+        "kind",
+        "has_breaks",
+        "breaks",
+        "has_axis",
+        "axis",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "kind": {
+          "constant": 1,
+          "linear": 0
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_breaks1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_breaks1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "kind": "has_kind"
+      },
+      "procedure": "detrend_real_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_breaks1": {
+            "argument": "breaks",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_breaks1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_detrending_detrend_real_2d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_kind",
+        "kind",
+        "has_breaks",
+        "breaks",
+        "has_axis",
+        "axis",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "kind": {
+          "constant": 1,
+          "linear": 0
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_breaks1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_breaks1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "breaks": "has_breaks"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "kind": "has_kind"
+      },
+      "procedure": "detrend_real_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_breaks1": {
+            "argument": "breaks",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_breaks1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "breaks": [
+          "n_breaks1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_detrending_detrend_real_3d"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/signal_detrending_bridge.f90",
+  "source_sha256": "bd7469ed657e6c187da8ab1a9178f58dfaf3027d62538ad8fcf9bb245bd8f3dd"
+}

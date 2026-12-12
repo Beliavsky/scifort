@@ -594,5 +594,12 @@
   "signal_sos_filter.json",
   "signal_filtfilt.json",
   "signal_gust_filter.json",
-  "signal_filt_nd.json"
+  "signal_filt_nd.json",
+  "signal_multirate.json",
+  "signal_fourier_rate.json",
+  "signal_analytic.json",
+  "signal_analytic_nd.json",
+  "signal_detrending.json",
+  "signal_polynomial.json",
+  "signal_rate_nd.json"
 ]

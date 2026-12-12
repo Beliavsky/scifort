@@ -516,5 +516,5 @@
   ],
   "public_api_count": 2,
   "source": "src/c_api/generated/signal_inverse_stft_nd_bridge.f90",
-  "source_sha256": "a9571ba98c738a47137446f48744f651b3de45bf1ea46a02087718529cedb2af"
+  "source_sha256": "c579efd022c0239423f8463e061a93a455bc9ec16469f6795bd1198148fd1062"
 }

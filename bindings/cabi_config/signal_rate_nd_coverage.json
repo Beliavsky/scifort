@@ -1,0 +1,2704 @@
+{
+  "generated_symbol_count": 15,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "q",
+        "has_n",
+        "n",
+        "has_ftype",
+        "ftype",
+        "has_zero_phase",
+        "zero_phase",
+        "has_axis",
+        "axis",
+        "status",
+        "has_taps",
+        "taps",
+        "has_sos",
+        "sos",
+        "has_b",
+        "b",
+        "has_a",
+        "a"
+      ],
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_taps1",
+        "n_sos1",
+        "n_sos2",
+        "n_b1",
+        "n_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_taps1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "a": "has_a",
+        "b": "has_b",
+        "sos": "has_sos",
+        "taps": "has_taps"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "ftype": "has_ftype",
+        "n": "has_n",
+        "zero_phase": "has_zero_phase"
+      },
+      "procedure": "decimate_into_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_taps1": {
+            "argument": "taps",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_taps1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_decimate_into_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "q",
+        "sos",
+        "has_zero_phase",
+        "zero_phase",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "sos": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_sos1",
+        "n_sos2"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "zero_phase": "has_zero_phase"
+      },
+      "procedure": "decimate_into_complex_sos",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_decimate_into_complex_sos"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "q",
+        "has_n",
+        "n",
+        "has_ftype",
+        "ftype",
+        "has_zero_phase",
+        "zero_phase",
+        "has_axis",
+        "axis",
+        "status",
+        "has_taps",
+        "taps",
+        "has_sos",
+        "sos",
+        "has_b",
+        "b",
+        "has_a",
+        "a"
+      ],
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_taps1",
+        "n_sos1",
+        "n_sos2",
+        "n_b1",
+        "n_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_taps1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "a": "has_a",
+        "b": "has_b",
+        "sos": "has_sos",
+        "taps": "has_taps"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "ftype": "has_ftype",
+        "n": "has_n",
+        "zero_phase": "has_zero_phase"
+      },
+      "procedure": "decimate_into_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_taps1": {
+            "argument": "taps",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_taps1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_decimate_into_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "q",
+        "sos",
+        "has_zero_phase",
+        "zero_phase",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "sos": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_sos1",
+        "n_sos2"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "zero_phase": "has_zero_phase"
+      },
+      "procedure": "decimate_into_real_complex_sos",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_decimate_into_real_complex_sos"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "q",
+        "b",
+        "a",
+        "has_zero_phase",
+        "zero_phase",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_b1",
+        "n_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "zero_phase": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "zero_phase": "has_zero_phase"
+      },
+      "procedure": "decimate_into_real_complex_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_decimate_into_real_complex_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "up",
+        "down",
+        "has_taps",
+        "taps",
+        "has_window",
+        "window",
+        "has_beta",
+        "beta",
+        "has_padtype",
+        "padtype",
+        "has_cval",
+        "cval",
+        "has_axis",
+        "axis",
+        "status",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients"
+      ],
+      "character_inputs": {
+        "padtype": {
+          "antireflect": 6,
+          "antisymmetric": 5,
+          "constant": 0,
+          "edge": 1,
+          "line": 7,
+          "maximum": 12,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "reflect": 3,
+          "smooth": 8,
+          "symmetric": 4,
+          "wrap": 2
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_taps1",
+        "n_window_coefficients1"
+      ],
+      "dimensions": {
+        "n_taps1": 0,
+        "n_window_coefficients1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "taps": "has_taps",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "beta": "has_beta",
+        "cval": "has_cval",
+        "padtype": "has_padtype",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "procedure": "poly_into_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_taps1": {
+            "argument": "taps",
+            "axis": 1
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_poly_into_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "up",
+        "down",
+        "taps",
+        "has_window",
+        "window",
+        "has_beta",
+        "beta",
+        "has_padtype",
+        "padtype",
+        "has_cval",
+        "cval",
+        "has_axis",
+        "axis",
+        "status",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients"
+      ],
+      "character_inputs": {
+        "padtype": {
+          "antireflect": 6,
+          "antisymmetric": 5,
+          "constant": 0,
+          "edge": 1,
+          "line": 7,
+          "maximum": 12,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "reflect": 3,
+          "smooth": 8,
+          "symmetric": 4,
+          "wrap": 2
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "complex_arrays": {
+        "taps": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_taps1",
+        "n_window_coefficients1"
+      ],
+      "dimensions": {
+        "n_taps1": 0,
+        "n_window_coefficients1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "beta": "has_beta",
+        "cval": "has_cval",
+        "padtype": "has_padtype",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "procedure": "poly_into_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_taps1": {
+            "argument": "taps",
+            "axis": 1
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_poly_into_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "up",
+        "down",
+        "taps",
+        "has_window",
+        "window",
+        "has_beta",
+        "beta",
+        "has_padtype",
+        "padtype",
+        "has_cval",
+        "cval",
+        "has_axis",
+        "axis",
+        "status",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients"
+      ],
+      "character_inputs": {
+        "padtype": {
+          "antireflect": 6,
+          "antisymmetric": 5,
+          "constant": 0,
+          "edge": 1,
+          "line": 7,
+          "maximum": 12,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "reflect": 3,
+          "smooth": 8,
+          "symmetric": 4,
+          "wrap": 2
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "complex_arrays": {
+        "taps": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_taps1",
+        "n_window_coefficients1"
+      ],
+      "dimensions": {
+        "n_taps1": 0,
+        "n_window_coefficients1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "beta": "has_beta",
+        "cval": "has_cval",
+        "padtype": "has_padtype",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "procedure": "poly_into_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_taps1": {
+            "argument": "taps",
+            "axis": 1
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_poly_into_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "up",
+        "down",
+        "has_taps",
+        "taps",
+        "has_window",
+        "window",
+        "has_beta",
+        "beta",
+        "has_padtype",
+        "padtype",
+        "has_cval",
+        "cval",
+        "has_axis",
+        "axis",
+        "status",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients"
+      ],
+      "character_inputs": {
+        "padtype": {
+          "antireflect": 6,
+          "antisymmetric": 5,
+          "constant": 0,
+          "edge": 1,
+          "line": 7,
+          "maximum": 12,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "reflect": 3,
+          "smooth": 8,
+          "symmetric": 4,
+          "wrap": 2
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_taps1",
+        "n_window_coefficients1"
+      ],
+      "dimensions": {
+        "n_taps1": 0,
+        "n_window_coefficients1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "taps": "has_taps",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "beta": "has_beta",
+        "cval": "has_cval",
+        "padtype": "has_padtype",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "procedure": "poly_into_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_taps1": {
+            "argument": "taps",
+            "axis": 1
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_taps1": 0,
+          "n_window_coefficients1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_poly_into_rr"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "num",
+        "has_window",
+        "window",
+        "has_t",
+        "t",
+        "output_times",
+        "has_domain",
+        "domain",
+        "has_axis",
+        "axis",
+        "status",
+        "has_frequency_window",
+        "frequency_window",
+        "has_complex_window",
+        "complex_window",
+        "window_function",
+        "window_function_context",
+        "complex_window_function",
+        "complex_window_function_context",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients"
+      ],
+      "callbacks": {
+        "complex_window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "complex_window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_complex_1",
+          "signature": "arrays_to_arrays"
+        },
+        "window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "domain": {
+          "freq": 1,
+          "time": 0
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "complex_arrays": {
+        "complex_window": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_t1",
+        "n_output_times1",
+        "n_frequency_window1",
+        "n_complex_window1",
+        "n_window_coefficients1"
+      ],
+      "dimensions": {
+        "n_complex_window1": 0,
+        "n_frequency_window1": 0,
+        "n_output_times1": 0,
+        "n_t1": 0,
+        "n_window_coefficients1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "window_function",
+        "complex_window_function"
+      ],
+      "optional_arrays": {
+        "complex_window": "has_complex_window",
+        "frequency_window": "has_frequency_window",
+        "t": "has_t",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "domain": "has_domain",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "output_error_status": 11,
+      "procedure": "resample_into_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_complex_window1": {
+            "argument": "complex_window",
+            "axis": 1
+          },
+          "n_frequency_window1": {
+            "argument": "frequency_window",
+            "axis": 1
+          },
+          "n_output_times1": {
+            "argument": "output_times",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_complex_window1": 0,
+          "n_frequency_window1": 0,
+          "n_output_times1": 0,
+          "n_t1": 0,
+          "n_window_coefficients1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "complex_window": [
+          "n_complex_window1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_resample_into_complex"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "num",
+        "has_window",
+        "window",
+        "has_t",
+        "t",
+        "output_times",
+        "has_axis",
+        "axis",
+        "status",
+        "has_frequency_window",
+        "frequency_window",
+        "window_function",
+        "window_function_context",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_window_coefficients",
+        "window_coefficients"
+      ],
+      "callbacks": {
+        "window_function": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "window_function_context",
+          "error_status": 8,
+          "interface": "fb_pair_function_real_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "n_t1",
+        "n_output_times1",
+        "n_frequency_window1",
+        "n_window_coefficients1"
+      ],
+      "dimensions": {
+        "n_frequency_window1": 0,
+        "n_output_times1": 0,
+        "n_t1": 0,
+        "n_window_coefficients1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "window_function"
+      ],
+      "optional_arrays": {
+        "frequency_window": "has_frequency_window",
+        "t": "has_t",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "window": "has_window",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "output_error_status": 11,
+      "procedure": "resample_into_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_frequency_window1": {
+            "argument": "frequency_window",
+            "axis": 1
+          },
+          "n_output_times1": {
+            "argument": "output_times",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_window_coefficients1": {
+            "argument": "window_coefficients",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_frequency_window1": 0,
+          "n_output_times1": 0,
+          "n_t1": 0,
+          "n_window_coefficients1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_resample_into_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "h",
+        "x",
+        "y",
+        "has_up",
+        "up",
+        "has_down",
+        "down",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "antireflect": 6,
+          "antisymmetric": 5,
+          "constant": 0,
+          "edge": 1,
+          "line": 7,
+          "maximum": 12,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "reflect": 3,
+          "smooth": 8,
+          "symmetric": 4,
+          "wrap": 2
+        }
+      },
+      "complex_arrays": {
+        "h": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_h1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_h1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "down": "has_down",
+        "mode": "has_mode",
+        "up": "has_up"
+      },
+      "procedure": "upfirdn_into_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_h1": {
+            "argument": "h",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_h1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_upfirdn_into_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "h",
+        "x",
+        "y",
+        "has_up",
+        "up",
+        "has_down",
+        "down",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "antireflect": 6,
+          "antisymmetric": 5,
+          "constant": 0,
+          "edge": 1,
+          "line": 7,
+          "maximum": 12,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "reflect": 3,
+          "smooth": 8,
+          "symmetric": 4,
+          "wrap": 2
+        }
+      },
+      "complex_arrays": {
+        "h": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_h1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_h1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "down": "has_down",
+        "mode": "has_mode",
+        "up": "has_up"
+      },
+      "procedure": "upfirdn_into_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_h1": {
+            "argument": "h",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_h1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_upfirdn_into_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "h",
+        "x",
+        "y",
+        "has_up",
+        "up",
+        "has_down",
+        "down",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "antireflect": 6,
+          "antisymmetric": 5,
+          "constant": 0,
+          "edge": 1,
+          "line": 7,
+          "maximum": 12,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "reflect": 3,
+          "smooth": 8,
+          "symmetric": 4,
+          "wrap": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_h1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_h1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "down": "has_down",
+        "mode": "has_mode",
+        "up": "has_up"
+      },
+      "procedure": "upfirdn_into_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_h1": {
+            "argument": "h",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_h1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_upfirdn_into_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "h",
+        "x",
+        "y",
+        "has_up",
+        "up",
+        "has_down",
+        "down",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "antireflect": 6,
+          "antisymmetric": 5,
+          "constant": 0,
+          "edge": 1,
+          "line": 7,
+          "maximum": 12,
+          "mean": 9,
+          "median": 10,
+          "minimum": 11,
+          "reflect": 3,
+          "smooth": 8,
+          "symmetric": 4,
+          "wrap": 2
+        }
+      },
+      "dimension_order": [
+        "n_h1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_h1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "cval": "has_cval",
+        "down": "has_down",
+        "mode": "has_mode",
+        "up": "has_up"
+      },
+      "procedure": "upfirdn_into_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_h1": {
+            "argument": "h",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_h1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_rate_nd_upfirdn_into_rr"
+      ]
+    }
+  ],
+  "public_api_count": 15,
+  "source": "src/c_api/generated/signal_rate_nd_bridge.f90",
+  "source_sha256": "9e2544c3a787ee90fec13d2f4d30a84e1ae011e2f733f72daa2b8dde939d4f31"
+}

@@ -96,6 +96,15 @@ class OptionalRankDispatchTests(unittest.TestCase):
         for path,text in outputs.items():path.write_text(text,encoding='ascii')
         return outputs
 
+    def test_reconstructed_array_views_are_contiguous(self):
+        source=next(iter(self.emit().values()))
+        arrays=[line for line in source.splitlines() if 'pointer :: fb_' in line and '(' in line.split('::')[1]]
+        scalars=[line for line in source.splitlines() if 'pointer :: fb_' in line and '(' not in line.split('::')[1]]
+        self.assertTrue(arrays)
+        self.assertTrue(scalars)
+        self.assertTrue(all(', contiguous, pointer ::' in line for line in arrays))
+        self.assertTrue(all(', contiguous' not in line for line in scalars))
+
     def test_metadata_and_rejections(self):
         self.assertEqual(self.emit(),self.emit())
         before=self.native.read_bytes();baseline=copy.deepcopy(self.bridge)

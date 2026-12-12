@@ -1,0 +1,848 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_multirate_nd_into.f90",
+  "native_module": "scifort_signal_multirate_nd_into",
+  "module": "scifort_signal_rate_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "resample_into_real",
+      "target": "resample_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ]
+      },
+      "description": "Invoke native resample_into_real.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "num": "desired output length along axis",
+        "window": "spectral taper",
+        "t": "original sample-time coordinates",
+        "output_times": "allocated resampled time coordinates",
+        "axis": "one-based or negative axis; default 1",
+        "status": "zero on success",
+        "frequency_window": "FFT-bin multipliers",
+        "window_function": "map FFT frequencies to window weights",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights"
+      },
+      "specific": "resample_into_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      },
+      "callback_adapters": {
+        "window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "resample_into_complex",
+      "target": "resample_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "output_times": [
+          "n_output_times1"
+        ],
+        "frequency_window": [
+          "n_frequency_window1"
+        ],
+        "complex_window": [
+          "n_complex_window1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ]
+      },
+      "description": "Invoke native resample_into_complex.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "num": "desired output length along axis",
+        "window": "spectral taper",
+        "t": "original sample-time coordinates",
+        "output_times": "allocated resampled time coordinates",
+        "domain": "time or freq",
+        "axis": "one-based or negative axis; default 1",
+        "status": "zero on success",
+        "frequency_window": "FFT-order real bin weights",
+        "complex_window": "FFT-bin multipliers",
+        "window_function": "map FFT frequencies to window weights",
+        "complex_window_function": "map FFT frequencies to window weights",
+        "window_parameter": "first named window shape parameter",
+        "window_parameter2": "second named window shape parameter",
+        "window_coefficients": "general-cosine window weights"
+      },
+      "specific": "resample_into_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "allocatable_outputs": [
+        "output_times"
+      ],
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      },
+      "callback_adapters": {
+        "window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "real_frequency_window_callback",
+          "category": "real",
+          "result_category": "real",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        },
+        "complex_window_function": {
+          "source": "src/signal_fourier_resample.f90",
+          "module": "scifort_signal_fourier_resample",
+          "interface": "complex_frequency_window_callback",
+          "category": "real",
+          "result_category": "complex",
+          "rank": 1,
+          "lifetime": "call",
+          "mode": "array_function"
+        }
+      }
+    },
+    {
+      "name": "poly_into_rr",
+      "target": "resample_poly_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ]
+      },
+      "description": "Invoke native poly_into_rr.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser beta",
+        "padtype": "padding mode",
+        "cval": "constant padding",
+        "axis": "default first axis",
+        "status": "zero on success",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "general-cosine window weights"
+      },
+      "specific": "poly_into_rr",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "poly_into_cc",
+      "target": "resample_poly_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ]
+      },
+      "description": "Invoke native poly_into_cc.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser beta",
+        "padtype": "padding mode",
+        "cval": "constant padding",
+        "axis": "default first axis",
+        "status": "zero on success",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "general-cosine window weights"
+      },
+      "specific": "poly_into_cc",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "poly_into_rc",
+      "target": "resample_poly_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ]
+      },
+      "description": "Invoke native poly_into_rc.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser beta",
+        "padtype": "padding mode",
+        "cval": "constant padding",
+        "axis": "default first axis",
+        "status": "zero on success",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "general-cosine window weights"
+      },
+      "specific": "poly_into_rc",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "poly_into_cr",
+      "target": "resample_poly_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients1"
+        ]
+      },
+      "description": "Invoke native poly_into_cr.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "taps": "custom FIR coefficients",
+        "window": "FIR window",
+        "beta": "Kaiser beta",
+        "padtype": "padding mode",
+        "cval": "constant padding",
+        "axis": "default first axis",
+        "status": "zero on success",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "general-cosine window weights"
+      },
+      "specific": "poly_into_cr",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "upfirdn_into_rr",
+      "target": "upfirdn_into",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native upfirdn_into_rr.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "padding mode",
+        "cval": "constant padding",
+        "axis": "default last axis",
+        "status": "zero on success"
+      },
+      "specific": "upfirdn_into_rr",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "upfirdn_into_rc",
+      "target": "upfirdn_into",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native upfirdn_into_rc.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "padding mode",
+        "cval": "constant padding",
+        "axis": "default last axis",
+        "status": "zero on success"
+      },
+      "specific": "upfirdn_into_rc",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "upfirdn_into_cr",
+      "target": "upfirdn_into",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native upfirdn_into_cr.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "padding mode",
+        "cval": "constant padding",
+        "axis": "default last axis",
+        "status": "zero on success"
+      },
+      "specific": "upfirdn_into_cr",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "upfirdn_into_cc",
+      "target": "upfirdn_into",
+      "shapes": {
+        "h": [
+          "n_h1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native upfirdn_into_cc.",
+      "argument_docs": {
+        "h": "FIR coefficients in increasing lag order",
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "up": "upsampling factor",
+        "down": "downsampling factor",
+        "mode": "padding mode",
+        "cval": "constant padding",
+        "axis": "default last axis",
+        "status": "zero on success"
+      },
+      "specific": "upfirdn_into_cc",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "decimate_into_real",
+      "target": "decimate_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ]
+      },
+      "description": "Invoke native decimate_into_real.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "q": "downsampling factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "filtering phase",
+        "axis": "default last axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero"
+      },
+      "specific": "decimate_into_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "decimate_into_complex",
+      "target": "decimate_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "taps": [
+          "n_taps1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ]
+      },
+      "description": "Invoke native decimate_into_complex.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "q": "downsampling factor",
+        "n": "filter order",
+        "ftype": "fir or iir",
+        "zero_phase": "filtering phase",
+        "axis": "default last axis",
+        "status": "zero on success",
+        "taps": "custom FIR coefficients",
+        "sos": "second-order section coefficients",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero"
+      },
+      "specific": "decimate_into_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "decimate_into_real_complex_tf",
+      "target": "decimate_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ]
+      },
+      "description": "Invoke native decimate_into_real_complex_tf.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "q": "positive decimation factor",
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, leading value nonzero",
+        "zero_phase": "default true",
+        "axis": "default last axis",
+        "status": "zero on success"
+      },
+      "specific": "decimate_into_real_complex_tf",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "decimate_into_complex_sos",
+      "target": "decimate_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ]
+      },
+      "description": "Invoke native decimate_into_complex_sos.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "selected axis (default last)",
+        "status": "zero on success"
+      },
+      "specific": "decimate_into_complex_sos",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    },
+    {
+      "name": "decimate_into_real_complex_sos",
+      "target": "decimate_into",
+      "shapes": {
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ]
+      },
+      "description": "Invoke native decimate_into_real_complex_sos.",
+      "argument_docs": {
+        "x": "input samples",
+        "x_shape": "native extents for x",
+        "y": "caller-owned output samples",
+        "y_shape": "native extents for y",
+        "q": "positive decimation factor",
+        "sos": "second-order section coefficients",
+        "zero_phase": "forward-backward filtering (default true)",
+        "axis": "selected axis (default last)",
+        "status": "zero on success"
+      },
+      "specific": "decimate_into_real_complex_sos",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "independent staging output; publish only after native completion"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_rate_nd_bridge.f90"
+}

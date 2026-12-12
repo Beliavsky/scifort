@@ -5,6 +5,17 @@
 - Preserve present empty arrays and invalid/conflicting option combinations.
 - Add native presence-combination and unchanged-on-failure regressions.
 
+## 2026-12-12 - Generated resampling and signal utility interfaces
+
+- Register 86 generated C/Python methods across multirate/Fourier resampling,
+  Hilbert transforms, detrending and Savitzky-Golay providers.
+- Add Python axes, named/array/callable windows, timestamps, custom decimation
+  coefficients, irregular polynomial fits and real/complex layout conversion.
+- Preserve native numerical kernels and document native compatibility limits.
+- Preserve contiguous transport storage in reconstructed native array pointers;
+  scalar reconstructions remain plain pointers. Add an independent generator
+  assertion and a mixed decimation/polynomial-filter concurrency regression.
+
 ## 2026-12-12 - Named resampling windows with absent coefficients
 
 - Omit absent optional coefficient descriptors explicitly when Fourier and
