@@ -90,7 +90,11 @@ class PurePredicateTests(unittest.TestCase):
         return outputs
 
     def test_validation_and_reproducibility(self):
-        self.assertEqual(self.emit(),self.emit());generate.generate(self.config,self.root)
+        self.assertEqual(self.emit(),self.emit())
+        outputs=generate.generate(self.config,self.root)
+        header=outputs[self.root/'adapter.h']
+        self.assertIn('Pure scalar callbacks must not mutate inputs, context, or external/global state.',header)
+        self.assertNotIn('native non-pure contract',header)
         baseline=copy.deepcopy(self.bridge)
         for change in (dict(scalar_count=True),dict(scalar_count=1),dict(scalar_count=3),
                        dict(interface='missing'),dict(lifetime='escape'),dict(source=None)):
