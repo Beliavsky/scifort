@@ -41,6 +41,9 @@ not introduce global callback state.
 different input/output extents, native noncontiguous views, empty integer inputs,
 read-only Python copies, failures with protected complex outputs, reentry,
 concurrent calls and checked/optimized strict C11/C++11/Python clients.
+Its combined-dispatch case additionally checks all 225 source/destination rank
+pairs in 1..15 through an integer-coordinate callback, including independent
+callback result lengths, protected outputs on failure and concurrent calls.
 
 ## Independently ranked arrays
 

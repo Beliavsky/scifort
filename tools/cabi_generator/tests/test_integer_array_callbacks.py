@@ -80,6 +80,59 @@ class IntegerCallbackTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.emit()
 
     @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'GNU compilers required')
+    def test_callbacks_with_independent_rank_dispatch(self):
+        source=provider().replace('abstract interface','public::independent_map\nabstract interface',1)
+        body='''recursive subroutine independent_map(x,y,mapping,status)
+real(c_double),contiguous,target,intent(in)::x(..)
+complex(c_double),contiguous,target,intent(out)::y(..)
+procedure(map_real_1)::mapping
+integer,intent(out)::status
+integer,allocatable::indices(:)
+real(c_double),allocatable::coordinates(:)
+complex(c_double),pointer::yp(:)
+integer::i
+allocate(indices(rank(y)),coordinates(rank(x)))
+do i=1,rank(y)
+indices(i)=i
+end do
+call mapping(indices,coordinates)
+if(size(y)>0)then
+call c_f_pointer(c_loc(y),yp,[size(y)])
+yp=cmplx(sum(coordinates),-sum(coordinates),c_double)
+end if
+status=0
+end subroutine independent_map
+'''
+        source=source.replace('only:c_double','only:c_double,c_loc,c_f_pointer',1)
+        source=source.rsplit('end module',1)[0]+body+'end module\n';self.native.write_text(source)
+        entry=copy.deepcopy(self.bridge['entries'][0])
+        entry.update(name='independent_map',target='independent_map',
+            shapes=dict(y_shape=['ry'],x_shape=['rx'],x=['nx'],y=['ny']),
+            argument_docs=dict(y_shape='destination extents',x_shape='source extents',x='source',
+                y='destination',mapping='coordinate callback',status='completion'),
+            rank_dispatch=dict(arrays=dict(y='y_shape',x='x_shape'),minimum_rank=1,maximum_rank=15,
+                independent_arrays=dict(x=dict(minimum_rank=1,maximum_rank=15))))
+        self.bridge['entries'].append(entry);self.emit()
+        policy=copy.deepcopy(self.config['subroutines']['apply_real_1'])
+        policy.update(symbol='example_independent_map',shapes=entry['shapes'],
+            dimensions=[dict(name=n,minimum=0) for n in ('rx','ry','nx','ny')],
+            native_array_attributes={n:['contiguous','target'] for n in ('x','y')},
+            argument_docs=dict(entry['argument_docs'],context='borrowed context'))
+        self.config['subroutines']['independent_map']=policy
+        self.config['argument_docs'].update({n:'extent' for n in ('rx','ry','nx','ny')})
+        self.config['omit_internal_implementations']=['independent_map']
+        self.policy['array_groups']['optional']['output_dimensions']['independent_map']=dict(ny=0)
+        output=self.python_outputs();output.update(generate.generate(self.config,self.root))
+        for p,t in output.items():p.parent.mkdir(parents=True,exist_ok=True);p.write_text(t)
+        (self.root/'combined.py').write_text(COMBINED)
+        for label,flags in (('checked',['-O0','-g','-fcheck=all','-fbacktrace','-ftrapv']),('optimized',['-O3'])):
+            folder=self.root/('combined-'+label);folder.mkdir()
+            library=folder/('example.dll' if os.name=='nt' else 'example.so')
+            run(['gfortran',*flags,'-std=f2018','-fimplicit-none','-Werror=implicit-interface',
+                 '-shared','-fPIC',self.native,self.source,self.root/'adapter.f90','-o',library],folder)
+            run(['python',self.root/'combined.py',self.root/'python',library],folder)
+
+    @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'GNU compilers required')
     def test_checked_optimized_c_cpp_python(self):
         output=self.python_outputs();output.update(generate.generate(self.config,self.root))
         for p,t in output.items():p.parent.mkdir(parents=True,exist_ok=True);p.write_text(t)
@@ -158,6 +211,36 @@ def reenter(x):
 assert method(x,reenter,**options).status==0
 with ThreadPoolExecutor(max_workers=4) as pool:
  list(pool.map(lambda k:evaluate('complex' if k%2 else 'real',k%3+1),range(24)))
+'''
+
+
+COMBINED='''import ctypes as C,sys
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+sys.path.insert(0,sys.argv[1])
+from example._generated import Optional
+api=Optional(C.CDLL(sys.argv[2]))
+def evaluate(rx,ry):
+ def mapping(indices):
+  assert indices.dtype==np.dtype(np.intc) and not indices.flags.writeable
+  np.testing.assert_array_equal(indices,np.arange(1,ry+1))
+  return np.full(rx,indices.sum(),dtype=float)
+ r=api.independent_map(y_shape=np.ones(ry,np.intc),x_shape=np.ones(rx,np.intc),
+                       x=[1.],mapping=mapping,ny=1)
+ assert r.status==0
+ expected=rx*ry*(ry+1)/2
+ np.testing.assert_array_equal(r.outputs['y'],expected-1j*expected)
+for rx in range(1,16):
+ for ry in range(1,16):evaluate(rx,ry)
+def fail(indices):raise RuntimeError('combined callback failure')
+out=np.full(1,17+3j)
+try:api.independent_map(y_shape=np.ones(2,np.intc),x_shape=np.ones(3,np.intc),
+                       x=[1.],mapping=fail,ny=1,out={'y':out})
+except RuntimeError as e:assert str(e)=='combined callback failure'
+else:raise AssertionError('failure not propagated')
+np.testing.assert_array_equal(out,17+3j)
+with ThreadPoolExecutor(max_workers=4) as pool:
+ list(pool.map(lambda k:evaluate(k%15+1,(2*k)%15+1),range(32)))
 '''
 
 

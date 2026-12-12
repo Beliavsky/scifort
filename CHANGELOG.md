@@ -7,6 +7,8 @@
 - Check ranks 1/2/3, noncontiguous and empty inputs, independent output extents,
   protected complex outputs, reentry and concurrency with checked/optimized
   C11/C++11/Python clients. ND-spline integration remains in progress.
+- Verify callbacks combined with independently ranked arrays across all 225
+  source/destination rank pairs in 1..15, including failures and concurrency.
 
 ## 2026-12-12 - Independent rank-dispatch foundation for ND splines
 
