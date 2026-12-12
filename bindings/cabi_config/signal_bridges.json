@@ -1,0 +1,5 @@
+[
+  "forwarding/signal_windows.json",
+  "forwarding/signal_window_factory.json",
+  "forwarding/signal_dpss.json"
+]

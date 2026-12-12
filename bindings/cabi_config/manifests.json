@@ -569,5 +569,8 @@
   "fft_nd_complex.json",
   "fft_utilities.json",
   "fft_hankel.json",
-  "fft_plans.json"
+  "fft_plans.json",
+  "signal_windows.json",
+  "signal_window_factory.json",
+  "signal_dpss.json"
 ]

@@ -365,6 +365,9 @@
     "schur_real",
     "schur_real_complex",
     "score_batch",
+    "signal_dpss",
+    "signal_window_factory",
+    "signal_windows",
     "special_ortho_group",
     "spectral_dense_complex",
     "spectral_dense_real",
@@ -3428,6 +3431,30 @@
     ],
     "src/c_api/generated/semicircular_generated.f90": [
       "src/c_api/semicircular_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_dpss_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_dpss.f90"
+    ],
+    "src/c_api/generated/signal_dpss_generated.f90": [
+      "src/c_api/generated/signal_dpss_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_window_factory_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90"
+    ],
+    "src/c_api/generated/signal_window_factory_generated.f90": [
+      "src/c_api/generated/signal_window_factory_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_windows_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_windows_extra.f90"
+    ],
+    "src/c_api/generated/signal_windows_generated.f90": [
+      "src/c_api/generated/signal_windows_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/skellam_generated.f90": [
@@ -7557,6 +7584,9 @@
     "scifort_c_api_generated_schur_real_complex": "src/c_api/generated/schur_real_complex_generated.f90",
     "scifort_c_api_generated_score_batch": "src/c_api/generated/score_batch_generated.f90",
     "scifort_c_api_generated_semicircular": "src/c_api/generated/semicircular_generated.f90",
+    "scifort_c_api_generated_signal_dpss": "src/c_api/generated/signal_dpss_generated.f90",
+    "scifort_c_api_generated_signal_window_factory": "src/c_api/generated/signal_window_factory_generated.f90",
+    "scifort_c_api_generated_signal_windows": "src/c_api/generated/signal_windows_generated.f90",
     "scifort_c_api_generated_skellam": "src/c_api/generated/skellam_generated.f90",
     "scifort_c_api_generated_skewcauchy": "src/c_api/generated/skewcauchy_generated.f90",
     "scifort_c_api_generated_skewnorm": "src/c_api/generated/skewnorm_generated.f90",
@@ -8096,7 +8126,10 @@
     "scifort_semicircular": "src/stats/semicircular.f90",
     "scifort_semicircular_probability_bridge": "src/c_api/semicircular_probability_bridge.f90",
     "scifort_signal_dpss": "src/signal_dpss.f90",
+    "scifort_signal_dpss_bridge": "src/c_api/generated/signal_dpss_bridge.f90",
     "scifort_signal_spectral": "src/signal_spectral.f90",
+    "scifort_signal_window_factory_bridge": "src/c_api/generated/signal_window_factory_bridge.f90",
+    "scifort_signal_windows_bridge": "src/c_api/generated/signal_windows_bridge.f90",
     "scifort_signal_windows_extra": "src/signal_windows_extra.f90",
     "scifort_skellam": "src/stats/skellam.f90",
     "scifort_skellam_probability_bridge": "src/c_api/skellam_probability_bridge.f90",
@@ -8921,6 +8954,12 @@
     "src/c_api/generated/schur_real_generated.f90": "f42c0b7863e8aa27f065933861b7363da2d23a456cef67bf14803beb7a8b5b91",
     "src/c_api/generated/score_batch_generated.f90": "58b2960126bb9df14851919c82fb0c0c48c3af307792a818e617af0fcf00c936",
     "src/c_api/generated/semicircular_generated.f90": "0d6761fc85cbc6e789cda6af0ec154a742044214f33a025774ba3aca2b96ad19",
+    "src/c_api/generated/signal_dpss_bridge.f90": "6097ecff1c3270c01f1a8f59ad4f101aa4eec03d7ef443243a1d5fbdfebd86de",
+    "src/c_api/generated/signal_dpss_generated.f90": "ba1a73c7667461361b5274ba2cb4d151975e27d75fb02efcb5bd29c9c77679f4",
+    "src/c_api/generated/signal_window_factory_bridge.f90": "6ade436d46a35bf9007aa3639368b3667a027e5d68207f1b87f9a37b397355e8",
+    "src/c_api/generated/signal_window_factory_generated.f90": "da6a4a6b63bea068c557139b8f13188f23dbf4c43463f987fbc7e9ebfdaedf1a",
+    "src/c_api/generated/signal_windows_bridge.f90": "1c2463544ce405a9ba99c2b4fa44489c6c3d6156c00fedf41636deee34f56728",
+    "src/c_api/generated/signal_windows_generated.f90": "8e139c4f6f1a2d5dc294199910c2925c895483d7c96250308963f1735ff4891c",
     "src/c_api/generated/skellam_generated.f90": "3d8c58c80b502ab9ed1baebf52c5b4a0b1db0f5a3396d4d9b661f8b3c4c975b8",
     "src/c_api/generated/skewcauchy_generated.f90": "ee264af5336e54fef4da943391172451ca242ea88206bdd3f582866fd0cfd80a",
     "src/c_api/generated/skewnorm_generated.f90": "5523ef80bbe38879dd04e02929ec39d5e7d53d47d32964c60ae287f692da5fb2",
@@ -9276,9 +9315,9 @@
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
-    "src/signal_dpss.f90": "b1d6279df8cd8ca0032ae85b9205824a93c1f28867d2e55c31709808729cc167",
-    "src/signal_spectral.f90": "4ac9c0660e08f524a15614a036819420554c944a27bf7a486664193be834f0a6",
-    "src/signal_windows_extra.f90": "312d90d785c6c653f0b7358fe2783265e9be0c6ea5a0ddef0abadc07cd388783",
+    "src/signal_dpss.f90": "84df2f23795d05516548c4119749288e905ab014f4ce560bee65dc22e16230fa",
+    "src/signal_spectral.f90": "50a99a6701ae8f02d149353d8df7e4c9dbd9cdcc5c74d73c74bb27f0afea09d7",
+    "src/signal_windows_extra.f90": "3b069337e2ea36c475c1e26efe24e09000a5235dc2c7dacacdd48a9ba126ffa6",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
     "src/special/bessel_classic.f90": "f1c19c9df03960ddba259fe66ee6aaf8fa1879cbaa745e126eea10817a1fb2bd",
@@ -10724,6 +10763,12 @@
     "src/c_api/score_batch_bridge.f90",
     "src/c_api/generated/score_batch_generated.f90",
     "src/c_api/generated/semicircular_generated.f90",
+    "src/c_api/generated/signal_dpss_bridge.f90",
+    "src/c_api/generated/signal_dpss_generated.f90",
+    "src/c_api/generated/signal_window_factory_bridge.f90",
+    "src/c_api/generated/signal_window_factory_generated.f90",
+    "src/c_api/generated/signal_windows_bridge.f90",
+    "src/c_api/generated/signal_windows_generated.f90",
     "src/c_api/generated/skellam_generated.f90",
     "src/c_api/generated/skewcauchy_generated.f90",
     "src/c_api/generated/skewnorm_generated.f90",

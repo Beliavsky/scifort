@@ -1,0 +1,275 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_window_factory_bridge.f90",
+  "module": "scifort_signal_window_factory_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_window_factory",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_WINDOW_FACTORY_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "get_window": {
+      "symbol": "scifort_signal_window_factory_get_window",
+      "dimensions": [
+        {
+          "name": "n_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "n_coefficients"
+        ],
+        "values": [
+          "n_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native get_window without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "name": "SciPy window family name",
+        "n": "nonnegative order of the B-spline",
+        "fftbins": "periodic if true; default true",
+        "status": "zero on success",
+        "parameter": "optional shape parameter or DPSS NW",
+        "parameter2": "second shape parameter or exponential center",
+        "coefficients": "general cosine weights",
+        "values": "allocated native result copied to an exact-size caller buffer",
+        "has_fftbins": "0 absent; 1 present",
+        "has_parameter": "0 absent; 1 present",
+        "has_parameter2": "0 absent; 1 present",
+        "has_coefficients": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "fftbins": "has_fftbins",
+        "parameter": "has_parameter",
+        "parameter2": "has_parameter2"
+      },
+      "optional_arrays": {
+        "coefficients": "has_coefficients"
+      },
+      "logical_inputs": {
+        "fftbins": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "name": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      }
+    },
+    "spectral_named_window": {
+      "symbol": "scifort_signal_window_factory_spectral_named_window",
+      "dimensions": [
+        {
+          "name": "n_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "n_coefficients"
+        ],
+        "values": [
+          "n_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spectral_named_window without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "name": "SciPy window family name",
+        "n": "nonnegative order of the B-spline",
+        "status": "zero on success",
+        "parameter": "optional shape parameter or DPSS NW",
+        "parameter2": "second shape parameter or exponential center",
+        "coefficients": "general cosine weights",
+        "fftbins": "periodic if true; default true",
+        "values": "allocated native result copied to an exact-size caller buffer",
+        "has_parameter": "0 absent; 1 present",
+        "has_parameter2": "0 absent; 1 present",
+        "has_fftbins": "0 absent; 1 present",
+        "has_coefficients": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "parameter": "has_parameter",
+        "parameter2": "has_parameter2",
+        "fftbins": "has_fftbins"
+      },
+      "optional_arrays": {
+        "coefficients": "has_coefficients"
+      },
+      "logical_inputs": {
+        "fftbins": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "name": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_coefficients": "caller extent or capacity for n_coefficients",
+    "n_values": "caller extent or capacity for n_values"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_window_factory_generated.f90",
+    "header": "include/scifort_generated_signal_window_factory.h",
+    "coverage": "bindings/cabi_config/signal_window_factory_coverage.json",
+    "shape_documentation": "docs/signal_window_factory_shapes.md"
+  }
+}

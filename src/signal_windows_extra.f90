@@ -1,5 +1,6 @@
-! SPDX-License-Identifier: MIT
+! SPDX-License-Identifier: MIT AND BSD-3-Clause
 ! Copyright (c) 2026 SciFort contributors
+! Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.
 !
 ! Additional scipy.signal.windows window families. Elementary windows are
 ! independently implemented from mathematical definitions. The Chebyshev,
@@ -18,7 +19,7 @@ module scifort_signal_windows_extra
     public :: window_samples, chebwin, taylor, kaiser_bessel_derived, general_cosine
 contains
 
-    function window_samples(name, n, fftbins, parameter, parameter2, status) result(w)
+    recursive function window_samples(name, n, fftbins, parameter, parameter2, status) result(w)
         character(*), intent(in) :: name !! SciPy-style window name
         integer, intent(in) :: n !! requested sample count
         logical, intent(in), optional :: fftbins !! true for periodic, default true
@@ -219,9 +220,12 @@ contains
         if (present(status)) status = window_status_success
     end function window_samples
 
-    function general_cosine(n, coefficients, sym, status) result(w)
+    recursive function general_cosine(n, coefficients, sym, status) result(w)
+        !! Generate a symmetric or periodic cosine-series window.
+        !! n_coefficients=size(coefficients)>=0; an empty series produces zeros for n>1.
+        !! n>=0 on success; result has n samples, including the singleton convention.
         integer, intent(in) :: n !! requested window length
-        real(dp), intent(in) :: coefficients(:) !! cosine-series weights centered at zero
+        real(dp), intent(in) :: coefficients(:) !! shape (n_coefficients); cosine-series weights centered at zero
         logical, intent(in), optional :: sym !! symmetric if true, default true
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: w(:)
@@ -255,7 +259,7 @@ contains
         if (present(status)) status = window_status_success
     end function general_cosine
 
-    function chebwin(n, at, sym, status) result(w)
+    recursive function chebwin(n, at, sym, status) result(w)
         integer, intent(in) :: n !! window length
         real(dp), intent(in) :: at !! sidelobe attenuation in decibels
         logical, intent(in), optional :: sym !! symmetric if true; default true
@@ -328,7 +332,7 @@ contains
         if (present(status)) status = window_status_success
     end function chebwin
 
-    function taylor(n, nbar, sll, norm, sym, status) result(w)
+    recursive function taylor(n, nbar, sll, norm, sym, status) result(w)
         integer, intent(in) :: n !! window length
         integer, intent(in), optional :: nbar !! number of approximately constant sidelobes, default 4
         real(dp), intent(in), optional :: sll !! sidelobe suppression in dB, default 30
@@ -398,7 +402,7 @@ contains
         if (present(status)) status = window_status_success
     end function taylor
 
-    function kaiser_bessel_derived(n, beta, sym, status) result(w)
+    recursive function kaiser_bessel_derived(n, beta, sym, status) result(w)
         integer, intent(in) :: n !! even window length
         real(dp), intent(in) :: beta !! Kaiser shape parameter
         logical, intent(in), optional :: sym !! must be true (default)
@@ -439,15 +443,17 @@ contains
         if (present(status)) status = window_status_success
     end function kaiser_bessel_derived
 
-    pure function log_cosh(x) result(y)
+    recursive pure function log_cosh(x) result(y)
         real(dp), intent(in) :: x !! nonnegative argument
         real(dp) :: y
         y = x - log(2.0_dp) + log(1.0_dp + exp(-2.0_dp*x))
     end function log_cosh
 
-    pure function cosine_sum(x, coeff) result(y)
+    recursive pure function cosine_sum(x, coeff) result(y)
+        !! Evaluate one nonempty cosine-series coefficient vector.
+        !! n_coefficients=size(coeff)>=1; the caller handles the empty-series convention.
         real(dp), intent(in) :: x !! coordinate divided by (M-1)
-        real(dp), intent(in) :: coeff(:) !! cosine-series coefficients
+        real(dp), intent(in) :: coeff(:) !! shape (n_coefficients); cosine-series coefficients
         real(dp) :: y
         integer :: j
         y = coeff(1)
@@ -460,7 +466,7 @@ contains
         end do
     end function cosine_sum
 
-    pure function log_besseli0(x) result(y)
+    recursive pure function log_besseli0(x) result(y)
         real(dp), intent(in) :: x !! absolute Bessel argument
         real(dp) :: y, term, total, t, z
         integer :: k

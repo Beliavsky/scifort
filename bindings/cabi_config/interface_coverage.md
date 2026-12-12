@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4324 |
+| exports | 4333 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3026 |
+| array_adapters | 3035 |
 | elementwise | 1192 |
-| python | 4218 |
+| python | 4227 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4036,6 +4036,15 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_pdf | scifort_semicircular_pdf_f64 | scifort_semicircular_pdf_vec_f64 |  | scifort_semicircular_pdf_elementwise_f64 | semicircular.pdf |
 | scifort_semicircular_probability_bridge | semicircular_ppf | scifort_semicircular_ppf_f64 | scifort_semicircular_ppf_vec_f64 |  | scifort_semicircular_ppf_elementwise_f64 | semicircular.ppf |
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
+| scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
+| scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
+| scifort_signal_window_factory_bridge | get_window |  |  | scifort_signal_window_factory_get_window |  | signal_window_factory.get_window |
+| scifort_signal_window_factory_bridge | spectral_named_window |  |  | scifort_signal_window_factory_spectral_named_window |  | signal_window_factory.spectral_named_window |
+| scifort_signal_windows_bridge | chebwin |  |  | scifort_signal_windows_chebwin |  | signal_windows.chebwin |
+| scifort_signal_windows_bridge | general_cosine |  |  | scifort_signal_windows_general_cosine |  | signal_windows.general_cosine |
+| scifort_signal_windows_bridge | kaiser_bessel_derived |  |  | scifort_signal_windows_kaiser_bessel_derived |  | signal_windows.kaiser_bessel_derived |
+| scifort_signal_windows_bridge | taylor |  |  | scifort_signal_windows_taylor |  | signal_windows.taylor |
+| scifort_signal_windows_bridge | window_samples |  |  | scifort_signal_windows_window_samples |  | signal_windows.window_samples |
 | scifort_skellam_probability_bridge | skellam_cdf | scifort_skellam_cdf_f64 | scifort_skellam_cdf_vec_f64 |  | scifort_skellam_cdf_elementwise_f64 | skellam.cdf |
 | scifort_skellam_probability_bridge | skellam_isf | scifort_skellam_isf_f64 | scifort_skellam_isf_vec_f64 |  | scifort_skellam_isf_elementwise_f64 | skellam.isf |
 | scifort_skellam_probability_bridge | skellam_logcdf | scifort_skellam_logcdf_f64 | scifort_skellam_logcdf_vec_f64 |  | scifort_skellam_logcdf_elementwise_f64 | skellam.logcdf |

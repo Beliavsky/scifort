@@ -1,3 +1,27 @@
+## Generated signal-window and DPSS interfaces
+
+The SciFort window/DPSS recipes, generated forwarding and C/Python adapters,
+Python parameter/layout facade and consuming fixtures are original MIT interface
+code. They call existing `scifort_signal_windows_extra`,
+`scifort_signal_spectral` and `scifort_signal_dpss` routines. No window equation,
+DPSS eigensolver, coefficient, stopping rule or numerical implementation is
+imported or replaced. The generated DPSS record adapter uses caller capacities
+and explicit used sizes; the native derived type stays inside Fortran.
+
+Native edits are shape/purpose documentation and explicit recursion for the
+reviewed call chains. The advanced-window SPDX expression and in-source
+copyright notice are aligned with the existing recorded SciPy 1.17.0
+BSD-3-Clause adaptation and the full notice in `THIRD_PARTY_LICENSES.md`.
+The preceding window and Slepian provenance entries remain authoritative;
+no new third-party source or license text is introduced.
+
+The reference fixture calls all nine original native targets directly. SciPy
+1.15.3 supplies independent reference values where it returns them. Its
+symmetric two-sample/two-taper DPSS call raises `IndexError`; that case instead
+uses the analytic even/odd eigenvectors and eigenvalues of the two-by-two sinc
+concentration matrix from the existing Slepian definition, up to eigenvector
+sign. See `docs/signal_windows_c_api.md` for layouts and validation commands.
+
 ## Reusable allocated-record forwarding
 
 `tools/cabi_generator/forward_records.py`, its forwarding integration, reviewed

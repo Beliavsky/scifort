@@ -1,3 +1,15 @@
+## 2026-12-11 - Generated signal-window and DPSS interfaces
+
+- Generate nine C/Python methods for named windows, general cosine, Chebyshev,
+  Taylor, Kaiser-Bessel-derived windows, factories and DPSS result records.
+- Add a Python signal/window namespace covering 25 window/taper families,
+  preserving native optional normalization, solver and concentration-ratio choices.
+- Copy allocated DPSS results through generated capacities and used sizes, with
+  native/C layouts and Python taper-row conventions documented explicitly.
+- Document constrained native arrays, mark the reviewed window/DPSS call chains
+  explicitly recursive and align the advanced-window SPDX/copyright notices with
+  the already recorded SciPy BSD-3-Clause provenance.
+
 ## 2026-12-11 - Absent arrays in generated function forwarding
 
 - Generate explicit presence branches for optional array inputs to native

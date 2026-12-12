@@ -1,0 +1,300 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_windows_bridge.f90",
+  "module": "scifort_signal_windows_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_windows",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_WINDOWS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "window_samples": {
+      "symbol": "scifort_signal_windows_window_samples",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native window_samples without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "name": "SciPy-style window name",
+        "n": "requested sample count",
+        "fftbins": "true for periodic, default true",
+        "parameter": "shape: beta/std/alpha/tau/p",
+        "parameter2": "general Gaussian width or exponential center",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer",
+        "has_fftbins": "0 absent; 1 present",
+        "has_parameter": "0 absent; 1 present",
+        "has_parameter2": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "fftbins": "has_fftbins",
+        "parameter": "has_parameter",
+        "parameter2": "has_parameter2"
+      },
+      "logical_inputs": {
+        "fftbins": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "name": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      }
+    },
+    "general_cosine": {
+      "symbol": "scifort_signal_windows_general_cosine",
+      "dimensions": [
+        {
+          "name": "n_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "n_coefficients"
+        ],
+        "values": [
+          "n_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native general_cosine without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "requested sample count",
+        "coefficients": "cosine-series weights centered at zero",
+        "sym": "symmetric if true, default true",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer",
+        "has_sym": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "sym": "has_sym"
+      },
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "chebwin": {
+      "symbol": "scifort_signal_windows_chebwin",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native chebwin without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "requested sample count",
+        "at": "sidelobe attenuation in decibels",
+        "sym": "symmetric if true, default true",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer",
+        "has_sym": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "sym": "has_sym"
+      },
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "taylor": {
+      "symbol": "scifort_signal_windows_taylor",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native taylor without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "requested sample count",
+        "nbar": "number of approximately constant sidelobes, default 4",
+        "sll": "sidelobe suppression in dB, default 30",
+        "norm": "normalize peak, default true",
+        "sym": "symmetric if true, default true",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer",
+        "has_nbar": "0 absent; 1 present",
+        "has_sll": "0 absent; 1 present",
+        "has_norm": "0 absent; 1 present",
+        "has_sym": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "nbar": "has_nbar",
+        "sll": "has_sll",
+        "norm": "has_norm",
+        "sym": "has_sym"
+      },
+      "logical_inputs": {
+        "norm": {
+          "false": 0,
+          "true": 1
+        },
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "kaiser_bessel_derived": {
+      "symbol": "scifort_signal_windows_kaiser_bessel_derived",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kaiser_bessel_derived without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "requested sample count",
+        "beta": "Kaiser shape parameter",
+        "sym": "symmetric if true, default true",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer",
+        "has_sym": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "sym": "has_sym"
+      },
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_values": "caller extent or capacity for n_values",
+    "n_coefficients": "caller extent or capacity for n_coefficients"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_windows_generated.f90",
+    "header": "include/scifort_generated_signal_windows.h",
+    "coverage": "bindings/cabi_config/signal_windows_coverage.json",
+    "shape_documentation": "docs/signal_windows_shapes.md"
+  }
+}

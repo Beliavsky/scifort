@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_spectral.f90",
+  "native_module": "scifort_signal_spectral",
+  "module": "scifort_signal_window_factory_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "get_window",
+      "target": "get_window",
+      "shapes": {
+        "coefficients": [
+          "n_coefficients"
+        ],
+        "values": [
+          "n_values"
+        ]
+      },
+      "description": "Forward native get_window without copying its numerical implementation.",
+      "argument_docs": {
+        "name": "SciPy window family name",
+        "n": "nonnegative order of the B-spline",
+        "fftbins": "periodic if true; default true",
+        "status": "zero on success",
+        "parameter": "optional shape parameter or DPSS NW",
+        "parameter2": "second shape parameter or exponential center",
+        "coefficients": "general cosine weights",
+        "values": "allocated native result copied to an exact-size caller buffer"
+      },
+      "result_argument": "values",
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    },
+    {
+      "name": "spectral_named_window",
+      "target": "spectral_named_window",
+      "shapes": {
+        "coefficients": [
+          "n_coefficients"
+        ],
+        "values": [
+          "n_values"
+        ]
+      },
+      "description": "Forward native spectral_named_window without copying its numerical implementation.",
+      "argument_docs": {
+        "name": "SciPy window family name",
+        "n": "nonnegative order of the B-spline",
+        "status": "zero on success",
+        "parameter": "optional shape parameter or DPSS NW",
+        "parameter2": "second shape parameter or exponential center",
+        "coefficients": "general cosine weights",
+        "fftbins": "periodic if true; default true",
+        "values": "allocated native result copied to an exact-size caller buffer"
+      },
+      "result_argument": "values",
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/signal_window_factory_bridge.f90"
+}

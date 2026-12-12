@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_dpss.f90",
+  "native_module": "scifort_signal_dpss",
+  "module": "scifort_signal_dpss_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "dpss_native_default",
+      "target": "dpss",
+      "shapes": {
+        "tapers": [
+          "sample_capacity",
+          "taper_capacity"
+        ],
+        "ratios": [
+          "ratio_capacity"
+        ]
+      },
+      "description": "Forward native dpss without copying its numerical implementation.",
+      "argument_docs": {
+        "m": "output window length",
+        "nw": "positive time-half-bandwidth product; NW < M/2",
+        "kmax": "number of tapers, default one",
+        "sym": "symmetric (default) or periodic",
+        "solver": "'auto' (default), 'ql', or 'partial'",
+        "ratio_method": "'auto' (default), 'direct', or 'fft'",
+        "tapers": "sample-by-taper columns",
+        "ratios": "caller capacity for spectral concentration ratios",
+        "samples_used": "returned sample count",
+        "tapers_used": "returned taper count",
+        "ratios_used": "returned ratio count",
+        "status": "native status; 9 insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_dpss.f90",
+        "module": "scifort_signal_dpss",
+        "type": "dpss_result",
+        "status": "status",
+        "fields": {
+          "tapers": {
+            "argument": "tapers",
+            "sizes": [
+              "samples_used",
+              "tapers_used"
+            ],
+            "allow_unallocated": false
+          },
+          "ratios": {
+            "argument": "ratios",
+            "sizes": [
+              "ratios_used"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "omit_optional": {
+        "norm": "preserve the kmax-dependent native default"
+      },
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    },
+    {
+      "name": "dpss",
+      "target": "dpss",
+      "shapes": {
+        "tapers": [
+          "sample_capacity",
+          "taper_capacity"
+        ],
+        "ratios": [
+          "ratio_capacity"
+        ]
+      },
+      "description": "Forward native dpss without copying its numerical implementation.",
+      "argument_docs": {
+        "m": "output window length",
+        "nw": "positive time-half-bandwidth product; NW < M/2",
+        "kmax": "number of tapers, default one",
+        "sym": "symmetric (default) or periodic",
+        "norm": "'l2', 'approximate', or 'subsample'; default l2 with kmax",
+        "solver": "'auto' (default), 'ql', or 'partial'",
+        "ratio_method": "'auto' (default), 'direct', or 'fft'",
+        "tapers": "sample-by-taper columns",
+        "ratios": "caller capacity for spectral concentration ratios",
+        "samples_used": "returned sample count",
+        "tapers_used": "returned taper count",
+        "ratios_used": "returned ratio count",
+        "status": "native status; 9 insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_dpss.f90",
+        "module": "scifort_signal_dpss",
+        "type": "dpss_result",
+        "status": "status",
+        "fields": {
+          "tapers": {
+            "argument": "tapers",
+            "sizes": [
+              "samples_used",
+              "tapers_used"
+            ],
+            "allow_unallocated": false
+          },
+          "ratios": {
+            "argument": "ratios",
+            "sizes": [
+              "ratios_used"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/signal_dpss_bridge.f90"
+}

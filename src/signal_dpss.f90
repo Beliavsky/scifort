@@ -26,7 +26,11 @@ module scifort_signal_dpss
     public :: dpss
 contains
 
-    function dpss(m, nw, kmax, sym, norm, solver, ratio_method) result(out)
+    recursive function dpss(m, nw, kmax, sym, norm, solver, ratio_method) result(out)
+        !! Compute Slepian tapers and their spectral concentration ratios.
+        !! Successful m>0 results have tapers(m,k) and ratios(k), k=kmax or one when absent.
+        !! m=0 returns tapers(0,0), ratios(0); invalid input retains native status and empty results.
+        !! Absent norm means l2 when kmax is present, approximate otherwise.
         integer, intent(in) :: m !! output window length
         real(dp), intent(in) :: nw !! positive time-half-bandwidth product; NW < M/2
         integer, intent(in), optional :: kmax !! number of tapers, default one
@@ -211,8 +215,9 @@ contains
     ! Spectral concentration is the Rayleigh quotient of the symmetric
     ! Toeplitz matrix C(i,j) = sin(2*pi*W*(i-j))/(pi*(i-j)), diagonal 2*W.
     ! The direct O(n*n) calculation is retained as a small-window reference.
-    pure real(dp) function concentration_ratio_direct(taper, w) result(ratio)
-        real(dp), intent(in) :: taper(:) !! full l2-normalized DPSS eigenvector
+    recursive pure real(dp) function concentration_ratio_direct(taper, w) result(ratio)
+        !! n=size(taper)>=0; an empty vector has zero concentration.
+        real(dp), intent(in) :: taper(:) !! shape (n); full l2-normalized DPSS eigenvector
         real(dp), intent(in) :: w !! normalized half bandwidth, 0 < W < 1/2
         real(dp) :: rxx, rlag
         integer :: n, lag
@@ -230,10 +235,11 @@ contains
     ! Zero-padding to >= 2*n-1 prevents circular-aliasing of the correlation.
     ! The workspace is reused for successive tapers. A private radix-2 kernel
     ! avoids the signal_spectral -> signal_dpss module dependency cycle.
-    real(dp) function concentration_ratio_fft(taper, w, work) result(ratio)
-        real(dp), intent(in) :: taper(:) !! full l2-normalized DPSS eigenvector
+    recursive real(dp) function concentration_ratio_fft(taper, w, work) result(ratio)
+        !! n=size(taper)>=0; n_work=size(work) is a power of two and >=max(1,2*n-1).
+        real(dp), intent(in) :: taper(:) !! shape (n); full l2-normalized DPSS eigenvector
         real(dp), intent(in) :: w !! normalized half bandwidth, 0 < W < 1/2
-        complex(dp), intent(inout) :: work(:) !! reusable power-of-two Fourier scratch
+        complex(dp), intent(inout) :: work(:) !! shape (n_work); reusable power-of-two Fourier scratch
         real(dp) :: rlag, term, corrected, compensation, next_sum
         integer :: n, lag
 
@@ -257,8 +263,9 @@ contains
 
     ! In-place radix-2 FFT, with a normalized inverse. A twiddle recurrence
     ! refreshed every 64 butterflies bounds long-stage phase drift.
-    subroutine dpss_radix2_fft(values, inverse)
-        complex(dp), intent(inout) :: values(:) !! samples in; transform out
+    recursive subroutine dpss_radix2_fft(values, inverse)
+        !! n=size(values)>=1 is a power of two; the inverse includes division by n.
+        complex(dp), intent(inout) :: values(:) !! shape (n); samples in; transform out
         logical, intent(in) :: inverse !! true for normalized inverse transform
         complex(dp) :: tmp, twiddle, root
         real(dp) :: angle
@@ -312,8 +319,9 @@ contains
     ! eliminates the FFT and evaluates SciPy's half-sample correction in
     ! O(n) arithmetic. For even n the denominator is never zero because
     ! n-2*j+1 is odd. The Nyquist cosine vanishes by symmetry.
-    pure real(dp) function subsample_center_value(taper) result(value)
-        real(dp), intent(in) :: taper(:) !! positive-centered first DPSS taper, even length
+    recursive pure real(dp) function subsample_center_value(taper) result(value)
+        !! n=size(taper)>=2 is even; the vector is the positive-centered first taper.
+        real(dp), intent(in) :: taper(:) !! shape (n); positive-centered first DPSS taper, even length
         real(dp) :: theta, weight, accum, compensation, term, next_sum
         integer :: n, j
 
@@ -336,10 +344,12 @@ contains
     ! Bisection finds each eigenvalue using Sturm inertia counts, followed by
     ! inverse iteration on a pivoted tridiagonal LU factorization. Two rounds
     ! of Gram-Schmidt protect the ordering of closely spaced eigenvectors.
-    subroutine tridiagonal_selected_eigenvectors(diagonal, offdiag, vectors, status)
-        real(dp), intent(in) :: diagonal(:) !! tridiagonal main diagonal, length n
-        real(dp), intent(in) :: offdiag(:) !! upper diagonal, first n-1 elements used
-        real(dp), intent(out) :: vectors(:,:) !! n by k selected eigenvectors, descending eigenvalues
+    recursive subroutine tridiagonal_selected_eigenvectors(diagonal, offdiag, vectors, status)
+        !! n=size(diagonal)>=2; 1<=k=size(vectors,2)<=n; n_offdiag=size(offdiag)>=n-1.
+        !! Only the first n-1 offdiagonal entries are used.
+        real(dp), intent(in) :: diagonal(:) !! shape (n); tridiagonal main diagonal, length n
+        real(dp), intent(in) :: offdiag(:) !! shape (n_offdiag); upper diagonal, first n-1 elements used
+        real(dp), intent(out) :: vectors(:,:) !! shape (n,k); n by k selected eigenvectors, descending eigenvalues
         integer, intent(out) :: status !! zero on convergence, one otherwise
         real(dp), allocatable :: a(:), b(:), rhs(:), residual(:)
         real(dp), allocatable :: ld(:), ud(:), ud2(:), pivdiag(:)
@@ -430,9 +440,10 @@ contains
     end subroutine tridiagonal_selected_eigenvectors
 
     ! Number of eigenvalues <= the trial point, by Sturm's theorem.
-    pure integer function sturm_negative_pivots(a, b, shift) result(count)
-        real(dp), intent(in) :: a(:) !! scaled diagonal
-        real(dp), intent(in) :: b(:) !! scaled offdiagonal
+    recursive pure integer function sturm_negative_pivots(a, b, shift) result(count)
+        !! n=size(a)>=1; n_offdiag=size(b)>=n-1; only those offdiagonal entries are read.
+        real(dp), intent(in) :: a(:) !! shape (n); scaled diagonal
+        real(dp), intent(in) :: b(:) !! shape (n_offdiag); scaled offdiagonal
         real(dp), intent(in) :: shift !! trial eigenvalue in scaled units
         real(dp) :: pivot, threshold
         integer :: i
@@ -450,15 +461,17 @@ contains
 
     ! Pivoted LU factorization of a shifted tridiagonal matrix; stores a
     ! second superdiagonal only when adjacent rows must be interchanged.
-    subroutine tridiagonal_shift_lu(a, b, shift, ld, ud, ud2, pivdiag, piv)
-        real(dp), intent(in) :: a(:) !! scaled main diagonal
-        real(dp), intent(in) :: b(:) !! scaled symmetric offdiagonal
+    recursive subroutine tridiagonal_shift_lu(a, b, shift, ld, ud, ud2, pivdiag, piv)
+        !! n=size(a)>=1; n_offdiag=size(b)>=n-1; ld and ud match b exactly.
+        !! n_second=size(ud2)>=max(0,n-2); n_pivots=size(piv)>=n-1.
+        real(dp), intent(in) :: a(:) !! shape (n); scaled main diagonal
+        real(dp), intent(in) :: b(:) !! shape (n_offdiag); scaled symmetric offdiagonal
         real(dp), intent(in) :: shift !! inverse-iteration shift
-        real(dp), intent(out) :: ld(:) !! L multipliers
-        real(dp), intent(out) :: ud(:) !! U first superdiagonal
-        real(dp), intent(out) :: ud2(:) !! U second superdiagonal
-        real(dp), intent(out) :: pivdiag(:) !! U diagonal
-        integer, intent(out) :: piv(:) !! chosen row for each elimination step
+        real(dp), intent(out) :: ld(:) !! shape (n_offdiag); L multipliers
+        real(dp), intent(out) :: ud(:) !! shape (n_offdiag); U first superdiagonal
+        real(dp), intent(out) :: ud2(:) !! shape (n_second); U second superdiagonal
+        real(dp), intent(out) :: pivdiag(:) !! shape (n); U diagonal
+        integer, intent(out) :: piv(:) !! shape (n_pivots); chosen row for each elimination step
         real(dp) :: factor, temp, floor_pivot
         integer :: n, i
 
@@ -496,13 +509,15 @@ contains
         end if
     end subroutine tridiagonal_shift_lu
 
-    subroutine tridiagonal_shift_solve(ld, ud, ud2, pivdiag, piv, rhs)
-        real(dp), intent(in) :: ld(:) !! L multipliers
-        real(dp), intent(in) :: ud(:) !! U first superdiagonal
-        real(dp), intent(in) :: ud2(:) !! U second superdiagonal
-        real(dp), intent(in) :: pivdiag(:) !! diagonal pivots
-        integer, intent(in) :: piv(:) !! adjacent-row permutations
-        real(dp), intent(inout) :: rhs(:) !! input vector, overwritten by solution
+    recursive subroutine tridiagonal_shift_solve(ld, ud, ud2, pivdiag, piv, rhs)
+        !! n=size(rhs)>=2; n_lower=size(ld), n_upper=size(ud) and n_pivots=size(piv) are >=n-1.
+        !! n_diagonal=size(pivdiag)>=n; n_second=size(ud2)>=n-2; piv selects each row or its successor.
+        real(dp), intent(in) :: ld(:) !! shape (n_lower); L multipliers
+        real(dp), intent(in) :: ud(:) !! shape (n_upper); U first superdiagonal
+        real(dp), intent(in) :: ud2(:) !! shape (n_second); U second superdiagonal
+        real(dp), intent(in) :: pivdiag(:) !! shape (n_diagonal); diagonal pivots
+        integer, intent(in) :: piv(:) !! shape (n_pivots); adjacent-row permutations
+        real(dp), intent(inout) :: rhs(:) !! shape (n); input vector, overwritten by solution
         real(dp) :: tmp
         integer :: i, n
 
@@ -523,10 +538,12 @@ contains
         end do
     end subroutine tridiagonal_shift_solve
 
-    subroutine tridiagonal_ql(d, e, z, status)
-        real(dp), intent(inout) :: d(:) !! diagonal, overwritten by eigenvalues
-        real(dp), intent(inout) :: e(:) !! upper offdiagonal, e(n) initially zero
-        real(dp), intent(inout) :: z(:,:) !! initial identity matrix, then eigenvectors
+    recursive subroutine tridiagonal_ql(d, e, z, status)
+        !! n=size(d)>=0; n_offdiag=size(e)>=n; n_rows=size(z,1) and n_columns=size(z,2) are >=n.
+        !! The leading n by n block initially contains the identity; e(n)=0 when n>0.
+        real(dp), intent(inout) :: d(:) !! shape (n); diagonal, overwritten by eigenvalues
+        real(dp), intent(inout) :: e(:) !! shape (n_offdiag); upper offdiagonal, e(n) initially zero
+        real(dp), intent(inout) :: z(:,:) !! shape (n_rows,n_columns); initial identity matrix, then eigenvectors
         integer, intent(out) :: status !! zero on convergence
         integer :: n, l, m, iter, i, row
         real(dp) :: g, r, s, c, p, f, b, tmp, scale

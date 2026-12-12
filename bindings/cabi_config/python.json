@@ -26912,6 +26912,79 @@
         "bindings/cabi_config/fft_plans.json"
       ],
       "defaults": {}
+    },
+    "signal_windows": {
+      "manifests": [
+        "bindings/cabi_config/signal_windows.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "window_samples": {
+          "n_values": 0
+        },
+        "general_cosine": {
+          "n_values": 0
+        },
+        "chebwin": {
+          "n_values": 0
+        },
+        "taylor": {
+          "n_values": 0
+        },
+        "kaiser_bessel_derived": {
+          "n_values": 0
+        }
+      }
+    },
+    "signal_window_factory": {
+      "manifests": [
+        "bindings/cabi_config/signal_window_factory.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "get_window": {
+          "n_values": 0
+        },
+        "spectral_named_window": {
+          "n_values": 0
+        }
+      },
+      "dimension_defaults": {
+        "get_window": {
+          "n_coefficients": 0
+        },
+        "spectral_named_window": {
+          "n_coefficients": 0
+        }
+      }
+    },
+    "signal_dpss": {
+      "manifests": [
+        "bindings/cabi_config/signal_dpss.json"
+      ],
+      "defaults": {
+        "dpss_native_default": {
+          "solver": "auto",
+          "ratio_method": "auto"
+        },
+        "dpss": {
+          "norm": "l2",
+          "solver": "auto",
+          "ratio_method": "auto"
+        }
+      },
+      "output_dimensions": {
+        "dpss_native_default": {
+          "sample_capacity": 0,
+          "taper_capacity": 0,
+          "ratio_capacity": 0
+        },
+        "dpss": {
+          "sample_capacity": 0,
+          "taper_capacity": 0,
+          "ratio_capacity": 0
+        }
+      }
     }
   },
   "reduction_facades": {

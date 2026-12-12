@@ -174,6 +174,8 @@ Never trade away correctness or provenance merely to add more functions.
   and randomized-rank estimator procedures also opt into the prototype.
   Reviewed Fourier/real-to-real/Hankel forwarding bridges and owned FFT-plan
   bridge procedures also opt into the prototype.
+  Reviewed signal-window forwarding and allocated DPSS-result capacity bridges
+  also opt into the prototype.
   Reviewed real/complex native SVD and QR overloads also opt into the prototype.
   Reviewed real/complex native LU and ordinary/generalized eigenvalue overloads
   also opt into the prototype.

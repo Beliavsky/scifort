@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_dpss_bridge.f90",
+  "module": "scifort_signal_dpss_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_dpss",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_DPSS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "dpss_native_default": {
+      "symbol": "scifort_signal_dpss_dpss_native_default",
+      "dimensions": [
+        {
+          "name": "sample_capacity",
+          "minimum": 0
+        },
+        {
+          "name": "taper_capacity",
+          "minimum": 0
+        },
+        {
+          "name": "ratio_capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "tapers": [
+          "sample_capacity",
+          "taper_capacity"
+        ],
+        "ratios": [
+          "ratio_capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dpss without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "output window length",
+        "nw": "positive time-half-bandwidth product; NW < M/2",
+        "kmax": "number of tapers, default one",
+        "sym": "symmetric (default) or periodic",
+        "solver": "'auto' (default), 'ql', or 'partial'",
+        "ratio_method": "'auto' (default), 'direct', or 'fft'",
+        "tapers": "sample-by-taper columns",
+        "ratios": "caller capacity for spectral concentration ratios",
+        "samples_used": "returned sample count",
+        "tapers_used": "returned taper count",
+        "ratios_used": "returned ratio count",
+        "status": "native status; 9 insufficient capacity",
+        "has_kmax": "0 absent; 1 present",
+        "has_sym": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "kmax": "has_kmax",
+        "sym": "has_sym"
+      },
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "ql": 1,
+          "partial": 2
+        },
+        "ratio_method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      }
+    },
+    "dpss": {
+      "symbol": "scifort_signal_dpss_dpss",
+      "dimensions": [
+        {
+          "name": "sample_capacity",
+          "minimum": 0
+        },
+        {
+          "name": "taper_capacity",
+          "minimum": 0
+        },
+        {
+          "name": "ratio_capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "tapers": [
+          "sample_capacity",
+          "taper_capacity"
+        ],
+        "ratios": [
+          "ratio_capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dpss without copying its numerical implementation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "output window length",
+        "nw": "positive time-half-bandwidth product; NW < M/2",
+        "kmax": "number of tapers, default one",
+        "sym": "symmetric (default) or periodic",
+        "norm": "'l2', 'approximate', or 'subsample'; default l2 with kmax",
+        "solver": "'auto' (default), 'ql', or 'partial'",
+        "ratio_method": "'auto' (default), 'direct', or 'fft'",
+        "tapers": "sample-by-taper columns",
+        "ratios": "caller capacity for spectral concentration ratios",
+        "samples_used": "returned sample count",
+        "tapers_used": "returned taper count",
+        "ratios_used": "returned ratio count",
+        "status": "native status; 9 insufficient capacity",
+        "has_kmax": "0 absent; 1 present",
+        "has_sym": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "kmax": "has_kmax",
+        "sym": "has_sym"
+      },
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "l2": 0,
+          "approximate": 1,
+          "subsample": 2
+        },
+        "solver": {
+          "auto": 0,
+          "ql": 1,
+          "partial": 2
+        },
+        "ratio_method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "sample_capacity": "caller extent or capacity for sample_capacity",
+    "taper_capacity": "caller extent or capacity for taper_capacity",
+    "ratio_capacity": "caller extent or capacity for ratio_capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_dpss_generated.f90",
+    "header": "include/scifort_generated_signal_dpss.h",
+    "coverage": "bindings/cabi_config/signal_dpss_coverage.json",
+    "shape_documentation": "docs/signal_dpss_shapes.md"
+  }
+}

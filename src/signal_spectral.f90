@@ -189,14 +189,16 @@ contains
         end if
     end function gauss_spline
 
-    function get_window(name, n, fftbins, status, parameter, parameter2, coefficients) result(w)
+    recursive function get_window(name, n, fftbins, status, parameter, parameter2, coefficients) result(w)
+        !! n_coefficients=size(coefficients)>=0 when present; no fixed coefficient count is required.
+        !! Successful results have n samples; family-specific scalar validation remains native.
         character(*), intent(in) :: name !! SciPy window family name
         integer, intent(in) :: n !! output length
         logical, intent(in), optional :: fftbins !! periodic if true; default true
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: parameter !! optional shape parameter or DPSS NW
         real(dp), intent(in), optional :: parameter2 !! second shape parameter or exponential center
-        real(dp), intent(in), optional :: coefficients(:) !! general cosine weights
+        real(dp), intent(in), optional :: coefficients(:) !! shape (n_coefficients); general cosine weights
         real(dp), allocatable :: w(:)
         type(dpss_result) :: taper
         integer :: code
@@ -239,14 +241,16 @@ contains
 
     ! Apply the same parameter/family checks for forward and inverse estimators.
     ! This accepts the SciFort spelling of SciPy get_window tuples.
-    function spectral_named_window(name, n, status, parameter, parameter2, &
+    recursive function spectral_named_window(name, n, status, parameter, parameter2, &
+        !! n_coefficients=size(coefficients)>=0 when present; no fixed coefficient count is required.
+        !! Successful results have n samples; family-specific scalar validation remains native.
             coefficients, fftbins) result(w)
         character(*), intent(in) :: name !! named window family
         integer, intent(in) :: n !! required number of window samples
         integer, intent(out) :: status !! success or invalid window/shape parameter
         real(dp), intent(in), optional :: parameter !! first scalar shape parameter
         real(dp), intent(in), optional :: parameter2 !! second scalar shape parameter
-        real(dp), intent(in), optional :: coefficients(:) !! general cosine coefficients
+        real(dp), intent(in), optional :: coefficients(:) !! shape (n_coefficients); general cosine coefficients
         logical, intent(in), optional :: fftbins !! periodic if true (default); symmetric if false
         real(dp), allocatable :: w(:)
 

@@ -5837,3 +5837,8 @@ CSC structure without fixed-capacity output buffers.
 [Boundary-value solver interfaces](../../docs/bvp_c_api.md) add real and complex
 `api.integrate.solve_bvp`, unknown parameters, singular endpoint terms, analytic
 Jacobians, adaptive meshes and owned native dense solution derivatives.
+
+[Signal windows and DPSS tapers](../../docs/signal_windows_c_api.md) add
+`api.signal.windows` and the native named-window factory. Generated record
+adapters preserve DPSS normalization defaults and copy tapers and ratios into
+caller-owned buffers with explicit used sizes.

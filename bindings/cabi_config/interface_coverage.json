@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3026,
+    "array_adapters": 3035,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4324,
-    "python": 4218,
+    "exports": 4333,
+    "python": 4227,
     "scalar": 1192
   },
   "procedures": [
@@ -28279,6 +28279,60 @@
       "python": "semicircular.sf",
       "scalar": "scifort_semicircular_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_signal_dpss_dpss",
+      "module": "scifort_signal_dpss_bridge",
+      "procedure": "dpss",
+      "python": "signal_dpss.dpss"
+    },
+    {
+      "array_adapter": "scifort_signal_dpss_dpss_native_default",
+      "module": "scifort_signal_dpss_bridge",
+      "procedure": "dpss_native_default",
+      "python": "signal_dpss.dpss_native_default"
+    },
+    {
+      "array_adapter": "scifort_signal_window_factory_get_window",
+      "module": "scifort_signal_window_factory_bridge",
+      "procedure": "get_window",
+      "python": "signal_window_factory.get_window"
+    },
+    {
+      "array_adapter": "scifort_signal_window_factory_spectral_named_window",
+      "module": "scifort_signal_window_factory_bridge",
+      "procedure": "spectral_named_window",
+      "python": "signal_window_factory.spectral_named_window"
+    },
+    {
+      "array_adapter": "scifort_signal_windows_chebwin",
+      "module": "scifort_signal_windows_bridge",
+      "procedure": "chebwin",
+      "python": "signal_windows.chebwin"
+    },
+    {
+      "array_adapter": "scifort_signal_windows_general_cosine",
+      "module": "scifort_signal_windows_bridge",
+      "procedure": "general_cosine",
+      "python": "signal_windows.general_cosine"
+    },
+    {
+      "array_adapter": "scifort_signal_windows_kaiser_bessel_derived",
+      "module": "scifort_signal_windows_bridge",
+      "procedure": "kaiser_bessel_derived",
+      "python": "signal_windows.kaiser_bessel_derived"
+    },
+    {
+      "array_adapter": "scifort_signal_windows_taylor",
+      "module": "scifort_signal_windows_bridge",
+      "procedure": "taylor",
+      "python": "signal_windows.taylor"
+    },
+    {
+      "array_adapter": "scifort_signal_windows_window_samples",
+      "module": "scifort_signal_windows_bridge",
+      "procedure": "window_samples",
+      "python": "signal_windows.window_samples"
     },
     {
       "bulk": "scifort_skellam_cdf_vec_f64",

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_windows_extra.f90",
+  "native_module": "scifort_signal_windows_extra",
+  "module": "scifort_signal_windows_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "window_samples",
+      "target": "window_samples",
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "description": "Forward native window_samples without copying its numerical implementation.",
+      "argument_docs": {
+        "name": "SciPy-style window name",
+        "n": "requested sample count",
+        "fftbins": "true for periodic, default true",
+        "parameter": "shape: beta/std/alpha/tau/p",
+        "parameter2": "general Gaussian width or exponential center",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer"
+      },
+      "result_argument": "values",
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    },
+    {
+      "name": "general_cosine",
+      "target": "general_cosine",
+      "shapes": {
+        "coefficients": [
+          "n_coefficients"
+        ],
+        "values": [
+          "n_values"
+        ]
+      },
+      "description": "Forward native general_cosine without copying its numerical implementation.",
+      "argument_docs": {
+        "n": "requested sample count",
+        "coefficients": "cosine-series weights centered at zero",
+        "sym": "symmetric if true, default true",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer"
+      },
+      "result_argument": "values",
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    },
+    {
+      "name": "chebwin",
+      "target": "chebwin",
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "description": "Forward native chebwin without copying its numerical implementation.",
+      "argument_docs": {
+        "n": "requested sample count",
+        "at": "sidelobe attenuation in decibels",
+        "sym": "symmetric if true, default true",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer"
+      },
+      "result_argument": "values",
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    },
+    {
+      "name": "taylor",
+      "target": "taylor",
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "description": "Forward native taylor without copying its numerical implementation.",
+      "argument_docs": {
+        "n": "requested sample count",
+        "nbar": "number of approximately constant sidelobes, default 4",
+        "sll": "sidelobe suppression in dB, default 30",
+        "norm": "normalize peak, default true",
+        "sym": "symmetric if true, default true",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer"
+      },
+      "result_argument": "values",
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    },
+    {
+      "name": "kaiser_bessel_derived",
+      "target": "kaiser_bessel_derived",
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "description": "Forward native kaiser_bessel_derived without copying its numerical implementation.",
+      "argument_docs": {
+        "n": "requested sample count",
+        "beta": "Kaiser shape parameter",
+        "sym": "symmetric if true, default true",
+        "status": "zero on success; 1 if invalid",
+        "values": "allocated native result copied to an exact-size caller buffer"
+      },
+      "result_argument": "values",
+      "notes": [
+        "Caller-owned buffers use the documented extents and column-major layout."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/signal_windows_bridge.f90"
+}

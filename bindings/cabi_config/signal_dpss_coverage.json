@@ -1,0 +1,204 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "m",
+        "nw",
+        "has_kmax",
+        "kmax",
+        "has_sym",
+        "sym",
+        "norm",
+        "solver",
+        "ratio_method",
+        "tapers",
+        "samples_used",
+        "tapers_used",
+        "ratios",
+        "ratios_used",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "approximate": 1,
+          "l2": 0,
+          "subsample": 2
+        },
+        "ratio_method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "solver": {
+          "auto": 0,
+          "partial": 2,
+          "ql": 1
+        }
+      },
+      "dimension_order": [
+        "sample_capacity",
+        "taper_capacity",
+        "ratio_capacity"
+      ],
+      "dimensions": {
+        "ratio_capacity": 0,
+        "sample_capacity": 0,
+        "taper_capacity": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm",
+        "solver",
+        "ratio_method"
+      ],
+      "optional_scalars": {
+        "kmax": "has_kmax",
+        "sym": "has_sym"
+      },
+      "procedure": "dpss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ratio_capacity": {
+            "argument": "ratios",
+            "axis": 1
+          },
+          "sample_capacity": {
+            "argument": "tapers",
+            "axis": 1
+          },
+          "taper_capacity": {
+            "argument": "tapers",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "ratio_capacity": 0,
+          "sample_capacity": 0,
+          "taper_capacity": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ratios": [
+          "ratio_capacity"
+        ],
+        "tapers": [
+          "sample_capacity",
+          "taper_capacity"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dpss_dpss"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "nw",
+        "has_kmax",
+        "kmax",
+        "has_sym",
+        "sym",
+        "solver",
+        "ratio_method",
+        "tapers",
+        "samples_used",
+        "tapers_used",
+        "ratios",
+        "ratios_used",
+        "status"
+      ],
+      "character_inputs": {
+        "ratio_method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "solver": {
+          "auto": 0,
+          "partial": 2,
+          "ql": 1
+        }
+      },
+      "dimension_order": [
+        "sample_capacity",
+        "taper_capacity",
+        "ratio_capacity"
+      ],
+      "dimensions": {
+        "ratio_capacity": 0,
+        "sample_capacity": 0,
+        "taper_capacity": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "solver",
+        "ratio_method"
+      ],
+      "optional_scalars": {
+        "kmax": "has_kmax",
+        "sym": "has_sym"
+      },
+      "procedure": "dpss_native_default",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ratio_capacity": {
+            "argument": "ratios",
+            "axis": 1
+          },
+          "sample_capacity": {
+            "argument": "tapers",
+            "axis": 1
+          },
+          "taper_capacity": {
+            "argument": "tapers",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "ratio_capacity": 0,
+          "sample_capacity": 0,
+          "taper_capacity": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ratios": [
+          "ratio_capacity"
+        ],
+        "tapers": [
+          "sample_capacity",
+          "taper_capacity"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dpss_dpss_native_default"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/signal_dpss_bridge.f90",
+  "source_sha256": "6097ecff1c3270c01f1a8f59ad4f101aa4eec03d7ef443243a1d5fbdfebd86de"
+}

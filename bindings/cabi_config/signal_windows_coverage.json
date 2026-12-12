@@ -1,0 +1,369 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "n",
+        "at",
+        "has_sym",
+        "sym",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_values"
+      ],
+      "dimensions": {
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "sym": "has_sym"
+      },
+      "procedure": "chebwin",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_windows_chebwin"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "coefficients",
+        "has_sym",
+        "sym",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_coefficients",
+        "n_values"
+      ],
+      "dimensions": {
+        "n_coefficients": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "sym": "has_sym"
+      },
+      "procedure": "general_cosine",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coefficients": {
+            "argument": "coefficients",
+            "axis": 1
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coefficients": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "n_coefficients"
+        ],
+        "values": [
+          "n_values"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_windows_general_cosine"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "beta",
+        "has_sym",
+        "sym",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_values"
+      ],
+      "dimensions": {
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "sym": "has_sym"
+      },
+      "procedure": "kaiser_bessel_derived",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_windows_kaiser_bessel_derived"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "has_nbar",
+        "nbar",
+        "has_sll",
+        "sll",
+        "has_norm",
+        "norm",
+        "has_sym",
+        "sym",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_values"
+      ],
+      "dimensions": {
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "norm": {
+          "false": 0,
+          "true": 1
+        },
+        "sym": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nbar": "has_nbar",
+        "norm": "has_norm",
+        "sll": "has_sll",
+        "sym": "has_sym"
+      },
+      "procedure": "taylor",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_windows_taylor"
+      ]
+    },
+    {
+      "arguments": [
+        "name",
+        "n",
+        "has_fftbins",
+        "fftbins",
+        "has_parameter",
+        "parameter",
+        "has_parameter2",
+        "parameter2",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "name": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "n_values"
+      ],
+      "dimensions": {
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "fftbins": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fftbins": "has_fftbins",
+        "parameter": "has_parameter",
+        "parameter2": "has_parameter2"
+      },
+      "procedure": "window_samples",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_windows_window_samples"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/generated/signal_windows_bridge.f90",
+  "source_sha256": "1c2463544ce405a9ba99c2b4fa44489c6c3d6156c00fedf41636deee34f56728"
+}
