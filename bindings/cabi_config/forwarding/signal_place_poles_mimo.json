@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_place_poles_mimo.f90",
+  "native_module": "scifort_signal_place_poles_mimo",
+  "module": "scifort_signal_place_poles_mimo_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_place_poles_mimo_bridge.f90",
+  "entries": [
+    {
+      "name": "place_poles_mimo_nullspace",
+      "target": "place_poles_mimo_nullspace",
+      "description": "Forward native place_poles_mimo_nullspace.",
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "poles": [
+          "n"
+        ],
+        "gain": [
+          "n_gain1",
+          "n_gain2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix (n,n)",
+        "b": "input matrix (n,m)",
+        "poles": "requested poles, conjugate paired",
+        "gain": "feedback K, m by n",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "method": "\"YT\" or \"KNV0\"",
+        "target_rtol": "target relative determinant change",
+        "max_iterations": "maximum determinant-improvement sweeps",
+        "iterations": "number of sweeps performed",
+        "relative_change": "achieved relative determinant change",
+        "det_transfer": "absolute determinant of real transfer matrix",
+        "gain_used1": "required allocated result extent",
+        "gain_used2": "required allocated result extent"
+      },
+      "output_capacity": {
+        "gain": {
+          "sizes": [
+            "gain_used1",
+            "gain_used2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "dimension_minimums": {
+        "n": 1,
+        "m": 1
+      }
+    }
+  ]
+}

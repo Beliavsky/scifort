@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_peaks.f90",
+  "native_module": "scifort_signal_peaks",
+  "module": "scifort_signal_peaks_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_peaks_bridge.f90",
+  "entries": [
+    {
+      "name": "peak_prominences",
+      "target": "peak_prominences",
+      "description": "Forward native peak_prominences.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "peaks": [
+          "n_peaks1"
+        ],
+        "prominences": [
+          "n_prominences1"
+        ],
+        "left_bases": [
+          "n_left_bases1"
+        ],
+        "right_bases": [
+          "n_right_bases1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite, one-dimensional signal",
+        "peaks": "one-based indices at which to measure prominence",
+        "prominences": "vertical contour differences",
+        "left_bases": "nearest left minimum on ties",
+        "right_bases": "nearest right minimum on ties",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "wlen": "centered prominence window, at least 2",
+        "prominences_used1": "required allocated result extent",
+        "left_bases_used1": "required allocated result extent",
+        "right_bases_used1": "required allocated result extent"
+      },
+      "output_capacity": {
+        "prominences": {
+          "sizes": [
+            "prominences_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "left_bases": {
+          "sizes": [
+            "left_bases_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "right_bases": {
+          "sizes": [
+            "right_bases_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "peak_widths",
+      "target": "peak_widths",
+      "description": "Forward native peak_widths.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "peaks": [
+          "n_peaks1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "width_heights": [
+          "n_width_heights1"
+        ],
+        "left_ips": [
+          "n_left_ips1"
+        ],
+        "right_ips": [
+          "n_right_ips1"
+        ],
+        "prominences": [
+          "n_prominences1"
+        ],
+        "left_bases": [
+          "n_left_bases1"
+        ],
+        "right_bases": [
+          "n_right_bases1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite signal",
+        "peaks": "one-based peak indices",
+        "widths": "widths in sample spacings",
+        "width_heights": "height at each width",
+        "left_ips": "fractional one-based positions",
+        "right_ips": "fractional one-based positions",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "rel_height": "fraction of prominence, default 0.5; >= 0",
+        "wlen": "optional window for prominence calculation",
+        "prominences": "precomputed peak prominences",
+        "left_bases": "precomputed one-based left bases",
+        "right_bases": "precomputed one-based right bases",
+        "widths_used1": "required allocated result extent",
+        "width_heights_used1": "required allocated result extent",
+        "left_ips_used1": "required allocated result extent",
+        "right_ips_used1": "required allocated result extent"
+      },
+      "output_capacity": {
+        "widths": {
+          "sizes": [
+            "widths_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "width_heights": {
+          "sizes": [
+            "width_heights_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "left_ips": {
+          "sizes": [
+            "left_ips_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "right_ips": {
+          "sizes": [
+            "right_ips_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "find_peaks",
+      "target": "find_peaks",
+      "description": "Forward native find_peaks.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "height_min_samples": [
+          "n_height_min_samples1"
+        ],
+        "height_max_samples": [
+          "n_height_max_samples1"
+        ],
+        "threshold_min_samples": [
+          "n_threshold_min_samples1"
+        ],
+        "threshold_max_samples": [
+          "n_threshold_max_samples1"
+        ],
+        "prominence_min_samples": [
+          "n_prominence_min_samples1"
+        ],
+        "prominence_max_samples": [
+          "n_prominence_max_samples1"
+        ],
+        "width_min_samples": [
+          "n_width_min_samples1"
+        ],
+        "width_max_samples": [
+          "n_width_max_samples1"
+        ],
+        "plateau_size_min_samples": [
+          "n_plateau_size_min_samples1"
+        ],
+        "plateau_size_max_samples": [
+          "n_plateau_size_max_samples1"
+        ],
+        "out_peaks": [
+          "n_out_peaks1"
+        ],
+        "out_peak_heights": [
+          "n_out_peak_heights1"
+        ],
+        "out_left_thresholds": [
+          "n_out_left_thresholds1"
+        ],
+        "out_right_thresholds": [
+          "n_out_right_thresholds1"
+        ],
+        "out_prominences": [
+          "n_out_prominences1"
+        ],
+        "out_left_bases": [
+          "n_out_left_bases1"
+        ],
+        "out_right_bases": [
+          "n_out_right_bases1"
+        ],
+        "out_widths": [
+          "n_out_widths1"
+        ],
+        "out_width_heights": [
+          "n_out_width_heights1"
+        ],
+        "out_left_ips": [
+          "n_out_left_ips1"
+        ],
+        "out_right_ips": [
+          "n_out_right_ips1"
+        ],
+        "out_plateau_sizes": [
+          "n_out_plateau_sizes1"
+        ],
+        "out_left_edges": [
+          "n_out_left_edges1"
+        ],
+        "out_right_edges": [
+          "n_out_right_edges1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite one-dimensional data",
+        "height_min": "minimum peak height (inclusive)",
+        "height_max": "maximum peak height (inclusive)",
+        "threshold_min": "minimum drop to each immediate neighbor",
+        "threshold_max": "maximum drop to each immediate neighbor",
+        "distance": "minimum spacing between centers, >= 1",
+        "prominence_min": "minimum peak prominence",
+        "prominence_max": "maximum peak prominence",
+        "width_min": "minimum peak width in samples",
+        "width_max": "maximum peak width in samples",
+        "wlen": "local window for prominence or width, >= 2",
+        "rel_height": "width as fraction of prominence, >= 0",
+        "plateau_size_min": "minimum plateau length",
+        "plateau_size_max": "maximum plateau length",
+        "height_min_samples": "per-sample inclusive lower height",
+        "height_max_samples": "per-sample inclusive upper height",
+        "threshold_min_samples": "per-sample lower neighbor drop",
+        "threshold_max_samples": "per-sample upper neighbor drop",
+        "prominence_min_samples": "per-sample lower prominence",
+        "prominence_max_samples": "per-sample upper prominence",
+        "width_min_samples": "per-sample lower width",
+        "width_max_samples": "per-sample upper width",
+        "plateau_size_min_samples": "per-sample lower plateau length",
+        "plateau_size_max_samples": "per-sample upper plateau length",
+        "height_open": "return peak heights without filtering",
+        "threshold_open": "return neighbor drops without filtering",
+        "prominence_open": "return prominence and bases",
+        "width_open": "return widths and prominence details",
+        "plateau_size_open": "return flat-top lengths and edges",
+        "out_peaks": "native peaks result",
+        "out_peaks_used1": "required result extent",
+        "out_peak_heights": "native peak_heights result",
+        "out_peak_heights_used1": "required result extent",
+        "out_left_thresholds": "native left_thresholds result",
+        "out_left_thresholds_used1": "required result extent",
+        "out_right_thresholds": "native right_thresholds result",
+        "out_right_thresholds_used1": "required result extent",
+        "out_prominences": "native prominences result",
+        "out_prominences_used1": "required result extent",
+        "out_left_bases": "native left_bases result",
+        "out_left_bases_used1": "required result extent",
+        "out_right_bases": "native right_bases result",
+        "out_right_bases_used1": "required result extent",
+        "out_widths": "native widths result",
+        "out_widths_used1": "required result extent",
+        "out_width_heights": "native width_heights result",
+        "out_width_heights_used1": "required result extent",
+        "out_left_ips": "native left_ips result",
+        "out_left_ips_used1": "required result extent",
+        "out_right_ips": "native right_ips result",
+        "out_right_ips_used1": "required result extent",
+        "out_plateau_sizes": "native plateau_sizes result",
+        "out_plateau_sizes_used1": "required result extent",
+        "out_left_edges": "native left_edges result",
+        "out_left_edges_used1": "required result extent",
+        "out_right_edges": "native right_edges result",
+        "out_right_edges_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "result_record": {
+        "source": "src/signal_peaks.f90",
+        "module": "scifort_signal_peaks",
+        "type": "peak_result",
+        "status": "status",
+        "fields": {
+          "peaks": {
+            "argument": "out_peaks",
+            "sizes": [
+              "out_peaks_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "peak_heights": {
+            "argument": "out_peak_heights",
+            "sizes": [
+              "out_peak_heights_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "left_thresholds": {
+            "argument": "out_left_thresholds",
+            "sizes": [
+              "out_left_thresholds_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "right_thresholds": {
+            "argument": "out_right_thresholds",
+            "sizes": [
+              "out_right_thresholds_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "prominences": {
+            "argument": "out_prominences",
+            "sizes": [
+              "out_prominences_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "left_bases": {
+            "argument": "out_left_bases",
+            "sizes": [
+              "out_left_bases_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "right_bases": {
+            "argument": "out_right_bases",
+            "sizes": [
+              "out_right_bases_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "widths": {
+            "argument": "out_widths",
+            "sizes": [
+              "out_widths_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "width_heights": {
+            "argument": "out_width_heights",
+            "sizes": [
+              "out_width_heights_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "left_ips": {
+            "argument": "out_left_ips",
+            "sizes": [
+              "out_left_ips_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "right_ips": {
+            "argument": "out_right_ips",
+            "sizes": [
+              "out_right_ips_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "plateau_sizes": {
+            "argument": "out_plateau_sizes",
+            "sizes": [
+              "out_plateau_sizes_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "left_edges": {
+            "argument": "out_left_edges",
+            "sizes": [
+              "out_left_edges_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "right_edges": {
+            "argument": "out_right_edges",
+            "sizes": [
+              "out_right_edges_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    }
+  ]
+}

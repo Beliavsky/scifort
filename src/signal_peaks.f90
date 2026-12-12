@@ -34,8 +34,9 @@ module scifort_signal_peaks
 
 contains
 
-    pure logical function valid_sample_bound(values, n) result(valid)
-        real(dp), intent(in), optional :: values(:) !! per-sample interval endpoint
+    recursive pure logical function valid_sample_bound(values, n) result(valid)
+        !! When present, values must have the caller-provided nonnegative length n.
+        real(dp), intent(in), optional :: values(:) !! shape (n); per-sample interval endpoint
         integer, intent(in) :: n !! signal length
 
         valid = .true.
@@ -46,13 +47,15 @@ contains
     end function valid_sample_bound
 
 
-    pure subroutine peak_prominences(x, peaks, prominences, left_bases, right_bases, &
+    recursive pure subroutine peak_prominences(x, peaks, prominences, left_bases, right_bases, &
             status, wlen)
-        real(dp), intent(in) :: x(:) !! finite, one-dimensional signal
-        integer, intent(in) :: peaks(:) !! one-based indices at which to measure prominence
-        real(dp), allocatable, intent(out) :: prominences(:) !! vertical contour differences
-        integer, allocatable, intent(out) :: left_bases(:) !! nearest left minimum on ties
-        integer, allocatable, intent(out) :: right_bases(:) !! nearest right minimum on ties
+        !! nx=size(x)>=0; np=size(peaks)>=0; every peak index is in 1..nx.
+        !! All successful allocated outputs have np entries.
+        real(dp), intent(in) :: x(:) !! shape (nx); finite, one-dimensional signal
+        integer, intent(in) :: peaks(:) !! shape (np); one-based indices at which to measure prominence
+        real(dp), allocatable, intent(out) :: prominences(:) !! shape (np); vertical contour differences
+        integer, allocatable, intent(out) :: left_bases(:) !! shape (np); nearest left minimum on ties
+        integer, allocatable, intent(out) :: right_bases(:) !! shape (np); nearest right minimum on ties
         integer, intent(out) :: status !! zero on success, one for invalid input
         integer, intent(in), optional :: wlen !! centered prominence window, at least 2
 
@@ -103,20 +106,24 @@ contains
         status = peak_status_success
     end subroutine peak_prominences
 
-    pure subroutine peak_widths(x, peaks, widths, width_heights, left_ips, right_ips, &
+    recursive pure subroutine peak_widths(x, peaks, widths, width_heights, left_ips, right_ips, &
             status, rel_height, wlen, prominences, left_bases, right_bases)
-        real(dp), intent(in) :: x(:) !! finite signal
-        integer, intent(in) :: peaks(:) !! one-based peak indices
-        real(dp), allocatable, intent(out) :: widths(:) !! widths in sample spacings
-        real(dp), allocatable, intent(out) :: width_heights(:) !! height at each width
-        real(dp), allocatable, intent(out) :: left_ips(:) !! fractional one-based positions
-        real(dp), allocatable, intent(out) :: right_ips(:) !! fractional one-based positions
+        !! nx=size(x)>=0; np=size(peaks)>=0; every peak index is in 1..nx.
+        !! All successful allocated outputs have np entries.
+        !! Cached prominence/base lengths must be np only when all three are supplied.
+        !! Then 1<=left_bases<=peaks<=right_bases<=nx; partial cached data is ignored.
+        real(dp), intent(in) :: x(:) !! shape (nx); finite signal
+        integer, intent(in) :: peaks(:) !! shape (np); one-based peak indices
+        real(dp), allocatable, intent(out) :: widths(:) !! shape (np); widths in sample spacings
+        real(dp), allocatable, intent(out) :: width_heights(:) !! shape (np); height at each width
+        real(dp), allocatable, intent(out) :: left_ips(:) !! shape (np); fractional one-based positions
+        real(dp), allocatable, intent(out) :: right_ips(:) !! shape (np); fractional one-based positions
         integer, intent(out) :: status !! zero on success
         real(dp), intent(in), optional :: rel_height !! fraction of prominence, default 0.5; >= 0
         integer, intent(in), optional :: wlen !! optional window for prominence calculation
-        real(dp), intent(in), optional :: prominences(:) !! precomputed peak prominences
-        integer, intent(in), optional :: left_bases(:) !! precomputed one-based left bases
-        integer, intent(in), optional :: right_bases(:) !! precomputed one-based right bases
+        real(dp), intent(in), optional :: prominences(:) !! shape (np); precomputed peak prominences
+        integer, intent(in), optional :: left_bases(:) !! shape (np); precomputed one-based left bases
+        integer, intent(in), optional :: right_bases(:) !! shape (np); precomputed one-based right bases
 
         integer :: i, k, np, p, ierr
         integer, allocatable :: lb(:), rb(:)
@@ -182,7 +189,7 @@ contains
         status = peak_status_success
     end subroutine peak_widths
 
-    pure function find_peaks(x, height_min, height_max, threshold_min, threshold_max, &
+    recursive pure function find_peaks(x, height_min, height_max, threshold_min, threshold_max, &
             distance, prominence_min, prominence_max, width_min, width_max, &
             wlen, rel_height, plateau_size_min, plateau_size_max, &
             height_min_samples, height_max_samples, threshold_min_samples, &
@@ -190,7 +197,8 @@ contains
             width_min_samples, width_max_samples, plateau_size_min_samples, &
             plateau_size_max_samples, height_open, threshold_open, &
             prominence_open, width_open, plateau_size_open) result(res)
-        real(dp), intent(in) :: x(:) !! finite one-dimensional data
+        !! nx=size(x)>=0; every present per-sample bound must also have nx entries.
+        real(dp), intent(in) :: x(:) !! shape (nx); finite one-dimensional data
         real(dp), intent(in), optional :: height_min !! minimum peak height (inclusive)
         real(dp), intent(in), optional :: height_max !! maximum peak height (inclusive)
         real(dp), intent(in), optional :: threshold_min !! minimum drop to each immediate neighbor
@@ -204,16 +212,16 @@ contains
         real(dp), intent(in), optional :: rel_height !! width as fraction of prominence, >= 0
         integer, intent(in), optional :: plateau_size_min !! minimum plateau length
         integer, intent(in), optional :: plateau_size_max !! maximum plateau length
-        real(dp), intent(in), optional :: height_min_samples(:) !! per-sample inclusive lower height
-        real(dp), intent(in), optional :: height_max_samples(:) !! per-sample inclusive upper height
-        real(dp), intent(in), optional :: threshold_min_samples(:) !! per-sample lower neighbor drop
-        real(dp), intent(in), optional :: threshold_max_samples(:) !! per-sample upper neighbor drop
-        real(dp), intent(in), optional :: prominence_min_samples(:) !! per-sample lower prominence
-        real(dp), intent(in), optional :: prominence_max_samples(:) !! per-sample upper prominence
-        real(dp), intent(in), optional :: width_min_samples(:) !! per-sample lower width
-        real(dp), intent(in), optional :: width_max_samples(:) !! per-sample upper width
-        real(dp), intent(in), optional :: plateau_size_min_samples(:) !! per-sample lower plateau length
-        real(dp), intent(in), optional :: plateau_size_max_samples(:) !! per-sample upper plateau length
+        real(dp), intent(in), optional :: height_min_samples(:) !! shape (nx); per-sample inclusive lower height
+        real(dp), intent(in), optional :: height_max_samples(:) !! shape (nx); per-sample inclusive upper height
+        real(dp), intent(in), optional :: threshold_min_samples(:) !! shape (nx); per-sample lower neighbor drop
+        real(dp), intent(in), optional :: threshold_max_samples(:) !! shape (nx); per-sample upper neighbor drop
+        real(dp), intent(in), optional :: prominence_min_samples(:) !! shape (nx); per-sample lower prominence
+        real(dp), intent(in), optional :: prominence_max_samples(:) !! shape (nx); per-sample upper prominence
+        real(dp), intent(in), optional :: width_min_samples(:) !! shape (nx); per-sample lower width
+        real(dp), intent(in), optional :: width_max_samples(:) !! shape (nx); per-sample upper width
+        real(dp), intent(in), optional :: plateau_size_min_samples(:) !! shape (nx); per-sample lower plateau length
+        real(dp), intent(in), optional :: plateau_size_max_samples(:) !! shape (nx); per-sample upper plateau length
         ! An open interval (None, None) requests measurements but does not
         ! filter peak positions. A true flag is equivalent to SciPy's open
         ! interval for that property; ordinary scalar/array filters still apply.

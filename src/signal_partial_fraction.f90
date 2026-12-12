@@ -48,12 +48,12 @@ module scifort_signal_partial_fraction
 
 contains
 
-    pure logical function finite_complex(v) result(ok)
+    recursive pure logical function finite_complex(v) result(ok)
         complex(dp), intent(in) :: v(:) !! values to check
         ok = all(ieee_is_finite(real(v,dp))) .and. all(ieee_is_finite(aimag(v)))
     end function finite_complex
 
-    function trim_poly(v, digital) result(out)
+    recursive function trim_poly(v, digital) result(out)
         complex(dp), intent(in) :: v(:) !! input coefficient vector
         logical, intent(in) :: digital !! trim trailing zeros if true
         complex(dp), allocatable :: out(:)
@@ -75,7 +75,7 @@ contains
         out = v(first:last)
     end function trim_poly
 
-    pure function multiply_poly(a, b) result(c)
+    recursive pure function multiply_poly(a, b) result(c)
         complex(dp), intent(in) :: a(:) !! first polynomial
         complex(dp), intent(in) :: b(:) !! second polynomial
         complex(dp), allocatable :: c(:)
@@ -94,11 +94,13 @@ contains
         end do
     end function multiply_poly
 
-    subroutine divide_desc(b, a, q, rem)
-        complex(dp), intent(in) :: b(:) !! dividend, descending powers
-        complex(dp), intent(in) :: a(:) !! divisor, descending powers and nonzero a(1)
-        complex(dp), allocatable, intent(out) :: q(:) !! polynomial quotient
-        complex(dp), allocatable, intent(out) :: rem(:) !! remainder
+    recursive subroutine divide_desc(b, a, q, rem)
+        !! nb=size(b)>=0; na=size(a)>=1; a(1) is nonzero.
+        !! nq=max(0,nb-na+1); nr=min(nb,na-1) are the allocated output lengths.
+        complex(dp), intent(in) :: b(:) !! shape (nb); dividend, descending powers
+        complex(dp), intent(in) :: a(:) !! shape (na); divisor, descending powers and nonzero a(1)
+        complex(dp), allocatable, intent(out) :: q(:) !! shape (nq); polynomial quotient
+        complex(dp), allocatable, intent(out) :: rem(:) !! shape (nr); remainder
         complex(dp), allocatable :: temp(:)
         integer :: i, nq
 
@@ -117,7 +119,7 @@ contains
         rem = temp(nq+1:)
     end subroutine divide_desc
 
-    pure logical function less_pole(x, y) result(less)
+    recursive pure logical function less_pole(x, y) result(less)
         complex(dp), intent(in) :: x !! first pole
         complex(dp), intent(in) :: y !! second pole
         real(dp) :: ax, ay
@@ -133,13 +135,14 @@ contains
         end if
     end function less_pole
 
-    subroutine group_poles(p, tolerance, rtype, sort_first, unique, counts, ok)
-        complex(dp), intent(in) :: p(:) !! poles, with near-duplicates adjacent when not sorting
+    recursive subroutine group_poles(p, tolerance, rtype, sort_first, unique, counts, ok)
+        !! np=size(p)>=0; successful outputs share ng groups with 0<=ng<=np.
+        complex(dp), intent(in) :: p(:) !! shape (np); poles, with near-duplicates adjacent when not sorting
         real(dp), intent(in) :: tolerance !! absolute grouping tolerance
         character(*), intent(in) :: rtype !! representative choice
         logical, intent(in) :: sort_first !! sort by magnitude for forward transforms
-        complex(dp), allocatable, intent(out) :: unique(:) !! representative of each group
-        integer, allocatable, intent(out) :: counts(:) !! group multiplicities
+        complex(dp), allocatable, intent(out) :: unique(:) !! shape (ng); representative of each group
+        integer, allocatable, intent(out) :: counts(:) !! shape (ng); group multiplicities
         logical, intent(out) :: ok !! true when grouping arguments are valid
         complex(dp), allocatable :: work(:)
         complex(dp) :: item, representative
@@ -206,9 +209,11 @@ contains
         ok = .true.
     end subroutine group_poles
 
-    function factor_product(unique, counts, omit_group, omit_powers) result(out)
-        complex(dp), intent(in) :: unique(:) !! distinct pole representatives
-        integer, intent(in) :: counts(:) !! multiplicities
+    recursive function factor_product(unique, counts, omit_group, omit_powers) result(out)
+        !! ng=size(unique)>=0; counts has ng nonnegative multiplicities.
+        !! When supplied together, omit_group is in 1..ng and omit_powers is within its count.
+        complex(dp), intent(in) :: unique(:) !! shape (ng); distinct pole representatives
+        integer, intent(in) :: counts(:) !! shape (ng); multiplicities
         integer, intent(in), optional :: omit_group !! group to reduce by omit_powers
         integer, intent(in), optional :: omit_powers !! number of factors to omit
         complex(dp), allocatable :: out(:)
@@ -228,10 +233,11 @@ contains
         end do
     end function factor_product
 
-    subroutine solve_complex(a, b, x, ok)
-        complex(dp), intent(in) :: a(:,:) !! nonsingular coefficient matrix
-        complex(dp), intent(in) :: b(:) !! right-hand side
-        complex(dp), allocatable, intent(out) :: x(:) !! solution
+    recursive subroutine solve_complex(a, b, x, ok)
+        !! n=size(b)>=0; empty systems are permitted; x has n entries.
+        complex(dp), intent(in) :: a(:,:) !! shape (n,n); nonsingular coefficient matrix
+        complex(dp), intent(in) :: b(:) !! shape (n); right-hand side
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); solution
         logical, intent(out) :: ok !! true for finite nonsingular solution
         complex(dp), allocatable :: work(:,:), rhs(:), temp_row(:)
         complex(dp) :: ratio, temp
@@ -269,45 +275,50 @@ contains
         ok = finite_complex(x)
     end subroutine solve_complex
 
-    function residue_real(b,a,tol,rtype) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
+    recursive function residue_real(b,a,tol,rtype) result(out)
+        !! nb=size(b)>=0; na=size(a)>=1; polynomial lengths are independent.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
         real(dp), intent(in), optional :: tol !! pole grouping tolerance, default 1e-3
         character(*), intent(in), optional :: rtype !! avg, min or max representative
         type(partial_fraction_result) :: out
         out = residue_core(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),.false.,tol,rtype)
     end function residue_real
 
-    function residue_complex(b,a,tol,rtype) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
+    recursive function residue_complex(b,a,tol,rtype) result(out)
+        !! nb=size(b)>=0; na=size(a)>=1; polynomial lengths are independent.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
         real(dp), intent(in), optional :: tol !! pole grouping tolerance, default 1e-3
         character(*), intent(in), optional :: rtype !! avg, min or max representative
         type(partial_fraction_result) :: out
         out = residue_core(b,a,.false.,tol,rtype)
     end function residue_complex
 
-    function residuez_real(b,a,tol,rtype) result(out)
-        real(dp), intent(in) :: b(:) !! numerator, ascending powers of z**(-1)
-        real(dp), intent(in) :: a(:) !! denominator, ascending powers of z**(-1)
+    recursive function residuez_real(b,a,tol,rtype) result(out)
+        !! nb=size(b)>=0; na=size(a)>=1; polynomial lengths are independent.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator, ascending powers of z**(-1)
+        real(dp), intent(in) :: a(:) !! shape (na); denominator, ascending powers of z**(-1)
         real(dp), intent(in), optional :: tol !! pole grouping tolerance, default 1e-3
         character(*), intent(in), optional :: rtype !! avg, min or max representative
         type(partial_fraction_result) :: out
         out = residue_core(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),.true.,tol,rtype)
     end function residuez_real
 
-    function residuez_complex(b,a,tol,rtype) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator, ascending powers of z**(-1)
-        complex(dp), intent(in) :: a(:) !! denominator, ascending powers of z**(-1)
+    recursive function residuez_complex(b,a,tol,rtype) result(out)
+        !! nb=size(b)>=0; na=size(a)>=1; polynomial lengths are independent.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator, ascending powers of z**(-1)
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator, ascending powers of z**(-1)
         real(dp), intent(in), optional :: tol !! pole grouping tolerance, default 1e-3
         character(*), intent(in), optional :: rtype !! avg, min or max representative
         type(partial_fraction_result) :: out
         out = residue_core(b,a,.true.,tol,rtype)
     end function residuez_complex
 
-    function residue_core(b,a,digital,tol,rtype) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
+    recursive function residue_core(b,a,digital,tol,rtype) result(out)
+        !! nb=size(b)>=0; na=size(a)>=1; polynomial lengths are independent.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
         logical, intent(in) :: digital !! true for z-inverse coefficients
         real(dp), intent(in), optional :: tol !! absolute grouping tolerance
         character(*), intent(in), optional :: rtype !! grouping representative
@@ -409,10 +420,12 @@ contains
         out%status = partial_fraction_success
     end function residue_core
 
-    function invres_complex(r,p,k,tol,rtype) result(out)
-        complex(dp), intent(in) :: r(:) !! residues, ascending inverse pole powers
-        complex(dp), intent(in) :: p(:) !! corresponding poles
-        complex(dp), intent(in), optional :: k(:) !! direct polynomial coefficients
+    recursive function invres_complex(r,p,k,tol,rtype) result(out)
+        !! np=size(r)=size(p)>=0; nk=size(k)>=0 when k is supplied.
+        !! An absent optional direct polynomial is the empty polynomial.
+        complex(dp), intent(in) :: r(:) !! shape (np); residues, ascending inverse pole powers
+        complex(dp), intent(in) :: p(:) !! shape (np); corresponding poles
+        complex(dp), intent(in), optional :: k(:) !! shape (nk); direct polynomial coefficients
         real(dp), intent(in), optional :: tol !! pole grouping tolerance
         character(*), intent(in), optional :: rtype !! avg, min or max representative
         type(partial_fraction_tf_result) :: out
@@ -422,20 +435,24 @@ contains
         out = inverse_core(r,p,direct,.false.,tol,rtype)
     end function invres_complex
 
-    function invres_real_direct(r,p,k,tol,rtype) result(out)
-        complex(dp), intent(in) :: r(:) !! residues
-        complex(dp), intent(in) :: p(:) !! poles
-        real(dp), intent(in) :: k(:) !! real direct polynomial coefficients
+    recursive function invres_real_direct(r,p,k,tol,rtype) result(out)
+        !! np=size(r)=size(p)>=0; nk=size(k)>=0 when k is supplied.
+        !! An absent optional direct polynomial is the empty polynomial.
+        complex(dp), intent(in) :: r(:) !! shape (np); residues
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
+        real(dp), intent(in) :: k(:) !! shape (nk); real direct polynomial coefficients
         real(dp), intent(in), optional :: tol !! pole grouping tolerance
         character(*), intent(in), optional :: rtype !! avg, min or max representative
         type(partial_fraction_tf_result) :: out
         out = inverse_core(r,p,cmplx(k,0.0_dp,dp),.false.,tol,rtype)
     end function invres_real_direct
 
-    function invresz_complex(r,p,k,tol,rtype) result(out)
-        complex(dp), intent(in) :: r(:) !! residues, ascending inverse pole powers
-        complex(dp), intent(in) :: p(:) !! corresponding poles
-        complex(dp), intent(in), optional :: k(:) !! direct delay polynomial coefficients
+    recursive function invresz_complex(r,p,k,tol,rtype) result(out)
+        !! np=size(r)=size(p)>=0; nk=size(k)>=0 when k is supplied.
+        !! An absent optional direct polynomial is the empty polynomial.
+        complex(dp), intent(in) :: r(:) !! shape (np); residues, ascending inverse pole powers
+        complex(dp), intent(in) :: p(:) !! shape (np); corresponding poles
+        complex(dp), intent(in), optional :: k(:) !! shape (nk); direct delay polynomial coefficients
         real(dp), intent(in), optional :: tol !! pole grouping tolerance
         character(*), intent(in), optional :: rtype !! avg, min or max representative
         type(partial_fraction_tf_result) :: out
@@ -445,20 +462,24 @@ contains
         out = inverse_core(r,p,direct,.true.,tol,rtype)
     end function invresz_complex
 
-    function invresz_real_direct(r,p,k,tol,rtype) result(out)
-        complex(dp), intent(in) :: r(:) !! residues
-        complex(dp), intent(in) :: p(:) !! poles
-        real(dp), intent(in) :: k(:) !! real direct delay polynomial coefficients
+    recursive function invresz_real_direct(r,p,k,tol,rtype) result(out)
+        !! np=size(r)=size(p)>=0; nk=size(k)>=0 when k is supplied.
+        !! An absent optional direct polynomial is the empty polynomial.
+        complex(dp), intent(in) :: r(:) !! shape (np); residues
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
+        real(dp), intent(in) :: k(:) !! shape (nk); real direct delay polynomial coefficients
         real(dp), intent(in), optional :: tol !! pole grouping tolerance
         character(*), intent(in), optional :: rtype !! avg, min or max representative
         type(partial_fraction_tf_result) :: out
         out = inverse_core(r,p,cmplx(k,0.0_dp,dp),.true.,tol,rtype)
     end function invresz_real_direct
 
-    function inverse_core(r,p,k,digital,tol,rtype) result(out)
-        complex(dp), intent(in) :: r(:) !! residues
-        complex(dp), intent(in) :: p(:) !! grouped poles
-        complex(dp), intent(in) :: k(:) !! direct polynomial coefficients
+    recursive function inverse_core(r,p,k,digital,tol,rtype) result(out)
+        !! np=size(r)=size(p)>=0; nk=size(k)>=0 when k is supplied.
+        !! An absent optional direct polynomial is the empty polynomial.
+        complex(dp), intent(in) :: r(:) !! shape (np); residues
+        complex(dp), intent(in) :: p(:) !! shape (np); grouped poles
+        complex(dp), intent(in) :: k(:) !! shape (nk); direct polynomial coefficients
         logical, intent(in) :: digital !! true for negative powers of z
         real(dp), intent(in), optional :: tol !! pole grouping tolerance
         character(*), intent(in), optional :: rtype !! grouping representative

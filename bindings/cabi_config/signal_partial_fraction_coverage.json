@@ -1,0 +1,895 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "r",
+        "p",
+        "has_k",
+        "k",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "status"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "max": 4,
+          "maximum": 5,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3
+        }
+      },
+      "complex_arrays": {
+        "k": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "p": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_r1",
+        "n_p1",
+        "n_k1",
+        "n_out_b1",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_k1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_p1": 0,
+        "n_r1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "k": "has_k"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "invres_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_k1": {
+            "argument": "k",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_k1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_p1": 0,
+          "n_r1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "n_k1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "r": [
+          "n_r1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_partial_fraction_invres_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "r",
+        "p",
+        "k",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "status"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "max": 4,
+          "maximum": 5,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3
+        }
+      },
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "p": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_r1",
+        "n_p1",
+        "n_k1",
+        "n_out_b1",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_k1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_p1": 0,
+        "n_r1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "invres_real_direct",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_k1": {
+            "argument": "k",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_k1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_p1": 0,
+          "n_r1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "n_k1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "r": [
+          "n_r1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_partial_fraction_invres_real_direct"
+      ]
+    },
+    {
+      "arguments": [
+        "r",
+        "p",
+        "has_k",
+        "k",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "status"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "max": 4,
+          "maximum": 5,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3
+        }
+      },
+      "complex_arrays": {
+        "k": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "p": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_r1",
+        "n_p1",
+        "n_k1",
+        "n_out_b1",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_k1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_p1": 0,
+        "n_r1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "k": "has_k"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "invresz_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_k1": {
+            "argument": "k",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_k1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_p1": 0,
+          "n_r1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "n_k1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "r": [
+          "n_r1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_partial_fraction_invresz_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "r",
+        "p",
+        "k",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "status"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "max": 4,
+          "maximum": 5,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3
+        }
+      },
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "p": "interleaved_f64",
+        "r": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_r1",
+        "n_p1",
+        "n_k1",
+        "n_out_b1",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_k1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_p1": 0,
+        "n_r1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "invresz_real_direct",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_k1": {
+            "argument": "k",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_k1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_p1": 0,
+          "n_r1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "n_k1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "r": [
+          "n_r1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_partial_fraction_invresz_real_direct"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "out_residues",
+        "out_residues_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_direct",
+        "out_direct_used1",
+        "status"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "max": 4,
+          "maximum": 5,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_direct": "interleaved_f64",
+        "out_poles": "interleaved_f64",
+        "out_residues": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_residues1",
+        "n_out_poles1",
+        "n_out_direct1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_direct1": 0,
+        "n_out_poles1": 0,
+        "n_out_residues1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "residue_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_direct1": {
+            "argument": "out_direct",
+            "axis": 1
+          },
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_residues1": {
+            "argument": "out_residues",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_direct1": 0,
+          "n_out_poles1": 0,
+          "n_out_residues1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_partial_fraction_residue_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "out_residues",
+        "out_residues_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_direct",
+        "out_direct_used1",
+        "status"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "max": 4,
+          "maximum": 5,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3
+        }
+      },
+      "complex_arrays": {
+        "out_direct": "interleaved_f64",
+        "out_poles": "interleaved_f64",
+        "out_residues": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_residues1",
+        "n_out_poles1",
+        "n_out_direct1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_direct1": 0,
+        "n_out_poles1": 0,
+        "n_out_residues1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "residue_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_direct1": {
+            "argument": "out_direct",
+            "axis": 1
+          },
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_residues1": {
+            "argument": "out_residues",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_direct1": 0,
+          "n_out_poles1": 0,
+          "n_out_residues1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_partial_fraction_residue_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "out_residues",
+        "out_residues_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_direct",
+        "out_direct_used1",
+        "status"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "max": 4,
+          "maximum": 5,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_direct": "interleaved_f64",
+        "out_poles": "interleaved_f64",
+        "out_residues": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_residues1",
+        "n_out_poles1",
+        "n_out_direct1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_direct1": 0,
+        "n_out_poles1": 0,
+        "n_out_residues1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "residuez_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_direct1": {
+            "argument": "out_direct",
+            "axis": 1
+          },
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_residues1": {
+            "argument": "out_residues",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_direct1": 0,
+          "n_out_poles1": 0,
+          "n_out_residues1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_partial_fraction_residuez_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "out_residues",
+        "out_residues_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_direct",
+        "out_direct_used1",
+        "status"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "max": 4,
+          "maximum": 5,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3
+        }
+      },
+      "complex_arrays": {
+        "out_direct": "interleaved_f64",
+        "out_poles": "interleaved_f64",
+        "out_residues": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_residues1",
+        "n_out_poles1",
+        "n_out_direct1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_direct1": 0,
+        "n_out_poles1": 0,
+        "n_out_residues1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "residuez_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_direct1": {
+            "argument": "out_direct",
+            "axis": 1
+          },
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_residues1": {
+            "argument": "out_residues",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_direct1": 0,
+          "n_out_poles1": 0,
+          "n_out_residues1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_partial_fraction_residuez_real"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/signal_partial_fraction_bridge.f90",
+  "source_sha256": "5dbe9766bc2284146b0a17f58bcd10715fdb13e38b26f3622d257692a467441f"
+}

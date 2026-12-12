@@ -30,10 +30,12 @@ module scifort_signal_place_poles
     end interface
     public :: place_poles
 contains
-    function place_poles_real(a, b, poles, method, rtol, maxiter) result(out)
-        real(dp), intent(in) :: a(:,:) !! real state matrix, shape n by n
-        real(dp), intent(in) :: b(:,:) !! real control matrix, shape n by m
-        real(dp), intent(in) :: poles(:) !! desired real closed-loop poles
+    recursive function place_poles_real(a, b, poles, method, rtol, maxiter) result(out)
+        !! n=size(a,1)>=1; m=size(b,2)>=1; A is square and B has n rows.
+        !! size(poles)=n; complex poles occur in conjugate pairs.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); real state matrix, shape n by n
+        real(dp), intent(in) :: b(:,:) !! shape (n,m); real control matrix, shape n by m
+        real(dp), intent(in) :: poles(:) !! shape (n); desired real closed-loop poles
         character(len=*), optional, intent(in) :: method !! "YT" (default) or "KNV0"
         real(dp), optional, intent(in) :: rtol !! determinant convergence target (1e-3)
         integer, optional, intent(in) :: maxiter !! maximum number of sweeps (30)
@@ -41,10 +43,12 @@ contains
         out = place_poles_complex(a,b,cmplx(poles,0.0_dp,dp),method,rtol,maxiter)
     end function place_poles_real
 
-    function place_poles_complex(a, b, poles, method, rtol, maxiter) result(out)
-        real(dp), intent(in) :: a(:,:) !! real state matrix, shape n by n
-        real(dp), intent(in) :: b(:,:) !! real control matrix, shape n by m
-        complex(dp), intent(in) :: poles(:) !! desired real poles and conjugate pairs
+    recursive function place_poles_complex(a, b, poles, method, rtol, maxiter) result(out)
+        !! n=size(a,1)>=1; m=size(b,2)>=1; A is square and B has n rows.
+        !! size(poles)=n; complex poles occur in conjugate pairs.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); real state matrix, shape n by n
+        real(dp), intent(in) :: b(:,:) !! shape (n,m); real control matrix, shape n by m
+        complex(dp), intent(in) :: poles(:) !! shape (n); desired real poles and conjugate pairs
         character(len=*), optional, intent(in) :: method !! "YT" (default) or "KNV0"
         real(dp), optional, intent(in) :: rtol !! convergence threshold
         integer, optional, intent(in) :: maxiter !! iteration limit
@@ -203,10 +207,11 @@ contains
         out%status = pole_status_success
     end function place_poles_complex
 
-    subroutine solve_real(a, rhs, x, ok)
-        real(dp), intent(in) :: a(:,:) !! n by n coefficient matrix
-        real(dp), intent(in) :: rhs(:,:) !! n by p right-hand sides
-        real(dp), allocatable, intent(out) :: x(:,:) !! solution matrix
+    recursive subroutine solve_real(a, rhs, x, ok)
+        !! n=size(a,1)>=1; p=size(rhs,2)>=0; output x has this shape on success.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); n by n coefficient matrix
+        real(dp), intent(in) :: rhs(:,:) !! shape (n,p); n by p right-hand sides
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (n,p); solution matrix
         logical, intent(out) :: ok !! true if numerically nonsingular
         real(dp), allocatable :: mat(:,:), work(:,:), swap(:)
         real(dp) :: t, tol

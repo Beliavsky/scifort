@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_place_poles_mimo_bridge.f90",
+  "module": "scifort_signal_place_poles_mimo_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_place_poles_mimo",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_PLACE_POLES_MIMO_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "place_poles_mimo_nullspace": {
+      "symbol": "scifort_signal_poles_mimo_nullspace",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n_gain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gain2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "poles": [
+          "n"
+        ],
+        "gain": [
+          "n_gain1",
+          "n_gain2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native place_poles_mimo_nullspace.",
+      "argument_docs": {
+        "a": "state matrix (n,n)",
+        "b": "input matrix (n,m)",
+        "poles": "requested poles, conjugate paired",
+        "gain": "feedback K, m by n",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "method": "\"YT\" or \"KNV0\"",
+        "target_rtol": "target relative determinant change",
+        "max_iterations": "maximum determinant-improvement sweeps",
+        "iterations": "number of sweeps performed",
+        "relative_change": "achieved relative determinant change",
+        "det_transfer": "absolute determinant of real transfer matrix",
+        "gain_used1": "required allocated result extent",
+        "gain_used2": "required allocated result extent"
+      },
+      "character_inputs": {
+        "method": {
+          "YT": 0,
+          "KNV0": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "caller extent or result capacity",
+    "m": "caller extent or result capacity",
+    "n_gain1": "caller extent or result capacity",
+    "n_gain2": "caller extent or result capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_place_poles_mimo_generated.f90",
+    "header": "include/scifort_generated_signal_place_poles_mimo.h",
+    "coverage": "bindings/cabi_config/signal_place_poles_mimo_coverage.json",
+    "shape_documentation": "docs/signal_place_poles_mimo_shapes.md"
+  }
+}

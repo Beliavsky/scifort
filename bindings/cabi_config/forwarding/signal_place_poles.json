@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_place_poles.f90",
+  "native_module": "scifort_signal_place_poles",
+  "module": "scifort_signal_place_poles_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_place_poles_bridge.f90",
+  "entries": [
+    {
+      "name": "place_poles_real",
+      "target": "place_poles",
+      "description": "Forward native place_poles_real.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "poles": [
+          "n_poles1"
+        ],
+        "out_gain_matrix": [
+          "n_out_gain_matrix1",
+          "n_out_gain_matrix2"
+        ],
+        "out_requested_poles": [
+          "n_out_requested_poles1"
+        ]
+      },
+      "argument_docs": {
+        "a": "real state matrix, shape n by n",
+        "b": "real control matrix, shape n by m",
+        "poles": "desired real closed-loop poles",
+        "method": "\"YT\" (default) or \"KNV0\"",
+        "rtol": "determinant convergence target (1e-3)",
+        "maxiter": "maximum number of sweeps (30)",
+        "out_gain_matrix": "native gain_matrix result",
+        "out_gain_matrix_used1": "required result extent",
+        "out_gain_matrix_used2": "required result extent",
+        "out_requested_poles": "native requested_poles result",
+        "out_requested_poles_used1": "required result extent",
+        "out_nb_iter": "native nb_iter result",
+        "out_rtol": "native rtol result",
+        "out_det_transfer": "native det_transfer result",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "place_poles_real",
+      "result_record": {
+        "source": "src/signal_place_poles.f90",
+        "module": "scifort_signal_place_poles",
+        "type": "pole_placement_result",
+        "status": "status",
+        "fields": {
+          "gain_matrix": {
+            "argument": "out_gain_matrix",
+            "sizes": [
+              "out_gain_matrix_used1",
+              "out_gain_matrix_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "requested_poles": {
+            "argument": "out_requested_poles",
+            "sizes": [
+              "out_requested_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "nb_iter": {
+            "argument": "out_nb_iter",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "rtol": {
+            "argument": "out_rtol",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "det_transfer": {
+            "argument": "out_det_transfer",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "place_poles_complex",
+      "target": "place_poles",
+      "description": "Forward native place_poles_complex.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "poles": [
+          "n_poles1"
+        ],
+        "out_gain_matrix": [
+          "n_out_gain_matrix1",
+          "n_out_gain_matrix2"
+        ],
+        "out_requested_poles": [
+          "n_out_requested_poles1"
+        ]
+      },
+      "argument_docs": {
+        "a": "real state matrix, shape n by n",
+        "b": "real control matrix, shape n by m",
+        "poles": "desired real poles and conjugate pairs",
+        "method": "\"YT\" (default) or \"KNV0\"",
+        "rtol": "convergence threshold",
+        "maxiter": "iteration limit",
+        "out_gain_matrix": "native gain_matrix result",
+        "out_gain_matrix_used1": "required result extent",
+        "out_gain_matrix_used2": "required result extent",
+        "out_requested_poles": "native requested_poles result",
+        "out_requested_poles_used1": "required result extent",
+        "out_nb_iter": "native nb_iter result",
+        "out_rtol": "native rtol result",
+        "out_det_transfer": "native det_transfer result",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "place_poles_complex",
+      "result_record": {
+        "source": "src/signal_place_poles.f90",
+        "module": "scifort_signal_place_poles",
+        "type": "pole_placement_result",
+        "status": "status",
+        "fields": {
+          "gain_matrix": {
+            "argument": "out_gain_matrix",
+            "sizes": [
+              "out_gain_matrix_used1",
+              "out_gain_matrix_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "requested_poles": {
+            "argument": "out_requested_poles",
+            "sizes": [
+              "out_requested_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "nb_iter": {
+            "argument": "out_nb_iter",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "rtol": {
+            "argument": "out_rtol",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "det_transfer": {
+            "argument": "out_det_transfer",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ]
+}

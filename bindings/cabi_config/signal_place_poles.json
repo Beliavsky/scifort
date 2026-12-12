@@ -1,0 +1,225 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_place_poles_bridge.f90",
+  "module": "scifort_signal_place_poles_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_place_poles",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_PLACE_POLES_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "place_poles_real": {
+      "symbol": "scifort_signal_place_poles_place_poles_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_poles1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_gain_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_gain_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_requested_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "poles": [
+          "n_poles1"
+        ],
+        "out_gain_matrix": [
+          "n_out_gain_matrix1",
+          "n_out_gain_matrix2"
+        ],
+        "out_requested_poles": [
+          "n_out_requested_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native place_poles_real.",
+      "argument_docs": {
+        "a": "real state matrix, shape n by n",
+        "b": "real control matrix, shape n by m",
+        "poles": "desired real closed-loop poles",
+        "method": "\"YT\" (default) or \"KNV0\"",
+        "rtol": "determinant convergence target (1e-3)",
+        "maxiter": "maximum number of sweeps (30)",
+        "out_gain_matrix": "native gain_matrix result",
+        "out_gain_matrix_used1": "required result extent",
+        "out_gain_matrix_used2": "required result extent",
+        "out_requested_poles": "native requested_poles result",
+        "out_requested_poles_used1": "required result extent",
+        "out_nb_iter": "native nb_iter result",
+        "out_rtol": "native rtol result",
+        "out_det_transfer": "native det_transfer result",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_method": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter"
+      },
+      "character_inputs": {
+        "method": {
+          "YT": 0,
+          "yt": 1,
+          "Yt": 2,
+          "yT": 3,
+          "KNV0": 4,
+          "knv0": 5,
+          "Knv0": 6
+        }
+      }
+    },
+    "place_poles_complex": {
+      "symbol": "scifort_signal_place_poles_place_poles_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_poles1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_gain_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_gain_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_requested_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "poles": [
+          "n_poles1"
+        ],
+        "out_gain_matrix": [
+          "n_out_gain_matrix1",
+          "n_out_gain_matrix2"
+        ],
+        "out_requested_poles": [
+          "n_out_requested_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native place_poles_complex.",
+      "argument_docs": {
+        "a": "real state matrix, shape n by n",
+        "b": "real control matrix, shape n by m",
+        "poles": "desired real poles and conjugate pairs",
+        "method": "\"YT\" (default) or \"KNV0\"",
+        "rtol": "convergence threshold",
+        "maxiter": "iteration limit",
+        "out_gain_matrix": "native gain_matrix result",
+        "out_gain_matrix_used1": "required result extent",
+        "out_gain_matrix_used2": "required result extent",
+        "out_requested_poles": "native requested_poles result",
+        "out_requested_poles_used1": "required result extent",
+        "out_nb_iter": "native nb_iter result",
+        "out_rtol": "native rtol result",
+        "out_det_transfer": "native det_transfer result",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_method": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter"
+      },
+      "character_inputs": {
+        "method": {
+          "YT": 0,
+          "yt": 1,
+          "Yt": 2,
+          "yT": 3,
+          "KNV0": 4,
+          "knv0": 5,
+          "Knv0": 6
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_a1": "caller extent or result capacity",
+    "n_a2": "caller extent or result capacity",
+    "n_b1": "caller extent or result capacity",
+    "n_b2": "caller extent or result capacity",
+    "n_poles1": "caller extent or result capacity",
+    "n_out_gain_matrix1": "caller extent or result capacity",
+    "n_out_gain_matrix2": "caller extent or result capacity",
+    "n_out_requested_poles1": "caller extent or result capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_place_poles_generated.f90",
+    "header": "include/scifort_generated_signal_place_poles.h",
+    "coverage": "bindings/cabi_config/signal_place_poles_coverage.json",
+    "shape_documentation": "docs/signal_place_poles_shapes.md"
+  }
+}

@@ -22,6 +22,7 @@ from ._signal_utilities import UTILITY_GROUPS
 from ._filter_design import DESIGN_GROUPS
 from ._state_space import STATE_GROUPS
 from ._lti_frequency import FREQUENCY_GROUPS
+from ._signal_tools import SIGNAL_TOOL_GROUPS, PolePlacementResult
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
@@ -66,7 +67,7 @@ class Scifort(API):
         self.signal = Signal({name:getattr(self,name) for name in
             SIGNAL_GROUPS+SPECTRAL_GROUPS+MULTIDIM_SPECTRAL_GROUPS+INVERSE_STFT_GROUPS+
             STREAM_GROUPS+SHORT_TIME_FFT_GROUPS+CONVOLUTION_GROUPS+FILTERING_GROUPS+
-            UTILITY_GROUPS+DESIGN_GROUPS+STATE_GROUPS+FREQUENCY_GROUPS})
+            UTILITY_GROUPS+DESIGN_GROUPS+STATE_GROUPS+FREQUENCY_GROUPS+SIGNAL_TOOL_GROUPS})
         self.exponnorm = Exponnorm(self._library)
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
@@ -158,7 +159,7 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
            'PoissonBinomialBatch', 'NormalInverseGammaBatch',
            'Scores', 'PowerTransforms', 'BinnedStatisticResult', 'ArrayResult', 'MultipleComparisonResult',
-           'RandomState', 'GaussianKDE', 'QMCEngine',
+           'PolePlacementResult', 'RandomState', 'GaussianKDE', 'QMCEngine',
            'QMCMultinomial', 'QMCNormal', 'PoissonDisk',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult',
            'ODEResult', 'DenseSolution']

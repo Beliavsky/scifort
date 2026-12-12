@@ -1,0 +1,664 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "has_height_min",
+        "height_min",
+        "has_height_max",
+        "height_max",
+        "has_threshold_min",
+        "threshold_min",
+        "has_threshold_max",
+        "threshold_max",
+        "has_distance",
+        "distance",
+        "has_prominence_min",
+        "prominence_min",
+        "has_prominence_max",
+        "prominence_max",
+        "has_width_min",
+        "width_min",
+        "has_width_max",
+        "width_max",
+        "has_wlen",
+        "wlen",
+        "has_rel_height",
+        "rel_height",
+        "has_plateau_size_min",
+        "plateau_size_min",
+        "has_plateau_size_max",
+        "plateau_size_max",
+        "has_height_min_samples",
+        "height_min_samples",
+        "has_height_max_samples",
+        "height_max_samples",
+        "has_threshold_min_samples",
+        "threshold_min_samples",
+        "has_threshold_max_samples",
+        "threshold_max_samples",
+        "has_prominence_min_samples",
+        "prominence_min_samples",
+        "has_prominence_max_samples",
+        "prominence_max_samples",
+        "has_width_min_samples",
+        "width_min_samples",
+        "has_width_max_samples",
+        "width_max_samples",
+        "has_plateau_size_min_samples",
+        "plateau_size_min_samples",
+        "has_plateau_size_max_samples",
+        "plateau_size_max_samples",
+        "has_height_open",
+        "height_open",
+        "has_threshold_open",
+        "threshold_open",
+        "has_prominence_open",
+        "prominence_open",
+        "has_width_open",
+        "width_open",
+        "has_plateau_size_open",
+        "plateau_size_open",
+        "out_peaks",
+        "out_peaks_used1",
+        "out_peak_heights",
+        "out_peak_heights_used1",
+        "out_left_thresholds",
+        "out_left_thresholds_used1",
+        "out_right_thresholds",
+        "out_right_thresholds_used1",
+        "out_prominences",
+        "out_prominences_used1",
+        "out_left_bases",
+        "out_left_bases_used1",
+        "out_right_bases",
+        "out_right_bases_used1",
+        "out_widths",
+        "out_widths_used1",
+        "out_width_heights",
+        "out_width_heights_used1",
+        "out_left_ips",
+        "out_left_ips_used1",
+        "out_right_ips",
+        "out_right_ips_used1",
+        "out_plateau_sizes",
+        "out_plateau_sizes_used1",
+        "out_left_edges",
+        "out_left_edges_used1",
+        "out_right_edges",
+        "out_right_edges_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_height_min_samples1",
+        "n_height_max_samples1",
+        "n_threshold_min_samples1",
+        "n_threshold_max_samples1",
+        "n_prominence_min_samples1",
+        "n_prominence_max_samples1",
+        "n_width_min_samples1",
+        "n_width_max_samples1",
+        "n_plateau_size_min_samples1",
+        "n_plateau_size_max_samples1",
+        "n_out_peaks1",
+        "n_out_peak_heights1",
+        "n_out_left_thresholds1",
+        "n_out_right_thresholds1",
+        "n_out_prominences1",
+        "n_out_left_bases1",
+        "n_out_right_bases1",
+        "n_out_widths1",
+        "n_out_width_heights1",
+        "n_out_left_ips1",
+        "n_out_right_ips1",
+        "n_out_plateau_sizes1",
+        "n_out_left_edges1",
+        "n_out_right_edges1"
+      ],
+      "dimensions": {
+        "n_height_max_samples1": 0,
+        "n_height_min_samples1": 0,
+        "n_out_left_bases1": 0,
+        "n_out_left_edges1": 0,
+        "n_out_left_ips1": 0,
+        "n_out_left_thresholds1": 0,
+        "n_out_peak_heights1": 0,
+        "n_out_peaks1": 0,
+        "n_out_plateau_sizes1": 0,
+        "n_out_prominences1": 0,
+        "n_out_right_bases1": 0,
+        "n_out_right_edges1": 0,
+        "n_out_right_ips1": 0,
+        "n_out_right_thresholds1": 0,
+        "n_out_width_heights1": 0,
+        "n_out_widths1": 0,
+        "n_plateau_size_max_samples1": 0,
+        "n_plateau_size_min_samples1": 0,
+        "n_prominence_max_samples1": 0,
+        "n_prominence_min_samples1": 0,
+        "n_threshold_max_samples1": 0,
+        "n_threshold_min_samples1": 0,
+        "n_width_max_samples1": 0,
+        "n_width_min_samples1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "height_open": {
+          "false": 0,
+          "true": 1
+        },
+        "plateau_size_open": {
+          "false": 0,
+          "true": 1
+        },
+        "prominence_open": {
+          "false": 0,
+          "true": 1
+        },
+        "threshold_open": {
+          "false": 0,
+          "true": 1
+        },
+        "width_open": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "height_max_samples": "has_height_max_samples",
+        "height_min_samples": "has_height_min_samples",
+        "plateau_size_max_samples": "has_plateau_size_max_samples",
+        "plateau_size_min_samples": "has_plateau_size_min_samples",
+        "prominence_max_samples": "has_prominence_max_samples",
+        "prominence_min_samples": "has_prominence_min_samples",
+        "threshold_max_samples": "has_threshold_max_samples",
+        "threshold_min_samples": "has_threshold_min_samples",
+        "width_max_samples": "has_width_max_samples",
+        "width_min_samples": "has_width_min_samples"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "distance": "has_distance",
+        "height_max": "has_height_max",
+        "height_min": "has_height_min",
+        "height_open": "has_height_open",
+        "plateau_size_max": "has_plateau_size_max",
+        "plateau_size_min": "has_plateau_size_min",
+        "plateau_size_open": "has_plateau_size_open",
+        "prominence_max": "has_prominence_max",
+        "prominence_min": "has_prominence_min",
+        "prominence_open": "has_prominence_open",
+        "rel_height": "has_rel_height",
+        "threshold_max": "has_threshold_max",
+        "threshold_min": "has_threshold_min",
+        "threshold_open": "has_threshold_open",
+        "width_max": "has_width_max",
+        "width_min": "has_width_min",
+        "width_open": "has_width_open",
+        "wlen": "has_wlen"
+      },
+      "procedure": "find_peaks",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_height_max_samples1": {
+            "argument": "height_max_samples",
+            "axis": 1
+          },
+          "n_height_min_samples1": {
+            "argument": "height_min_samples",
+            "axis": 1
+          },
+          "n_out_left_bases1": {
+            "argument": "out_left_bases",
+            "axis": 1
+          },
+          "n_out_left_edges1": {
+            "argument": "out_left_edges",
+            "axis": 1
+          },
+          "n_out_left_ips1": {
+            "argument": "out_left_ips",
+            "axis": 1
+          },
+          "n_out_left_thresholds1": {
+            "argument": "out_left_thresholds",
+            "axis": 1
+          },
+          "n_out_peak_heights1": {
+            "argument": "out_peak_heights",
+            "axis": 1
+          },
+          "n_out_peaks1": {
+            "argument": "out_peaks",
+            "axis": 1
+          },
+          "n_out_plateau_sizes1": {
+            "argument": "out_plateau_sizes",
+            "axis": 1
+          },
+          "n_out_prominences1": {
+            "argument": "out_prominences",
+            "axis": 1
+          },
+          "n_out_right_bases1": {
+            "argument": "out_right_bases",
+            "axis": 1
+          },
+          "n_out_right_edges1": {
+            "argument": "out_right_edges",
+            "axis": 1
+          },
+          "n_out_right_ips1": {
+            "argument": "out_right_ips",
+            "axis": 1
+          },
+          "n_out_right_thresholds1": {
+            "argument": "out_right_thresholds",
+            "axis": 1
+          },
+          "n_out_width_heights1": {
+            "argument": "out_width_heights",
+            "axis": 1
+          },
+          "n_out_widths1": {
+            "argument": "out_widths",
+            "axis": 1
+          },
+          "n_plateau_size_max_samples1": {
+            "argument": "plateau_size_max_samples",
+            "axis": 1
+          },
+          "n_plateau_size_min_samples1": {
+            "argument": "plateau_size_min_samples",
+            "axis": 1
+          },
+          "n_prominence_max_samples1": {
+            "argument": "prominence_max_samples",
+            "axis": 1
+          },
+          "n_prominence_min_samples1": {
+            "argument": "prominence_min_samples",
+            "axis": 1
+          },
+          "n_threshold_max_samples1": {
+            "argument": "threshold_max_samples",
+            "axis": 1
+          },
+          "n_threshold_min_samples1": {
+            "argument": "threshold_min_samples",
+            "axis": 1
+          },
+          "n_width_max_samples1": {
+            "argument": "width_max_samples",
+            "axis": 1
+          },
+          "n_width_min_samples1": {
+            "argument": "width_min_samples",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_height_max_samples1": 0,
+          "n_height_min_samples1": 0,
+          "n_out_left_bases1": 0,
+          "n_out_left_edges1": 0,
+          "n_out_left_ips1": 0,
+          "n_out_left_thresholds1": 0,
+          "n_out_peak_heights1": 0,
+          "n_out_peaks1": 0,
+          "n_out_plateau_sizes1": 0,
+          "n_out_prominences1": 0,
+          "n_out_right_bases1": 0,
+          "n_out_right_edges1": 0,
+          "n_out_right_ips1": 0,
+          "n_out_right_thresholds1": 0,
+          "n_out_width_heights1": 0,
+          "n_out_widths1": 0,
+          "n_plateau_size_max_samples1": 0,
+          "n_plateau_size_min_samples1": 0,
+          "n_prominence_max_samples1": 0,
+          "n_prominence_min_samples1": 0,
+          "n_threshold_max_samples1": 0,
+          "n_threshold_min_samples1": 0,
+          "n_width_max_samples1": 0,
+          "n_width_min_samples1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "height_max_samples": [
+          "n_height_max_samples1"
+        ],
+        "height_min_samples": [
+          "n_height_min_samples1"
+        ],
+        "out_left_bases": [
+          "n_out_left_bases1"
+        ],
+        "out_left_edges": [
+          "n_out_left_edges1"
+        ],
+        "out_left_ips": [
+          "n_out_left_ips1"
+        ],
+        "out_left_thresholds": [
+          "n_out_left_thresholds1"
+        ],
+        "out_peak_heights": [
+          "n_out_peak_heights1"
+        ],
+        "out_peaks": [
+          "n_out_peaks1"
+        ],
+        "out_plateau_sizes": [
+          "n_out_plateau_sizes1"
+        ],
+        "out_prominences": [
+          "n_out_prominences1"
+        ],
+        "out_right_bases": [
+          "n_out_right_bases1"
+        ],
+        "out_right_edges": [
+          "n_out_right_edges1"
+        ],
+        "out_right_ips": [
+          "n_out_right_ips1"
+        ],
+        "out_right_thresholds": [
+          "n_out_right_thresholds1"
+        ],
+        "out_width_heights": [
+          "n_out_width_heights1"
+        ],
+        "out_widths": [
+          "n_out_widths1"
+        ],
+        "plateau_size_max_samples": [
+          "n_plateau_size_max_samples1"
+        ],
+        "plateau_size_min_samples": [
+          "n_plateau_size_min_samples1"
+        ],
+        "prominence_max_samples": [
+          "n_prominence_max_samples1"
+        ],
+        "prominence_min_samples": [
+          "n_prominence_min_samples1"
+        ],
+        "threshold_max_samples": [
+          "n_threshold_max_samples1"
+        ],
+        "threshold_min_samples": [
+          "n_threshold_min_samples1"
+        ],
+        "width_max_samples": [
+          "n_width_max_samples1"
+        ],
+        "width_min_samples": [
+          "n_width_min_samples1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_peaks_find_peaks"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "peaks",
+        "prominences",
+        "left_bases",
+        "right_bases",
+        "status",
+        "has_wlen",
+        "wlen",
+        "prominences_used1",
+        "left_bases_used1",
+        "right_bases_used1"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_peaks1",
+        "n_prominences1",
+        "n_left_bases1",
+        "n_right_bases1"
+      ],
+      "dimensions": {
+        "n_left_bases1": 0,
+        "n_peaks1": 0,
+        "n_prominences1": 0,
+        "n_right_bases1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "wlen": "has_wlen"
+      },
+      "procedure": "peak_prominences",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_left_bases1": {
+            "argument": "left_bases",
+            "axis": 1
+          },
+          "n_peaks1": {
+            "argument": "peaks",
+            "axis": 1
+          },
+          "n_prominences1": {
+            "argument": "prominences",
+            "axis": 1
+          },
+          "n_right_bases1": {
+            "argument": "right_bases",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_left_bases1": 0,
+          "n_peaks1": 0,
+          "n_prominences1": 0,
+          "n_right_bases1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left_bases": [
+          "n_left_bases1"
+        ],
+        "peaks": [
+          "n_peaks1"
+        ],
+        "prominences": [
+          "n_prominences1"
+        ],
+        "right_bases": [
+          "n_right_bases1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_peaks_peak_prominences"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "peaks",
+        "widths",
+        "width_heights",
+        "left_ips",
+        "right_ips",
+        "status",
+        "has_rel_height",
+        "rel_height",
+        "has_wlen",
+        "wlen",
+        "has_prominences",
+        "prominences",
+        "has_left_bases",
+        "left_bases",
+        "has_right_bases",
+        "right_bases",
+        "widths_used1",
+        "width_heights_used1",
+        "left_ips_used1",
+        "right_ips_used1"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_peaks1",
+        "n_widths1",
+        "n_width_heights1",
+        "n_left_ips1",
+        "n_right_ips1",
+        "n_prominences1",
+        "n_left_bases1",
+        "n_right_bases1"
+      ],
+      "dimensions": {
+        "n_left_bases1": 0,
+        "n_left_ips1": 0,
+        "n_peaks1": 0,
+        "n_prominences1": 0,
+        "n_right_bases1": 0,
+        "n_right_ips1": 0,
+        "n_width_heights1": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "left_bases": "has_left_bases",
+        "prominences": "has_prominences",
+        "right_bases": "has_right_bases"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rel_height": "has_rel_height",
+        "wlen": "has_wlen"
+      },
+      "procedure": "peak_widths",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_left_bases1": {
+            "argument": "left_bases",
+            "axis": 1
+          },
+          "n_left_ips1": {
+            "argument": "left_ips",
+            "axis": 1
+          },
+          "n_peaks1": {
+            "argument": "peaks",
+            "axis": 1
+          },
+          "n_prominences1": {
+            "argument": "prominences",
+            "axis": 1
+          },
+          "n_right_bases1": {
+            "argument": "right_bases",
+            "axis": 1
+          },
+          "n_right_ips1": {
+            "argument": "right_ips",
+            "axis": 1
+          },
+          "n_width_heights1": {
+            "argument": "width_heights",
+            "axis": 1
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_left_bases1": 0,
+          "n_left_ips1": 0,
+          "n_peaks1": 0,
+          "n_prominences1": 0,
+          "n_right_bases1": 0,
+          "n_right_ips1": 0,
+          "n_width_heights1": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left_bases": [
+          "n_left_bases1"
+        ],
+        "left_ips": [
+          "n_left_ips1"
+        ],
+        "peaks": [
+          "n_peaks1"
+        ],
+        "prominences": [
+          "n_prominences1"
+        ],
+        "right_bases": [
+          "n_right_bases1"
+        ],
+        "right_ips": [
+          "n_right_ips1"
+        ],
+        "width_heights": [
+          "n_width_heights1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_peaks_peak_widths"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/generated/signal_peaks_bridge.f90",
+  "source_sha256": "a811568fae1567e0d48fbf902ee23cbe3233f97ab9b12285472ad8e3db119609"
+}

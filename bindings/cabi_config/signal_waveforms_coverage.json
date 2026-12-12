@@ -1,0 +1,374 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "t",
+        "f0",
+        "t1",
+        "f1",
+        "has_method",
+        "method",
+        "has_phi",
+        "phi",
+        "has_vertex_zero",
+        "vertex_zero",
+        "status",
+        "value"
+      ],
+      "character_inputs": {
+        "method": {
+          "hyp": 10,
+          "hyperbolic": 9,
+          "li": 2,
+          "lin": 1,
+          "linear": 0,
+          "lo": 8,
+          "log": 7,
+          "logarithmic": 6,
+          "q": 5,
+          "quad": 4,
+          "quadratic": 3
+        }
+      },
+      "dimension_order": [
+        "n_t1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "vertex_zero": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "phi": "has_phi",
+        "vertex_zero": "has_vertex_zero"
+      },
+      "procedure": "chirp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_waveforms_chirp"
+      ]
+    },
+    {
+      "arguments": [
+        "t",
+        "f0",
+        "t1",
+        "f1",
+        "has_method",
+        "method",
+        "has_phi",
+        "phi",
+        "has_vertex_zero",
+        "vertex_zero",
+        "status",
+        "value"
+      ],
+      "character_inputs": {
+        "method": {
+          "hyp": 10,
+          "hyperbolic": 9,
+          "li": 2,
+          "lin": 1,
+          "linear": 0,
+          "lo": 8,
+          "log": 7,
+          "logarithmic": 6,
+          "q": 5,
+          "quad": 4,
+          "quadratic": 3
+        }
+      },
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_t1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "vertex_zero": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "phi": "has_phi",
+        "vertex_zero": "has_vertex_zero"
+      },
+      "procedure": "chirp_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_waveforms_chirp_complex"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "quadrature",
+        "envelope"
+      ],
+      "arguments": [
+        "t",
+        "has_fc",
+        "fc",
+        "has_bw",
+        "bw",
+        "has_bwr",
+        "bwr",
+        "quadrature",
+        "envelope",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_quadrature1",
+        "n_envelope1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_envelope1": 0,
+        "n_quadrature1": 0,
+        "n_t1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bw": "has_bw",
+        "bwr": "has_bwr",
+        "fc": "has_fc"
+      },
+      "output_error_status": 9,
+      "procedure": "gausspulse",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_envelope1": {
+            "argument": "envelope",
+            "axis": 1
+          },
+          "n_quadrature1": {
+            "argument": "quadrature",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_envelope1": 0,
+          "n_quadrature1": 0,
+          "n_t1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "envelope": [
+          "n_envelope1"
+        ],
+        "quadrature": [
+          "n_quadrature1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_waveforms_gausspulse"
+      ]
+    },
+    {
+      "arguments": [
+        "has_fc",
+        "fc",
+        "has_bw",
+        "bw",
+        "has_bwr",
+        "bwr",
+        "has_tpr",
+        "tpr",
+        "status",
+        "value"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bw": "has_bw",
+        "bwr": "has_bwr",
+        "fc": "has_fc",
+        "tpr": "has_tpr"
+      },
+      "procedure": "gausspulse_cutoff",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_waveforms_gausspulse_cutoff"
+      ]
+    },
+    {
+      "arguments": [
+        "t",
+        "poly",
+        "has_phi",
+        "phi",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_poly1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_poly1": 0,
+        "n_t1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "phi": "has_phi"
+      },
+      "procedure": "sweep_poly",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_poly1": {
+            "argument": "poly",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_poly1": 0,
+          "n_t1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "poly": [
+          "n_poly1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_waveforms_sweep_poly"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/generated/signal_waveforms_bridge.f90",
+  "source_sha256": "8a0b0059e5a3c576a4eccd4b379b7cb311c2df7895313c630fbc70151c9e8f7b"
+}

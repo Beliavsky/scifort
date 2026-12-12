@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3886,
+    "array_adapters": 3913,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5188,
-    "python": 5078,
+    "exports": 5215,
+    "python": 5105,
     "scalar": 1192
   },
   "procedures": [
@@ -31681,6 +31681,126 @@
       "python": "signal_overlap_checks.check_nola_values"
     },
     {
+      "array_adapter": "scifort_signal_partial_fraction_invres_complex",
+      "module": "scifort_signal_partial_fraction_bridge",
+      "procedure": "invres_complex",
+      "python": "signal_partial_fraction.invres_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_partial_fraction_invres_real_direct",
+      "module": "scifort_signal_partial_fraction_bridge",
+      "procedure": "invres_real_direct",
+      "python": "signal_partial_fraction.invres_real_direct"
+    },
+    {
+      "array_adapter": "scifort_signal_partial_fraction_invresz_complex",
+      "module": "scifort_signal_partial_fraction_bridge",
+      "procedure": "invresz_complex",
+      "python": "signal_partial_fraction.invresz_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_partial_fraction_invresz_real_direct",
+      "module": "scifort_signal_partial_fraction_bridge",
+      "procedure": "invresz_real_direct",
+      "python": "signal_partial_fraction.invresz_real_direct"
+    },
+    {
+      "array_adapter": "scifort_signal_partial_fraction_residue_complex",
+      "module": "scifort_signal_partial_fraction_bridge",
+      "procedure": "residue_complex",
+      "python": "signal_partial_fraction.residue_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_partial_fraction_residue_real",
+      "module": "scifort_signal_partial_fraction_bridge",
+      "procedure": "residue_real",
+      "python": "signal_partial_fraction.residue_real"
+    },
+    {
+      "array_adapter": "scifort_signal_partial_fraction_residuez_complex",
+      "module": "scifort_signal_partial_fraction_bridge",
+      "procedure": "residuez_complex",
+      "python": "signal_partial_fraction.residuez_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_partial_fraction_residuez_real",
+      "module": "scifort_signal_partial_fraction_bridge",
+      "procedure": "residuez_real",
+      "python": "signal_partial_fraction.residuez_real"
+    },
+    {
+      "array_adapter": "scifort_signal_peaks_find_peaks",
+      "module": "scifort_signal_peaks_bridge",
+      "procedure": "find_peaks",
+      "python": "signal_peaks.find_peaks"
+    },
+    {
+      "array_adapter": "scifort_signal_peaks_peak_prominences",
+      "module": "scifort_signal_peaks_bridge",
+      "procedure": "peak_prominences",
+      "python": "signal_peaks.peak_prominences"
+    },
+    {
+      "array_adapter": "scifort_signal_peaks_peak_widths",
+      "module": "scifort_signal_peaks_bridge",
+      "procedure": "peak_widths",
+      "python": "signal_peaks.peak_widths"
+    },
+    {
+      "array_adapter": "scifort_signal_periodic_sawtooth_array",
+      "module": "scifort_signal_periodic_bridge",
+      "procedure": "sawtooth_array",
+      "python": "signal_periodic.sawtooth_array"
+    },
+    {
+      "array_adapter": "scifort_signal_periodic_sawtooth_scalar",
+      "module": "scifort_signal_periodic_bridge",
+      "procedure": "sawtooth_scalar",
+      "python": "signal_periodic.sawtooth_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_periodic_square_array",
+      "module": "scifort_signal_periodic_bridge",
+      "procedure": "square_array",
+      "python": "signal_periodic.square_array"
+    },
+    {
+      "array_adapter": "scifort_signal_periodic_square_scalar",
+      "module": "scifort_signal_periodic_bridge",
+      "procedure": "square_scalar",
+      "python": "signal_periodic.square_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_periodic_unit_impulse_1d",
+      "module": "scifort_signal_periodic_bridge",
+      "procedure": "unit_impulse_1d",
+      "python": "signal_periodic.unit_impulse_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_periodic_unit_impulse_2d",
+      "module": "scifort_signal_periodic_bridge",
+      "procedure": "unit_impulse_2d",
+      "python": "signal_periodic.unit_impulse_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_place_poles_place_poles_complex",
+      "module": "scifort_signal_place_poles_bridge",
+      "procedure": "place_poles_complex",
+      "python": "signal_place_poles.place_poles_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_place_poles_place_poles_real",
+      "module": "scifort_signal_place_poles_bridge",
+      "procedure": "place_poles_real",
+      "python": "signal_place_poles.place_poles_real"
+    },
+    {
+      "array_adapter": "scifort_signal_poles_mimo_nullspace",
+      "module": "scifort_signal_place_poles_mimo_bridge",
+      "procedure": "place_poles_mimo_nullspace",
+      "python": "signal_place_poles_mimo.place_poles_mimo_nullspace"
+    },
+    {
       "array_adapter": "scifort_signal_polynomial_savgol_coeffs",
       "module": "scifort_signal_polynomial_bridge",
       "procedure": "savgol_coeffs",
@@ -33335,6 +33455,48 @@
       "module": "scifort_signal_timefreq_nd_bridge",
       "procedure": "stft_real",
       "python": "signal_timefreq_nd.stft_real"
+    },
+    {
+      "array_adapter": "scifort_signal_unique_roots_unique_roots_complex",
+      "module": "scifort_signal_unique_roots_bridge",
+      "procedure": "unique_roots_complex",
+      "python": "signal_unique_roots.unique_roots_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_unique_roots_unique_roots_real",
+      "module": "scifort_signal_unique_roots_bridge",
+      "procedure": "unique_roots_real",
+      "python": "signal_unique_roots.unique_roots_real"
+    },
+    {
+      "array_adapter": "scifort_signal_waveforms_chirp",
+      "module": "scifort_signal_waveforms_bridge",
+      "procedure": "chirp",
+      "python": "signal_waveforms.chirp"
+    },
+    {
+      "array_adapter": "scifort_signal_waveforms_chirp_complex",
+      "module": "scifort_signal_waveforms_bridge",
+      "procedure": "chirp_complex",
+      "python": "signal_waveforms.chirp_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_waveforms_gausspulse",
+      "module": "scifort_signal_waveforms_bridge",
+      "procedure": "gausspulse",
+      "python": "signal_waveforms.gausspulse"
+    },
+    {
+      "array_adapter": "scifort_signal_waveforms_gausspulse_cutoff",
+      "module": "scifort_signal_waveforms_bridge",
+      "procedure": "gausspulse_cutoff",
+      "python": "signal_waveforms.gausspulse_cutoff"
+    },
+    {
+      "array_adapter": "scifort_signal_waveforms_sweep_poly",
+      "module": "scifort_signal_waveforms_bridge",
+      "procedure": "sweep_poly",
+      "python": "signal_waveforms.sweep_poly"
     },
     {
       "array_adapter": "scifort_signal_window_factory_get_window",

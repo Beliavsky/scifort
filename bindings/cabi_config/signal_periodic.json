@@ -1,0 +1,275 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_periodic_bridge.f90",
+  "module": "scifort_signal_periodic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_periodic",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_PERIODIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "sawtooth_scalar": {
+      "symbol": "scifort_signal_periodic_sawtooth_scalar",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native sawtooth_scalar.",
+      "argument_docs": {
+        "t": "sample phases in radians",
+        "width": "fraction rising, default 1",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_width": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "width": "has_width"
+      }
+    },
+    "sawtooth_array": {
+      "symbol": "scifort_signal_periodic_sawtooth_array",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_width1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "width": [
+          "n_width1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native sawtooth_array.",
+      "argument_docs": {
+        "t": "sample phases in radians",
+        "width": "rising fractions, one per sample, all in [0,1]",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      }
+    },
+    "square_scalar": {
+      "symbol": "scifort_signal_periodic_square_scalar",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native square_scalar.",
+      "argument_docs": {
+        "t": "sample phases in radians",
+        "duty": "fraction high, default 0.5, in [0,1]",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_duty": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "duty": "has_duty"
+      }
+    },
+    "square_array": {
+      "symbol": "scifort_signal_periodic_square_array",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_duty1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "duty": [
+          "n_duty1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native square_array.",
+      "argument_docs": {
+        "t": "sample phases in radians",
+        "duty": "high fractions, one per sample, all in [0,1]",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      }
+    },
+    "unit_impulse_1d": {
+      "symbol": "scifort_signal_periodic_unit_impulse_1d",
+      "dimensions": [
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native unit_impulse_1d.",
+      "argument_docs": {
+        "n": "number of samples, nonnegative",
+        "idx": "impulse location, one-based, default 1",
+        "centered": "choose floor(n/2)+1 when true",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_idx": "zero absent; one present",
+        "has_centered": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "idx": "has_idx",
+        "centered": "has_centered"
+      },
+      "logical_inputs": {
+        "centered": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "unit_impulse_2d": {
+      "symbol": "scifort_signal_periodic_unit_impulse_2d",
+      "dimensions": [
+        {
+          "name": "n_shape1",
+          "minimum": 0
+        },
+        {
+          "name": "n_idx1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "idx": [
+          "n_idx1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "extents": [
+          "n_shape1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native unit_impulse_2d.",
+      "argument_docs": {
+        "idx": "one-based row and column impulse indices",
+        "centered": "select floor(shape/2)+1 when true",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_idx": "zero absent; one present",
+        "has_centered": "zero absent; one present",
+        "extents": "row and column counts, both nonnegative"
+      },
+      "optional_arrays": {
+        "idx": "has_idx"
+      },
+      "optional_scalars": {
+        "centered": "has_centered"
+      },
+      "logical_inputs": {
+        "centered": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_t1": "caller extent or result capacity",
+    "n_value1": "caller extent or result capacity",
+    "n_width1": "caller extent or result capacity",
+    "n_duty1": "caller extent or result capacity",
+    "n_shape1": "caller extent or result capacity",
+    "n_idx1": "caller extent or result capacity",
+    "n_value2": "caller extent or result capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_periodic_generated.f90",
+    "header": "include/scifort_generated_signal_periodic.h",
+    "coverage": "bindings/cabi_config/signal_periodic_coverage.json",
+    "shape_documentation": "docs/signal_periodic_shapes.md"
+  }
+}

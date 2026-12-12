@@ -23,12 +23,14 @@ module scifort_signal_place_poles_mimo
         integer :: width = 1 !! 1 for real, 2 for conjugate pair
     end type pole_space
 contains
-    subroutine place_poles_mimo_nullspace(a, b, poles, gain, status, method, &
+    recursive subroutine place_poles_mimo_nullspace(a, b, poles, gain, status, method, &
         target_rtol, max_iterations, iterations, relative_change, det_transfer)
-        real(dp), intent(in) :: a(:,:) !! state matrix (n,n)
-        real(dp), intent(in) :: b(:,:) !! input matrix (n,m)
-        complex(dp), intent(in) :: poles(:) !! requested poles, conjugate paired
-        real(dp), allocatable, intent(out) :: gain(:,:) !! feedback K, m by n
+        !! n=size(a,1)>=1; m=size(b,2)>=1; A is square and B has n rows.
+        !! size(poles)=n; complex poles occur in conjugate pairs.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); state matrix (n,n)
+        real(dp), intent(in) :: b(:,:) !! shape (n,m); input matrix (n,m)
+        complex(dp), intent(in) :: poles(:) !! shape (n); requested poles, conjugate paired
+        real(dp), allocatable, intent(out) :: gain(:,:) !! shape (m,n); feedback K, m by n
         integer, intent(out) :: status !! 0 success, 2 uncontrollable, 4 numerical failure
         character(len=*), intent(in) :: method !! "YT" or "KNV0"
         real(dp), intent(in) :: target_rtol !! target relative determinant change
@@ -167,8 +169,9 @@ contains
         status = 0
     end subroutine place_poles_mimo_nullspace
 
-    real(dp) function transfer_log_volume(x) result(log_volume)
-        real(dp), intent(in) :: x(:,:) !! real transfer-matrix columns
+    recursive real(dp) function transfer_log_volume(x) result(log_volume)
+        !! n=size(x,1)>=0; nc=size(x,2)>=n; the first n columns are used.
+        real(dp), intent(in) :: x(:,:) !! shape (n,nc); real transfer-matrix columns
         real(dp), allocatable :: q(:,:), v(:)
         real(dp) :: h, nv
         integer :: n, i, j, rep
@@ -194,11 +197,13 @@ contains
         end do
     end function transfer_log_volume
 
-    subroutine complement_two(x, first, width, q, nr)
-        real(dp), intent(in) :: x(:,:) !! current real transfer matrix
+    recursive subroutine complement_two(x, first, width, q, nr)
+        !! n=size(x,1); transfer matrix x is square; q has n rows.
+        !! 0<=width<=n; 1<=first<=n-width+1; 1<=nq=size(q,2)<=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,n); current real transfer matrix
         integer, intent(in) :: first !! first omitted column
         integer, intent(in) :: width !! number of omitted columns
-        real(dp), intent(out) :: q(:,:) !! orthogonal complement, n by 2
+        real(dp), intent(out) :: q(:,:) !! shape (n,nq); orthogonal complement, n by 2
         integer, intent(out) :: nr !! independent complement vectors
         real(dp), allocatable :: fixed(:,:), basis(:,:), v(:)
         real(dp) :: nv
@@ -228,10 +233,12 @@ contains
         end do
     end subroutine complement_two
 
-    subroutine update_knv0(space, x, u)
+    recursive subroutine update_knv0(space, x, u)
+        !! n=size(x,1)>=1; m=size(u,1)>=1; x and u share n transfer columns.
+        !! Referenced pole spaces have n state rows and m input rows.
         type(pole_space), intent(in) :: space !! real eigenspace
-        real(dp), intent(inout) :: x(:,:) !! real transfer matrix
-        real(dp), intent(inout) :: u(:,:) !! real control-input matrix
+        real(dp), intent(inout) :: x(:,:) !! shape (n,n); real transfer matrix
+        real(dp), intent(inout) :: u(:,:) !! shape (m,n); real control-input matrix
         real(dp), allocatable :: other(:,:), basis(:,:), v(:), q(:), coeff(:)
         real(dp) :: normv, before
         integer :: n, i, nr, k, p
@@ -271,11 +278,13 @@ contains
         end block
     end subroutine update_knv0
 
-    subroutine complement_except_pair(x, i, j, q, nr)
-        real(dp), intent(in) :: x(:,:) !! transfer columns
+    recursive subroutine complement_except_pair(x, i, j, q, nr)
+        !! n=size(x,1); transfer matrix x is square; q has n rows.
+        !! n>=2; distinct i,j are in 1..n; nq=size(q,2)=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,n); transfer columns
         integer, intent(in) :: i !! first excluded column
         integer, intent(in) :: j !! second excluded column
-        real(dp), intent(out) :: q(:,:) !! orthonormal complement n by 2
+        real(dp), intent(out) :: q(:,:) !! shape (n,nq); orthonormal complement n by 2
         integer, intent(out) :: nr !! dimension of returned complement
         real(dp), allocatable :: fixed(:,:), basis(:,:), v(:)
         real(dp) :: nv
@@ -310,10 +319,13 @@ contains
         end do
     end subroutine complement_except_pair
 
-    subroutine yt_sweep(group, x, u)
-        type(pole_space), intent(in) :: group(:) !! feasible real and complex pole groups
-        real(dp), intent(inout) :: x(:,:) !! real transfer matrix
-        real(dp), intent(inout) :: u(:,:) !! matching input columns
+    recursive subroutine yt_sweep(group, x, u)
+        !! n=size(x,1)>=1; m=size(u,1)>=1; x and u share n transfer columns.
+        !! Referenced pole spaces have n state rows and m input rows.
+        !! ng=size(group); group first/width ranges partition the n columns.
+        type(pole_space), intent(in) :: group(:) !! shape (ng); feasible real and complex pole groups
+        real(dp), intent(inout) :: x(:,:) !! shape (n,n); real transfer matrix
+        real(dp), intent(inout) :: u(:,:) !! shape (m,n); matching input columns
         integer, allocatable :: re(:), cx(:)
         integer :: nr, nc, half, r, i, j, k, tmp
         nr = count(group%width == 1)
@@ -375,7 +387,7 @@ contains
         call single_real()
         call complex_pairs()
     contains
-        subroutine real_pair(i,j)
+    recursive     subroutine real_pair(i,j)
             integer, intent(in) :: i,j !! one-based positions in sorted real poles
             if (i == j) then
                 call update_knv0(group(re(i)),x,u)
@@ -383,22 +395,24 @@ contains
                 call update_yt_real(group(re(i)),group(re(j)),x,u)
             end if
         end subroutine real_pair
-        subroutine complex_pairs()
+    recursive     subroutine complex_pairs()
             integer :: h
             do h=1,nc
                 call update_yt_complex(group(cx(h)),x,u)
             end do
         end subroutine complex_pairs
-        subroutine single_real()
+    recursive     subroutine single_real()
             if (nr == 1) call update_knv0(group(re(1)),x,u)
         end subroutine single_real
     end subroutine yt_sweep
 
-    subroutine update_yt_real(space_i, space_j, x, u)
+    recursive subroutine update_yt_real(space_i, space_j, x, u)
+        !! n=size(x,1)>=1; m=size(u,1)>=1; x and u share n transfer columns.
+        !! Referenced pole spaces have n state rows and m input rows.
         type(pole_space), intent(in) :: space_i !! first real-pole space
         type(pole_space), intent(in) :: space_j !! second real-pole space
-        real(dp), intent(inout) :: x(:,:) !! real transfer matrix
-        real(dp), intent(inout) :: u(:,:) !! real control-input matrix
+        real(dp), intent(inout) :: x(:,:) !! shape (n,n); real transfer matrix
+        real(dp), intent(inout) :: u(:,:) !! shape (m,n); real control-input matrix
         real(dp), allocatable :: q(:,:), mat(:,:), gram(:,:), vals(:), vectors(:,:), &
             nu(:), mu(:), xi(:), xj(:), ui(:), uj(:)
         real(dp) :: s, old_volume
@@ -451,10 +465,12 @@ contains
         end block
     end subroutine update_yt_real
 
-    subroutine update_yt_complex(space, x, u)
+    recursive subroutine update_yt_complex(space, x, u)
+        !! n=size(x,1)>=1; m=size(u,1)>=1; x and u share n transfer columns.
+        !! Referenced pole spaces have n state rows and m input rows.
         type(pole_space), intent(in) :: space !! conjugate-pole eigenspace
-        real(dp), intent(inout) :: x(:,:) !! real transfer matrix
-        real(dp), intent(inout) :: u(:,:) !! real input-transfer matrix
+        real(dp), intent(inout) :: x(:,:) !! shape (n,n); real transfer matrix
+        real(dp), intent(inout) :: u(:,:) !! shape (m,n); real input-transfer matrix
         real(dp), allocatable :: q(:,:), gr(:,:), vals(:), eigvec(:,:), augmented(:,:)
         complex(dp), allocatable :: herm(:,:), coeff(:), z(:), w(:)
         real(dp) :: vnorm, old_volume
@@ -503,8 +519,10 @@ contains
         end if
     end subroutine update_yt_complex
 
-    function pack_other_columns(x, first, width) result(other)
-        real(dp), intent(in) :: x(:,:) !! complete transfer matrix
+    recursive function pack_other_columns(x, first, width) result(other)
+        !! nr=size(x,1)>=0; nc=size(x,2)>=0; 0<=width<=nc.
+        !! 1<=first<=nc-width+1; result shape is (nr,nc-width).
+        real(dp), intent(in) :: x(:,:) !! shape (nr,nc); complete transfer matrix
         integer, intent(in) :: first !! first excluded column
         integer, intent(in) :: width !! number of excluded columns
         real(dp), allocatable :: other(:,:) !! non-excluded columns
@@ -515,12 +533,14 @@ contains
         if (first+width <= n) other(:,first:) = x(:,first+width:n)
     end function pack_other_columns
 
-    subroutine feasible_eigenspace(a, b, lambda, vx, vu, nr, ok)
-        real(dp), intent(in) :: a(:,:) !! n-by-n state matrix
-        real(dp), intent(in) :: b(:,:) !! n-by-m control matrix
+    recursive subroutine feasible_eigenspace(a, b, lambda, vx, vu, nr, ok)
+        !! n=size(a,1)>=1; m=size(b,2)>=1; A is square and B has n rows.
+        !! Successful allocated outputs share nr usable feasible columns.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); n-by-n state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (n,m); n-by-m control matrix
         complex(dp), intent(in) :: lambda !! eigenvalue
-        complex(dp), allocatable, intent(out) :: vx(:,:) !! orthonormal x-vectors
-        complex(dp), allocatable, intent(out) :: vu(:,:) !! matching u-vectors
+        complex(dp), allocatable, intent(out) :: vx(:,:) !! shape (n,nr); orthonormal x-vectors
+        complex(dp), allocatable, intent(out) :: vu(:,:) !! shape (m,nr); matching u-vectors
         integer, intent(out) :: nr !! number of usable independent vectors
         logical, intent(out) :: ok !! full row rank pencil found
         complex(dp), allocatable :: mat(:,:), tmp_row(:), full(:), v(:), w(:)
@@ -612,11 +632,13 @@ contains
         ok = .true.
     end subroutine feasible_eigenspace
 
-    subroutine select_vectors(space, other, x, u, ok)
+    recursive subroutine select_vectors(space, other, x, u, ok)
+        !! n=size(x,1)>=1; m=size(u,1)>=1; nc=space%width is 1 or 2.
+        !! nf=size(other,2)>=0; space has n state rows and m input rows.
         type(pole_space), intent(in) :: space !! feasible eigenvectors
-        real(dp), intent(in) :: other(:,:) !! fixed transfer columns
-        real(dp), intent(out) :: x(:,:) !! selected real transfer columns
-        real(dp), intent(out) :: u(:,:) !! corresponding control input columns
+        real(dp), intent(in) :: other(:,:) !! shape (n,nf); fixed transfer columns
+        real(dp), intent(out) :: x(:,:) !! shape (n,nc); selected real transfer columns
+        real(dp), intent(out) :: u(:,:) !! shape (m,nc); corresponding control input columns
         logical, intent(out) :: ok !! found independent columns
         real(dp), allocatable :: q(:,:), residual1(:), residual2(:), trial_x(:,:), trial_u(:,:), qbest(:), unit(:)
         complex(dp), allocatable :: coeff(:), z(:), w(:)
@@ -704,9 +726,11 @@ contains
         if (best > 1.0e-10_dp) ok = .true.
     end subroutine select_vectors
 
-    subroutine orthonormal_columns(x, q, nr)
-        real(dp), intent(in) :: x(:,:) !! input column set
-        real(dp), intent(out) :: q(:,:) !! independent orthonormal columns
+    recursive subroutine orthonormal_columns(x, q, nr)
+        !! n=size(x,1)>=0; k=size(x,2)>=0; nq=size(q,2).
+        !! Column capacity nq must cover the returned rank nr; min(n,k) always suffices.
+        real(dp), intent(in) :: x(:,:) !! shape (n,k); input column set
+        real(dp), intent(out) :: q(:,:) !! shape (n,nq); independent orthonormal columns
         integer, intent(out) :: nr !! number of independent columns
         real(dp) :: v(size(x,1)), h, nv
         integer :: i, j, rep
@@ -727,10 +751,11 @@ contains
         end do
     end subroutine orthonormal_columns
 
-    subroutine project_orthogonal(v,q,out)
-        real(dp), intent(in) :: v(:) !! column to project
-        real(dp), intent(in) :: q(:,:) !! orthonormal basis for excluded subspace
-        real(dp), intent(out) :: out(:) !! residual orthogonal vector
+    recursive subroutine project_orthogonal(v,q,out)
+        !! n=size(v)>=0; k=size(q,2)>=0; out and each basis column have n entries.
+        real(dp), intent(in) :: v(:) !! shape (n); column to project
+        real(dp), intent(in) :: q(:,:) !! shape (n,k); orthonormal basis for excluded subspace
+        real(dp), intent(out) :: out(:) !! shape (n); residual orthogonal vector
         integer :: rep, j
         out = v
         do rep = 1,2
@@ -740,7 +765,7 @@ contains
         end do
     end subroutine project_orthogonal
 
-    integer function numerical_rank(b) result(rank)
+    recursive integer function numerical_rank(b) result(rank)
         real(dp), intent(in) :: b(:,:) !! real matrix
         real(dp), allocatable :: q(:,:), v(:)
         real(dp) :: nv, tol
@@ -764,10 +789,11 @@ contains
         end do
     end function numerical_rank
 
-    subroutine solve_real_system(a, rhs, x, ok)
-        real(dp), intent(in) :: a(:,:) !! n-by-n coefficient matrix
-        real(dp), intent(in) :: rhs(:,:) !! n-by-p RHS matrix
-        real(dp), allocatable, intent(out) :: x(:,:) !! solution
+    recursive subroutine solve_real_system(a, rhs, x, ok)
+        !! n=size(a,1)>=1; p=size(rhs,2)>=0; output x has this shape on success.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); n-by-n coefficient matrix
+        real(dp), intent(in) :: rhs(:,:) !! shape (n,p); n-by-p RHS matrix
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (n,p); solution
         logical, intent(out) :: ok !! nonsingular solve
         real(dp), allocatable :: mat(:,:), work(:,:), temp(:)
         real(dp) :: t, tol

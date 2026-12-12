@@ -1,3 +1,16 @@
+## 2026-12-12 - Generated control, peak and waveform interfaces
+
+- Expose all 27 public numerical procedures across seven control, polynomial,
+  root-grouping, peak and waveform providers through generated C/Python methods.
+- Add 17 Python signal conveniences with capacities, overload selection,
+  zero-based platform-sized indices, interval filters and waveform reshaping.
+- Preserve all ten independent per-sample peak filters using reviewed optional
+  copies; enforce minimum shared dimensions for the low-level MIMO helper.
+- Document constrained public/private native arrays and make the reviewed
+  provider closures recursive without changing numerical arithmetic.
+- Add checked/optimized SciPy/identity, C11/C++11, capacity, empty/invalid input,
+  concurrency and nine native regression-program checks.
+
 ## 2026-12-12 - Reviewed input aliases in generated Fortran bridges
 
 - Add explicit required numeric input aliases while preserving native keyword

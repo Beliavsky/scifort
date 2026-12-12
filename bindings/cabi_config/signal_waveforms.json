@@ -1,0 +1,294 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_waveforms_bridge.f90",
+  "module": "scifort_signal_waveforms_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_waveforms",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_WAVEFORMS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "chirp": {
+      "symbol": "scifort_signal_waveforms_chirp",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native chirp.",
+      "argument_docs": {
+        "t": "sample times",
+        "f0": "instantaneous frequency at time zero",
+        "t1": "time at which f1 is specified",
+        "f1": "instantaneous frequency at t1",
+        "method": "sweep type (default linear)",
+        "phi": "phase offset in degrees (default zero)",
+        "vertex_zero": "quadratic vertex at zero (default true)",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_method": "zero absent; one present",
+        "has_phi": "zero absent; one present",
+        "has_vertex_zero": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "phi": "has_phi",
+        "vertex_zero": "has_vertex_zero"
+      },
+      "logical_inputs": {
+        "vertex_zero": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "lin": 1,
+          "li": 2,
+          "quadratic": 3,
+          "quad": 4,
+          "q": 5,
+          "logarithmic": 6,
+          "log": 7,
+          "lo": 8,
+          "hyperbolic": 9,
+          "hyp": 10
+        }
+      }
+    },
+    "chirp_complex": {
+      "symbol": "scifort_signal_waveforms_chirp_complex",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native chirp_complex.",
+      "argument_docs": {
+        "t": "sample times",
+        "f0": "instantaneous frequency at time zero",
+        "t1": "time at which f1 is specified",
+        "f1": "instantaneous frequency at t1",
+        "method": "sweep type (default linear)",
+        "phi": "phase offset in degrees (default zero)",
+        "vertex_zero": "quadratic vertex at zero (default true)",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_method": "zero absent; one present",
+        "has_phi": "zero absent; one present",
+        "has_vertex_zero": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "phi": "has_phi",
+        "vertex_zero": "has_vertex_zero"
+      },
+      "logical_inputs": {
+        "vertex_zero": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "lin": 1,
+          "li": 2,
+          "quadratic": 3,
+          "quad": 4,
+          "q": 5,
+          "logarithmic": 6,
+          "log": 7,
+          "lo": 8,
+          "hyperbolic": 9,
+          "hyp": 10
+        }
+      }
+    },
+    "sweep_poly": {
+      "symbol": "scifort_signal_waveforms_sweep_poly",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_poly1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "poly": [
+          "n_poly1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native sweep_poly.",
+      "argument_docs": {
+        "t": "sample times",
+        "poly": "descending-order instantaneous-frequency polynomial coefficients",
+        "phi": "phase offset in degrees (default zero)",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_phi": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "phi": "has_phi"
+      }
+    },
+    "gausspulse": {
+      "symbol": "scifort_signal_waveforms_gausspulse",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_quadrature1",
+          "minimum": 0
+        },
+        {
+          "name": "n_envelope1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "quadrature": [
+          "n_quadrature1"
+        ],
+        "envelope": [
+          "n_envelope1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native gausspulse.",
+      "argument_docs": {
+        "t": "sample times",
+        "fc": "center frequency (default 1000)",
+        "bw": "fractional bandwidth (default 0.5)",
+        "bwr": "reference level in dB (default -6)",
+        "quadrature": "sine component if requested",
+        "envelope": "pulse envelope if requested",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_fc": "zero absent; one present",
+        "has_bw": "zero absent; one present",
+        "has_bwr": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "fc": "has_fc",
+        "bw": "has_bw",
+        "bwr": "has_bwr"
+      },
+      "allocatable_outputs": [
+        "quadrature",
+        "envelope"
+      ],
+      "output_error_status": 9
+    },
+    "gausspulse_cutoff": {
+      "symbol": "scifort_signal_waveforms_gausspulse_cutoff",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native gausspulse_cutoff.",
+      "argument_docs": {
+        "fc": "center frequency (default 1000)",
+        "bw": "fractional bandwidth (default 0.5)",
+        "bwr": "reference level in dB (default -6)",
+        "tpr": "cutoff level in dB (default -60)",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "has_fc": "zero absent; one present",
+        "has_bw": "zero absent; one present",
+        "has_bwr": "zero absent; one present",
+        "has_tpr": "zero absent; one present"
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "fc": "has_fc",
+        "bw": "has_bw",
+        "bwr": "has_bwr",
+        "tpr": "has_tpr"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_t1": "caller extent or result capacity",
+    "n_value1": "caller extent or result capacity",
+    "n_poly1": "caller extent or result capacity",
+    "n_quadrature1": "caller extent or result capacity",
+    "n_envelope1": "caller extent or result capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_waveforms_generated.f90",
+    "header": "include/scifort_generated_signal_waveforms.h",
+    "coverage": "bindings/cabi_config/signal_waveforms_coverage.json",
+    "shape_documentation": "docs/signal_waveforms_shapes.md"
+  }
+}

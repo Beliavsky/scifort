@@ -34033,6 +34033,217 @@
           "n_x01": 0
         }
       }
+    },
+    "signal_place_poles": {
+      "manifests": [
+        "bindings/cabi_config/signal_place_poles.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "place_poles_real": {
+          "n_out_gain_matrix1": 0,
+          "n_out_gain_matrix2": 0,
+          "n_out_requested_poles1": 0
+        },
+        "place_poles_complex": {
+          "n_out_gain_matrix1": 0,
+          "n_out_gain_matrix2": 0,
+          "n_out_requested_poles1": 0
+        }
+      }
+    },
+    "signal_place_poles_mimo": {
+      "manifests": [
+        "bindings/cabi_config/signal_place_poles_mimo.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "place_poles_mimo_nullspace": {
+          "n_gain1": 0,
+          "n_gain2": 0
+        }
+      }
+    },
+    "signal_partial_fraction": {
+      "manifests": [
+        "bindings/cabi_config/signal_partial_fraction.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "residue_real": {
+          "n_out_residues1": 0,
+          "n_out_poles1": 0,
+          "n_out_direct1": 0
+        },
+        "residue_complex": {
+          "n_out_residues1": 0,
+          "n_out_poles1": 0,
+          "n_out_direct1": 0
+        },
+        "residuez_real": {
+          "n_out_residues1": 0,
+          "n_out_poles1": 0,
+          "n_out_direct1": 0
+        },
+        "residuez_complex": {
+          "n_out_residues1": 0,
+          "n_out_poles1": 0,
+          "n_out_direct1": 0
+        },
+        "invres_complex": {
+          "n_out_a1": 0,
+          "n_out_b1": 0
+        },
+        "invres_real_direct": {
+          "n_out_a1": 0,
+          "n_out_b1": 0
+        },
+        "invresz_complex": {
+          "n_out_a1": 0,
+          "n_out_b1": 0
+        },
+        "invresz_real_direct": {
+          "n_out_a1": 0,
+          "n_out_b1": 0
+        }
+      },
+      "dimension_defaults": {
+        "invres_complex": {
+          "n_k1": 0
+        },
+        "invresz_complex": {
+          "n_k1": 0
+        }
+      }
+    },
+    "signal_unique_roots": {
+      "manifests": [
+        "bindings/cabi_config/signal_unique_roots.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "unique_roots_complex": {
+          "n_roots1": 0,
+          "n_multiplicities1": 0
+        },
+        "unique_roots_real": {
+          "n_roots1": 0,
+          "n_multiplicities1": 0
+        }
+      }
+    },
+    "signal_peaks": {
+      "manifests": [
+        "bindings/cabi_config/signal_peaks.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "peak_prominences": {
+          "n_prominences1": 0,
+          "n_right_bases1": 0,
+          "n_left_bases1": 0
+        },
+        "peak_widths": {
+          "n_widths1": 0,
+          "n_width_heights1": 0,
+          "n_left_ips1": 0,
+          "n_right_ips1": 0
+        },
+        "find_peaks": {
+          "n_out_left_bases1": 0,
+          "n_out_left_ips1": 0,
+          "n_out_left_thresholds1": 0,
+          "n_out_right_ips1": 0,
+          "n_out_plateau_sizes1": 0,
+          "n_out_peak_heights1": 0,
+          "n_out_left_edges1": 0,
+          "n_out_right_edges1": 0,
+          "n_out_right_thresholds1": 0,
+          "n_out_right_bases1": 0,
+          "n_out_peaks1": 0,
+          "n_out_prominences1": 0,
+          "n_out_widths1": 0,
+          "n_out_width_heights1": 0
+        }
+      },
+      "dimension_defaults": {
+        "peak_widths": {
+          "n_prominences1": 0,
+          "n_left_bases1": 0,
+          "n_right_bases1": 0
+        },
+        "find_peaks": {
+          "n_height_min_samples1": 0,
+          "n_height_max_samples1": 0,
+          "n_threshold_min_samples1": 0,
+          "n_threshold_max_samples1": 0,
+          "n_prominence_min_samples1": 0,
+          "n_prominence_max_samples1": 0,
+          "n_width_min_samples1": 0,
+          "n_width_max_samples1": 0,
+          "n_plateau_size_min_samples1": 0,
+          "n_plateau_size_max_samples1": 0
+        }
+      }
+    },
+    "signal_waveforms": {
+      "manifests": [
+        "bindings/cabi_config/signal_waveforms.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "chirp": {
+          "n_value1": 0
+        },
+        "chirp_complex": {
+          "n_value1": 0
+        },
+        "sweep_poly": {
+          "n_value1": 0
+        },
+        "gausspulse": {
+          "n_value1": 0,
+          "n_quadrature1": 0,
+          "n_envelope1": 0
+        }
+      }
+    },
+    "signal_periodic": {
+      "manifests": [
+        "bindings/cabi_config/signal_periodic.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "sawtooth_scalar": {
+          "n_value1": 0
+        },
+        "sawtooth_array": {
+          "n_value1": 0
+        },
+        "square_scalar": {
+          "n_value1": 0
+        },
+        "square_array": {
+          "n_value1": 0
+        },
+        "unit_impulse_1d": {
+          "n_value1": 0
+        },
+        "unit_impulse_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        }
+      },
+      "dimension_defaults": {
+        "unit_impulse_2d": {
+          "n_idx1": 0
+        }
+      },
+      "input_names": {
+        "unit_impulse_2d": {
+          "extents": "shape"
+        }
+      }
     }
   },
   "reduction_facades": {

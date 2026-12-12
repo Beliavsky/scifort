@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_partial_fraction.f90",
+  "native_module": "scifort_signal_partial_fraction",
+  "module": "scifort_signal_partial_fraction_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_partial_fraction_bridge.f90",
+  "entries": [
+    {
+      "name": "residue_real",
+      "target": "residue",
+      "description": "Forward native residue_real.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "tol": "pole grouping tolerance, default 1e-3",
+        "rtype": "avg, min or max representative",
+        "out_residues": "native residues result",
+        "out_residues_used1": "required result extent",
+        "out_poles": "native poles result",
+        "out_poles_used1": "required result extent",
+        "out_direct": "native direct result",
+        "out_direct_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "residue_real",
+      "result_record": {
+        "source": "src/signal_partial_fraction.f90",
+        "module": "scifort_signal_partial_fraction",
+        "type": "partial_fraction_result",
+        "status": "status",
+        "fields": {
+          "residues": {
+            "argument": "out_residues",
+            "sizes": [
+              "out_residues_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "direct": {
+            "argument": "out_direct",
+            "sizes": [
+              "out_direct_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "residue_complex",
+      "target": "residue",
+      "description": "Forward native residue_complex.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "tol": "pole grouping tolerance, default 1e-3",
+        "rtype": "avg, min or max representative",
+        "out_residues": "native residues result",
+        "out_residues_used1": "required result extent",
+        "out_poles": "native poles result",
+        "out_poles_used1": "required result extent",
+        "out_direct": "native direct result",
+        "out_direct_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "residue_complex",
+      "result_record": {
+        "source": "src/signal_partial_fraction.f90",
+        "module": "scifort_signal_partial_fraction",
+        "type": "partial_fraction_result",
+        "status": "status",
+        "fields": {
+          "residues": {
+            "argument": "out_residues",
+            "sizes": [
+              "out_residues_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "direct": {
+            "argument": "out_direct",
+            "sizes": [
+              "out_direct_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "residuez_real",
+      "target": "residuez",
+      "description": "Forward native residuez_real.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator, ascending powers of z**(-1)",
+        "a": "denominator, ascending powers of z**(-1)",
+        "tol": "pole grouping tolerance, default 1e-3",
+        "rtype": "avg, min or max representative",
+        "out_residues": "native residues result",
+        "out_residues_used1": "required result extent",
+        "out_poles": "native poles result",
+        "out_poles_used1": "required result extent",
+        "out_direct": "native direct result",
+        "out_direct_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "residuez_real",
+      "result_record": {
+        "source": "src/signal_partial_fraction.f90",
+        "module": "scifort_signal_partial_fraction",
+        "type": "partial_fraction_result",
+        "status": "status",
+        "fields": {
+          "residues": {
+            "argument": "out_residues",
+            "sizes": [
+              "out_residues_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "direct": {
+            "argument": "out_direct",
+            "sizes": [
+              "out_direct_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "residuez_complex",
+      "target": "residuez",
+      "description": "Forward native residuez_complex.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator, ascending powers of z**(-1)",
+        "a": "denominator, ascending powers of z**(-1)",
+        "tol": "pole grouping tolerance, default 1e-3",
+        "rtype": "avg, min or max representative",
+        "out_residues": "native residues result",
+        "out_residues_used1": "required result extent",
+        "out_poles": "native poles result",
+        "out_poles_used1": "required result extent",
+        "out_direct": "native direct result",
+        "out_direct_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "residuez_complex",
+      "result_record": {
+        "source": "src/signal_partial_fraction.f90",
+        "module": "scifort_signal_partial_fraction",
+        "type": "partial_fraction_result",
+        "status": "status",
+        "fields": {
+          "residues": {
+            "argument": "out_residues",
+            "sizes": [
+              "out_residues_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "direct": {
+            "argument": "out_direct",
+            "sizes": [
+              "out_direct_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "invres_complex",
+      "target": "invres",
+      "description": "Forward native invres_complex.",
+      "shapes": {
+        "r": [
+          "n_r1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "k": [
+          "n_k1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "r": "residues, ascending inverse pole powers",
+        "p": "corresponding poles",
+        "k": "direct polynomial coefficients",
+        "tol": "pole grouping tolerance",
+        "rtype": "avg, min or max representative",
+        "out_b": "native b result",
+        "out_b_used1": "required result extent",
+        "out_a": "native a result",
+        "out_a_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "invres_complex",
+      "result_record": {
+        "source": "src/signal_partial_fraction.f90",
+        "module": "scifort_signal_partial_fraction",
+        "type": "partial_fraction_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "invres_real_direct",
+      "target": "invres",
+      "description": "Forward native invres_real_direct.",
+      "shapes": {
+        "r": [
+          "n_r1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "k": [
+          "n_k1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "r": "residues",
+        "p": "poles",
+        "k": "real direct polynomial coefficients",
+        "tol": "pole grouping tolerance",
+        "rtype": "avg, min or max representative",
+        "out_b": "native b result",
+        "out_b_used1": "required result extent",
+        "out_a": "native a result",
+        "out_a_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "invres_real_direct",
+      "result_record": {
+        "source": "src/signal_partial_fraction.f90",
+        "module": "scifort_signal_partial_fraction",
+        "type": "partial_fraction_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "invresz_complex",
+      "target": "invresz",
+      "description": "Forward native invresz_complex.",
+      "shapes": {
+        "r": [
+          "n_r1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "k": [
+          "n_k1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "r": "residues, ascending inverse pole powers",
+        "p": "corresponding poles",
+        "k": "direct delay polynomial coefficients",
+        "tol": "pole grouping tolerance",
+        "rtype": "avg, min or max representative",
+        "out_b": "native b result",
+        "out_b_used1": "required result extent",
+        "out_a": "native a result",
+        "out_a_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "invresz_complex",
+      "result_record": {
+        "source": "src/signal_partial_fraction.f90",
+        "module": "scifort_signal_partial_fraction",
+        "type": "partial_fraction_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "invresz_real_direct",
+      "target": "invresz",
+      "description": "Forward native invresz_real_direct.",
+      "shapes": {
+        "r": [
+          "n_r1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "k": [
+          "n_k1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "r": "residues",
+        "p": "poles",
+        "k": "real direct delay polynomial coefficients",
+        "tol": "pole grouping tolerance",
+        "rtype": "avg, min or max representative",
+        "out_b": "native b result",
+        "out_b_used1": "required result extent",
+        "out_a": "native a result",
+        "out_a_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure"
+      },
+      "specific": "invresz_real_direct",
+      "result_record": {
+        "source": "src/signal_partial_fraction.f90",
+        "module": "scifort_signal_partial_fraction",
+        "type": "partial_fraction_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ]
+}

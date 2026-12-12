@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [control, peak and waveform interfaces](../../docs/signal_tools_c_api.md)
+add 27 generated raw methods and 17 `api.signal` conveniences for pole placement,
+partial fractions, root grouping, peaks, chirps, Gaussian/periodic waves and impulses.
+
 The [standalone LTI simulation interfaces](../../docs/lti_simulation_c_api.md)
 provide all 70 native continuous/discrete SS, TF, ZPK and SOS overloads, including
 mixed real/complex inputs and shared/independent multichannel SOS banks.

@@ -1,0 +1,643 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_partial_fraction_bridge.f90",
+  "module": "scifort_signal_partial_fraction_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_partial_fraction",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_PARTIAL_FRACTION_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "residue_real": {
+      "symbol": "scifort_signal_partial_fraction_residue_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_residues1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_direct1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native residue_real.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "tol": "pole grouping tolerance, default 1e-3",
+        "rtype": "avg, min or max representative",
+        "out_residues": "native residues result",
+        "out_residues_used1": "required result extent",
+        "out_poles": "native poles result",
+        "out_poles_used1": "required result extent",
+        "out_direct": "native direct result",
+        "out_direct_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3,
+          "max": 4,
+          "maximum": 5
+        }
+      }
+    },
+    "residue_complex": {
+      "symbol": "scifort_signal_partial_fraction_residue_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_residues1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_direct1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native residue_complex.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "tol": "pole grouping tolerance, default 1e-3",
+        "rtype": "avg, min or max representative",
+        "out_residues": "native residues result",
+        "out_residues_used1": "required result extent",
+        "out_poles": "native poles result",
+        "out_poles_used1": "required result extent",
+        "out_direct": "native direct result",
+        "out_direct_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3,
+          "max": 4,
+          "maximum": 5
+        }
+      }
+    },
+    "residuez_real": {
+      "symbol": "scifort_signal_partial_fraction_residuez_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_residues1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_direct1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native residuez_real.",
+      "argument_docs": {
+        "b": "numerator, ascending powers of z**(-1)",
+        "a": "denominator, ascending powers of z**(-1)",
+        "tol": "pole grouping tolerance, default 1e-3",
+        "rtype": "avg, min or max representative",
+        "out_residues": "native residues result",
+        "out_residues_used1": "required result extent",
+        "out_poles": "native poles result",
+        "out_poles_used1": "required result extent",
+        "out_direct": "native direct result",
+        "out_direct_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3,
+          "max": 4,
+          "maximum": 5
+        }
+      }
+    },
+    "residuez_complex": {
+      "symbol": "scifort_signal_partial_fraction_residuez_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_residues1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_direct1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_residues": [
+          "n_out_residues1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_direct": [
+          "n_out_direct1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native residuez_complex.",
+      "argument_docs": {
+        "b": "numerator, ascending powers of z**(-1)",
+        "a": "denominator, ascending powers of z**(-1)",
+        "tol": "pole grouping tolerance, default 1e-3",
+        "rtype": "avg, min or max representative",
+        "out_residues": "native residues result",
+        "out_residues_used1": "required result extent",
+        "out_poles": "native poles result",
+        "out_poles_used1": "required result extent",
+        "out_direct": "native direct result",
+        "out_direct_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3,
+          "max": 4,
+          "maximum": 5
+        }
+      }
+    },
+    "invres_complex": {
+      "symbol": "scifort_signal_partial_fraction_invres_complex",
+      "dimensions": [
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_k1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "r": [
+          "n_r1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "k": [
+          "n_k1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native invres_complex.",
+      "argument_docs": {
+        "r": "residues, ascending inverse pole powers",
+        "p": "corresponding poles",
+        "k": "direct polynomial coefficients",
+        "tol": "pole grouping tolerance",
+        "rtype": "avg, min or max representative",
+        "out_b": "native b result",
+        "out_b_used1": "required result extent",
+        "out_a": "native a result",
+        "out_a_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_k": "zero absent; one present",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "k": "has_k"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3,
+          "max": 4,
+          "maximum": 5
+        }
+      }
+    },
+    "invres_real_direct": {
+      "symbol": "scifort_signal_partial_fraction_invres_real_direct",
+      "dimensions": [
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_k1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "r": [
+          "n_r1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "k": [
+          "n_k1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native invres_real_direct.",
+      "argument_docs": {
+        "r": "residues",
+        "p": "poles",
+        "k": "real direct polynomial coefficients",
+        "tol": "pole grouping tolerance",
+        "rtype": "avg, min or max representative",
+        "out_b": "native b result",
+        "out_b_used1": "required result extent",
+        "out_a": "native a result",
+        "out_a_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3,
+          "max": 4,
+          "maximum": 5
+        }
+      }
+    },
+    "invresz_complex": {
+      "symbol": "scifort_signal_partial_fraction_invresz_complex",
+      "dimensions": [
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_k1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "r": [
+          "n_r1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "k": [
+          "n_k1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native invresz_complex.",
+      "argument_docs": {
+        "r": "residues, ascending inverse pole powers",
+        "p": "corresponding poles",
+        "k": "direct delay polynomial coefficients",
+        "tol": "pole grouping tolerance",
+        "rtype": "avg, min or max representative",
+        "out_b": "native b result",
+        "out_b_used1": "required result extent",
+        "out_a": "native a result",
+        "out_a_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_k": "zero absent; one present",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "k": "has_k"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3,
+          "max": 4,
+          "maximum": 5
+        }
+      }
+    },
+    "invresz_real_direct": {
+      "symbol": "scifort_signal_partial_fraction_invresz_real_direct",
+      "dimensions": [
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_k1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "r": [
+          "n_r1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "k": [
+          "n_k1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native invresz_real_direct.",
+      "argument_docs": {
+        "r": "residues",
+        "p": "poles",
+        "k": "real direct delay polynomial coefficients",
+        "tol": "pole grouping tolerance",
+        "rtype": "avg, min or max representative",
+        "out_b": "native b result",
+        "out_b_used1": "required result extent",
+        "out_a": "native a result",
+        "out_a_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "avg": 0,
+          "mean": 1,
+          "min": 2,
+          "minimum": 3,
+          "max": 4,
+          "maximum": 5
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_b1": "caller extent or result capacity",
+    "n_a1": "caller extent or result capacity",
+    "n_out_residues1": "caller extent or result capacity",
+    "n_out_poles1": "caller extent or result capacity",
+    "n_out_direct1": "caller extent or result capacity",
+    "n_r1": "caller extent or result capacity",
+    "n_p1": "caller extent or result capacity",
+    "n_k1": "caller extent or result capacity",
+    "n_out_b1": "caller extent or result capacity",
+    "n_out_a1": "caller extent or result capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_partial_fraction_generated.f90",
+    "header": "include/scifort_generated_signal_partial_fraction.h",
+    "coverage": "bindings/cabi_config/signal_partial_fraction_coverage.json",
+    "shape_documentation": "docs/signal_partial_fraction_shapes.md"
+  }
+}

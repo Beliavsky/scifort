@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_unique_roots.f90",
+  "native_module": "scifort_signal_unique_roots",
+  "module": "scifort_signal_unique_roots_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_unique_roots_bridge.f90",
+  "entries": [
+    {
+      "name": "unique_roots_complex",
+      "target": "unique_roots",
+      "description": "Forward native unique_roots_complex.",
+      "shapes": {
+        "p": [
+          "n_p1"
+        ],
+        "roots": [
+          "n_roots1"
+        ],
+        "multiplicities": [
+          "n_multiplicities1"
+        ]
+      },
+      "argument_docs": {
+        "p": "original roots in greedy iteration order",
+        "roots": "representative of each cluster",
+        "multiplicities": "number of roots per cluster",
+        "tol": "absolute Euclidean distance threshold",
+        "rtype": "'min', 'max' or 'avg'",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "roots_used1": "required allocated result extent",
+        "multiplicities_used1": "required allocated result extent"
+      },
+      "specific": "unique_roots_complex",
+      "output_capacity": {
+        "roots": {
+          "sizes": [
+            "roots_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "multiplicities": {
+          "sizes": [
+            "multiplicities_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "unique_roots_real",
+      "target": "unique_roots",
+      "description": "Forward native unique_roots_real.",
+      "shapes": {
+        "p": [
+          "n_p1"
+        ],
+        "roots": [
+          "n_roots1"
+        ],
+        "multiplicities": [
+          "n_multiplicities1"
+        ]
+      },
+      "argument_docs": {
+        "p": "original real roots",
+        "roots": "representative real roots",
+        "multiplicities": "multiplicity per group",
+        "tol": "distance threshold",
+        "rtype": "min/max/avg or synonyms",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "roots_used1": "required allocated result extent",
+        "multiplicities_used1": "required allocated result extent"
+      },
+      "specific": "unique_roots_real",
+      "output_capacity": {
+        "roots": {
+          "sizes": [
+            "roots_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "multiplicities": {
+          "sizes": [
+            "multiplicities_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ]
+}

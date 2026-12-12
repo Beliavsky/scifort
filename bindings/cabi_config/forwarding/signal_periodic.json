@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_periodic.f90",
+  "native_module": "scifort_signal_periodic",
+  "module": "scifort_signal_periodic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_periodic_bridge.f90",
+  "entries": [
+    {
+      "name": "sawtooth_scalar",
+      "target": "sawtooth",
+      "description": "Forward native sawtooth_scalar.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "t": "sample phases in radians",
+        "width": "fraction rising, default 1",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "specific": "sawtooth_scalar",
+      "result_argument": "value"
+    },
+    {
+      "name": "sawtooth_array",
+      "target": "sawtooth",
+      "description": "Forward native sawtooth_array.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "width": [
+          "n_width1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "t": "sample phases in radians",
+        "width": "rising fractions, one per sample, all in [0,1]",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "specific": "sawtooth_array",
+      "result_argument": "value"
+    },
+    {
+      "name": "square_scalar",
+      "target": "square",
+      "description": "Forward native square_scalar.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "t": "sample phases in radians",
+        "duty": "fraction high, default 0.5, in [0,1]",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "specific": "square_scalar",
+      "result_argument": "value"
+    },
+    {
+      "name": "square_array",
+      "target": "square",
+      "description": "Forward native square_array.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "duty": [
+          "n_duty1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "t": "sample phases in radians",
+        "duty": "high fractions, one per sample, all in [0,1]",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "specific": "square_array",
+      "result_argument": "value"
+    },
+    {
+      "name": "unit_impulse_1d",
+      "target": "unit_impulse",
+      "description": "Forward native unit_impulse_1d.",
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "n": "number of samples, nonnegative",
+        "idx": "impulse location, one-based, default 1",
+        "centered": "choose floor(n/2)+1 when true",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "specific": "unit_impulse_1d",
+      "result_argument": "value"
+    },
+    {
+      "name": "unit_impulse_2d",
+      "target": "unit_impulse",
+      "description": "Forward native unit_impulse_2d.",
+      "shapes": {
+        "idx": [
+          "n_idx1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "extents": [
+          "n_shape1"
+        ]
+      },
+      "argument_docs": {
+        "idx": "one-based row and column impulse indices",
+        "centered": "select floor(shape/2)+1 when true",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result",
+        "extents": "row and column counts, both nonnegative"
+      },
+      "specific": "unit_impulse_2d",
+      "result_argument": "value",
+      "argument_names": {
+        "shape": "extents"
+      }
+    }
+  ]
+}

@@ -30,7 +30,7 @@ module scifort_signal_periodic
 
 contains
 
-    pure real(dp) function sawtooth_value(t, width) result(y)
+    recursive pure real(dp) function sawtooth_value(t, width) result(y)
         real(dp), intent(in) :: t !! phase in radians
         real(dp), intent(in) :: width !! fraction of period spent rising, in [0,1]
         real(dp) :: phase, cutoff
@@ -44,7 +44,7 @@ contains
         end if
     end function sawtooth_value
 
-    pure real(dp) function square_value(t, duty) result(y)
+    recursive pure real(dp) function square_value(t, duty) result(y)
         real(dp), intent(in) :: t !! phase in radians
         real(dp), intent(in) :: duty !! fraction of cycle at +1, in [0,1]
         real(dp) :: phase
@@ -54,8 +54,9 @@ contains
         if (phase < duty) y = 1.0_dp
     end function square_value
 
-    function sawtooth_scalar(t, width, status) result(y)
-        real(dp), intent(in) :: t(:) !! sample phases in radians
+    recursive function sawtooth_scalar(t, width, status) result(y)
+        !! nt=size(t)>=0; per-sample fractions and result arrays have nt entries.
+        real(dp), intent(in) :: t(:) !! shape (nt); sample phases in radians
         real(dp), intent(in), optional :: width !! fraction rising, default 1
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: y(:)
@@ -76,9 +77,10 @@ contains
         if (present(status)) status = periodic_status_success
     end function sawtooth_scalar
 
-    function sawtooth_array(t, width, status) result(y)
-        real(dp), intent(in) :: t(:) !! sample phases in radians
-        real(dp), intent(in) :: width(:) !! rising fractions, one per sample, all in [0,1]
+    recursive function sawtooth_array(t, width, status) result(y)
+        !! nt=size(t)>=0; per-sample fractions and result arrays have nt entries.
+        real(dp), intent(in) :: t(:) !! shape (nt); sample phases in radians
+        real(dp), intent(in) :: width(:) !! shape (nt); rising fractions, one per sample, all in [0,1]
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: y(:)
         integer :: i
@@ -96,8 +98,9 @@ contains
         if (present(status)) status = periodic_status_success
     end function sawtooth_array
 
-    function square_scalar(t, duty, status) result(y)
-        real(dp), intent(in) :: t(:) !! sample phases in radians
+    recursive function square_scalar(t, duty, status) result(y)
+        !! nt=size(t)>=0; per-sample fractions and result arrays have nt entries.
+        real(dp), intent(in) :: t(:) !! shape (nt); sample phases in radians
         real(dp), intent(in), optional :: duty !! fraction high, default 0.5, in [0,1]
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: y(:)
@@ -118,9 +121,10 @@ contains
         if (present(status)) status = periodic_status_success
     end function square_scalar
 
-    function square_array(t, duty, status) result(y)
-        real(dp), intent(in) :: t(:) !! sample phases in radians
-        real(dp), intent(in) :: duty(:) !! high fractions, one per sample, all in [0,1]
+    recursive function square_array(t, duty, status) result(y)
+        !! nt=size(t)>=0; per-sample fractions and result arrays have nt entries.
+        real(dp), intent(in) :: t(:) !! shape (nt); sample phases in radians
+        real(dp), intent(in) :: duty(:) !! shape (nt); high fractions, one per sample, all in [0,1]
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: y(:)
         integer :: i
@@ -138,7 +142,7 @@ contains
         if (present(status)) status = periodic_status_success
     end function square_array
 
-    function unit_impulse_1d(n, idx, centered, status) result(y)
+    recursive function unit_impulse_1d(n, idx, centered, status) result(y)
         integer, intent(in) :: n !! number of samples, nonnegative
         integer, intent(in), optional :: idx !! impulse location, one-based, default 1
         logical, intent(in), optional :: centered !! choose floor(n/2)+1 when true
@@ -167,7 +171,7 @@ contains
         if (present(status)) status = periodic_status_success
     end function unit_impulse_1d
 
-    function unit_impulse_2d(shape, idx, centered, status) result(y)
+    recursive function unit_impulse_2d(shape, idx, centered, status) result(y)
         integer, intent(in) :: shape(2) !! row and column counts, both nonnegative
         integer, intent(in), optional :: idx(2) !! one-based row and column impulse indices
         logical, intent(in), optional :: centered !! select floor(shape/2)+1 when true

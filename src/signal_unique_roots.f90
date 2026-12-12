@@ -19,17 +19,19 @@ module scifort_signal_unique_roots
 
 contains
 
-    pure logical function less_complex(x, y) result(less)
+    recursive pure logical function less_complex(x, y) result(less)
+        !! np=size(p)>=0; outputs share ng groups, with 0<=ng<=np on success.
         complex(dp), intent(in) :: x !! first value
         complex(dp), intent(in) :: y !! second value
         less = real(x,dp) < real(y,dp)
         if (real(x,dp) == real(y,dp)) less = aimag(x) < aimag(y)
     end function less_complex
 
-    subroutine unique_roots_complex(p, roots, multiplicities, tol, rtype, status)
-        complex(dp), intent(in) :: p(:) !! original roots in greedy iteration order
-        complex(dp), allocatable, intent(out) :: roots(:) !! representative of each cluster
-        integer, allocatable, intent(out) :: multiplicities(:) !! number of roots per cluster
+    recursive subroutine unique_roots_complex(p, roots, multiplicities, tol, rtype, status)
+        !! np=size(p)>=0; outputs share ng groups, with 0<=ng<=np on success.
+        complex(dp), intent(in) :: p(:) !! shape (np); original roots in greedy iteration order
+        complex(dp), allocatable, intent(out) :: roots(:) !! shape (ng); representative of each cluster
+        integer, allocatable, intent(out) :: multiplicities(:) !! shape (ng); number of roots per cluster
         real(dp), optional, intent(in) :: tol !! absolute Euclidean distance threshold
         character(*), optional, intent(in) :: rtype !! 'min', 'max' or 'avg'
         integer, optional, intent(out) :: status !! success or invalid input
@@ -91,10 +93,11 @@ contains
         if (present(status)) status = unique_roots_status_success
     end subroutine unique_roots_complex
 
-    subroutine unique_roots_real(p, roots, multiplicities, tol, rtype, status)
-        real(dp), intent(in) :: p(:) !! original real roots
-        real(dp), allocatable, intent(out) :: roots(:) !! representative real roots
-        integer, allocatable, intent(out) :: multiplicities(:) !! multiplicity per group
+    recursive subroutine unique_roots_real(p, roots, multiplicities, tol, rtype, status)
+        !! np=size(p)>=0; outputs share ng groups, with 0<=ng<=np on success.
+        real(dp), intent(in) :: p(:) !! shape (np); original real roots
+        real(dp), allocatable, intent(out) :: roots(:) !! shape (ng); representative real roots
+        integer, allocatable, intent(out) :: multiplicities(:) !! shape (ng); multiplicity per group
         real(dp), optional, intent(in) :: tol !! distance threshold
         character(*), optional, intent(in) :: rtype !! min/max/avg or synonyms
         integer, optional, intent(out) :: status !! zero on success

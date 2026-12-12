@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_unique_roots_bridge.f90",
+  "module": "scifort_signal_unique_roots_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_unique_roots",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_UNIQUE_ROOTS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "unique_roots_complex": {
+      "symbol": "scifort_signal_unique_roots_unique_roots_complex",
+      "dimensions": [
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_roots1",
+          "minimum": 0
+        },
+        {
+          "name": "n_multiplicities1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "p": [
+          "n_p1"
+        ],
+        "roots": [
+          "n_roots1"
+        ],
+        "multiplicities": [
+          "n_multiplicities1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native unique_roots_complex.",
+      "argument_docs": {
+        "p": "original roots in greedy iteration order",
+        "roots": "representative of each cluster",
+        "multiplicities": "number of roots per cluster",
+        "tol": "absolute Euclidean distance threshold",
+        "rtype": "'min', 'max' or 'avg'",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "roots_used1": "required allocated result extent",
+        "multiplicities_used1": "required allocated result extent",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "min": 0,
+          "minimum": 1,
+          "max": 2,
+          "maximum": 3,
+          "avg": 4,
+          "mean": 5
+        }
+      }
+    },
+    "unique_roots_real": {
+      "symbol": "scifort_signal_unique_roots_unique_roots_real",
+      "dimensions": [
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_roots1",
+          "minimum": 0
+        },
+        {
+          "name": "n_multiplicities1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "p": [
+          "n_p1"
+        ],
+        "roots": [
+          "n_roots1"
+        ],
+        "multiplicities": [
+          "n_multiplicities1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native unique_roots_real.",
+      "argument_docs": {
+        "p": "original real roots",
+        "roots": "representative real roots",
+        "multiplicities": "multiplicity per group",
+        "tol": "distance threshold",
+        "rtype": "min/max/avg or synonyms",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "roots_used1": "required allocated result extent",
+        "multiplicities_used1": "required allocated result extent",
+        "has_tol": "zero absent; one present",
+        "has_rtype": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "rtype": "has_rtype"
+      },
+      "character_inputs": {
+        "rtype": {
+          "min": 0,
+          "minimum": 1,
+          "max": 2,
+          "maximum": 3,
+          "avg": 4,
+          "mean": 5
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_p1": "caller extent or result capacity",
+    "n_roots1": "caller extent or result capacity",
+    "n_multiplicities1": "caller extent or result capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_unique_roots_generated.f90",
+    "header": "include/scifort_generated_signal_unique_roots.h",
+    "coverage": "bindings/cabi_config/signal_unique_roots_coverage.json",
+    "shape_documentation": "docs/signal_unique_roots_shapes.md"
+  }
+}

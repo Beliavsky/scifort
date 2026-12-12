@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5188 |
+| exports | 5215 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3886 |
+| array_adapters | 3913 |
 | elementwise | 1192 |
-| python | 5078 |
+| python | 5105 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4602,6 +4602,26 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_overlap_checks_bridge | check_cola_values |  |  | scifort_signal_overlap_checks_check_cola_values |  | signal_overlap_checks.check_cola_values |
 | scifort_signal_overlap_checks_bridge | check_nola_named |  |  | scifort_signal_overlap_checks_check_nola_named |  | signal_overlap_checks.check_nola_named |
 | scifort_signal_overlap_checks_bridge | check_nola_values |  |  | scifort_signal_overlap_checks_check_nola_values |  | signal_overlap_checks.check_nola_values |
+| scifort_signal_partial_fraction_bridge | invres_complex |  |  | scifort_signal_partial_fraction_invres_complex |  | signal_partial_fraction.invres_complex |
+| scifort_signal_partial_fraction_bridge | invres_real_direct |  |  | scifort_signal_partial_fraction_invres_real_direct |  | signal_partial_fraction.invres_real_direct |
+| scifort_signal_partial_fraction_bridge | invresz_complex |  |  | scifort_signal_partial_fraction_invresz_complex |  | signal_partial_fraction.invresz_complex |
+| scifort_signal_partial_fraction_bridge | invresz_real_direct |  |  | scifort_signal_partial_fraction_invresz_real_direct |  | signal_partial_fraction.invresz_real_direct |
+| scifort_signal_partial_fraction_bridge | residue_complex |  |  | scifort_signal_partial_fraction_residue_complex |  | signal_partial_fraction.residue_complex |
+| scifort_signal_partial_fraction_bridge | residue_real |  |  | scifort_signal_partial_fraction_residue_real |  | signal_partial_fraction.residue_real |
+| scifort_signal_partial_fraction_bridge | residuez_complex |  |  | scifort_signal_partial_fraction_residuez_complex |  | signal_partial_fraction.residuez_complex |
+| scifort_signal_partial_fraction_bridge | residuez_real |  |  | scifort_signal_partial_fraction_residuez_real |  | signal_partial_fraction.residuez_real |
+| scifort_signal_peaks_bridge | find_peaks |  |  | scifort_signal_peaks_find_peaks |  | signal_peaks.find_peaks |
+| scifort_signal_peaks_bridge | peak_prominences |  |  | scifort_signal_peaks_peak_prominences |  | signal_peaks.peak_prominences |
+| scifort_signal_peaks_bridge | peak_widths |  |  | scifort_signal_peaks_peak_widths |  | signal_peaks.peak_widths |
+| scifort_signal_periodic_bridge | sawtooth_array |  |  | scifort_signal_periodic_sawtooth_array |  | signal_periodic.sawtooth_array |
+| scifort_signal_periodic_bridge | sawtooth_scalar |  |  | scifort_signal_periodic_sawtooth_scalar |  | signal_periodic.sawtooth_scalar |
+| scifort_signal_periodic_bridge | square_array |  |  | scifort_signal_periodic_square_array |  | signal_periodic.square_array |
+| scifort_signal_periodic_bridge | square_scalar |  |  | scifort_signal_periodic_square_scalar |  | signal_periodic.square_scalar |
+| scifort_signal_periodic_bridge | unit_impulse_1d |  |  | scifort_signal_periodic_unit_impulse_1d |  | signal_periodic.unit_impulse_1d |
+| scifort_signal_periodic_bridge | unit_impulse_2d |  |  | scifort_signal_periodic_unit_impulse_2d |  | signal_periodic.unit_impulse_2d |
+| scifort_signal_place_poles_bridge | place_poles_complex |  |  | scifort_signal_place_poles_place_poles_complex |  | signal_place_poles.place_poles_complex |
+| scifort_signal_place_poles_bridge | place_poles_real |  |  | scifort_signal_place_poles_place_poles_real |  | signal_place_poles.place_poles_real |
+| scifort_signal_place_poles_mimo_bridge | place_poles_mimo_nullspace |  |  | scifort_signal_poles_mimo_nullspace |  | signal_place_poles_mimo.place_poles_mimo_nullspace |
 | scifort_signal_polynomial_bridge | savgol_coeffs |  |  | scifort_signal_polynomial_savgol_coeffs |  | signal_polynomial.savgol_coeffs |
 | scifort_signal_polynomial_bridge | savgol_filter_complex_1d |  |  | scifort_signal_polynomial_savgol_filter_complex_1d |  | signal_polynomial.savgol_filter_complex_1d |
 | scifort_signal_polynomial_bridge | savgol_filter_complex_2d |  |  | scifort_signal_polynomial_savgol_filter_complex_2d |  | signal_polynomial.savgol_filter_complex_2d |
@@ -4878,6 +4898,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_timefreq_nd_bridge | spectrogram_rr |  |  | scifort_signal_timefreq_nd_spectrogram_rr |  | signal_timefreq_nd.spectrogram_rr |
 | scifort_signal_timefreq_nd_bridge | stft_complex |  |  | scifort_signal_timefreq_nd_stft_complex |  | signal_timefreq_nd.stft_complex |
 | scifort_signal_timefreq_nd_bridge | stft_real |  |  | scifort_signal_timefreq_nd_stft_real |  | signal_timefreq_nd.stft_real |
+| scifort_signal_unique_roots_bridge | unique_roots_complex |  |  | scifort_signal_unique_roots_unique_roots_complex |  | signal_unique_roots.unique_roots_complex |
+| scifort_signal_unique_roots_bridge | unique_roots_real |  |  | scifort_signal_unique_roots_unique_roots_real |  | signal_unique_roots.unique_roots_real |
+| scifort_signal_waveforms_bridge | chirp |  |  | scifort_signal_waveforms_chirp |  | signal_waveforms.chirp |
+| scifort_signal_waveforms_bridge | chirp_complex |  |  | scifort_signal_waveforms_chirp_complex |  | signal_waveforms.chirp_complex |
+| scifort_signal_waveforms_bridge | gausspulse |  |  | scifort_signal_waveforms_gausspulse |  | signal_waveforms.gausspulse |
+| scifort_signal_waveforms_bridge | gausspulse_cutoff |  |  | scifort_signal_waveforms_gausspulse_cutoff |  | signal_waveforms.gausspulse_cutoff |
+| scifort_signal_waveforms_bridge | sweep_poly |  |  | scifort_signal_waveforms_sweep_poly |  | signal_waveforms.sweep_poly |
 | scifort_signal_window_factory_bridge | get_window |  |  | scifort_signal_window_factory_get_window |  | signal_window_factory.get_window |
 | scifort_signal_window_factory_bridge | spectral_named_window |  |  | scifort_signal_window_factory_spectral_named_window |  | signal_window_factory.spectral_named_window |
 | scifort_signal_windows_bridge | chebwin |  |  | scifort_signal_windows_chebwin |  | signal_windows.chebwin |

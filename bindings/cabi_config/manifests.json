@@ -625,5 +625,12 @@
   "signal_clti.json",
   "signal_dlti.json",
   "signal_lsim.json",
-  "signal_dlsim.json"
+  "signal_dlsim.json",
+  "signal_place_poles.json",
+  "signal_place_poles_mimo.json",
+  "signal_partial_fraction.json",
+  "signal_unique_roots.json",
+  "signal_peaks.json",
+  "signal_waveforms.json",
+  "signal_periodic.json"
 ]

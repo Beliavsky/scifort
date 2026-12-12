@@ -1,0 +1,286 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "poles",
+        "has_method",
+        "method",
+        "has_rtol",
+        "rtol",
+        "has_maxiter",
+        "maxiter",
+        "out_gain_matrix",
+        "out_gain_matrix_used1",
+        "out_gain_matrix_used2",
+        "out_requested_poles",
+        "out_requested_poles_used1",
+        "out_nb_iter",
+        "out_rtol",
+        "out_det_transfer",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "KNV0": 4,
+          "Knv0": 6,
+          "YT": 0,
+          "Yt": 2,
+          "knv0": 5,
+          "yT": 3,
+          "yt": 1
+        }
+      },
+      "complex_arrays": {
+        "out_requested_poles": "interleaved_f64",
+        "poles": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_poles1",
+        "n_out_gain_matrix1",
+        "n_out_gain_matrix2",
+        "n_out_requested_poles1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_out_gain_matrix1": 0,
+        "n_out_gain_matrix2": 0,
+        "n_out_requested_poles1": 0,
+        "n_poles1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "method": "has_method",
+        "rtol": "has_rtol"
+      },
+      "procedure": "place_poles_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_out_gain_matrix1": {
+            "argument": "out_gain_matrix",
+            "axis": 1
+          },
+          "n_out_gain_matrix2": {
+            "argument": "out_gain_matrix",
+            "axis": 2
+          },
+          "n_out_requested_poles1": {
+            "argument": "out_requested_poles",
+            "axis": 1
+          },
+          "n_poles1": {
+            "argument": "poles",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_out_gain_matrix1": 0,
+          "n_out_gain_matrix2": 0,
+          "n_out_requested_poles1": 0,
+          "n_poles1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "out_gain_matrix": [
+          "n_out_gain_matrix1",
+          "n_out_gain_matrix2"
+        ],
+        "out_requested_poles": [
+          "n_out_requested_poles1"
+        ],
+        "poles": [
+          "n_poles1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_place_poles_place_poles_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "poles",
+        "has_method",
+        "method",
+        "has_rtol",
+        "rtol",
+        "has_maxiter",
+        "maxiter",
+        "out_gain_matrix",
+        "out_gain_matrix_used1",
+        "out_gain_matrix_used2",
+        "out_requested_poles",
+        "out_requested_poles_used1",
+        "out_nb_iter",
+        "out_rtol",
+        "out_det_transfer",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "KNV0": 4,
+          "Knv0": 6,
+          "YT": 0,
+          "Yt": 2,
+          "knv0": 5,
+          "yT": 3,
+          "yt": 1
+        }
+      },
+      "complex_arrays": {
+        "out_requested_poles": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_poles1",
+        "n_out_gain_matrix1",
+        "n_out_gain_matrix2",
+        "n_out_requested_poles1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_out_gain_matrix1": 0,
+        "n_out_gain_matrix2": 0,
+        "n_out_requested_poles1": 0,
+        "n_poles1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "method": "has_method",
+        "rtol": "has_rtol"
+      },
+      "procedure": "place_poles_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_out_gain_matrix1": {
+            "argument": "out_gain_matrix",
+            "axis": 1
+          },
+          "n_out_gain_matrix2": {
+            "argument": "out_gain_matrix",
+            "axis": 2
+          },
+          "n_out_requested_poles1": {
+            "argument": "out_requested_poles",
+            "axis": 1
+          },
+          "n_poles1": {
+            "argument": "poles",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_out_gain_matrix1": 0,
+          "n_out_gain_matrix2": 0,
+          "n_out_requested_poles1": 0,
+          "n_poles1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "out_gain_matrix": [
+          "n_out_gain_matrix1",
+          "n_out_gain_matrix2"
+        ],
+        "out_requested_poles": [
+          "n_out_requested_poles1"
+        ],
+        "poles": [
+          "n_poles1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_place_poles_place_poles_real"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/signal_place_poles_bridge.f90",
+  "source_sha256": "ca1f7c3eea4849fa6f17bd90b7fa34d22afafe329cd3295f8746cdc4e9ce9caa"
+}

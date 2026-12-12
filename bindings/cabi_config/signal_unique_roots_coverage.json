@@ -1,0 +1,175 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "p",
+        "roots",
+        "multiplicities",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "status",
+        "roots_used1",
+        "multiplicities_used1"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 4,
+          "max": 2,
+          "maximum": 3,
+          "mean": 5,
+          "min": 0,
+          "minimum": 1
+        }
+      },
+      "complex_arrays": {
+        "p": "interleaved_f64",
+        "roots": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_p1",
+        "n_roots1",
+        "n_multiplicities1"
+      ],
+      "dimensions": {
+        "n_multiplicities1": 0,
+        "n_p1": 0,
+        "n_roots1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "unique_roots_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_multiplicities1": {
+            "argument": "multiplicities",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_roots1": {
+            "argument": "roots",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_multiplicities1": 0,
+          "n_p1": 0,
+          "n_roots1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "multiplicities": [
+          "n_multiplicities1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "roots": [
+          "n_roots1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_unique_roots_unique_roots_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "roots",
+        "multiplicities",
+        "has_tol",
+        "tol",
+        "has_rtype",
+        "rtype",
+        "status",
+        "roots_used1",
+        "multiplicities_used1"
+      ],
+      "character_inputs": {
+        "rtype": {
+          "avg": 4,
+          "max": 2,
+          "maximum": 3,
+          "mean": 5,
+          "min": 0,
+          "minimum": 1
+        }
+      },
+      "dimension_order": [
+        "n_p1",
+        "n_roots1",
+        "n_multiplicities1"
+      ],
+      "dimensions": {
+        "n_multiplicities1": 0,
+        "n_p1": 0,
+        "n_roots1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "rtype": "has_rtype",
+        "tol": "has_tol"
+      },
+      "procedure": "unique_roots_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_multiplicities1": {
+            "argument": "multiplicities",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_roots1": {
+            "argument": "roots",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_multiplicities1": 0,
+          "n_p1": 0,
+          "n_roots1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "multiplicities": [
+          "n_multiplicities1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "roots": [
+          "n_roots1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_unique_roots_unique_roots_real"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/signal_unique_roots_bridge.f90",
+  "source_sha256": "004c3979521936d425acfd1facd92298c9d014b740d74a838d767f84455d45f8"
+}

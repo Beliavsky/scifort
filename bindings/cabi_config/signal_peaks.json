@@ -1,0 +1,553 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_peaks_bridge.f90",
+  "module": "scifort_signal_peaks_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_peaks",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_PEAKS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "peak_prominences": {
+      "symbol": "scifort_signal_peaks_peak_prominences",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_peaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_prominences1",
+          "minimum": 0
+        },
+        {
+          "name": "n_left_bases1",
+          "minimum": 0
+        },
+        {
+          "name": "n_right_bases1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "peaks": [
+          "n_peaks1"
+        ],
+        "prominences": [
+          "n_prominences1"
+        ],
+        "left_bases": [
+          "n_left_bases1"
+        ],
+        "right_bases": [
+          "n_right_bases1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native peak_prominences.",
+      "argument_docs": {
+        "x": "finite, one-dimensional signal",
+        "peaks": "one-based indices at which to measure prominence",
+        "prominences": "vertical contour differences",
+        "left_bases": "nearest left minimum on ties",
+        "right_bases": "nearest right minimum on ties",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "wlen": "centered prominence window, at least 2",
+        "prominences_used1": "required allocated result extent",
+        "left_bases_used1": "required allocated result extent",
+        "right_bases_used1": "required allocated result extent",
+        "has_wlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wlen": "has_wlen"
+      }
+    },
+    "peak_widths": {
+      "symbol": "scifort_signal_peaks_peak_widths",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_peaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_width_heights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_left_ips1",
+          "minimum": 0
+        },
+        {
+          "name": "n_right_ips1",
+          "minimum": 0
+        },
+        {
+          "name": "n_prominences1",
+          "minimum": 0
+        },
+        {
+          "name": "n_left_bases1",
+          "minimum": 0
+        },
+        {
+          "name": "n_right_bases1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "peaks": [
+          "n_peaks1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "width_heights": [
+          "n_width_heights1"
+        ],
+        "left_ips": [
+          "n_left_ips1"
+        ],
+        "right_ips": [
+          "n_right_ips1"
+        ],
+        "prominences": [
+          "n_prominences1"
+        ],
+        "left_bases": [
+          "n_left_bases1"
+        ],
+        "right_bases": [
+          "n_right_bases1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native peak_widths.",
+      "argument_docs": {
+        "x": "finite signal",
+        "peaks": "one-based peak indices",
+        "widths": "widths in sample spacings",
+        "width_heights": "height at each width",
+        "left_ips": "fractional one-based positions",
+        "right_ips": "fractional one-based positions",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "rel_height": "fraction of prominence, default 0.5; >= 0",
+        "wlen": "optional window for prominence calculation",
+        "prominences": "precomputed peak prominences",
+        "left_bases": "precomputed one-based left bases",
+        "right_bases": "precomputed one-based right bases",
+        "widths_used1": "required allocated result extent",
+        "width_heights_used1": "required allocated result extent",
+        "left_ips_used1": "required allocated result extent",
+        "right_ips_used1": "required allocated result extent",
+        "has_prominences": "zero absent; one present",
+        "has_left_bases": "zero absent; one present",
+        "has_right_bases": "zero absent; one present",
+        "has_rel_height": "zero absent; one present",
+        "has_wlen": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "prominences": "has_prominences",
+        "left_bases": "has_left_bases",
+        "right_bases": "has_right_bases"
+      },
+      "optional_scalars": {
+        "rel_height": "has_rel_height",
+        "wlen": "has_wlen"
+      }
+    },
+    "find_peaks": {
+      "symbol": "scifort_signal_peaks_find_peaks",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_height_min_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_height_max_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_threshold_min_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_threshold_max_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_prominence_min_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_prominence_max_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_width_min_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_width_max_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_plateau_size_min_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_plateau_size_max_samples1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_peaks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_peak_heights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_left_thresholds1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_right_thresholds1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_prominences1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_left_bases1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_right_bases1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_width_heights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_left_ips1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_right_ips1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_plateau_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_left_edges1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_right_edges1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "height_min_samples": [
+          "n_height_min_samples1"
+        ],
+        "height_max_samples": [
+          "n_height_max_samples1"
+        ],
+        "threshold_min_samples": [
+          "n_threshold_min_samples1"
+        ],
+        "threshold_max_samples": [
+          "n_threshold_max_samples1"
+        ],
+        "prominence_min_samples": [
+          "n_prominence_min_samples1"
+        ],
+        "prominence_max_samples": [
+          "n_prominence_max_samples1"
+        ],
+        "width_min_samples": [
+          "n_width_min_samples1"
+        ],
+        "width_max_samples": [
+          "n_width_max_samples1"
+        ],
+        "plateau_size_min_samples": [
+          "n_plateau_size_min_samples1"
+        ],
+        "plateau_size_max_samples": [
+          "n_plateau_size_max_samples1"
+        ],
+        "out_peaks": [
+          "n_out_peaks1"
+        ],
+        "out_peak_heights": [
+          "n_out_peak_heights1"
+        ],
+        "out_left_thresholds": [
+          "n_out_left_thresholds1"
+        ],
+        "out_right_thresholds": [
+          "n_out_right_thresholds1"
+        ],
+        "out_prominences": [
+          "n_out_prominences1"
+        ],
+        "out_left_bases": [
+          "n_out_left_bases1"
+        ],
+        "out_right_bases": [
+          "n_out_right_bases1"
+        ],
+        "out_widths": [
+          "n_out_widths1"
+        ],
+        "out_width_heights": [
+          "n_out_width_heights1"
+        ],
+        "out_left_ips": [
+          "n_out_left_ips1"
+        ],
+        "out_right_ips": [
+          "n_out_right_ips1"
+        ],
+        "out_plateau_sizes": [
+          "n_out_plateau_sizes1"
+        ],
+        "out_left_edges": [
+          "n_out_left_edges1"
+        ],
+        "out_right_edges": [
+          "n_out_right_edges1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native find_peaks.",
+      "argument_docs": {
+        "x": "finite one-dimensional data",
+        "height_min": "minimum peak height (inclusive)",
+        "height_max": "maximum peak height (inclusive)",
+        "threshold_min": "minimum drop to each immediate neighbor",
+        "threshold_max": "maximum drop to each immediate neighbor",
+        "distance": "minimum spacing between centers, >= 1",
+        "prominence_min": "minimum peak prominence",
+        "prominence_max": "maximum peak prominence",
+        "width_min": "minimum peak width in samples",
+        "width_max": "maximum peak width in samples",
+        "wlen": "local window for prominence or width, >= 2",
+        "rel_height": "width as fraction of prominence, >= 0",
+        "plateau_size_min": "minimum plateau length",
+        "plateau_size_max": "maximum plateau length",
+        "height_min_samples": "per-sample inclusive lower height",
+        "height_max_samples": "per-sample inclusive upper height",
+        "threshold_min_samples": "per-sample lower neighbor drop",
+        "threshold_max_samples": "per-sample upper neighbor drop",
+        "prominence_min_samples": "per-sample lower prominence",
+        "prominence_max_samples": "per-sample upper prominence",
+        "width_min_samples": "per-sample lower width",
+        "width_max_samples": "per-sample upper width",
+        "plateau_size_min_samples": "per-sample lower plateau length",
+        "plateau_size_max_samples": "per-sample upper plateau length",
+        "height_open": "return peak heights without filtering",
+        "threshold_open": "return neighbor drops without filtering",
+        "prominence_open": "return prominence and bases",
+        "width_open": "return widths and prominence details",
+        "plateau_size_open": "return flat-top lengths and edges",
+        "out_peaks": "native peaks result",
+        "out_peaks_used1": "required result extent",
+        "out_peak_heights": "native peak_heights result",
+        "out_peak_heights_used1": "required result extent",
+        "out_left_thresholds": "native left_thresholds result",
+        "out_left_thresholds_used1": "required result extent",
+        "out_right_thresholds": "native right_thresholds result",
+        "out_right_thresholds_used1": "required result extent",
+        "out_prominences": "native prominences result",
+        "out_prominences_used1": "required result extent",
+        "out_left_bases": "native left_bases result",
+        "out_left_bases_used1": "required result extent",
+        "out_right_bases": "native right_bases result",
+        "out_right_bases_used1": "required result extent",
+        "out_widths": "native widths result",
+        "out_widths_used1": "required result extent",
+        "out_width_heights": "native width_heights result",
+        "out_width_heights_used1": "required result extent",
+        "out_left_ips": "native left_ips result",
+        "out_left_ips_used1": "required result extent",
+        "out_right_ips": "native right_ips result",
+        "out_right_ips_used1": "required result extent",
+        "out_plateau_sizes": "native plateau_sizes result",
+        "out_plateau_sizes_used1": "required result extent",
+        "out_left_edges": "native left_edges result",
+        "out_left_edges_used1": "required result extent",
+        "out_right_edges": "native right_edges result",
+        "out_right_edges_used1": "required result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "has_height_min_samples": "zero absent; one present",
+        "has_height_max_samples": "zero absent; one present",
+        "has_threshold_min_samples": "zero absent; one present",
+        "has_threshold_max_samples": "zero absent; one present",
+        "has_prominence_min_samples": "zero absent; one present",
+        "has_prominence_max_samples": "zero absent; one present",
+        "has_width_min_samples": "zero absent; one present",
+        "has_width_max_samples": "zero absent; one present",
+        "has_plateau_size_min_samples": "zero absent; one present",
+        "has_plateau_size_max_samples": "zero absent; one present",
+        "has_height_min": "zero absent; one present",
+        "has_height_max": "zero absent; one present",
+        "has_threshold_min": "zero absent; one present",
+        "has_threshold_max": "zero absent; one present",
+        "has_distance": "zero absent; one present",
+        "has_prominence_min": "zero absent; one present",
+        "has_prominence_max": "zero absent; one present",
+        "has_width_min": "zero absent; one present",
+        "has_width_max": "zero absent; one present",
+        "has_wlen": "zero absent; one present",
+        "has_rel_height": "zero absent; one present",
+        "has_plateau_size_min": "zero absent; one present",
+        "has_plateau_size_max": "zero absent; one present",
+        "has_height_open": "zero absent; one present",
+        "has_threshold_open": "zero absent; one present",
+        "has_prominence_open": "zero absent; one present",
+        "has_width_open": "zero absent; one present",
+        "has_plateau_size_open": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "height_min_samples": "has_height_min_samples",
+        "height_max_samples": "has_height_max_samples",
+        "threshold_min_samples": "has_threshold_min_samples",
+        "threshold_max_samples": "has_threshold_max_samples",
+        "prominence_min_samples": "has_prominence_min_samples",
+        "prominence_max_samples": "has_prominence_max_samples",
+        "width_min_samples": "has_width_min_samples",
+        "width_max_samples": "has_width_max_samples",
+        "plateau_size_min_samples": "has_plateau_size_min_samples",
+        "plateau_size_max_samples": "has_plateau_size_max_samples"
+      },
+      "optional_scalars": {
+        "height_min": "has_height_min",
+        "height_max": "has_height_max",
+        "threshold_min": "has_threshold_min",
+        "threshold_max": "has_threshold_max",
+        "distance": "has_distance",
+        "prominence_min": "has_prominence_min",
+        "prominence_max": "has_prominence_max",
+        "width_min": "has_width_min",
+        "width_max": "has_width_max",
+        "wlen": "has_wlen",
+        "rel_height": "has_rel_height",
+        "plateau_size_min": "has_plateau_size_min",
+        "plateau_size_max": "has_plateau_size_max",
+        "height_open": "has_height_open",
+        "threshold_open": "has_threshold_open",
+        "prominence_open": "has_prominence_open",
+        "width_open": "has_width_open",
+        "plateau_size_open": "has_plateau_size_open"
+      },
+      "logical_inputs": {
+        "height_open": {
+          "false": 0,
+          "true": 1
+        },
+        "threshold_open": {
+          "false": 0,
+          "true": 1
+        },
+        "prominence_open": {
+          "false": 0,
+          "true": 1
+        },
+        "width_open": {
+          "false": 0,
+          "true": 1
+        },
+        "plateau_size_open": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "caller extent or result capacity",
+    "n_peaks1": "caller extent or result capacity",
+    "n_prominences1": "caller extent or result capacity",
+    "n_left_bases1": "caller extent or result capacity",
+    "n_right_bases1": "caller extent or result capacity",
+    "n_widths1": "caller extent or result capacity",
+    "n_width_heights1": "caller extent or result capacity",
+    "n_left_ips1": "caller extent or result capacity",
+    "n_right_ips1": "caller extent or result capacity",
+    "n_height_min_samples1": "caller extent or result capacity",
+    "n_height_max_samples1": "caller extent or result capacity",
+    "n_threshold_min_samples1": "caller extent or result capacity",
+    "n_threshold_max_samples1": "caller extent or result capacity",
+    "n_prominence_min_samples1": "caller extent or result capacity",
+    "n_prominence_max_samples1": "caller extent or result capacity",
+    "n_width_min_samples1": "caller extent or result capacity",
+    "n_width_max_samples1": "caller extent or result capacity",
+    "n_plateau_size_min_samples1": "caller extent or result capacity",
+    "n_plateau_size_max_samples1": "caller extent or result capacity",
+    "n_out_peaks1": "caller extent or result capacity",
+    "n_out_peak_heights1": "caller extent or result capacity",
+    "n_out_left_thresholds1": "caller extent or result capacity",
+    "n_out_right_thresholds1": "caller extent or result capacity",
+    "n_out_prominences1": "caller extent or result capacity",
+    "n_out_left_bases1": "caller extent or result capacity",
+    "n_out_right_bases1": "caller extent or result capacity",
+    "n_out_widths1": "caller extent or result capacity",
+    "n_out_width_heights1": "caller extent or result capacity",
+    "n_out_left_ips1": "caller extent or result capacity",
+    "n_out_right_ips1": "caller extent or result capacity",
+    "n_out_plateau_sizes1": "caller extent or result capacity",
+    "n_out_left_edges1": "caller extent or result capacity",
+    "n_out_right_edges1": "caller extent or result capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_peaks_generated.f90",
+    "header": "include/scifort_generated_signal_peaks.h",
+    "coverage": "bindings/cabi_config/signal_peaks_coverage.json",
+    "shape_documentation": "docs/signal_peaks_shapes.md"
+  }
+}

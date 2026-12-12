@@ -18,8 +18,9 @@ module scifort_signal_waveforms
 contains
 
     ! Integrated frequency, in radians, for all four SciPy chirp methods.
-    function chirp_phase(t, f0, t1, f1, method, vertex_zero, status) result(phase)
-        real(dp), intent(in) :: t(:) !! times at which the chirp is evaluated
+    recursive function chirp_phase(t, f0, t1, f1, method, vertex_zero, status) result(phase)
+        !! nt=size(t)>=0; successful result arrays and requested auxiliary arrays have nt entries.
+        real(dp), intent(in) :: t(:) !! shape (nt); times at which the chirp is evaluated
         real(dp), intent(in) :: f0 !! instantaneous frequency at time zero
         real(dp), intent(in) :: t1 !! time at which the final frequency is specified
         real(dp), intent(in) :: f1 !! instantaneous frequency at t1
@@ -91,8 +92,9 @@ contains
         status = waveform_status_success
     end function chirp_phase
 
-    function chirp(t, f0, t1, f1, method, phi, vertex_zero, status) result(y)
-        real(dp), intent(in) :: t(:) !! sample times
+    recursive function chirp(t, f0, t1, f1, method, phi, vertex_zero, status) result(y)
+        !! nt=size(t)>=0; successful result arrays and requested auxiliary arrays have nt entries.
+        real(dp), intent(in) :: t(:) !! shape (nt); sample times
         real(dp), intent(in) :: f0 !! instantaneous frequency at time zero
         real(dp), intent(in) :: t1 !! time at which f1 is specified
         real(dp), intent(in) :: f1 !! instantaneous frequency at t1
@@ -120,8 +122,9 @@ contains
         if (present(status)) status = waveform_status_success
     end function chirp
 
-    function chirp_complex(t, f0, t1, f1, method, phi, vertex_zero, status) result(y)
-        real(dp), intent(in) :: t(:) !! sample times
+    recursive function chirp_complex(t, f0, t1, f1, method, phi, vertex_zero, status) result(y)
+        !! nt=size(t)>=0; successful result arrays and requested auxiliary arrays have nt entries.
+        real(dp), intent(in) :: t(:) !! shape (nt); sample times
         real(dp), intent(in) :: f0 !! instantaneous frequency at time zero
         real(dp), intent(in) :: t1 !! time at which f1 is specified
         real(dp), intent(in) :: f1 !! instantaneous frequency at t1
@@ -151,8 +154,10 @@ contains
         if (present(status)) status = waveform_status_success
     end function chirp_complex
 
-    function sweep_poly(t, poly, phi, status) result(y)
-        real(dp), intent(in) :: t(:) !! sample times
+    recursive function sweep_poly(t, poly, phi, status) result(y)
+        !! nt=size(t)>=0; successful result arrays and requested auxiliary arrays have nt entries.
+        !! Polynomial coefficient count is unrestricted; an empty polynomial has zero phase.
+        real(dp), intent(in) :: t(:) !! shape (nt); sample times
         real(dp), intent(in) :: poly(:) !! descending-order instantaneous-frequency polynomial coefficients
         real(dp), intent(in), optional :: phi !! phase offset in degrees (default zero)
         integer, intent(out), optional :: status !! zero on success, nonzero on invalid input
@@ -190,7 +195,7 @@ contains
     end function sweep_poly
 
     ! Envelope factor exp(-a*t*t) as defined in scipy.signal.gausspulse.
-    function pulse_factor(fc, bw, bwr, status) result(a)
+    recursive function pulse_factor(fc, bw, bwr, status) result(a)
         real(dp), intent(in), optional :: fc !! center frequency (default 1000)
         real(dp), intent(in), optional :: bw !! fractional bandwidth (default 0.5)
         real(dp), intent(in), optional :: bwr !! bandwidth reference in dB (default -6)
@@ -214,13 +219,14 @@ contains
         status = waveform_status_success
     end function pulse_factor
 
-    function gausspulse(t, fc, bw, bwr, quadrature, envelope, status) result(y)
-        real(dp), intent(in) :: t(:) !! sample times
+    recursive function gausspulse(t, fc, bw, bwr, quadrature, envelope, status) result(y)
+        !! nt=size(t)>=0; successful result arrays and requested auxiliary arrays have nt entries.
+        real(dp), intent(in) :: t(:) !! shape (nt); sample times
         real(dp), intent(in), optional :: fc !! center frequency (default 1000)
         real(dp), intent(in), optional :: bw !! fractional bandwidth (default 0.5)
         real(dp), intent(in), optional :: bwr !! reference level in dB (default -6)
-        real(dp), allocatable, intent(out), optional :: quadrature(:) !! sine component if requested
-        real(dp), allocatable, intent(out), optional :: envelope(:) !! pulse envelope if requested
+        real(dp), allocatable, intent(out), optional :: quadrature(:) !! shape (nt); sine component if requested
+        real(dp), allocatable, intent(out), optional :: envelope(:) !! shape (nt); pulse envelope if requested
         integer, intent(out), optional :: status !! zero on success, nonzero on invalid input
         real(dp), allocatable :: y(:)
 
@@ -256,7 +262,7 @@ contains
         if (present(status)) status = waveform_status_success
     end function gausspulse
 
-    function gausspulse_cutoff(fc, bw, bwr, tpr, status) result(time)
+    recursive function gausspulse_cutoff(fc, bw, bwr, tpr, status) result(time)
         real(dp), intent(in), optional :: fc !! center frequency (default 1000)
         real(dp), intent(in), optional :: bw !! fractional bandwidth (default 0.5)
         real(dp), intent(in), optional :: bwr !! reference level in dB (default -6)

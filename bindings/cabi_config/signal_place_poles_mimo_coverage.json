@@ -1,0 +1,101 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "poles",
+        "gain",
+        "status",
+        "method",
+        "target_rtol",
+        "max_iterations",
+        "iterations",
+        "relative_change",
+        "det_transfer",
+        "gain_used1",
+        "gain_used2"
+      ],
+      "character_inputs": {
+        "method": {
+          "KNV0": 1,
+          "YT": 0
+        }
+      },
+      "complex_arrays": {
+        "poles": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n",
+        "m",
+        "n_gain1",
+        "n_gain2"
+      ],
+      "dimensions": {
+        "m": 1,
+        "n": 1,
+        "n_gain1": 0,
+        "n_gain2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "place_poles_mimo_nullspace",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_gain1": {
+            "argument": "gain",
+            "axis": 1
+          },
+          "n_gain2": {
+            "argument": "gain",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 1,
+          "n": 1,
+          "n_gain1": 0,
+          "n_gain2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n",
+          "n"
+        ],
+        "b": [
+          "n",
+          "m"
+        ],
+        "gain": [
+          "n_gain1",
+          "n_gain2"
+        ],
+        "poles": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_poles_mimo_nullspace"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/signal_place_poles_mimo_bridge.f90",
+  "source_sha256": "7d4efd4dea32ed9bc8b392da4939e6d6944e662762bd01f7cadaf0f7d1d83c53"
+}

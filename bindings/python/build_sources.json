@@ -406,6 +406,11 @@
     "signal_matrix_exp",
     "signal_multirate",
     "signal_overlap_checks",
+    "signal_partial_fraction",
+    "signal_peaks",
+    "signal_periodic",
+    "signal_place_poles",
+    "signal_place_poles_mimo",
     "signal_polynomial",
     "signal_rate_nd",
     "signal_short_time_fft",
@@ -417,6 +422,8 @@
     "signal_state_space",
     "signal_tf_normalize",
     "signal_timefreq_nd",
+    "signal_unique_roots",
+    "signal_waveforms",
     "signal_window_factory",
     "signal_windows",
     "signal_zpk_conversion",
@@ -3830,6 +3837,46 @@
       "src/c_api/generated/signal_overlap_checks_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_partial_fraction_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_partial_fraction.f90"
+    ],
+    "src/c_api/generated/signal_partial_fraction_generated.f90": [
+      "src/c_api/generated/signal_partial_fraction_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_peaks_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_peaks.f90"
+    ],
+    "src/c_api/generated/signal_peaks_generated.f90": [
+      "src/c_api/generated/signal_peaks_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_periodic_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_periodic.f90"
+    ],
+    "src/c_api/generated/signal_periodic_generated.f90": [
+      "src/c_api/generated/signal_periodic_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_place_poles_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_place_poles.f90"
+    ],
+    "src/c_api/generated/signal_place_poles_generated.f90": [
+      "src/c_api/generated/signal_place_poles_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_place_poles_mimo_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_place_poles_mimo.f90"
+    ],
+    "src/c_api/generated/signal_place_poles_mimo_generated.f90": [
+      "src/c_api/generated/signal_place_poles_mimo_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_polynomial_bridge.f90": [
       "src/kinds.f90",
       "src/signal_savgol.f90"
@@ -3918,6 +3965,22 @@
     ],
     "src/c_api/generated/signal_timefreq_nd_generated.f90": [
       "src/c_api/generated/signal_timefreq_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_unique_roots_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_unique_roots.f90"
+    ],
+    "src/c_api/generated/signal_unique_roots_generated.f90": [
+      "src/c_api/generated/signal_unique_roots_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_waveforms_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_waveforms.f90"
+    ],
+    "src/c_api/generated/signal_waveforms_generated.f90": [
+      "src/c_api/generated/signal_waveforms_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_window_factory_bridge.f90": [
@@ -6103,6 +6166,24 @@
       "src/signal_fourier_resample.f90",
       "src/signal_resample.f90"
     ],
+    "src/signal_partial_fraction.f90": [
+      "src/kinds.f90",
+      "src/signal_analog.f90"
+    ],
+    "src/signal_peaks.f90": [
+      "src/kinds.f90"
+    ],
+    "src/signal_periodic.f90": [
+      "src/kinds.f90"
+    ],
+    "src/signal_place_poles.f90": [
+      "src/kinds.f90",
+      "src/signal_place_poles_mimo.f90"
+    ],
+    "src/signal_place_poles_mimo.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90"
+    ],
     "src/signal_resample.f90": [
       "src/kinds.f90",
       "src/signal_design.f90",
@@ -6159,6 +6240,12 @@
       "src/signal_spectral.f90",
       "src/signal_spectral_complex.f90",
       "src/signal_spectral_nd.f90"
+    ],
+    "src/signal_unique_roots.f90": [
+      "src/kinds.f90"
+    ],
+    "src/signal_waveforms.f90": [
+      "src/kinds.f90"
     ],
     "src/signal_windows_extra.f90": [
       "src/kinds.f90"
@@ -8352,6 +8439,11 @@
     "scifort_c_api_generated_signal_matrix_exp": "src/c_api/generated/signal_matrix_exp_generated.f90",
     "scifort_c_api_generated_signal_multirate": "src/c_api/generated/signal_multirate_generated.f90",
     "scifort_c_api_generated_signal_overlap_checks": "src/c_api/generated/signal_overlap_checks_generated.f90",
+    "scifort_c_api_generated_signal_partial_fraction": "src/c_api/generated/signal_partial_fraction_generated.f90",
+    "scifort_c_api_generated_signal_peaks": "src/c_api/generated/signal_peaks_generated.f90",
+    "scifort_c_api_generated_signal_periodic": "src/c_api/generated/signal_periodic_generated.f90",
+    "scifort_c_api_generated_signal_place_poles": "src/c_api/generated/signal_place_poles_generated.f90",
+    "scifort_c_api_generated_signal_place_poles_mimo": "src/c_api/generated/signal_place_poles_mimo_generated.f90",
     "scifort_c_api_generated_signal_polynomial": "src/c_api/generated/signal_polynomial_generated.f90",
     "scifort_c_api_generated_signal_rate_nd": "src/c_api/generated/signal_rate_nd_generated.f90",
     "scifort_c_api_generated_signal_short_time_fft": "src/c_api/generated/signal_short_time_fft_generated.f90",
@@ -8363,6 +8455,8 @@
     "scifort_c_api_generated_signal_state_space": "src/c_api/generated/signal_state_space_generated.f90",
     "scifort_c_api_generated_signal_tf_normalize": "src/c_api/generated/signal_tf_normalize_generated.f90",
     "scifort_c_api_generated_signal_timefreq_nd": "src/c_api/generated/signal_timefreq_nd_generated.f90",
+    "scifort_c_api_generated_signal_unique_roots": "src/c_api/generated/signal_unique_roots_generated.f90",
+    "scifort_c_api_generated_signal_waveforms": "src/c_api/generated/signal_waveforms_generated.f90",
     "scifort_c_api_generated_signal_window_factory": "src/c_api/generated/signal_window_factory_generated.f90",
     "scifort_c_api_generated_signal_windows": "src/c_api/generated/signal_windows_generated.f90",
     "scifort_c_api_generated_signal_zpk_conversion": "src/c_api/generated/signal_zpk_conversion_generated.f90",
@@ -8981,6 +9075,16 @@
     "scifort_signal_multirate_bridge": "src/c_api/generated/signal_multirate_bridge.f90",
     "scifort_signal_multirate_nd_into": "src/signal_multirate_nd_into.f90",
     "scifort_signal_overlap_checks_bridge": "src/c_api/generated/signal_overlap_checks_bridge.f90",
+    "scifort_signal_partial_fraction": "src/signal_partial_fraction.f90",
+    "scifort_signal_partial_fraction_bridge": "src/c_api/generated/signal_partial_fraction_bridge.f90",
+    "scifort_signal_peaks": "src/signal_peaks.f90",
+    "scifort_signal_peaks_bridge": "src/c_api/generated/signal_peaks_bridge.f90",
+    "scifort_signal_periodic": "src/signal_periodic.f90",
+    "scifort_signal_periodic_bridge": "src/c_api/generated/signal_periodic_bridge.f90",
+    "scifort_signal_place_poles": "src/signal_place_poles.f90",
+    "scifort_signal_place_poles_bridge": "src/c_api/generated/signal_place_poles_bridge.f90",
+    "scifort_signal_place_poles_mimo": "src/signal_place_poles_mimo.f90",
+    "scifort_signal_place_poles_mimo_bridge": "src/c_api/generated/signal_place_poles_mimo_bridge.f90",
     "scifort_signal_polynomial_bridge": "src/c_api/generated/signal_polynomial_bridge.f90",
     "scifort_signal_rate_nd_bridge": "src/c_api/generated/signal_rate_nd_bridge.f90",
     "scifort_signal_resample": "src/signal_resample.f90",
@@ -9004,6 +9108,10 @@
     "scifort_signal_tf_normalize_bridge": "src/c_api/generated/signal_tf_normalize_bridge.f90",
     "scifort_signal_timefreq_nd": "src/signal_timefreq_nd.f90",
     "scifort_signal_timefreq_nd_bridge": "src/c_api/generated/signal_timefreq_nd_bridge.f90",
+    "scifort_signal_unique_roots": "src/signal_unique_roots.f90",
+    "scifort_signal_unique_roots_bridge": "src/c_api/generated/signal_unique_roots_bridge.f90",
+    "scifort_signal_waveforms": "src/signal_waveforms.f90",
+    "scifort_signal_waveforms_bridge": "src/c_api/generated/signal_waveforms_bridge.f90",
     "scifort_signal_window_factory_bridge": "src/c_api/generated/signal_window_factory_bridge.f90",
     "scifort_signal_windows_bridge": "src/c_api/generated/signal_windows_bridge.f90",
     "scifort_signal_windows_extra": "src/signal_windows_extra.f90",
@@ -9916,6 +10024,16 @@
     "src/c_api/generated/signal_multirate_generated.f90": "1af89a061486fac3dae9d71e4198f5905af6acb0f5cb738c995287f2c9b2059e",
     "src/c_api/generated/signal_overlap_checks_bridge.f90": "578e969636cbdfac5b4cf12e24ab9dad3eaf48b577f4264e366b62f536983f50",
     "src/c_api/generated/signal_overlap_checks_generated.f90": "5c620c3c252a6f3cf57ae8c226158fb8be35fafcb9620eb82e788616fb48cedf",
+    "src/c_api/generated/signal_partial_fraction_bridge.f90": "2781a6e450413c78cd583a5fc602306dc47125f07639ca4b20a44953861f6053",
+    "src/c_api/generated/signal_partial_fraction_generated.f90": "9259a3e43169b867a1c59fdafdc537ce5136293b0f81e2bdfc816fae29cb08b1",
+    "src/c_api/generated/signal_peaks_bridge.f90": "79e12427ca020bd855b776b40b884b3caac221012f5964d6557438a0b7dbc0b0",
+    "src/c_api/generated/signal_peaks_generated.f90": "1521a658b3edd63c61108e5b80f176322071cf0240ce7899e0fc6243e1c78a9d",
+    "src/c_api/generated/signal_periodic_bridge.f90": "1fc85b8694988e514cc7754a0768bd6c180c86d9454bfb7ac612ace3fcb300d8",
+    "src/c_api/generated/signal_periodic_generated.f90": "890729f26536b0cb3c638c1322f15e9c10d9986e1c9328202e99df6335fe9418",
+    "src/c_api/generated/signal_place_poles_bridge.f90": "1196d9ca494e8e1dcc7884e65ba9d8db93370796130d093f769274c945e5d4dc",
+    "src/c_api/generated/signal_place_poles_generated.f90": "8b8cd17a684c7d6d4268756c83f2f2bd7abe1aa9992b389d30ce150f068f3075",
+    "src/c_api/generated/signal_place_poles_mimo_bridge.f90": "7d4efd4dea32ed9bc8b392da4939e6d6944e662762bd01f7cadaf0f7d1d83c53",
+    "src/c_api/generated/signal_place_poles_mimo_generated.f90": "c34f277d9c04902e6d6bcadb67217cc2dbe22ef2985547e15ef438df67ee1bfd",
     "src/c_api/generated/signal_polynomial_bridge.f90": "f07c4d23eaa5d22f29ba6744335a4685215b89362f66a985b58cf9af9b91ac7a",
     "src/c_api/generated/signal_polynomial_generated.f90": "cef09e4982f0c63c7065359c53058dab994474d1d3e7a8539d5a02eb5254d269",
     "src/c_api/generated/signal_rate_nd_bridge.f90": "9e2544c3a787ee90fec13d2f4d30a84e1ae011e2f733f72daa2b8dde939d4f31",
@@ -9938,6 +10056,10 @@
     "src/c_api/generated/signal_tf_normalize_generated.f90": "fbc3a1062186fb2bac8a186a0e1faf1ec906a0b637482d9e799d64ea1d704127",
     "src/c_api/generated/signal_timefreq_nd_bridge.f90": "a455f78ca92893d37f0bae79aebed6b0266be5e4581b925ec32ddddad802c835",
     "src/c_api/generated/signal_timefreq_nd_generated.f90": "9d83fb5a8db9d35a15615eb9ca30b2feb15b01ed30f12db507ac23f31b476092",
+    "src/c_api/generated/signal_unique_roots_bridge.f90": "004c3979521936d425acfd1facd92298c9d014b740d74a838d767f84455d45f8",
+    "src/c_api/generated/signal_unique_roots_generated.f90": "26c4dcc5ad8a73cf75f181a851b829e807dd48fe516b706bdba8fe4748e981ec",
+    "src/c_api/generated/signal_waveforms_bridge.f90": "8a0b0059e5a3c576a4eccd4b379b7cb311c2df7895313c630fbc70151c9e8f7b",
+    "src/c_api/generated/signal_waveforms_generated.f90": "d1defde62c0094ddcde1db4d3895aeb519b8d70133b729077f0b4429db019536",
     "src/c_api/generated/signal_window_factory_bridge.f90": "6ade436d46a35bf9007aa3639368b3667a027e5d68207f1b87f9a37b397355e8",
     "src/c_api/generated/signal_window_factory_generated.f90": "da6a4a6b63bea068c557139b8f13188f23dbf4c43463f987fbc7e9ebfdaedf1a",
     "src/c_api/generated/signal_windows_bridge.f90": "1c2463544ce405a9ba99c2b4fa44489c6c3d6156c00fedf41636deee34f56728",
@@ -10336,6 +10458,11 @@
     "src/signal_lfilter.f90": "f585e086e64be75333349e52a5d027b216c02aff30e217dee3aa90a8427034c5",
     "src/signal_lti_frequency.f90": "ecac64e8bf120b993aeda369c904a6f8795a62af4be83717e136da198a69d55b",
     "src/signal_multirate_nd_into.f90": "94c29cb4503c94515530bab6650daf5b9d06fdd71d2e16a52104a3249ea0b999",
+    "src/signal_partial_fraction.f90": "dcdbb97d1a7ccd3a359a2bfacbe012ffcf5072f32a438829895f3e92884b4f03",
+    "src/signal_peaks.f90": "9b0f7fd2fd1baf87cefecdecac34be8ff3381e8a7b1e16ab6b3c5e0db95a6005",
+    "src/signal_periodic.f90": "73665e18b6a55c37bdb4fd5dccb9a1be8c9a5b04f6bede66e64c04f5d866edda",
+    "src/signal_place_poles.f90": "f3eb03e90f13c0504afc8facd3776fdb1f2faeb8d08adaf42fc4fdbc2a5541fc",
+    "src/signal_place_poles_mimo.f90": "c4c2632779ead2e812ca0333a052ad2baba2148cfdc1e13bc7a5b83f179cf569",
     "src/signal_resample.f90": "bd1e02e56c61a22301379885537f0bf6de17d3c44bbb62d58ee0958a186ca4f4",
     "src/signal_savgol.f90": "90263d339bf86742ade42a1766cfc286d3a3043fdf5bffb9f4d0a542ce119baa",
     "src/signal_short_time_fft.f90": "21e854a619e78bf3ab2fa82548acb628c35c62b658dc50eeebc80981c87082cb",
@@ -10348,6 +10475,8 @@
     "src/signal_stream_multi.f90": "bde54f330dfb46592f42f0ce725b5ab5d197f938a7c5700d672a191d63d291e4",
     "src/signal_tf_normalize.f90": "3ac06388e6eaff9baed369199428934db8b384f4dfb3065bdbb99b649df8a1c7",
     "src/signal_timefreq_nd.f90": "f7f7763730b590f022690e9491734fe8e237f5c70b432ec022bd5af288913722",
+    "src/signal_unique_roots.f90": "aa09d348c5cdb97e3b43fe2407727826c8eebde3d0255678755673986adfdfdc",
+    "src/signal_waveforms.f90": "22bb5e5d1a6fbcf52167e5bee0afcf98eff783c198580da01ce76eaa21aea207",
     "src/signal_windows_extra.f90": "3b069337e2ea36c475c1e26efe24e09000a5235dc2c7dacacdd48a9ba126ffa6",
     "src/signal_zpk_conversion.f90": "322d9d8615c5d5fa4f0059896708ffff82eb2fa5f059ce5e916484981c7ff812",
     "src/signal_zpk_design.f90": "3a7cdd1ec31333b5cd17a7d2fbd586aa5e679f50ed1fafec0ce5131be3a3492c",
@@ -11919,6 +12048,21 @@
     "src/c_api/generated/signal_multirate_generated.f90",
     "src/c_api/generated/signal_overlap_checks_bridge.f90",
     "src/c_api/generated/signal_overlap_checks_generated.f90",
+    "src/signal_partial_fraction.f90",
+    "src/c_api/generated/signal_partial_fraction_bridge.f90",
+    "src/c_api/generated/signal_partial_fraction_generated.f90",
+    "src/signal_peaks.f90",
+    "src/c_api/generated/signal_peaks_bridge.f90",
+    "src/c_api/generated/signal_peaks_generated.f90",
+    "src/signal_periodic.f90",
+    "src/c_api/generated/signal_periodic_bridge.f90",
+    "src/c_api/generated/signal_periodic_generated.f90",
+    "src/signal_place_poles_mimo.f90",
+    "src/signal_place_poles.f90",
+    "src/c_api/generated/signal_place_poles_bridge.f90",
+    "src/c_api/generated/signal_place_poles_generated.f90",
+    "src/c_api/generated/signal_place_poles_mimo_bridge.f90",
+    "src/c_api/generated/signal_place_poles_mimo_generated.f90",
     "src/signal_savgol.f90",
     "src/c_api/generated/signal_polynomial_bridge.f90",
     "src/c_api/generated/signal_polynomial_generated.f90",
@@ -11946,6 +12090,12 @@
     "src/signal_timefreq_nd.f90",
     "src/c_api/generated/signal_timefreq_nd_bridge.f90",
     "src/c_api/generated/signal_timefreq_nd_generated.f90",
+    "src/signal_unique_roots.f90",
+    "src/c_api/generated/signal_unique_roots_bridge.f90",
+    "src/c_api/generated/signal_unique_roots_generated.f90",
+    "src/signal_waveforms.f90",
+    "src/c_api/generated/signal_waveforms_bridge.f90",
+    "src/c_api/generated/signal_waveforms_generated.f90",
     "src/c_api/generated/signal_window_factory_bridge.f90",
     "src/c_api/generated/signal_window_factory_generated.f90",
     "src/c_api/generated/signal_windows_bridge.f90",

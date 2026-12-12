@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_waveforms.f90",
+  "native_module": "scifort_signal_waveforms",
+  "module": "scifort_signal_waveforms_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_waveforms_bridge.f90",
+  "entries": [
+    {
+      "name": "chirp",
+      "target": "chirp",
+      "description": "Forward native chirp.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "t": "sample times",
+        "f0": "instantaneous frequency at time zero",
+        "t1": "time at which f1 is specified",
+        "f1": "instantaneous frequency at t1",
+        "method": "sweep type (default linear)",
+        "phi": "phase offset in degrees (default zero)",
+        "vertex_zero": "quadratic vertex at zero (default true)",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "chirp_complex",
+      "target": "chirp_complex",
+      "description": "Forward native chirp_complex.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "t": "sample times",
+        "f0": "instantaneous frequency at time zero",
+        "t1": "time at which f1 is specified",
+        "f1": "instantaneous frequency at t1",
+        "method": "sweep type (default linear)",
+        "phi": "phase offset in degrees (default zero)",
+        "vertex_zero": "quadratic vertex at zero (default true)",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "sweep_poly",
+      "target": "sweep_poly",
+      "description": "Forward native sweep_poly.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "poly": [
+          "n_poly1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "t": "sample times",
+        "poly": "descending-order instantaneous-frequency polynomial coefficients",
+        "phi": "phase offset in degrees (default zero)",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "gausspulse",
+      "target": "gausspulse",
+      "description": "Forward native gausspulse.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "quadrature": [
+          "n_quadrature1"
+        ],
+        "envelope": [
+          "n_envelope1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "t": "sample times",
+        "fc": "center frequency (default 1000)",
+        "bw": "fractional bandwidth (default 0.5)",
+        "bwr": "reference level in dB (default -6)",
+        "quadrature": "sine component if requested",
+        "envelope": "pulse envelope if requested",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "result_argument": "value",
+      "allocatable_outputs": [
+        "quadrature",
+        "envelope"
+      ]
+    },
+    {
+      "name": "gausspulse_cutoff",
+      "target": "gausspulse_cutoff",
+      "description": "Forward native gausspulse_cutoff.",
+      "shapes": {},
+      "argument_docs": {
+        "fc": "center frequency (default 1000)",
+        "bw": "fractional bandwidth (default 0.5)",
+        "bwr": "reference level in dB (default -6)",
+        "tpr": "cutoff level in dB (default -60)",
+        "status": "native completion; 9 invalid transport/capacity; 8 optional input allocation failure",
+        "value": "native function result"
+      },
+      "result_argument": "value"
+    }
+  ]
+}

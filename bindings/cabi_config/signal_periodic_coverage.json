@@ -1,0 +1,379 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "t",
+        "width",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_width1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_value1": 0,
+        "n_width1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sawtooth_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_width1": {
+            "argument": "width",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_value1": 0,
+          "n_width1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "width": [
+          "n_width1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_periodic_sawtooth_array"
+      ]
+    },
+    {
+      "arguments": [
+        "t",
+        "has_width",
+        "width",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "width": "has_width"
+      },
+      "procedure": "sawtooth_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_periodic_sawtooth_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "t",
+        "duty",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_duty1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_duty1": 0,
+        "n_t1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "square_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_duty1": {
+            "argument": "duty",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_duty1": 0,
+          "n_t1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "duty": [
+          "n_duty1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_periodic_square_array"
+      ]
+    },
+    {
+      "arguments": [
+        "t",
+        "has_duty",
+        "duty",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "duty": "has_duty"
+      },
+      "procedure": "square_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_periodic_square_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "has_idx",
+        "idx",
+        "has_centered",
+        "centered",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "centered": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "centered": "has_centered",
+        "idx": "has_idx"
+      },
+      "procedure": "unit_impulse_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_periodic_unit_impulse_1d"
+      ]
+    },
+    {
+      "arguments": [
+        "extents",
+        "has_idx",
+        "idx",
+        "has_centered",
+        "centered",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_shape1",
+        "n_idx1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_idx1": 0,
+        "n_shape1": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "centered": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "idx": "has_idx"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "centered": "has_centered"
+      },
+      "procedure": "unit_impulse_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_idx1": {
+            "argument": "idx",
+            "axis": 1
+          },
+          "n_shape1": {
+            "argument": "extents",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_idx1": 0,
+          "n_shape1": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "extents": [
+          "n_shape1"
+        ],
+        "idx": [
+          "n_idx1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_periodic_unit_impulse_2d"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/signal_periodic_bridge.f90",
+  "source_sha256": "1fc85b8694988e514cc7754a0768bd6c180c86d9454bfb7ac612ace3fcb300d8"
+}
