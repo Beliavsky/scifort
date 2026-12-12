@@ -1,5 +1,48 @@
 # C ABI generator prototype
 
+## Owned native function results
+
+An entry can assign a returned native value to a live caller-owned destination:
+
+```json
+"owned_result": {
+  "argument": "destination",
+  "type": "model",
+  "completion": {"component": "status"}
+}
+```
+
+The type label names an existing `owned_types` policy. The destination is a new
+bridge input handle, created by that policy's factory. Configure its existing
+C `opaque_handles` policy with the matching type and release symbol. The native
+function receives only its original inputs; it never receives the box address.
+The bridge allocates a trial value, evaluates the function, reads its native
+completion code, and commits with `move_alloc` only for code zero. Native
+failures leave the previous destination value intact. A destination cannot
+alias another handle argument. Null and released handles follow the existing
+ownership rules; C callers must not forge or reuse stale pointers.
+
+Completion selects either an accessible plain default-integer scalar component
+or `{"method": "status"}` naming a concrete public type-bound function. Such a
+method must take only a required read-only scalar receiver, declare an explicit
+result and return a plain default-integer scalar. Private components may remain
+hidden behind this method. The generator checks declarations and binding access;
+the consuming project must review the method's numerical and resource semantics.
+
+Native function results must be ordinary scalar values of the exact reviewed
+type. Inputs must be read-only. This protocol rejects allocated/pointer results,
+mutable input objects, callbacks, runtime rank dispatch and competing result or
+completion channels. Existing optional input presence branches apply. Allocation
+failure in the bridge returns the configured allocation status; resource failures
+inside native algorithms or intrinsic copying retain the native implementation's
+behavior. Box layouts and descriptors remain internal to Fortran.
+
+`test_forward_owned_results.py` compiles independent constructors and a bound
+method in checked and optimized builds. C11/C++11/Python clients check successful
+replacement, failed replacement, deep-copied private storage, source preservation,
+optional and empty inputs, null/aliased destinations, type/lifetime checks and
+independent concurrent calls.
+
 ## Reviewed unlimited polymorphic numeric inputs
 
 A forwarding entry can specialize native `class(*), intent(in)` inputs using

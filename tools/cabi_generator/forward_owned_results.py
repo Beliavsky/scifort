@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: MIT
+"""Transactional native function values assigned to reviewed opaque boxes."""
+import re
+from fparser.two import Fortran2003 as F
+from fparser.two.utils import walk
+import audit_parser
+import discover
+import generate
+import forward_methods
+
+
+def completion_lines(completion, label, tree, config, root, types):
+    """Validate a public integer component or a no-extra-input status method."""
+    if not isinstance(completion, dict) or set(completion) not in ({'component'}, {'method'}):
+        raise ValueError('owned result completion requires one public component or method')
+    if 'component' in completion:
+        return forward_methods.status_lines(
+            dict(argument='value', component=completion['component']),
+            dict(owned_arguments=dict(value=dict(type=label))), tree, config, root, types,
+            dict(actuals=dict(value='fb_result')))
+    method = generate.identifier(completion['method'])
+    policy = types[label]['policy']
+    parsed, _ = audit_parser.parse((root/policy['source']).read_text(encoding='utf-8'))
+    module, typ = forward_methods.type_node(parsed, policy['module'], policy['type'])
+    bindings = [b for b in walk(typ, F.Specific_Binding) if str(b.items[3]).lower() == method]
+    if len(bindings) != 1:
+        raise ValueError('owned result completion needs a concrete public status method')
+    implementation = str(bindings[0].items[4] or bindings[0].items[3]).lower()
+    nodes = [n for n in walk(module, F.Function_Subprogram)
+             if str(n.content[0].items[1]).lower() == implementation]
+    if len(nodes) != 1:
+        raise ValueError('owned result status method must be a local function')
+    args = audit_parser.arguments(nodes[0], discover.arguments)
+    if (len(args) != 1 or args[0]['rank'] or args[0]['optional']
+            or set(args[0]['attributes']) != {'intent(in)'}
+            or args[0]['type'].replace(' ', '') not in
+            ('type('+policy['type']+')', 'class('+policy['type']+')')):
+        raise ValueError('owned result status method requires only a read-only scalar receiver')
+    receiver = args[0]['name']
+    local_config = dict(config, source=policy['source'], native_module=policy['module'])
+    entry = dict(target=method, method_receiver=receiver,
+                 owned_arguments={receiver:dict(type=label, access='read')})
+    node, _ = forward_methods.resolve(local_config, entry, parsed,
+        (root/policy['source']).resolve(), root, types)
+    suffix = node.content[0].items[3]
+    if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
+        raise ValueError('owned result status method needs an explicit result')
+    result = discover.declarations(node).get(str(suffix.items[0]).lower())
+    if result is None:
+        prefix = node.content[0].items[0]
+        specs = [p for p in (prefix.items if prefix else ()) if isinstance(p,F.Intrinsic_Type_Spec)]
+        if len(specs) != 1:
+            raise ValueError('owned result status method needs a declared integer result')
+        # Reject separate result attributes on a typed-prefix function too.
+        name = str(suffix.items[0]).lower()
+        for stmt in walk(node):
+            if type(stmt).__name__ in ('Pointer_Stmt','Allocatable_Stmt','Dimension_Stmt',
+                                       'Target_Stmt','Save_Stmt','External_Stmt'):
+                if re.search(r'\b'+re.escape(name)+r'\b',str(stmt).lower()):
+                    raise ValueError('owned result status must be a plain integer scalar')
+        result = dict(type=str(specs[0]).lower(), rank=0, attributes=[])
+    if result['type'] != 'integer' or result['rank'] or result['attributes']:
+        raise ValueError('owned result status method must return a plain default integer scalar')
+    return ['        '+config['status_argument']+'=fb_result%'+method+'()']
+
+
+def prepare(policy, result, args, node, tree, config, root, types, objects):
+    """Add one stable destination box; commit only after native completion."""
+    if (not isinstance(policy, dict) or set(policy) != {'argument','type','completion'}
+            or not isinstance(policy['type'], str) or policy['type'] not in types):
+        raise ValueError('owned_result requires argument/type/completion and a reviewed owned type')
+    name = generate.identifier(policy['argument']); label = policy['type']
+    if name.startswith('fb_') or name == config['status_argument'] or name in {a['name'] for a in args}:
+        raise ValueError('owned result destination must name a new nonreserved argument')
+    spec = types[label]; owner = spec['policy']
+    match = re.fullmatch(r'type\s*\(\s*([a-z][a-z0-9_]*)\s*\)', result['type'])
+    if not match or result['rank'] or result['attributes']:
+        raise ValueError('owned result must be an ordinary scalar native value')
+    module = next(m for m in walk(tree,F.Module)
+                  if str(m.content[0].items[1]).lower() == config['native_module'])
+    imports = dict(discover.imports(module), **discover.imports(node))
+    if imports.get(match[1], (config['native_module'],match[1])) != (owner['module'],owner['type']):
+        raise ValueError('owned result identity disagrees with its reviewed type provider')
+    if objects['mutable'] or any(a['intent'] != 'in' for a in args):
+        raise ValueError('owned result functions currently require read-only native inputs')
+    finish = completion_lines(policy['completion'],label,tree,config,root,types)
+    pointer = 'fb_result_destination'
+    objects['declarations'] += ['        type('+spec['box']+'), pointer :: '+pointer,
+        '        type('+spec['alias']+'), allocatable :: fb_result',
+        '        integer :: fb_result_allocation']
+    objects['prepare'] += ['        '+config['status_argument']+'='+str(config['invalid_status']),
+        '        if (.not.c_associated('+name+')) return']
+    for other in objects['actuals']:
+        objects['prepare'] += ['        if (c_associated('+name+','+other+')) return']
+    objects['prepare'] += ['        call c_f_pointer('+name+','+pointer+')',
+        '        if (.not.allocated('+pointer+'%value)) return',
+        '        '+config['status_argument']+'='+str(owner['allocation_status']),
+        '        allocate(fb_result,stat=fb_result_allocation)',
+        '        if (fb_result_allocation/=0) return']
+    objects['used'].add(label)
+    objects['commit'] += ['        call move_alloc(fb_result,'+pointer+'%value)']
+    args.append(dict(name=name,type='type(c_ptr)',intent='in',rank=0,shape='',
+                     attributes=['intent(in)'],optional=False,_owned=True))
+    return finish

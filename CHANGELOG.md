@@ -1,3 +1,11 @@
+## 2026-12-12 - Transactional generated native function results
+
+- Add opt-in owned function results that replace a live opaque box only after
+  native success, preserving its previous value on failure.
+- Support completion through a reviewed public integer component or read-only
+  public status method without exposing private components or descriptors.
+- Add independent checked/optimized C/C++/Python and concurrency coverage.
+
 ## 2026-12-12 - Generated state-space and discretization interfaces
 
 - Generate 34 C/Python methods for 32 native LTI conversion, normalization,

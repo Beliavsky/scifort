@@ -28,6 +28,7 @@ import forward_properties
 import forward_character
 import forward_dispatch
 import forward_polymorphic
+import forward_owned_results
 
 
 def comment(value):
@@ -75,7 +76,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -245,6 +246,12 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     result=None
     record=None
     character_result=None
+    owned_result=None
+    if 'owned_result' in entry:
+        if (not function or native_status or callbacks['adapters'] or dispatch
+                or any(k in entry for k in ('result_record','result_argument','character_result',
+                    'object_status','native_status_output','output_record'))):
+            raise ValueError('owned_result needs a function without another result/completion protocol')
     if 'character_result' in entry and (not function or 'result_record' in entry):
         raise ValueError('character_result requires a scalar function without result_record')
     if function:
@@ -265,7 +272,11 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 raise ValueError('typed-prefix results cannot have separate ownership or shape attributes')
             result=dict(type=str(types[0]).lower(),rank=0,shape='',attributes=[])
             if 'character_result' not in entry:dtype(result,config['kind_name'])
-        if 'result_record' in entry:
+        if 'owned_result' in entry:
+            owned_result=forward_owned_results.prepare(entry['owned_result'],result,args,node,
+                tree,config,root,owned_types or {},objects)
+            result=None
+        elif 'result_record' in entry:
             if native_status or 'result_argument' in entry:
                 raise ValueError('record results cannot combine native status arguments or result_argument')
             record=forward_records.prepare(entry['result_record'],result,tree,node,config,root,names,dtype)
@@ -391,7 +402,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if optional:lines+=['        end if']
     lines+=objects['prepare']
     lines+=['        '+status+'=0']
-    call=(temporary+'=' if character_result or function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
+    call=(temporary+'=' if character_result or owned_result or function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
     if receiver:
         call+=objects['actuals'][receiver]+'%'+target+'('
     else:
@@ -458,6 +469,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if callbacks['adapters']:
         lines+=['        if (fb_callback_failure/=0) then','            '+status+'=fb_callback_failure','            return','        end if']
     if record:lines+=record['finish']
+    if owned_result:lines+=owned_result
     lines+=capacity['finish']
     if objects['commit']:
         lines+=['        if ('+status+'==0) then',*['    '+s for s in objects['commit']],
