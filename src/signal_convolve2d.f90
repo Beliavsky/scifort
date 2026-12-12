@@ -27,7 +27,7 @@ module scifort_signal_convolve2d
 
 contains
 
-    pure subroutine layout(n, m, mode, correlation, first, count, ok)
+    pure recursive subroutine layout(n, m, mode, correlation, first, count, ok)
         integer, intent(in) :: n(2) !! dimensions of the first array
         integer, intent(in) :: m(2) !! dimensions of the second array
         character(len=*), intent(in) :: mode !! full, same or valid
@@ -63,7 +63,7 @@ contains
         end select
     end subroutine layout
 
-    pure integer function extended_index(k, n, boundary) result(mapped)
+    pure recursive integer function extended_index(k, n, boundary) result(mapped)
         integer, intent(in) :: k !! one-based possibly exterior coordinate
         integer, intent(in) :: n !! positive axis length
         character(len=*), intent(in) :: boundary !! wrap or symm
@@ -84,9 +84,11 @@ contains
         end select
     end function extended_index
 
-    function convolve2d_real(in1, in2, mode, boundary, fillvalue, status) result(y)
-        real(dp), intent(in) :: in1(:,:) !! first input matrix
-        real(dp), intent(in) :: in2(:,:) !! second input matrix
+    recursive function convolve2d_real(in1, in2, mode, boundary, fillvalue, status) result(y)
+        !! n_j=size(in1,j) >= 1 and m_j=size(in2,j) >= 1 for j=1,2.
+        !! For valid mode, one operand must dominate the other along both dimensions.
+        real(dp), intent(in) :: in1(:,:) !! shape (n1,n2); first input matrix
+        real(dp), intent(in) :: in2(:,:) !! shape (m1,m2); second input matrix
         character(len=*), intent(in), optional :: mode !! full (default), same or valid
         character(len=*), intent(in), optional :: boundary !! fill (default), wrap or symm
         real(dp), intent(in), optional :: fillvalue !! outside value when boundary=fill
@@ -147,9 +149,11 @@ contains
         if (present(status)) status = convolution_status_success
     end function convolve2d_real
 
-    function convolve2d_complex(in1, in2, mode, boundary, fillvalue, status) result(y)
-        complex(dp), intent(in) :: in1(:,:) !! first input matrix
-        complex(dp), intent(in) :: in2(:,:) !! second input matrix
+    recursive function convolve2d_complex(in1, in2, mode, boundary, fillvalue, status) result(y)
+        !! n_j=size(in1,j) >= 1 and m_j=size(in2,j) >= 1 for j=1,2.
+        !! For valid mode, one operand must dominate the other along both dimensions.
+        complex(dp), intent(in) :: in1(:,:) !! shape (n1,n2); first input matrix
+        complex(dp), intent(in) :: in2(:,:) !! shape (m1,m2); second input matrix
         character(len=*), intent(in), optional :: mode !! full (default), same or valid
         character(len=*), intent(in), optional :: boundary !! fill (default), wrap or symm
         complex(dp), intent(in), optional :: fillvalue !! outside value when boundary=fill
@@ -210,9 +214,11 @@ contains
         if (present(status)) status = convolution_status_success
     end function convolve2d_complex
 
-    function correlate2d_real(in1, in2, mode, boundary, fillvalue, status) result(y)
-        real(dp), intent(in) :: in1(:,:) !! first real input matrix
-        real(dp), intent(in) :: in2(:,:) !! second real input matrix
+    recursive function correlate2d_real(in1, in2, mode, boundary, fillvalue, status) result(y)
+        !! n_j=size(in1,j) >= 1 and m_j=size(in2,j) >= 1 for j=1,2.
+        !! For valid mode, one operand must dominate the other along both dimensions.
+        real(dp), intent(in) :: in1(:,:) !! shape (n1,n2); first real input matrix
+        real(dp), intent(in) :: in2(:,:) !! shape (m1,m2); second real input matrix
         character(len=*), intent(in), optional :: mode !! full, same, valid
         character(len=*), intent(in), optional :: boundary !! fill, wrap, symm
         real(dp), intent(in), optional :: fillvalue !! boundary fill value
@@ -248,9 +254,11 @@ contains
         y = full(first(1):first(1)+count(1)-1, first(2):first(2)+count(2)-1)
     end function correlate2d_real
 
-    function correlate2d_complex(in1, in2, mode, boundary, fillvalue, status) result(y)
-        complex(dp), intent(in) :: in1(:,:) !! first complex input matrix
-        complex(dp), intent(in) :: in2(:,:) !! second complex input matrix
+    recursive function correlate2d_complex(in1, in2, mode, boundary, fillvalue, status) result(y)
+        !! n_j=size(in1,j) >= 1 and m_j=size(in2,j) >= 1 for j=1,2.
+        !! For valid mode, one operand must dominate the other along both dimensions.
+        complex(dp), intent(in) :: in1(:,:) !! shape (n1,n2); first complex input matrix
+        complex(dp), intent(in) :: in2(:,:) !! shape (m1,m2); second complex input matrix
         character(len=*), intent(in), optional :: mode !! full, same, valid
         character(len=*), intent(in), optional :: boundary !! fill, wrap, symm
         complex(dp), intent(in), optional :: fillvalue !! boundary fill value
@@ -288,9 +296,11 @@ contains
         if (selected == 'valid' .and. .not. all(n >= m)) y = conjg(y)
     end function correlate2d_complex
 
-    function convolve2d_real_complex(in1, in2, mode, boundary, fillvalue, status) result(y)
-        real(dp), intent(in) :: in1(:,:) !! first real input matrix
-        complex(dp), intent(in) :: in2(:,:) !! second complex input matrix
+    recursive function convolve2d_real_complex(in1, in2, mode, boundary, fillvalue, status) result(y)
+        !! n_j=size(in1,j) >= 1 and m_j=size(in2,j) >= 1 for j=1,2.
+        !! For valid mode, one operand must dominate the other along both dimensions.
+        real(dp), intent(in) :: in1(:,:) !! shape (n1,n2); first real input matrix
+        complex(dp), intent(in) :: in2(:,:) !! shape (m1,m2); second complex input matrix
         character(len=*), intent(in), optional :: mode !! full, same or valid
         character(len=*), intent(in), optional :: boundary !! fill, wrap or symm
         complex(dp), intent(in), optional :: fillvalue !! optional complex boundary value
@@ -299,9 +309,11 @@ contains
         y = convolve2d_complex(cmplx(in1,kind=dp), in2, mode, boundary, fillvalue, status)
     end function convolve2d_real_complex
 
-    function convolve2d_complex_real(in1, in2, mode, boundary, fillvalue, status) result(y)
-        complex(dp), intent(in) :: in1(:,:) !! first complex input matrix
-        real(dp), intent(in) :: in2(:,:) !! second real input matrix
+    recursive function convolve2d_complex_real(in1, in2, mode, boundary, fillvalue, status) result(y)
+        !! n_j=size(in1,j) >= 1 and m_j=size(in2,j) >= 1 for j=1,2.
+        !! For valid mode, one operand must dominate the other along both dimensions.
+        complex(dp), intent(in) :: in1(:,:) !! shape (n1,n2); first complex input matrix
+        real(dp), intent(in) :: in2(:,:) !! shape (m1,m2); second real input matrix
         character(len=*), intent(in), optional :: mode !! full, same or valid
         character(len=*), intent(in), optional :: boundary !! fill, wrap or symm
         complex(dp), intent(in), optional :: fillvalue !! optional complex boundary value
@@ -310,9 +322,11 @@ contains
         y = convolve2d_complex(in1, cmplx(in2,kind=dp), mode, boundary, fillvalue, status)
     end function convolve2d_complex_real
 
-    function correlate2d_real_complex(in1, in2, mode, boundary, fillvalue, status) result(y)
-        real(dp), intent(in) :: in1(:,:) !! first real input matrix
-        complex(dp), intent(in) :: in2(:,:) !! second complex input matrix
+    recursive function correlate2d_real_complex(in1, in2, mode, boundary, fillvalue, status) result(y)
+        !! n_j=size(in1,j) >= 1 and m_j=size(in2,j) >= 1 for j=1,2.
+        !! For valid mode, one operand must dominate the other along both dimensions.
+        real(dp), intent(in) :: in1(:,:) !! shape (n1,n2); first real input matrix
+        complex(dp), intent(in) :: in2(:,:) !! shape (m1,m2); second complex input matrix
         character(len=*), intent(in), optional :: mode !! full, same or valid
         character(len=*), intent(in), optional :: boundary !! fill, wrap or symm
         complex(dp), intent(in), optional :: fillvalue !! optional complex boundary value
@@ -321,9 +335,11 @@ contains
         y = correlate2d_complex(cmplx(in1,kind=dp), in2, mode, boundary, fillvalue, status)
     end function correlate2d_real_complex
 
-    function correlate2d_complex_real(in1, in2, mode, boundary, fillvalue, status) result(y)
-        complex(dp), intent(in) :: in1(:,:) !! first complex input matrix
-        real(dp), intent(in) :: in2(:,:) !! second real input matrix
+    recursive function correlate2d_complex_real(in1, in2, mode, boundary, fillvalue, status) result(y)
+        !! n_j=size(in1,j) >= 1 and m_j=size(in2,j) >= 1 for j=1,2.
+        !! For valid mode, one operand must dominate the other along both dimensions.
+        complex(dp), intent(in) :: in1(:,:) !! shape (n1,n2); first complex input matrix
+        real(dp), intent(in) :: in2(:,:) !! shape (m1,m2); second real input matrix
         character(len=*), intent(in), optional :: mode !! full, same or valid
         character(len=*), intent(in), optional :: boundary !! fill, wrap or symm
         complex(dp), intent(in), optional :: fillvalue !! optional complex boundary value

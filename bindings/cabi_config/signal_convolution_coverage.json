@@ -1,0 +1,1098 @@
+{
+  "generated_symbol_count": 13,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_measure",
+        "measure",
+        "times",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_times1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_times1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "measure": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "times"
+      ],
+      "optional_scalars": {
+        "measure": "has_measure",
+        "mode": "has_mode"
+      },
+      "procedure": "choose_conv_method_complex",
+      "required_optional_outputs": [
+        "times"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_times1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_times1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "times": [
+          "n_times1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_choose_conv_method_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_measure",
+        "measure",
+        "times",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_times1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_times1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "measure": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "times"
+      ],
+      "optional_scalars": {
+        "measure": "has_measure",
+        "mode": "has_mode"
+      },
+      "procedure": "choose_conv_method_complex_real",
+      "required_optional_outputs": [
+        "times"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_times1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_times1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "times": [
+          "n_times1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_choose_conv_method_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_measure",
+        "measure",
+        "times",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_times1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_times1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "measure": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "times"
+      ],
+      "optional_scalars": {
+        "measure": "has_measure",
+        "mode": "has_mode"
+      },
+      "procedure": "choose_conv_method_real",
+      "required_optional_outputs": [
+        "times"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_times1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_times1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "times": [
+          "n_times1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_choose_conv_method_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_measure",
+        "measure",
+        "times",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_times1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_times1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "measure": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "times"
+      ],
+      "optional_scalars": {
+        "measure": "has_measure",
+        "mode": "has_mode"
+      },
+      "procedure": "choose_conv_method_real_complex",
+      "required_optional_outputs": [
+        "times"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_times1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_times1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "times": [
+          "n_times1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_choose_conv_method_real_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_method",
+        "method",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "mode": "has_mode"
+      },
+      "procedure": "convolve_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_convolve_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_method",
+        "method",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "mode": "has_mode"
+      },
+      "procedure": "convolve_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_convolve_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_method",
+        "method",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "mode": "has_mode"
+      },
+      "procedure": "convolve_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_convolve_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_method",
+        "method",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "mode": "has_mode"
+      },
+      "procedure": "convolve_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_convolve_real_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_method",
+        "method",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "mode": "has_mode"
+      },
+      "procedure": "correlate_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_correlate_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_method",
+        "method",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "mode": "has_mode"
+      },
+      "procedure": "correlate_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_correlate_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_method",
+        "method",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "mode": "has_mode"
+      },
+      "procedure": "correlate_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_correlate_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_method",
+        "method",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "mode": "has_mode"
+      },
+      "procedure": "correlate_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_correlate_real_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_len",
+        "in2_len",
+        "has_mode",
+        "mode",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "correlation_lags",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution_correlation_lags"
+      ]
+    }
+  ],
+  "public_api_count": 13,
+  "source": "src/c_api/generated/signal_convolution_bridge.f90",
+  "source_sha256": "02b5ca103e092f9b3210187e288ec02cd3b65ef437210158192e22df30337b76"
+}

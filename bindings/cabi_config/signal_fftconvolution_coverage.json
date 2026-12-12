@@ -1,0 +1,2821 @@
+{
+  "generated_symbol_count": 25,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_axes1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_axes1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_complex_real"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "result"
+      ],
+      "arguments": [
+        "a",
+        "b",
+        "n",
+        "m",
+        "out_dims",
+        "result",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "result": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_b1",
+        "n_n1",
+        "n_m1",
+        "n_out_dims1",
+        "n_result1",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_m1": 0,
+        "n_n1": 0,
+        "n_out_dims1": 0,
+        "n_result1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "output_error_status": 11,
+      "procedure": "fftconvolve_flat",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_m1": {
+            "argument": "m",
+            "axis": 1
+          },
+          "n_n1": {
+            "argument": "n",
+            "axis": 1
+          },
+          "n_out_dims1": {
+            "argument": "out_dims",
+            "axis": 1
+          },
+          "n_result1": {
+            "argument": "result",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_m1": 0,
+          "n_n1": 0,
+          "n_out_dims1": 0,
+          "n_result1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "m": [
+          "n_m1"
+        ],
+        "n": [
+          "n_n1"
+        ],
+        "out_dims": [
+          "n_out_dims1"
+        ],
+        "result": [
+          "n_result1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_flat"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_shape",
+        "in2_shape",
+        "y_shape",
+        "in1",
+        "in2",
+        "y",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "r",
+        "n_in1",
+        "n_in2",
+        "n_y",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in1": 0,
+        "n_in2": 0,
+        "n_y": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_nd_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in1": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in2": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "r": {
+            "argument": "in1_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in1": 0,
+          "n_in2": 0,
+          "n_y": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in1_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_nd_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_shape",
+        "in2_shape",
+        "y_shape",
+        "in1",
+        "in2",
+        "y",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "r",
+        "n_in1",
+        "n_in2",
+        "n_y",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in1": 0,
+        "n_in2": 0,
+        "n_y": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_nd_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in1": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in2": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "r": {
+            "argument": "in1_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in1": 0,
+          "n_in2": 0,
+          "n_y": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in1_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_nd_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_shape",
+        "in2_shape",
+        "y_shape",
+        "in1",
+        "in2",
+        "y",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "r",
+        "n_in1",
+        "n_in2",
+        "n_y",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in1": 0,
+        "n_in2": 0,
+        "n_y": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_nd_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in1": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in2": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "r": {
+            "argument": "in1_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in1": 0,
+          "n_in2": 0,
+          "n_y": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in1_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_nd_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_shape",
+        "in2_shape",
+        "y_shape",
+        "in1",
+        "in2",
+        "y",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "r",
+        "n_in1",
+        "n_in2",
+        "n_y",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in1": 0,
+        "n_in2": 0,
+        "n_y": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_nd_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in1": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in2": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "r": {
+            "argument": "in1_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in1": 0,
+          "n_in2": 0,
+          "n_y": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in1_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_nd_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_axes1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_r2_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_r2_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_axes1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_r2_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_r2_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_axes1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_r2_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_r2_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_axes1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_r2_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_r2_real_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_a3",
+        "n_b1",
+        "n_b2",
+        "n_b3",
+        "n_axes1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_a3": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_b3": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_r3_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_a3": {
+            "argument": "a",
+            "axis": 3
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_b3": {
+            "argument": "b",
+            "axis": 3
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_a3": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_b3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2",
+          "n_a3"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2",
+          "n_b3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_r3_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_a3",
+        "n_b1",
+        "n_b2",
+        "n_b3",
+        "n_axes1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_a3": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_b3": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_r3_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_a3": {
+            "argument": "a",
+            "axis": 3
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_b3": {
+            "argument": "b",
+            "axis": 3
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_a3": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_b3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2",
+          "n_a3"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2",
+          "n_b3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_r3_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_a3",
+        "n_b1",
+        "n_b2",
+        "n_b3",
+        "n_axes1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_a3": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_b3": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_r3_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_a3": {
+            "argument": "a",
+            "axis": 3
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_b3": {
+            "argument": "b",
+            "axis": 3
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_a3": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_b3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2",
+          "n_a3"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2",
+          "n_b3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_r3_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_a3",
+        "n_b1",
+        "n_b2",
+        "n_b3",
+        "n_axes1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_a3": 0,
+        "n_axes1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_b3": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_r3_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_a3": {
+            "argument": "a",
+            "axis": 3
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_b3": {
+            "argument": "b",
+            "axis": 3
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_a3": 0,
+          "n_axes1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_b3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2",
+          "n_a3"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2",
+          "n_b3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_r3_real_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_axes1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "status",
+        "has_axes",
+        "axes",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_axes1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "fftconvolve_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_fftconvolve_real_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "oaconvolve_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_oaconvolve_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "oaconvolve_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_oaconvolve_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_shape",
+        "in2_shape",
+        "y_shape",
+        "in1",
+        "in2",
+        "y",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "r",
+        "n_in1",
+        "n_in2",
+        "n_y",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in1": 0,
+        "n_in2": 0,
+        "n_y": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "oaconvolve_nd_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in1": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in2": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "r": {
+            "argument": "in1_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in1": 0,
+          "n_in2": 0,
+          "n_y": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in1_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_oaconvolve_nd_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_shape",
+        "in2_shape",
+        "y_shape",
+        "in1",
+        "in2",
+        "y",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "r",
+        "n_in1",
+        "n_in2",
+        "n_y",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in1": 0,
+        "n_in2": 0,
+        "n_y": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "oaconvolve_nd_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in1": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in2": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "r": {
+            "argument": "in1_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in1": 0,
+          "n_in2": 0,
+          "n_y": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in1_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_oaconvolve_nd_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_shape",
+        "in2_shape",
+        "y_shape",
+        "in1",
+        "in2",
+        "y",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "r",
+        "n_in1",
+        "n_in2",
+        "n_y",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in1": 0,
+        "n_in2": 0,
+        "n_y": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "oaconvolve_nd_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in1": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in2": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "r": {
+            "argument": "in1_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in1": 0,
+          "n_in2": 0,
+          "n_y": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in1_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_oaconvolve_nd_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "in1_shape",
+        "in2_shape",
+        "y_shape",
+        "in1",
+        "in2",
+        "y",
+        "has_mode",
+        "mode",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "r",
+        "n_in1",
+        "n_in2",
+        "n_y",
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_in1": 0,
+        "n_in2": 0,
+        "n_y": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "oaconvolve_nd_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_in1": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in2": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "r": {
+            "argument": "in1_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_in1": 0,
+          "n_in2": 0,
+          "n_y": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in1_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_oaconvolve_nd_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "oaconvolve_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_oaconvolve_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in21",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in21": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "procedure": "oaconvolve_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in21": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fftconvolution_oaconvolve_real_complex"
+      ]
+    }
+  ],
+  "public_api_count": 25,
+  "source": "src/c_api/generated/signal_fftconvolution_bridge.f90",
+  "source_sha256": "da80dad6dab7a138e5dd4d5e721b5054ca28719895a2d39de5c480630816df57"
+}

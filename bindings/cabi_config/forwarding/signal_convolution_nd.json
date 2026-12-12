@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_convolve_nd.f90",
+  "native_module": "scifort_signal_convolve_nd",
+  "module": "scifort_signal_convolution_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "convolve_nd_rr",
+      "target": "convolve_nd",
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "description": "Invoke native convolve_nd_rr.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum"
+      },
+      "specific": "convolve_nd_rr",
+      "rank_dispatch": {
+        "arrays": {
+          "in1": "in1_shape",
+          "in2": "in2_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "stage a complete native output with zero initial data"
+      }
+    },
+    {
+      "name": "convolve_nd_cc",
+      "target": "convolve_nd",
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "description": "Invoke native convolve_nd_cc.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum"
+      },
+      "specific": "convolve_nd_cc",
+      "rank_dispatch": {
+        "arrays": {
+          "in1": "in1_shape",
+          "in2": "in2_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "stage a complete native output with zero initial data"
+      }
+    },
+    {
+      "name": "convolve_nd_rc",
+      "target": "convolve_nd",
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "description": "Invoke native convolve_nd_rc.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum"
+      },
+      "specific": "convolve_nd_rc",
+      "rank_dispatch": {
+        "arrays": {
+          "in1": "in1_shape",
+          "in2": "in2_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "stage a complete native output with zero initial data"
+      }
+    },
+    {
+      "name": "convolve_nd_cr",
+      "target": "convolve_nd",
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "description": "Invoke native convolve_nd_cr.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum"
+      },
+      "specific": "convolve_nd_cr",
+      "rank_dispatch": {
+        "arrays": {
+          "in1": "in1_shape",
+          "in2": "in2_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "stage a complete native output with zero initial data"
+      }
+    },
+    {
+      "name": "correlate_nd_rr",
+      "target": "correlate_nd",
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "description": "Invoke native correlate_nd_rr.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum"
+      },
+      "specific": "correlate_nd_rr",
+      "rank_dispatch": {
+        "arrays": {
+          "in1": "in1_shape",
+          "in2": "in2_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "stage a complete native output with zero initial data"
+      }
+    },
+    {
+      "name": "correlate_nd_cc",
+      "target": "correlate_nd",
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "description": "Invoke native correlate_nd_cc.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum"
+      },
+      "specific": "correlate_nd_cc",
+      "rank_dispatch": {
+        "arrays": {
+          "in1": "in1_shape",
+          "in2": "in2_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "stage a complete native output with zero initial data"
+      }
+    },
+    {
+      "name": "correlate_nd_rc",
+      "target": "correlate_nd",
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "description": "Invoke native correlate_nd_rc.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum"
+      },
+      "specific": "correlate_nd_rc",
+      "rank_dispatch": {
+        "arrays": {
+          "in1": "in1_shape",
+          "in2": "in2_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "stage a complete native output with zero initial data"
+      }
+    },
+    {
+      "name": "correlate_nd_cr",
+      "target": "correlate_nd",
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "description": "Invoke native correlate_nd_cr.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum"
+      },
+      "specific": "correlate_nd_cr",
+      "rank_dispatch": {
+        "arrays": {
+          "in1": "in1_shape",
+          "in2": "in2_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "y": "stage a complete native output with zero initial data"
+      }
+    },
+    {
+      "name": "convolution_shape_nd",
+      "target": "convolution_shape_nd",
+      "shapes": {
+        "n": [
+          "n_n1"
+        ],
+        "m": [
+          "n_m1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native convolution_shape_nd.",
+      "argument_docs": {
+        "n": "first input extents",
+        "m": "second input extents",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_convolution_nd_bridge.f90"
+}

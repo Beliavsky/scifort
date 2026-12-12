@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4593 |
+| exports | 4648 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3295 |
+| array_adapters | 3350 |
 | elementwise | 1192 |
-| python | 4487 |
+| python | 4542 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4036,8 +4036,63 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_pdf | scifort_semicircular_pdf_f64 | scifort_semicircular_pdf_vec_f64 |  | scifort_semicircular_pdf_elementwise_f64 | semicircular.pdf |
 | scifort_semicircular_probability_bridge | semicircular_ppf | scifort_semicircular_ppf_f64 | scifort_semicircular_ppf_vec_f64 |  | scifort_semicircular_ppf_elementwise_f64 | semicircular.ppf |
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
+| scifort_signal_convolution2d_bridge | convolve2d_complex |  |  | scifort_signal_convolution2d_convolve2d_complex |  | signal_convolution2d.convolve2d_complex |
+| scifort_signal_convolution2d_bridge | convolve2d_complex_real |  |  | scifort_signal_convolution2d_convolve2d_complex_real |  | signal_convolution2d.convolve2d_complex_real |
+| scifort_signal_convolution2d_bridge | convolve2d_real |  |  | scifort_signal_convolution2d_convolve2d_real |  | signal_convolution2d.convolve2d_real |
+| scifort_signal_convolution2d_bridge | convolve2d_real_complex |  |  | scifort_signal_convolution2d_convolve2d_real_complex |  | signal_convolution2d.convolve2d_real_complex |
+| scifort_signal_convolution2d_bridge | correlate2d_complex |  |  | scifort_signal_convolution2d_correlate2d_complex |  | signal_convolution2d.correlate2d_complex |
+| scifort_signal_convolution2d_bridge | correlate2d_complex_real |  |  | scifort_signal_convolution2d_correlate2d_complex_real |  | signal_convolution2d.correlate2d_complex_real |
+| scifort_signal_convolution2d_bridge | correlate2d_real |  |  | scifort_signal_convolution2d_correlate2d_real |  | signal_convolution2d.correlate2d_real |
+| scifort_signal_convolution2d_bridge | correlate2d_real_complex |  |  | scifort_signal_convolution2d_correlate2d_real_complex |  | signal_convolution2d.correlate2d_real_complex |
+| scifort_signal_convolution_bridge | choose_conv_method_complex |  |  | scifort_signal_convolution_choose_conv_method_complex |  | signal_convolution.choose_conv_method_complex |
+| scifort_signal_convolution_bridge | choose_conv_method_complex_real |  |  | scifort_signal_convolution_choose_conv_method_complex_real |  | signal_convolution.choose_conv_method_complex_real |
+| scifort_signal_convolution_bridge | choose_conv_method_real |  |  | scifort_signal_convolution_choose_conv_method_real |  | signal_convolution.choose_conv_method_real |
+| scifort_signal_convolution_bridge | choose_conv_method_real_complex |  |  | scifort_signal_convolution_choose_conv_method_real_complex |  | signal_convolution.choose_conv_method_real_complex |
+| scifort_signal_convolution_bridge | convolve_complex |  |  | scifort_signal_convolution_convolve_complex |  | signal_convolution.convolve_complex |
+| scifort_signal_convolution_bridge | convolve_complex_real |  |  | scifort_signal_convolution_convolve_complex_real |  | signal_convolution.convolve_complex_real |
+| scifort_signal_convolution_bridge | convolve_real |  |  | scifort_signal_convolution_convolve_real |  | signal_convolution.convolve_real |
+| scifort_signal_convolution_bridge | convolve_real_complex |  |  | scifort_signal_convolution_convolve_real_complex |  | signal_convolution.convolve_real_complex |
+| scifort_signal_convolution_bridge | correlate_complex |  |  | scifort_signal_convolution_correlate_complex |  | signal_convolution.correlate_complex |
+| scifort_signal_convolution_bridge | correlate_complex_real |  |  | scifort_signal_convolution_correlate_complex_real |  | signal_convolution.correlate_complex_real |
+| scifort_signal_convolution_bridge | correlate_real |  |  | scifort_signal_convolution_correlate_real |  | signal_convolution.correlate_real |
+| scifort_signal_convolution_bridge | correlate_real_complex |  |  | scifort_signal_convolution_correlate_real_complex |  | signal_convolution.correlate_real_complex |
+| scifort_signal_convolution_bridge | correlation_lags |  |  | scifort_signal_convolution_correlation_lags |  | signal_convolution.correlation_lags |
+| scifort_signal_convolution_nd_bridge | convolution_shape_nd |  |  | scifort_signal_convolution_nd_convolution_shape_nd |  | signal_convolution_nd.convolution_shape_nd |
+| scifort_signal_convolution_nd_bridge | convolve_nd_cc |  |  | scifort_signal_convolution_nd_convolve_nd_cc |  | signal_convolution_nd.convolve_nd_cc |
+| scifort_signal_convolution_nd_bridge | convolve_nd_cr |  |  | scifort_signal_convolution_nd_convolve_nd_cr |  | signal_convolution_nd.convolve_nd_cr |
+| scifort_signal_convolution_nd_bridge | convolve_nd_rc |  |  | scifort_signal_convolution_nd_convolve_nd_rc |  | signal_convolution_nd.convolve_nd_rc |
+| scifort_signal_convolution_nd_bridge | convolve_nd_rr |  |  | scifort_signal_convolution_nd_convolve_nd_rr |  | signal_convolution_nd.convolve_nd_rr |
+| scifort_signal_convolution_nd_bridge | correlate_nd_cc |  |  | scifort_signal_convolution_nd_correlate_nd_cc |  | signal_convolution_nd.correlate_nd_cc |
+| scifort_signal_convolution_nd_bridge | correlate_nd_cr |  |  | scifort_signal_convolution_nd_correlate_nd_cr |  | signal_convolution_nd.correlate_nd_cr |
+| scifort_signal_convolution_nd_bridge | correlate_nd_rc |  |  | scifort_signal_convolution_nd_correlate_nd_rc |  | signal_convolution_nd.correlate_nd_rc |
+| scifort_signal_convolution_nd_bridge | correlate_nd_rr |  |  | scifort_signal_convolution_nd_correlate_nd_rr |  | signal_convolution_nd.correlate_nd_rr |
 | scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
 | scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
+| scifort_signal_fftconvolution_bridge | fftconvolve_complex |  |  | scifort_signal_fftconvolution_fftconvolve_complex |  | signal_fftconvolution.fftconvolve_complex |
+| scifort_signal_fftconvolution_bridge | fftconvolve_complex_real |  |  | scifort_signal_fftconvolution_fftconvolve_complex_real |  | signal_fftconvolution.fftconvolve_complex_real |
+| scifort_signal_fftconvolution_bridge | fftconvolve_flat |  |  | scifort_signal_fftconvolution_fftconvolve_flat |  | signal_fftconvolution.fftconvolve_flat |
+| scifort_signal_fftconvolution_bridge | fftconvolve_nd_cc |  |  | scifort_signal_fftconvolution_fftconvolve_nd_cc |  | signal_fftconvolution.fftconvolve_nd_cc |
+| scifort_signal_fftconvolution_bridge | fftconvolve_nd_cr |  |  | scifort_signal_fftconvolution_fftconvolve_nd_cr |  | signal_fftconvolution.fftconvolve_nd_cr |
+| scifort_signal_fftconvolution_bridge | fftconvolve_nd_rc |  |  | scifort_signal_fftconvolution_fftconvolve_nd_rc |  | signal_fftconvolution.fftconvolve_nd_rc |
+| scifort_signal_fftconvolution_bridge | fftconvolve_nd_rr |  |  | scifort_signal_fftconvolution_fftconvolve_nd_rr |  | signal_fftconvolution.fftconvolve_nd_rr |
+| scifort_signal_fftconvolution_bridge | fftconvolve_r2_complex |  |  | scifort_signal_fftconvolution_fftconvolve_r2_complex |  | signal_fftconvolution.fftconvolve_r2_complex |
+| scifort_signal_fftconvolution_bridge | fftconvolve_r2_complex_real |  |  | scifort_signal_fftconvolution_fftconvolve_r2_complex_real |  | signal_fftconvolution.fftconvolve_r2_complex_real |
+| scifort_signal_fftconvolution_bridge | fftconvolve_r2_real |  |  | scifort_signal_fftconvolution_fftconvolve_r2_real |  | signal_fftconvolution.fftconvolve_r2_real |
+| scifort_signal_fftconvolution_bridge | fftconvolve_r2_real_complex |  |  | scifort_signal_fftconvolution_fftconvolve_r2_real_complex |  | signal_fftconvolution.fftconvolve_r2_real_complex |
+| scifort_signal_fftconvolution_bridge | fftconvolve_r3_complex |  |  | scifort_signal_fftconvolution_fftconvolve_r3_complex |  | signal_fftconvolution.fftconvolve_r3_complex |
+| scifort_signal_fftconvolution_bridge | fftconvolve_r3_complex_real |  |  | scifort_signal_fftconvolution_fftconvolve_r3_complex_real |  | signal_fftconvolution.fftconvolve_r3_complex_real |
+| scifort_signal_fftconvolution_bridge | fftconvolve_r3_real |  |  | scifort_signal_fftconvolution_fftconvolve_r3_real |  | signal_fftconvolution.fftconvolve_r3_real |
+| scifort_signal_fftconvolution_bridge | fftconvolve_r3_real_complex |  |  | scifort_signal_fftconvolution_fftconvolve_r3_real_complex |  | signal_fftconvolution.fftconvolve_r3_real_complex |
+| scifort_signal_fftconvolution_bridge | fftconvolve_real |  |  | scifort_signal_fftconvolution_fftconvolve_real |  | signal_fftconvolution.fftconvolve_real |
+| scifort_signal_fftconvolution_bridge | fftconvolve_real_complex |  |  | scifort_signal_fftconvolution_fftconvolve_real_complex |  | signal_fftconvolution.fftconvolve_real_complex |
+| scifort_signal_fftconvolution_bridge | oaconvolve_complex |  |  | scifort_signal_fftconvolution_oaconvolve_complex |  | signal_fftconvolution.oaconvolve_complex |
+| scifort_signal_fftconvolution_bridge | oaconvolve_complex_real |  |  | scifort_signal_fftconvolution_oaconvolve_complex_real |  | signal_fftconvolution.oaconvolve_complex_real |
+| scifort_signal_fftconvolution_bridge | oaconvolve_nd_cc |  |  | scifort_signal_fftconvolution_oaconvolve_nd_cc |  | signal_fftconvolution.oaconvolve_nd_cc |
+| scifort_signal_fftconvolution_bridge | oaconvolve_nd_cr |  |  | scifort_signal_fftconvolution_oaconvolve_nd_cr |  | signal_fftconvolution.oaconvolve_nd_cr |
+| scifort_signal_fftconvolution_bridge | oaconvolve_nd_rc |  |  | scifort_signal_fftconvolution_oaconvolve_nd_rc |  | signal_fftconvolution.oaconvolve_nd_rc |
+| scifort_signal_fftconvolution_bridge | oaconvolve_nd_rr |  |  | scifort_signal_fftconvolution_oaconvolve_nd_rr |  | signal_fftconvolution.oaconvolve_nd_rr |
+| scifort_signal_fftconvolution_bridge | oaconvolve_real |  |  | scifort_signal_fftconvolution_oaconvolve_real |  | signal_fftconvolution.oaconvolve_real |
+| scifort_signal_fftconvolution_bridge | oaconvolve_real_complex |  |  | scifort_signal_fftconvolution_oaconvolve_real_complex |  | signal_fftconvolution.oaconvolve_real_complex |
 | scifort_signal_forward_stream_bridge | create |  |  | scifort_signal_forward_stream_create |  | signal_forward_stream.create |
 | scifort_signal_forward_stream_bridge | destroy |  |  | scifort_signal_forward_stream_destroy |  | signal_forward_stream.destroy |
 | scifort_signal_forward_stream_bridge | finish |  |  | scifort_signal_forward_stream_finish |  | signal_forward_stream.finish |

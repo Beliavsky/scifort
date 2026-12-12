@@ -33,7 +33,7 @@ module scifort_signal_convolve
 
 contains
 
-    pure subroutine convolution_slice(n, m, mode, first, length, ok)
+    pure recursive subroutine convolution_slice(n, m, mode, first, length, ok)
         integer, intent(in) :: n !! length of first signal, > 0
         integer, intent(in) :: m !! length of second signal, > 0
         character(len=*), intent(in) :: mode !! full, same, or valid
@@ -59,15 +59,16 @@ contains
         end select
     end subroutine convolution_slice
 
-    pure subroutine convolution_mode(method, ok)
+    pure recursive subroutine convolution_mode(method, ok)
         character(len=*), intent(in) :: method !! 'auto' or 'direct'
         logical, intent(out) :: ok !! true for supported method
         ok = method == 'direct' .or. method == 'auto' .or. method == 'fft'
     end subroutine convolution_mode
 
     recursive function convolve_real(in1, in2, mode, method, status) result(y)
-        real(dp), intent(in) :: in1(:) !! first real signal
-        real(dp), intent(in) :: in2(:) !! second real signal
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        real(dp), intent(in) :: in1(:) !! shape (n); first real signal
+        real(dp), intent(in) :: in2(:) !! shape (m); second real signal
         character(len=*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         character(len=*), intent(in), optional :: method !! 'auto', 'direct' or 'fft', both use direct
         integer, intent(out), optional :: status !! zero on success, one on invalid input
@@ -114,8 +115,9 @@ contains
     end function convolve_real
 
     recursive function convolve_complex(in1, in2, mode, method, status) result(y)
-        complex(dp), intent(in) :: in1(:) !! first complex signal
-        complex(dp), intent(in) :: in2(:) !! second complex signal
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        complex(dp), intent(in) :: in1(:) !! shape (n); first complex signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); second complex signal
         character(len=*), intent(in), optional :: mode !! 'full' (default), 'same', 'valid'
         character(len=*), intent(in), optional :: method !! 'auto', 'direct' or 'fft', both use direct
         integer, intent(out), optional :: status !! zero on success, one on invalid input
@@ -163,9 +165,10 @@ contains
 
     ! Mixed-type convolution promotes only the real operand. This retains
     ! the complex FFT/direct kernels and their existing mode/error behavior.
-    function convolve_real_complex(in1, in2, mode, method, status) result(y)
-        real(dp), intent(in) :: in1(:) !! first real-valued signal
-        complex(dp), intent(in) :: in2(:) !! second complex-valued signal
+    recursive function convolve_real_complex(in1, in2, mode, method, status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        real(dp), intent(in) :: in1(:) !! shape (n); first real-valued signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); second complex-valued signal
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         character(*), intent(in), optional :: method !! auto (default), direct, or fft
         integer, intent(out), optional :: status !! success or invalid input
@@ -174,9 +177,10 @@ contains
         y = convolve_complex(cmplx(in1, 0.0_dp, dp), in2, mode, method, status)
     end function convolve_real_complex
 
-    function convolve_complex_real(in1, in2, mode, method, status) result(y)
-        complex(dp), intent(in) :: in1(:) !! first complex-valued signal
-        real(dp), intent(in) :: in2(:) !! second real-valued signal
+    recursive function convolve_complex_real(in1, in2, mode, method, status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        complex(dp), intent(in) :: in1(:) !! shape (n); first complex-valued signal
+        real(dp), intent(in) :: in2(:) !! shape (m); second real-valued signal
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         character(*), intent(in), optional :: method !! auto (default), direct, or fft
         integer, intent(out), optional :: status !! success or invalid input
@@ -185,9 +189,10 @@ contains
         y = convolve_complex(in1, cmplx(in2, 0.0_dp, dp), mode, method, status)
     end function convolve_complex_real
 
-    function correlate_real(in1, in2, mode, method, status) result(y)
-        real(dp), intent(in) :: in1(:) !! first real signal
-        real(dp), intent(in) :: in2(:) !! second real signal
+    recursive function correlate_real(in1, in2, mode, method, status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        real(dp), intent(in) :: in1(:) !! shape (n); first real signal
+        real(dp), intent(in) :: in2(:) !! shape (m); second real signal
         character(len=*), intent(in), optional :: mode !! full, same, valid
         character(len=*), intent(in), optional :: method !! 'auto', 'direct' or 'fft'
         integer, intent(out), optional :: status !! zero on success
@@ -195,9 +200,10 @@ contains
         y = convolve_real(in1, in2(size(in2):1:-1), mode, method, status)
     end function correlate_real
 
-    function correlate_complex(in1, in2, mode, method, status) result(y)
-        complex(dp), intent(in) :: in1(:) !! first complex signal
-        complex(dp), intent(in) :: in2(:) !! second complex signal
+    recursive function correlate_complex(in1, in2, mode, method, status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        complex(dp), intent(in) :: in1(:) !! shape (n); first complex signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); second complex signal
         character(len=*), intent(in), optional :: mode !! full, same, valid
         character(len=*), intent(in), optional :: method !! 'auto', 'direct' or 'fft'
         integer, intent(out), optional :: status !! zero on success
@@ -205,9 +211,10 @@ contains
         y = convolve_complex(in1, conjg(in2(size(in2):1:-1)), mode, method, status)
     end function correlate_complex
 
-    function correlate_real_complex(in1, in2, mode, method, status) result(y)
-        real(dp), intent(in) :: in1(:) !! first real-valued signal
-        complex(dp), intent(in) :: in2(:) !! second complex-valued signal, conjugated
+    recursive function correlate_real_complex(in1, in2, mode, method, status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        real(dp), intent(in) :: in1(:) !! shape (n); first real-valued signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); second complex-valued signal, conjugated
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         character(*), intent(in), optional :: method !! auto (default), direct, or fft
         integer, intent(out), optional :: status !! success or invalid input
@@ -216,9 +223,10 @@ contains
         y = correlate_complex(cmplx(in1, 0.0_dp, dp), in2, mode, method, status)
     end function correlate_real_complex
 
-    function correlate_complex_real(in1, in2, mode, method, status) result(y)
-        complex(dp), intent(in) :: in1(:) !! first complex-valued signal
-        real(dp), intent(in) :: in2(:) !! second real-valued signal, conjugated
+    recursive function correlate_complex_real(in1, in2, mode, method, status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        complex(dp), intent(in) :: in1(:) !! shape (n); first complex-valued signal
+        real(dp), intent(in) :: in2(:) !! shape (m); second real-valued signal, conjugated
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         character(*), intent(in), optional :: method !! auto (default), direct, or fft
         integer, intent(out), optional :: status !! success or invalid input
@@ -227,7 +235,7 @@ contains
         y = correlate_complex(in1, cmplx(in2, 0.0_dp, dp), mode, method, status)
     end function correlate_complex_real
 
-    function correlation_lags(in1_len, in2_len, mode, status) result(lags)
+    recursive function correlation_lags(in1_len, in2_len, mode, status) result(lags)
         integer, intent(in) :: in1_len !! length of first signal, > 0
         integer, intent(in) :: in2_len !! length of second signal, > 0
         character(len=*), intent(in), optional :: mode !! full, same, or valid
@@ -256,7 +264,7 @@ contains
 
     ! Cost estimates are appropriate for SciFort's direct O(n*m) loop and
     ! radix-2 FFT, not SciPy's platform-specific autotuning coefficients.
-    pure function estimated_method(n,m) result(method)
+    pure recursive function estimated_method(n,m) result(method)
         integer, intent(in) :: n !! length of first input
         integer, intent(in) :: m !! length of second input
         character(len=6) :: method
@@ -274,12 +282,13 @@ contains
         if (real(n,dp)*real(m,dp) > 8.0_dp*real(nf,dp)*real(max(1,lg),dp)) method = 'fft'
     end function estimated_method
 
-    function choose_conv_method_real(in1,in2,mode,measure,times,status) result(method)
-        real(dp), intent(in) :: in1(:) !! first real input
-        real(dp), intent(in) :: in2(:) !! second real input
+    recursive function choose_conv_method_real(in1,in2,mode,measure,times,status) result(method)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        real(dp), intent(in) :: in1(:) !! shape (n); first real input
+        real(dp), intent(in) :: in2(:) !! shape (m); second real input
         character(*), intent(in), optional :: mode !! full, same, valid
         logical, intent(in), optional :: measure !! true benchmarks direct versus FFT
-        real(dp), intent(out), optional :: times(:) !! measured [direct, fft] CPU seconds
+        real(dp), intent(out), optional :: times(:) !! arbitrary length, including zero; up to two CPU times, other entries stay -1
         integer, intent(out), optional :: status !! zero on valid input
         character(len=6) :: method
         character(:), allocatable :: selected
@@ -314,12 +323,13 @@ contains
         end if
     end function choose_conv_method_real
 
-    function choose_conv_method_complex(in1,in2,mode,measure,times,status) result(method)
-        complex(dp), intent(in) :: in1(:) !! first complex input
-        complex(dp), intent(in) :: in2(:) !! second complex input
+    recursive function choose_conv_method_complex(in1,in2,mode,measure,times,status) result(method)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        complex(dp), intent(in) :: in1(:) !! shape (n); first complex input
+        complex(dp), intent(in) :: in2(:) !! shape (m); second complex input
         character(*), intent(in), optional :: mode !! full, same, valid
         logical, intent(in), optional :: measure !! benchmark if true
-        real(dp), intent(out), optional :: times(:) !! measured [direct, fft] CPU seconds
+        real(dp), intent(out), optional :: times(:) !! arbitrary length, including zero; up to two CPU times, other entries stay -1
         integer, intent(out), optional :: status !! zero on valid input
         character(len=6) :: method
         character(:), allocatable :: selected
@@ -357,12 +367,13 @@ contains
 
     ! Match mixed-array promotion for convolution algorithm selection.
     ! Both benchmarking and the returned timing pair use the complex path.
-    function choose_conv_method_real_complex(in1,in2,mode,measure,times,status) result(method)
-        real(dp), intent(in) :: in1(:) !! first real-valued signal
-        complex(dp), intent(in) :: in2(:) !! second complex-valued signal
+    recursive function choose_conv_method_real_complex(in1,in2,mode,measure,times,status) result(method)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        real(dp), intent(in) :: in1(:) !! shape (n); first real-valued signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); second complex-valued signal
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         logical, intent(in), optional :: measure !! benchmark direct versus FFT
-        real(dp), intent(out), optional :: times(:) !! [direct, FFT] CPU seconds
+        real(dp), intent(out), optional :: times(:) !! arbitrary length, including zero; up to two CPU times, other entries stay -1
         integer, intent(out), optional :: status !! success or invalid input
         character(len=6) :: method
 
@@ -370,12 +381,13 @@ contains
             mode, measure, times, status)
     end function choose_conv_method_real_complex
 
-    function choose_conv_method_complex_real(in1,in2,mode,measure,times,status) result(method)
-        complex(dp), intent(in) :: in1(:) !! first complex-valued signal
-        real(dp), intent(in) :: in2(:) !! second real-valued signal
+    recursive function choose_conv_method_complex_real(in1,in2,mode,measure,times,status) result(method)
+        !! n=size(in1) >= 1; m=size(in2) >= 1; operand lengths are independent.
+        complex(dp), intent(in) :: in1(:) !! shape (n); first complex-valued signal
+        real(dp), intent(in) :: in2(:) !! shape (m); second real-valued signal
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         logical, intent(in), optional :: measure !! benchmark direct versus FFT
-        real(dp), intent(out), optional :: times(:) !! [direct, FFT] CPU seconds
+        real(dp), intent(out), optional :: times(:) !! arbitrary length, including zero; up to two CPU times, other entries stay -1
         integer, intent(out), optional :: status !! success or invalid input
         character(len=6) :: method
 

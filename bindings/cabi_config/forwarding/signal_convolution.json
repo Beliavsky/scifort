@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_convolve.f90",
+  "native_module": "scifort_signal_convolve",
+  "module": "scifort_signal_convolution_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "convolve_real",
+      "target": "convolve",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native convolve_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "convolve_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "convolve_complex",
+      "target": "convolve",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native convolve_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "convolve_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "convolve_real_complex",
+      "target": "convolve",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native convolve_real_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "convolve_real_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "convolve_complex_real",
+      "target": "convolve",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native convolve_complex_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "convolve_complex_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlate_real",
+      "target": "correlate",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native correlate_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "correlate_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlate_complex",
+      "target": "correlate",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native correlate_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "correlate_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlate_real_complex",
+      "target": "correlate",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native correlate_real_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "correlate_real_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlate_complex_real",
+      "target": "correlate",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native correlate_complex_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "correlate_complex_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlation_lags",
+      "target": "correlation_lags",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native correlation_lags.",
+      "argument_docs": {
+        "in1_len": "positive first signal length",
+        "in2_len": "positive second signal length",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "choose_conv_method_real",
+      "target": "choose_conv_method",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "times": [
+          "n_times1"
+        ]
+      },
+      "description": "Invoke native choose_conv_method_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "measure": "benchmark direct and FFT when true; absence selects false",
+        "times": "available direct/FFT CPU seconds; native accepts any length",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "choose_conv_method_real",
+      "result_argument": "values",
+      "character_result": {
+        "choices": {
+          "direct": 0,
+          "fft": 1
+        }
+      }
+    },
+    {
+      "name": "choose_conv_method_complex",
+      "target": "choose_conv_method",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "times": [
+          "n_times1"
+        ]
+      },
+      "description": "Invoke native choose_conv_method_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "measure": "benchmark direct and FFT when true; absence selects false",
+        "times": "available direct/FFT CPU seconds; native accepts any length",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "choose_conv_method_complex",
+      "result_argument": "values",
+      "character_result": {
+        "choices": {
+          "direct": 0,
+          "fft": 1
+        }
+      }
+    },
+    {
+      "name": "choose_conv_method_real_complex",
+      "target": "choose_conv_method",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "times": [
+          "n_times1"
+        ]
+      },
+      "description": "Invoke native choose_conv_method_real_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "measure": "benchmark direct and FFT when true; absence selects false",
+        "times": "available direct/FFT CPU seconds; native accepts any length",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "choose_conv_method_real_complex",
+      "result_argument": "values",
+      "character_result": {
+        "choices": {
+          "direct": 0,
+          "fft": 1
+        }
+      }
+    },
+    {
+      "name": "choose_conv_method_complex_real",
+      "target": "choose_conv_method",
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "times": [
+          "n_times1"
+        ]
+      },
+      "description": "Invoke native choose_conv_method_complex_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "measure": "benchmark direct and FFT when true; absence selects false",
+        "times": "available direct/FFT CPU seconds; native accepts any length",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "choose_conv_method_complex_real",
+      "result_argument": "values",
+      "character_result": {
+        "choices": {
+          "direct": 0,
+          "fft": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_convolution_bridge.f90"
+}

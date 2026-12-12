@@ -1,0 +1,917 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_boundary",
+        "boundary",
+        "has_fillvalue",
+        "fillvalue",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "boundary": {
+          "fill": 0,
+          "symm": 2,
+          "wrap": 1
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fillvalue": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in12",
+        "n_in21",
+        "n_in22",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in12": 0,
+        "n_in21": 0,
+        "n_in22": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue",
+        "mode": "has_mode"
+      },
+      "procedure": "convolve2d_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in12": {
+            "argument": "in1",
+            "axis": 2
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_in22": {
+            "argument": "in2",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in12": 0,
+          "n_in21": 0,
+          "n_in22": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution2d_convolve2d_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_boundary",
+        "boundary",
+        "has_fillvalue",
+        "fillvalue",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "boundary": {
+          "fill": 0,
+          "symm": 2,
+          "wrap": 1
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fillvalue": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in12",
+        "n_in21",
+        "n_in22",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in12": 0,
+        "n_in21": 0,
+        "n_in22": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue",
+        "mode": "has_mode"
+      },
+      "procedure": "convolve2d_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in12": {
+            "argument": "in1",
+            "axis": 2
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_in22": {
+            "argument": "in2",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in12": 0,
+          "n_in21": 0,
+          "n_in22": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution2d_convolve2d_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_boundary",
+        "boundary",
+        "has_fillvalue",
+        "fillvalue",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "boundary": {
+          "fill": 0,
+          "symm": 2,
+          "wrap": 1
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in12",
+        "n_in21",
+        "n_in22",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in12": 0,
+        "n_in21": 0,
+        "n_in22": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue",
+        "mode": "has_mode"
+      },
+      "procedure": "convolve2d_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in12": {
+            "argument": "in1",
+            "axis": 2
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_in22": {
+            "argument": "in2",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in12": 0,
+          "n_in21": 0,
+          "n_in22": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution2d_convolve2d_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_boundary",
+        "boundary",
+        "has_fillvalue",
+        "fillvalue",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "boundary": {
+          "fill": 0,
+          "symm": 2,
+          "wrap": 1
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fillvalue": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in12",
+        "n_in21",
+        "n_in22",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in12": 0,
+        "n_in21": 0,
+        "n_in22": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue",
+        "mode": "has_mode"
+      },
+      "procedure": "convolve2d_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in12": {
+            "argument": "in1",
+            "axis": 2
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_in22": {
+            "argument": "in2",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in12": 0,
+          "n_in21": 0,
+          "n_in22": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution2d_convolve2d_real_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_boundary",
+        "boundary",
+        "has_fillvalue",
+        "fillvalue",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "boundary": {
+          "fill": 0,
+          "symm": 2,
+          "wrap": 1
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fillvalue": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in12",
+        "n_in21",
+        "n_in22",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in12": 0,
+        "n_in21": 0,
+        "n_in22": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue",
+        "mode": "has_mode"
+      },
+      "procedure": "correlate2d_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in12": {
+            "argument": "in1",
+            "axis": 2
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_in22": {
+            "argument": "in2",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in12": 0,
+          "n_in21": 0,
+          "n_in22": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution2d_correlate2d_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_boundary",
+        "boundary",
+        "has_fillvalue",
+        "fillvalue",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "boundary": {
+          "fill": 0,
+          "symm": 2,
+          "wrap": 1
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in1": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fillvalue": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in12",
+        "n_in21",
+        "n_in22",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in12": 0,
+        "n_in21": 0,
+        "n_in22": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue",
+        "mode": "has_mode"
+      },
+      "procedure": "correlate2d_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in12": {
+            "argument": "in1",
+            "axis": 2
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_in22": {
+            "argument": "in2",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in12": 0,
+          "n_in21": 0,
+          "n_in22": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution2d_correlate2d_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_boundary",
+        "boundary",
+        "has_fillvalue",
+        "fillvalue",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "boundary": {
+          "fill": 0,
+          "symm": 2,
+          "wrap": 1
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in12",
+        "n_in21",
+        "n_in22",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in12": 0,
+        "n_in21": 0,
+        "n_in22": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue",
+        "mode": "has_mode"
+      },
+      "procedure": "correlate2d_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in12": {
+            "argument": "in1",
+            "axis": 2
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_in22": {
+            "argument": "in2",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in12": 0,
+          "n_in21": 0,
+          "n_in22": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution2d_correlate2d_real"
+      ]
+    },
+    {
+      "arguments": [
+        "in1",
+        "in2",
+        "has_mode",
+        "mode",
+        "has_boundary",
+        "boundary",
+        "has_fillvalue",
+        "fillvalue",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "boundary": {
+          "fill": 0,
+          "symm": 2,
+          "wrap": 1
+        },
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "complex_arrays": {
+        "in2": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fillvalue": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_in11",
+        "n_in12",
+        "n_in21",
+        "n_in22",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_in11": 0,
+        "n_in12": 0,
+        "n_in21": 0,
+        "n_in22": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue",
+        "mode": "has_mode"
+      },
+      "procedure": "correlate2d_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_in11": {
+            "argument": "in1",
+            "axis": 1
+          },
+          "n_in12": {
+            "argument": "in1",
+            "axis": 2
+          },
+          "n_in21": {
+            "argument": "in2",
+            "axis": 1
+          },
+          "n_in22": {
+            "argument": "in2",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_in11": 0,
+          "n_in12": 0,
+          "n_in21": 0,
+          "n_in22": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_convolution2d_correlate2d_real_complex"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/signal_convolution2d_bridge.f90",
+  "source_sha256": "0b7168342cbddec98803ba770f1b8452f534e302df33ebde87ce16fbb5630975"
+}

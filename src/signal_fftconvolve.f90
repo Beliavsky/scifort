@@ -41,7 +41,7 @@ module scifort_signal_fftconvolve
 
 contains
 
-    pure subroutine conv_slice(n,m,mode,offset,count,ok)
+    pure recursive subroutine conv_slice(n,m,mode,offset,count,ok)
         integer, intent(in) :: n !! first signal length
         integer, intent(in) :: m !! second signal length
         character(*), intent(in) :: mode !! full, same, valid
@@ -67,14 +67,15 @@ contains
         end select
     end subroutine conv_slice
 
-    subroutine backward_fft(x)
-        complex(dp), intent(inout) :: x(:) !! transform samples in place
+    recursive subroutine backward_fft(x)
+        !! n=size(x) >= 1.
+        complex(dp), intent(inout) :: x(:) !! shape (n); transform samples in place
         x = conjg(x)
         call forward_fft(x)
         x = conjg(x)/real(size(x),dp)
     end subroutine backward_fft
 
-    pure function power_two_at_least(n) result(nfft)
+    pure recursive function power_two_at_least(n) result(nfft)
         integer, intent(in) :: n !! minimum transform length
         integer :: nfft
         nfft = 1
@@ -92,7 +93,7 @@ contains
     ! of two avoids scanning large prime gaps. Small direct-DFT lengths are
     ! intentionally left unchanged. Return zero if no supported length fits
     ! in a default integer (the caller already treats zero as invalid).
-    pure function fast_fft_length(n) result(nfft)
+    pure recursive function fast_fft_length(n) result(nfft)
         integer, intent(in) :: n !! smallest acceptable transform length
         integer :: nfft, quotient, factor
         integer(int64) :: best, p3, p5, p7, base, candidate
@@ -152,9 +153,10 @@ contains
     ! kernel. The fixed term approximates workspace initialization, packing,
     ! and cropping per element. This deliberately favors predictable speed
     ! over choosing the smallest possible padded tensor.
-    pure function convolution_padding_cost(padded,selected) result(cost)
-        integer, intent(in) :: padded(:) !! candidate padded dimensions
-        logical, intent(in) :: selected(:) !! axes requiring FFTs
+    pure recursive function convolution_padding_cost(padded,selected) result(cost)
+        !! r=size(padded); selected has r entries; empty vectors are permitted.
+        integer, intent(in) :: padded(:) !! shape (r); candidate padded dimensions
+        logical, intent(in) :: selected(:) !! shape (r); axes requiring FFTs
         real(dp) :: cost, per_point
         integer :: j
 
@@ -171,7 +173,7 @@ contains
         cost = product(real(padded,dp))*per_point
     end function convolution_padding_cost
 
-    pure function oa_chunk_length(long_len,short_len) result(chunk)
+    pure recursive function oa_chunk_length(long_len,short_len) result(chunk)
         integer, intent(in) :: long_len !! length of candidate split operand
         integer, intent(in) :: short_len !! opposing operand's length
         integer :: chunk, nf
@@ -185,9 +187,10 @@ contains
         if (long_len > nf-short_len+1) chunk = nf-short_len+1
     end function oa_chunk_length
 
-    function complex_full_fft(a,b,overlap_add) result(y)
-        complex(dp), intent(in) :: a(:) !! first signal
-        complex(dp), intent(in) :: b(:) !! second signal
+    recursive function complex_full_fft(a,b,overlap_add) result(y)
+        !! n=size(a) >= 1; m=size(b) >= 1.
+        complex(dp), intent(in) :: a(:) !! shape (n); first signal
+        complex(dp), intent(in) :: b(:) !! shape (m); second signal
         logical, intent(in) :: overlap_add !! true uses blocked overlap-add
         complex(dp), allocatable :: y(:)
         complex(dp), allocatable :: fx(:), fy(:)
@@ -248,12 +251,15 @@ contains
         end do
     end function complex_full_fft
 
-    function fftconvolve_real(in1,in2,mode,status,axes) result(y)
-        real(dp), intent(in) :: in1(:) !! first real array
-        real(dp), intent(in) :: in2(:) !! second real array
+    recursive function fftconvolve_real(in1,in2,mode,status,axes) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1.
+        !! When present, axes must contain only the value 1.
+        !! Omitted axes selects every dimension.
+        real(dp), intent(in) :: in1(:) !! shape (n); first real array
+        real(dp), intent(in) :: in2(:) !! shape (m); second real array
         character(*), intent(in), optional :: mode !! full (default), same, valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based selected axis; only [1] is valid
+        integer, intent(in), optional :: axes(:) !! shape (1); one-based selected axis; only [1] is valid
         real(dp), allocatable :: y(:)
         complex(dp), allocatable :: full(:)
         character(:), allocatable :: selected
@@ -276,12 +282,15 @@ contains
         if (present(status)) status = convolution_status_success
     end function fftconvolve_real
 
-    function fftconvolve_complex(in1,in2,mode,status,axes) result(y)
-        complex(dp), intent(in) :: in1(:) !! first complex signal
-        complex(dp), intent(in) :: in2(:) !! second complex signal
+    recursive function fftconvolve_complex(in1,in2,mode,status,axes) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1.
+        !! When present, axes must contain only the value 1.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: in1(:) !! shape (n); first complex signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); second complex signal
         character(*), intent(in), optional :: mode !! full, same, valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based selected axis; only [1] is valid
+        integer, intent(in), optional :: axes(:) !! shape (1); one-based selected axis; only [1] is valid
         complex(dp), allocatable :: y(:)
         complex(dp), allocatable :: full(:)
         character(:), allocatable :: selected
@@ -307,12 +316,15 @@ contains
         if (present(status)) status = convolution_status_success
     end function fftconvolve_complex
 
-    function fftconvolve_real_complex(in1, in2, mode, status, axes) result(y)
-        real(dp), intent(in) :: in1(:) !! real signal
-        complex(dp), intent(in) :: in2(:) !! complex signal
+    recursive function fftconvolve_real_complex(in1, in2, mode, status, axes) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1.
+        !! When present, axes must contain only the value 1.
+        !! Omitted axes selects every dimension.
+        real(dp), intent(in) :: in1(:) !! shape (n); real signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); complex signal
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! selected one-based axis; only [1] is valid
+        integer, intent(in), optional :: axes(:) !! shape (1); selected one-based axis; only [1] is valid
         complex(dp), allocatable :: y(:)
 
         ! Explicit omission avoids descriptor reads for an absent optional array.
@@ -323,12 +335,15 @@ contains
         end if
     end function fftconvolve_real_complex
 
-    function fftconvolve_complex_real(in1, in2, mode, status, axes) result(y)
-        complex(dp), intent(in) :: in1(:) !! complex signal
-        real(dp), intent(in) :: in2(:) !! real signal
+    recursive function fftconvolve_complex_real(in1, in2, mode, status, axes) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1.
+        !! When present, axes must contain only the value 1.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: in1(:) !! shape (n); complex signal
+        real(dp), intent(in) :: in2(:) !! shape (m); real signal
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! selected one-based axis; only [1] is valid
+        integer, intent(in), optional :: axes(:) !! shape (1); selected one-based axis; only [1] is valid
         complex(dp), allocatable :: y(:)
 
         if (present(axes)) then
@@ -338,9 +353,10 @@ contains
         end if
     end function fftconvolve_complex_real
 
-    function oaconvolve_real(in1,in2,mode,status) result(y)
-        real(dp), intent(in) :: in1(:) !! first real signal
-        real(dp), intent(in) :: in2(:) !! second real signal
+    recursive function oaconvolve_real(in1,in2,mode,status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1.
+        real(dp), intent(in) :: in1(:) !! shape (n); first real signal
+        real(dp), intent(in) :: in2(:) !! shape (m); second real signal
         character(*), intent(in), optional :: mode !! full (default), same, valid
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:)
@@ -361,9 +377,10 @@ contains
         if (present(status)) status = convolution_status_success
     end function oaconvolve_real
 
-    function oaconvolve_complex(in1,in2,mode,status) result(y)
-        complex(dp), intent(in) :: in1(:) !! first complex signal
-        complex(dp), intent(in) :: in2(:) !! second complex signal
+    recursive function oaconvolve_complex(in1,in2,mode,status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1.
+        complex(dp), intent(in) :: in1(:) !! shape (n); first complex signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); second complex signal
         character(*), intent(in), optional :: mode !! full, same, valid
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:)
@@ -388,9 +405,10 @@ contains
     end function oaconvolve_complex
 
 
-    function oaconvolve_real_complex(in1, in2, mode, status) result(y)
-        real(dp), intent(in) :: in1(:) !! real signal
-        complex(dp), intent(in) :: in2(:) !! complex signal
+    recursive function oaconvolve_real_complex(in1, in2, mode, status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1.
+        real(dp), intent(in) :: in1(:) !! shape (n); real signal
+        complex(dp), intent(in) :: in2(:) !! shape (m); complex signal
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:)
@@ -398,9 +416,10 @@ contains
         y = oaconvolve_complex(cmplx(in1, 0.0_dp, dp), in2, mode, status)
     end function oaconvolve_real_complex
 
-    function oaconvolve_complex_real(in1, in2, mode, status) result(y)
-        complex(dp), intent(in) :: in1(:) !! complex signal
-        real(dp), intent(in) :: in2(:) !! real signal
+    recursive function oaconvolve_complex_real(in1, in2, mode, status) result(y)
+        !! n=size(in1) >= 1; m=size(in2) >= 1.
+        complex(dp), intent(in) :: in1(:) !! shape (n); complex signal
+        real(dp), intent(in) :: in2(:) !! shape (m); real signal
         character(*), intent(in), optional :: mode !! full (default), same, or valid
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:)
@@ -410,9 +429,11 @@ contains
 
     ! Multidimensional FFTs are separable. Non-convolved axes use singleton
     ! broadcasting; the optional axes use one-based Fortran indices.
-    subroutine fft_axis_set(rank, axes, selected, ok)
+    recursive subroutine fft_axis_set(rank, axes, selected, ok)
+        !! When axes is present, k=size(axes) is in 1..rank.
+        !! Its entries are distinct one-based indices in 1..rank; absence selects all axes.
         integer, intent(in) :: rank !! rank of both input arrays
-        integer, intent(in), optional :: axes(:) !! selected one-based axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected one-based axes, default all
         logical, intent(out) :: selected(rank) !! true on a convolution axis
         logical, intent(out) :: ok !! selection validity
         integer :: k, idx
@@ -436,14 +457,17 @@ contains
         end do
     end subroutine fft_axis_set
 
-    subroutine fft_nd_layout(n, m, selected, mode, padded, first, count, ok)
-        integer, intent(in) :: n(:) !! shape of the first input
-        integer, intent(in) :: m(:) !! shape of the second input
-        logical, intent(in) :: selected(:) !! axes on which convolution is performed
+    recursive subroutine fft_nd_layout(n, m, selected, mode, padded, first, count, ok)
+        !! r=size(n) >= 1; all extent/selection/crop vectors have r entries.
+        !! Input extents are positive; unselected axes broadcast singleton or equal extents.
+        !! Valid mode requires one operand to dominate along every selected axis.
+        integer, intent(in) :: n(:) !! shape (r); shape of the first input
+        integer, intent(in) :: m(:) !! shape (r); shape of the second input
+        logical, intent(in) :: selected(:) !! shape (r); axes on which convolution is performed
         character(*), intent(in) :: mode !! full, same or valid
-        integer, intent(out) :: padded(:) !! FFT working-array shape
-        integer, intent(out) :: first(:) !! one-based crop origin
-        integer, intent(out) :: count(:) !! output shape
+        integer, intent(out) :: padded(:) !! shape (r); FFT working-array shape
+        integer, intent(out) :: first(:) !! shape (r); one-based crop origin
+        integer, intent(out) :: count(:) !! shape (r); output shape
         logical, intent(out) :: ok !! valid shape and mode
         integer :: j, extent, compact(size(n)), trial(size(n))
         real(dp) :: best_cost, cost
@@ -532,8 +556,10 @@ contains
         end do
     end subroutine fft_nd_layout
 
-    subroutine fft_nd2(x, selected, backward, plans)
-        complex(dp), intent(inout) :: x(:,:) !! transform data in place
+    recursive subroutine fft_nd2(x, selected, backward, plans)
+        !! n_j=size(x,j) >= 1 for j=1..2.
+        !! Each selected axis plan is initialized for its corresponding n_j.
+        complex(dp), intent(inout) :: x(:,:) !! shape (n1,n2); transform data in place
         logical, intent(in) :: selected(2) !! transform axes
         logical, intent(in) :: backward !! inverse FFT if true
         type(fft_plan), intent(inout) :: plans(2) !! one plan per axis
@@ -560,8 +586,10 @@ contains
         end if
     end subroutine fft_nd2
 
-    subroutine fft_nd3(x, selected, backward, plans)
-        complex(dp), intent(inout) :: x(:,:,:) !! transform data in place
+    recursive subroutine fft_nd3(x, selected, backward, plans)
+        !! n_j=size(x,j) >= 1 for j=1..3.
+        !! Each selected axis plan is initialized for its corresponding n_j.
+        complex(dp), intent(inout) :: x(:,:,:) !! shape (n1,n2,n3); transform data in place
         logical, intent(in) :: selected(3) !! transform axes
         logical, intent(in) :: backward !! inverse FFT if true
         type(fft_plan), intent(inout) :: plans(3) !! one plan per axis
@@ -603,11 +631,16 @@ contains
         end if
     end subroutine fft_nd3
 
-    function fftconvolve_core2(a,b,mode,axes,status) result(y)
-        complex(dp), intent(in) :: a(:,:) !! first complex matrix
-        complex(dp), intent(in) :: b(:,:) !! second complex matrix
+    recursive function fftconvolve_core2(a,b,mode,axes,status) result(y)
+        !! r=2; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:,:) !! shape (n1,n2); first complex matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (m1,m2); second complex matrix
         character(*), intent(in), optional :: mode !! full, same or valid
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: fx(:,:), fy(:,:)
@@ -658,11 +691,16 @@ contains
         if (present(status)) status = convolution_status_success
     end function fftconvolve_core2
 
-    function fftconvolve_core3(a,b,mode,axes,status) result(y)
-        complex(dp), intent(in) :: a(:,:,:) !! first complex rank-three array
-        complex(dp), intent(in) :: b(:,:,:) !! second complex rank-three array
+    recursive function fftconvolve_core3(a,b,mode,axes,status) result(y)
+        !! r=3; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:,:,:) !! shape (n1,n2,n3); first complex rank-three array
+        complex(dp), intent(in) :: b(:,:,:) !! shape (m1,m2,m3); second complex rank-three array
         character(*), intent(in), optional :: mode !! full, same or valid
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: fx(:,:,:), fy(:,:,:)
@@ -718,12 +756,17 @@ contains
         if (present(status)) status = convolution_status_success
     end function fftconvolve_core3
 
-    function fftconvolve_r2_real(a,b,mode,status,axes) result(y)
-        real(dp), intent(in) :: a(:,:) !! first input array
-        real(dp), intent(in) :: b(:,:) !! second input array
+    recursive function fftconvolve_r2_real(a,b,mode,status,axes) result(y)
+        !! r=2; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), intent(in) :: a(:,:) !! shape (n1,n2); first input array
+        real(dp), intent(in) :: b(:,:) !! shape (m1,m2); second input array
         character(*), intent(in), optional :: mode !! full, same or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes, default all
         real(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
 
@@ -736,12 +779,17 @@ contains
         y = real(work,dp)
     end function fftconvolve_r2_real
 
-    function fftconvolve_r2_complex(a,b,mode,status,axes) result(y)
-        complex(dp), intent(in) :: a(:,:) !! first input array
-        complex(dp), intent(in) :: b(:,:) !! second input array
+    recursive function fftconvolve_r2_complex(a,b,mode,status,axes) result(y)
+        !! r=2; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:,:) !! shape (n1,n2); first input array
+        complex(dp), intent(in) :: b(:,:) !! shape (m1,m2); second input array
         character(*), intent(in), optional :: mode !! full, same or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes, default all
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
 
@@ -753,12 +801,17 @@ contains
         y = work
     end function fftconvolve_r2_complex
 
-    function fftconvolve_r2_real_complex(a,b,mode,status,axes) result(y)
-        real(dp), intent(in) :: a(:,:) !! first input array
-        complex(dp), intent(in) :: b(:,:) !! second input array
+    recursive function fftconvolve_r2_real_complex(a,b,mode,status,axes) result(y)
+        !! r=2; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), intent(in) :: a(:,:) !! shape (n1,n2); first input array
+        complex(dp), intent(in) :: b(:,:) !! shape (m1,m2); second input array
         character(*), intent(in), optional :: mode !! full, same or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes, default all
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
 
@@ -770,12 +823,17 @@ contains
         y = work
     end function fftconvolve_r2_real_complex
 
-    function fftconvolve_r2_complex_real(a,b,mode,status,axes) result(y)
-        complex(dp), intent(in) :: a(:,:) !! first input array
-        real(dp), intent(in) :: b(:,:) !! second input array
+    recursive function fftconvolve_r2_complex_real(a,b,mode,status,axes) result(y)
+        !! r=2; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:,:) !! shape (n1,n2); first input array
+        real(dp), intent(in) :: b(:,:) !! shape (m1,m2); second input array
         character(*), intent(in), optional :: mode !! full, same or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes, default all
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
 
@@ -787,12 +845,17 @@ contains
         y = work
     end function fftconvolve_r2_complex_real
 
-    function fftconvolve_r3_real(a,b,mode,status,axes) result(y)
-        real(dp), intent(in) :: a(:,:,:) !! first input array
-        real(dp), intent(in) :: b(:,:,:) !! second input array
+    recursive function fftconvolve_r3_real(a,b,mode,status,axes) result(y)
+        !! r=3; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), intent(in) :: a(:,:,:) !! shape (n1,n2,n3); first input array
+        real(dp), intent(in) :: b(:,:,:) !! shape (m1,m2,m3); second input array
         character(*), intent(in), optional :: mode !! full, same or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes, default all
         real(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: work(:,:,:)
 
@@ -804,12 +867,17 @@ contains
         y = real(work,dp)
     end function fftconvolve_r3_real
 
-    function fftconvolve_r3_complex(a,b,mode,status,axes) result(y)
-        complex(dp), intent(in) :: a(:,:,:) !! first input array
-        complex(dp), intent(in) :: b(:,:,:) !! second input array
+    recursive function fftconvolve_r3_complex(a,b,mode,status,axes) result(y)
+        !! r=3; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:,:,:) !! shape (n1,n2,n3); first input array
+        complex(dp), intent(in) :: b(:,:,:) !! shape (m1,m2,m3); second input array
         character(*), intent(in), optional :: mode !! full, same or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes, default all
         complex(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: work(:,:,:)
 
@@ -821,12 +889,17 @@ contains
         y = work
     end function fftconvolve_r3_complex
 
-    function fftconvolve_r3_real_complex(a,b,mode,status,axes) result(y)
-        real(dp), intent(in) :: a(:,:,:) !! first input array
-        complex(dp), intent(in) :: b(:,:,:) !! second input array
+    recursive function fftconvolve_r3_real_complex(a,b,mode,status,axes) result(y)
+        !! r=3; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), intent(in) :: a(:,:,:) !! shape (n1,n2,n3); first input array
+        complex(dp), intent(in) :: b(:,:,:) !! shape (m1,m2,m3); second input array
         character(*), intent(in), optional :: mode !! full, same or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes, default all
         complex(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: work(:,:,:)
 
@@ -838,12 +911,17 @@ contains
         y = work
     end function fftconvolve_r3_real_complex
 
-    function fftconvolve_r3_complex_real(a,b,mode,status,axes) result(y)
-        complex(dp), intent(in) :: a(:,:,:) !! first input array
-        real(dp), intent(in) :: b(:,:,:) !! second input array
+    recursive function fftconvolve_r3_complex_real(a,b,mode,status,axes) result(y)
+        !! r=3; n_j=size(a,j) >= 1 and m_j=size(b,j) >= 1.
+        !! Unselected axes broadcast singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:,:,:) !! shape (n1,n2,n3); first input array
+        real(dp), intent(in) :: b(:,:,:) !! shape (m1,m2,m3); second input array
         character(*), intent(in), optional :: mode !! full, same or valid
         integer, intent(out), optional :: status !! success or invalid input
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes, default all
         complex(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: work(:,:,:)
 
@@ -861,8 +939,9 @@ contains
     ! allocatable function result must be known at compile time in Fortran.
     ! We store column-major arrays as rank-one contiguous views, and perform
     ! separable FFTs along the selected dimensions. This also permits rank 15.
-    pure function nd_checked_product(extents) result(total)
-        integer, intent(in) :: extents(:) !! positive dimensions to multiply
+    pure recursive function nd_checked_product(extents) result(total)
+        !! An empty vector has product one; nonpositive or overflowing products return zero.
+        integer, intent(in) :: extents(:) !! unrestricted extent-vector length, including empty; invalid extents yield zero
         integer(int64) :: total
         integer :: j
 
@@ -880,12 +959,15 @@ contains
         end do
     end function nd_checked_product
 
-    subroutine fft_flat_axis(x, dims, axis, inverse, line, plan)
-        complex(dp), intent(inout) :: x(:) !! packed column-major transform data
-        integer, intent(in) :: dims(:) !! padded dimensions of the data
+    recursive subroutine fft_flat_axis(x, dims, axis, inverse, line, plan)
+        !! r=size(dims) >= 1; dims are positive; 1 <= axis <= r.
+        !! nx=product(dims)=size(x); capacity=size(line) >= dims(axis).
+        !! plan is initialized for dims(axis); only that prefix of line is scratch.
+        complex(dp), intent(inout) :: x(:) !! shape (nx); packed column-major transform data
+        integer, intent(in) :: dims(:) !! shape (r); padded dimensions of the data
         integer, intent(in) :: axis !! one-based transform axis
         logical, intent(in) :: inverse !! true for inverse FFT
-        complex(dp), intent(inout) :: line(:) !! scratch, at least dims(axis)
+        complex(dp), intent(inout) :: line(:) !! shape (capacity); scratch, at least dims(axis)
         type(fft_plan), intent(inout) :: plan !! initialized axis plan
         integer :: fft_status
         integer(int64) :: inner, outer, stride, block, base, j, k
@@ -913,15 +995,23 @@ contains
         end do
     end subroutine fft_flat_axis
 
-    subroutine fftconvolve_flat(a, b, n, m, out_dims, result, mode, axes, status)
-        complex(dp), intent(in) :: a(:) !! packed first input, column-major
-        complex(dp), intent(in) :: b(:) !! packed second input, column-major
-        integer, intent(in) :: n(:) !! shape of first input
-        integer, intent(in) :: m(:) !! shape of second input
-        integer, intent(in) :: out_dims(:) !! shape of caller-provided output
-        complex(dp), allocatable, intent(out) :: result(:) !! packed output on success
+    recursive subroutine fftconvolve_flat(a, b, n, m, out_dims, result, mode, axes, status)
+        !! r=size(n) is in 1..15; n, m and out_dims have r entries, all positive.
+        !! na=product(n)=size(a); nb=product(m)=size(b).
+        !! out_dims is the exact full/same/valid output shape for the selected axes.
+        !! Unselected axes broadcast singleton or equal extents; valid mode requires
+        !! one operand to dominate on all selected axes.
+        !! ny=product(out_dims); result has ny entries on success and may be unallocated on failure.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:) !! shape (na); packed first input, column-major
+        complex(dp), intent(in) :: b(:) !! shape (nb); packed second input, column-major
+        integer, intent(in) :: n(:) !! shape (r); shape of first input
+        integer, intent(in) :: m(:) !! shape (r); shape of second input
+        integer, intent(in) :: out_dims(:) !! shape (r); shape of caller-provided output
+        complex(dp), allocatable, intent(out) :: result(:) !! shape (ny); packed output on success
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, intent(out) :: status !! zero for success; otherwise invalid input
         integer :: r, ax, istat, p(size(n)), first(size(n)), cnt(size(n))
         integer :: j
@@ -1018,14 +1108,19 @@ contains
     ! starts(j) is one-based in the source; tile_dims(j) is the number
     ! of available samples from that start on each transformed axis.
     ! Untransformed singleton axes are broadcast, not zero-padded.
-    subroutine oa_pad_flat(src,dims,padded,selected,starts,tile_dims,work)
-        complex(dp), intent(in) :: src(:) !! source in Fortran storage order
-        integer, intent(in) :: dims(:) !! complete source shape
-        integer, intent(in) :: padded(:) !! shape of FFT workspace
-        logical, intent(in) :: selected(:) !! transformed dimensions
-        integer, intent(in) :: starts(:) !! first source element on each axis
-        integer, intent(in) :: tile_dims(:) !! active tile shape
-        complex(dp), intent(out) :: work(:) !! padded, broadcast workspace
+    recursive subroutine oa_pad_flat(src,dims,padded,selected,starts,tile_dims,work)
+        !! r=size(dims) >= 1; all layout/selection vectors have r entries.
+        !! ns=product(dims)=size(src); nw=product(padded)=size(work).
+        !! Extents are positive. Selected starts and tile_dims describe a source sub-box:
+        !! starts >= 1 and starts+tile_dims-1 <= dims on selected axes.
+        !! padded accommodates that box; unselected axes use singleton/equal broadcasting.
+        complex(dp), intent(in) :: src(:) !! shape (ns); source in Fortran storage order
+        integer, intent(in) :: dims(:) !! shape (r); complete source shape
+        integer, intent(in) :: padded(:) !! shape (r); shape of FFT workspace
+        logical, intent(in) :: selected(:) !! shape (r); transformed dimensions
+        integer, intent(in) :: starts(:) !! shape (r); first source element on each axis
+        integer, intent(in) :: tile_dims(:) !! shape (r); active tile shape
+        complex(dp), intent(out) :: work(:) !! shape (nw); padded, broadcast workspace
         integer(int64) :: k, q, coord, source_coord, pos, stride
         integer :: j
         logical :: inside
@@ -1061,15 +1156,23 @@ contains
     ! every tile, and contributions are cropped as they are accumulated.
     ! Splitting dimensions on opposing operands is deliberately not combined:
     ! doing so would invalidate reuse of the unchanged kernel spectrum.
-    subroutine oaconvolve_flat(a,b,n,m,out_dims,result,mode,axes,status)
-        complex(dp), intent(in) :: a(:) !! packed first operand, column-major
-        complex(dp), intent(in) :: b(:) !! packed second operand, column-major
-        integer, intent(in) :: n(:) !! first operand extents
-        integer, intent(in) :: m(:) !! second operand extents
-        integer, intent(in) :: out_dims(:) !! required output extents
-        complex(dp), allocatable, intent(out) :: result(:) !! packed convolution
+    recursive subroutine oaconvolve_flat(a,b,n,m,out_dims,result,mode,axes,status)
+        !! r=size(n) is in 1..15; n, m and out_dims have r entries, all positive.
+        !! na=product(n)=size(a); nb=product(m)=size(b).
+        !! out_dims is the exact full/same/valid output shape for the selected axes.
+        !! Unselected axes broadcast singleton or equal extents; valid mode requires
+        !! one operand to dominate on all selected axes.
+        !! ny=product(out_dims); result has ny entries on success and may be unallocated on failure.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:) !! shape (na); packed first operand, column-major
+        complex(dp), intent(in) :: b(:) !! shape (nb); packed second operand, column-major
+        integer, intent(in) :: n(:) !! shape (r); first operand extents
+        integer, intent(in) :: m(:) !! shape (r); second operand extents
+        integer, intent(in) :: out_dims(:) !! shape (r); required output extents
+        complex(dp), allocatable, intent(out) :: result(:) !! shape (ny); packed convolution
         character(*), intent(in), optional :: mode !! full, same or valid
-        integer, intent(in), optional :: axes(:) !! one-based convolved axes
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolved axes
         integer, intent(out) :: status !! success or invalid input
         integer :: r, ax, j, code
         integer :: full_p(size(n)), first(size(n)), cnt(size(n))
@@ -1229,12 +1332,19 @@ contains
         status = convolution_status_success
     end subroutine oaconvolve_flat
 
-    subroutine fftconvolve_nd_rr(in1,in2,y,mode,axes,status)
-        real(dp), contiguous, target, intent(in) :: in1(..) !! first rank 1-15 array
-        real(dp), contiguous, target, intent(in) :: in2(..) !! second rank 1-15 array
-        real(dp), contiguous, target, intent(out) :: y(..) !! requested output shape
+    recursive subroutine fftconvolve_nd_rr(in1,in2,y,mode,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first rank 1-15 array
+        real(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second rank 1-15 array
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (c1,...,cr); requested output shape
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
         real(dp), pointer :: a(:) => null()
         real(dp), pointer :: b(:) => null()
@@ -1265,12 +1375,19 @@ contains
         if (present(status)) status = convolution_status_success
     end subroutine fftconvolve_nd_rr
 
-    subroutine fftconvolve_nd_cc(in1,in2,y,mode,axes,status)
-        complex(dp), contiguous, target, intent(in) :: in1(..) !! first rank 1-15 array
-        complex(dp), contiguous, target, intent(in) :: in2(..) !! second rank 1-15 array
-        complex(dp), contiguous, target, intent(out) :: y(..) !! requested output shape
+    recursive subroutine fftconvolve_nd_cc(in1,in2,y,mode,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first rank 1-15 array
+        complex(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second rank 1-15 array
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (c1,...,cr); requested output shape
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
         complex(dp), pointer :: a(:) => null()
         complex(dp), pointer :: b(:) => null()
@@ -1301,12 +1418,19 @@ contains
         if (present(status)) status = convolution_status_success
     end subroutine fftconvolve_nd_cc
 
-    subroutine fftconvolve_nd_rc(in1,in2,y,mode,axes,status)
-        real(dp), contiguous, target, intent(in) :: in1(..) !! first rank 1-15 array
-        complex(dp), contiguous, target, intent(in) :: in2(..) !! second rank 1-15 array
-        complex(dp), contiguous, target, intent(out) :: y(..) !! requested output shape
+    recursive subroutine fftconvolve_nd_rc(in1,in2,y,mode,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first rank 1-15 array
+        complex(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second rank 1-15 array
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (c1,...,cr); requested output shape
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
         real(dp), pointer :: a(:) => null()
         complex(dp), pointer :: b(:) => null()
@@ -1337,12 +1461,19 @@ contains
         if (present(status)) status = convolution_status_success
     end subroutine fftconvolve_nd_rc
 
-    subroutine fftconvolve_nd_cr(in1,in2,y,mode,axes,status)
-        complex(dp), contiguous, target, intent(in) :: in1(..) !! first rank 1-15 array
-        real(dp), contiguous, target, intent(in) :: in2(..) !! second rank 1-15 array
-        complex(dp), contiguous, target, intent(out) :: y(..) !! requested output shape
+    recursive subroutine fftconvolve_nd_cr(in1,in2,y,mode,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first rank 1-15 array
+        real(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second rank 1-15 array
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (c1,...,cr); requested output shape
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
         complex(dp), pointer :: a(:) => null()
         real(dp), pointer :: b(:) => null()
@@ -1373,12 +1504,19 @@ contains
         if (present(status)) status = convolution_status_success
     end subroutine fftconvolve_nd_cr
 
-    subroutine oaconvolve_nd_rr(in1,in2,y,mode,axes,status)
-        real(dp), contiguous, target, intent(in) :: in1(..) !! first rank 1-15 array
-        real(dp), contiguous, target, intent(in) :: in2(..) !! second rank 1-15 array
-        real(dp), contiguous, target, intent(out) :: y(..) !! requested output shape
+    recursive subroutine oaconvolve_nd_rr(in1,in2,y,mode,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first rank 1-15 array
+        real(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second rank 1-15 array
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (c1,...,cr); requested output shape
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
         real(dp), pointer :: a(:) => null()
         real(dp), pointer :: b(:) => null()
@@ -1409,12 +1547,19 @@ contains
         if (present(status)) status = convolution_status_success
     end subroutine oaconvolve_nd_rr
 
-    subroutine oaconvolve_nd_cc(in1,in2,y,mode,axes,status)
-        complex(dp), contiguous, target, intent(in) :: in1(..) !! first rank 1-15 array
-        complex(dp), contiguous, target, intent(in) :: in2(..) !! second rank 1-15 array
-        complex(dp), contiguous, target, intent(out) :: y(..) !! requested output shape
+    recursive subroutine oaconvolve_nd_cc(in1,in2,y,mode,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first rank 1-15 array
+        complex(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second rank 1-15 array
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (c1,...,cr); requested output shape
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
         complex(dp), pointer :: a(:) => null()
         complex(dp), pointer :: b(:) => null()
@@ -1445,12 +1590,19 @@ contains
         if (present(status)) status = convolution_status_success
     end subroutine oaconvolve_nd_cc
 
-    subroutine oaconvolve_nd_rc(in1,in2,y,mode,axes,status)
-        real(dp), contiguous, target, intent(in) :: in1(..) !! first rank 1-15 array
-        complex(dp), contiguous, target, intent(in) :: in2(..) !! second rank 1-15 array
-        complex(dp), contiguous, target, intent(out) :: y(..) !! requested output shape
+    recursive subroutine oaconvolve_nd_rc(in1,in2,y,mode,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first rank 1-15 array
+        complex(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second rank 1-15 array
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (c1,...,cr); requested output shape
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
         real(dp), pointer :: a(:) => null()
         complex(dp), pointer :: b(:) => null()
@@ -1481,12 +1633,19 @@ contains
         if (present(status)) status = convolution_status_success
     end subroutine oaconvolve_nd_rc
 
-    subroutine oaconvolve_nd_cr(in1,in2,y,mode,axes,status)
-        complex(dp), contiguous, target, intent(in) :: in1(..) !! first rank 1-15 array
-        real(dp), contiguous, target, intent(in) :: in2(..) !! second rank 1-15 array
-        complex(dp), contiguous, target, intent(out) :: y(..) !! requested output shape
+    recursive subroutine oaconvolve_nd_cr(in1,in2,y,mode,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first rank 1-15 array
+        real(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second rank 1-15 array
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (c1,...,cr); requested output shape
         character(*), optional, intent(in) :: mode !! full (default), same, valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes, default all
+        integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
         complex(dp), pointer :: a(:) => null()
         real(dp), pointer :: b(:) => null()

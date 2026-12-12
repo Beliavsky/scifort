@@ -1,0 +1,2016 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_fftconvolution_bridge.f90",
+  "module": "scifort_signal_fftconvolution_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_fftconvolution",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_FFTCONVOLUTION_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "fftconvolve_real": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_real",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_complex": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_complex",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_real_complex": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_real_complex",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_complex_real": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_complex_real",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_r2_real": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_r2_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_r2_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_r2_complex": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_r2_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_r2_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_r2_real_complex": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_r2_real_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_r2_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_r2_complex_real": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_r2_complex_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_r2_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_r3_real": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_r3_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a3",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b3",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2",
+          "n_a3"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2",
+          "n_b3"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_r3_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_r3_complex": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_r3_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a3",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b3",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2",
+          "n_a3"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2",
+          "n_b3"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_r3_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_r3_real_complex": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_r3_real_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a3",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b3",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2",
+          "n_a3"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2",
+          "n_b3"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_r3_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_r3_complex_real": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_r3_complex_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a3",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b3",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2",
+          "n_a3"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2",
+          "n_b3"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_r3_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_nd_rr": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_nd_rr",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_nd_rr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_nd_cc": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_nd_cc",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_nd_cc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_nd_rc": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_nd_rc",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_nd_rc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_nd_cr": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_nd_cr",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_nd_cr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "oaconvolve_real": {
+      "symbol": "scifort_signal_fftconvolution_oaconvolve_real",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native oaconvolve_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      }
+    },
+    "oaconvolve_complex": {
+      "symbol": "scifort_signal_fftconvolution_oaconvolve_complex",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native oaconvolve_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      }
+    },
+    "oaconvolve_real_complex": {
+      "symbol": "scifort_signal_fftconvolution_oaconvolve_real_complex",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native oaconvolve_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      }
+    },
+    "oaconvolve_complex_real": {
+      "symbol": "scifort_signal_fftconvolution_oaconvolve_complex_real",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11"
+        ],
+        "in2": [
+          "n_in21"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native oaconvolve_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      }
+    },
+    "oaconvolve_nd_rr": {
+      "symbol": "scifort_signal_fftconvolution_oaconvolve_nd_rr",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native oaconvolve_nd_rr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "oaconvolve_nd_cc": {
+      "symbol": "scifort_signal_fftconvolution_oaconvolve_nd_cc",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native oaconvolve_nd_cc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "oaconvolve_nd_rc": {
+      "symbol": "scifort_signal_fftconvolution_oaconvolve_nd_rc",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native oaconvolve_nd_rc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "oaconvolve_nd_cr": {
+      "symbol": "scifort_signal_fftconvolution_oaconvolve_nd_cr",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native oaconvolve_nd_cr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "fftconvolve_flat": {
+      "symbol": "scifort_signal_fftconvolution_fftconvolve_flat",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_n1",
+          "minimum": 0
+        },
+        {
+          "name": "n_m1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_dims1",
+          "minimum": 0
+        },
+        {
+          "name": "n_result1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "n": [
+          "n_n1"
+        ],
+        "m": [
+          "n_m1"
+        ],
+        "out_dims": [
+          "n_out_dims1"
+        ],
+        "result": [
+          "n_result1"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native fftconvolve_flat.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "packed first operand",
+        "b": "packed second operand",
+        "n": "first input extents",
+        "m": "second input extents",
+        "out_dims": "output extents",
+        "result": "packed convolution output",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "result"
+      ],
+      "output_error_status": 11,
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_in11": "caller buffer extent",
+    "n_in21": "caller buffer extent",
+    "n_axes1": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "n_a2": "caller buffer extent",
+    "n_b1": "caller buffer extent",
+    "n_b2": "caller buffer extent",
+    "n_values2": "caller buffer extent",
+    "n_a3": "caller buffer extent",
+    "n_b3": "caller buffer extent",
+    "n_values3": "caller buffer extent",
+    "r": "caller buffer extent",
+    "n_in1": "caller buffer extent",
+    "n_in2": "caller buffer extent",
+    "n_y": "caller buffer extent",
+    "n_n1": "caller buffer extent",
+    "n_m1": "caller buffer extent",
+    "n_out_dims1": "caller buffer extent",
+    "n_result1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_fftconvolution_generated.f90",
+    "header": "include/scifort_generated_signal_fftconvolution.h",
+    "coverage": "bindings/cabi_config/signal_fftconvolution_coverage.json",
+    "shape_documentation": "docs/signal_fftconvolution_shapes.md"
+  }
+}

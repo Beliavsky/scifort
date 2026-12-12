@@ -2,7 +2,7 @@
 program test_signal_fftconvolve_optional_axes
     use scifort_kinds, only: dp
     use scifort_signal_fftconvolve, only: fftconvolve
-    use scifort_signal_convolve_nd, only: convolve_nd, correlate_nd
+    use scifort_signal_convolve_nd, only: convolve_nd, correlate_nd, convolution_shape_nd
     implicit none
     real(dp) :: a(3) = [1.0_dp,-2.0_dp,0.5_dp], b(2) = [0.25_dp,2.0_dp]
     complex(dp) :: z(3), h(2)
@@ -10,6 +10,7 @@ program test_signal_fftconvolve_optional_axes
     complex(dp), allocatable :: c1(:), c2(:,:), c3(:,:,:), expected(:)
     character(5), parameter :: modes(3) = ['full ', 'same ', 'valid']
     integer :: k, first_status, second_status
+    integer, allocatable :: dimensions(:)
 
     z = cmplx(a,0.3_dp*a,dp)
     h = cmplx(b,0.7_dp*b,dp)
@@ -85,6 +86,16 @@ program test_signal_fftconvolve_optional_axes
     c1 = fftconvolve(a,h,status=first_status)
     expected = fftconvolve(a,h,axes=[1],status=second_status)
     call check(c1,expected,first_status,second_status)
+    dimensions = convolution_shape_nd([huge(0)],[1],status=first_status)
+    if (first_status/=0) error stop 'maximum first extent status'
+    if (size(dimensions)/=1) error stop 'maximum first extent rank'
+    if (dimensions(1)/=huge(0)) error stop 'maximum first extent value'
+    dimensions = convolution_shape_nd([1],[huge(0)],status=first_status)
+    if (first_status/=0) error stop 'maximum second extent status'
+    if (size(dimensions)/=1) error stop 'maximum second extent rank'
+    if (dimensions(1)/=huge(0)) error stop 'maximum second extent value'
+    dimensions = convolution_shape_nd([huge(0)],[2],status=first_status)
+    if (first_status/=1 .or. size(dimensions)/=0) error stop 'overflowing output extent'
     print '(a)', 'test_signal_fftconvolve_optional_axes: PASS'
 contains
     subroutine check(actual,reference,first,second)

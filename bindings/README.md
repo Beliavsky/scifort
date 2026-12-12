@@ -1,5 +1,9 @@
 # Language bindings
 
+The generated [convolution interfaces](../docs/convolution_c_api.md) cover 55
+methods, with Python array dispatch for ranks 1 through 15, matrix boundary
+modes, lag indices and native method selection.
+
 The generated [owned ShortTimeFFT interfaces](../docs/short_time_fft_c_api.md)
 cover 182 methods, including multidimensional transforms, inverse transforms,
 callback detrending and public plan properties. Their Python facade accepts

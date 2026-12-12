@@ -1,3 +1,16 @@
+## 2026-12-12 - Generated convolution and correlation interfaces
+
+- Generate all 55 reviewed vector, matrix and rank-independent convolution,
+  correlation, FFT/overlap-add, lag and method-selection interfaces.
+- Add Python real/complex dispatch, selected axes, boundary modes, output sizing
+  and measured-method results while preserving native defaults.
+- Document constrained array arguments in all four native providers, including
+  private helpers, and declare the reviewed call paths recursive.
+- Add all-method/rank/type comparisons, invalid-input and concurrent-call tests,
+  direct native regressions and strict C11/C++11 clients.
+- Avoid an overflowing intermediate sum when a valid convolution output extent
+  equals the largest default integer; test shape-only limits without large arrays.
+
 ## 2026-12-12 - Omitted convolution axes in checked builds
 
 - Explicitly omit absent optional axes at native FFT convolution and output-shape

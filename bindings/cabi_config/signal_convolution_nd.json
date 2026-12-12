@@ -1,0 +1,900 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_convolution_nd_bridge.f90",
+  "module": "scifort_signal_convolution_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_convolution_nd",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_CONVOLUTION_ND_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "convolve_nd_rr": {
+      "symbol": "scifort_signal_convolution_nd_convolve_nd_rr",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolve_nd_rr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "convolve_nd_cc": {
+      "symbol": "scifort_signal_convolution_nd_convolve_nd_cc",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolve_nd_cc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "convolve_nd_rc": {
+      "symbol": "scifort_signal_convolution_nd_convolve_nd_rc",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolve_nd_rc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "convolve_nd_cr": {
+      "symbol": "scifort_signal_convolution_nd_convolve_nd_cr",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolve_nd_cr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "correlate_nd_rr": {
+      "symbol": "scifort_signal_convolution_nd_correlate_nd_rr",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native correlate_nd_rr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "correlate_nd_cc": {
+      "symbol": "scifort_signal_convolution_nd_correlate_nd_cc",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native correlate_nd_cc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "correlate_nd_rc": {
+      "symbol": "scifort_signal_convolution_nd_correlate_nd_rc",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native correlate_nd_rc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "correlate_nd_cr": {
+      "symbol": "scifort_signal_convolution_nd_correlate_nd_cr",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "n_in1",
+          "minimum": 0
+        },
+        {
+          "name": "n_in2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1_shape": [
+          "r"
+        ],
+        "in1": [
+          "n_in1"
+        ],
+        "in2_shape": [
+          "r"
+        ],
+        "in2": [
+          "n_in2"
+        ],
+        "y_shape": [
+          "r"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native correlate_nd_cr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in1_shape": "native column-major extents for in1",
+        "in2": "second operand",
+        "in2_shape": "native column-major extents for in2",
+        "y": "caller-owned convolution or correlation output",
+        "y_shape": "native column-major extents for y",
+        "mode": "full, same or valid; absence selects full",
+        "method": "auto, direct or fft; absence selects auto",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "has_mode": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "in1": [
+          "contiguous",
+          "target"
+        ],
+        "in2": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "method": {
+          "auto": 0,
+          "direct": 1,
+          "fft": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "convolution_shape_nd": {
+      "symbol": "scifort_signal_convolution_nd_convolution_shape_nd",
+      "dimensions": [
+        {
+          "name": "n_n1",
+          "minimum": 0
+        },
+        {
+          "name": "n_m1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "n_n1"
+        ],
+        "m": [
+          "n_m1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolution_shape_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "first input extents",
+        "m": "second input extents",
+        "mode": "full, same or valid; absence selects full",
+        "axes": "distinct one-based convolution axes; absence selects all",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    }
+  },
+  "argument_docs": {
+    "r": "caller buffer extent",
+    "n_in1": "caller buffer extent",
+    "n_in2": "caller buffer extent",
+    "n_y": "caller buffer extent",
+    "n_axes1": "caller buffer extent",
+    "n_n1": "caller buffer extent",
+    "n_m1": "caller buffer extent",
+    "n_values1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_convolution_nd_generated.f90",
+    "header": "include/scifort_generated_signal_convolution_nd.h",
+    "coverage": "bindings/cabi_config/signal_convolution_nd_coverage.json",
+    "shape_documentation": "docs/signal_convolution_nd_shapes.md"
+  }
+}

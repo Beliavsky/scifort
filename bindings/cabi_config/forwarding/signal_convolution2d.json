@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_convolve2d.f90",
+  "native_module": "scifort_signal_convolve2d",
+  "module": "scifort_signal_convolution2d_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "convolve2d_real",
+      "target": "convolve2d",
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native convolve2d_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "convolve2d_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "convolve2d_complex",
+      "target": "convolve2d",
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native convolve2d_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "convolve2d_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "convolve2d_real_complex",
+      "target": "convolve2d",
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native convolve2d_real_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "convolve2d_real_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "convolve2d_complex_real",
+      "target": "convolve2d",
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native convolve2d_complex_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "convolve2d_complex_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlate2d_real",
+      "target": "correlate2d",
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native correlate2d_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "correlate2d_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlate2d_complex",
+      "target": "correlate2d",
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native correlate2d_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "correlate2d_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlate2d_real_complex",
+      "target": "correlate2d",
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native correlate2d_real_complex.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "correlate2d_real_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "correlate2d_complex_real",
+      "target": "correlate2d",
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native correlate2d_complex_real.",
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer"
+      },
+      "specific": "correlate2d_complex_real",
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_convolution2d_bridge.f90"
+}

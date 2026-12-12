@@ -29797,6 +29797,317 @@
           "self": "plan"
         }
       }
+    },
+    "signal_convolution": {
+      "manifests": [
+        "bindings/cabi_config/signal_convolution.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "convolve_real": {
+          "n_values1": 0
+        },
+        "convolve_complex": {
+          "n_values1": 0
+        },
+        "convolve_real_complex": {
+          "n_values1": 0
+        },
+        "convolve_complex_real": {
+          "n_values1": 0
+        },
+        "correlate_real": {
+          "n_values1": 0
+        },
+        "correlate_complex": {
+          "n_values1": 0
+        },
+        "correlate_real_complex": {
+          "n_values1": 0
+        },
+        "correlate_complex_real": {
+          "n_values1": 0
+        },
+        "correlation_lags": {
+          "n_values1": 0
+        },
+        "choose_conv_method_real": {
+          "n_times1": 0
+        },
+        "choose_conv_method_complex": {
+          "n_times1": 0
+        },
+        "choose_conv_method_real_complex": {
+          "n_times1": 0
+        },
+        "choose_conv_method_complex_real": {
+          "n_times1": 0
+        }
+      }
+    },
+    "signal_convolution2d": {
+      "manifests": [
+        "bindings/cabi_config/signal_convolution2d.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "convolve2d_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "convolve2d_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "convolve2d_real_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "convolve2d_complex_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "correlate2d_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "correlate2d_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "correlate2d_real_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "correlate2d_complex_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      }
+    },
+    "signal_fftconvolution": {
+      "manifests": [
+        "bindings/cabi_config/signal_fftconvolution.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "fftconvolve_real": {
+          "n_values1": 0
+        },
+        "fftconvolve_complex": {
+          "n_values1": 0
+        },
+        "fftconvolve_real_complex": {
+          "n_values1": 0
+        },
+        "fftconvolve_complex_real": {
+          "n_values1": 0
+        },
+        "fftconvolve_r2_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "fftconvolve_r2_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "fftconvolve_r2_real_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "fftconvolve_r2_complex_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "fftconvolve_r3_real": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "fftconvolve_r3_complex": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "fftconvolve_r3_real_complex": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "fftconvolve_r3_complex_real": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "fftconvolve_nd_rr": {
+          "n_y": 0
+        },
+        "fftconvolve_nd_cc": {
+          "n_y": 0
+        },
+        "fftconvolve_nd_rc": {
+          "n_y": 0
+        },
+        "fftconvolve_nd_cr": {
+          "n_y": 0
+        },
+        "oaconvolve_real": {
+          "n_values1": 0
+        },
+        "oaconvolve_complex": {
+          "n_values1": 0
+        },
+        "oaconvolve_real_complex": {
+          "n_values1": 0
+        },
+        "oaconvolve_complex_real": {
+          "n_values1": 0
+        },
+        "oaconvolve_nd_rr": {
+          "n_y": 0
+        },
+        "oaconvolve_nd_cc": {
+          "n_y": 0
+        },
+        "oaconvolve_nd_rc": {
+          "n_y": 0
+        },
+        "oaconvolve_nd_cr": {
+          "n_y": 0
+        },
+        "fftconvolve_flat": {
+          "n_result1": 0
+        }
+      },
+      "dimension_defaults": {
+        "fftconvolve_real": {
+          "n_axes1": 0
+        },
+        "fftconvolve_complex": {
+          "n_axes1": 0
+        },
+        "fftconvolve_real_complex": {
+          "n_axes1": 0
+        },
+        "fftconvolve_complex_real": {
+          "n_axes1": 0
+        },
+        "fftconvolve_r2_real": {
+          "n_axes1": 0
+        },
+        "fftconvolve_r2_complex": {
+          "n_axes1": 0
+        },
+        "fftconvolve_r2_real_complex": {
+          "n_axes1": 0
+        },
+        "fftconvolve_r2_complex_real": {
+          "n_axes1": 0
+        },
+        "fftconvolve_r3_real": {
+          "n_axes1": 0
+        },
+        "fftconvolve_r3_complex": {
+          "n_axes1": 0
+        },
+        "fftconvolve_r3_real_complex": {
+          "n_axes1": 0
+        },
+        "fftconvolve_r3_complex_real": {
+          "n_axes1": 0
+        },
+        "fftconvolve_nd_rr": {
+          "n_axes1": 0
+        },
+        "fftconvolve_nd_cc": {
+          "n_axes1": 0
+        },
+        "fftconvolve_nd_rc": {
+          "n_axes1": 0
+        },
+        "fftconvolve_nd_cr": {
+          "n_axes1": 0
+        },
+        "oaconvolve_nd_rr": {
+          "n_axes1": 0
+        },
+        "oaconvolve_nd_cc": {
+          "n_axes1": 0
+        },
+        "oaconvolve_nd_rc": {
+          "n_axes1": 0
+        },
+        "oaconvolve_nd_cr": {
+          "n_axes1": 0
+        },
+        "fftconvolve_flat": {
+          "n_axes1": 0
+        }
+      }
+    },
+    "signal_convolution_nd": {
+      "manifests": [
+        "bindings/cabi_config/signal_convolution_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "convolve_nd_rr": {
+          "n_y": 0
+        },
+        "convolve_nd_cc": {
+          "n_y": 0
+        },
+        "convolve_nd_rc": {
+          "n_y": 0
+        },
+        "convolve_nd_cr": {
+          "n_y": 0
+        },
+        "correlate_nd_rr": {
+          "n_y": 0
+        },
+        "correlate_nd_cc": {
+          "n_y": 0
+        },
+        "correlate_nd_rc": {
+          "n_y": 0
+        },
+        "correlate_nd_cr": {
+          "n_y": 0
+        },
+        "convolution_shape_nd": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {
+        "convolve_nd_rr": {
+          "n_axes1": 0
+        },
+        "convolve_nd_cc": {
+          "n_axes1": 0
+        },
+        "convolve_nd_rc": {
+          "n_axes1": 0
+        },
+        "convolve_nd_cr": {
+          "n_axes1": 0
+        },
+        "correlate_nd_rr": {
+          "n_axes1": 0
+        },
+        "correlate_nd_cc": {
+          "n_axes1": 0
+        },
+        "correlate_nd_rc": {
+          "n_axes1": 0
+        },
+        "correlate_nd_cr": {
+          "n_axes1": 0
+        },
+        "convolution_shape_nd": {
+          "n_axes1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

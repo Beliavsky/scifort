@@ -1,0 +1,643 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_convolution2d_bridge.f90",
+  "module": "scifort_signal_convolution2d_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_convolution2d",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_CONVOLUTION2D_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "convolve2d_real": {
+      "symbol": "scifort_signal_convolution2d_convolve2d_real",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in12",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_in22",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolve2d_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_boundary": "zero absent; one present",
+        "has_fillvalue": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "boundary": {
+          "fill": 0,
+          "wrap": 1,
+          "symm": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue"
+      }
+    },
+    "convolve2d_complex": {
+      "symbol": "scifort_signal_convolution2d_convolve2d_complex",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in12",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_in22",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolve2d_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_boundary": "zero absent; one present",
+        "has_fillvalue": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "boundary": {
+          "fill": 0,
+          "wrap": 1,
+          "symm": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue"
+      }
+    },
+    "convolve2d_real_complex": {
+      "symbol": "scifort_signal_convolution2d_convolve2d_real_complex",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in12",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_in22",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolve2d_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_boundary": "zero absent; one present",
+        "has_fillvalue": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "boundary": {
+          "fill": 0,
+          "wrap": 1,
+          "symm": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue"
+      }
+    },
+    "convolve2d_complex_real": {
+      "symbol": "scifort_signal_convolution2d_convolve2d_complex_real",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in12",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_in22",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native convolve2d_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_boundary": "zero absent; one present",
+        "has_fillvalue": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "boundary": {
+          "fill": 0,
+          "wrap": 1,
+          "symm": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue"
+      }
+    },
+    "correlate2d_real": {
+      "symbol": "scifort_signal_convolution2d_correlate2d_real",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in12",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_in22",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native correlate2d_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_boundary": "zero absent; one present",
+        "has_fillvalue": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "boundary": {
+          "fill": 0,
+          "wrap": 1,
+          "symm": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue"
+      }
+    },
+    "correlate2d_complex": {
+      "symbol": "scifort_signal_convolution2d_correlate2d_complex",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in12",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_in22",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native correlate2d_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_boundary": "zero absent; one present",
+        "has_fillvalue": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "boundary": {
+          "fill": 0,
+          "wrap": 1,
+          "symm": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue"
+      }
+    },
+    "correlate2d_real_complex": {
+      "symbol": "scifort_signal_convolution2d_correlate2d_real_complex",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in12",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_in22",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native correlate2d_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_boundary": "zero absent; one present",
+        "has_fillvalue": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "boundary": {
+          "fill": 0,
+          "wrap": 1,
+          "symm": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue"
+      }
+    },
+    "correlate2d_complex_real": {
+      "symbol": "scifort_signal_convolution2d_correlate2d_complex_real",
+      "dimensions": [
+        {
+          "name": "n_in11",
+          "minimum": 0
+        },
+        {
+          "name": "n_in12",
+          "minimum": 0
+        },
+        {
+          "name": "n_in21",
+          "minimum": 0
+        },
+        {
+          "name": "n_in22",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "in1": [
+          "n_in11",
+          "n_in12"
+        ],
+        "in2": [
+          "n_in21",
+          "n_in22"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native correlate2d_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "in1": "first operand",
+        "in2": "second operand",
+        "mode": "full, same or valid; absence selects full",
+        "boundary": "fill, wrap or symm; absence selects fill",
+        "fillvalue": "boundary fill value; absence selects zero",
+        "status": "native completion; 9 invalid shape or enum",
+        "values": "native function result in an exact-size buffer",
+        "has_mode": "zero absent; one present",
+        "has_boundary": "zero absent; one present",
+        "has_fillvalue": "zero absent; one present"
+      },
+      "character_inputs": {
+        "mode": {
+          "full": 0,
+          "same": 1,
+          "valid": 2
+        },
+        "boundary": {
+          "fill": 0,
+          "wrap": 1,
+          "symm": 2
+        }
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "boundary": "has_boundary",
+        "fillvalue": "has_fillvalue"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_in11": "caller buffer extent",
+    "n_in12": "caller buffer extent",
+    "n_in21": "caller buffer extent",
+    "n_in22": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_values2": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_convolution2d_generated.f90",
+    "header": "include/scifort_generated_signal_convolution2d.h",
+    "coverage": "bindings/cabi_config/signal_convolution2d_coverage.json",
+    "shape_documentation": "docs/signal_convolution2d_shapes.md"
+  }
+}

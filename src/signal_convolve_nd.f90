@@ -27,8 +27,9 @@ module scifort_signal_convolve_nd
 
 contains
 
-    pure function checked_product(dims) result(total)
-        integer, intent(in) :: dims(:) !! array extents
+    pure recursive function checked_product(dims) result(total)
+        !! An empty vector has product one; nonpositive or overflowing products return zero.
+        integer, intent(in) :: dims(:) !! unrestricted extent-vector length, including empty; invalid extents yield zero
         integer(int64) :: total
         integer :: j
 
@@ -46,9 +47,11 @@ contains
         end do
     end function checked_product
 
-    pure subroutine selected_axes(rank, axes, selected, ok)
+    pure recursive subroutine selected_axes(rank, axes, selected, ok)
+        !! When axes is present, k=size(axes) is in 1..rank.
+        !! Its entries are distinct one-based indices in 1..rank; absence selects all axes.
         integer, intent(in) :: rank !! number of array dimensions
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes, default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes, default all
         logical, intent(out) :: selected(rank) !! true for convolutions axes
         logical, intent(out) :: ok !! false for repeated, empty, invalid axes
         integer :: i
@@ -73,11 +76,16 @@ contains
         end do
     end subroutine selected_axes
 
-    function convolution_shape_nd(n,m,mode,axes,status) result(count)
-        integer, intent(in) :: n(:) !! shape of first operand
-        integer, intent(in) :: m(:) !! shape of second operand
+    recursive function convolution_shape_nd(n,m,mode,axes,status) result(count)
+        !! r=size(n) is in 1..15; m has r entries; all input extents are positive.
+        !! Unselected axes broadcast singleton/equal extents; valid mode requires
+        !! one operand to dominate on all selected axes. Success returns r extents.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        integer, intent(in) :: n(:) !! shape (r); shape of first operand
+        integer, intent(in) :: m(:) !! shape (r); shape of second operand
         character(*), intent(in), optional :: mode !! full (default), same or valid
-        integer, intent(in), optional :: axes(:) !! one-based convolution axes
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based convolution axes
         integer, intent(out), optional :: status !! zero on success
         integer, allocatable :: count(:)
         integer :: j, r
@@ -111,7 +119,8 @@ contains
                 if (n(j)>huge(j)-m(j)+1) exit
                 select case(which)
                 case ('full')
-                    count(j) = n(j)+m(j)-1
+                    ! The guarded final extent fits even when n+m does not.
+                    count(j) = n(j)+(m(j)-1)
                 case ('same')
                     count(j) = n(j)
                 case ('valid')
@@ -136,11 +145,14 @@ contains
         if (present(status)) status = convolve_nd_success
     end function convolution_shape_nd
 
-    pure subroutine reverse_conjugate_kernel(b,m,selected,flipped)
-        complex(dp), intent(in) :: b(:) !! original column-major kernel
-        integer, intent(in) :: m(:) !! kernel dimensions
-        logical, intent(in) :: selected(:) !! axes along which to reverse
-        complex(dp), intent(out) :: flipped(:) !! reversed and conjugated kernel
+    pure recursive subroutine reverse_conjugate_kernel(b,m,selected,flipped)
+        !! r=size(m) >= 1; selected has r entries; all m entries are positive.
+        !! nb=product(m)=size(b); capacity=size(flipped) >= nb.
+        !! Only the first nb entries of flipped are written.
+        complex(dp), intent(in) :: b(:) !! shape (nb); original column-major kernel
+        integer, intent(in) :: m(:) !! shape (r); kernel dimensions
+        logical, intent(in) :: selected(:) !! shape (r); axes along which to reverse
+        complex(dp), intent(out) :: flipped(:) !! shape (capacity); reversed and conjugated kernel
         integer(int64) :: k,q,pos,stride,coord
         integer :: j
 
@@ -159,15 +171,18 @@ contains
         end do
     end subroutine reverse_conjugate_kernel
 
-    subroutine direct_flat(a,b,n,m,count,selected,which,result)
-        complex(dp), intent(in) :: a(:) !! packed first operand
-        complex(dp), intent(in) :: b(:) !! packed second operand
-        integer, intent(in) :: n(:) !! shape of a
-        integer, intent(in) :: m(:) !! shape of b
-        integer, intent(in) :: count(:) !! shape of the output
-        logical, intent(in) :: selected(:) !! convolution axes
+    recursive subroutine direct_flat(a,b,n,m,count,selected,which,result)
+        !! r=size(n) >= 1; n, m, count and selected have r entries.
+        !! All extents are positive; count is the requested convolution output shape.
+        !! na=product(n)=size(a); nb=product(m)=size(b); nc=product(count)=size(result).
+        complex(dp), intent(in) :: a(:) !! shape (na); packed first operand
+        complex(dp), intent(in) :: b(:) !! shape (nb); packed second operand
+        integer, intent(in) :: n(:) !! shape (r); shape of a
+        integer, intent(in) :: m(:) !! shape (r); shape of b
+        integer, intent(in) :: count(:) !! shape (r); shape of the output
+        logical, intent(in) :: selected(:) !! shape (r); convolution axes
         character(*), intent(in) :: which !! full/same/valid
-        complex(dp), intent(out) :: result(:) !! packed output
+        complex(dp), intent(out) :: result(:) !! shape (nc); packed output
         integer(int64) :: k, v, q, qb, ai, bi, sa, sb, bc, ac, fc
         integer(int64) :: kernels, stride_a(size(n)), stride_b(size(n))
         integer :: j, first(size(n)), fullcoord(size(n))
@@ -231,16 +246,24 @@ contains
         end do
     end subroutine direct_flat
 
-    subroutine convolve_core(a,b,n,m,ydims,result,mode,method,axes,correlation,status)
-        complex(dp), intent(in) :: a(:) !! packed first operand
-        complex(dp), intent(in) :: b(:) !! packed second operand
-        integer, intent(in) :: n(:) !! shape of a
-        integer, intent(in) :: m(:) !! shape of b
-        integer, intent(in) :: ydims(:) !! shape of preallocated output
-        complex(dp), allocatable, intent(out) :: result(:) !! computed output
+    recursive subroutine convolve_core(a,b,n,m,ydims,result,mode,method,axes,correlation,status)
+        !! r=size(n) is in 1..15; n, m and ydims have r entries, all positive.
+        !! na=product(n)=size(a); nb=product(m)=size(b).
+        !! ydims is the exact full/same/valid output shape for the selected axes.
+        !! Unselected axes broadcast singleton or equal extents; valid mode requires
+        !! one operand to dominate on all selected axes.
+        !! ny=product(ydims); result has ny entries on success and may be unallocated on failure.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), intent(in) :: a(:) !! shape (na); packed first operand
+        complex(dp), intent(in) :: b(:) !! shape (nb); packed second operand
+        integer, intent(in) :: n(:) !! shape (r); shape of a
+        integer, intent(in) :: m(:) !! shape (r); shape of b
+        integer, intent(in) :: ydims(:) !! shape (r); shape of preallocated output
+        complex(dp), allocatable, intent(out) :: result(:) !! shape (ny); computed output
         character(*), intent(in), optional :: mode !! full/same/valid
         character(*), intent(in), optional :: method !! auto/direct/fft
-        integer, intent(in), optional :: axes(:) !! one-based axes
+        integer, intent(in), optional :: axes(:) !! shape (k); one-based axes
         logical, intent(in) :: correlation !! conjugate and reverse kernel
         integer, intent(out) :: status !! zero on success
         integer, allocatable :: count(:)
@@ -313,13 +336,20 @@ contains
         end select
     end subroutine convolve_core
 
-    subroutine convolve_nd_rr(in1,in2,y,mode,method,axes,status)
-        real(dp), contiguous, target, intent(in) :: in1(..) !! first operand, rank 1..15
-        real(dp), contiguous, target, intent(in) :: in2(..) !! second operand, same rank
-        real(dp), contiguous, target, intent(inout) :: y(..) !! caller-owned output, unchanged on error
+    recursive subroutine convolve_nd_rr(in1,in2,y,mode,method,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first operand, rank 1..15
+        real(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second operand, same rank
+        real(dp), contiguous, target, intent(inout) :: y(..) !! shape (c1,...,cr); caller-owned output, unchanged on error
         character(*), intent(in), optional :: mode !! full (default), same, valid
         character(*), intent(in), optional :: method !! auto (default), direct, fft
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes; default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
         real(dp), pointer :: a(:) => null()
         real(dp), pointer :: b(:) => null()
@@ -342,13 +372,20 @@ contains
         if (present(status)) status = convolve_nd_success
     end subroutine convolve_nd_rr
 
-    subroutine convolve_nd_cc(in1,in2,y,mode,method,axes,status)
-        complex(dp), contiguous, target, intent(in) :: in1(..) !! first operand, rank 1..15
-        complex(dp), contiguous, target, intent(in) :: in2(..) !! second operand, same rank
-        complex(dp), contiguous, target, intent(inout) :: y(..) !! caller-owned output, unchanged on error
+    recursive subroutine convolve_nd_cc(in1,in2,y,mode,method,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first operand, rank 1..15
+        complex(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second operand, same rank
+        complex(dp), contiguous, target, intent(inout) :: y(..) !! shape (c1,...,cr); caller-owned output, unchanged on error
         character(*), intent(in), optional :: mode !! full (default), same, valid
         character(*), intent(in), optional :: method !! auto (default), direct, fft
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes; default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
         complex(dp), pointer :: a(:) => null()
         complex(dp), pointer :: b(:) => null()
@@ -371,13 +408,20 @@ contains
         if (present(status)) status = convolve_nd_success
     end subroutine convolve_nd_cc
 
-    subroutine convolve_nd_rc(in1,in2,y,mode,method,axes,status)
-        real(dp), contiguous, target, intent(in) :: in1(..) !! first operand, rank 1..15
-        complex(dp), contiguous, target, intent(in) :: in2(..) !! second operand, same rank
-        complex(dp), contiguous, target, intent(inout) :: y(..) !! caller-owned output, unchanged on error
+    recursive subroutine convolve_nd_rc(in1,in2,y,mode,method,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first operand, rank 1..15
+        complex(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second operand, same rank
+        complex(dp), contiguous, target, intent(inout) :: y(..) !! shape (c1,...,cr); caller-owned output, unchanged on error
         character(*), intent(in), optional :: mode !! full (default), same, valid
         character(*), intent(in), optional :: method !! auto (default), direct, fft
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes; default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
         real(dp), pointer :: a(:) => null()
         complex(dp), pointer :: b(:) => null()
@@ -400,13 +444,20 @@ contains
         if (present(status)) status = convolve_nd_success
     end subroutine convolve_nd_rc
 
-    subroutine convolve_nd_cr(in1,in2,y,mode,method,axes,status)
-        complex(dp), contiguous, target, intent(in) :: in1(..) !! first operand, rank 1..15
-        real(dp), contiguous, target, intent(in) :: in2(..) !! second operand, same rank
-        complex(dp), contiguous, target, intent(inout) :: y(..) !! caller-owned output, unchanged on error
+    recursive subroutine convolve_nd_cr(in1,in2,y,mode,method,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first operand, rank 1..15
+        real(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second operand, same rank
+        complex(dp), contiguous, target, intent(inout) :: y(..) !! shape (c1,...,cr); caller-owned output, unchanged on error
         character(*), intent(in), optional :: mode !! full (default), same, valid
         character(*), intent(in), optional :: method !! auto (default), direct, fft
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes; default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
         complex(dp), pointer :: a(:) => null()
         real(dp), pointer :: b(:) => null()
@@ -429,13 +480,20 @@ contains
         if (present(status)) status = convolve_nd_success
     end subroutine convolve_nd_cr
 
-    subroutine correlate_nd_rr(in1,in2,y,mode,method,axes,status)
-        real(dp), contiguous, target, intent(in) :: in1(..) !! first operand, rank 1..15
-        real(dp), contiguous, target, intent(in) :: in2(..) !! second operand, same rank
-        real(dp), contiguous, target, intent(inout) :: y(..) !! caller-owned output, unchanged on error
+    recursive subroutine correlate_nd_rr(in1,in2,y,mode,method,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first operand, rank 1..15
+        real(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second operand, same rank
+        real(dp), contiguous, target, intent(inout) :: y(..) !! shape (c1,...,cr); caller-owned output, unchanged on error
         character(*), intent(in), optional :: mode !! full (default), same, valid
         character(*), intent(in), optional :: method !! auto (default), direct, fft
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes; default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
         real(dp), pointer :: a(:) => null()
         real(dp), pointer :: b(:) => null()
@@ -458,13 +516,20 @@ contains
         if (present(status)) status = convolve_nd_success
     end subroutine correlate_nd_rr
 
-    subroutine correlate_nd_cc(in1,in2,y,mode,method,axes,status)
-        complex(dp), contiguous, target, intent(in) :: in1(..) !! first operand, rank 1..15
-        complex(dp), contiguous, target, intent(in) :: in2(..) !! second operand, same rank
-        complex(dp), contiguous, target, intent(inout) :: y(..) !! caller-owned output, unchanged on error
+    recursive subroutine correlate_nd_cc(in1,in2,y,mode,method,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first operand, rank 1..15
+        complex(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second operand, same rank
+        complex(dp), contiguous, target, intent(inout) :: y(..) !! shape (c1,...,cr); caller-owned output, unchanged on error
         character(*), intent(in), optional :: mode !! full (default), same, valid
         character(*), intent(in), optional :: method !! auto (default), direct, fft
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes; default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
         complex(dp), pointer :: a(:) => null()
         complex(dp), pointer :: b(:) => null()
@@ -487,13 +552,20 @@ contains
         if (present(status)) status = convolve_nd_success
     end subroutine correlate_nd_cc
 
-    subroutine correlate_nd_rc(in1,in2,y,mode,method,axes,status)
-        real(dp), contiguous, target, intent(in) :: in1(..) !! first operand, rank 1..15
-        complex(dp), contiguous, target, intent(in) :: in2(..) !! second operand, same rank
-        complex(dp), contiguous, target, intent(inout) :: y(..) !! caller-owned output, unchanged on error
+    recursive subroutine correlate_nd_rc(in1,in2,y,mode,method,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        real(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first operand, rank 1..15
+        complex(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second operand, same rank
+        complex(dp), contiguous, target, intent(inout) :: y(..) !! shape (c1,...,cr); caller-owned output, unchanged on error
         character(*), intent(in), optional :: mode !! full (default), same, valid
         character(*), intent(in), optional :: method !! auto (default), direct, fft
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes; default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
         real(dp), pointer :: a(:) => null()
         complex(dp), pointer :: b(:) => null()
@@ -516,13 +588,20 @@ contains
         if (present(status)) status = convolve_nd_success
     end subroutine correlate_nd_rc
 
-    subroutine correlate_nd_cr(in1,in2,y,mode,method,axes,status)
-        complex(dp), contiguous, target, intent(in) :: in1(..) !! first operand, rank 1..15
-        real(dp), contiguous, target, intent(in) :: in2(..) !! second operand, same rank
-        complex(dp), contiguous, target, intent(inout) :: y(..) !! caller-owned output, unchanged on error
+    recursive subroutine correlate_nd_cr(in1,in2,y,mode,method,axes,status)
+        !! r=rank(in1) is in 1..15; in2 and y have the same rank r.
+        !! n_j=size(in1,j), m_j=size(in2,j), c_j=size(y,j), all >= 1.
+        !! c_j are the full/same/valid output extents for the selected axes.
+        !! Unselected axes broadcast only singleton or equal input extents.
+        !! Valid mode requires one operand to dominate on all selected axes.
+        !! When present, k=size(axes) is in 1..r with distinct indices in 1..r.
+        !! Omitted axes selects every dimension.
+        complex(dp), contiguous, target, intent(in) :: in1(..) !! shape (n1,...,nr); first operand, rank 1..15
+        real(dp), contiguous, target, intent(in) :: in2(..) !! shape (m1,...,mr); second operand, same rank
+        complex(dp), contiguous, target, intent(inout) :: y(..) !! shape (c1,...,cr); caller-owned output, unchanged on error
         character(*), intent(in), optional :: mode !! full (default), same, valid
         character(*), intent(in), optional :: method !! auto (default), direct, fft
-        integer, intent(in), optional :: axes(:) !! selected 1-based axes; default all
+        integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
         complex(dp), pointer :: a(:) => null()
         real(dp), pointer :: b(:) => null()

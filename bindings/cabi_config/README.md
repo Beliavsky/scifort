@@ -1,5 +1,9 @@
 # SciFort C ABI configuration
 
+The [convolution configurations](../../docs/convolution_c_api.md) select 55
+vector, matrix and rank-independent direct/FFT/overlap-add interfaces, including
+character-result enum transport for native method selection.
+
 The [ShortTimeFFT configuration](../../docs/short_time_fft_c_api.md) selects
 182 owned constructor, coordinate, one-/multidimensional transform and component
 getter methods through public native bindings and reviewed public components.

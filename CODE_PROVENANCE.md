@@ -1,3 +1,15 @@
+## Generated convolution/correlation interfaces
+
+The 55-method forwarding/C/Python configurations, generated transports, Python
+facade, native argument documentation and integration tests are original MIT
+interface code. They call the existing four convolution providers without
+copying numerical bodies. Documentation/recursion edits preserve numerical ASTs;
+the separately recorded optional-axis maintenance fixes remain in place.
+Existing convolution/FFT provenance remains authoritative. SciPy 1.15.3 supplies
+independent comparisons; no external numerical implementation is imported.
+The independently written shape-helper correction evaluates the guarded full
+extent as `n+(m-1)` so representable integer limits do not overflow at `n+m`.
+
 ## Convolution optional-axis call boundaries
 
 The explicit absent-array branches in `src/signal_fftconvolve.f90` and

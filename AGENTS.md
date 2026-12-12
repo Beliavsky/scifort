@@ -176,6 +176,8 @@ Never trade away correctness or provenance merely to add more functions.
   also opt into the prototype.
   Reviewed ShortTimeFFT constructor, coordinate, one-/multidimensional transform,
   inverse-method and owned-component getter bridges also opt into the prototype.
+  Reviewed convolution/correlation function-result and rank-dispatch bridges also
+  opt into the prototype.
   Reviewed matrix-free ID/SVD capacity bridges and dense/operator spectral-norm
   and randomized-rank estimator procedures also opt into the prototype.
   Reviewed Fourier/real-to-real/Hankel forwarding bridges and owned FFT-plan

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3295,
+    "array_adapters": 3350,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4593,
-    "python": 4487,
+    "exports": 4648,
+    "python": 4542,
     "scalar": 1192
   },
   "procedures": [
@@ -28281,6 +28281,186 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_signal_convolution2d_convolve2d_complex",
+      "module": "scifort_signal_convolution2d_bridge",
+      "procedure": "convolve2d_complex",
+      "python": "signal_convolution2d.convolve2d_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution2d_convolve2d_complex_real",
+      "module": "scifort_signal_convolution2d_bridge",
+      "procedure": "convolve2d_complex_real",
+      "python": "signal_convolution2d.convolve2d_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution2d_convolve2d_real",
+      "module": "scifort_signal_convolution2d_bridge",
+      "procedure": "convolve2d_real",
+      "python": "signal_convolution2d.convolve2d_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution2d_convolve2d_real_complex",
+      "module": "scifort_signal_convolution2d_bridge",
+      "procedure": "convolve2d_real_complex",
+      "python": "signal_convolution2d.convolve2d_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution2d_correlate2d_complex",
+      "module": "scifort_signal_convolution2d_bridge",
+      "procedure": "correlate2d_complex",
+      "python": "signal_convolution2d.correlate2d_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution2d_correlate2d_complex_real",
+      "module": "scifort_signal_convolution2d_bridge",
+      "procedure": "correlate2d_complex_real",
+      "python": "signal_convolution2d.correlate2d_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution2d_correlate2d_real",
+      "module": "scifort_signal_convolution2d_bridge",
+      "procedure": "correlate2d_real",
+      "python": "signal_convolution2d.correlate2d_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution2d_correlate2d_real_complex",
+      "module": "scifort_signal_convolution2d_bridge",
+      "procedure": "correlate2d_real_complex",
+      "python": "signal_convolution2d.correlate2d_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_choose_conv_method_complex",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "choose_conv_method_complex",
+      "python": "signal_convolution.choose_conv_method_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_choose_conv_method_complex_real",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "choose_conv_method_complex_real",
+      "python": "signal_convolution.choose_conv_method_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_choose_conv_method_real",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "choose_conv_method_real",
+      "python": "signal_convolution.choose_conv_method_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_choose_conv_method_real_complex",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "choose_conv_method_real_complex",
+      "python": "signal_convolution.choose_conv_method_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_convolve_complex",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "convolve_complex",
+      "python": "signal_convolution.convolve_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_convolve_complex_real",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "convolve_complex_real",
+      "python": "signal_convolution.convolve_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_convolve_real",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "convolve_real",
+      "python": "signal_convolution.convolve_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_convolve_real_complex",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "convolve_real_complex",
+      "python": "signal_convolution.convolve_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_correlate_complex",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "correlate_complex",
+      "python": "signal_convolution.correlate_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_correlate_complex_real",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "correlate_complex_real",
+      "python": "signal_convolution.correlate_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_correlate_real",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "correlate_real",
+      "python": "signal_convolution.correlate_real"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_correlate_real_complex",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "correlate_real_complex",
+      "python": "signal_convolution.correlate_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_correlation_lags",
+      "module": "scifort_signal_convolution_bridge",
+      "procedure": "correlation_lags",
+      "python": "signal_convolution.correlation_lags"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_convolution_shape_nd",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "convolution_shape_nd",
+      "python": "signal_convolution_nd.convolution_shape_nd"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_convolve_nd_cc",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "convolve_nd_cc",
+      "python": "signal_convolution_nd.convolve_nd_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_convolve_nd_cr",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "convolve_nd_cr",
+      "python": "signal_convolution_nd.convolve_nd_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_convolve_nd_rc",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "convolve_nd_rc",
+      "python": "signal_convolution_nd.convolve_nd_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_convolve_nd_rr",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "convolve_nd_rr",
+      "python": "signal_convolution_nd.convolve_nd_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_correlate_nd_cc",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "correlate_nd_cc",
+      "python": "signal_convolution_nd.correlate_nd_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_correlate_nd_cr",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "correlate_nd_cr",
+      "python": "signal_convolution_nd.correlate_nd_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_correlate_nd_rc",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "correlate_nd_rc",
+      "python": "signal_convolution_nd.correlate_nd_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_convolution_nd_correlate_nd_rr",
+      "module": "scifort_signal_convolution_nd_bridge",
+      "procedure": "correlate_nd_rr",
+      "python": "signal_convolution_nd.correlate_nd_rr"
+    },
+    {
       "array_adapter": "scifort_signal_dpss_dpss",
       "module": "scifort_signal_dpss_bridge",
       "procedure": "dpss",
@@ -28291,6 +28471,156 @@
       "module": "scifort_signal_dpss_bridge",
       "procedure": "dpss_native_default",
       "python": "signal_dpss.dpss_native_default"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_complex",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_complex",
+      "python": "signal_fftconvolution.fftconvolve_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_complex_real",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_complex_real",
+      "python": "signal_fftconvolution.fftconvolve_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_flat",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_flat",
+      "python": "signal_fftconvolution.fftconvolve_flat"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_nd_cc",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_nd_cc",
+      "python": "signal_fftconvolution.fftconvolve_nd_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_nd_cr",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_nd_cr",
+      "python": "signal_fftconvolution.fftconvolve_nd_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_nd_rc",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_nd_rc",
+      "python": "signal_fftconvolution.fftconvolve_nd_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_nd_rr",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_nd_rr",
+      "python": "signal_fftconvolution.fftconvolve_nd_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_r2_complex",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_r2_complex",
+      "python": "signal_fftconvolution.fftconvolve_r2_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_r2_complex_real",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_r2_complex_real",
+      "python": "signal_fftconvolution.fftconvolve_r2_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_r2_real",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_r2_real",
+      "python": "signal_fftconvolution.fftconvolve_r2_real"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_r2_real_complex",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_r2_real_complex",
+      "python": "signal_fftconvolution.fftconvolve_r2_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_r3_complex",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_r3_complex",
+      "python": "signal_fftconvolution.fftconvolve_r3_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_r3_complex_real",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_r3_complex_real",
+      "python": "signal_fftconvolution.fftconvolve_r3_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_r3_real",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_r3_real",
+      "python": "signal_fftconvolution.fftconvolve_r3_real"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_r3_real_complex",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_r3_real_complex",
+      "python": "signal_fftconvolution.fftconvolve_r3_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_real",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_real",
+      "python": "signal_fftconvolution.fftconvolve_real"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_fftconvolve_real_complex",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "fftconvolve_real_complex",
+      "python": "signal_fftconvolution.fftconvolve_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_oaconvolve_complex",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "oaconvolve_complex",
+      "python": "signal_fftconvolution.oaconvolve_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_oaconvolve_complex_real",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "oaconvolve_complex_real",
+      "python": "signal_fftconvolution.oaconvolve_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_oaconvolve_nd_cc",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "oaconvolve_nd_cc",
+      "python": "signal_fftconvolution.oaconvolve_nd_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_oaconvolve_nd_cr",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "oaconvolve_nd_cr",
+      "python": "signal_fftconvolution.oaconvolve_nd_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_oaconvolve_nd_rc",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "oaconvolve_nd_rc",
+      "python": "signal_fftconvolution.oaconvolve_nd_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_oaconvolve_nd_rr",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "oaconvolve_nd_rr",
+      "python": "signal_fftconvolution.oaconvolve_nd_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_oaconvolve_real",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "oaconvolve_real",
+      "python": "signal_fftconvolution.oaconvolve_real"
+    },
+    {
+      "array_adapter": "scifort_signal_fftconvolution_oaconvolve_real_complex",
+      "module": "scifort_signal_fftconvolution_bridge",
+      "procedure": "oaconvolve_real_complex",
+      "python": "signal_fftconvolution.oaconvolve_real_complex"
     },
     {
       "array_adapter": "scifort_signal_forward_stream_create",
