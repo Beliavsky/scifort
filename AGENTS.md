@@ -172,6 +172,8 @@ Never trade away correctness or provenance merely to add more functions.
   bridges also opt into the prototype. Reviewed binned-statistic bridges also opt in.
   Reviewed matrix-free ID/SVD capacity bridges and dense/operator spectral-norm
   and randomized-rank estimator procedures also opt into the prototype.
+  Reviewed Fourier/real-to-real/Hankel forwarding bridges and owned FFT-plan
+  bridge procedures also opt into the prototype.
   Reviewed real/complex native SVD and QR overloads also opt into the prototype.
   Reviewed real/complex native LU and ordinary/generalized eigenvalue overloads
   also opt into the prototype.

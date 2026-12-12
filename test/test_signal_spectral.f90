@@ -32,6 +32,22 @@ program test_signal_spectral
     w = get_window('bad-name',8,status=status)
     if (status /= spectral_status_invalid_input .or. size(w) /= 0) error stop 'bad window'
 
+    ! Exercise absent and present descriptors through both window forwarding layers.
+    w = spectral_named_window('hann',8,status)
+    if (status /= spectral_status_success) error stop 'named window absent coefficients'
+    call close_real(w,get_window('hann',8))
+    w = spectral_named_window('general_cosine',8,status,coefficients=[0.5_dp,0.5_dp])
+    if (status /= spectral_status_success) error stop 'named window supplied coefficients'
+    call close_real(w,get_window('hann',8))
+    w = spectral_named_window('general_cosine',8,status)
+    if (status /= spectral_status_invalid_input .or. size(w) /= 0) &
+        error stop 'named window missing required coefficients'
+    p = periodogram(a,window='general_cosine',window_coefficients=[0.5_dp,0.5_dp])
+    q = periodogram(a,window='hann')
+    if (p%status /= spectral_status_success .or. q%status /= spectral_status_success) &
+        error stop 'periodogram coefficient forwarding'
+    call close_real(p%power,q%power)
+
     p = periodogram(sinusoid, fs=8.0_dp, window='boxcar', detrend='none')
     if (p%status /= spectral_status_success) error stop 'periodogram status'
     call close_real(p%frequencies,[0.0_dp,1.0_dp,2.0_dp,3.0_dp,4.0_dp])

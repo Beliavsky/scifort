@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "source": "src/fft.f90",
+  "native_module": "scifort_fft",
+  "module": "scifort_fft_vectors_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "fft_real",
+      "target": "fft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native fft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite input samples; strided sections supported",
+        "n": "positive transform length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "fft_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "ifft_real",
+      "target": "ifft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native ifft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite input samples; strided sections supported",
+        "n": "positive transform length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "ifft_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "irfft_real",
+      "target": "irfft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native irfft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite nonnegative-index half of a Hermitian sequence",
+        "n": "positive full output length; default 2*(size(x)-1)",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "irfft_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "hfft_real",
+      "target": "hfft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native hfft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite nonnegative-index half of a Hermitian sequence",
+        "n": "positive full output length; default 2*(size(x)-1)",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "hfft_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "dct_real",
+      "target": "dct",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native dct with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "dct_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "idct_real",
+      "target": "idct",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native idct with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "idct_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "dst_real",
+      "target": "dst",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native dst with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "dst_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "idst_real",
+      "target": "idst",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native idst with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "idst_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "fftshift_real",
+      "target": "fftshift",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "description": "Forward native fftshift with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "sequence to permute; nonfinite entries are preserved",
+        "y": "native result; exact-size caller buffer",
+        "status": "zero success; 9 buffer mismatch"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "fftshift_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "ifftshift_real",
+      "target": "ifftshift",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "description": "Forward native ifftshift with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "sequence to permute; nonfinite entries are preserved",
+        "y": "native result; exact-size caller buffer",
+        "status": "zero success; 9 buffer mismatch"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "ifftshift_real",
+      "result_argument": "y"
+    },
+    {
+      "name": "rfft",
+      "target": "rfft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native rfft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real input samples",
+        "n": "positive full transform length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "result_argument": "y"
+    },
+    {
+      "name": "ihfft",
+      "target": "ihfft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native ihfft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real input samples",
+        "n": "positive full transform length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "result_argument": "y"
+    },
+    {
+      "name": "fft_complex",
+      "target": "fft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native fft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite input samples; strided sections supported",
+        "n": "positive transform length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "fft_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "ifft_complex",
+      "target": "ifft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native ifft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite input samples; strided sections supported",
+        "n": "positive transform length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "ifft_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "irfft_complex",
+      "target": "irfft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native irfft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite nonnegative-index half of a Hermitian sequence",
+        "n": "positive full output length; default 2*(size(x)-1)",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "irfft_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "hfft_complex",
+      "target": "hfft",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native hfft with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite nonnegative-index half of a Hermitian sequence",
+        "n": "positive full output length; default 2*(size(x)-1)",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "hfft_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "dct_complex",
+      "target": "dct",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native dct with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "dct_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "idct_complex",
+      "target": "idct",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native idct with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "idct_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "dst_complex",
+      "target": "dst",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native dst with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "dst_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "idst_complex",
+      "target": "idst",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native idst with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "idst_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "fftshift_complex",
+      "target": "fftshift",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "description": "Forward native fftshift with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "sequence to permute; nonfinite entries are preserved",
+        "y": "native result; exact-size caller buffer",
+        "status": "zero success; 9 buffer mismatch"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "fftshift_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "ifftshift_complex",
+      "target": "ifftshift",
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "description": "Forward native ifftshift with reviewed buffer geometry.",
+      "argument_docs": {
+        "x": "sequence to permute; nonfinite entries are preserved",
+        "y": "native result; exact-size caller buffer",
+        "status": "zero success; 9 buffer mismatch"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "specific": "ifftshift_complex",
+      "result_argument": "y"
+    },
+    {
+      "name": "fftfreq",
+      "target": "fftfreq",
+      "shapes": {
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native fftfreq with reviewed buffer geometry.",
+      "argument_docs": {
+        "n": "positive full transform length",
+        "d": "finite nonzero sample spacing, default 1",
+        "status": "0 success, 1 invalid/unrepresentable, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "result_argument": "y"
+    },
+    {
+      "name": "rfftfreq",
+      "target": "rfftfreq",
+      "shapes": {
+        "y": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native rfftfreq with reviewed buffer geometry.",
+      "argument_docs": {
+        "n": "positive full transform length",
+        "d": "finite nonzero sample spacing, default 1",
+        "status": "0 success, 1 invalid/unrepresentable, 2 setup failure",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "result_argument": "y"
+    },
+    {
+      "name": "next_fast_len",
+      "target": "next_fast_len",
+      "shapes": {},
+      "description": "Forward native next_fast_len with reviewed buffer geometry.",
+      "argument_docs": {
+        "target": "positive minimum FFT length",
+        "real": "real transform flag; same backend radices for both",
+        "status": "0 success, 1 invalid or no representable length",
+        "value": "native result; exact-size caller buffer"
+      },
+      "notes": [],
+      "result_argument": "value"
+    },
+    {
+      "name": "prev_fast_len",
+      "target": "prev_fast_len",
+      "shapes": {},
+      "description": "Forward native prev_fast_len with reviewed buffer geometry.",
+      "argument_docs": {
+        "target": "positive maximum FFT length",
+        "real": "real transform flag; same backend radices for both",
+        "status": "0 success, 1 invalid target",
+        "value": "native result; exact-size caller buffer"
+      },
+      "notes": [],
+      "result_argument": "value"
+    }
+  ],
+  "output": "src/c_api/generated/fft_vectors_bridge.f90"
+}

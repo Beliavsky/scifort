@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [transform interfaces](../../docs/fft_c_api.md) provide generated Fourier,
+cosine/sine, Hankel and frequency/shift methods, multidimensional rank 1-15
+dispatch, and owned reusable complex FFT plans.
+
 The [matrix-free interfaces](../../docs/matrixfree_c_api.md) add 20 generated
 real/complex methods for operator ID/SVD, dense/operator spectral norms and
 randomized rank estimates. Callbacks carry explicit lengths and local contexts.

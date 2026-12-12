@@ -1,0 +1,325 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "dln",
+        "mu",
+        "has_offset",
+        "offset",
+        "has_bias",
+        "bias",
+        "status",
+        "y"
+      ],
+      "dimension_order": [
+        "n_input"
+      ],
+      "dimensions": {
+        "n_input": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bias": "has_bias",
+        "offset": "has_offset"
+      },
+      "procedure": "fht",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_hankel_fht"
+      ]
+    },
+    {
+      "arguments": [
+        "a_shape",
+        "b_shape",
+        "a",
+        "b",
+        "dln",
+        "mu",
+        "has_offset",
+        "offset",
+        "has_bias",
+        "bias",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "a": [
+          "contiguous",
+          "target"
+        ],
+        "b": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "bias": "has_bias",
+        "offset": "has_offset"
+      },
+      "procedure": "fht_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "b",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "a_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_input"
+        ],
+        "a_shape": [
+          "tensor_rank"
+        ],
+        "b": [
+          "n_output"
+        ],
+        "b_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_hankel_fht_nd"
+      ]
+    },
+    {
+      "arguments": [
+        "dln",
+        "mu",
+        "has_initial",
+        "initial",
+        "has_bias",
+        "bias",
+        "status",
+        "value"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bias": "has_bias",
+        "initial": "has_initial"
+      },
+      "procedure": "fhtoffset",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_hankel_fhtoffset"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "dln",
+        "mu",
+        "has_offset",
+        "offset",
+        "has_bias",
+        "bias",
+        "status",
+        "y"
+      ],
+      "dimension_order": [
+        "n_input"
+      ],
+      "dimensions": {
+        "n_input": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bias": "has_bias",
+        "offset": "has_offset"
+      },
+      "procedure": "ifht",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "a",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_hankel_ifht"
+      ]
+    },
+    {
+      "arguments": [
+        "a_shape",
+        "b_shape",
+        "a",
+        "b",
+        "dln",
+        "mu",
+        "has_offset",
+        "offset",
+        "has_bias",
+        "bias",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "a": [
+          "contiguous",
+          "target"
+        ],
+        "b": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "bias": "has_bias",
+        "offset": "has_offset"
+      },
+      "procedure": "ifht_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "b",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "a_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_input"
+        ],
+        "a_shape": [
+          "tensor_rank"
+        ],
+        "b": [
+          "n_output"
+        ],
+        "b_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_hankel_ifht_nd"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/generated/fft_hankel_bridge.f90",
+  "source_sha256": "604cab5fc476038ea9af6ba8530317fb9798156eeb840b6fd421d7fb10851f49"
+}

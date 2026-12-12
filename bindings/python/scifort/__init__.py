@@ -10,6 +10,7 @@ from ._structure_solves import STRUCTURE_SOLVE_GROUPS
 from ._interpolative import INTERPOLATIVE_GROUPS
 from ._matrixfree import MATRIXFREE_GROUPS
 from .linalg import LinearAlgebra
+from .fft import Transforms, FFT_GROUPS
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
@@ -50,6 +51,7 @@ class Scifort(API):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         configure_discrete(self)
+        self.fft = Transforms({name:getattr(self,name) for name in FFT_GROUPS})
         self.exponnorm = Exponnorm(self._library)
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)

@@ -1,0 +1,1743 @@
+{
+  "generated_symbol_count": 14,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_type",
+        "type",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "has_orthogonalize",
+        "orthogonalize",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "orthogonalize": "has_orthogonalize",
+        "type": "has_type"
+      },
+      "procedure": "dctn_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_dctn_complex"
+      ]
+    },
+    {
+      "procedure": "dctn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_type",
+        "type",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "has_orthogonalize",
+        "orthogonalize",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "orthogonalize": "has_orthogonalize",
+        "type": "has_type"
+      },
+      "procedure": "dstn_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_dstn_complex"
+      ]
+    },
+    {
+      "procedure": "dstn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "procedure": "fft2_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_fft2_complex"
+      ]
+    },
+    {
+      "procedure": "fft2_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "procedure": "fftn_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_fftn_complex"
+      ]
+    },
+    {
+      "procedure": "fftn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "fftshift_nd_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_fftshift_nd_complex"
+      ]
+    },
+    {
+      "procedure": "fftshift_nd_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "procedure": "hfft2_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_hfft2_complex"
+      ]
+    },
+    {
+      "procedure": "hfft2_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "procedure": "hfftn_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_hfftn_complex"
+      ]
+    },
+    {
+      "procedure": "hfftn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_type",
+        "type",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "has_orthogonalize",
+        "orthogonalize",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "orthogonalize": "has_orthogonalize",
+        "type": "has_type"
+      },
+      "procedure": "idctn_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_idctn_complex"
+      ]
+    },
+    {
+      "procedure": "idctn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_type",
+        "type",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "has_orthogonalize",
+        "orthogonalize",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "orthogonalize": "has_orthogonalize",
+        "type": "has_type"
+      },
+      "procedure": "idstn_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_idstn_complex"
+      ]
+    },
+    {
+      "procedure": "idstn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "procedure": "ifft2_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_ifft2_complex"
+      ]
+    },
+    {
+      "procedure": "ifft2_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "procedure": "ifftn_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_ifftn_complex"
+      ]
+    },
+    {
+      "procedure": "ifftn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_axes",
+        "axes",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "ifftshift_nd_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_ifftshift_nd_complex"
+      ]
+    },
+    {
+      "procedure": "ifftshift_nd_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ihfft2_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ihfftn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "procedure": "irfft2_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_irfft2_complex"
+      ]
+    },
+    {
+      "procedure": "irfft2_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_s",
+        "s",
+        "has_axes",
+        "axes",
+        "norm",
+        "status"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "tensor_rank",
+        "n_input",
+        "n_output",
+        "n_s",
+        "n_axes"
+      ],
+      "dimensions": {
+        "n_axes": 0,
+        "n_input": 0,
+        "n_output": 0,
+        "n_s": 0,
+        "tensor_rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "s": "has_s"
+      },
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "procedure": "irfftn_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_s": {
+            "argument": "s",
+            "axis": 1
+          },
+          "tensor_rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes": 0,
+          "n_input": 0,
+          "n_output": 0,
+          "n_s": 0,
+          "tensor_rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_nd_complex_irfftn_complex"
+      ]
+    },
+    {
+      "procedure": "irfftn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "rfft2_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "rfftn_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 32,
+  "source": "src/c_api/generated/fft_nd_bridge.f90",
+  "source_sha256": "c7aae687e5f05148e40f25555bf39b9ac0ace367f2cabc945b4465064ebaaef6"
+}

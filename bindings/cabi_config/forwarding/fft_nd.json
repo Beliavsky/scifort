@@ -1,0 +1,1577 @@
+{
+  "schema_version": 1,
+  "source": "src/fft.f90",
+  "native_module": "scifort_fft",
+  "module": "scifort_fft_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "fftn_real",
+      "target": "fftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native fftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "fftn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ifftn_real",
+      "target": "ifftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native ifftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "ifftn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "irfftn_real",
+      "target": "irfftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native irfftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "irfftn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "hfftn_real",
+      "target": "hfftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native hfftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "hfftn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "dctn_real",
+      "target": "dctn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native dctn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "dctn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "idctn_real",
+      "target": "idctn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native idctn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "idctn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "dstn_real",
+      "target": "dstn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native dstn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "dstn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "idstn_real",
+      "target": "idstn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native idstn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "idstn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fftshift_nd_real",
+      "target": "fftshift_nd",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native fftshift_nd with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "axes": "distinct positive one-based axes, default all",
+        "status": "0 success, 1 invalid shape/axes, 2 allocation failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "fftshift_nd_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ifftshift_nd_real",
+      "target": "ifftshift_nd",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native ifftshift_nd with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "axes": "distinct positive one-based axes, default all",
+        "status": "0 success, 1 invalid shape/axes, 2 allocation failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "ifftshift_nd_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "rfftn_real",
+      "target": "rfftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native rfftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "rfftn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ihfftn_real",
+      "target": "ihfftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native ihfftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "ihfftn_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fft2_real",
+      "target": "fft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native fft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "fft2_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ifft2_real",
+      "target": "ifft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native ifft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "ifft2_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "irfft2_real",
+      "target": "irfft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native irfft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "irfft2_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "hfft2_real",
+      "target": "hfft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native hfft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "hfft2_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "rfft2_real",
+      "target": "rfft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native rfft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "rfft2_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ihfft2_real",
+      "target": "ihfft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native ihfft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "ihfft2_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fftn_complex",
+      "target": "fftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native fftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "fftn_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ifftn_complex",
+      "target": "ifftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native ifftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "ifftn_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "irfftn_complex",
+      "target": "irfftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native irfftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "irfftn_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "hfftn_complex",
+      "target": "hfftn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native hfftn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "hfftn_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "dctn_complex",
+      "target": "dctn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native dctn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "dctn_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "idctn_complex",
+      "target": "idctn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native idctn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "idctn_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "dstn_complex",
+      "target": "dstn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native dstn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "dstn_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "idstn_complex",
+      "target": "idstn",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native idstn with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "idstn_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fftshift_nd_complex",
+      "target": "fftshift_nd",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native fftshift_nd with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "axes": "distinct positive one-based axes, default all",
+        "status": "0 success, 1 invalid shape/axes, 2 allocation failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "fftshift_nd_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ifftshift_nd_complex",
+      "target": "ifftshift_nd",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native ifftshift_nd with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "axes": "distinct positive one-based axes, default all",
+        "status": "0 success, 1 invalid shape/axes, 2 allocation failure"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "ifftshift_nd_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fft2_complex",
+      "target": "fft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native fft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "fft2_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ifft2_complex",
+      "target": "ifft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native ifft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "ifft2_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "irfft2_complex",
+      "target": "irfft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native irfft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "irfft2_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "hfft2_complex",
+      "target": "hfft2",
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "description": "Forward native hfft2 with reviewed buffer geometry.",
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure"
+      },
+      "notes": [
+        "Logical rank is in 2..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "specific": "hfft2_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    }
+  ],
+  "output": "src/c_api/generated/fft_nd_bridge.f90"
+}

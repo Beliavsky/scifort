@@ -26426,6 +26426,492 @@
           "seed": 20261110
         }
       }
+    },
+    "fft_vectors_real": {
+      "manifests": [
+        "bindings/cabi_config/fft_vectors_real.json"
+      ],
+      "defaults": {
+        "fft_real": {
+          "norm": "backward"
+        },
+        "ifft_real": {
+          "norm": "backward"
+        },
+        "irfft_real": {
+          "norm": "backward"
+        },
+        "hfft_real": {
+          "norm": "backward"
+        },
+        "dct_real": {
+          "norm": "backward"
+        },
+        "idct_real": {
+          "norm": "backward"
+        },
+        "dst_real": {
+          "norm": "backward"
+        },
+        "idst_real": {
+          "norm": "backward"
+        },
+        "rfft": {
+          "norm": "backward"
+        },
+        "ihfft": {
+          "norm": "backward"
+        }
+      },
+      "output_dimensions": {
+        "fft_real": {
+          "n_output": 0
+        },
+        "ifft_real": {
+          "n_output": 0
+        },
+        "irfft_real": {
+          "n_output": 0
+        },
+        "hfft_real": {
+          "n_output": 0
+        },
+        "dct_real": {
+          "n_output": 0
+        },
+        "idct_real": {
+          "n_output": 0
+        },
+        "dst_real": {
+          "n_output": 0
+        },
+        "idst_real": {
+          "n_output": 0
+        },
+        "rfft": {
+          "n_output": 0
+        },
+        "ihfft": {
+          "n_output": 0
+        }
+      }
+    },
+    "fft_nd_real": {
+      "manifests": [
+        "bindings/cabi_config/fft_nd_real.json"
+      ],
+      "defaults": {
+        "fftn_real": {
+          "norm": "backward"
+        },
+        "ifftn_real": {
+          "norm": "backward"
+        },
+        "irfftn_real": {
+          "norm": "backward"
+        },
+        "hfftn_real": {
+          "norm": "backward"
+        },
+        "dctn_real": {
+          "norm": "backward"
+        },
+        "idctn_real": {
+          "norm": "backward"
+        },
+        "dstn_real": {
+          "norm": "backward"
+        },
+        "idstn_real": {
+          "norm": "backward"
+        },
+        "rfftn_real": {
+          "norm": "backward"
+        },
+        "ihfftn_real": {
+          "norm": "backward"
+        },
+        "fft2_real": {
+          "norm": "backward"
+        },
+        "ifft2_real": {
+          "norm": "backward"
+        },
+        "irfft2_real": {
+          "norm": "backward"
+        },
+        "hfft2_real": {
+          "norm": "backward"
+        },
+        "rfft2_real": {
+          "norm": "backward"
+        },
+        "ihfft2_real": {
+          "norm": "backward"
+        }
+      },
+      "output_dimensions": {
+        "fftn_real": {
+          "n_output": 0
+        },
+        "ifftn_real": {
+          "n_output": 0
+        },
+        "irfftn_real": {
+          "n_output": 0
+        },
+        "hfftn_real": {
+          "n_output": 0
+        },
+        "dctn_real": {
+          "n_output": 0
+        },
+        "idctn_real": {
+          "n_output": 0
+        },
+        "dstn_real": {
+          "n_output": 0
+        },
+        "idstn_real": {
+          "n_output": 0
+        },
+        "fftshift_nd_real": {
+          "n_output": 0
+        },
+        "ifftshift_nd_real": {
+          "n_output": 0
+        },
+        "rfftn_real": {
+          "n_output": 0
+        },
+        "ihfftn_real": {
+          "n_output": 0
+        },
+        "fft2_real": {
+          "n_output": 0
+        },
+        "ifft2_real": {
+          "n_output": 0
+        },
+        "irfft2_real": {
+          "n_output": 0
+        },
+        "hfft2_real": {
+          "n_output": 0
+        },
+        "rfft2_real": {
+          "n_output": 0
+        },
+        "ihfft2_real": {
+          "n_output": 0
+        }
+      },
+      "dimension_defaults": {
+        "fftn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "ifftn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "irfftn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "hfftn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "dctn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "idctn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "dstn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "idstn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "fftshift_nd_real": {
+          "n_axes": 0
+        },
+        "ifftshift_nd_real": {
+          "n_axes": 0
+        },
+        "rfftn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "ihfftn_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "fft2_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "ifft2_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "irfft2_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "hfft2_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "rfft2_real": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "ihfft2_real": {
+          "n_s": 0,
+          "n_axes": 0
+        }
+      }
+    },
+    "fft_vectors_complex": {
+      "manifests": [
+        "bindings/cabi_config/fft_vectors_complex.json"
+      ],
+      "defaults": {
+        "fft_complex": {
+          "norm": "backward"
+        },
+        "ifft_complex": {
+          "norm": "backward"
+        },
+        "irfft_complex": {
+          "norm": "backward"
+        },
+        "hfft_complex": {
+          "norm": "backward"
+        },
+        "dct_complex": {
+          "norm": "backward"
+        },
+        "idct_complex": {
+          "norm": "backward"
+        },
+        "dst_complex": {
+          "norm": "backward"
+        },
+        "idst_complex": {
+          "norm": "backward"
+        }
+      },
+      "output_dimensions": {
+        "fft_complex": {
+          "n_output": 0
+        },
+        "ifft_complex": {
+          "n_output": 0
+        },
+        "irfft_complex": {
+          "n_output": 0
+        },
+        "hfft_complex": {
+          "n_output": 0
+        },
+        "dct_complex": {
+          "n_output": 0
+        },
+        "idct_complex": {
+          "n_output": 0
+        },
+        "dst_complex": {
+          "n_output": 0
+        },
+        "idst_complex": {
+          "n_output": 0
+        }
+      }
+    },
+    "fft_nd_complex": {
+      "manifests": [
+        "bindings/cabi_config/fft_nd_complex.json"
+      ],
+      "defaults": {
+        "fftn_complex": {
+          "norm": "backward"
+        },
+        "ifftn_complex": {
+          "norm": "backward"
+        },
+        "irfftn_complex": {
+          "norm": "backward"
+        },
+        "hfftn_complex": {
+          "norm": "backward"
+        },
+        "dctn_complex": {
+          "norm": "backward"
+        },
+        "idctn_complex": {
+          "norm": "backward"
+        },
+        "dstn_complex": {
+          "norm": "backward"
+        },
+        "idstn_complex": {
+          "norm": "backward"
+        },
+        "fft2_complex": {
+          "norm": "backward"
+        },
+        "ifft2_complex": {
+          "norm": "backward"
+        },
+        "irfft2_complex": {
+          "norm": "backward"
+        },
+        "hfft2_complex": {
+          "norm": "backward"
+        }
+      },
+      "output_dimensions": {
+        "fftn_complex": {
+          "n_output": 0
+        },
+        "ifftn_complex": {
+          "n_output": 0
+        },
+        "irfftn_complex": {
+          "n_output": 0
+        },
+        "hfftn_complex": {
+          "n_output": 0
+        },
+        "dctn_complex": {
+          "n_output": 0
+        },
+        "idctn_complex": {
+          "n_output": 0
+        },
+        "dstn_complex": {
+          "n_output": 0
+        },
+        "idstn_complex": {
+          "n_output": 0
+        },
+        "fftshift_nd_complex": {
+          "n_output": 0
+        },
+        "ifftshift_nd_complex": {
+          "n_output": 0
+        },
+        "fft2_complex": {
+          "n_output": 0
+        },
+        "ifft2_complex": {
+          "n_output": 0
+        },
+        "irfft2_complex": {
+          "n_output": 0
+        },
+        "hfft2_complex": {
+          "n_output": 0
+        }
+      },
+      "dimension_defaults": {
+        "fftn_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "ifftn_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "irfftn_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "hfftn_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "dctn_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "idctn_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "dstn_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "idstn_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "fftshift_nd_complex": {
+          "n_axes": 0
+        },
+        "ifftshift_nd_complex": {
+          "n_axes": 0
+        },
+        "fft2_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "ifft2_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "irfft2_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        },
+        "hfft2_complex": {
+          "n_s": 0,
+          "n_axes": 0
+        }
+      }
+    },
+    "fft_utilities": {
+      "manifests": [
+        "bindings/cabi_config/fft_utilities.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "fftfreq": {
+          "n_output": 0
+        },
+        "rfftfreq": {
+          "n_output": 0
+        }
+      }
+    },
+    "fft_hankel": {
+      "manifests": [
+        "bindings/cabi_config/fft_hankel.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "fht_nd": {
+          "n_output": 0
+        },
+        "ifht_nd": {
+          "n_output": 0
+        }
+      }
+    },
+    "fft_plans": {
+      "manifests": [
+        "bindings/cabi_config/fft_plans.json"
+      ],
+      "defaults": {}
     }
   },
   "reduction_facades": {

@@ -1,3 +1,17 @@
+## 2026-12-11 - Generated FFT and Hankel interfaces
+
+- Generate 69 Fourier, cosine/sine, shift, frequency-grid, fast-length, FFTLog
+  and owned FFT-plan methods in seven C/Python groups. Runtime shape vectors
+  cover native multidimensional ranks 1-15 without Fortran descriptors in C.
+- Add a Python `fft` namespace with axis, shape and normalization conventions,
+  and deterministic plan cleanup; retain explicit native numerical providers.
+- Document constrained native transform arrays and make the reviewed FFT call
+  chain explicitly recursive for independent checked concurrent calls.
+- Guard absent window coefficient descriptors in native forwarding calls;
+  the pre-existing gfortran 17 checked-build crash also occurs before this batch.
+- Add direct native agreement for every stateless method, SciPy references,
+  strict C/C++ clients, dependent native regressions and plan lifetime checks.
+
 ## 2026-12-11 - Reusable forwarding bridge generation
 
 - Generate ordinary Fortran forwarding sources from reviewed native interfaces,

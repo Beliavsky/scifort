@@ -1,0 +1,1227 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/fft_nd_bridge.f90",
+  "module": "scifort_fft_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_fft_nd_complex",
+  "header_guard": "SCIFORT_GENERATED_FFT_ND_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "fftn_real": "Another typed transform group.",
+    "ifftn_real": "Another typed transform group.",
+    "irfftn_real": "Another typed transform group.",
+    "hfftn_real": "Another typed transform group.",
+    "dctn_real": "Another typed transform group.",
+    "idctn_real": "Another typed transform group.",
+    "dstn_real": "Another typed transform group.",
+    "idstn_real": "Another typed transform group.",
+    "fftshift_nd_real": "Another typed transform group.",
+    "ifftshift_nd_real": "Another typed transform group.",
+    "rfftn_real": "Another typed transform group.",
+    "ihfftn_real": "Another typed transform group.",
+    "fft2_real": "Another typed transform group.",
+    "ifft2_real": "Another typed transform group.",
+    "irfft2_real": "Another typed transform group.",
+    "hfft2_real": "Another typed transform group.",
+    "rfft2_real": "Another typed transform group.",
+    "ihfft2_real": "Another typed transform group."
+  },
+  "subroutines": {
+    "fftn_complex": {
+      "symbol": "scifort_fft_nd_complex_fftn_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fftn with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "ifftn_complex": {
+      "symbol": "scifort_fft_nd_complex_ifftn_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ifftn with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "irfftn_complex": {
+      "symbol": "scifort_fft_nd_complex_irfftn_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native irfftn with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "hfftn_complex": {
+      "symbol": "scifort_fft_nd_complex_hfftn_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native hfftn with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "dctn_complex": {
+      "symbol": "scifort_fft_nd_complex_dctn_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dctn with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_type": "0 absent; 1 present",
+        "has_orthogonalize": "0 absent; 1 present",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "type": "has_type",
+        "orthogonalize": "has_orthogonalize"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "idctn_complex": {
+      "symbol": "scifort_fft_nd_complex_idctn_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native idctn with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_type": "0 absent; 1 present",
+        "has_orthogonalize": "0 absent; 1 present",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "type": "has_type",
+        "orthogonalize": "has_orthogonalize"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "dstn_complex": {
+      "symbol": "scifort_fft_nd_complex_dstn_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dstn with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_type": "0 absent; 1 present",
+        "has_orthogonalize": "0 absent; 1 present",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "type": "has_type",
+        "orthogonalize": "has_orthogonalize"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "idstn_complex": {
+      "symbol": "scifort_fft_nd_complex_idstn_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native idstn with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "type": "type 1, 2 (default), 3, or 4",
+        "s": "positive full lengths in axes order",
+        "axes": "distinct one-based axes; default last size(s) or all",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "default true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_type": "0 absent; 1 present",
+        "has_orthogonalize": "0 absent; 1 present",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "type": "has_type",
+        "orthogonalize": "has_orthogonalize"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "fftshift_nd_complex": {
+      "symbol": "scifort_fft_nd_complex_fftshift_nd_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fftshift_nd with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "axes": "distinct positive one-based axes, default all",
+        "status": "0 success, 1 invalid shape/axes, 2 allocation failure",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "ifftshift_nd_complex": {
+      "symbol": "scifort_fft_nd_complex_ifftshift_nd_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ifftshift_nd with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "axes": "distinct positive one-based axes, default all",
+        "status": "0 success, 1 invalid shape/axes, 2 allocation failure",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "fft2_complex": {
+      "symbol": "scifort_fft_nd_complex_fft2_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fft2 with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "ifft2_complex": {
+      "symbol": "scifort_fft_nd_complex_ifft2_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ifft2 with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "irfft2_complex": {
+      "symbol": "scifort_fft_nd_complex_irfft2_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native irfft2 with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "hfft2_complex": {
+      "symbol": "scifort_fft_nd_complex_hfft2_complex",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_s",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_shape": [
+          "tensor_rank"
+        ],
+        "y_shape": [
+          "tensor_rank"
+        ],
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ],
+        "s": [
+          "n_s"
+        ],
+        "axes": [
+          "n_axes"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native hfft2 with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x_shape": "logical extents in Fortran axis order",
+        "y_shape": "logical extents in Fortran axis order",
+        "x": "flat Fortran-order data/result buffer",
+        "y": "flat Fortran-order data/result buffer",
+        "s": "two positive full transform lengths",
+        "axes": "two distinct one-based axes; default last two",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "has_s": "0 absent; 1 present",
+        "has_axes": "0 absent; 1 present"
+      },
+      "optional_arrays": {
+        "s": "has_s",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    }
+  },
+  "argument_docs": {
+    "tensor_rank": "candidate tensor_rank extent",
+    "n_input": "candidate n_input extent",
+    "n_output": "candidate n_output extent",
+    "n_s": "candidate n_s extent",
+    "n_axes": "candidate n_axes extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/fft_nd_complex_generated.f90",
+    "header": "include/scifort_generated_fft_nd_complex.h",
+    "coverage": "bindings/cabi_config/fft_nd_complex_coverage.json",
+    "shape_documentation": "docs/fft_nd_complex_shapes.md"
+  }
+}

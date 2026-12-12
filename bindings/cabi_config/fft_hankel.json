@@ -1,0 +1,255 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/fft_hankel_bridge.f90",
+  "module": "scifort_fft_hankel_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_fft_hankel",
+  "header_guard": "SCIFORT_GENERATED_FFT_HANKEL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "fht": {
+      "symbol": "scifort_fft_hankel_fht",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fht with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "finite samples on a uniform logarithmic grid",
+        "dln": "finite nonzero natural-log grid spacing",
+        "mu": "finite real Bessel order",
+        "offset": "log of grid center product, default 0",
+        "bias": "power-law bias exponent, default 0",
+        "status": "0 success, 1 input, 2 setup, 3 singular, 4 range",
+        "y": "native result; exact-size caller buffer",
+        "has_offset": "0 absent; 1 present",
+        "has_bias": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "offset": "has_offset",
+        "bias": "has_bias"
+      }
+    },
+    "ifht": {
+      "symbol": "scifort_fft_hankel_ifht",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ifht with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "finite Hankel coefficients on the logarithmic output grid",
+        "dln": "finite nonzero natural-log grid spacing",
+        "mu": "finite real Bessel order of the forward transform",
+        "offset": "forward grid center log product, default 0",
+        "bias": "forward power-law bias exponent, default 0",
+        "status": "0 success, 1 input, 2 setup, 3 singular, 4 range",
+        "y": "native result; exact-size caller buffer",
+        "has_offset": "0 absent; 1 present",
+        "has_bias": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "offset": "has_offset",
+        "bias": "has_bias"
+      }
+    },
+    "fhtoffset": {
+      "symbol": "scifort_fft_hankel_fhtoffset",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fhtoffset with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "dln": "finite nonzero logarithmic spacing",
+        "mu": "finite real Bessel order",
+        "initial": "requested nearby offset, default 0",
+        "bias": "bias exponent, default 0",
+        "status": "0 success, 1 invalid input, 4 numerical range",
+        "value": "native result; exact-size caller buffer",
+        "has_initial": "0 absent; 1 present",
+        "has_bias": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "initial": "has_initial",
+        "bias": "has_bias"
+      },
+      "scalar_only": true
+    },
+    "fht_nd": {
+      "symbol": "scifort_fft_hankel_fht_nd",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a_shape": [
+          "tensor_rank"
+        ],
+        "b_shape": [
+          "tensor_rank"
+        ],
+        "a": [
+          "n_input"
+        ],
+        "b": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fht_nd with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a_shape": "logical extents in Fortran axis order",
+        "b_shape": "logical extents in Fortran axis order",
+        "a": "flat Fortran-order data/result buffer",
+        "b": "flat Fortran-order data/result buffer",
+        "dln": "finite nonzero natural-log grid spacing",
+        "mu": "finite real Bessel order",
+        "offset": "log center product, default 0",
+        "bias": "power-law bias exponent, default 0",
+        "axis": "one-based transform axis, default last",
+        "status": "0 success, 1 input, 2 setup, 3 singular, 4 range",
+        "has_offset": "0 absent; 1 present",
+        "has_bias": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "offset": "has_offset",
+        "bias": "has_bias",
+        "axis": "has_axis"
+      },
+      "native_array_attributes": {
+        "a": [
+          "contiguous",
+          "target"
+        ],
+        "b": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "ifht_nd": {
+      "symbol": "scifort_fft_hankel_ifht_nd",
+      "dimensions": [
+        {
+          "name": "tensor_rank",
+          "minimum": 0
+        },
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a_shape": [
+          "tensor_rank"
+        ],
+        "b_shape": [
+          "tensor_rank"
+        ],
+        "a": [
+          "n_input"
+        ],
+        "b": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ifht_nd with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a_shape": "logical extents in Fortran axis order",
+        "b_shape": "logical extents in Fortran axis order",
+        "a": "flat Fortran-order data/result buffer",
+        "b": "flat Fortran-order data/result buffer",
+        "dln": "finite nonzero natural-log grid spacing",
+        "mu": "finite real Bessel order",
+        "offset": "log center product, default 0",
+        "bias": "power-law bias exponent, default 0",
+        "axis": "one-based transform axis, default last",
+        "status": "0 success, 1 input, 2 setup, 3 singular, 4 range",
+        "has_offset": "0 absent; 1 present",
+        "has_bias": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "offset": "has_offset",
+        "bias": "has_bias",
+        "axis": "has_axis"
+      },
+      "native_array_attributes": {
+        "a": [
+          "contiguous",
+          "target"
+        ],
+        "b": [
+          "contiguous",
+          "target"
+        ]
+      }
+    }
+  },
+  "argument_docs": {
+    "n_input": "candidate n_input extent",
+    "tensor_rank": "candidate tensor_rank extent",
+    "n_output": "candidate n_output extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/fft_hankel_generated.f90",
+    "header": "include/scifort_generated_fft_hankel.h",
+    "coverage": "bindings/cabi_config/fft_hankel_coverage.json",
+    "shape_documentation": "docs/fft_hankel_shapes.md"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/fft_plan_bridge.f90",
+  "module": "scifort_fft_plan_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_fft_plans",
+  "header_guard": "SCIFORT_GENERATED_FFT_PLANS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "plan_create": {
+      "symbol": "scifort_fft_plan_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Allocate one caller-owned plan; an absent n leaves it uninitialized.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "fft_plan",
+          "release_symbol": "scifort_fft_plan_destroy"
+        }
+      },
+      "argument_docs": {
+        "n": "positive transform length when present",
+        "handle": "owning opaque plan; null on failure",
+        "status": "native initialization status; 2 allocation failure",
+        "has_n": "0 absent; 1 present"
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "plan_destroy": {
+      "symbol": "scifort_fft_plan_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Release the owning plan and null its slot; repeated null destruction succeeds.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "fft_plan",
+          "release_symbol": "scifort_fft_plan_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning handle slot; aliases become invalid",
+        "status": "zero on success, including a null handle"
+      },
+      "scalar_only": true
+    },
+    "plan_initialize": {
+      "symbol": "scifort_fft_plan_initialize",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Reinitialize the same plan; native failure preserves its previous preparation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "fft_plan",
+          "release_symbol": "scifort_fft_plan_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "live plan handle; null returns status 9",
+        "n": "positive complex transform length",
+        "status": "native initialization status; 9 null handle"
+      },
+      "scalar_only": true
+    },
+    "plan_clear": {
+      "symbol": "scifort_fft_plan_clear",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Release reusable transform storage while keeping the owning object alive.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "fft_plan",
+          "release_symbol": "scifort_fft_plan_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "live plan handle; null returns status 9",
+        "status": "zero success; 9 null handle"
+      },
+      "scalar_only": true
+    },
+    "plan_length": {
+      "symbol": "scifort_fft_plan_length",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Query prepared length; zero denotes a live uninitialized or cleared plan.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "fft_plan",
+          "release_symbol": "scifort_fft_plan_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "live plan handle; null returns status 9",
+        "n": "prepared transform length; zero when uninitialized",
+        "status": "zero success; 9 null handle"
+      },
+      "scalar_only": true
+    },
+    "plan_execute": {
+      "symbol": "scifort_fft_plan_execute",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Execute through one owned native plan without overwriting the input samples.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "fft_plan",
+          "release_symbol": "scifort_fft_plan_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "live prepared plan; null returns status 9",
+        "x": "shape (n); samples or spectrum; native nonfinite behavior",
+        "inverse": "inverse and division by n when true; unscaled forward otherwise",
+        "y": "shape (n); transformed values on success",
+        "status": "native plan status; 9 null handle or output shape mismatch"
+      },
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "sample count"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/fft_plans_generated.f90",
+    "header": "include/scifort_generated_fft_plans.h",
+    "coverage": "bindings/cabi_config/fft_plans_coverage.json",
+    "shape_documentation": "docs/fft_plans_shapes.md"
+  }
+}

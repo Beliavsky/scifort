@@ -24,10 +24,14 @@ module scifort_fftlog
     real(dp), parameter :: parameter_limit = sqrt(huge(1.0_dp))/64.0_dp
 contains
 
-    subroutine fht_nd(a,b,dln,mu,offset,bias,axis,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: a(..) !! finite rank 1-15 logarithmic samples
-        real(dp), contiguous, target, intent(out) :: b(..) !! same shape as a; must not overlap a
+    recursive subroutine fht_nd(a,b,dln,mu,offset,bias,axis,status)
+        !! Apply native fht_nd using caller-provided multidimensional output.
+        !! r=rank(a) is in 1..15; di=size(a,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! The selected axis has positive length; other axes may be empty.
+        !! axis is one-based in 1..r and defaults to r; output shape equals input shape.
+        real(dp), contiguous, target, intent(in) :: a(..) !! shape (d1,...,dr); finite rank 1-15 logarithmic samples
+        real(dp), contiguous, target, intent(out) :: b(..) !! shape (d1,...,dr); same shape as a; must not overlap a
         real(dp), intent(in) :: dln !! finite nonzero natural-log grid spacing
         real(dp), intent(in) :: mu !! finite real Bessel order
         real(dp), optional, intent(in) :: offset !! log center product, default 0
@@ -37,10 +41,14 @@ contains
         call hankel_nd(a,b,dln,mu,offset,bias,axis,.false.,status)
     end subroutine fht_nd
 
-    subroutine ifht_nd(a,b,dln,mu,offset,bias,axis,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: a(..) !! finite rank 1-15 logarithmic samples
-        real(dp), contiguous, target, intent(out) :: b(..) !! same shape as a; must not overlap a
+    recursive subroutine ifht_nd(a,b,dln,mu,offset,bias,axis,status)
+        !! Apply native ifht_nd using caller-provided multidimensional output.
+        !! r=rank(a) is in 1..15; di=size(a,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! The selected axis has positive length; other axes may be empty.
+        !! axis is one-based in 1..r and defaults to r; output shape equals input shape.
+        real(dp), contiguous, target, intent(in) :: a(..) !! shape (d1,...,dr); finite rank 1-15 logarithmic samples
+        real(dp), contiguous, target, intent(out) :: b(..) !! shape (d1,...,dr); same shape as a; must not overlap a
         real(dp), intent(in) :: dln !! finite nonzero natural-log grid spacing
         real(dp), intent(in) :: mu !! finite real Bessel order
         real(dp), optional, intent(in) :: offset !! log center product, default 0
@@ -50,10 +58,12 @@ contains
         call hankel_nd(a,b,dln,mu,offset,bias,axis,.true.,status)
     end subroutine ifht_nd
 
-    subroutine hankel_nd(a,b,dln,mu,offset,bias,axis,inverse,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: a(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: b(..) !! expected result shape
+    recursive subroutine hankel_nd(a,b,dln,mu,offset,bias,axis,inverse,status)
+        !! Apply one reusable FFTLog coefficient/plan setup to independent axis lines.
+        !! r=rank(a)=rank(b) is in 1..15; di=size(a,i)>=0; input and output shapes must agree.
+        !! The selected one-based axis defaults to r and has positive length; other axes may be empty.
+        real(dp), contiguous, target, intent(in) :: a(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: b(..) !! shape (d1,...,dr); expected result shape
         real(dp), intent(in) :: dln !! logarithmic spacing
         real(dp), intent(in) :: mu !! Bessel order
         real(dp), optional, intent(in) :: offset !! log center product
@@ -125,9 +135,11 @@ contains
         if (present(status)) status = code
     end subroutine hankel_nd
 
-    function fht(a,dln,mu,offset,bias,status) result(y)
-        implicit none
-        real(dp), intent(in) :: a(:) !! finite samples on a uniform logarithmic grid
+    recursive function fht(a,dln,mu,offset,bias,status) result(y)
+        !! Evaluate native fht and return an allocated result.
+        !! n=size(a)>=0; the transform preserves the supplied logarithmic-grid length.
+        !! Successful transforms require n>=1; the allocated result has n elements.
+        real(dp), intent(in) :: a(:) !! shape (n); finite samples on a uniform logarithmic grid
         real(dp), intent(in) :: dln !! finite nonzero natural-log grid spacing
         real(dp), intent(in) :: mu !! finite real Bessel order
         real(dp), optional, intent(in) :: offset !! log of grid center product, default 0
@@ -137,9 +149,11 @@ contains
         y = transform(a,dln,mu,offset,bias,.false.,status)
     end function fht
 
-    function ifht(a,dln,mu,offset,bias,status) result(y)
-        implicit none
-        real(dp), intent(in) :: a(:) !! finite Hankel coefficients on the logarithmic output grid
+    recursive function ifht(a,dln,mu,offset,bias,status) result(y)
+        !! Evaluate native ifht and return an allocated result.
+        !! n=size(a)>=0; the transform preserves the supplied logarithmic-grid length.
+        !! Successful transforms require n>=1; the allocated result has n elements.
+        real(dp), intent(in) :: a(:) !! shape (n); finite Hankel coefficients on the logarithmic output grid
         real(dp), intent(in) :: dln !! finite nonzero natural-log grid spacing
         real(dp), intent(in) :: mu !! finite real Bessel order of the forward transform
         real(dp), optional, intent(in) :: offset !! forward grid center log product, default 0
@@ -149,9 +163,10 @@ contains
         y = transform(a,dln,mu,offset,bias,.true.,status)
     end function ifht
 
-    function transform(a,dln,mu,offset,bias,inverse,status) result(y)
-        implicit none
-        real(dp), intent(in) :: a(:) !! finite logarithmically sampled data
+    recursive function transform(a,dln,mu,offset,bias,inverse,status) result(y)
+        !! Compute one native logarithmic-grid Hankel transform.
+        !! n=size(a)>=1 on success; the allocated result has n entries.
+        real(dp), intent(in) :: a(:) !! shape (n); finite logarithmically sampled data
         real(dp), intent(in) :: dln !! logarithmic spacing
         real(dp), intent(in) :: mu !! Bessel order
         real(dp), optional, intent(in) :: offset !! log grid center product
@@ -184,8 +199,7 @@ contains
         if (present(status)) status = code
     end function transform
 
-    subroutine parameters(n,dln,mu,offset,bias,q,shift,code)
-        implicit none
+    recursive subroutine parameters(n,dln,mu,offset,bias,q,shift,code)
         integer, intent(in) :: n !! positive transform length
         real(dp), intent(in) :: dln !! finite nonzero logarithmic spacing
         real(dp), intent(in) :: mu !! finite order
@@ -218,15 +232,16 @@ contains
         code = 0
     end subroutine parameters
 
-    subroutine coefficients(n,dln,mu,q,shift,inverse,weights,scale_log,code)
-        implicit none
+    recursive subroutine coefficients(n,dln,mu,q,shift,inverse,weights,scale_log,code)
+        !! Prepare normalized Mellin multipliers and their common logarithmic scale.
+        !! n>=1; weights is allocated with n entries; singular/range status retains native error behavior.
         integer, intent(in) :: n !! positive FFT length
         real(dp), intent(in) :: dln !! validated grid spacing
         real(dp), intent(in) :: mu !! validated Bessel order
         real(dp), intent(in) :: q !! validated bias exponent
         real(dp), intent(in) :: shift !! validated logarithmic offset
         logical, intent(in) :: inverse !! reciprocal conjugate multiplier when true
-        complex(dp), allocatable, intent(out) :: weights(:) !! normalized Hermitian multipliers
+        complex(dp), allocatable, intent(out) :: weights(:) !! shape (n); normalized Hermitian multipliers
         real(dp), intent(out) :: scale_log !! common logarithmic multiplier magnitude
         integer, intent(out) :: code !! completion code
         real(dp), allocatable :: logs(:), phases(:)
@@ -303,15 +318,16 @@ contains
         code = 0
     end subroutine coefficients
 
-    subroutine transform_line(a,b,dln,q,shift,inverse,weights,coefficient_scale,plan,code)
-        implicit none
-        real(dp), intent(in) :: a(:) !! finite input line
-        real(dp), intent(out) :: b(:) !! output line, defined on success
+    recursive subroutine transform_line(a,b,dln,q,shift,inverse,weights,coefficient_scale,plan,code)
+        !! Transform one logarithmic-grid line with precomputed coefficients and a local plan.
+        !! n=size(a)>=1; b and weights have n entries; the prepared plan length is also n.
+        real(dp), intent(in) :: a(:) !! shape (n); finite input line
+        real(dp), intent(out) :: b(:) !! shape (n); output line, defined on success
         real(dp), intent(in) :: dln !! validated grid spacing
         real(dp), intent(in) :: q !! validated bias
         real(dp), intent(in) :: shift !! validated offset
         logical, intent(in) :: inverse !! inverse transform when true
-        complex(dp), intent(in) :: weights(:) !! scaled multiplier spectrum
+        complex(dp), intent(in) :: weights(:) !! shape (n); scaled multiplier spectrum
         real(dp), intent(in) :: coefficient_scale !! common log multiplier scale
         type(fft_plan), intent(inout) :: plan !! local reusable Fourier plan
         integer, intent(out) :: code !! completion code
@@ -366,8 +382,7 @@ contains
         code = 0
     end subroutine transform_line
 
-    function fhtoffset(dln,mu,initial,bias,status) result(offset)
-        implicit none
+    recursive function fhtoffset(dln,mu,initial,bias,status) result(offset)
         real(dp), intent(in) :: dln !! finite nonzero logarithmic spacing
         real(dp), intent(in) :: mu !! finite real Bessel order
         real(dp), optional, intent(in) :: initial !! requested nearby offset, default 0

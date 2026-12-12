@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2957,
+    "array_adapters": 3026,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4255,
-    "python": 4149,
+    "exports": 4324,
+    "python": 4218,
     "scalar": 1192
   },
   "procedures": [
@@ -12712,6 +12712,420 @@
       "python": "fatiguelife.sf",
       "scalar": "scifort_fatiguelife_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_fft_hankel_fht",
+      "module": "scifort_fft_hankel_bridge",
+      "procedure": "fht",
+      "python": "fft_hankel.fht"
+    },
+    {
+      "array_adapter": "scifort_fft_hankel_fht_nd",
+      "module": "scifort_fft_hankel_bridge",
+      "procedure": "fht_nd",
+      "python": "fft_hankel.fht_nd"
+    },
+    {
+      "array_adapter": "scifort_fft_hankel_fhtoffset",
+      "module": "scifort_fft_hankel_bridge",
+      "procedure": "fhtoffset",
+      "python": "fft_hankel.fhtoffset"
+    },
+    {
+      "array_adapter": "scifort_fft_hankel_ifht",
+      "module": "scifort_fft_hankel_bridge",
+      "procedure": "ifht",
+      "python": "fft_hankel.ifht"
+    },
+    {
+      "array_adapter": "scifort_fft_hankel_ifht_nd",
+      "module": "scifort_fft_hankel_bridge",
+      "procedure": "ifht_nd",
+      "python": "fft_hankel.ifht_nd"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_dctn_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "dctn_complex",
+      "python": "fft_nd_complex.dctn_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_dctn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "dctn_real",
+      "python": "fft_nd_real.dctn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_dstn_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "dstn_complex",
+      "python": "fft_nd_complex.dstn_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_dstn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "dstn_real",
+      "python": "fft_nd_real.dstn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_fft2_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "fft2_complex",
+      "python": "fft_nd_complex.fft2_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_fft2_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "fft2_real",
+      "python": "fft_nd_real.fft2_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_fftn_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "fftn_complex",
+      "python": "fft_nd_complex.fftn_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_fftn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "fftn_real",
+      "python": "fft_nd_real.fftn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_fftshift_nd_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "fftshift_nd_complex",
+      "python": "fft_nd_complex.fftshift_nd_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_fftshift_nd_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "fftshift_nd_real",
+      "python": "fft_nd_real.fftshift_nd_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_hfft2_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "hfft2_complex",
+      "python": "fft_nd_complex.hfft2_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_hfft2_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "hfft2_real",
+      "python": "fft_nd_real.hfft2_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_hfftn_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "hfftn_complex",
+      "python": "fft_nd_complex.hfftn_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_hfftn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "hfftn_real",
+      "python": "fft_nd_real.hfftn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_idctn_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "idctn_complex",
+      "python": "fft_nd_complex.idctn_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_idctn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "idctn_real",
+      "python": "fft_nd_real.idctn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_idstn_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "idstn_complex",
+      "python": "fft_nd_complex.idstn_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_idstn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "idstn_real",
+      "python": "fft_nd_real.idstn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_ifft2_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "ifft2_complex",
+      "python": "fft_nd_complex.ifft2_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_ifft2_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "ifft2_real",
+      "python": "fft_nd_real.ifft2_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_ifftn_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "ifftn_complex",
+      "python": "fft_nd_complex.ifftn_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_ifftn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "ifftn_real",
+      "python": "fft_nd_real.ifftn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_ifftshift_nd_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "ifftshift_nd_complex",
+      "python": "fft_nd_complex.ifftshift_nd_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_ifftshift_nd_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "ifftshift_nd_real",
+      "python": "fft_nd_real.ifftshift_nd_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_ihfft2_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "ihfft2_real",
+      "python": "fft_nd_real.ihfft2_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_ihfftn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "ihfftn_real",
+      "python": "fft_nd_real.ihfftn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_irfft2_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "irfft2_complex",
+      "python": "fft_nd_complex.irfft2_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_irfft2_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "irfft2_real",
+      "python": "fft_nd_real.irfft2_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_complex_irfftn_complex",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "irfftn_complex",
+      "python": "fft_nd_complex.irfftn_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_irfftn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "irfftn_real",
+      "python": "fft_nd_real.irfftn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_rfft2_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "rfft2_real",
+      "python": "fft_nd_real.rfft2_real"
+    },
+    {
+      "array_adapter": "scifort_fft_nd_real_rfftn_real",
+      "module": "scifort_fft_nd_bridge",
+      "procedure": "rfftn_real",
+      "python": "fft_nd_real.rfftn_real"
+    },
+    {
+      "array_adapter": "scifort_fft_plan_clear",
+      "module": "scifort_fft_plan_bridge",
+      "procedure": "plan_clear",
+      "python": "fft_plans.plan_clear"
+    },
+    {
+      "array_adapter": "scifort_fft_plan_create",
+      "module": "scifort_fft_plan_bridge",
+      "procedure": "plan_create",
+      "python": "fft_plans.plan_create"
+    },
+    {
+      "array_adapter": "scifort_fft_plan_destroy",
+      "module": "scifort_fft_plan_bridge",
+      "procedure": "plan_destroy",
+      "python": "fft_plans.plan_destroy"
+    },
+    {
+      "array_adapter": "scifort_fft_plan_execute",
+      "module": "scifort_fft_plan_bridge",
+      "procedure": "plan_execute",
+      "python": "fft_plans.plan_execute"
+    },
+    {
+      "array_adapter": "scifort_fft_plan_initialize",
+      "module": "scifort_fft_plan_bridge",
+      "procedure": "plan_initialize",
+      "python": "fft_plans.plan_initialize"
+    },
+    {
+      "array_adapter": "scifort_fft_plan_length",
+      "module": "scifort_fft_plan_bridge",
+      "procedure": "plan_length",
+      "python": "fft_plans.plan_length"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_dct_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "dct_complex",
+      "python": "fft_vectors_complex.dct_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_dct_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "dct_real",
+      "python": "fft_vectors_real.dct_real"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_dst_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "dst_complex",
+      "python": "fft_vectors_complex.dst_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_dst_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "dst_real",
+      "python": "fft_vectors_real.dst_real"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_fft_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "fft_complex",
+      "python": "fft_vectors_complex.fft_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_fft_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "fft_real",
+      "python": "fft_vectors_real.fft_real"
+    },
+    {
+      "array_adapter": "scifort_fft_utilities_fftfreq",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "fftfreq",
+      "python": "fft_utilities.fftfreq"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_fftshift_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "fftshift_complex",
+      "python": "fft_vectors_complex.fftshift_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_fftshift_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "fftshift_real",
+      "python": "fft_vectors_real.fftshift_real"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_hfft_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "hfft_complex",
+      "python": "fft_vectors_complex.hfft_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_hfft_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "hfft_real",
+      "python": "fft_vectors_real.hfft_real"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_idct_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "idct_complex",
+      "python": "fft_vectors_complex.idct_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_idct_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "idct_real",
+      "python": "fft_vectors_real.idct_real"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_idst_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "idst_complex",
+      "python": "fft_vectors_complex.idst_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_idst_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "idst_real",
+      "python": "fft_vectors_real.idst_real"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_ifft_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "ifft_complex",
+      "python": "fft_vectors_complex.ifft_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_ifft_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "ifft_real",
+      "python": "fft_vectors_real.ifft_real"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_ifftshift_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "ifftshift_complex",
+      "python": "fft_vectors_complex.ifftshift_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_ifftshift_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "ifftshift_real",
+      "python": "fft_vectors_real.ifftshift_real"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_ihfft",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "ihfft",
+      "python": "fft_vectors_real.ihfft"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_complex_irfft_complex",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "irfft_complex",
+      "python": "fft_vectors_complex.irfft_complex"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_irfft_real",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "irfft_real",
+      "python": "fft_vectors_real.irfft_real"
+    },
+    {
+      "array_adapter": "scifort_fft_utilities_next_fast_len",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "next_fast_len",
+      "python": "fft_utilities.next_fast_len"
+    },
+    {
+      "array_adapter": "scifort_fft_utilities_prev_fast_len",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "prev_fast_len",
+      "python": "fft_utilities.prev_fast_len"
+    },
+    {
+      "array_adapter": "scifort_fft_vectors_real_rfft",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "rfft",
+      "python": "fft_vectors_real.rfft"
+    },
+    {
+      "array_adapter": "scifort_fft_utilities_rfftfreq",
+      "module": "scifort_fft_vectors_bridge",
+      "procedure": "rfftfreq",
+      "python": "fft_utilities.rfftfreq"
     },
     {
       "bulk": "scifort_fisk_cdf_vec_f64",

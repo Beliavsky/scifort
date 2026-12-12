@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4255 |
+| exports | 4324 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2957 |
+| array_adapters | 3026 |
 | elementwise | 1192 |
-| python | 4149 |
+| python | 4218 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1865,6 +1865,75 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_fatiguelife_probability_bridge | fatiguelife_pdf | scifort_fatiguelife_pdf_f64 | scifort_fatiguelife_pdf_vec_f64 |  | scifort_fatiguelife_pdf_elementwise_f64 | fatiguelife.pdf |
 | scifort_fatiguelife_probability_bridge | fatiguelife_ppf | scifort_fatiguelife_ppf_f64 | scifort_fatiguelife_ppf_vec_f64 |  | scifort_fatiguelife_ppf_elementwise_f64 | fatiguelife.ppf |
 | scifort_fatiguelife_probability_bridge | fatiguelife_sf | scifort_fatiguelife_sf_f64 | scifort_fatiguelife_sf_vec_f64 |  | scifort_fatiguelife_sf_elementwise_f64 | fatiguelife.sf |
+| scifort_fft_hankel_bridge | fht |  |  | scifort_fft_hankel_fht |  | fft_hankel.fht |
+| scifort_fft_hankel_bridge | fht_nd |  |  | scifort_fft_hankel_fht_nd |  | fft_hankel.fht_nd |
+| scifort_fft_hankel_bridge | fhtoffset |  |  | scifort_fft_hankel_fhtoffset |  | fft_hankel.fhtoffset |
+| scifort_fft_hankel_bridge | ifht |  |  | scifort_fft_hankel_ifht |  | fft_hankel.ifht |
+| scifort_fft_hankel_bridge | ifht_nd |  |  | scifort_fft_hankel_ifht_nd |  | fft_hankel.ifht_nd |
+| scifort_fft_nd_bridge | dctn_complex |  |  | scifort_fft_nd_complex_dctn_complex |  | fft_nd_complex.dctn_complex |
+| scifort_fft_nd_bridge | dctn_real |  |  | scifort_fft_nd_real_dctn_real |  | fft_nd_real.dctn_real |
+| scifort_fft_nd_bridge | dstn_complex |  |  | scifort_fft_nd_complex_dstn_complex |  | fft_nd_complex.dstn_complex |
+| scifort_fft_nd_bridge | dstn_real |  |  | scifort_fft_nd_real_dstn_real |  | fft_nd_real.dstn_real |
+| scifort_fft_nd_bridge | fft2_complex |  |  | scifort_fft_nd_complex_fft2_complex |  | fft_nd_complex.fft2_complex |
+| scifort_fft_nd_bridge | fft2_real |  |  | scifort_fft_nd_real_fft2_real |  | fft_nd_real.fft2_real |
+| scifort_fft_nd_bridge | fftn_complex |  |  | scifort_fft_nd_complex_fftn_complex |  | fft_nd_complex.fftn_complex |
+| scifort_fft_nd_bridge | fftn_real |  |  | scifort_fft_nd_real_fftn_real |  | fft_nd_real.fftn_real |
+| scifort_fft_nd_bridge | fftshift_nd_complex |  |  | scifort_fft_nd_complex_fftshift_nd_complex |  | fft_nd_complex.fftshift_nd_complex |
+| scifort_fft_nd_bridge | fftshift_nd_real |  |  | scifort_fft_nd_real_fftshift_nd_real |  | fft_nd_real.fftshift_nd_real |
+| scifort_fft_nd_bridge | hfft2_complex |  |  | scifort_fft_nd_complex_hfft2_complex |  | fft_nd_complex.hfft2_complex |
+| scifort_fft_nd_bridge | hfft2_real |  |  | scifort_fft_nd_real_hfft2_real |  | fft_nd_real.hfft2_real |
+| scifort_fft_nd_bridge | hfftn_complex |  |  | scifort_fft_nd_complex_hfftn_complex |  | fft_nd_complex.hfftn_complex |
+| scifort_fft_nd_bridge | hfftn_real |  |  | scifort_fft_nd_real_hfftn_real |  | fft_nd_real.hfftn_real |
+| scifort_fft_nd_bridge | idctn_complex |  |  | scifort_fft_nd_complex_idctn_complex |  | fft_nd_complex.idctn_complex |
+| scifort_fft_nd_bridge | idctn_real |  |  | scifort_fft_nd_real_idctn_real |  | fft_nd_real.idctn_real |
+| scifort_fft_nd_bridge | idstn_complex |  |  | scifort_fft_nd_complex_idstn_complex |  | fft_nd_complex.idstn_complex |
+| scifort_fft_nd_bridge | idstn_real |  |  | scifort_fft_nd_real_idstn_real |  | fft_nd_real.idstn_real |
+| scifort_fft_nd_bridge | ifft2_complex |  |  | scifort_fft_nd_complex_ifft2_complex |  | fft_nd_complex.ifft2_complex |
+| scifort_fft_nd_bridge | ifft2_real |  |  | scifort_fft_nd_real_ifft2_real |  | fft_nd_real.ifft2_real |
+| scifort_fft_nd_bridge | ifftn_complex |  |  | scifort_fft_nd_complex_ifftn_complex |  | fft_nd_complex.ifftn_complex |
+| scifort_fft_nd_bridge | ifftn_real |  |  | scifort_fft_nd_real_ifftn_real |  | fft_nd_real.ifftn_real |
+| scifort_fft_nd_bridge | ifftshift_nd_complex |  |  | scifort_fft_nd_complex_ifftshift_nd_complex |  | fft_nd_complex.ifftshift_nd_complex |
+| scifort_fft_nd_bridge | ifftshift_nd_real |  |  | scifort_fft_nd_real_ifftshift_nd_real |  | fft_nd_real.ifftshift_nd_real |
+| scifort_fft_nd_bridge | ihfft2_real |  |  | scifort_fft_nd_real_ihfft2_real |  | fft_nd_real.ihfft2_real |
+| scifort_fft_nd_bridge | ihfftn_real |  |  | scifort_fft_nd_real_ihfftn_real |  | fft_nd_real.ihfftn_real |
+| scifort_fft_nd_bridge | irfft2_complex |  |  | scifort_fft_nd_complex_irfft2_complex |  | fft_nd_complex.irfft2_complex |
+| scifort_fft_nd_bridge | irfft2_real |  |  | scifort_fft_nd_real_irfft2_real |  | fft_nd_real.irfft2_real |
+| scifort_fft_nd_bridge | irfftn_complex |  |  | scifort_fft_nd_complex_irfftn_complex |  | fft_nd_complex.irfftn_complex |
+| scifort_fft_nd_bridge | irfftn_real |  |  | scifort_fft_nd_real_irfftn_real |  | fft_nd_real.irfftn_real |
+| scifort_fft_nd_bridge | rfft2_real |  |  | scifort_fft_nd_real_rfft2_real |  | fft_nd_real.rfft2_real |
+| scifort_fft_nd_bridge | rfftn_real |  |  | scifort_fft_nd_real_rfftn_real |  | fft_nd_real.rfftn_real |
+| scifort_fft_plan_bridge | plan_clear |  |  | scifort_fft_plan_clear |  | fft_plans.plan_clear |
+| scifort_fft_plan_bridge | plan_create |  |  | scifort_fft_plan_create |  | fft_plans.plan_create |
+| scifort_fft_plan_bridge | plan_destroy |  |  | scifort_fft_plan_destroy |  | fft_plans.plan_destroy |
+| scifort_fft_plan_bridge | plan_execute |  |  | scifort_fft_plan_execute |  | fft_plans.plan_execute |
+| scifort_fft_plan_bridge | plan_initialize |  |  | scifort_fft_plan_initialize |  | fft_plans.plan_initialize |
+| scifort_fft_plan_bridge | plan_length |  |  | scifort_fft_plan_length |  | fft_plans.plan_length |
+| scifort_fft_vectors_bridge | dct_complex |  |  | scifort_fft_vectors_complex_dct_complex |  | fft_vectors_complex.dct_complex |
+| scifort_fft_vectors_bridge | dct_real |  |  | scifort_fft_vectors_real_dct_real |  | fft_vectors_real.dct_real |
+| scifort_fft_vectors_bridge | dst_complex |  |  | scifort_fft_vectors_complex_dst_complex |  | fft_vectors_complex.dst_complex |
+| scifort_fft_vectors_bridge | dst_real |  |  | scifort_fft_vectors_real_dst_real |  | fft_vectors_real.dst_real |
+| scifort_fft_vectors_bridge | fft_complex |  |  | scifort_fft_vectors_complex_fft_complex |  | fft_vectors_complex.fft_complex |
+| scifort_fft_vectors_bridge | fft_real |  |  | scifort_fft_vectors_real_fft_real |  | fft_vectors_real.fft_real |
+| scifort_fft_vectors_bridge | fftfreq |  |  | scifort_fft_utilities_fftfreq |  | fft_utilities.fftfreq |
+| scifort_fft_vectors_bridge | fftshift_complex |  |  | scifort_fft_vectors_complex_fftshift_complex |  | fft_vectors_complex.fftshift_complex |
+| scifort_fft_vectors_bridge | fftshift_real |  |  | scifort_fft_vectors_real_fftshift_real |  | fft_vectors_real.fftshift_real |
+| scifort_fft_vectors_bridge | hfft_complex |  |  | scifort_fft_vectors_complex_hfft_complex |  | fft_vectors_complex.hfft_complex |
+| scifort_fft_vectors_bridge | hfft_real |  |  | scifort_fft_vectors_real_hfft_real |  | fft_vectors_real.hfft_real |
+| scifort_fft_vectors_bridge | idct_complex |  |  | scifort_fft_vectors_complex_idct_complex |  | fft_vectors_complex.idct_complex |
+| scifort_fft_vectors_bridge | idct_real |  |  | scifort_fft_vectors_real_idct_real |  | fft_vectors_real.idct_real |
+| scifort_fft_vectors_bridge | idst_complex |  |  | scifort_fft_vectors_complex_idst_complex |  | fft_vectors_complex.idst_complex |
+| scifort_fft_vectors_bridge | idst_real |  |  | scifort_fft_vectors_real_idst_real |  | fft_vectors_real.idst_real |
+| scifort_fft_vectors_bridge | ifft_complex |  |  | scifort_fft_vectors_complex_ifft_complex |  | fft_vectors_complex.ifft_complex |
+| scifort_fft_vectors_bridge | ifft_real |  |  | scifort_fft_vectors_real_ifft_real |  | fft_vectors_real.ifft_real |
+| scifort_fft_vectors_bridge | ifftshift_complex |  |  | scifort_fft_vectors_complex_ifftshift_complex |  | fft_vectors_complex.ifftshift_complex |
+| scifort_fft_vectors_bridge | ifftshift_real |  |  | scifort_fft_vectors_real_ifftshift_real |  | fft_vectors_real.ifftshift_real |
+| scifort_fft_vectors_bridge | ihfft |  |  | scifort_fft_vectors_real_ihfft |  | fft_vectors_real.ihfft |
+| scifort_fft_vectors_bridge | irfft_complex |  |  | scifort_fft_vectors_complex_irfft_complex |  | fft_vectors_complex.irfft_complex |
+| scifort_fft_vectors_bridge | irfft_real |  |  | scifort_fft_vectors_real_irfft_real |  | fft_vectors_real.irfft_real |
+| scifort_fft_vectors_bridge | next_fast_len |  |  | scifort_fft_utilities_next_fast_len |  | fft_utilities.next_fast_len |
+| scifort_fft_vectors_bridge | prev_fast_len |  |  | scifort_fft_utilities_prev_fast_len |  | fft_utilities.prev_fast_len |
+| scifort_fft_vectors_bridge | rfft |  |  | scifort_fft_vectors_real_rfft |  | fft_vectors_real.rfft |
+| scifort_fft_vectors_bridge | rfftfreq |  |  | scifort_fft_utilities_rfftfreq |  | fft_utilities.rfftfreq |
 | scifort_fisk_probability_bridge | fisk_cdf | scifort_fisk_cdf_f64 | scifort_fisk_cdf_vec_f64 |  | scifort_fisk_cdf_elementwise_f64 | fisk.cdf |
 | scifort_fisk_probability_bridge | fisk_isf | scifort_fisk_isf_f64 | scifort_fisk_isf_vec_f64 |  | scifort_fisk_isf_elementwise_f64 | fisk.isf |
 | scifort_fisk_probability_bridge | fisk_logcdf | scifort_fisk_logcdf_f64 | scifort_fisk_logcdf_vec_f64 |  | scifort_fisk_logcdf_elementwise_f64 | fisk.logcdf |

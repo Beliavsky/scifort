@@ -1,0 +1,157 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/fft_vectors_bridge.f90",
+  "module": "scifort_fft_vectors_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_fft_utilities",
+  "header_guard": "SCIFORT_GENERATED_FFT_UTILITIES_H",
+  "functions": {},
+  "excluded": {
+    "fft_real": "Another typed transform group.",
+    "ifft_real": "Another typed transform group.",
+    "irfft_real": "Another typed transform group.",
+    "hfft_real": "Another typed transform group.",
+    "dct_real": "Another typed transform group.",
+    "idct_real": "Another typed transform group.",
+    "dst_real": "Another typed transform group.",
+    "idst_real": "Another typed transform group.",
+    "fftshift_real": "Another typed transform group.",
+    "ifftshift_real": "Another typed transform group.",
+    "rfft": "Another typed transform group.",
+    "ihfft": "Another typed transform group.",
+    "fft_complex": "Another typed transform group.",
+    "ifft_complex": "Another typed transform group.",
+    "irfft_complex": "Another typed transform group.",
+    "hfft_complex": "Another typed transform group.",
+    "dct_complex": "Another typed transform group.",
+    "idct_complex": "Another typed transform group.",
+    "dst_complex": "Another typed transform group.",
+    "idst_complex": "Another typed transform group.",
+    "fftshift_complex": "Another typed transform group.",
+    "ifftshift_complex": "Another typed transform group."
+  },
+  "subroutines": {
+    "fftfreq": {
+      "symbol": "scifort_fft_utilities_fftfreq",
+      "dimensions": [
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fftfreq with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "positive full transform length",
+        "d": "finite nonzero sample spacing, default 1",
+        "status": "0 success, 1 invalid/unrepresentable, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_d": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "d": "has_d"
+      }
+    },
+    "rfftfreq": {
+      "symbol": "scifort_fft_utilities_rfftfreq",
+      "dimensions": [
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rfftfreq with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "positive full transform length",
+        "d": "finite nonzero sample spacing, default 1",
+        "status": "0 success, 1 invalid/unrepresentable, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_d": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "d": "has_d"
+      }
+    },
+    "next_fast_len": {
+      "symbol": "scifort_fft_utilities_next_fast_len",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native next_fast_len with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "target": "positive minimum FFT length",
+        "real": "real transform flag; same backend radices for both",
+        "status": "0 success, 1 invalid or no representable length",
+        "value": "native result; exact-size caller buffer",
+        "has_real": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "real": "has_real"
+      },
+      "logical_inputs": {
+        "real": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    },
+    "prev_fast_len": {
+      "symbol": "scifort_fft_utilities_prev_fast_len",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native prev_fast_len with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "target": "positive maximum FFT length",
+        "real": "real transform flag; same backend radices for both",
+        "status": "0 success, 1 invalid target",
+        "value": "native result; exact-size caller buffer",
+        "has_real": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "real": "has_real"
+      },
+      "logical_inputs": {
+        "real": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {
+    "n_output": "candidate n_output extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/fft_utilities_generated.f90",
+    "header": "include/scifort_generated_fft_utilities.h",
+    "coverage": "bindings/cabi_config/fft_utilities_coverage.json",
+    "shape_documentation": "docs/fft_utilities_shapes.md"
+  }
+}

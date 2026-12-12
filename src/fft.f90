@@ -117,12 +117,19 @@ module scifort_fft
 
 contains
 
-    subroutine fft2_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine fft2_real(x,y,s,axes,norm,status)
+        !! Apply native fft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -134,12 +141,19 @@ contains
         call fftn(x,y,s,selected,norm,status)
     end subroutine fft2_real
 
-    subroutine fft2_complex(x,y,s,axes,norm,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine fft2_complex(x,y,s,axes,norm,status)
+        !! Apply native fft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -151,12 +165,19 @@ contains
         call fftn(x,y,s,selected,norm,status)
     end subroutine fft2_complex
 
-    subroutine ifft2_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine ifft2_real(x,y,s,axes,norm,status)
+        !! Apply native ifft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -168,12 +189,19 @@ contains
         call ifftn(x,y,s,selected,norm,status)
     end subroutine ifft2_real
 
-    subroutine ifft2_complex(x,y,s,axes,norm,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine ifft2_complex(x,y,s,axes,norm,status)
+        !! Apply native ifft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -185,12 +213,20 @@ contains
         call ifftn(x,y,s,selected,norm,status)
     end subroutine ifft2_complex
 
-    subroutine rfft2_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine rfft2_real(x,y,s,axes,norm,status)
+        !! Apply native rfft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! On the final selected axis output length is floor(full_length/2)+1; q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -202,12 +238,20 @@ contains
         call rfftn(x,y,s,selected,norm,status)
     end subroutine rfft2_real
 
-    subroutine irfft2_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine irfft2_real(x,y,s,axes,norm,status)
+        !! Apply native irfft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Without s, the final selected full length is 2*(input_extent-1); q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -219,12 +263,20 @@ contains
         call irfftn(x,y,s,selected,norm,status)
     end subroutine irfft2_real
 
-    subroutine irfft2_complex(x,y,s,axes,norm,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine irfft2_complex(x,y,s,axes,norm,status)
+        !! Apply native irfft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Without s, the final selected full length is 2*(input_extent-1); q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -236,12 +288,20 @@ contains
         call irfftn(x,y,s,selected,norm,status)
     end subroutine irfft2_complex
 
-    subroutine hfft2_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine hfft2_real(x,y,s,axes,norm,status)
+        !! Apply native hfft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Without s, the final selected full length is 2*(input_extent-1); q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -253,12 +313,20 @@ contains
         call hfftn(x,y,s,selected,norm,status)
     end subroutine hfft2_real
 
-    subroutine hfft2_complex(x,y,s,axes,norm,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine hfft2_complex(x,y,s,axes,norm,status)
+        !! Apply native hfft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Without s, the final selected full length is 2*(input_extent-1); q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -270,12 +338,20 @@ contains
         call hfftn(x,y,s,selected,norm,status)
     end subroutine hfft2_complex
 
-    subroutine ihfft2_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 2-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! two positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! two distinct one-based axes; default last two
+    recursive subroutine ihfft2_real(x,y,s,axes,norm,status)
+        !! Apply native ihfft2 using caller-provided multidimensional output.
+        !! r=rank(x) is in 2..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! Each present s/axes vector has exactly two entries; default axes are r-1,r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! On the final selected axis output length is floor(full_length/2)+1; q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 2-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (2); two positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (2); two distinct one-based axes; default last two
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         integer :: selected(2)
@@ -288,8 +364,7 @@ contains
     end subroutine ihfft2_real
 
 
-    function next_fast_len(target,real,status) result(length)
-        implicit none
+    recursive function next_fast_len(target,real,status) result(length)
         integer, intent(in) :: target !! positive minimum FFT length
         logical, optional, intent(in) :: real !! real transform flag; same backend radices for both
         integer, optional, intent(out) :: status !! 0 success, 1 invalid or no representable length
@@ -301,8 +376,7 @@ contains
         end if
     end function next_fast_len
 
-    function prev_fast_len(target,real,status) result(length)
-        implicit none
+    recursive function prev_fast_len(target,real,status) result(length)
         integer, intent(in) :: target !! positive maximum FFT length
         logical, optional, intent(in) :: real !! real transform flag; same backend radices for both
         integer, optional, intent(out) :: status !! 0 success, 1 invalid target
@@ -314,8 +388,7 @@ contains
         end if
     end function prev_fast_len
 
-    pure function fast_length(target,upward) result(best)
-        implicit none
+    recursive pure function fast_length(target,upward) result(best)
         integer, intent(in) :: target !! positive search boundary
         logical, intent(in) :: upward !! smallest length at least target, otherwise largest below
         integer :: best, p7, p5, p3, candidate, limit
@@ -358,11 +431,15 @@ contains
         end do
     end function fast_length
 
-    subroutine fftshift_nd_real(x,y,axes,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! rank 1-15 data; nonfinite entries preserved
-        real(dp), contiguous, target, intent(out) :: y(..) !! output with same shape; must not overlap x
-        integer, optional, intent(in) :: axes(:) !! distinct positive one-based axes, default all
+    recursive subroutine fftshift_nd_real(x,y,axes,status)
+        !! Apply native fftshift_nd using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else r; 0<=q<=r; empty axes means no permutation.
+        !! Axes are distinct one-based indices in 1..r.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); rank 1-15 data; nonfinite entries preserved
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (d1,...,dr); output with same shape; must not overlap x
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct positive one-based axes, default all
         integer, optional, intent(out) :: status !! 0 success, 1 invalid shape/axes, 2 allocation failure
         real(dp), pointer :: input(:), output(:)
         integer, allocatable :: permutation(:)
@@ -382,11 +459,15 @@ contains
         if (present(status)) status = code
     end subroutine fftshift_nd_real
 
-    subroutine fftshift_nd_complex(x,y,axes,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! rank 1-15 data; nonfinite entries preserved
-        complex(dp), contiguous, target, intent(out) :: y(..) !! output with same shape; must not overlap x
-        integer, optional, intent(in) :: axes(:) !! distinct positive one-based axes, default all
+    recursive subroutine fftshift_nd_complex(x,y,axes,status)
+        !! Apply native fftshift_nd using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else r; 0<=q<=r; empty axes means no permutation.
+        !! Axes are distinct one-based indices in 1..r.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); rank 1-15 data; nonfinite entries preserved
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (d1,...,dr); output with same shape; must not overlap x
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct positive one-based axes, default all
         integer, optional, intent(out) :: status !! 0 success, 1 invalid shape/axes, 2 allocation failure
         complex(dp), pointer :: input(:), output(:)
         integer, allocatable :: permutation(:)
@@ -406,11 +487,15 @@ contains
         if (present(status)) status = code
     end subroutine fftshift_nd_complex
 
-    subroutine ifftshift_nd_real(x,y,axes,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! rank 1-15 data; nonfinite entries preserved
-        real(dp), contiguous, target, intent(out) :: y(..) !! output with same shape; must not overlap x
-        integer, optional, intent(in) :: axes(:) !! distinct positive one-based axes, default all
+    recursive subroutine ifftshift_nd_real(x,y,axes,status)
+        !! Apply native ifftshift_nd using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else r; 0<=q<=r; empty axes means no permutation.
+        !! Axes are distinct one-based indices in 1..r.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); rank 1-15 data; nonfinite entries preserved
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (d1,...,dr); output with same shape; must not overlap x
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct positive one-based axes, default all
         integer, optional, intent(out) :: status !! 0 success, 1 invalid shape/axes, 2 allocation failure
         real(dp), pointer :: input(:), output(:)
         integer, allocatable :: permutation(:)
@@ -430,11 +515,15 @@ contains
         if (present(status)) status = code
     end subroutine ifftshift_nd_real
 
-    subroutine ifftshift_nd_complex(x,y,axes,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! rank 1-15 data; nonfinite entries preserved
-        complex(dp), contiguous, target, intent(out) :: y(..) !! output with same shape; must not overlap x
-        integer, optional, intent(in) :: axes(:) !! distinct positive one-based axes, default all
+    recursive subroutine ifftshift_nd_complex(x,y,axes,status)
+        !! Apply native ifftshift_nd using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else r; 0<=q<=r; empty axes means no permutation.
+        !! Axes are distinct one-based indices in 1..r.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); rank 1-15 data; nonfinite entries preserved
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (d1,...,dr); output with same shape; must not overlap x
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct positive one-based axes, default all
         integer, optional, intent(out) :: status !! 0 success, 1 invalid shape/axes, 2 allocation failure
         complex(dp), pointer :: input(:), output(:)
         integer, allocatable :: permutation(:)
@@ -454,12 +543,14 @@ contains
         if (present(status)) status = code
     end subroutine ifftshift_nd_complex
 
-    subroutine shift_permutation(dims,axes,inverse,permutation,code)
-        implicit none
-        integer, intent(in) :: dims(:) !! nonnegative array extents
-        integer, optional, intent(in) :: axes(:) !! distinct positive one-based axes
+    recursive subroutine shift_permutation(dims,axes,inverse,permutation,code)
+        !! Construct a Fortran-order source permutation for selected-axis shifts.
+        !! r=size(dims) is in 1..15; dims>=0; q=size(axes) when present, otherwise r.
+        !! 0<=q<=r; axes are distinct in 1..r; successful permutation length is product(dims).
+        integer, intent(in) :: dims(:) !! shape (r); nonnegative array extents
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct positive one-based axes
         logical, intent(in) :: inverse !! inverse shift when true
-        integer, allocatable, intent(out) :: permutation(:) !! source indices in Fortran order
+        integer, allocatable, intent(out) :: permutation(:) !! shape (product(dims)); source indices in Fortran order
         integer, intent(out) :: code !! completion status
         logical :: selected(15)
         integer :: r, count, i, axis, k, q, coord, source, stride, amount, ierr
@@ -512,12 +603,19 @@ contains
     end subroutine shift_permutation
 
 
-    subroutine fftn_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine fftn_real(x,y,s,axes,norm,status)
+        !! Apply native fftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         real(dp), pointer :: input(:)
@@ -539,12 +637,19 @@ contains
         if (present(status)) status = code
     end subroutine fftn_real
 
-    subroutine fftn_complex(x,y,s,axes,norm,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine fftn_complex(x,y,s,axes,norm,status)
+        !! Apply native fftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         complex(dp), pointer :: input(:)
@@ -566,12 +671,19 @@ contains
         if (present(status)) status = code
     end subroutine fftn_complex
 
-    subroutine ifftn_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine ifftn_real(x,y,s,axes,norm,status)
+        !! Apply native ifftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         real(dp), pointer :: input(:)
@@ -593,12 +705,19 @@ contains
         if (present(status)) status = code
     end subroutine ifftn_real
 
-    subroutine ifftn_complex(x,y,s,axes,norm,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine ifftn_complex(x,y,s,axes,norm,status)
+        !! Apply native ifftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         complex(dp), pointer :: input(:)
@@ -620,12 +739,20 @@ contains
         if (present(status)) status = code
     end subroutine ifftn_complex
 
-    subroutine rfftn_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine rfftn_real(x,y,s,axes,norm,status)
+        !! Apply native rfftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! On the final selected axis output length is floor(full_length/2)+1; q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         real(dp), pointer :: input(:)
@@ -647,12 +774,20 @@ contains
         if (present(status)) status = code
     end subroutine rfftn_real
 
-    subroutine irfftn_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine irfftn_real(x,y,s,axes,norm,status)
+        !! Apply native irfftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Without s, the final selected full length is 2*(input_extent-1); q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         real(dp), pointer :: input(:)
@@ -674,12 +809,20 @@ contains
         if (present(status)) status = code
     end subroutine irfftn_real
 
-    subroutine irfftn_complex(x,y,s,axes,norm,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine irfftn_complex(x,y,s,axes,norm,status)
+        !! Apply native irfftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Without s, the final selected full length is 2*(input_extent-1); q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         complex(dp), pointer :: input(:)
@@ -701,12 +844,20 @@ contains
         if (present(status)) status = code
     end subroutine irfftn_complex
 
-    subroutine hfftn_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine hfftn_real(x,y,s,axes,norm,status)
+        !! Apply native hfftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Without s, the final selected full length is 2*(input_extent-1); q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         real(dp), pointer :: input(:)
@@ -728,12 +879,20 @@ contains
         if (present(status)) status = code
     end subroutine hfftn_real
 
-    subroutine hfftn_complex(x,y,s,axes,norm,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine hfftn_complex(x,y,s,axes,norm,status)
+        !! Apply native hfftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Without s, the final selected full length is 2*(input_extent-1); q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         complex(dp), pointer :: input(:)
@@ -755,12 +914,20 @@ contains
         if (present(status)) status = code
     end subroutine hfftn_complex
 
-    subroutine ihfftn_real(x,y,s,axes,norm,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+    recursive subroutine ihfftn_real(x,y,s,axes,norm,status)
+        !! Apply native ihfftn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! On the final selected axis output length is floor(full_length/2)+1; q>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
         real(dp), pointer :: input(:)
@@ -782,13 +949,21 @@ contains
         if (present(status)) status = code
     end subroutine ihfftn_real
 
-    subroutine dctn_real(x,y,type,s,axes,norm,orthogonalize,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
+    recursive subroutine dctn_real(x,y,type,s,axes,norm,orthogonalize,status)
+        !! Apply native dctn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! DCT type I requires every selected length>=2; other types require length>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
         integer, optional, intent(in) :: type !! type 1, 2 (default), 3, or 4
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         logical, optional, intent(in) :: orthogonalize !! default true only for norm=ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -811,13 +986,21 @@ contains
         if (present(status)) status = code
     end subroutine dctn_real
 
-    subroutine dctn_complex(x,y,type,s,axes,norm,orthogonalize,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
+    recursive subroutine dctn_complex(x,y,type,s,axes,norm,orthogonalize,status)
+        !! Apply native dctn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! DCT type I requires every selected length>=2; other types require length>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
         integer, optional, intent(in) :: type !! type 1, 2 (default), 3, or 4
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         logical, optional, intent(in) :: orthogonalize !! default true only for norm=ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -840,13 +1023,21 @@ contains
         if (present(status)) status = code
     end subroutine dctn_complex
 
-    subroutine idctn_real(x,y,type,s,axes,norm,orthogonalize,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
+    recursive subroutine idctn_real(x,y,type,s,axes,norm,orthogonalize,status)
+        !! Apply native idctn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! DCT type I requires every selected length>=2; other types require length>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
         integer, optional, intent(in) :: type !! type 1, 2 (default), 3, or 4
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         logical, optional, intent(in) :: orthogonalize !! default true only for norm=ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -869,13 +1060,21 @@ contains
         if (present(status)) status = code
     end subroutine idctn_real
 
-    subroutine idctn_complex(x,y,type,s,axes,norm,orthogonalize,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
+    recursive subroutine idctn_complex(x,y,type,s,axes,norm,orthogonalize,status)
+        !! Apply native idctn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! DCT type I requires every selected length>=2; other types require length>=1.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
         integer, optional, intent(in) :: type !! type 1, 2 (default), 3, or 4
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         logical, optional, intent(in) :: orthogonalize !! default true only for norm=ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -898,13 +1097,20 @@ contains
         if (present(status)) status = code
     end subroutine idctn_complex
 
-    subroutine dstn_real(x,y,type,s,axes,norm,orthogonalize,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
+    recursive subroutine dstn_real(x,y,type,s,axes,norm,orthogonalize,status)
+        !! Apply native dstn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
         integer, optional, intent(in) :: type !! type 1, 2 (default), 3, or 4
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         logical, optional, intent(in) :: orthogonalize !! default true only for norm=ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -927,13 +1133,20 @@ contains
         if (present(status)) status = code
     end subroutine dstn_real
 
-    subroutine dstn_complex(x,y,type,s,axes,norm,orthogonalize,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
+    recursive subroutine dstn_complex(x,y,type,s,axes,norm,orthogonalize,status)
+        !! Apply native dstn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
         integer, optional, intent(in) :: type !! type 1, 2 (default), 3, or 4
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         logical, optional, intent(in) :: orthogonalize !! default true only for norm=ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -956,13 +1169,20 @@ contains
         if (present(status)) status = code
     end subroutine dstn_complex
 
-    subroutine idstn_real(x,y,type,s,axes,norm,orthogonalize,status)
-        implicit none
-        real(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        real(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
+    recursive subroutine idstn_real(x,y,type,s,axes,norm,orthogonalize,status)
+        !! Apply native idstn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
         integer, optional, intent(in) :: type !! type 1, 2 (default), 3, or 4
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         logical, optional, intent(in) :: orthogonalize !! default true only for norm=ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -985,13 +1205,20 @@ contains
         if (present(status)) status = code
     end subroutine idstn_real
 
-    subroutine idstn_complex(x,y,type,s,axes,norm,orthogonalize,status)
-        implicit none
-        complex(dp), contiguous, target, intent(in) :: x(..) !! finite rank 1-15 input
-        complex(dp), contiguous, target, intent(out) :: y(..) !! preallocated expected result shape
+    recursive subroutine idstn_complex(x,y,type,s,axes,norm,orthogonalize,status)
+        !! Apply native idstn using caller-provided multidimensional output.
+        !! r=rank(x) is in 1..15; di=size(x,i)>=0; output rank also equals r.
+        !! Empty extents are permitted where the selected operation has no active zero-length transform.
+        !! q=size(axes) if present, else size(s) if present, else r; 0<=q<=r.
+        !! Axes are distinct one-based indices in 1..r.
+        !! s, when present, supplies positive full lengths in axes order; all selected lengths are positive.
+        !! ei=di on unselected axes and the requested full length on selected axes.
+        !! Input, output and intermediate counts must fit default-integer indexing.
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (d1,...,dr); finite rank 1-15 input
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (e1,...,er); preallocated expected result shape
         integer, optional, intent(in) :: type !! type 1, 2 (default), 3, or 4
-        integer, optional, intent(in) :: s(:) !! positive full lengths in axes order
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes; default last size(s) or all
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full lengths in axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes; default last size(s) or all
         character(*), optional, intent(in) :: norm !! backward (default), forward, or ortho
         logical, optional, intent(in) :: orthogonalize !! default true only for norm=ortho
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1015,15 +1242,18 @@ contains
     end subroutine idstn_complex
 
 
-    subroutine nd_transform(x,xdims,ydims,y,op,s,axes,norm,code,type,orthogonalize)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! flattened finite input in Fortran element order
-        integer, intent(in) :: xdims(:) !! input extents
-        integer, intent(in) :: ydims(:) !! caller-provided output extents
-        complex(dp), allocatable, intent(out) :: y(:) !! flattened result on success
+    recursive subroutine nd_transform(x,xdims,ydims,y,op,s,axes,norm,code,type,orthogonalize)
+        !! Apply a sequence of native axis transforms to flattened column-major storage.
+        !! r=size(xdims) is in 1..15; q=size(axes), else size(s), else r; 0<=q<=r.
+        !! Both extent vectors have nonnegative entries; output shape describes successful allocation.
+        !! Selected axes are distinct in 1..r; positive s values and inferred lengths define output geometry.
+        complex(dp), intent(in) :: x(:) !! shape (product(xdims)); flattened finite input in Fortran element order
+        integer, intent(in) :: xdims(:) !! shape (r); input extents
+        integer, intent(in) :: ydims(:) !! shape (r); caller-provided output extents
+        complex(dp), allocatable, intent(out) :: y(:) !! shape (product(ydims)); flattened result on success
         integer, intent(in) :: op !! 1-6 Fourier pairs, 7-10 cosine/sine pairs
-        integer, optional, intent(in) :: s(:) !! positive full transform lengths
-        integer, optional, intent(in) :: axes(:) !! distinct one-based axes
+        integer, optional, intent(in) :: s(:) !! shape (q); positive full transform lengths
+        integer, optional, intent(in) :: axes(:) !! shape (q); distinct one-based axes
         character(*), optional, intent(in) :: norm !! normalization name
         integer, intent(out) :: code !! completion status
         integer, optional, intent(in) :: type !! cosine/sine type, default 2
@@ -1118,8 +1348,7 @@ contains
         code = fft_status_success
     end subroutine nd_transform
 
-    pure logical function valid_nd_size(dims) result(valid)
-        implicit none
+    recursive pure logical function valid_nd_size(dims) result(valid)
         integer, intent(in) :: dims(:) !! nonnegative extents
         integer :: total, i
         valid = .false.
@@ -1136,10 +1365,12 @@ contains
         valid = .true.
     end function valid_nd_size
 
-    subroutine nd_axis(values,dims,axis,n,op,mode,norm,kind,orthogonalize,code)
-        implicit none
-        complex(dp), allocatable, intent(inout) :: values(:) !! flattened input and result
-        integer, intent(inout) :: dims(:) !! extents updated after this transform
+    recursive subroutine nd_axis(values,dims,axis,n,op,mode,norm,kind,orthogonalize,code)
+        !! Crop/pad and transform each line along one selected dimension.
+        !! r=size(dims) is in 1..15; 1<=axis<=r; n>=1 is the requested full length.
+        !! values has product(dims) entries on entry and after success, with dims(axis) updated.
+        complex(dp), allocatable, intent(inout) :: values(:) !! shape (product(dims)); flattened input and result
+        integer, intent(inout) :: dims(:) !! shape (r); extents updated after this transform
         integer, intent(in) :: axis !! one-based transform dimension
         integer, intent(in) :: n !! positive full transform length
         integer, intent(in) :: op !! transform selector
@@ -1220,9 +1451,11 @@ contains
         code = fft_status_success
     end subroutine nd_axis
 
-    function fft_real(x,n,norm,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite input samples; strided sections supported
+    recursive function fft_real(x,n,norm,status) result(y)
+        !! Evaluate native fft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite input samples; strided sections supported
         integer, intent(in), optional :: n !! positive transform length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1232,9 +1465,11 @@ contains
         if (present(status)) status = code
     end function fft_real
 
-    function fft_complex(x,n,norm,status) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite input samples; strided sections supported
+    recursive function fft_complex(x,n,norm,status) result(y)
+        !! Evaluate native fft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite input samples; strided sections supported
         integer, intent(in), optional :: n !! positive transform length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1244,9 +1479,11 @@ contains
         if (present(status)) status = code
     end function fft_complex
 
-    function ifft_real(x,n,norm,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite input samples; strided sections supported
+    recursive function ifft_real(x,n,norm,status) result(y)
+        !! Evaluate native ifft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite input samples; strided sections supported
         integer, intent(in), optional :: n !! positive transform length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1256,9 +1493,11 @@ contains
         if (present(status)) status = code
     end function ifft_real
 
-    function ifft_complex(x,n,norm,status) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite input samples; strided sections supported
+    recursive function ifft_complex(x,n,norm,status) result(y)
+        !! Evaluate native ifft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite input samples; strided sections supported
         integer, intent(in), optional :: n !! positive transform length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1268,9 +1507,10 @@ contains
         if (present(status)) status = code
     end function ifft_complex
 
-    function complex_transform(x,n,norm,inverse,code) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite complex input
+    recursive function complex_transform(x,n,norm,inverse,code) result(y)
+        !! Evaluate one native transform after length and parameter validation.
+        !! n_input=size(x)>=0; cropping/padding permits input length to differ from requested positive output length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite complex input
         integer, intent(in), optional :: n !! requested positive output length
         character(*), intent(in), optional :: norm !! normalization name
         logical, intent(in) :: inverse !! select the positive-exponent transform
@@ -1295,9 +1535,10 @@ contains
         call move_alloc(work,y)
     end function complex_transform
 
-    subroutine apply_fft(values,inverse,mode,code)
-        implicit none
-        complex(dp), intent(inout) :: values(:) !! input samples, transformed in place
+    recursive subroutine apply_fft(values,inverse,mode,code)
+        !! Apply a call-local Fourier plan with the requested normalization.
+        !! n=size(values)>=1 on successful calls; the input is overwritten with its transform.
+        complex(dp), intent(inout) :: values(:) !! shape (n); input samples, transformed in place
         logical, intent(in) :: inverse !! positive exponent when true
         integer, intent(in) :: mode !! 0 backward, 1 ortho, 2 forward
         integer, intent(out) :: code !! completion status
@@ -1316,8 +1557,7 @@ contains
         code = fft_status_success
     end subroutine apply_fft
 
-    pure integer function normalization(norm) result(mode)
-        implicit none
+    recursive pure integer function normalization(norm) result(mode)
         character(*), intent(in), optional :: norm !! normalization name, default backward
         mode = 0
         if (.not. present(norm)) return
@@ -1333,8 +1573,7 @@ contains
         end select
     end function normalization
 
-    pure function transform_scale(length,mode,inverse) result(factor)
-        implicit none
+    recursive pure function transform_scale(length,mode,inverse) result(factor)
         real(dp), intent(in) :: length !! positive logical transform length
         integer, intent(in) :: mode !! validated normalization code
         logical, intent(in) :: inverse !! select inverse normalization
@@ -1347,15 +1586,16 @@ contains
         end if
     end function transform_scale
 
-    pure logical function finite_complex(x) result(valid)
-        implicit none
+    recursive pure logical function finite_complex(x) result(valid)
         complex(dp), intent(in) :: x(:) !! complex samples to validate
         valid = all(ieee_is_finite(real(x,dp))) .and. all(ieee_is_finite(aimag(x)))
     end function finite_complex
 
-    function rfft(x,n,norm,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite real input samples
+    recursive function rfft(x,n,norm,status) result(y)
+        !! Evaluate native rfft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The positive full transform length defaults to input length; result length is floor(full_length/2)+1.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite real input samples
         integer, intent(in), optional :: n !! positive full transform length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1367,9 +1607,11 @@ contains
         if (present(status)) status = code
     end function rfft
 
-    function ihfft(x,n,norm,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite real input samples
+    recursive function ihfft(x,n,norm,status) result(y)
+        !! Evaluate native ihfft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The positive full transform length defaults to input length; result length is floor(full_length/2)+1.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite real input samples
         integer, intent(in), optional :: n !! positive full transform length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1381,9 +1623,11 @@ contains
         if (present(status)) status = code
     end function ihfft
 
-    function irfft_real(x,n,norm,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite nonnegative-index half of a Hermitian sequence
+    recursive function irfft_real(x,n,norm,status) result(y)
+        !! Evaluate native irfft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! Full result length defaults to 2*(n-1); explicit positive n selects the full output length.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite nonnegative-index half of a Hermitian sequence
         integer, intent(in), optional :: n !! positive full output length; default 2*(size(x)-1)
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1393,9 +1637,11 @@ contains
         if (present(status)) status = code
     end function irfft_real
 
-    function irfft_complex(x,n,norm,status) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite nonnegative-index half of a Hermitian sequence
+    recursive function irfft_complex(x,n,norm,status) result(y)
+        !! Evaluate native irfft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! Full result length defaults to 2*(n-1); explicit positive n selects the full output length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite nonnegative-index half of a Hermitian sequence
         integer, intent(in), optional :: n !! positive full output length; default 2*(size(x)-1)
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1405,9 +1651,11 @@ contains
         if (present(status)) status = code
     end function irfft_complex
 
-    function hfft_real(x,n,norm,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite nonnegative-index half of a Hermitian sequence
+    recursive function hfft_real(x,n,norm,status) result(y)
+        !! Evaluate native hfft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! Full result length defaults to 2*(n-1); explicit positive n selects the full output length.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite nonnegative-index half of a Hermitian sequence
         integer, intent(in), optional :: n !! positive full output length; default 2*(size(x)-1)
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1417,9 +1665,11 @@ contains
         if (present(status)) status = code
     end function hfft_real
 
-    function hfft_complex(x,n,norm,status) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite nonnegative-index half of a Hermitian sequence
+    recursive function hfft_complex(x,n,norm,status) result(y)
+        !! Evaluate native hfft and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! Full result length defaults to 2*(n-1); explicit positive n selects the full output length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite nonnegative-index half of a Hermitian sequence
         integer, intent(in), optional :: n !! positive full output length; default 2*(size(x)-1)
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 setup failure
@@ -1429,9 +1679,10 @@ contains
         if (present(status)) status = code
     end function hfft_complex
 
-    function hermitian_transform(x,n,norm,inverse,code) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! supplied half sequence, cropped or padded
+    recursive function hermitian_transform(x,n,norm,inverse,code) result(y)
+        !! Evaluate one native transform after length and parameter validation.
+        !! n_input=size(x)>=0; cropping/padding permits input length to differ from requested positive output length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); supplied half sequence, cropped or padded
         integer, intent(in), optional :: n !! full output length; required for odd lengths
         character(*), intent(in), optional :: norm !! normalization name
         logical, intent(in) :: inverse !! select irfft rather than hfft
@@ -1467,9 +1718,11 @@ contains
         if (code == fft_status_success) y = real(work,dp)
     end function hermitian_transform
 
-    function dct_real(x,type,n,norm,orthogonalize,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite real or complex input samples
+    recursive function dct_real(x,type,n,norm,orthogonalize,status) result(y)
+        !! Evaluate native dct and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite real or complex input samples
         integer, intent(in), optional :: type !! transform type 1, 2 (default), 3, or 4
         integer, intent(in), optional :: n !! positive output length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
@@ -1483,9 +1736,11 @@ contains
         if (present(status)) status = code
     end function dct_real
 
-    function dct_complex(x,type,n,norm,orthogonalize,status) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite real or complex input samples
+    recursive function dct_complex(x,type,n,norm,orthogonalize,status) result(y)
+        !! Evaluate native dct and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite real or complex input samples
         integer, intent(in), optional :: type !! transform type 1, 2 (default), 3, or 4
         integer, intent(in), optional :: n !! positive output length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
@@ -1497,9 +1752,11 @@ contains
         if (present(status)) status = code
     end function dct_complex
 
-    function idct_real(x,type,n,norm,orthogonalize,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite real or complex input samples
+    recursive function idct_real(x,type,n,norm,orthogonalize,status) result(y)
+        !! Evaluate native idct and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite real or complex input samples
         integer, intent(in), optional :: type !! transform type 1, 2 (default), 3, or 4
         integer, intent(in), optional :: n !! positive output length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
@@ -1513,9 +1770,11 @@ contains
         if (present(status)) status = code
     end function idct_real
 
-    function idct_complex(x,type,n,norm,orthogonalize,status) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite real or complex input samples
+    recursive function idct_complex(x,type,n,norm,orthogonalize,status) result(y)
+        !! Evaluate native idct and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite real or complex input samples
         integer, intent(in), optional :: type !! transform type 1, 2 (default), 3, or 4
         integer, intent(in), optional :: n !! positive output length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
@@ -1527,9 +1786,11 @@ contains
         if (present(status)) status = code
     end function idct_complex
 
-    function dst_real(x,type,n,norm,orthogonalize,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite real or complex input samples
+    recursive function dst_real(x,type,n,norm,orthogonalize,status) result(y)
+        !! Evaluate native dst and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite real or complex input samples
         integer, intent(in), optional :: type !! transform type 1, 2 (default), 3, or 4
         integer, intent(in), optional :: n !! positive output length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
@@ -1543,9 +1804,11 @@ contains
         if (present(status)) status = code
     end function dst_real
 
-    function dst_complex(x,type,n,norm,orthogonalize,status) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite real or complex input samples
+    recursive function dst_complex(x,type,n,norm,orthogonalize,status) result(y)
+        !! Evaluate native dst and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite real or complex input samples
         integer, intent(in), optional :: type !! transform type 1, 2 (default), 3, or 4
         integer, intent(in), optional :: n !! positive output length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
@@ -1557,9 +1820,11 @@ contains
         if (present(status)) status = code
     end function dst_complex
 
-    function idst_real(x,type,n,norm,orthogonalize,status) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite real or complex input samples
+    recursive function idst_real(x,type,n,norm,orthogonalize,status) result(y)
+        !! Evaluate native idst and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        real(dp), intent(in) :: x(:) !! shape (n_input); finite real or complex input samples
         integer, intent(in), optional :: type !! transform type 1, 2 (default), 3, or 4
         integer, intent(in), optional :: n !! positive output length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
@@ -1573,9 +1838,11 @@ contains
         if (present(status)) status = code
     end function idst_real
 
-    function idst_complex(x,type,n,norm,orthogonalize,status) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite real or complex input samples
+    recursive function idst_complex(x,type,n,norm,orthogonalize,status) result(y)
+        !! Evaluate native idst and return an allocated result.
+        !! n_input=size(x)>=0; supplied samples are cropped or zero-padded when a full length is requested.
+        !! The allocated result has the positive requested length, defaulting to the input length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite real or complex input samples
         integer, intent(in), optional :: type !! transform type 1, 2 (default), 3, or 4
         integer, intent(in), optional :: n !! positive output length; crop or zero-pad
         character(*), intent(in), optional :: norm !! backward (default), forward, or ortho
@@ -1587,9 +1854,10 @@ contains
         if (present(status)) status = code
     end function idst_complex
 
-    function r2r_transform(x,type,n,norm,orthogonalize,sine,inverse,code) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite input, padded or cropped before weighting
+    recursive function r2r_transform(x,type,n,norm,orthogonalize,sine,inverse,code) result(y)
+        !! Evaluate one native transform after length and parameter validation.
+        !! n_input=size(x)>=0; cropping/padding permits input length to differ from requested positive output length.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); finite input, padded or cropped before weighting
         integer, intent(in), optional :: type !! requested transform type, default 2
         integer, intent(in), optional :: n !! requested positive output length
         character(*), intent(in), optional :: norm !! normalization name
@@ -1691,8 +1959,7 @@ contains
         call move_alloc(output,y)
     end function r2r_transform
 
-    function fftfreq(n,d,status) result(y)
-        implicit none
+    recursive function fftfreq(n,d,status) result(y)
         integer, intent(in) :: n !! positive full transform length
         real(dp), intent(in), optional :: d !! finite nonzero sample spacing, default 1
         integer, intent(out), optional :: status !! 0 success, 1 invalid/unrepresentable, 2 setup failure
@@ -1700,8 +1967,7 @@ contains
         y = frequency_bins(n,d,.false.,status)
     end function fftfreq
 
-    function rfftfreq(n,d,status) result(y)
-        implicit none
+    recursive function rfftfreq(n,d,status) result(y)
         integer, intent(in) :: n !! positive full transform length
         real(dp), intent(in), optional :: d !! finite nonzero sample spacing, default 1
         integer, intent(out), optional :: status !! 0 success, 1 invalid/unrepresentable, 2 setup failure
@@ -1709,8 +1975,7 @@ contains
         y = frequency_bins(n,d,.true.,status)
     end function rfftfreq
 
-    function frequency_bins(n,d,half,status) result(y)
-        implicit none
+    recursive function frequency_bins(n,d,half,status) result(y)
         integer, intent(in) :: n !! positive full transform length
         real(dp), intent(in), optional :: d !! finite nonzero sample spacing
         logical, intent(in) :: half !! keep the nonnegative-frequency half
@@ -1750,30 +2015,34 @@ contains
         if (present(status)) status = fft_status_success
     end function frequency_bins
 
-    function fftshift_real(x) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! sequence to permute; nonfinite entries are preserved
+    recursive function fftshift_real(x) result(y)
+        !! Evaluate native fftshift and return an allocated result.
+        !! n=size(x)>=0; empty arrays and nonfinite values are preserved.
+        real(dp), intent(in) :: x(:) !! shape (n); sequence to permute; nonfinite entries are preserved
         real(dp), allocatable :: y(:)
         y = cshift(x,-(size(x)/2))
     end function fftshift_real
 
-    function fftshift_complex(x) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! sequence to permute; nonfinite entries are preserved
+    recursive function fftshift_complex(x) result(y)
+        !! Evaluate native fftshift and return an allocated result.
+        !! n=size(x)>=0; empty arrays and nonfinite values are preserved.
+        complex(dp), intent(in) :: x(:) !! shape (n); sequence to permute; nonfinite entries are preserved
         complex(dp), allocatable :: y(:)
         y = cshift(x,-(size(x)/2))
     end function fftshift_complex
 
-    function ifftshift_real(x) result(y)
-        implicit none
-        real(dp), intent(in) :: x(:) !! sequence to permute; nonfinite entries are preserved
+    recursive function ifftshift_real(x) result(y)
+        !! Evaluate native ifftshift and return an allocated result.
+        !! n=size(x)>=0; empty arrays and nonfinite values are preserved.
+        real(dp), intent(in) :: x(:) !! shape (n); sequence to permute; nonfinite entries are preserved
         real(dp), allocatable :: y(:)
         y = cshift(x,(size(x)/2))
     end function ifftshift_real
 
-    function ifftshift_complex(x) result(y)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! sequence to permute; nonfinite entries are preserved
+    recursive function ifftshift_complex(x) result(y)
+        !! Evaluate native ifftshift and return an allocated result.
+        !! n=size(x)>=0; empty arrays and nonfinite values are preserved.
+        complex(dp), intent(in) :: x(:) !! shape (n); sequence to permute; nonfinite entries are preserved
         complex(dp), allocatable :: y(:)
         y = cshift(x,(size(x)/2))
     end function ifftshift_complex

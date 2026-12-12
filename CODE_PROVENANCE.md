@@ -15230,6 +15230,30 @@ adapters and independent native ownership fixtures fixes checked-compiler
 concurrency diagnostics without changing their ABI or numerical behavior.
 See `docs/resampling_callbacks_c_api.md` for contracts and validation scope.
 
+## Generated Fourier, real-to-real and FFTLog interfaces
+
+The forwarding recipes, generated bridges, C/Python adapters, owned FFT-plan
+integration and Python transform facade are original SciFort MIT glue. They
+invoke the existing `scifort_fft`, `scifort_fftlog` and
+`scifort_signal_spectral` implementations and introduce no numerical algorithm,
+coefficients, external dependency or imported implementation. Existing FFTLog
+MIT AND BSD-3-Clause attribution and the full license in
+`LICENSES/scipy-fftlog-BSD-3-Clause.txt` remain authoritative and are retained.
+
+Native transform edits document array contracts, explicitly mark the reviewed
+FFT call chain recursive, remove inherited redundant implicit-typing statements,
+and share identical `int64` imports at module scope. Explicit presence branches
+in the named-window forwarding chain preserve optional coefficient semantics
+while avoiding an observed gfortran 17 `-ftrapv` null-descriptor read; the
+pre-batch source reproduces that checked-build crash. No transform formula,
+normalization, coefficient or stopping rule changes.
+
+The native-reference fixture calls all 63 stateless original providers directly.
+SciPy 1.15.3 public outputs provide independent comparisons, with complex
+DCT/DST references assembled from real and imaginary components to honor the
+explicit `orthogonalize` argument. See `docs/fft_c_api.md` for contracts, the
+version-specific comparison limitation and the focused validation commands.
+
 ## Owned callback results and dynamic sparse ODE Jacobians
 
 The reusable owned-result callback protocol, independent packet fixtures and

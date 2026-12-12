@@ -1,0 +1,494 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/fft_vectors_bridge.f90",
+  "module": "scifort_fft_vectors_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_fft_vectors_complex",
+  "header_guard": "SCIFORT_GENERATED_FFT_VECTORS_COMPLEX_H",
+  "functions": {},
+  "excluded": {
+    "fft_real": "Another typed transform group.",
+    "ifft_real": "Another typed transform group.",
+    "irfft_real": "Another typed transform group.",
+    "hfft_real": "Another typed transform group.",
+    "dct_real": "Another typed transform group.",
+    "idct_real": "Another typed transform group.",
+    "dst_real": "Another typed transform group.",
+    "idst_real": "Another typed transform group.",
+    "fftshift_real": "Another typed transform group.",
+    "ifftshift_real": "Another typed transform group.",
+    "rfft": "Another typed transform group.",
+    "ihfft": "Another typed transform group.",
+    "fftfreq": "Another typed transform group.",
+    "rfftfreq": "Another typed transform group.",
+    "next_fast_len": "Another typed transform group.",
+    "prev_fast_len": "Another typed transform group."
+  },
+  "subroutines": {
+    "fft_complex": {
+      "symbol": "scifort_fft_vectors_complex_fft_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fft with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite input samples; strided sections supported",
+        "n": "positive transform length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_n": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      }
+    },
+    "ifft_complex": {
+      "symbol": "scifort_fft_vectors_complex_ifft_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ifft with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite input samples; strided sections supported",
+        "n": "positive transform length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_n": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      }
+    },
+    "irfft_complex": {
+      "symbol": "scifort_fft_vectors_complex_irfft_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native irfft with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite nonnegative-index half of a Hermitian sequence",
+        "n": "positive full output length; default 2*(size(x)-1)",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_n": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      }
+    },
+    "hfft_complex": {
+      "symbol": "scifort_fft_vectors_complex_hfft_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native hfft with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite nonnegative-index half of a Hermitian sequence",
+        "n": "positive full output length; default 2*(size(x)-1)",
+        "norm": "backward (default), forward, or ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_n": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      }
+    },
+    "dct_complex": {
+      "symbol": "scifort_fft_vectors_complex_dct_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dct with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_type": "0 absent; 1 present",
+        "has_n": "0 absent; 1 present",
+        "has_orthogonalize": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "type": "has_type",
+        "n": "has_n",
+        "orthogonalize": "has_orthogonalize"
+      },
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      }
+    },
+    "idct_complex": {
+      "symbol": "scifort_fft_vectors_complex_idct_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native idct with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_type": "0 absent; 1 present",
+        "has_n": "0 absent; 1 present",
+        "has_orthogonalize": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "type": "has_type",
+        "n": "has_n",
+        "orthogonalize": "has_orthogonalize"
+      },
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      }
+    },
+    "dst_complex": {
+      "symbol": "scifort_fft_vectors_complex_dst_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dst with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_type": "0 absent; 1 present",
+        "has_n": "0 absent; 1 present",
+        "has_orthogonalize": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "type": "has_type",
+        "n": "has_n",
+        "orthogonalize": "has_orthogonalize"
+      },
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      }
+    },
+    "idst_complex": {
+      "symbol": "scifort_fft_vectors_complex_idst_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_output",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native idst with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite real or complex input samples",
+        "type": "transform type 1, 2 (default), 3, or 4",
+        "n": "positive output length; crop or zero-pad",
+        "norm": "backward (default), forward, or ortho",
+        "orthogonalize": "defaults true only for norm=ortho",
+        "status": "0 success, 1 invalid input, 2 setup failure",
+        "y": "native result; exact-size caller buffer",
+        "has_type": "0 absent; 1 present",
+        "has_n": "0 absent; 1 present",
+        "has_orthogonalize": "0 absent; 1 present"
+      },
+      "optional_scalars": {
+        "type": "has_type",
+        "n": "has_n",
+        "orthogonalize": "has_orthogonalize"
+      },
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      }
+    },
+    "fftshift_complex": {
+      "symbol": "scifort_fft_vectors_complex_fftshift_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fftshift with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "sequence to permute; nonfinite entries are preserved",
+        "y": "native result; exact-size caller buffer",
+        "status": "zero success; 9 buffer mismatch"
+      }
+    },
+    "ifftshift_complex": {
+      "symbol": "scifort_fft_vectors_complex_ifftshift_complex",
+      "dimensions": [
+        {
+          "name": "n_input",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ifftshift with reviewed buffer geometry.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "sequence to permute; nonfinite entries are preserved",
+        "y": "native result; exact-size caller buffer",
+        "status": "zero success; 9 buffer mismatch"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_input": "candidate n_input extent",
+    "n_output": "candidate n_output extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/fft_vectors_complex_generated.f90",
+    "header": "include/scifort_generated_fft_vectors_complex.h",
+    "coverage": "bindings/cabi_config/fft_vectors_complex_coverage.json",
+    "shape_documentation": "docs/fft_vectors_complex_shapes.md"
+  }
+}

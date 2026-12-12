@@ -7,6 +7,7 @@
 ! See CODE_PROVENANCE.md and THIRD_PARTY_LICENSES.md.
 module scifort_signal_spectral
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_value, ieee_quiet_nan
+    use, intrinsic :: iso_fortran_env, only : int64
     use scifort_kinds, only : dp
     use scifort_signal_windows_extra, only : window_samples, chebwin, taylor, &
         kaiser_bessel_derived, general_cosine
@@ -273,8 +274,15 @@ contains
                 return
             end select
         end if
-        w = get_window(name, n, fftbins=fftbins, status=status, parameter=parameter, &
-            parameter2=parameter2, coefficients=coefficients)
+        ! Keep an absent descriptor out of allocatable-result call lowering.
+        ! This also avoids a gfortran 17 checked-build null descriptor read.
+        if (present(coefficients)) then
+            w = get_window(name, n, fftbins=fftbins, status=status, parameter=parameter, &
+                parameter2=parameter2, coefficients=coefficients)
+        else
+            w = get_window(name, n, fftbins=fftbins, status=status, parameter=parameter, &
+                parameter2=parameter2)
+        end if
         if (status /= spectral_status_success) return
         if (.not. all(ieee_is_finite(w))) status = spectral_status_invalid_input
     end function spectral_named_window
@@ -328,8 +336,7 @@ contains
 
     ! Initialize transactionally. Invalid sizes or allocation errors leave any
     ! previously prepared plan unchanged. This is safe even for repeated init.
-    subroutine fft_plan_initialize(self, n, status)
-        use, intrinsic :: iso_fortran_env, only : int64
+    recursive subroutine fft_plan_initialize(self, n, status)
         class(fft_plan), intent(inout) :: self !! plan to initialize
         integer, intent(in) :: n !! number of complex samples per transform
         integer, intent(out) :: status !! initialization result
@@ -392,9 +399,11 @@ contains
 
     ! This routine mutates the plan's reusable scratch array. A separate plan
     ! is needed per concurrently executing stream/thread.
-    subroutine fft_plan_execute(self, values, status)
+    recursive subroutine fft_plan_execute(self, values, status)
+        !! Execute a prepared transform with object-owned scratch storage.
+        !! n=self%length()>=1 on success; sharing one mutable plan requires external synchronization.
         class(fft_plan), intent(inout) :: self !! preinitialized transform plan
-        complex(dp), intent(inout) :: values(:) !! input samples, overwritten on success
+        complex(dp), intent(inout) :: values(:) !! shape (n); input samples, overwritten on success
         integer, intent(out) :: status !! invalid plan or size leaves input unchanged
 
         status = spectral_status_invalid_input
@@ -422,9 +431,11 @@ contains
     end subroutine fft_plan_execute
 
     ! Inverse FFT using the same plan (normalized by transform length).
-    subroutine fft_plan_inverse(self, values, status)
+    recursive subroutine fft_plan_inverse(self, values, status)
+        !! Apply the normalized inverse through the same object-owned plan.
+        !! n=self%length()>=1 on success; sharing one mutable plan requires external synchronization.
         class(fft_plan), intent(inout) :: self !! reusable Fourier plan
-        complex(dp), intent(inout) :: values(:) !! spectrum in, samples out
+        complex(dp), intent(inout) :: values(:) !! shape (n); spectrum in, samples out
         integer, intent(out) :: status !! invalid plan/size leaves values unchanged
 
         status = spectral_status_invalid_input
@@ -434,7 +445,7 @@ contains
         values = conjg(values)/real(self%n,dp)
     end subroutine fft_plan_inverse
 
-    subroutine fft_plan_clear(self)
+    recursive subroutine fft_plan_clear(self)
         class(fft_plan), intent(inout) :: self !! storage to release
         self%n = 0
         self%m = 0
@@ -446,14 +457,14 @@ contains
         if (allocated(self%work)) deallocate(self%work)
     end subroutine fft_plan_clear
 
-    integer function fft_plan_length(self) result(n)
+    recursive integer function fft_plan_length(self) result(n)
         class(fft_plan), intent(in) :: self !! plan being inspected
         n = self%n
     end function fft_plan_length
 
     ! A mixed-radix transform is used only when the entire length factors
     ! into small radices. Lengths with other prime factors use Bluestein.
-    pure logical function mixed_radix_compatible(n) result(ok)
+    recursive pure logical function mixed_radix_compatible(n) result(ok)
         integer, intent(in) :: n !! candidate transform length
         integer :: remaining, r
         integer, parameter :: radices(*) = [2,3,5,7]
@@ -496,14 +507,17 @@ contains
     ! r < radix and q < m, r*q*(nfft/n) < nfft, so no modulo is required.
     ! Radix 3/5/7 use conjugate-pair sums and differences (forward sign).
     recursive subroutine mixed_radix_recursive(input, output, work, start, stride, n, nfft, twiddle)
-        complex(dp), intent(in) :: input(:) !! original, unchanged signal
-        complex(dp), intent(inout) :: output(:) !! transformed subsequence
-        complex(dp), intent(inout) :: work(:) !! disjoint scratch subsequence
+        !! Transform one strided subsequence using disjoint output and scratch sections.
+        !! 1<=n<=nfft; n divides nfft; start>=1, stride>=1 and start+(n-1)*stride<=nfft.
+        !! Output/work sections each have n entries; input and full root table each have nfft entries.
+        complex(dp), intent(in) :: input(:) !! shape (nfft); original, unchanged signal
+        complex(dp), intent(inout) :: output(:) !! shape (n); transformed subsequence
+        complex(dp), intent(inout) :: work(:) !! shape (n); disjoint scratch subsequence
         integer, intent(in) :: start !! one-based input offset
         integer, intent(in) :: stride !! input stride for this level
         integer, intent(in) :: n !! current transform length
         integer, intent(in) :: nfft !! original transform length
-        complex(dp), intent(in) :: twiddle(:) !! original-length FFT roots
+        complex(dp), intent(in) :: twiddle(:) !! shape (nfft); original-length FFT roots
         real(dp), parameter :: sqrt3half = sqrt(3.0_dp)*0.5_dp
         real(dp), parameter :: c51 = cos(2.0_dp*pi/5.0_dp)
         real(dp), parameter :: c52 = cos(4.0_dp*pi/5.0_dp)
@@ -597,8 +611,10 @@ contains
     end subroutine mixed_radix_recursive
 
     ! Small transforms avoid the allocation and padding overhead of Bluestein.
-    subroutine direct_fft(values)
-        complex(dp), intent(inout) :: values(:) !! short, non-power-of-two signal
+    recursive subroutine direct_fft(values)
+        !! Compute a direct transform for a short transform path.
+        !! n=size(values)>=0; empty input is permitted.
+        complex(dp), intent(inout) :: values(:) !! shape (n); short, non-power-of-two signal
         complex(dp) :: temp(size(values))
         real(dp) :: angle
         integer :: j, k, n
@@ -615,8 +631,10 @@ contains
     end subroutine direct_fft
 
     ! Original iterative radix-2 kernel, also used by Bluestein's convolution.
-    subroutine radix2_fft(values)
-        complex(dp), intent(inout) :: values(:) !! power-of-two-length spectrum
+    recursive subroutine radix2_fft(values)
+        !! Apply the iterative radix-two transform in place.
+        !! n=size(values); n is zero, one, or a positive power of two.
+        complex(dp), intent(inout) :: values(:) !! shape (n); power-of-two-length spectrum
         complex(dp) :: t, w, wm, u
         integer :: n, i, j, k, m, half, stride
 
@@ -660,7 +678,6 @@ contains
     ! exp(-pi*i*j**2/n) * exp(-pi*i*k**2/n) * exp(pi*i*(j-k)**2/n).
     ! The convolution is zero-padded to a power of two >= 2*n-1.
     subroutine bluestein_fft(values)
-        use, intrinsic :: iso_fortran_env, only : int64
         complex(dp), intent(inout) :: values(:) !! non-power-of-two samples
         complex(dp), allocatable :: a(:), b(:), chirp(:)
         real(dp) :: angle
@@ -807,8 +824,13 @@ contains
             end if
             winname = default_window
             if (present(window)) winname = trim(window)
-            w = spectral_named_window(winname, nw, code, window_parameter, &
-                window_parameter2, window_coefficients)
+            if (present(window_coefficients)) then
+                w = spectral_named_window(winname, nw, code, window_parameter, &
+                    window_parameter2, window_coefficients)
+            else
+                w = spectral_named_window(winname, nw, code, window_parameter, &
+                    window_parameter2)
+            end if
             if (code /= spectral_status_success) return
         end if
         if (.not. all(ieee_is_finite(w))) return

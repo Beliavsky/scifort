@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "source": "src/fftlog.f90",
+  "native_module": "scifort_fftlog",
+  "module": "scifort_fft_hankel_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "fht",
+      "target": "fht",
+      "shapes": {
+        "a": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "description": "Forward native fht with reviewed buffer geometry.",
+      "argument_docs": {
+        "a": "finite samples on a uniform logarithmic grid",
+        "dln": "finite nonzero natural-log grid spacing",
+        "mu": "finite real Bessel order",
+        "offset": "log of grid center product, default 0",
+        "bias": "power-law bias exponent, default 0",
+        "status": "0 success, 1 input, 2 setup, 3 singular, 4 range",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "result_argument": "y"
+    },
+    {
+      "name": "ifht",
+      "target": "ifht",
+      "shapes": {
+        "a": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "description": "Forward native ifht with reviewed buffer geometry.",
+      "argument_docs": {
+        "a": "finite Hankel coefficients on the logarithmic output grid",
+        "dln": "finite nonzero natural-log grid spacing",
+        "mu": "finite real Bessel order of the forward transform",
+        "offset": "forward grid center log product, default 0",
+        "bias": "forward power-law bias exponent, default 0",
+        "status": "0 success, 1 input, 2 setup, 3 singular, 4 range",
+        "y": "native result; exact-size caller buffer"
+      },
+      "notes": [
+        "Copy one allocated native result into the exact-size caller buffer; mismatch returns status 9.",
+        "The native computation occurs once; ordinary native failure metadata is retained."
+      ],
+      "result_argument": "y"
+    },
+    {
+      "name": "fhtoffset",
+      "target": "fhtoffset",
+      "shapes": {},
+      "description": "Forward native fhtoffset with reviewed buffer geometry.",
+      "argument_docs": {
+        "dln": "finite nonzero logarithmic spacing",
+        "mu": "finite real Bessel order",
+        "initial": "requested nearby offset, default 0",
+        "bias": "bias exponent, default 0",
+        "status": "0 success, 1 invalid input, 4 numerical range",
+        "value": "native result; exact-size caller buffer"
+      },
+      "notes": [],
+      "result_argument": "value"
+    },
+    {
+      "name": "fht_nd",
+      "target": "fht_nd",
+      "shapes": {
+        "a_shape": [
+          "tensor_rank"
+        ],
+        "b_shape": [
+          "tensor_rank"
+        ],
+        "a": [
+          "n_input"
+        ],
+        "b": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native fht_nd with reviewed buffer geometry.",
+      "argument_docs": {
+        "a_shape": "logical extents in Fortran axis order",
+        "b_shape": "logical extents in Fortran axis order",
+        "a": "flat Fortran-order data/result buffer",
+        "b": "flat Fortran-order data/result buffer",
+        "dln": "finite nonzero natural-log grid spacing",
+        "mu": "finite real Bessel order",
+        "offset": "log center product, default 0",
+        "bias": "power-law bias exponent, default 0",
+        "axis": "one-based transform axis, default last",
+        "status": "0 success, 1 input, 2 setup, 3 singular, 4 range"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "rank_dispatch": {
+        "arrays": {
+          "a": "a_shape",
+          "b": "b_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "ifht_nd",
+      "target": "ifht_nd",
+      "shapes": {
+        "a_shape": [
+          "tensor_rank"
+        ],
+        "b_shape": [
+          "tensor_rank"
+        ],
+        "a": [
+          "n_input"
+        ],
+        "b": [
+          "n_output"
+        ]
+      },
+      "description": "Forward native ifht_nd with reviewed buffer geometry.",
+      "argument_docs": {
+        "a_shape": "logical extents in Fortran axis order",
+        "b_shape": "logical extents in Fortran axis order",
+        "a": "flat Fortran-order data/result buffer",
+        "b": "flat Fortran-order data/result buffer",
+        "dln": "finite nonzero natural-log grid spacing",
+        "mu": "finite real Bessel order",
+        "offset": "log center product, default 0",
+        "bias": "power-law bias exponent, default 0",
+        "axis": "one-based transform axis, default last",
+        "status": "0 success, 1 input, 2 setup, 3 singular, 4 range"
+      },
+      "notes": [
+        "Logical rank is in 1..15; flat counts equal products of full shape vectors.",
+        "Shape/data mismatch or unrepresentable descriptor byte strides return status 9 before native execution.",
+        "Original native numerical and transformed-output-shape checks remain authoritative."
+      ],
+      "rank_dispatch": {
+        "arrays": {
+          "a": "a_shape",
+          "b": "b_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    }
+  ],
+  "output": "src/c_api/generated/fft_hankel_bridge.f90"
+}

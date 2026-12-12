@@ -1,0 +1,281 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "dct_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "dct_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "dst_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "dst_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fft_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fft_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "n",
+        "has_d",
+        "d",
+        "status",
+        "y"
+      ],
+      "dimension_order": [
+        "n_output"
+      ],
+      "dimensions": {
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "d": "has_d"
+      },
+      "procedure": "fftfreq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_utilities_fftfreq"
+      ]
+    },
+    {
+      "procedure": "fftshift_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fftshift_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "hfft_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "hfft_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "idct_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "idct_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "idst_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "idst_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ifft_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ifft_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ifftshift_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ifftshift_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ihfft",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "irfft_complex",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "irfft_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "target",
+        "has_real",
+        "real",
+        "status",
+        "value"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "real": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "real": "has_real"
+      },
+      "procedure": "next_fast_len",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_utilities_next_fast_len"
+      ]
+    },
+    {
+      "arguments": [
+        "target",
+        "has_real",
+        "real",
+        "status",
+        "value"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "real": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "real": "has_real"
+      },
+      "procedure": "prev_fast_len",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_utilities_prev_fast_len"
+      ]
+    },
+    {
+      "procedure": "rfft",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "n",
+        "has_d",
+        "d",
+        "status",
+        "y"
+      ],
+      "dimension_order": [
+        "n_output"
+      ],
+      "dimensions": {
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "d": "has_d"
+      },
+      "procedure": "rfftfreq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_utilities_rfftfreq"
+      ]
+    }
+  ],
+  "public_api_count": 26,
+  "source": "src/c_api/generated/fft_vectors_bridge.f90",
+  "source_sha256": "bd8cdb2391c45160ba408b54a0f32d03722a5b5a30cd62239820c119d5a4e19c"
+}

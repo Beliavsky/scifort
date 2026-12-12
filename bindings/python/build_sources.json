@@ -71,6 +71,13 @@
     "eig_real_basis_real_values",
     "eig_real_basis_real_values_batch",
     "ellipsoidal_values",
+    "fft_hankel",
+    "fft_nd_complex",
+    "fft_nd_real",
+    "fft_plans",
+    "fft_utilities",
+    "fft_vectors_complex",
+    "fft_vectors_real",
     "fit_batch",
     "fit_bridge",
     "funm_complex",
@@ -1294,6 +1301,10 @@
       "src/kinds.f90",
       "src/stats/fatiguelife.f90"
     ],
+    "src/c_api/fft_plan_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90"
+    ],
     "src/c_api/fisk_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/fisk.f90"
@@ -1799,6 +1810,46 @@
     ],
     "src/c_api/generated/fatiguelife_generated.f90": [
       "src/c_api/fatiguelife_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_hankel_bridge.f90": [
+      "src/fftlog.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_hankel_generated.f90": [
+      "src/c_api/generated/fft_hankel_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_nd_bridge.f90": [
+      "src/fft.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_nd_complex_generated.f90": [
+      "src/c_api/generated/fft_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_nd_real_generated.f90": [
+      "src/c_api/generated/fft_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_plans_generated.f90": [
+      "src/c_api/fft_plan_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_utilities_generated.f90": [
+      "src/c_api/generated/fft_vectors_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_vectors_bridge.f90": [
+      "src/fft.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_vectors_complex_generated.f90": [
+      "src/c_api/generated/fft_vectors_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fft_vectors_real_generated.f90": [
+      "src/c_api/generated/fft_vectors_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/fisk_generated.f90": [
@@ -4587,6 +4638,17 @@
       "src/stats/binomial.f90",
       "src/stats/normal.f90"
     ],
+    "src/fft.f90": [
+      "src/fftlog.f90",
+      "src/kinds.f90",
+      "src/signal_spectral.f90"
+    ],
+    "src/fftlog.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/signal_spectral.f90",
+      "src/special/gamma_family.f90"
+    ],
     "src/fit.f90": [
       "src/censored.f90",
       "src/kinds.f90",
@@ -7106,6 +7168,13 @@
     "scifort_c_api_generated_exponweib": "src/c_api/generated/exponweib_generated.f90",
     "scifort_c_api_generated_f": "src/c_api/generated/f_generated.f90",
     "scifort_c_api_generated_fatiguelife": "src/c_api/generated/fatiguelife_generated.f90",
+    "scifort_c_api_generated_fft_hankel": "src/c_api/generated/fft_hankel_generated.f90",
+    "scifort_c_api_generated_fft_nd_complex": "src/c_api/generated/fft_nd_complex_generated.f90",
+    "scifort_c_api_generated_fft_nd_real": "src/c_api/generated/fft_nd_real_generated.f90",
+    "scifort_c_api_generated_fft_plans": "src/c_api/generated/fft_plans_generated.f90",
+    "scifort_c_api_generated_fft_utilities": "src/c_api/generated/fft_utilities_generated.f90",
+    "scifort_c_api_generated_fft_vectors_complex": "src/c_api/generated/fft_vectors_complex_generated.f90",
+    "scifort_c_api_generated_fft_vectors_real": "src/c_api/generated/fft_vectors_real_generated.f90",
     "scifort_c_api_generated_fisk": "src/c_api/generated/fisk_generated.f90",
     "scifort_c_api_generated_fit": "src/c_api/generated/fit_generated.f90",
     "scifort_c_api_generated_fit_batch": "src/c_api/generated/fit_batch_generated.f90",
@@ -7680,6 +7749,12 @@
     "scifort_faddeeva": "src/special/faddeeva.f90",
     "scifort_fatiguelife": "src/stats/fatiguelife.f90",
     "scifort_fatiguelife_probability_bridge": "src/c_api/fatiguelife_probability_bridge.f90",
+    "scifort_fft": "src/fft.f90",
+    "scifort_fft_hankel_bridge": "src/c_api/generated/fft_hankel_bridge.f90",
+    "scifort_fft_nd_bridge": "src/c_api/generated/fft_nd_bridge.f90",
+    "scifort_fft_plan_bridge": "src/c_api/fft_plan_bridge.f90",
+    "scifort_fft_vectors_bridge": "src/c_api/generated/fft_vectors_bridge.f90",
+    "scifort_fftlog": "src/fftlog.f90",
     "scifort_fisk": "src/stats/fisk.f90",
     "scifort_fisk_probability_bridge": "src/c_api/fisk_probability_bridge.f90",
     "scifort_fit": "src/fit.f90",
@@ -8329,6 +8404,7 @@
     "src/c_api/exponweib_probability_bridge.f90": "bf65e65d1c842b5883653b31c401bfd3c9f189389571a6b459e2717e7fa73e93",
     "src/c_api/f_probability_bridge.f90": "beccbf139c2958e95cf6c4ab02baba237c1a5475225c512e14ae45fbc0d0e4c0",
     "src/c_api/fatiguelife_probability_bridge.f90": "862d9117784a53efc2285023aff00e82cff1117f1117cb595f8c812fa54dccb9",
+    "src/c_api/fft_plan_bridge.f90": "13b36d1cd81463941b2f87b31161c7777d79bd64b3f05184c79979b73b7daeda",
     "src/c_api/fisk_probability_bridge.f90": "558a3d923244cff8154b29a9b5058cacd2b2d6c229c4e15e2592d5452baa3398",
     "src/c_api/fit_batch_bridge.f90": "78eb32854bf67e7d4fb872748b7605f2278d5e9217f34e6995afb86242be59ab",
     "src/c_api/fit_bridge.f90": "6fe19016dd60cc062f49312c69bb3085f67c48c68cc97a1746619680567ea4f4",
@@ -8453,6 +8529,16 @@
     "src/c_api/generated/exponweib_generated.f90": "b1c5ed766a333d718e53fd8d71a151d16e15b23e4273578a6eb9dff12bc9a7f3",
     "src/c_api/generated/f_generated.f90": "96191bc091582288d69643b4409ac2c2a2e5be6060de6a36154578403a55aa98",
     "src/c_api/generated/fatiguelife_generated.f90": "26f890b4eb3b24e19f438e19eb1cc44e6504fc47389497acda3ecf1c5a726a74",
+    "src/c_api/generated/fft_hankel_bridge.f90": "604cab5fc476038ea9af6ba8530317fb9798156eeb840b6fd421d7fb10851f49",
+    "src/c_api/generated/fft_hankel_generated.f90": "7e627dc1b7426c7d739a186b366f9055e402f91f99ef73317c3459ccbcc2b806",
+    "src/c_api/generated/fft_nd_bridge.f90": "c7aae687e5f05148e40f25555bf39b9ac0ace367f2cabc945b4465064ebaaef6",
+    "src/c_api/generated/fft_nd_complex_generated.f90": "952b772f6e245ca3fc835f362a4d0c044913ec6330d1aea92ed31b607630d869",
+    "src/c_api/generated/fft_nd_real_generated.f90": "b1ee00dbac155bc0858a551b172c197fe5a0475901b47af35032a0f9856bd9fc",
+    "src/c_api/generated/fft_plans_generated.f90": "6c5615ff03b54741b9df4b1c45fb93d0c05828fd9686c21985aa2112a056ead1",
+    "src/c_api/generated/fft_utilities_generated.f90": "562d5a0c6a748e809f978c093f400456103a1c90837b66a6632c5a12f37d5bb4",
+    "src/c_api/generated/fft_vectors_bridge.f90": "bd8cdb2391c45160ba408b54a0f32d03722a5b5a30cd62239820c119d5a4e19c",
+    "src/c_api/generated/fft_vectors_complex_generated.f90": "8020265d2eae3bb950fc9f73155ecbe79e16783697930722d1b640f20d3df66b",
+    "src/c_api/generated/fft_vectors_real_generated.f90": "46fff0b76a75dbeefc004aa02719b9c7c37ff5bd837938a18f1e3f6fdd0a8eb0",
     "src/c_api/generated/fisk_generated.f90": "ed8fd2327df8992c93f5b91fa9935c66515241ff6a194be400bf42b1032650b1",
     "src/c_api/generated/fit_batch_generated.f90": "e54e67e08e2478631699298dec8f04858989a027c3557531cecf909068fc6152",
     "src/c_api/generated/fit_generated.f90": "6f599b7a8bc0092b05bc3bfe33861f2dfed5cf860a2d9808ae8c7a422770cf82",
@@ -9090,6 +9176,8 @@
     "src/descriptive_trimmed_engine.f90": "8f1f6b9526b8589eb125daf46c3eec899f911632fbf92c68ce9536b301824186",
     "src/descriptive_weighted_engine.f90": "a366cc5ea3ad550c692ef40fc9a05fdded138d16a3da68fbc03d4552c047857c",
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
+    "src/fft.f90": "ed7ef140d2b3b8543c693c3a0474c55a63599b81013c401292946e6a3c9f3a5f",
+    "src/fftlog.f90": "a3bfbcae19c2061af934834c24ca605f0a1418fae4ac8697a36f2dd8ac05dcd2",
     "src/fit.f90": "f379ac6b7416a426f316db4245fe25841d89cc8e10054753e640eacd12d1bd14",
     "src/goodness_of_fit.f90": "259e645e21fede45f5501fb19bbfc70467ee19ef44ce228f59c2818b350a8dbc",
     "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
@@ -9189,7 +9277,7 @@
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
     "src/signal_dpss.f90": "b1d6279df8cd8ca0032ae85b9205824a93c1f28867d2e55c31709808729cc167",
-    "src/signal_spectral.f90": "77283c0c5c14214e9a9c95c04ac9d737ee5153444a1027d38acd2f2d14f082a6",
+    "src/signal_spectral.f90": "4ac9c0660e08f524a15614a036819420554c944a27bf7a486664193be834f0a6",
     "src/signal_windows_extra.f90": "312d90d785c6c653f0b7358fe2783265e9be0c6ea5a0ddef0abadc07cd388783",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
@@ -10107,6 +10195,22 @@
     "src/c_api/generated/exponweib_generated.f90",
     "src/c_api/generated/f_generated.f90",
     "src/c_api/generated/fatiguelife_generated.f90",
+    "src/signal_dpss.f90",
+    "src/signal_windows_extra.f90",
+    "src/signal_spectral.f90",
+    "src/fftlog.f90",
+    "src/c_api/generated/fft_hankel_bridge.f90",
+    "src/c_api/generated/fft_hankel_generated.f90",
+    "src/fft.f90",
+    "src/c_api/generated/fft_nd_bridge.f90",
+    "src/c_api/generated/fft_nd_complex_generated.f90",
+    "src/c_api/generated/fft_nd_real_generated.f90",
+    "src/c_api/fft_plan_bridge.f90",
+    "src/c_api/generated/fft_plans_generated.f90",
+    "src/c_api/generated/fft_vectors_bridge.f90",
+    "src/c_api/generated/fft_utilities_generated.f90",
+    "src/c_api/generated/fft_vectors_complex_generated.f90",
+    "src/c_api/generated/fft_vectors_real_generated.f90",
     "src/c_api/generated/fisk_generated.f90",
     "src/fit.f90",
     "src/c_api/fit_bridge.f90",
@@ -10319,9 +10423,6 @@
     "src/special/mathieu.f90",
     "src/c_api/mathieu_values_bridge.f90",
     "src/c_api/generated/mathieu_values_generated.f90",
-    "src/signal_dpss.f90",
-    "src/signal_windows_extra.f90",
-    "src/signal_spectral.f90",
     "src/linalg_circulant.f90",
     "src/c_api/generated/matrix_circulant_complex_generated.f90",
     "src/c_api/generated/matrix_circulant_complex_matrix_generated.f90",

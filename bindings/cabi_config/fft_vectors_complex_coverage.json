@@ -1,0 +1,781 @@
+{
+  "generated_symbol_count": 10,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "has_type",
+        "type",
+        "has_n",
+        "n",
+        "norm",
+        "has_orthogonalize",
+        "orthogonalize",
+        "status",
+        "y"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "n": "has_n",
+        "orthogonalize": "has_orthogonalize",
+        "type": "has_type"
+      },
+      "procedure": "dct_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_dct_complex"
+      ]
+    },
+    {
+      "procedure": "dct_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "has_type",
+        "type",
+        "has_n",
+        "n",
+        "norm",
+        "has_orthogonalize",
+        "orthogonalize",
+        "status",
+        "y"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "n": "has_n",
+        "orthogonalize": "has_orthogonalize",
+        "type": "has_type"
+      },
+      "procedure": "dst_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_dst_complex"
+      ]
+    },
+    {
+      "procedure": "dst_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "has_n",
+        "n",
+        "norm",
+        "status",
+        "y"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "fft_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_fft_complex"
+      ]
+    },
+    {
+      "procedure": "fft_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fftfreq",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input"
+      ],
+      "dimensions": {
+        "n_input": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fftshift_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_fftshift_complex"
+      ]
+    },
+    {
+      "procedure": "fftshift_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "has_n",
+        "n",
+        "norm",
+        "status",
+        "y"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "hfft_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_hfft_complex"
+      ]
+    },
+    {
+      "procedure": "hfft_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "has_type",
+        "type",
+        "has_n",
+        "n",
+        "norm",
+        "has_orthogonalize",
+        "orthogonalize",
+        "status",
+        "y"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "n": "has_n",
+        "orthogonalize": "has_orthogonalize",
+        "type": "has_type"
+      },
+      "procedure": "idct_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_idct_complex"
+      ]
+    },
+    {
+      "procedure": "idct_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "has_type",
+        "type",
+        "has_n",
+        "n",
+        "norm",
+        "has_orthogonalize",
+        "orthogonalize",
+        "status",
+        "y"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "orthogonalize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "n": "has_n",
+        "orthogonalize": "has_orthogonalize",
+        "type": "has_type"
+      },
+      "procedure": "idst_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_idst_complex"
+      ]
+    },
+    {
+      "procedure": "idst_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "has_n",
+        "n",
+        "norm",
+        "status",
+        "y"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "ifft_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_ifft_complex"
+      ]
+    },
+    {
+      "procedure": "ifft_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input"
+      ],
+      "dimensions": {
+        "n_input": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "ifftshift_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_input"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_ifftshift_complex"
+      ]
+    },
+    {
+      "procedure": "ifftshift_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ihfft",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "has_n",
+        "n",
+        "norm",
+        "status",
+        "y"
+      ],
+      "character_inputs": {
+        "norm": {
+          "backward": 0,
+          "forward": 1,
+          "ortho": 2
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_input",
+        "n_output"
+      ],
+      "dimensions": {
+        "n_input": 0,
+        "n_output": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "norm"
+      ],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "irfft_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_input": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_output": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_input": 0,
+          "n_output": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_input"
+        ],
+        "y": [
+          "n_output"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fft_vectors_complex_irfft_complex"
+      ]
+    },
+    {
+      "procedure": "irfft_real",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "next_fast_len",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "prev_fast_len",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "rfft",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "rfftfreq",
+      "reason": "Another typed transform group.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 26,
+  "source": "src/c_api/generated/fft_vectors_bridge.f90",
+  "source_sha256": "bd8cdb2391c45160ba408b54a0f32d03722a5b5a30cd62239820c119d5a4e19c"
+}
