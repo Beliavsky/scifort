@@ -1,0 +1,140 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "family",
+        "has_attenuation",
+        "attenuation",
+        "has_roots_only",
+        "roots_only",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "family": {
+          "butter": 0,
+          "butterworth": 1,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5
+        }
+      },
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_cutoff1",
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_cutoff1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "roots_only": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "attenuation": "has_attenuation",
+        "btype": "has_btype",
+        "roots_only": "has_roots_only"
+      },
+      "procedure": "analog_iir",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cutoff1": {
+            "argument": "cutoff",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cutoff1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_design_analog_iir"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/signal_analog_design_bridge.f90",
+  "source_sha256": "52d09f5f045904d09664fa965b453e4116dc658abb20c55eb058bff9d5ff04a2"
+}

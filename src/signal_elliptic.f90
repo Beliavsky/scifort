@@ -23,7 +23,7 @@ module scifort_signal_elliptic
 
 contains
 
-    pure real(dp) function elliptic_k(m) result(value)
+    recursive pure real(dp) function elliptic_k(m) result(value)
         real(dp), intent(in) :: m !! parameter (modulus squared), 0 <= m < 1
         real(dp) :: a, b, anew
         integer :: i
@@ -41,7 +41,7 @@ contains
         value = pi/(2.0_dp*a)
     end function elliptic_k
 
-    pure real(dp) function elliptic_k_complement(m) result(value)
+    recursive pure real(dp) function elliptic_k_complement(m) result(value)
         real(dp), intent(in) :: m !! complementary parameter, 0 < m <= 1
         real(dp) :: a, b, anew
         integer :: i
@@ -59,7 +59,7 @@ contains
         value = pi/(2.0_dp*a)
     end function elliptic_k_complement
 
-    pure subroutine real_jacobi(u, m_complement, sn, cn, dn)
+    recursive pure subroutine real_jacobi(u, m_complement, sn, cn, dn)
         real(dp), intent(in) :: u !! real Jacobi elliptic argument
         real(dp), intent(in) :: m_complement !! 1 - elliptic parameter, without cancellation
         real(dp), intent(out) :: sn !! sn(u|m)
@@ -89,7 +89,7 @@ contains
     end subroutine real_jacobi
 
     ! Carlson's duplication formula for RF(x,y,z), x,y,z >= 0.
-    pure real(dp) function carlson_rf(x, y, z) result(value)
+    recursive pure real(dp) function carlson_rf(x, y, z) result(value)
         real(dp), intent(in) :: x !! nonnegative x
         real(dp), intent(in) :: y !! nonnegative y
         real(dp), intent(in) :: z !! positive z
@@ -116,7 +116,7 @@ contains
     end function carlson_rf
 
     ! Compute m and 1-m separately to retain precision when m approaches 1.
-    pure subroutine elliptic_degree(order, m1, m, mc, ok)
+    recursive pure subroutine elliptic_degree(order, m1, m, mc, ok)
         integer, intent(in) :: order !! lowpass prototype order, >= 2
         real(dp), intent(in) :: m1 !! ripple ratio in (0,1)
         real(dp), intent(out) :: m !! prototype elliptic parameter
@@ -166,11 +166,12 @@ contains
         ok = mc > 0.0_dp .and. mc < 1.0_dp
     end subroutine elliptic_degree
 
-    function elliptic_analog_zpk(order, rp, rs, cutoff, btype) result(out)
+    recursive function elliptic_analog_zpk(order, rp, rs, cutoff, btype) result(out)
+        !! nedge = size(cutoff): one edge for low/highpass, two increasing edges for bands.
         integer, intent(in) :: order !! prototype order, 1 through 20
         real(dp), intent(in) :: rp !! passband ripple in dB
         real(dp), intent(in) :: rs !! stopband attenuation in dB
-        real(dp), intent(in) :: cutoff(:) !! one or two critical angular frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (nedge); positive critical frequencies in rad/s
         character(*), intent(in), optional :: btype !! lowpass (default), highpass, bandpass, bandstop
         type(elliptic_zpk_result) :: out
         complex(dp) :: prototype_p(20), prototype_z(20), p, v, disc
@@ -313,7 +314,7 @@ contains
         out%status = 0
     end function elliptic_analog_zpk
 
-    pure real(dp) function expm1_local(x) result(y)
+    recursive pure real(dp) function expm1_local(x) result(y)
         real(dp), intent(in) :: x !! argument of exp(x)-1
         if (abs(x) < 0.0001_dp) then
             y = x*(1.0_dp+x*(0.5_dp+x*(1.0_dp/6.0_dp+x/24.0_dp)))

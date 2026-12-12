@@ -365,13 +365,19 @@
     "schur_real",
     "schur_real_complex",
     "score_batch",
+    "signal_analog_design",
+    "signal_analog_prototypes",
+    "signal_analog_sos",
     "signal_analytic",
     "signal_analytic_nd",
+    "signal_bessel_design",
     "signal_convolution",
     "signal_convolution2d",
     "signal_convolution_nd",
+    "signal_design",
     "signal_detrending",
     "signal_dpss",
+    "signal_elliptic",
     "signal_fftconvolution",
     "signal_filt_nd",
     "signal_filter",
@@ -379,7 +385,9 @@
     "signal_forward_stream",
     "signal_forward_stream_multi",
     "signal_fourier_rate",
+    "signal_frequency_transforms",
     "signal_gust_filter",
+    "signal_iir_extra",
     "signal_inverse_stft",
     "signal_inverse_stft_nd",
     "signal_inverse_stream",
@@ -397,6 +405,7 @@
     "signal_timefreq_nd",
     "signal_window_factory",
     "signal_windows",
+    "signal_zpk_conversion",
     "special_ortho_group",
     "spectral_dense_complex",
     "spectral_dense_real",
@@ -3462,6 +3471,31 @@
       "src/c_api/semicircular_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_analog_design_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_analog_design.f90"
+    ],
+    "src/c_api/generated/signal_analog_design_generated.f90": [
+      "src/c_api/generated/signal_analog_design_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_analog_prototypes_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_analog_prototypes.f90"
+    ],
+    "src/c_api/generated/signal_analog_prototypes_generated.f90": [
+      "src/c_api/generated/signal_analog_prototypes_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_analog_sos_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_analog_sos.f90",
+      "src/signal_design.f90"
+    ],
+    "src/c_api/generated/signal_analog_sos_generated.f90": [
+      "src/c_api/generated/signal_analog_sos_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_analytic_bridge.f90": [
       "src/kinds.f90",
       "src/signal_hilbert.f90"
@@ -3476,6 +3510,15 @@
     ],
     "src/c_api/generated/signal_analytic_nd_generated.f90": [
       "src/c_api/generated/signal_analytic_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_bessel_design_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_bessel_design.f90",
+      "src/signal_design.f90"
+    ],
+    "src/c_api/generated/signal_bessel_design_generated.f90": [
+      "src/c_api/generated/signal_bessel_design_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_convolution2d_bridge.f90": [
@@ -3502,6 +3545,14 @@
       "src/c_api/generated/signal_convolution_nd_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_design_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_design.f90"
+    ],
+    "src/c_api/generated/signal_design_generated.f90": [
+      "src/c_api/generated/signal_design_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_detrending_bridge.f90": [
       "src/kinds.f90",
       "src/signal_detrend.f90"
@@ -3516,6 +3567,14 @@
     ],
     "src/c_api/generated/signal_dpss_generated.f90": [
       "src/c_api/generated/signal_dpss_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_elliptic_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_elliptic.f90"
+    ],
+    "src/c_api/generated/signal_elliptic_generated.f90": [
+      "src/c_api/generated/signal_elliptic_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_fftconvolution_bridge.f90": [
@@ -3574,12 +3633,29 @@
       "src/c_api/generated/signal_fourier_rate_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_frequency_transforms_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_frequency_transforms.f90"
+    ],
+    "src/c_api/generated/signal_frequency_transforms_generated.f90": [
+      "src/c_api/generated/signal_frequency_transforms_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_gust_filter_bridge.f90": [
       "src/kinds.f90",
       "src/signal_filtfilt_gust.f90"
     ],
     "src/c_api/generated/signal_gust_filter_generated.f90": [
       "src/c_api/generated/signal_gust_filter_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_iir_extra_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_design.f90",
+      "src/signal_iir_extra.f90"
+    ],
+    "src/c_api/generated/signal_iir_extra_generated.f90": [
+      "src/c_api/generated/signal_iir_extra_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_inverse_stft_bridge.f90": [
@@ -3717,6 +3793,14 @@
     ],
     "src/c_api/generated/signal_windows_generated.f90": [
       "src/c_api/generated/signal_windows_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_zpk_conversion_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_zpk_conversion.f90"
+    ],
+    "src/c_api/generated/signal_zpk_conversion_generated.f90": [
+      "src/c_api/generated/signal_zpk_conversion_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/skellam_generated.f90": [
@@ -5698,8 +5782,36 @@
       "src/random.f90",
       "src/stats/normal.f90"
     ],
+    "src/signal_analog.f90": [
+      "src/kinds.f90",
+      "src/signal_design.f90"
+    ],
     "src/signal_analog_design.f90": [
       "src/kinds.f90"
+    ],
+    "src/signal_analog_prototypes.f90": [
+      "src/kinds.f90",
+      "src/special/bessel_complex.f90"
+    ],
+    "src/signal_analog_sos.f90": [
+      "src/kinds.f90",
+      "src/signal_analog_design.f90",
+      "src/signal_analog_prototypes.f90",
+      "src/signal_design.f90",
+      "src/signal_elliptic.f90",
+      "src/signal_frequency_transforms.f90"
+    ],
+    "src/signal_bessel_design.f90": [
+      "src/kinds.f90",
+      "src/signal_analog_prototypes.f90",
+      "src/signal_bilinear.f90",
+      "src/signal_design.f90",
+      "src/signal_frequency_transforms.f90",
+      "src/signal_zpk_conversion.f90"
+    ],
+    "src/signal_bilinear.f90": [
+      "src/kinds.f90",
+      "src/signal_frequency_transforms.f90"
     ],
     "src/signal_convolve.f90": [
       "src/kinds.f90",
@@ -5722,6 +5834,9 @@
       "src/kinds.f90"
     ],
     "src/signal_dpss.f90": [
+      "src/kinds.f90"
+    ],
+    "src/signal_elliptic.f90": [
       "src/kinds.f90"
     ],
     "src/signal_fftconvolve.f90": [
@@ -5749,6 +5864,9 @@
       "src/kinds.f90",
       "src/signal_spectral.f90"
     ],
+    "src/signal_frequency_transforms.f90": [
+      "src/kinds.f90"
+    ],
     "src/signal_hilbert.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90"
@@ -5757,6 +5875,13 @@
       "src/kinds.f90",
       "src/signal_hilbert.f90",
       "src/signal_spectral.f90"
+    ],
+    "src/signal_iir_extra.f90": [
+      "src/kinds.f90",
+      "src/signal_analog_design.f90",
+      "src/signal_bessel_design.f90",
+      "src/signal_design.f90",
+      "src/signal_elliptic.f90"
     ],
     "src/signal_istft.f90": [
       "src/kinds.f90",
@@ -5832,6 +5957,10 @@
     ],
     "src/signal_windows_extra.f90": [
       "src/kinds.f90"
+    ],
+    "src/signal_zpk_conversion.f90": [
+      "src/kinds.f90",
+      "src/signal_analog.f90"
     ],
     "src/special/airy.f90": [
       "src/constants.f90",
@@ -7970,13 +8099,19 @@
     "scifort_c_api_generated_schur_real_complex": "src/c_api/generated/schur_real_complex_generated.f90",
     "scifort_c_api_generated_score_batch": "src/c_api/generated/score_batch_generated.f90",
     "scifort_c_api_generated_semicircular": "src/c_api/generated/semicircular_generated.f90",
+    "scifort_c_api_generated_signal_analog_design": "src/c_api/generated/signal_analog_design_generated.f90",
+    "scifort_c_api_generated_signal_analog_prototypes": "src/c_api/generated/signal_analog_prototypes_generated.f90",
+    "scifort_c_api_generated_signal_analog_sos": "src/c_api/generated/signal_analog_sos_generated.f90",
     "scifort_c_api_generated_signal_analytic": "src/c_api/generated/signal_analytic_generated.f90",
     "scifort_c_api_generated_signal_analytic_nd": "src/c_api/generated/signal_analytic_nd_generated.f90",
+    "scifort_c_api_generated_signal_bessel_design": "src/c_api/generated/signal_bessel_design_generated.f90",
     "scifort_c_api_generated_signal_convolution": "src/c_api/generated/signal_convolution_generated.f90",
     "scifort_c_api_generated_signal_convolution2d": "src/c_api/generated/signal_convolution2d_generated.f90",
     "scifort_c_api_generated_signal_convolution_nd": "src/c_api/generated/signal_convolution_nd_generated.f90",
+    "scifort_c_api_generated_signal_design": "src/c_api/generated/signal_design_generated.f90",
     "scifort_c_api_generated_signal_detrending": "src/c_api/generated/signal_detrending_generated.f90",
     "scifort_c_api_generated_signal_dpss": "src/c_api/generated/signal_dpss_generated.f90",
+    "scifort_c_api_generated_signal_elliptic": "src/c_api/generated/signal_elliptic_generated.f90",
     "scifort_c_api_generated_signal_fftconvolution": "src/c_api/generated/signal_fftconvolution_generated.f90",
     "scifort_c_api_generated_signal_filt_nd": "src/c_api/generated/signal_filt_nd_generated.f90",
     "scifort_c_api_generated_signal_filter": "src/c_api/generated/signal_filter_generated.f90",
@@ -7984,7 +8119,9 @@
     "scifort_c_api_generated_signal_forward_stream": "src/c_api/generated/signal_forward_stream_generated.f90",
     "scifort_c_api_generated_signal_forward_stream_multi": "src/c_api/generated/signal_forward_stream_multi_generated.f90",
     "scifort_c_api_generated_signal_fourier_rate": "src/c_api/generated/signal_fourier_rate_generated.f90",
+    "scifort_c_api_generated_signal_frequency_transforms": "src/c_api/generated/signal_frequency_transforms_generated.f90",
     "scifort_c_api_generated_signal_gust_filter": "src/c_api/generated/signal_gust_filter_generated.f90",
+    "scifort_c_api_generated_signal_iir_extra": "src/c_api/generated/signal_iir_extra_generated.f90",
     "scifort_c_api_generated_signal_inverse_stft": "src/c_api/generated/signal_inverse_stft_generated.f90",
     "scifort_c_api_generated_signal_inverse_stft_nd": "src/c_api/generated/signal_inverse_stft_nd_generated.f90",
     "scifort_c_api_generated_signal_inverse_stream": "src/c_api/generated/signal_inverse_stream_generated.f90",
@@ -8002,6 +8139,7 @@
     "scifort_c_api_generated_signal_timefreq_nd": "src/c_api/generated/signal_timefreq_nd_generated.f90",
     "scifort_c_api_generated_signal_window_factory": "src/c_api/generated/signal_window_factory_generated.f90",
     "scifort_c_api_generated_signal_windows": "src/c_api/generated/signal_windows_generated.f90",
+    "scifort_c_api_generated_signal_zpk_conversion": "src/c_api/generated/signal_zpk_conversion_generated.f90",
     "scifort_c_api_generated_skellam": "src/c_api/generated/skellam_generated.f90",
     "scifort_c_api_generated_skewcauchy": "src/c_api/generated/skewcauchy_generated.f90",
     "scifort_c_api_generated_skewnorm": "src/c_api/generated/skewnorm_generated.f90",
@@ -8540,9 +8678,18 @@
     "scifort_score_batch_bridge": "src/c_api/score_batch_bridge.f90",
     "scifort_semicircular": "src/stats/semicircular.f90",
     "scifort_semicircular_probability_bridge": "src/c_api/semicircular_probability_bridge.f90",
+    "scifort_signal_analog": "src/signal_analog.f90",
     "scifort_signal_analog_design": "src/signal_analog_design.f90",
+    "scifort_signal_analog_design_bridge": "src/c_api/generated/signal_analog_design_bridge.f90",
+    "scifort_signal_analog_prototypes": "src/signal_analog_prototypes.f90",
+    "scifort_signal_analog_prototypes_bridge": "src/c_api/generated/signal_analog_prototypes_bridge.f90",
+    "scifort_signal_analog_sos": "src/signal_analog_sos.f90",
+    "scifort_signal_analog_sos_bridge": "src/c_api/generated/signal_analog_sos_bridge.f90",
     "scifort_signal_analytic_bridge": "src/c_api/generated/signal_analytic_bridge.f90",
     "scifort_signal_analytic_nd_bridge": "src/c_api/generated/signal_analytic_nd_bridge.f90",
+    "scifort_signal_bessel_design": "src/signal_bessel_design.f90",
+    "scifort_signal_bessel_design_bridge": "src/c_api/generated/signal_bessel_design_bridge.f90",
+    "scifort_signal_bilinear": "src/signal_bilinear.f90",
     "scifort_signal_convolution2d_bridge": "src/c_api/generated/signal_convolution2d_bridge.f90",
     "scifort_signal_convolution_bridge": "src/c_api/generated/signal_convolution_bridge.f90",
     "scifort_signal_convolution_nd_bridge": "src/c_api/generated/signal_convolution_nd_bridge.f90",
@@ -8550,10 +8697,13 @@
     "scifort_signal_convolve2d": "src/signal_convolve2d.f90",
     "scifort_signal_convolve_nd": "src/signal_convolve_nd.f90",
     "scifort_signal_design": "src/signal_design.f90",
+    "scifort_signal_design_bridge": "src/c_api/generated/signal_design_bridge.f90",
     "scifort_signal_detrend": "src/signal_detrend.f90",
     "scifort_signal_detrending_bridge": "src/c_api/generated/signal_detrending_bridge.f90",
     "scifort_signal_dpss": "src/signal_dpss.f90",
     "scifort_signal_dpss_bridge": "src/c_api/generated/signal_dpss_bridge.f90",
+    "scifort_signal_elliptic": "src/signal_elliptic.f90",
+    "scifort_signal_elliptic_bridge": "src/c_api/generated/signal_elliptic_bridge.f90",
     "scifort_signal_fftconvolution_bridge": "src/c_api/generated/signal_fftconvolution_bridge.f90",
     "scifort_signal_fftconvolve": "src/signal_fftconvolve.f90",
     "scifort_signal_filt_nd_bridge": "src/c_api/generated/signal_filt_nd_bridge.f90",
@@ -8566,9 +8716,13 @@
     "scifort_signal_forward_stream_multi_bridge": "src/c_api/generated/signal_forward_stream_multi_bridge.f90",
     "scifort_signal_fourier_rate_bridge": "src/c_api/generated/signal_fourier_rate_bridge.f90",
     "scifort_signal_fourier_resample": "src/signal_fourier_resample.f90",
+    "scifort_signal_frequency_transforms": "src/signal_frequency_transforms.f90",
+    "scifort_signal_frequency_transforms_bridge": "src/c_api/generated/signal_frequency_transforms_bridge.f90",
     "scifort_signal_gust_filter_bridge": "src/c_api/generated/signal_gust_filter_bridge.f90",
     "scifort_signal_hilbert": "src/signal_hilbert.f90",
     "scifort_signal_hilbert_nd": "src/signal_hilbert_nd.f90",
+    "scifort_signal_iir_extra": "src/signal_iir_extra.f90",
+    "scifort_signal_iir_extra_bridge": "src/c_api/generated/signal_iir_extra_bridge.f90",
     "scifort_signal_inverse_stft_bridge": "src/c_api/generated/signal_inverse_stft_bridge.f90",
     "scifort_signal_inverse_stft_nd_bridge": "src/c_api/generated/signal_inverse_stft_nd_bridge.f90",
     "scifort_signal_inverse_stream_bridge": "src/c_api/generated/signal_inverse_stream_bridge.f90",
@@ -8602,6 +8756,8 @@
     "scifort_signal_window_factory_bridge": "src/c_api/generated/signal_window_factory_bridge.f90",
     "scifort_signal_windows_bridge": "src/c_api/generated/signal_windows_bridge.f90",
     "scifort_signal_windows_extra": "src/signal_windows_extra.f90",
+    "scifort_signal_zpk_conversion": "src/signal_zpk_conversion.f90",
+    "scifort_signal_zpk_conversion_bridge": "src/c_api/generated/signal_zpk_conversion_bridge.f90",
     "scifort_skellam": "src/stats/skellam.f90",
     "scifort_skellam_probability_bridge": "src/c_api/skellam_probability_bridge.f90",
     "scifort_skewcauchy": "src/stats/skewcauchy.f90",
@@ -9425,20 +9581,32 @@
     "src/c_api/generated/schur_real_generated.f90": "f42c0b7863e8aa27f065933861b7363da2d23a456cef67bf14803beb7a8b5b91",
     "src/c_api/generated/score_batch_generated.f90": "58b2960126bb9df14851919c82fb0c0c48c3af307792a818e617af0fcf00c936",
     "src/c_api/generated/semicircular_generated.f90": "0d6761fc85cbc6e789cda6af0ec154a742044214f33a025774ba3aca2b96ad19",
+    "src/c_api/generated/signal_analog_design_bridge.f90": "52d09f5f045904d09664fa965b453e4116dc658abb20c55eb058bff9d5ff04a2",
+    "src/c_api/generated/signal_analog_design_generated.f90": "7bb6b2030765b6a44408ea8ff2dac89295fc6c7bde633d517dffaf43653b809f",
+    "src/c_api/generated/signal_analog_prototypes_bridge.f90": "59b08ff1d97b80b836222efdace6f9cb55d77cbe5af1d4f3f527b057d6ab7691",
+    "src/c_api/generated/signal_analog_prototypes_generated.f90": "c0a5a458d50479d530d1575ca7b6b4006b184472d534a67bc8c2427ed4b0f740",
+    "src/c_api/generated/signal_analog_sos_bridge.f90": "f64409837b2b464847617f412403ac3e773d7dabf8ff26153e2a16ba364825fa",
+    "src/c_api/generated/signal_analog_sos_generated.f90": "77d41050667306471dfe47c3c2b5f962c2911f2729fd86b537e397cdb722415d",
     "src/c_api/generated/signal_analytic_bridge.f90": "8e83e9fbe21484ba99adbe0a508d25040d551cf9a438dd5e94a570ba602509cc",
     "src/c_api/generated/signal_analytic_generated.f90": "fcbf591eb94c2b75cb475d91b8832853dda3afc2f28f35d589929c17425434a5",
     "src/c_api/generated/signal_analytic_nd_bridge.f90": "1f1b4c70ff79b7de91d7bfe6f8fa7088e1590daa08978ea37cbcc2052ac4920f",
     "src/c_api/generated/signal_analytic_nd_generated.f90": "a318b0a12b669986d23fb661bccea26d32981d46b30ac38870f6c902a52d204f",
+    "src/c_api/generated/signal_bessel_design_bridge.f90": "42a9001023e7f04fce9dd60d84f55a8c50e83d11c3434faf1ed9bb7cbd848ffd",
+    "src/c_api/generated/signal_bessel_design_generated.f90": "4b58af7a51d951b18ed05af5ef2d38dd0916bfce8a4fbb33968634a623223dd6",
     "src/c_api/generated/signal_convolution2d_bridge.f90": "0b7168342cbddec98803ba770f1b8452f534e302df33ebde87ce16fbb5630975",
     "src/c_api/generated/signal_convolution2d_generated.f90": "a2c099594e00db70515c72758088f53989e663db0a59e75c8b78056ed05fbbf4",
     "src/c_api/generated/signal_convolution_bridge.f90": "02b5ca103e092f9b3210187e288ec02cd3b65ef437210158192e22df30337b76",
     "src/c_api/generated/signal_convolution_generated.f90": "409022757e0584dca2f54ed7a854f11d33d6291f97712588d88b763b328a1794",
     "src/c_api/generated/signal_convolution_nd_bridge.f90": "c18589f50ccaa0afc9281c53af4578452df82f3691da7897b638b3e74d705d4a",
     "src/c_api/generated/signal_convolution_nd_generated.f90": "ddfba5abeb56318b76563a5ae4c048858eeff4866ebc80bde77577be65025dd9",
+    "src/c_api/generated/signal_design_bridge.f90": "ec529ddb10ebfc710fb87f0df2c72fe80f2a3a216a4ab04f163272afca1cb196",
+    "src/c_api/generated/signal_design_generated.f90": "adc30fa0d3de2c85c0745505432b4b3f3b6e1fea62d15cbb03156c3a473faade",
     "src/c_api/generated/signal_detrending_bridge.f90": "bd7469ed657e6c187da8ab1a9178f58dfaf3027d62538ad8fcf9bb245bd8f3dd",
     "src/c_api/generated/signal_detrending_generated.f90": "a79541f630284aab03673b1ff43bc71e8d6319c00b313a1f20cd5cee7cb985c0",
     "src/c_api/generated/signal_dpss_bridge.f90": "6097ecff1c3270c01f1a8f59ad4f101aa4eec03d7ef443243a1d5fbdfebd86de",
     "src/c_api/generated/signal_dpss_generated.f90": "ba1a73c7667461361b5274ba2cb4d151975e27d75fb02efcb5bd29c9c77679f4",
+    "src/c_api/generated/signal_elliptic_bridge.f90": "16699fa8218d0b85464e3c1010580373026cfade374645c0e339e4c70bf51945",
+    "src/c_api/generated/signal_elliptic_generated.f90": "387c5d0546e7403d44e1a2dd4c7dde33ce794d091988fc5dab2661a818bca1a4",
     "src/c_api/generated/signal_fftconvolution_bridge.f90": "4b63e7c0120c7cb699ac3b0853f1b5846f5406a22d9f50d68dbfbe6e0d204eae",
     "src/c_api/generated/signal_fftconvolution_generated.f90": "6583c6cbb253d173e8f70fb87eb1dd2e7f81d1f406c16c9a96ace0b9056bd0dc",
     "src/c_api/generated/signal_filt_nd_bridge.f90": "53977926bfa5c129e6f980d5cbf7a570622d36dbd5ebeb8532c06075a0d7059b",
@@ -9453,8 +9621,12 @@
     "src/c_api/generated/signal_forward_stream_multi_generated.f90": "3e0670d675c765fa18fec48d71d83d633bbc80544c0f754975e3bc8b471ac8a9",
     "src/c_api/generated/signal_fourier_rate_bridge.f90": "fd3d109a7c6b113225779711d8c47a1f16f6d3ab1f037b176dab2034ac27ca5c",
     "src/c_api/generated/signal_fourier_rate_generated.f90": "822d1c6d9893e599f9e06c17c41df9827a585757eb7706a59d1b06765f0d6f3b",
+    "src/c_api/generated/signal_frequency_transforms_bridge.f90": "62ee957c99e439854a090345da2baac239f770dff39dcc5698afab1b47a95a59",
+    "src/c_api/generated/signal_frequency_transforms_generated.f90": "bb6aa71309fc879bf26a75d0ab5f6946f624726b423463798096417b4df15a58",
     "src/c_api/generated/signal_gust_filter_bridge.f90": "b7a9d2bcb92f139d04a35f49a6fbd5b91b63c3eae6c1685eb050fe23551fc5ef",
     "src/c_api/generated/signal_gust_filter_generated.f90": "c5c254651b6030974242501f90813058663028a835082dd93589f9d239065553",
+    "src/c_api/generated/signal_iir_extra_bridge.f90": "64d1f864be322979e6091730453fbaa56d15562a092dc81219f6b913a93f2170",
+    "src/c_api/generated/signal_iir_extra_generated.f90": "c216e2d4057475d183b53b60c1c986516ff25e96dc124a856ce7be9b8a2d7221",
     "src/c_api/generated/signal_inverse_stft_bridge.f90": "45d345582dd32d75dcaa00a230d3cb6f449bfed9aeeecaf626b60a39a9196016",
     "src/c_api/generated/signal_inverse_stft_generated.f90": "2e93b47f66b2ea6b5cf109a21bf778937311609b6e83258a338ff49cd2d58cc3",
     "src/c_api/generated/signal_inverse_stft_nd_bridge.f90": "c579efd022c0239423f8463e061a93a455bc9ec16469f6795bd1198148fd1062",
@@ -9489,6 +9661,8 @@
     "src/c_api/generated/signal_window_factory_generated.f90": "da6a4a6b63bea068c557139b8f13188f23dbf4c43463f987fbc7e9ebfdaedf1a",
     "src/c_api/generated/signal_windows_bridge.f90": "1c2463544ce405a9ba99c2b4fa44489c6c3d6156c00fedf41636deee34f56728",
     "src/c_api/generated/signal_windows_generated.f90": "8e139c4f6f1a2d5dc294199910c2925c895483d7c96250308963f1735ff4891c",
+    "src/c_api/generated/signal_zpk_conversion_bridge.f90": "babd85160e9bdcafeb114651fb31daad805379c13061ed27730b991ff7b70aac",
+    "src/c_api/generated/signal_zpk_conversion_generated.f90": "e8eaa0ac9162004c8b161615716adf6e26c063923d8aa9a8aaf346f6279bc11e",
     "src/c_api/generated/skellam_generated.f90": "3d8c58c80b502ab9ed1baebf52c5b4a0b1db0f5a3396d4d9b661f8b3c4c975b8",
     "src/c_api/generated/skewcauchy_generated.f90": "ee264af5336e54fef4da943391172451ca242ea88206bdd3f582866fd0cfd80a",
     "src/c_api/generated/skewnorm_generated.f90": "5523ef80bbe38879dd04e02929ec39d5e7d53d47d32964c60ae287f692da5fb2",
@@ -9839,25 +10013,33 @@
     "src/linalg_svd.f90": "bc44fa7886c930c233ac2c7580b9d92a96d3afaaf73e20370494451da611fb95",
     "src/linalg_toeplitz.f90": "2dbfbbdfd6e61d2625f4f9a6e45e35eee8377bb62c8527a41c232cafe61f71f1",
     "src/linalg_trigonometric.f90": "0ecd083cdbd371d3f8e48d7e37ac39d7626ea43bd6615e0120641f208625fb49",
-    "src/math.f90": "1dfdd6e012e1c6e7ad63e6744b0b57b8beee8700d2a2e51f0e8eb89caf8185db",
+    "src/math.f90": "9684406967372cdf32a1790fddb88099ab89f43cf5ac69bef88312827bddbe56",
     "src/multiple_comparisons.f90": "881f1bc2645b7ca990c9727398963800de564e670226afe3e083ecd447dfd6c8",
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
-    "src/signal_analog_design.f90": "2efb4ba7d07fe036289b04269ba5ec82c97c38b5b87c4857f7f8628cf0c5ae48",
+    "src/signal_analog.f90": "6134f8578ee80643a72d14b0c393348d0f3ae5a64d5ea64f26180008dd198d9d",
+    "src/signal_analog_design.f90": "248116d2617b1e5a2b00b169a5c065eec6cf0583bfc6db0f8498edcace967d63",
+    "src/signal_analog_prototypes.f90": "2e705b501fca82268f98efb13cfd1d0d87e19d4cf38df92e2f8e49e45d43b93d",
+    "src/signal_analog_sos.f90": "110df19110370329c1a050cbbb2859491c6dcced2c48fdd3811d2cd8c9c11248",
+    "src/signal_bessel_design.f90": "fb7fe307676b707dd87597cfd6727f454a58df960682fc9f5fe904f464123bb4",
+    "src/signal_bilinear.f90": "652a93ff649c5dab5c523e15cc49dc9304e7d569acb2e95d52f914939ce9d93b",
     "src/signal_convolve.f90": "734296e716af66c65e7daea7d137938c2af2210f03cc5109414f7e110263d965",
     "src/signal_convolve2d.f90": "5c504c11eb705e561f57498e7c03ebce12629735ee83f4785f0c823495c64cec",
     "src/signal_convolve_nd.f90": "2f9b63cc2fb4b3b50449090e419e9faccba87db2c7ae0597e37535b284da1de8",
-    "src/signal_design.f90": "7753ebadf86e5f38dd17ed92cf3cb8dc18c1ec84d0a609660c09afc289f877c5",
+    "src/signal_design.f90": "8e7ed10eeef9b777aa0f6888cd075d34348ec0e6d3a99c1530f6b83d39b4f120",
     "src/signal_detrend.f90": "b62c1ad3bb42ca23b3f87b56949c5b30877d3e4704f1b09ff7082f4962ae11f2",
     "src/signal_dpss.f90": "84df2f23795d05516548c4119749288e905ab014f4ce560bee65dc22e16230fa",
+    "src/signal_elliptic.f90": "c21caa835ca3f539b357ff01459fd39342966496247c263014a3b6f97af5a299",
     "src/signal_fftconvolve.f90": "8442465c637d8e94f383606f68be0df7bba212a1efa9dce959b2aaa0588b7749",
     "src/signal_filtfilt.f90": "3d657f03886fc65eae8fb8694e82c614764ed9bf1e02d8c970131d3ac24ba150",
     "src/signal_filtfilt_gust.f90": "33f6108ad3cf454118c1ec07e364b8f86334dcb86e6a18f6b08852adef546fbc",
     "src/signal_filtfilt_nd.f90": "cff226588ec67f5f703045f604615e0ba23fa818422c36f819579ba7691d8858",
     "src/signal_fourier_resample.f90": "706a02f06ecb2dca1bd60b8f347ec17b415fc5a7d108383e459f388b20b349e6",
+    "src/signal_frequency_transforms.f90": "d0e83173cd61eb6647beb27476e5337cab7de2887d6619ea9f02241b27932f5c",
     "src/signal_hilbert.f90": "a0f090f5fa96245641c916d5ec935756b5d6e0ce24e3cf6d7f4e05a3430f5312",
     "src/signal_hilbert_nd.f90": "b44e0a083838f4f33411221f33081b5c3d0a3d498195ec41eeced59042efea2a",
+    "src/signal_iir_extra.f90": "b8ef038ee75c182ba1153cc940ee0561ff688690fabb1376f71c4902a54edd85",
     "src/signal_istft.f90": "d86af14e986de534d03ac8c35c1a2e2925c0352efeda6f09c8abe1446d555b19",
     "src/signal_istft_nd.f90": "c9572aaac33bda16cd5cc577b419d8aef2207f8411a8e1fac3f9556c683a1624",
     "src/signal_istft_stream.f90": "f98ae084b17f3521a57b1bb80ef1be9d9466b4fac9e9598bb9637622de19113e",
@@ -9874,17 +10056,18 @@
     "src/signal_stream_multi.f90": "bde54f330dfb46592f42f0ce725b5ab5d197f938a7c5700d672a191d63d291e4",
     "src/signal_timefreq_nd.f90": "f7f7763730b590f022690e9491734fe8e237f5c70b432ec022bd5af288913722",
     "src/signal_windows_extra.f90": "3b069337e2ea36c475c1e26efe24e09000a5235dc2c7dacacdd48a9ba126ffa6",
+    "src/signal_zpk_conversion.f90": "322d9d8615c5d5fa4f0059896708ffff82eb2fa5f059ce5e916484981c7ff812",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
     "src/special/bessel_classic.f90": "f1c19c9df03960ddba259fe66ee6aaf8fa1879cbaa745e126eea10817a1fb2bd",
-    "src/special/bessel_complex.f90": "678a3b6b7891a3ac80f0c1c52d3821cef35e497c518d741bdff85846662cfabf",
+    "src/special/bessel_complex.f90": "bb2c7558987a777894b6991046d864828d00efa4dd9c874386b5706a25d01a5d",
     "src/special/bessel_derivatives.f90": "82c6c923360266f7b34bc05ec673a94d5bca508cad2003fd5093b346377d2852",
     "src/special/bessel_i.f90": "f0aa031e16f412e7744dcfe5e4c4b8057b9ad458fe88af11e6ccb31f1b753fea",
     "src/special/bessel_integrals.f90": "9cd2caeb7259b16d2a679e471878148dda5bef40bb9be11b9bbcb5ee34e1588d",
-    "src/special/bessel_jy.f90": "09225d0b9c6e4061c55d6c15a70583d4b0d3a3e56889f561ccddb3a3b7e10683",
-    "src/special/bessel_k.f90": "b03ec89063b912c46e2d0899d79f10eb0375b81cc978ffb2808fc82798d0a53d",
+    "src/special/bessel_jy.f90": "ac2255c04080072ae9cf1af0fa0a5236bcff9f548d4e6b89f878b21f0608d832",
+    "src/special/bessel_k.f90": "d90ec73f6efd782c7ffe009b3d7abaa39687f1abf55b51a5e8fe67915f456797",
     "src/special/bessel_misc.f90": "e7969e7cda58d87ed7c2d75f14db6eca4abaca25e7e5da2c5ae99513297b185a",
-    "src/special/bessel_order.f90": "b4f1e401b55a880fd77357e67c9f44fa123664c2c21a75ba356d9f14f0365cd1",
+    "src/special/bessel_order.f90": "423f53a59c51e15e1a7069a38308a0e232076c1c0c1810d899e4994961063d53",
     "src/special/bessel_zeros.f90": "63b2c13ea594f29192dfdaf091357d0d04a3b122590e0b9776a1900b2bce17d0",
     "src/special/carlson_elliptic.f90": "76fd6c9a8d9c171c6fb1014ecbdadf8d1dc81534d08a13b5097973324bec0715",
     "src/special/complex_digamma.f90": "8d9a242a3ad265fa98dbb53b0584d91a959cb1d62688fc94fdecb1b534a60c1c",
@@ -9904,7 +10087,7 @@
     "src/special/fresnel_zeros.f90": "523ca24e73f4158e6fd99be3668670e3fe4d5099e0fc2afa1511cfd6cc78f08f",
     "src/special/gamma_combinatorics.f90": "a81eb09edee484527e34ce2c8a0f9072e4ecdcd85ae6db112a7fa762f7658adb",
     "src/special/gamma_family.f90": "911428c3a9d68f2110aab4056eba1ce143e2b9d60edc958a9037169e9625ee22",
-    "src/special/hankel.f90": "64712fa59d9993c020ebb42b8c4a0e8d8cc2e2c17798acc59de2a3adfda91c48",
+    "src/special/hankel.f90": "3720de30a5aa9109bd1591037014fca3cbb5638077e00a32f366db60a63e9db3",
     "src/special/hypergeometric.f90": "6ac1936abcb93508d607082e92faeb1aff7303ee2a00e6effb3e30bb6a7b110c",
     "src/special/incomplete_beta.f90": "dd7bd608158f5ec852aea0c6282a00d6d8b363316f26c688f986324ea69312a6",
     "src/special/incomplete_gamma.f90": "a875fd5ea91ab4c560738d90e8c0f7e81da35fdf76719f378b26f87c063504c4",
@@ -11319,12 +11502,30 @@
     "src/c_api/score_batch_bridge.f90",
     "src/c_api/generated/score_batch_generated.f90",
     "src/c_api/generated/semicircular_generated.f90",
+    "src/signal_analog_design.f90",
+    "src/c_api/generated/signal_analog_design_bridge.f90",
+    "src/c_api/generated/signal_analog_design_generated.f90",
+    "src/signal_analog_prototypes.f90",
+    "src/c_api/generated/signal_analog_prototypes_bridge.f90",
+    "src/c_api/generated/signal_analog_prototypes_generated.f90",
+    "src/signal_design.f90",
+    "src/signal_elliptic.f90",
+    "src/signal_frequency_transforms.f90",
+    "src/signal_analog_sos.f90",
+    "src/c_api/generated/signal_analog_sos_bridge.f90",
+    "src/c_api/generated/signal_analog_sos_generated.f90",
     "src/signal_hilbert.f90",
     "src/c_api/generated/signal_analytic_bridge.f90",
     "src/c_api/generated/signal_analytic_generated.f90",
     "src/signal_hilbert_nd.f90",
     "src/c_api/generated/signal_analytic_nd_bridge.f90",
     "src/c_api/generated/signal_analytic_nd_generated.f90",
+    "src/signal_bilinear.f90",
+    "src/signal_analog.f90",
+    "src/signal_zpk_conversion.f90",
+    "src/signal_bessel_design.f90",
+    "src/c_api/generated/signal_bessel_design_bridge.f90",
+    "src/c_api/generated/signal_bessel_design_generated.f90",
     "src/signal_fftconvolve.f90",
     "src/signal_convolve.f90",
     "src/signal_convolve2d.f90",
@@ -11335,11 +11536,15 @@
     "src/signal_convolve_nd.f90",
     "src/c_api/generated/signal_convolution_nd_bridge.f90",
     "src/c_api/generated/signal_convolution_nd_generated.f90",
+    "src/c_api/generated/signal_design_bridge.f90",
+    "src/c_api/generated/signal_design_generated.f90",
     "src/signal_detrend.f90",
     "src/c_api/generated/signal_detrending_bridge.f90",
     "src/c_api/generated/signal_detrending_generated.f90",
     "src/c_api/generated/signal_dpss_bridge.f90",
     "src/c_api/generated/signal_dpss_generated.f90",
+    "src/c_api/generated/signal_elliptic_bridge.f90",
+    "src/c_api/generated/signal_elliptic_generated.f90",
     "src/c_api/generated/signal_fftconvolution_bridge.f90",
     "src/c_api/generated/signal_fftconvolution_generated.f90",
     "src/signal_lfilter.f90",
@@ -11364,8 +11569,13 @@
     "src/signal_fourier_resample.f90",
     "src/c_api/generated/signal_fourier_rate_bridge.f90",
     "src/c_api/generated/signal_fourier_rate_generated.f90",
+    "src/c_api/generated/signal_frequency_transforms_bridge.f90",
+    "src/c_api/generated/signal_frequency_transforms_generated.f90",
     "src/c_api/generated/signal_gust_filter_bridge.f90",
     "src/c_api/generated/signal_gust_filter_generated.f90",
+    "src/signal_iir_extra.f90",
+    "src/c_api/generated/signal_iir_extra_bridge.f90",
+    "src/c_api/generated/signal_iir_extra_generated.f90",
     "src/c_api/generated/signal_inverse_stft_bridge.f90",
     "src/c_api/generated/signal_inverse_stft_generated.f90",
     "src/signal_spectral_complex.f90",
@@ -11377,8 +11587,6 @@
     "src/c_api/generated/signal_inverse_stream_generated.f90",
     "src/c_api/generated/signal_inverse_stream_multi_bridge.f90",
     "src/c_api/generated/signal_inverse_stream_multi_generated.f90",
-    "src/signal_analog_design.f90",
-    "src/signal_design.f90",
     "src/signal_resample.f90",
     "src/c_api/generated/signal_multirate_bridge.f90",
     "src/c_api/generated/signal_multirate_generated.f90",
@@ -11410,6 +11618,8 @@
     "src/c_api/generated/signal_window_factory_generated.f90",
     "src/c_api/generated/signal_windows_bridge.f90",
     "src/c_api/generated/signal_windows_generated.f90",
+    "src/c_api/generated/signal_zpk_conversion_bridge.f90",
+    "src/c_api/generated/signal_zpk_conversion_generated.f90",
     "src/c_api/generated/skellam_generated.f90",
     "src/c_api/generated/skewcauchy_generated.f90",
     "src/c_api/generated/skewnorm_generated.f90",

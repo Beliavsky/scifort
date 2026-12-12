@@ -55,7 +55,7 @@ module scifort_signal_iir_extra
 
 contains
 
-    function cheby2_scalar(order, rs, cutoff, btype, fs, analog) result(out)
+    recursive function cheby2_scalar(order, rs, cutoff, btype, fs, analog) result(out)
         integer, intent(in) :: order !! lowpass prototype order, 1 through 20
         real(dp), intent(in) :: rs !! minimum stopband attenuation in dB
         real(dp), intent(in) :: cutoff !! digital critical frequency
@@ -66,10 +66,12 @@ contains
         out = cheby2_vector(order, rs, [cutoff], btype, fs, analog)
     end function cheby2_scalar
 
-    function cheby2_vector(order, rs, cutoff, btype, fs, analog) result(out)
+    recursive function cheby2_vector(order, rs, cutoff, btype, fs, analog) result(out)
+        !! n_cutoff = size(cutoff) >= 0.
+        !! n_cutoff is one for low/highpass or two for a band filter.
         integer, intent(in) :: order !! lowpass prototype order, 1 through 20
         real(dp), intent(in) :: rs !! minimum stopband attenuation in dB
-        real(dp), intent(in) :: cutoff(:) !! one or two digital critical frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (n_cutoff); one or two digital critical frequencies
         character(*), intent(in), optional :: btype !! lowpass, highpass, bandpass, bandstop
         real(dp), intent(in), optional :: fs !! sampling rate, default 2
         logical, intent(in), optional :: analog !! analog s-domain design, default false
@@ -228,7 +230,7 @@ contains
         call form_sections(zeros, poles, mode, rate, center, out)
     end function cheby2_vector
 
-    function ellip_scalar(order, rp, rs, cutoff, btype, fs, analog) result(out)
+    recursive function ellip_scalar(order, rp, rs, cutoff, btype, fs, analog) result(out)
         integer, intent(in) :: order !! elliptic filter prototype order (1 through 20)
         real(dp), intent(in) :: rp !! maximum passband ripple in dB
         real(dp), intent(in) :: rs !! minimum stopband attenuation in dB
@@ -240,11 +242,13 @@ contains
         out = ellip_vector(order, rp, rs, [cutoff], btype, fs, analog)
     end function ellip_scalar
 
-    function ellip_vector(order, rp, rs, cutoff, btype, fs, analog) result(out)
+    recursive function ellip_vector(order, rp, rs, cutoff, btype, fs, analog) result(out)
+        !! n_cutoff = size(cutoff) >= 0.
+        !! n_cutoff is one for low/highpass or two for a band filter.
         integer, intent(in) :: order !! elliptic filter prototype order (1 through 20)
         real(dp), intent(in) :: rp !! maximum passband ripple in dB
         real(dp), intent(in) :: rs !! minimum stopband attenuation in dB
-        real(dp), intent(in) :: cutoff(:) !! one or two critical frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (n_cutoff); one or two critical frequencies
         character(*), intent(in), optional :: btype !! lowpass, highpass, bandpass, bandstop
         real(dp), intent(in), optional :: fs !! sampling rate (digital only), default 2
         logical, intent(in), optional :: analog !! true for analog filter
@@ -302,9 +306,11 @@ contains
         call form_sections(zd,pd,mode,rate,warped_center,out,pass_gain)
     end function ellip_vector
 
-    pure subroutine polynomial_from_roots(roots, coeff)
-        complex(dp), intent(in) :: roots(:) !! roots of real polynomial
-        real(dp), allocatable, intent(out) :: coeff(:) !! descending real coefficients
+    recursive pure subroutine polynomial_from_roots(roots, coeff)
+        !! n_roots = size(roots) >= 0.
+        !! Allocate n_roots+1 output coefficients; no roots produce [1].
+        complex(dp), intent(in) :: roots(:) !! shape (n_roots); roots of real polynomial
+        real(dp), allocatable, intent(out) :: coeff(:) !! allocated shape (n_roots+1); descending real coefficients
         complex(dp) :: c(size(roots)+1)
         integer :: i, j
         c = cmplx(0.0_dp,0.0_dp,dp)
@@ -317,9 +323,12 @@ contains
         coeff = real(c,dp)
     end subroutine polynomial_from_roots
 
-    subroutine form_sections(zeros, poles, mode, fs, center, out, target_gain)
-        complex(dp), intent(in) :: zeros(:) !! digital zeros
-        complex(dp), intent(in) :: poles(:) !! digital poles
+    recursive subroutine form_sections(zeros, poles, mode, fs, center, out, target_gain)
+        !! n_zeros = size(zeros) >= 0.
+        !! n_poles = size(poles) >= 0.
+        !! n_zeros = n_poles >= 1; roots are grouped into real SOS factors.
+        complex(dp), intent(in) :: zeros(:) !! shape (n_zeros); digital zeros
+        complex(dp), intent(in) :: poles(:) !! shape (n_poles); digital poles
         character(*), intent(in) :: mode !! filter passband selection
         real(dp), intent(in) :: fs !! sampling frequency
         real(dp), intent(in) :: center !! warped center frequency for bandpass
@@ -371,8 +380,9 @@ contains
         if (.not. all(ieee_is_finite(out%a))) return
         out%status = design_status_success
     contains
-        subroutine next_factor(roots, section, ntotal, coeff, ok)
-            complex(dp), intent(in) :: roots(:)
+        recursive subroutine next_factor(roots, section, ntotal, coeff, ok)
+            !! size(roots) = ntotal >= 1; 1 <= section <= (ntotal+1)/2.
+            complex(dp), intent(in) :: roots(:) !! shape (ntotal); roots grouped into real SOS factors
             integer, intent(in) :: section !! SOS index
             integer, intent(in) :: ntotal !! number of roots
             real(dp), intent(out) :: coeff(3) !! ascending real polynomial coefficients
@@ -436,8 +446,9 @@ contains
         end subroutine next_factor
     end subroutine form_sections
 
-    pure complex(dp) function poly_at(a, q) result(y)
-        real(dp), intent(in) :: a(:) !! ascending polynomial coefficients
+    recursive pure complex(dp) function poly_at(a, q) result(y)
+        !! n_a = size(a) >= 0.
+        real(dp), intent(in) :: a(:) !! shape (n_a); ascending polynomial coefficients
         complex(dp), intent(in) :: q !! unit-circle evaluation point
         integer :: j
         y = (0.0_dp,0.0_dp)
@@ -446,9 +457,11 @@ contains
         end do
     end function poly_at
 
-    pure function convolve_coefficients(a,b) result(c)
-        real(dp), intent(in) :: a(:) !! left polynomial
-        real(dp), intent(in) :: b(:) !! right polynomial
+    recursive pure function convolve_coefficients(a,b) result(c)
+        !! n_a = size(a) >= 0.
+        !! n_b = size(b) >= 0.
+        real(dp), intent(in) :: a(:) !! shape (n_a); left polynomial
+        real(dp), intent(in) :: b(:) !! shape (n_b); right polynomial
         real(dp) :: c(size(a)+size(b)-1)
         integer :: i,j
         c = 0.0_dp
@@ -459,7 +472,7 @@ contains
         end do
     end function convolve_coefficients
 
-    function iirfilter_scalar(order, cutoff, btype, ftype, rp, rs, fs, analog) result(out)
+    recursive function iirfilter_scalar(order, cutoff, btype, ftype, rp, rs, fs, analog) result(out)
         integer, intent(in) :: order !! prototype order
         real(dp), intent(in) :: cutoff !! digital critical frequency
         character(*), intent(in), optional :: btype !! lowpass/highpass
@@ -472,9 +485,11 @@ contains
         out = iirfilter_vector(order,[cutoff],btype,ftype,rp,rs,fs,analog)
     end function iirfilter_scalar
 
-    function iirfilter_vector(order, cutoff, btype, ftype, rp, rs, fs, analog) result(out)
+    recursive function iirfilter_vector(order, cutoff, btype, ftype, rp, rs, fs, analog) result(out)
+        !! n_cutoff = size(cutoff) >= 0.
+        !! n_cutoff is one for low/highpass or two for a band filter.
         integer, intent(in) :: order !! prototype order
-        real(dp), intent(in) :: cutoff(:) !! critical frequency array
+        real(dp), intent(in) :: cutoff(:) !! shape (n_cutoff); critical frequency array
         character(*), intent(in), optional :: btype !! filter type
         character(*), intent(in), optional :: ftype !! butter, cheby1, cheby2, ellip, bessel
         real(dp), intent(in), optional :: rp !! Chebyshev-I ripple in dB
@@ -504,7 +519,7 @@ contains
     end function iirfilter_vector
 
 
-    function buttord_scalar(wp, ws, gpass, gstop, fs, analog) result(out)
+    recursive function buttord_scalar(wp, ws, gpass, gstop, fs, analog) result(out)
         real(dp), intent(in) :: wp !! passband edge
         real(dp), intent(in) :: ws !! stopband edge
         real(dp), intent(in) :: gpass !! maximum passband loss in dB
@@ -515,9 +530,12 @@ contains
         out = select_iir_order([wp], [ws], gpass, gstop, fs, analog, 'butter')
     end function buttord_scalar
 
-    function buttord_vector(wp, ws, gpass, gstop, fs, analog) result(out)
-        real(dp), intent(in) :: wp(:) !! two band passband edges
-        real(dp), intent(in) :: ws(:) !! two band stopband edges
+    recursive function buttord_vector(wp, ws, gpass, gstop, fs, analog) result(out)
+        !! n_wp = size(wp) >= 0.
+        !! n_ws = size(ws) >= 0.
+        !! n_wp = n_ws, each one for low/highpass or two for a band filter.
+        real(dp), intent(in) :: wp(:) !! shape (n_wp); passband edges
+        real(dp), intent(in) :: ws(:) !! shape (n_ws); stopband edges
         real(dp), intent(in) :: gpass !! maximum passband loss in dB
         real(dp), intent(in) :: gstop !! minimum stopband loss in dB
         real(dp), intent(in), optional :: fs !! digital sample rate, default 2
@@ -526,7 +544,7 @@ contains
         out = select_iir_order(wp, ws, gpass, gstop, fs, analog, 'butter')
     end function buttord_vector
 
-    function cheb1ord_scalar(wp, ws, gpass, gstop, fs, analog) result(out)
+    recursive function cheb1ord_scalar(wp, ws, gpass, gstop, fs, analog) result(out)
         real(dp), intent(in) :: wp !! passband edge
         real(dp), intent(in) :: ws !! stopband edge
         real(dp), intent(in) :: gpass !! maximum passband loss in dB
@@ -537,9 +555,12 @@ contains
         out = select_iir_order([wp], [ws], gpass, gstop, fs, analog, 'cheby1')
     end function cheb1ord_scalar
 
-    function cheb1ord_vector(wp, ws, gpass, gstop, fs, analog) result(out)
-        real(dp), intent(in) :: wp(:) !! two band passband edges
-        real(dp), intent(in) :: ws(:) !! two band stopband edges
+    recursive function cheb1ord_vector(wp, ws, gpass, gstop, fs, analog) result(out)
+        !! n_wp = size(wp) >= 0.
+        !! n_ws = size(ws) >= 0.
+        !! n_wp = n_ws, each one for low/highpass or two for a band filter.
+        real(dp), intent(in) :: wp(:) !! shape (n_wp); passband edges
+        real(dp), intent(in) :: ws(:) !! shape (n_ws); stopband edges
         real(dp), intent(in) :: gpass !! maximum passband loss in dB
         real(dp), intent(in) :: gstop !! minimum stopband loss in dB
         real(dp), intent(in), optional :: fs !! digital sample rate, default 2
@@ -548,7 +569,7 @@ contains
         out = select_iir_order(wp, ws, gpass, gstop, fs, analog, 'cheby1')
     end function cheb1ord_vector
 
-    function cheb2ord_scalar(wp, ws, gpass, gstop, fs, analog) result(out)
+    recursive function cheb2ord_scalar(wp, ws, gpass, gstop, fs, analog) result(out)
         real(dp), intent(in) :: wp !! passband edge
         real(dp), intent(in) :: ws !! stopband edge
         real(dp), intent(in) :: gpass !! maximum passband loss in dB
@@ -559,9 +580,12 @@ contains
         out = select_iir_order([wp], [ws], gpass, gstop, fs, analog, 'cheby2')
     end function cheb2ord_scalar
 
-    function cheb2ord_vector(wp, ws, gpass, gstop, fs, analog) result(out)
-        real(dp), intent(in) :: wp(:) !! two band passband edges
-        real(dp), intent(in) :: ws(:) !! two band stopband edges
+    recursive function cheb2ord_vector(wp, ws, gpass, gstop, fs, analog) result(out)
+        !! n_wp = size(wp) >= 0.
+        !! n_ws = size(ws) >= 0.
+        !! n_wp = n_ws, each one for low/highpass or two for a band filter.
+        real(dp), intent(in) :: wp(:) !! shape (n_wp); passband edges
+        real(dp), intent(in) :: ws(:) !! shape (n_ws); stopband edges
         real(dp), intent(in) :: gpass !! maximum passband loss in dB
         real(dp), intent(in) :: gstop !! minimum stopband loss in dB
         real(dp), intent(in), optional :: fs !! digital sample rate, default 2
@@ -570,7 +594,7 @@ contains
         out = select_iir_order(wp, ws, gpass, gstop, fs, analog, 'cheby2')
     end function cheb2ord_vector
 
-    function ellipord_scalar(wp, ws, gpass, gstop, fs, analog) result(out)
+    recursive function ellipord_scalar(wp, ws, gpass, gstop, fs, analog) result(out)
         real(dp), intent(in) :: wp !! passband edge
         real(dp), intent(in) :: ws !! stopband edge
         real(dp), intent(in) :: gpass !! maximum passband ripple in dB
@@ -581,9 +605,12 @@ contains
         out = select_iir_order([wp],[ws],gpass,gstop,fs,analog,'ellip')
     end function ellipord_scalar
 
-    function ellipord_vector(wp, ws, gpass, gstop, fs, analog) result(out)
-        real(dp), intent(in) :: wp(:) !! one or two passband edges
-        real(dp), intent(in) :: ws(:) !! one or two stopband edges
+    recursive function ellipord_vector(wp, ws, gpass, gstop, fs, analog) result(out)
+        !! n_wp = size(wp) >= 0.
+        !! n_ws = size(ws) >= 0.
+        !! n_wp = n_ws, each one for low/highpass or two for a band filter.
+        real(dp), intent(in) :: wp(:) !! shape (n_wp); one or two passband edges
+        real(dp), intent(in) :: ws(:) !! shape (n_ws); one or two stopband edges
         real(dp), intent(in) :: gpass !! maximum passband ripple in dB
         real(dp), intent(in) :: gstop !! minimum stopband attenuation in dB
         real(dp), intent(in), optional :: fs !! sampling rate (digital only)
@@ -592,9 +619,12 @@ contains
         out = select_iir_order(wp,ws,gpass,gstop,fs,analog,'ellip')
     end function ellipord_vector
 
-    function select_iir_order(wp, ws, gpass, gstop, fs, analog, family) result(out)
-        real(dp), intent(in) :: wp(:) !! scalar or two-element passband array
-        real(dp), intent(in) :: ws(:) !! scalar or two-element stopband array
+    recursive function select_iir_order(wp, ws, gpass, gstop, fs, analog, family) result(out)
+        !! n_wp = size(wp) >= 0.
+        !! n_ws = size(ws) >= 0.
+        !! n_wp = n_ws, each one for low/highpass or two for a band filter.
+        real(dp), intent(in) :: wp(:) !! shape (n_wp); scalar or two-element passband array
+        real(dp), intent(in) :: ws(:) !! shape (n_ws); scalar or two-element stopband array
         real(dp), intent(in) :: gpass !! maximum passband attenuation, dB
         real(dp), intent(in) :: gstop !! minimum stopband attenuation, dB
         real(dp), intent(in), optional :: fs !! digital sample rate
@@ -747,14 +777,14 @@ contains
         out%status = design_status_success
     end function select_iir_order
 
-    pure real(dp) function bandstop_nat(passb, stopb) result(nat)
+    recursive pure real(dp) function bandstop_nat(passb, stopb) result(nat)
         real(dp), intent(in) :: passb(2) !! warped passband boundaries
         real(dp), intent(in) :: stopb(2) !! warped stopband boundaries
         nat = minval(abs(stopb*(passb(1)-passb(2))/ &
             (stopb**2-passb(1)*passb(2))))
     end function bandstop_nat
 
-    pure real(dp) function bandstop_cost(edge, index, passb, stopb) result(cost)
+    recursive pure real(dp) function bandstop_cost(edge, index, passb, stopb) result(cost)
         real(dp), intent(in) :: edge !! candidate passband boundary
         integer, intent(in) :: index !! which boundary to adjust
         real(dp), intent(in) :: passb(2) !! current passband boundaries
@@ -768,7 +798,7 @@ contains
         if (natural > 1.0_dp) cost = 1.0_dp/log(natural)
     end function bandstop_cost
 
-    real(dp) function optimize_bandstop_edge(index, passb, stopb, lower, upper) result(edge)
+    recursive real(dp) function optimize_bandstop_edge(index, passb, stopb, lower, upper) result(edge)
         integer, intent(in) :: index !! index of optimizable passband boundary
         real(dp), intent(in) :: passb(2) !! current passband boundaries
         real(dp), intent(in) :: stopb(2) !! stopband boundaries
@@ -805,7 +835,7 @@ contains
         edge = 0.5_dp*(a+b)
     end function optimize_bandstop_edge
 
-    function iirdesign_scalar(wp, ws, gpass, gstop, ftype, fs, analog) result(out)
+    recursive function iirdesign_scalar(wp, ws, gpass, gstop, ftype, fs, analog) result(out)
         real(dp), intent(in) :: wp !! passband edge
         real(dp), intent(in) :: ws !! stopband edge
         real(dp), intent(in) :: gpass !! maximum passband loss in dB
@@ -817,9 +847,12 @@ contains
         out = iirdesign_vector([wp],[ws],gpass,gstop,ftype,fs,analog)
     end function iirdesign_scalar
 
-    function iirdesign_vector(wp, ws, gpass, gstop, ftype, fs, analog) result(out)
-        real(dp), intent(in) :: wp(:) !! one or two passband boundaries
-        real(dp), intent(in) :: ws(:) !! one or two stopband boundaries
+    recursive function iirdesign_vector(wp, ws, gpass, gstop, ftype, fs, analog) result(out)
+        !! n_wp = size(wp) >= 0.
+        !! n_ws = size(ws) >= 0.
+        !! n_wp = n_ws, each one for low/highpass or two for a band filter.
+        real(dp), intent(in) :: wp(:) !! shape (n_wp); one or two passband boundaries
+        real(dp), intent(in) :: ws(:) !! shape (n_ws); one or two stopband boundaries
         real(dp), intent(in) :: gpass !! maximum passband loss in dB
         real(dp), intent(in) :: gstop !! minimum stopband loss in dB
         character(*), intent(in), optional :: ftype !! butter, cheby1, cheby2
@@ -855,7 +888,7 @@ contains
             rp=gpass, rs=gstop, fs=fs, analog=analog)
     end function iirdesign_vector
 
-    pure function ascii_lower(word) result(lower)
+    recursive pure function ascii_lower(word) result(lower)
         character(*), intent(in) :: word !! ASCII text to fold to lower case
         character(len(word)) :: lower
         integer :: i, c
@@ -866,7 +899,7 @@ contains
         end do
     end function ascii_lower
 
-    function iircomb(w0, qfactor, ftype, fs, pass_zero) result(out)
+    recursive function iircomb(w0, qfactor, ftype, fs, pass_zero) result(out)
         real(dp), intent(in) :: w0 !! fundamental frequency, strictly below Nyquist
         real(dp), intent(in) :: qfactor !! ratio of fundamental frequency to bandwidth
         character(*), intent(in), optional :: ftype !! notch (default) or peak
@@ -929,7 +962,7 @@ contains
         out%status = design_status_success
     end function iircomb
 
-    function gammatone(freq, ftype, order, numtaps, fs) result(out)
+    recursive function gammatone(freq, ftype, order, numtaps, fs) result(out)
         real(dp), intent(in) :: freq !! center frequency in units of fs
         character(*), intent(in) :: ftype !! fir or iir
         integer, intent(in), optional :: order !! FIR order, default 4
@@ -1010,7 +1043,7 @@ contains
         out%status = design_status_success
     end function gammatone
 
-    function iirnotch(w0, qfactor, fs) result(out)
+    recursive function iirnotch(w0, qfactor, fs) result(out)
         real(dp), intent(in) :: w0 !! notch center frequency
         real(dp), intent(in) :: qfactor !! center frequency divided by -3dB bandwidth
         real(dp), intent(in), optional :: fs !! sampling rate, default 2
@@ -1018,7 +1051,7 @@ contains
         out = resonator(w0,qfactor,fs,.false.)
     end function iirnotch
 
-    function iirpeak(w0, qfactor, fs) result(out)
+    recursive function iirpeak(w0, qfactor, fs) result(out)
         real(dp), intent(in) :: w0 !! resonant center frequency
         real(dp), intent(in) :: qfactor !! center frequency divided by -3dB bandwidth
         real(dp), intent(in), optional :: fs !! sampling rate, default 2
@@ -1026,7 +1059,7 @@ contains
         out = resonator(w0,qfactor,fs,.true.)
     end function iirpeak
 
-    function resonator(w0,qfactor,fs,peak) result(out)
+    recursive function resonator(w0,qfactor,fs,peak) result(out)
         real(dp), intent(in) :: w0 !! notch or peak center
         real(dp), intent(in) :: qfactor !! quality factor
         real(dp), intent(in), optional :: fs !! sampling rate

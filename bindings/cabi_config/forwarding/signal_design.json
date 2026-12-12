@@ -1,0 +1,1891 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_design.f90",
+  "native_module": "scifort_signal_design",
+  "module": "scifort_signal_design_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "firwin_vector",
+      "target": "firwin",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native firwin_vector.",
+      "argument_docs": {
+        "numtaps": "positive FIR length",
+        "cutoff": "strictly increasing frequencies in (0, fs/2)",
+        "pass_zero": "default lowpass or bandstop",
+        "window": "symmetric window, default hamming",
+        "fs": "sampling rate, default 2 (Nyquist = 1)",
+        "scale": "normalize first passband gain, default true",
+        "status": "success or invalid input",
+        "window_parameter": "shape parameter, e.g. Kaiser beta",
+        "width": "positive transition width, in units of fs",
+        "values": "native numerical result"
+      },
+      "specific": "firwin_vector",
+      "result_argument": "values"
+    },
+    {
+      "name": "firwin_scalar",
+      "target": "firwin",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native firwin_scalar.",
+      "argument_docs": {
+        "numtaps": "positive number of FIR coefficients",
+        "cutoff": "scalar cutoff in physical sample-frequency units",
+        "pass_zero": "lowpass (default) or highpass",
+        "window": "symmetric FIR window name",
+        "fs": "sample frequency; default 2",
+        "scale": "normalize in the first passband",
+        "status": "success or invalid design",
+        "window_parameter": "window shape parameter",
+        "width": "positive transition width in fs units",
+        "values": "native numerical result"
+      },
+      "specific": "firwin_scalar",
+      "result_argument": "values"
+    },
+    {
+      "name": "firwin_vector_logical",
+      "target": "firwin",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native firwin_vector_logical.",
+      "argument_docs": {
+        "numtaps": "positive number of FIR coefficients",
+        "cutoff": "strictly increasing band edges",
+        "pass_zero": "true for DC passband, false for DC stopband",
+        "window": "symmetric FIR window name",
+        "fs": "sample frequency; default 2",
+        "scale": "normalize in the first passband",
+        "status": "success or invalid design",
+        "window_parameter": "window shape parameter",
+        "width": "positive transition width in fs units",
+        "values": "native numerical result"
+      },
+      "specific": "firwin_vector_logical",
+      "result_argument": "values"
+    },
+    {
+      "name": "firwin_scalar_logical",
+      "target": "firwin",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native firwin_scalar_logical.",
+      "argument_docs": {
+        "numtaps": "positive number of FIR coefficients",
+        "cutoff": "scalar cutoff in physical sample-frequency units",
+        "pass_zero": "true for lowpass, false for highpass",
+        "window": "symmetric FIR window name",
+        "fs": "sample frequency; default 2",
+        "scale": "normalize in the first passband",
+        "status": "success or invalid design",
+        "window_parameter": "window shape parameter",
+        "width": "positive transition width in fs units",
+        "values": "native numerical result"
+      },
+      "specific": "firwin_scalar_logical",
+      "result_argument": "values"
+    },
+    {
+      "name": "freqz_real",
+      "target": "freqz",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_real.",
+      "argument_docs": {
+        "b": "feedforward coefficients",
+        "a": "feedback coefficients, default [1]",
+        "worn": "frequency-bin count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sampling rate, default 2*pi",
+        "include_nyquist": "include endpoint on half-circle",
+        "w": "explicit frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_real",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_complex",
+      "target": "freqz",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_complex.",
+      "argument_docs": {
+        "b": "complex feedforward coefficients",
+        "a": "feedback coefficients, default [1]",
+        "worn": "frequency-bin count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sampling rate, default 2*pi",
+        "include_nyquist": "include endpoint on half-circle",
+        "w": "explicit frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_complex",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_zpk_real_gain",
+      "target": "freqz_zpk",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_zpk_real_gain.",
+      "argument_docs": {
+        "z": "digital filter zeros",
+        "p": "digital filter poles",
+        "k": "real scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_zpk_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_zpk_complex_gain",
+      "target": "freqz_zpk",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_zpk_complex_gain.",
+      "argument_docs": {
+        "z": "digital filter zeros",
+        "p": "digital filter poles",
+        "k": "complex scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_zpk_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_zpk_real_roots",
+      "target": "freqz_zpk",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_zpk_real_roots.",
+      "argument_docs": {
+        "z": "real digital filter zeros",
+        "p": "real digital filter poles",
+        "k": "real scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_zpk_real_roots",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_zpk_real_roots_complex_gain",
+      "target": "freqz_zpk",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_zpk_real_roots_complex_gain.",
+      "argument_docs": {
+        "z": "real digital filter zeros",
+        "p": "real digital filter poles",
+        "k": "complex scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_zpk_real_roots_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_zpk_real_zeros_real_gain",
+      "target": "freqz_zpk",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_zpk_real_zeros_real_gain.",
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_zpk_real_zeros_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_zpk_real_zeros_complex_gain",
+      "target": "freqz_zpk",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_zpk_real_zeros_complex_gain.",
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_zpk_real_zeros_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_zpk_real_poles_real_gain",
+      "target": "freqz_zpk",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_zpk_real_poles_real_gain.",
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_zpk_real_poles_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqz_zpk_real_poles_complex_gain",
+      "target": "freqz_zpk",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native freqz_zpk_real_poles_complex_gain.",
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "freqz_zpk_real_poles_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_real",
+      "target": "group_delay",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_real.",
+      "argument_docs": {
+        "b": "numerator coefficients, increasing delay powers",
+        "a": "denominator coefficients, default [1]",
+        "worn": "number of bins, default 512",
+        "whole": "use full frequency circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies, overriding worn",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_real",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_complex",
+      "target": "group_delay",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_complex.",
+      "argument_docs": {
+        "b": "numerator coefficients, increasing delay powers",
+        "a": "denominator coefficients, default [1]",
+        "worn": "number of bins, default 512",
+        "whole": "use full frequency circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies, overriding worn",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_complex",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_sos_real",
+      "target": "group_delay",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_sos_real.",
+      "argument_docs": {
+        "sos": "normalized real SOS, (nsections,6)",
+        "worn": "frequency count, default 512",
+        "whole": "use full unit circle, default false",
+        "fs": "sampling rate, default 2*pi",
+        "w": "explicit frequency grid, in fs units",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_sos_real",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_sos_complex",
+      "target": "group_delay",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_sos_complex.",
+      "argument_docs": {
+        "sos": "normalized complex SOS, (nsections,6)",
+        "worn": "frequency count, default 512",
+        "whole": "use full unit circle, default false",
+        "fs": "sampling rate, default 2*pi",
+        "w": "explicit frequency grid, in fs units",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_sos_complex",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_zpk_complex_gain",
+      "target": "group_delay",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_zpk_complex_gain.",
+      "argument_docs": {
+        "z": "digital filter zeros",
+        "p": "digital filter poles",
+        "k": "complex scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_zpk_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_zpk_real_gain",
+      "target": "group_delay",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_zpk_real_gain.",
+      "argument_docs": {
+        "z": "digital filter zeros",
+        "p": "digital filter poles",
+        "k": "real scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_zpk_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_zpk_real_roots",
+      "target": "group_delay",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_zpk_real_roots.",
+      "argument_docs": {
+        "z": "real digital filter zeros",
+        "p": "real digital filter poles",
+        "k": "real scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_zpk_real_roots",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_zpk_real_roots_complex_gain",
+      "target": "group_delay",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_zpk_real_roots_complex_gain.",
+      "argument_docs": {
+        "z": "real digital filter zeros",
+        "p": "real digital filter poles",
+        "k": "complex scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_zpk_real_roots_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_zpk_real_zeros_real_gain",
+      "target": "group_delay",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_zpk_real_zeros_real_gain.",
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_zpk_real_zeros_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_zpk_real_zeros_complex_gain",
+      "target": "group_delay",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_zpk_real_zeros_complex_gain.",
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_zpk_real_zeros_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_zpk_real_poles_real_gain",
+      "target": "group_delay",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_zpk_real_poles_real_gain.",
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_zpk_real_poles_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "group_delay_zpk_real_poles_complex_gain",
+      "target": "group_delay",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "description": "Forward native group_delay_zpk_real_poles_complex_gain.",
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "group_delay_zpk_real_poles_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "group_delay_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "delay": {
+            "argument": "out_delay",
+            "sizes": [
+              "out_delay_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "sosfreqz_real",
+      "target": "sosfreqz",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native sosfreqz_real.",
+      "argument_docs": {
+        "sos": "real SOS matrix",
+        "worn": "frequency-bin count",
+        "whole": "whole circle",
+        "fs": "sampling rate",
+        "w": "frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "sosfreqz_real",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "sosfreqz_complex",
+      "target": "sosfreqz",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native sosfreqz_complex.",
+      "argument_docs": {
+        "sos": "complex SOS matrix",
+        "worn": "frequency-bin count",
+        "whole": "whole circle",
+        "fs": "sampling rate",
+        "w": "frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "sosfreqz_complex",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "butter_scalar",
+      "target": "butter",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native butter_scalar.",
+      "argument_docs": {
+        "order": "positive analog prototype order, up to 20",
+        "cutoff": "digital critical frequency",
+        "btype": "lowpass (default) or highpass",
+        "fs": "sampling rate, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "butter_scalar",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "butter_vector",
+      "target": "butter",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native butter_vector.",
+      "argument_docs": {
+        "order": "positive analog prototype order, up to 20",
+        "cutoff": "one or two critical digital frequencies",
+        "btype": "lowpass, highpass, bandpass, bandstop",
+        "fs": "sampling rate, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "butter_vector",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "cheby1_scalar",
+      "target": "cheby1",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native cheby1_scalar.",
+      "argument_docs": {
+        "order": "Chebyshev type I prototype order, up to 20",
+        "rp": "maximum passband ripple in dB, strictly positive",
+        "cutoff": "critical digital frequency",
+        "btype": "lowpass (default) or highpass",
+        "fs": "sampling frequency, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "cheby1_scalar",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "cheby1_vector",
+      "target": "cheby1",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native cheby1_vector.",
+      "argument_docs": {
+        "order": "Chebyshev type I prototype order, up to 20",
+        "rp": "maximum passband ripple in dB, strictly positive",
+        "cutoff": "one or two critical digital frequencies",
+        "btype": "lowpass, highpass, bandpass, bandstop",
+        "fs": "sampling frequency, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "cheby1_vector",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "kaiser_beta",
+      "target": "kaiser_beta",
+      "shapes": {},
+      "description": "Forward native kaiser_beta.",
+      "argument_docs": {
+        "attenuation": "required stopband attenuation in dB",
+        "values": "native numerical result",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "kaiser_atten",
+      "target": "kaiser_atten",
+      "shapes": {},
+      "description": "Forward native kaiser_atten.",
+      "argument_docs": {
+        "numtaps": "FIR filter length",
+        "width": "transition width normalized to Nyquist",
+        "values": "native numerical result",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "kaiserord",
+      "target": "kaiserord",
+      "shapes": {},
+      "description": "Forward native kaiserord.",
+      "argument_docs": {
+        "ripple": "desired ripple attenuation in dB, magnitude >= 8",
+        "width": "positive transition width normalized to Nyquist",
+        "out_numtaps": "recommended FIR length",
+        "out_beta": "Kaiser window shape parameter",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "kaiser_order_result",
+        "status": "status",
+        "fields": {
+          "numtaps": {
+            "argument": "out_numtaps",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "beta": {
+            "argument": "out_beta",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "sos2tf",
+      "target": "sos2tf",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native sos2tf.",
+      "argument_docs": {
+        "sos": "sections",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_design_bridge.f90"
+}

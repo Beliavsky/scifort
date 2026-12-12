@@ -1,0 +1,1208 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_iir_extra.f90",
+  "native_module": "scifort_signal_iir_extra",
+  "module": "scifort_signal_iir_extra_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "cheby2_scalar",
+      "target": "cheby2",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native cheby2_scalar.",
+      "argument_docs": {
+        "order": "lowpass prototype order, 1 through 20",
+        "rs": "minimum stopband attenuation in dB",
+        "cutoff": "digital critical frequency",
+        "btype": "lowpass (default), highpass",
+        "fs": "sampling rate, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "cheby2_scalar",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "cheby2_vector",
+      "target": "cheby2",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native cheby2_vector.",
+      "argument_docs": {
+        "order": "lowpass prototype order, 1 through 20",
+        "rs": "minimum stopband attenuation in dB",
+        "cutoff": "one or two digital critical frequencies",
+        "btype": "lowpass, highpass, bandpass, bandstop",
+        "fs": "sampling rate, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "cheby2_vector",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "ellip_scalar",
+      "target": "ellip",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native ellip_scalar.",
+      "argument_docs": {
+        "order": "elliptic filter prototype order (1 through 20)",
+        "rp": "maximum passband ripple in dB",
+        "rs": "minimum stopband attenuation in dB",
+        "cutoff": "critical frequency",
+        "btype": "lowpass or highpass",
+        "fs": "sampling rate (digital only), default 2",
+        "analog": "true for analog filter",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "ellip_scalar",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "ellip_vector",
+      "target": "ellip",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native ellip_vector.",
+      "argument_docs": {
+        "order": "elliptic filter prototype order (1 through 20)",
+        "rp": "maximum passband ripple in dB",
+        "rs": "minimum stopband attenuation in dB",
+        "cutoff": "one or two critical frequencies",
+        "btype": "lowpass, highpass, bandpass, bandstop",
+        "fs": "sampling rate (digital only), default 2",
+        "analog": "true for analog filter",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "ellip_vector",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "iirfilter_scalar",
+      "target": "iirfilter",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iirfilter_scalar.",
+      "argument_docs": {
+        "order": "prototype order",
+        "cutoff": "digital critical frequency",
+        "btype": "lowpass/highpass",
+        "ftype": "butter, cheby1, cheby2, ellip, bessel",
+        "rp": "passband ripple for cheby1 or ellip",
+        "rs": "stopband attenuation for cheby2 or ellip",
+        "fs": "sampling rate",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "iirfilter_scalar",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "iirfilter_vector",
+      "target": "iirfilter",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iirfilter_vector.",
+      "argument_docs": {
+        "order": "prototype order",
+        "cutoff": "critical frequency array",
+        "btype": "filter type",
+        "ftype": "butter, cheby1, cheby2, ellip, bessel",
+        "rp": "Chebyshev-I ripple in dB",
+        "rs": "Chebyshev-II stopband attenuation in dB",
+        "fs": "sampling frequency",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "iirfilter_vector",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "buttord_scalar",
+      "target": "buttord",
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "description": "Forward native buttord_scalar.",
+      "argument_docs": {
+        "wp": "passband edge",
+        "ws": "stopband edge",
+        "gpass": "maximum passband loss in dB",
+        "gstop": "minimum stopband loss in dB",
+        "fs": "digital sample rate, default 2",
+        "analog": "analog rad/s frequencies",
+        "out_order": "selected filter order",
+        "out_cutoff": "selected single critical frequency",
+        "out_cutoffs": "selected critical frequencies",
+        "out_cutoffs_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "buttord_scalar",
+      "result_record": {
+        "source": "src/signal_iir_extra.f90",
+        "module": "scifort_signal_iir_extra",
+        "type": "iir_order_result",
+        "status": "status",
+        "fields": {
+          "order": {
+            "argument": "out_order",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoff": {
+            "argument": "out_cutoff",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoffs": {
+            "argument": "out_cutoffs",
+            "sizes": [
+              "out_cutoffs_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "buttord_vector",
+      "target": "buttord",
+      "shapes": {
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ],
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "description": "Forward native buttord_vector.",
+      "argument_docs": {
+        "wp": "two band passband edges",
+        "ws": "two band stopband edges",
+        "gpass": "maximum passband loss in dB",
+        "gstop": "minimum stopband loss in dB",
+        "fs": "digital sample rate, default 2",
+        "analog": "analog rad/s frequencies",
+        "out_order": "selected filter order",
+        "out_cutoff": "selected single critical frequency",
+        "out_cutoffs": "selected critical frequencies",
+        "out_cutoffs_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "buttord_vector",
+      "result_record": {
+        "source": "src/signal_iir_extra.f90",
+        "module": "scifort_signal_iir_extra",
+        "type": "iir_order_result",
+        "status": "status",
+        "fields": {
+          "order": {
+            "argument": "out_order",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoff": {
+            "argument": "out_cutoff",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoffs": {
+            "argument": "out_cutoffs",
+            "sizes": [
+              "out_cutoffs_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cheb1ord_scalar",
+      "target": "cheb1ord",
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "description": "Forward native cheb1ord_scalar.",
+      "argument_docs": {
+        "wp": "passband edge",
+        "ws": "stopband edge",
+        "gpass": "maximum passband loss in dB",
+        "gstop": "minimum stopband loss in dB",
+        "fs": "digital sample rate, default 2",
+        "analog": "analog rad/s frequencies",
+        "out_order": "selected filter order",
+        "out_cutoff": "selected single critical frequency",
+        "out_cutoffs": "selected critical frequencies",
+        "out_cutoffs_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "cheb1ord_scalar",
+      "result_record": {
+        "source": "src/signal_iir_extra.f90",
+        "module": "scifort_signal_iir_extra",
+        "type": "iir_order_result",
+        "status": "status",
+        "fields": {
+          "order": {
+            "argument": "out_order",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoff": {
+            "argument": "out_cutoff",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoffs": {
+            "argument": "out_cutoffs",
+            "sizes": [
+              "out_cutoffs_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cheb1ord_vector",
+      "target": "cheb1ord",
+      "shapes": {
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ],
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "description": "Forward native cheb1ord_vector.",
+      "argument_docs": {
+        "wp": "two band passband edges",
+        "ws": "two band stopband edges",
+        "gpass": "maximum passband loss in dB",
+        "gstop": "minimum stopband loss in dB",
+        "fs": "digital sample rate, default 2",
+        "analog": "analog rad/s frequencies",
+        "out_order": "selected filter order",
+        "out_cutoff": "selected single critical frequency",
+        "out_cutoffs": "selected critical frequencies",
+        "out_cutoffs_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "cheb1ord_vector",
+      "result_record": {
+        "source": "src/signal_iir_extra.f90",
+        "module": "scifort_signal_iir_extra",
+        "type": "iir_order_result",
+        "status": "status",
+        "fields": {
+          "order": {
+            "argument": "out_order",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoff": {
+            "argument": "out_cutoff",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoffs": {
+            "argument": "out_cutoffs",
+            "sizes": [
+              "out_cutoffs_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cheb2ord_scalar",
+      "target": "cheb2ord",
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "description": "Forward native cheb2ord_scalar.",
+      "argument_docs": {
+        "wp": "passband edge",
+        "ws": "stopband edge",
+        "gpass": "maximum passband loss in dB",
+        "gstop": "minimum stopband loss in dB",
+        "fs": "digital sample rate, default 2",
+        "analog": "analog rad/s frequencies",
+        "out_order": "selected filter order",
+        "out_cutoff": "selected single critical frequency",
+        "out_cutoffs": "selected critical frequencies",
+        "out_cutoffs_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "cheb2ord_scalar",
+      "result_record": {
+        "source": "src/signal_iir_extra.f90",
+        "module": "scifort_signal_iir_extra",
+        "type": "iir_order_result",
+        "status": "status",
+        "fields": {
+          "order": {
+            "argument": "out_order",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoff": {
+            "argument": "out_cutoff",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoffs": {
+            "argument": "out_cutoffs",
+            "sizes": [
+              "out_cutoffs_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cheb2ord_vector",
+      "target": "cheb2ord",
+      "shapes": {
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ],
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "description": "Forward native cheb2ord_vector.",
+      "argument_docs": {
+        "wp": "two band passband edges",
+        "ws": "two band stopband edges",
+        "gpass": "maximum passband loss in dB",
+        "gstop": "minimum stopband loss in dB",
+        "fs": "digital sample rate, default 2",
+        "analog": "analog rad/s frequencies",
+        "out_order": "selected filter order",
+        "out_cutoff": "selected single critical frequency",
+        "out_cutoffs": "selected critical frequencies",
+        "out_cutoffs_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "cheb2ord_vector",
+      "result_record": {
+        "source": "src/signal_iir_extra.f90",
+        "module": "scifort_signal_iir_extra",
+        "type": "iir_order_result",
+        "status": "status",
+        "fields": {
+          "order": {
+            "argument": "out_order",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoff": {
+            "argument": "out_cutoff",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoffs": {
+            "argument": "out_cutoffs",
+            "sizes": [
+              "out_cutoffs_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "ellipord_scalar",
+      "target": "ellipord",
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "description": "Forward native ellipord_scalar.",
+      "argument_docs": {
+        "wp": "passband edge",
+        "ws": "stopband edge",
+        "gpass": "maximum passband ripple in dB",
+        "gstop": "minimum stopband attenuation in dB",
+        "fs": "sampling rate (digital only)",
+        "analog": "analog frequency units, rad/s",
+        "out_order": "selected filter order",
+        "out_cutoff": "selected single critical frequency",
+        "out_cutoffs": "selected critical frequencies",
+        "out_cutoffs_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "ellipord_scalar",
+      "result_record": {
+        "source": "src/signal_iir_extra.f90",
+        "module": "scifort_signal_iir_extra",
+        "type": "iir_order_result",
+        "status": "status",
+        "fields": {
+          "order": {
+            "argument": "out_order",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoff": {
+            "argument": "out_cutoff",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoffs": {
+            "argument": "out_cutoffs",
+            "sizes": [
+              "out_cutoffs_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "ellipord_vector",
+      "target": "ellipord",
+      "shapes": {
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ],
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "description": "Forward native ellipord_vector.",
+      "argument_docs": {
+        "wp": "one or two passband edges",
+        "ws": "one or two stopband edges",
+        "gpass": "maximum passband ripple in dB",
+        "gstop": "minimum stopband attenuation in dB",
+        "fs": "sampling rate (digital only)",
+        "analog": "analog frequency units, rad/s",
+        "out_order": "selected filter order",
+        "out_cutoff": "selected single critical frequency",
+        "out_cutoffs": "selected critical frequencies",
+        "out_cutoffs_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "ellipord_vector",
+      "result_record": {
+        "source": "src/signal_iir_extra.f90",
+        "module": "scifort_signal_iir_extra",
+        "type": "iir_order_result",
+        "status": "status",
+        "fields": {
+          "order": {
+            "argument": "out_order",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoff": {
+            "argument": "out_cutoff",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "cutoffs": {
+            "argument": "out_cutoffs",
+            "sizes": [
+              "out_cutoffs_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "iirdesign_scalar",
+      "target": "iirdesign",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iirdesign_scalar.",
+      "argument_docs": {
+        "wp": "passband edge",
+        "ws": "stopband edge",
+        "gpass": "maximum passband loss in dB",
+        "gstop": "minimum stopband loss in dB",
+        "ftype": "butter, cheby1, cheby2",
+        "fs": "digital sample rate",
+        "analog": "analog rad/s specification",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "iirdesign_scalar",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "iirdesign_vector",
+      "target": "iirdesign",
+      "shapes": {
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iirdesign_vector.",
+      "argument_docs": {
+        "wp": "one or two passband boundaries",
+        "ws": "one or two stopband boundaries",
+        "gpass": "maximum passband loss in dB",
+        "gstop": "minimum stopband loss in dB",
+        "ftype": "butter, cheby1, cheby2",
+        "fs": "digital sample rate",
+        "analog": "analog rad/s specification",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "iirdesign_vector",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "iircomb",
+      "target": "iircomb",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iircomb.",
+      "argument_docs": {
+        "w0": "fundamental frequency, strictly below Nyquist",
+        "qfactor": "ratio of fundamental frequency to bandwidth",
+        "ftype": "notch (default) or peak",
+        "fs": "sampling frequency, default 2",
+        "pass_zero": "whether the response passes DC",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "gammatone",
+      "target": "gammatone",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native gammatone.",
+      "argument_docs": {
+        "freq": "center frequency in units of fs",
+        "ftype": "fir or iir",
+        "order": "FIR order, default 4",
+        "numtaps": "FIR length, default max(int(fs*0.015),15)",
+        "fs": "sample rate, default 2",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "iirnotch",
+      "target": "iirnotch",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iirnotch.",
+      "argument_docs": {
+        "w0": "notch center frequency",
+        "qfactor": "center frequency divided by -3dB bandwidth",
+        "fs": "sampling rate, default 2",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "iirpeak",
+      "target": "iirpeak",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iirpeak.",
+      "argument_docs": {
+        "w0": "resonant center frequency",
+        "qfactor": "center frequency divided by -3dB bandwidth",
+        "fs": "sampling rate, default 2",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_iir_extra_bridge.f90"
+}

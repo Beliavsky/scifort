@@ -58,14 +58,17 @@ module scifort_signal_frequency_transforms
 
 contains
 
-    pure logical function finite_complex(z) result(ok)
-        complex(dp), intent(in) :: z(:) !! complex values
+    recursive pure logical function finite_complex(z) result(ok)
+        !! n_z = size(z) >= 0.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); complex values
         ok = all(ieee_is_finite(real(z, dp))) .and. all(ieee_is_finite(aimag(z)))
     end function finite_complex
 
-    pure function poly_product(x, y) result(p)
-        complex(dp), intent(in) :: x(:) !! ascending polynomial coefficients
-        complex(dp), intent(in) :: y(:) !! ascending polynomial coefficients
+    recursive pure function poly_product(x, y) result(p)
+        !! n_x = size(x) >= 0.
+        !! n_y = size(y) >= 0.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); ascending polynomial coefficients
+        complex(dp), intent(in) :: y(:) !! shape (n_y); ascending polynomial coefficients
         complex(dp) :: p(size(x)+size(y)-1)
         integer :: i, j
 
@@ -77,20 +80,26 @@ contains
         end do
     end function poly_product
 
-    pure function poly_add(x, y) result(p)
-        complex(dp), intent(in) :: x(:) !! first ascending polynomial
-        complex(dp), intent(in) :: y(:) !! second ascending polynomial
+    recursive pure function poly_add(x, y) result(p)
+        !! n_x = size(x) >= 0.
+        !! n_y = size(y) >= 0.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); first ascending polynomial
+        complex(dp), intent(in) :: y(:) !! shape (n_y); second ascending polynomial
         complex(dp) :: p(max(size(x),size(y)))
         p = (0.0_dp, 0.0_dp)
         p(:size(x)) = x
         p(:size(y)) = p(:size(y)) + y
     end function poly_add
 
-    pure function rational_polynomial(c, degree, num, den) result(p)
-        complex(dp), intent(in) :: c(:) !! polynomial coefficients, descending
+    recursive pure function rational_polynomial(c, degree, num, den) result(p)
+        !! n_c = size(c) >= 0.
+        !! n_num = size(num) >= 0.
+        !! n_den = size(den) >= 0.
+        !! n_c >= 1 and degree >= n_c-1; num and den are independently sized.
+        complex(dp), intent(in) :: c(:) !! shape (n_c); polynomial coefficients, descending
         integer, intent(in) :: degree !! common rational-denominator exponent
-        complex(dp), intent(in) :: num(:) !! ascending polynomial for numerator of t(s)
-        complex(dp), intent(in) :: den(:) !! ascending polynomial for denominator of t(s)
+        complex(dp), intent(in) :: num(:) !! shape (n_num); ascending polynomial for numerator of t(s)
+        complex(dp), intent(in) :: den(:) !! shape (n_den); ascending polynomial for denominator of t(s)
         complex(dp), allocatable :: p(:), d_power(:)
         integer :: j
 
@@ -107,9 +116,13 @@ contains
         end do
     end function rational_polynomial
 
-    function transform_ba(b, a, which, wo, bw) result(out)
-        complex(dp), intent(in) :: b(:) !! lowpass numerator coefficients
-        complex(dp), intent(in) :: a(:) !! lowpass denominator coefficients
+    recursive function transform_ba(b, a, which, wo, bw) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        complex(dp), intent(in) :: b(:) !! shape (n_b); lowpass numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (n_a); lowpass denominator coefficients
         integer, intent(in) :: which !! 1 lowpass, 2 highpass, 3 bandpass, 4 bandstop
         real(dp), intent(in), optional :: wo !! target angular center frequency
         real(dp), intent(in), optional :: bw !! target angular bandwidth
@@ -198,77 +211,112 @@ contains
         out%status = frequency_transform_success
     end function transform_ba
 
-    function lp2lp_real(b, a, wo) result(out)
-        real(dp), intent(in) :: b(:) !! real lowpass numerator, descending powers
-        real(dp), intent(in) :: a(:) !! real lowpass denominator, descending powers
+    recursive function lp2lp_real(b, a, wo) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        real(dp), intent(in) :: b(:) !! shape (n_b); real lowpass numerator, descending powers
+        real(dp), intent(in) :: a(:) !! shape (n_a); real lowpass denominator, descending powers
         real(dp), intent(in), optional :: wo !! new lowpass cutoff, rad/s
         type(analog_tf_transform_result) :: out
         out = transform_ba(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),1,wo)
     end function lp2lp_real
 
-    function lp2hp_real(b, a, wo) result(out)
-        real(dp), intent(in) :: b(:) !! real lowpass numerator, descending powers
-        real(dp), intent(in) :: a(:) !! real lowpass denominator, descending powers
+    recursive function lp2hp_real(b, a, wo) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        real(dp), intent(in) :: b(:) !! shape (n_b); real lowpass numerator, descending powers
+        real(dp), intent(in) :: a(:) !! shape (n_a); real lowpass denominator, descending powers
         real(dp), intent(in), optional :: wo !! highpass corner, rad/s
         type(analog_tf_transform_result) :: out
         out = transform_ba(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),2,wo)
     end function lp2hp_real
 
-    function lp2bp_real(b, a, wo, bw) result(out)
-        real(dp), intent(in) :: b(:) !! real lowpass numerator, descending powers
-        real(dp), intent(in) :: a(:) !! real lowpass denominator, descending powers
+    recursive function lp2bp_real(b, a, wo, bw) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        real(dp), intent(in) :: b(:) !! shape (n_b); real lowpass numerator, descending powers
+        real(dp), intent(in) :: a(:) !! shape (n_a); real lowpass denominator, descending powers
         real(dp), intent(in), optional :: wo !! bandpass center, rad/s
         real(dp), intent(in), optional :: bw !! bandpass bandwidth, rad/s
         type(analog_tf_transform_result) :: out
         out = transform_ba(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),3,wo,bw)
     end function lp2bp_real
 
-    function lp2bs_real(b, a, wo, bw) result(out)
-        real(dp), intent(in) :: b(:) !! real lowpass numerator, descending powers
-        real(dp), intent(in) :: a(:) !! real lowpass denominator, descending powers
+    recursive function lp2bs_real(b, a, wo, bw) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        real(dp), intent(in) :: b(:) !! shape (n_b); real lowpass numerator, descending powers
+        real(dp), intent(in) :: a(:) !! shape (n_a); real lowpass denominator, descending powers
         real(dp), intent(in), optional :: wo !! bandstop center, rad/s
         real(dp), intent(in), optional :: bw !! bandstop bandwidth, rad/s
         type(analog_tf_transform_result) :: out
         out = transform_ba(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),4,wo,bw)
     end function lp2bs_real
 
-    function lp2lp_complex(b, a, wo) result(out)
-        complex(dp), intent(in) :: b(:) !! complex numerator, descending powers
-        complex(dp), intent(in) :: a(:) !! complex denominator, descending powers
+    recursive function lp2lp_complex(b, a, wo) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        complex(dp), intent(in) :: b(:) !! shape (n_b); complex numerator, descending powers
+        complex(dp), intent(in) :: a(:) !! shape (n_a); complex denominator, descending powers
         real(dp), intent(in), optional :: wo !! new lowpass cutoff, rad/s
         type(analog_tf_transform_result) :: out
         out = transform_ba(b,a,1,wo)
     end function lp2lp_complex
 
-    function lp2hp_complex(b, a, wo) result(out)
-        complex(dp), intent(in) :: b(:) !! complex numerator, descending powers
-        complex(dp), intent(in) :: a(:) !! complex denominator, descending powers
+    recursive function lp2hp_complex(b, a, wo) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        complex(dp), intent(in) :: b(:) !! shape (n_b); complex numerator, descending powers
+        complex(dp), intent(in) :: a(:) !! shape (n_a); complex denominator, descending powers
         real(dp), intent(in), optional :: wo !! highpass corner, rad/s
         type(analog_tf_transform_result) :: out
         out = transform_ba(b,a,2,wo)
     end function lp2hp_complex
 
-    function lp2bp_complex(b, a, wo, bw) result(out)
-        complex(dp), intent(in) :: b(:) !! complex numerator, descending powers
-        complex(dp), intent(in) :: a(:) !! complex denominator, descending powers
+    recursive function lp2bp_complex(b, a, wo, bw) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        complex(dp), intent(in) :: b(:) !! shape (n_b); complex numerator, descending powers
+        complex(dp), intent(in) :: a(:) !! shape (n_a); complex denominator, descending powers
         real(dp), intent(in), optional :: wo !! bandpass center, rad/s
         real(dp), intent(in), optional :: bw !! bandpass bandwidth, rad/s
         type(analog_tf_transform_result) :: out
         out = transform_ba(b,a,3,wo,bw)
     end function lp2bp_complex
 
-    function lp2bs_complex(b, a, wo, bw) result(out)
-        complex(dp), intent(in) :: b(:) !! complex numerator, descending powers
-        complex(dp), intent(in) :: a(:) !! complex denominator, descending powers
+    recursive function lp2bs_complex(b, a, wo, bw) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        !! After discarding leading zeros, polynomial degrees are at most 32.
+        complex(dp), intent(in) :: b(:) !! shape (n_b); complex numerator, descending powers
+        complex(dp), intent(in) :: a(:) !! shape (n_a); complex denominator, descending powers
         real(dp), intent(in), optional :: wo !! bandstop center, rad/s
         real(dp), intent(in), optional :: bw !! bandstop bandwidth, rad/s
         type(analog_tf_transform_result) :: out
         out = transform_ba(b,a,4,wo,bw)
     end function lp2bs_complex
 
-    function transform_zpk(z, p, k, which, wo, bw) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function transform_zpk(z, p, k, which, wo, bw) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         complex(dp), intent(in) :: k !! prototype gain
         integer, intent(in) :: which !! 1 lowpass, 2 highpass, 3 bandpass, 4 bandstop
         real(dp), intent(in), optional :: wo !! center frequency, rad/s
@@ -377,27 +425,36 @@ contains
         out%status = frequency_transform_success
     end function transform_zpk
 
-    function lp2lp_zpk_real_gain(z, p, k, wo) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function lp2lp_zpk_real_gain(z, p, k, wo) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         real(dp), intent(in) :: k !! prototype real gain
         real(dp), intent(in), optional :: wo !! center frequency
         type(analog_zpk_transform_result) :: out
         out = transform_zpk(z,p,cmplx(k,0.0_dp,dp),1,wo)
     end function lp2lp_zpk_real_gain
 
-    function lp2hp_zpk_real_gain(z, p, k, wo) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function lp2hp_zpk_real_gain(z, p, k, wo) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         real(dp), intent(in) :: k !! prototype real gain
         real(dp), intent(in), optional :: wo !! corner frequency
         type(analog_zpk_transform_result) :: out
         out = transform_zpk(z,p,cmplx(k,0.0_dp,dp),2,wo)
     end function lp2hp_zpk_real_gain
 
-    function lp2bp_zpk_real_gain(z, p, k, wo, bw) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function lp2bp_zpk_real_gain(z, p, k, wo, bw) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         real(dp), intent(in) :: k !! prototype real gain
         real(dp), intent(in), optional :: wo !! center frequency
         real(dp), intent(in), optional :: bw !! bandwidth
@@ -405,9 +462,12 @@ contains
         out = transform_zpk(z,p,cmplx(k,0.0_dp,dp),3,wo,bw)
     end function lp2bp_zpk_real_gain
 
-    function lp2bs_zpk_real_gain(z, p, k, wo, bw) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function lp2bs_zpk_real_gain(z, p, k, wo, bw) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         real(dp), intent(in) :: k !! prototype real gain
         real(dp), intent(in), optional :: wo !! center frequency
         real(dp), intent(in), optional :: bw !! bandwidth
@@ -415,27 +475,36 @@ contains
         out = transform_zpk(z,p,cmplx(k,0.0_dp,dp),4,wo,bw)
     end function lp2bs_zpk_real_gain
 
-    function lp2lp_zpk_complex_gain(z, p, k, wo) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function lp2lp_zpk_complex_gain(z, p, k, wo) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         complex(dp), intent(in) :: k !! prototype complex gain
         real(dp), intent(in), optional :: wo !! center frequency
         type(analog_zpk_transform_result) :: out
         out = transform_zpk(z,p,k,1,wo)
     end function lp2lp_zpk_complex_gain
 
-    function lp2hp_zpk_complex_gain(z, p, k, wo) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function lp2hp_zpk_complex_gain(z, p, k, wo) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         complex(dp), intent(in) :: k !! prototype complex gain
         real(dp), intent(in), optional :: wo !! corner frequency
         type(analog_zpk_transform_result) :: out
         out = transform_zpk(z,p,k,2,wo)
     end function lp2hp_zpk_complex_gain
 
-    function lp2bp_zpk_complex_gain(z, p, k, wo, bw) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function lp2bp_zpk_complex_gain(z, p, k, wo, bw) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         complex(dp), intent(in) :: k !! prototype complex gain
         real(dp), intent(in), optional :: wo !! center frequency
         real(dp), intent(in), optional :: bw !! bandwidth
@@ -443,9 +512,12 @@ contains
         out = transform_zpk(z,p,k,3,wo,bw)
     end function lp2bp_zpk_complex_gain
 
-    function lp2bs_zpk_complex_gain(z, p, k, wo, bw) result(out)
-        complex(dp), intent(in) :: z(:) !! prototype finite zeros
-        complex(dp), intent(in) :: p(:) !! prototype finite poles
+    recursive function lp2bs_zpk_complex_gain(z, p, k, wo, bw) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 64; empty root lists are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); prototype finite zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); prototype finite poles
         complex(dp), intent(in) :: k !! prototype complex gain
         real(dp), intent(in), optional :: wo !! center frequency
         real(dp), intent(in), optional :: bw !! bandwidth

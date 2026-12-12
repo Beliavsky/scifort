@@ -56,21 +56,28 @@ module scifort_signal_zpk_conversion
 
 contains
 
-    pure logical function finite_complex(values) result(ok)
-        complex(dp), intent(in) :: values(:) !! input coefficients or roots
+    recursive pure logical function finite_complex(values) result(ok)
+        !! n_values = size(values) >= 0.
+        complex(dp), intent(in) :: values(:) !! shape (n_values); input coefficients or roots
         ok = all(ieee_is_finite(real(values,dp))) .and. all(ieee_is_finite(aimag(values)))
     end function finite_complex
 
-    function tf2zpk_real(b, a) result(out)
-        real(dp), intent(in) :: b(:) !! numerator polynomial, descending powers
-        real(dp), intent(in) :: a(:) !! denominator polynomial, descending powers
+    recursive function tf2zpk_real(b, a) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        real(dp), intent(in) :: b(:) !! shape (n_b); numerator polynomial, descending powers
+        real(dp), intent(in) :: a(:) !! shape (n_a); denominator polynomial, descending powers
         type(filter_zpk_result) :: out
         out = tf2zpk_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp))
     end function tf2zpk_real
 
-    function tf2zpk_complex(b, a) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator polynomial, descending powers
-        complex(dp), intent(in) :: a(:) !! denominator polynomial, descending powers
+    recursive function tf2zpk_complex(b, a) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        complex(dp), intent(in) :: b(:) !! shape (n_b); numerator polynomial, descending powers
+        complex(dp), intent(in) :: a(:) !! shape (n_a); denominator polynomial, descending powers
         type(filter_zpk_result) :: out
         complex(dp), allocatable :: num(:), den(:)
         integer :: first_a, first_b
@@ -124,9 +131,12 @@ contains
         out%status = zpk_conversion_success
     end function tf2zpk_complex
 
-    function tf2sos_real(b, a, pairing, analog) result(out)
-        real(dp), intent(in) :: b(:) !! numerator polynomial coefficients
-        real(dp), intent(in) :: a(:) !! denominator polynomial coefficients
+    recursive function tf2sos_real(b, a, pairing, analog) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        real(dp), intent(in) :: b(:) !! shape (n_b); numerator polynomial coefficients
+        real(dp), intent(in) :: a(:) !! shape (n_a); denominator polynomial coefficients
         character(*), intent(in), optional :: pairing !! nearest, keep_odd, or minimal
         logical, intent(in), optional :: analog !! true for analog s-plane sections
         type(filter_sos_result) :: out
@@ -134,13 +144,16 @@ contains
         out = tf2sos_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),pairing,analog)
     end function tf2sos_real
 
-    function tf2sos_complex(b, a, pairing, analog) result(out)
+    recursive function tf2sos_complex(b, a, pairing, analog) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
         ! SciPy's tf2sos is tf2zpk followed by zpk2sos. Digital SOS
         ! coefficients are in increasing powers of z**(-1). Analog SOS
         ! coefficients are in descending powers of s. No polynomial
         ! expansion is done after finding the roots.
-        complex(dp), intent(in) :: b(:) !! numerator polynomial coefficients
-        complex(dp), intent(in) :: a(:) !! denominator polynomial coefficients
+        complex(dp), intent(in) :: b(:) !! shape (n_b); numerator polynomial coefficients
+        complex(dp), intent(in) :: a(:) !! shape (n_a); denominator polynomial coefficients
         character(*), intent(in), optional :: pairing !! nearest, keep_odd, or minimal
         logical, intent(in), optional :: analog !! analog mode requires minimal pairing
         type(filter_sos_result) :: out
@@ -171,8 +184,9 @@ contains
         end if
     end function tf2sos_complex
 
-    pure function monic_from_roots(roots) result(poly)
-        complex(dp), intent(in) :: roots(:) !! polynomial roots
+    recursive pure function monic_from_roots(roots) result(poly)
+        !! n_roots = size(roots) >= 0.
+        complex(dp), intent(in) :: roots(:) !! shape (n_roots); polynomial roots
         complex(dp), allocatable :: poly(:), next(:)
         integer :: j, n
         poly = [cmplx(1.0_dp,0.0_dp,dp)]
@@ -186,33 +200,41 @@ contains
         end do
     end function monic_from_roots
 
-    function zpk2tf_real_roots(z, p, k) result(out)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function zpk2tf_real_roots(z, p, k) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        real(dp), intent(in) :: z(:) !! shape (n_z); real zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real poles
         real(dp), intent(in) :: k !! real gain
         type(filter_tf_result) :: out
         out = zpk2tf_complex(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),cmplx(k,0.0_dp,dp))
     end function zpk2tf_real_roots
 
-    function zpk2tf_real_roots_complex_gain(z, p, k) result(out)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function zpk2tf_real_roots_complex_gain(z, p, k) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        real(dp), intent(in) :: z(:) !! shape (n_z); real zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real poles
         complex(dp), intent(in) :: k !! complex gain
         type(filter_tf_result) :: out
         out = zpk2tf_complex(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),k)
     end function zpk2tf_real_roots_complex_gain
 
-    function zpk2tf_real_gain(z, p, k) result(out)
-        complex(dp), intent(in) :: z(:) !! numerator roots
-        complex(dp), intent(in) :: p(:) !! denominator roots
+    recursive function zpk2tf_real_gain(z, p, k) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); numerator roots
+        complex(dp), intent(in) :: p(:) !! shape (n_p); denominator roots
         real(dp), intent(in) :: k !! real gain
         type(filter_tf_result) :: out
         out = zpk2tf_complex(z,p,cmplx(k,0.0_dp,dp))
     end function zpk2tf_real_gain
 
-    function zpk2tf_complex(z, p, k) result(out)
-        complex(dp), intent(in) :: z(:) !! numerator roots
-        complex(dp), intent(in) :: p(:) !! denominator roots
+    recursive function zpk2tf_complex(z, p, k) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); numerator roots
+        complex(dp), intent(in) :: p(:) !! shape (n_p); denominator roots
         complex(dp), intent(in) :: k !! complex gain
         type(filter_tf_result) :: out
 
@@ -227,9 +249,12 @@ contains
         out%status = zpk_conversion_success
     end function zpk2tf_complex
 
-    function zpk2sos_real_roots(z, p, k, pairing) result(out)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function zpk2sos_real_roots(z, p, k, pairing) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! Empty root lists are allowed; minimal pairing requires n_z <= n_p.
+        real(dp), intent(in) :: z(:) !! shape (n_z); real zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real poles
         real(dp), intent(in) :: k !! real gain
         character(*), intent(in), optional :: pairing !! nearest (default), keep_odd, or minimal
         type(filter_sos_result) :: out
@@ -237,27 +262,36 @@ contains
             cmplx(k,0.0_dp,dp),pairing)
     end function zpk2sos_real_roots
 
-    function zpk2sos_real_roots_complex_gain(z, p, k, pairing) result(out)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function zpk2sos_real_roots_complex_gain(z, p, k, pairing) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! Empty root lists are allowed; minimal pairing requires n_z <= n_p.
+        real(dp), intent(in) :: z(:) !! shape (n_z); real zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real poles
         complex(dp), intent(in) :: k !! complex gain
         character(*), intent(in), optional :: pairing !! nearest (default), keep_odd, or minimal
         type(filter_sos_result) :: out
         out = zpk2sos_complex(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),k,pairing)
     end function zpk2sos_real_roots_complex_gain
 
-    function zpk2sos_real_gain(z, p, k, pairing) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function zpk2sos_real_gain(z, p, k, pairing) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! Empty root lists are allowed; minimal pairing requires n_z <= n_p.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); poles
         real(dp), intent(in) :: k !! real gain
         character(*), intent(in), optional :: pairing !! nearest (default), keep_odd, or minimal
         type(filter_sos_result) :: out
         out = zpk2sos_complex(z,p,cmplx(k,0.0_dp,dp),pairing)
     end function zpk2sos_real_gain
 
-    function zpk2sos_complex(z, p, k, pairing) result(out)
-        complex(dp), intent(in) :: z(:) !! complex zeros
-        complex(dp), intent(in) :: p(:) !! complex poles
+    recursive function zpk2sos_complex(z, p, k, pairing) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! Empty root lists are allowed; minimal pairing requires n_z <= n_p.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); complex zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); complex poles
         complex(dp), intent(in) :: k !! complex gain
         character(*), intent(in), optional :: pairing !! nearest (default), keep_odd, or minimal
         type(filter_sos_result) :: out
@@ -374,14 +408,16 @@ contains
         out%status = zpk_conversion_success
     end function zpk2sos_complex
 
-    function sos2zpk_real(sos) result(out)
-        real(dp), intent(in) :: sos(:,:) !! SOS coefficients (nsections,6)
+    recursive function sos2zpk_real(sos) result(out)
+        !! nsec = size(sos,1) >= 1; each row has six coefficients.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); SOS coefficients (nsections,6)
         type(filter_zpk_result) :: out
         out = sos2zpk_complex(cmplx(sos,0.0_dp,dp))
     end function sos2zpk_real
 
-    function sos2zpk_complex(sos) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! SOS coefficients (nsections,6)
+    recursive function sos2zpk_complex(sos) result(out)
+        !! nsec = size(sos,1) >= 1; each row has six coefficients.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); SOS coefficients (nsections,6)
         type(filter_zpk_result) :: out
         type(filter_zpk_result) :: section
         integer :: ns, i, nz, np
@@ -417,9 +453,11 @@ contains
         out%status = zpk_conversion_success
     end function sos2zpk_complex
 
-    subroutine group_roots(roots, pairs)
-        complex(dp), intent(in) :: roots(:) !! even-sized list of roots
-        complex(dp), intent(out) :: pairs(:,:) !! (2,number of sections)
+    recursive subroutine group_roots(roots, pairs)
+        !! n_roots = size(roots) >= 0.
+        !! n_roots = 2*nsec; nsec >= 0, with exactly two output rows.
+        complex(dp), intent(in) :: roots(:) !! shape (n_roots); even-sized list of roots
+        complex(dp), intent(out) :: pairs(:,:) !! shape (2,nsec); (2,number of sections)
         logical :: used(size(roots))
         integer :: i, j, pick, ns
         real(dp) :: best, d, tol

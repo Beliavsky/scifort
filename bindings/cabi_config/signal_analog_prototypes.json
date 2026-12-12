@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_analog_prototypes_bridge.f90",
+  "module": "scifort_signal_analog_prototypes_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_analog_prototypes",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_ANALOG_PROTOTYPES_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "buttap": {
+      "symbol": "scifort_signal_analog_prototypes_buttap",
+      "dimensions": [
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native buttap.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "prototype order, 0 through 64",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      }
+    },
+    "cheb1ap": {
+      "symbol": "scifort_signal_analog_prototypes_cheb1ap",
+      "dimensions": [
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cheb1ap.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "prototype order, 0 through 64",
+        "rp": "positive passband ripple (decibels)",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      }
+    },
+    "cheb2ap": {
+      "symbol": "scifort_signal_analog_prototypes_cheb2ap",
+      "dimensions": [
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cheb2ap.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "prototype order, 0 through 64",
+        "rs": "positive stopband attenuation (decibels)",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      }
+    },
+    "besselap": {
+      "symbol": "scifort_signal_analog_prototypes_besselap",
+      "dimensions": [
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native besselap.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "order, 0 to 20 for the DP root solver",
+        "norm": "'phase' (default), 'delay', or 'mag'",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_norm": "zero absent; one present"
+      },
+      "character_inputs": {
+        "norm": {
+          "phase": 0,
+          "delay": 1,
+          "mag": 2
+        }
+      },
+      "optional_scalars": {
+        "norm": "has_norm"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_out_zeros1": "caller buffer extent",
+    "n_out_poles1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_analog_prototypes_generated.f90",
+    "header": "include/scifort_generated_signal_analog_prototypes.h",
+    "coverage": "bindings/cabi_config/signal_analog_prototypes_coverage.json",
+    "shape_documentation": "docs/signal_analog_prototypes_shapes.md"
+  }
+}

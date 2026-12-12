@@ -44,7 +44,7 @@ module scifort_signal_analog_sos
 
 contains
 
-    function iirfilter_zpk_scalar(order, cutoff, btype, ftype, rp, rs) result(out)
+    recursive function iirfilter_zpk_scalar(order, cutoff, btype, ftype, rp, rs) result(out)
         integer, intent(in) :: order !! analog prototype order, 1 through 20
         real(dp), intent(in) :: cutoff !! critical angular frequency in rad/s
         character(*), intent(in), optional :: btype !! lowpass or highpass
@@ -55,9 +55,10 @@ contains
         out = iirfilter_zpk_vector(order, [cutoff], btype, ftype, rp, rs)
     end function iirfilter_zpk_scalar
 
-    function iirfilter_zpk_vector(order, cutoff, btype, ftype, rp, rs) result(out)
+    recursive function iirfilter_zpk_vector(order, cutoff, btype, ftype, rp, rs) result(out)
+        !! nedge = size(cutoff): one edge for low/highpass, two increasing edges for bands.
         integer, intent(in) :: order !! analog prototype order, 1 through 20
-        real(dp), intent(in) :: cutoff(:) !! one or two angular frequencies in rad/s
+        real(dp), intent(in) :: cutoff(:) !! shape (nedge); positive critical frequencies in rad/s
         character(*), intent(in), optional :: btype !! lowpass/highpass/bandpass/bandstop
         character(*), intent(in), optional :: ftype !! butter, cheby1, cheby2, ellip, bessel
         real(dp), intent(in), optional :: rp !! passband ripple in dB
@@ -142,7 +143,7 @@ contains
         out%status = analog_output_status_success
     end function iirfilter_zpk_vector
 
-    function iirfilter_sos_scalar(order, cutoff, btype, ftype, rp, rs) result(out)
+    recursive function iirfilter_sos_scalar(order, cutoff, btype, ftype, rp, rs) result(out)
         integer, intent(in) :: order !! analog prototype order
         real(dp), intent(in) :: cutoff !! critical angular frequency
         character(*), intent(in), optional :: btype !! lowpass or highpass
@@ -153,9 +154,10 @@ contains
         out = iirfilter_sos_vector(order, [cutoff], btype, ftype, rp, rs)
     end function iirfilter_sos_scalar
 
-    function iirfilter_sos_vector(order, cutoff, btype, ftype, rp, rs) result(out)
+    recursive function iirfilter_sos_vector(order, cutoff, btype, ftype, rp, rs) result(out)
+        !! nedge = size(cutoff): one edge for low/highpass, two increasing edges for bands.
         integer, intent(in) :: order !! analog prototype order
-        real(dp), intent(in) :: cutoff(:) !! critical angular frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (nedge); positive critical frequencies in rad/s
         character(*), intent(in), optional :: btype !! lowpass/highpass/bandpass/bandstop
         character(*), intent(in), optional :: ftype !! butter, cheby1, cheby2, ellip, bessel
         real(dp), intent(in), optional :: rp !! passband ripple in dB
@@ -167,9 +169,11 @@ contains
         out = zpk2sos_analog(zpk%zeros, zpk%poles, zpk%gain)
     end function iirfilter_sos_vector
 
-    function zpk2sos_analog(z, p, k) result(out)
-        complex(dp), intent(in) :: z(:) !! finite transmission zeros
-        complex(dp), intent(in) :: p(:) !! finite poles
+    recursive function zpk2sos_analog(z, p, k) result(out)
+        !! nz = size(z), np = size(p); 0 <= nz <= np <= 40.
+        !! Empty root lists represent a constant gain and produce one SOS row.
+        complex(dp), intent(in) :: z(:) !! shape (nz); finite transmission zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); finite poles
         real(dp), intent(in) :: k !! transfer function gain
         type(analog_sos_result) :: out
         real(dp), allocatable :: zpoly(:,:), ppoly(:,:)
@@ -215,15 +219,19 @@ contains
         out%status = analog_output_status_success
     end function zpk2sos_analog
 
-    pure logical function finite_roots(roots) result(ok)
-        complex(dp), intent(in) :: roots(:) !! finite complex roots
+    recursive pure logical function finite_roots(roots) result(ok)
+        !! Any number of roots is accepted, including an empty list.
+        complex(dp), intent(in) :: roots(:) !! complex roots to check for finite real and imaginary parts
         ok = all(ieee_is_finite(real(roots,dp))) .and. all(ieee_is_finite(aimag(roots)))
     end function finite_roots
 
-    subroutine factor_real_polynomial(roots, factors, degrees, ok)
-        complex(dp), intent(in) :: roots(:) !! roots in conjugate pairs
-        real(dp), allocatable, intent(out) :: factors(:,:) !! descending quadratic factors
-        integer, allocatable, intent(out) :: degrees(:) !! degree of each factor
+    recursive subroutine factor_real_polynomial(roots, factors, degrees, ok)
+        !! n = size(roots) >= 0; ns = (n+1)/2 with integer division.
+        !! Allocate ns quadratic-factor rows and degree entries, including empty outputs for n=0.
+        !! On failure the allocated outputs may be incomplete; use them only when ok is true.
+        complex(dp), intent(in) :: roots(:) !! shape (n); roots in conjugate pairs, with real roots permitted
+        real(dp), allocatable, intent(out) :: factors(:,:) !! allocated shape (ns,3); descending quadratic coefficients
+        integer, allocatable, intent(out) :: degrees(:) !! allocated shape (ns); degree of each factor
         logical, intent(out) :: ok !! true for conjugate-symmetric roots
         logical :: used(size(roots))
         complex(dp) :: r1, r2, c1, c2
@@ -296,9 +304,11 @@ contains
         ok = all(used) .and. all(ieee_is_finite(factors))
     end subroutine factor_real_polynomial
 
-    function sosfreqs(sos, w) result(out)
-        real(dp), intent(in) :: sos(:,:) !! analog sections in descending powers of s
-        real(dp), intent(in) :: w(:) !! angular frequencies in rad/s
+    recursive function sosfreqs(sos, w) result(out)
+        !! nsec = size(sos,1) >= 1; nw = size(w) >= 0.
+        !! An empty frequency grid returns empty frequency and response arrays.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); analog sections in descending powers of s
+        real(dp), intent(in) :: w(:) !! shape (nw); angular frequencies in rad/s
         type(frequency_response) :: out
         complex(dp) :: s, h, num, den
         integer :: i, j

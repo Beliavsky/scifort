@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_elliptic.f90",
+  "native_module": "scifort_signal_elliptic",
+  "module": "scifort_signal_elliptic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "elliptic_k",
+      "target": "elliptic_k",
+      "shapes": {},
+      "description": "Forward native elliptic_k.",
+      "argument_docs": {
+        "m": "parameter (modulus squared), 0 <= m < 1",
+        "values": "native numerical result",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "elliptic_k_complement",
+      "target": "elliptic_k_complement",
+      "shapes": {},
+      "description": "Forward native elliptic_k_complement.",
+      "argument_docs": {
+        "m": "complementary parameter, 0 < m <= 1",
+        "values": "native numerical result",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "elliptic_analog_zpk",
+      "target": "elliptic_analog_zpk",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native elliptic_analog_zpk.",
+      "argument_docs": {
+        "order": "prototype order, 1 through 20",
+        "rp": "passband ripple in dB",
+        "rs": "stopband attenuation in dB",
+        "cutoff": "positive critical frequencies, increasing for bands",
+        "btype": "lowpass (default), highpass, bandpass, bandstop",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_elliptic.f90",
+        "module": "scifort_signal_elliptic",
+        "type": "elliptic_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_elliptic_bridge.f90"
+}

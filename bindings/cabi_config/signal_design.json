@@ -1,0 +1,2901 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_design_bridge.f90",
+  "module": "scifort_signal_design_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_design",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_DESIGN_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "firwin_vector": {
+      "symbol": "scifort_signal_design_firwin_vector",
+      "dimensions": [
+        {
+          "name": "n_cutoff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native firwin_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "numtaps": "positive FIR length",
+        "cutoff": "strictly increasing frequencies in (0, fs/2)",
+        "pass_zero": "default lowpass or bandstop",
+        "window": "symmetric window, default hamming",
+        "fs": "sampling rate, default 2 (Nyquist = 1)",
+        "scale": "normalize first passband gain, default true",
+        "status": "success or invalid input",
+        "window_parameter": "shape parameter, e.g. Kaiser beta",
+        "width": "positive transition width, in units of fs",
+        "values": "native numerical result",
+        "has_pass_zero": "zero absent; one present",
+        "has_window": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_scale": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_width": "zero absent; one present"
+      },
+      "character_inputs": {
+        "pass_zero": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3
+        },
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      },
+      "optional_scalars": {
+        "pass_zero": "has_pass_zero",
+        "window": "has_window",
+        "fs": "has_fs",
+        "scale": "has_scale",
+        "window_parameter": "has_window_parameter",
+        "width": "has_width"
+      },
+      "logical_inputs": {
+        "scale": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "firwin_scalar": {
+      "symbol": "scifort_signal_design_firwin_scalar",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native firwin_scalar.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "numtaps": "positive number of FIR coefficients",
+        "cutoff": "scalar cutoff in physical sample-frequency units",
+        "pass_zero": "lowpass (default) or highpass",
+        "window": "symmetric FIR window name",
+        "fs": "sample frequency; default 2",
+        "scale": "normalize in the first passband",
+        "status": "success or invalid design",
+        "window_parameter": "window shape parameter",
+        "width": "positive transition width in fs units",
+        "values": "native numerical result",
+        "has_pass_zero": "zero absent; one present",
+        "has_window": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_scale": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_width": "zero absent; one present"
+      },
+      "character_inputs": {
+        "pass_zero": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3
+        },
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      },
+      "optional_scalars": {
+        "pass_zero": "has_pass_zero",
+        "window": "has_window",
+        "fs": "has_fs",
+        "scale": "has_scale",
+        "window_parameter": "has_window_parameter",
+        "width": "has_width"
+      },
+      "logical_inputs": {
+        "scale": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "firwin_vector_logical": {
+      "symbol": "scifort_signal_design_firwin_vector_logical",
+      "dimensions": [
+        {
+          "name": "n_cutoff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native firwin_vector_logical.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "numtaps": "positive number of FIR coefficients",
+        "cutoff": "strictly increasing band edges",
+        "pass_zero": "true for DC passband, false for DC stopband",
+        "window": "symmetric FIR window name",
+        "fs": "sample frequency; default 2",
+        "scale": "normalize in the first passband",
+        "status": "success or invalid design",
+        "window_parameter": "window shape parameter",
+        "width": "positive transition width in fs units",
+        "values": "native numerical result",
+        "has_window": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_scale": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_width": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "pass_zero": {
+          "false": 0,
+          "true": 1
+        },
+        "scale": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "fs": "has_fs",
+        "scale": "has_scale",
+        "window_parameter": "has_window_parameter",
+        "width": "has_width"
+      }
+    },
+    "firwin_scalar_logical": {
+      "symbol": "scifort_signal_design_firwin_scalar_logical",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native firwin_scalar_logical.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "numtaps": "positive number of FIR coefficients",
+        "cutoff": "scalar cutoff in physical sample-frequency units",
+        "pass_zero": "true for lowpass, false for highpass",
+        "window": "symmetric FIR window name",
+        "fs": "sample frequency; default 2",
+        "scale": "normalize in the first passband",
+        "status": "success or invalid design",
+        "window_parameter": "window shape parameter",
+        "width": "positive transition width in fs units",
+        "values": "native numerical result",
+        "has_window": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_scale": "zero absent; one present",
+        "has_window_parameter": "zero absent; one present",
+        "has_width": "zero absent; one present"
+      },
+      "logical_inputs": {
+        "pass_zero": {
+          "false": 0,
+          "true": 1
+        },
+        "scale": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      },
+      "optional_scalars": {
+        "window": "has_window",
+        "fs": "has_fs",
+        "scale": "has_scale",
+        "window_parameter": "has_window_parameter",
+        "width": "has_width"
+      }
+    },
+    "freqz_real": {
+      "symbol": "scifort_signal_design_freqz_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "feedforward coefficients",
+        "a": "feedback coefficients, default [1]",
+        "worn": "frequency-bin count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sampling rate, default 2*pi",
+        "include_nyquist": "include endpoint on half-circle",
+        "w": "explicit frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_a": "zero absent; one present",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_include_nyquist": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "a": "has_a",
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs",
+        "include_nyquist": "has_include_nyquist"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        },
+        "include_nyquist": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "freqz_complex": {
+      "symbol": "scifort_signal_design_freqz_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "complex feedforward coefficients",
+        "a": "feedback coefficients, default [1]",
+        "worn": "frequency-bin count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sampling rate, default 2*pi",
+        "include_nyquist": "include endpoint on half-circle",
+        "w": "explicit frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_a": "zero absent; one present",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_include_nyquist": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "a": "has_a",
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs",
+        "include_nyquist": "has_include_nyquist"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        },
+        "include_nyquist": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "freqz_zpk_real_gain": {
+      "symbol": "scifort_signal_design_freqz_zpk_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_zpk_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "digital filter zeros",
+        "p": "digital filter poles",
+        "k": "real scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "freqz_zpk_complex_gain": {
+      "symbol": "scifort_signal_design_freqz_zpk_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_zpk_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "digital filter zeros",
+        "p": "digital filter poles",
+        "k": "complex scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "freqz_zpk_real_roots": {
+      "symbol": "scifort_signal_design_freqz_zpk_real_roots",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_zpk_real_roots.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "real digital filter zeros",
+        "p": "real digital filter poles",
+        "k": "real scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "freqz_zpk_real_roots_complex_gain": {
+      "symbol": "scifort_signal_design_freqz_zpk_real_roots_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_zpk_real_roots_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "real digital filter zeros",
+        "p": "real digital filter poles",
+        "k": "complex scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "freqz_zpk_real_zeros_real_gain": {
+      "symbol": "scifort_signal_design_freqz_zpk_real_zeros_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_zpk_real_zeros_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "freqz_zpk_real_zeros_complex_gain": {
+      "symbol": "scifort_signal_design_freqz_zpk_real_zeros_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_zpk_real_zeros_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "freqz_zpk_real_poles_real_gain": {
+      "symbol": "scifort_signal_design_freqz_zpk_real_poles_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_zpk_real_poles_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "freqz_zpk_real_poles_complex_gain": {
+      "symbol": "scifort_signal_design_freqz_zpk_real_poles_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native freqz_zpk_real_poles_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_real": {
+      "symbol": "scifort_signal_design_group_delay_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, increasing delay powers",
+        "a": "denominator coefficients, default [1]",
+        "worn": "number of bins, default 512",
+        "whole": "use full frequency circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies, overriding worn",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_a": "zero absent; one present",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "a": "has_a",
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "group_delay_complex": {
+      "symbol": "scifort_signal_design_group_delay_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, increasing delay powers",
+        "a": "denominator coefficients, default [1]",
+        "worn": "number of bins, default 512",
+        "whole": "use full frequency circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies, overriding worn",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_a": "zero absent; one present",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "a": "has_a",
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "group_delay_sos_real": {
+      "symbol": "scifort_signal_design_group_delay_sos_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_sos_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "normalized real SOS, (nsections,6)",
+        "worn": "frequency count, default 512",
+        "whole": "use full unit circle, default false",
+        "fs": "sampling rate, default 2*pi",
+        "w": "explicit frequency grid, in fs units",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_sos_complex": {
+      "symbol": "scifort_signal_design_group_delay_sos_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_sos_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "normalized complex SOS, (nsections,6)",
+        "worn": "frequency count, default 512",
+        "whole": "use full unit circle, default false",
+        "fs": "sampling rate, default 2*pi",
+        "w": "explicit frequency grid, in fs units",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_zpk_complex_gain": {
+      "symbol": "scifort_signal_design_group_delay_zpk_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_zpk_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "digital filter zeros",
+        "p": "digital filter poles",
+        "k": "complex scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_zpk_real_gain": {
+      "symbol": "scifort_signal_design_group_delay_zpk_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_zpk_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "digital filter zeros",
+        "p": "digital filter poles",
+        "k": "real scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_zpk_real_roots": {
+      "symbol": "scifort_signal_design_group_delay_zpk_real_roots",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_zpk_real_roots.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "real digital filter zeros",
+        "p": "real digital filter poles",
+        "k": "real scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_zpk_real_roots_complex_gain": {
+      "symbol": "scifort_signal_design_group_delay_zpk_real_roots_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_zpk_real_roots_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "real digital filter zeros",
+        "p": "real digital filter poles",
+        "k": "complex scalar gain",
+        "worn": "frequency count, default 512",
+        "whole": "include full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit frequencies in units of fs",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_zpk_real_zeros_real_gain": {
+      "symbol": "scifort_signal_design_group_delay_zpk_real_zeros_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_zpk_real_zeros_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_zpk_real_zeros_complex_gain": {
+      "symbol": "scifort_signal_design_group_delay_zpk_real_zeros_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_zpk_real_zeros_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_zpk_real_poles_real_gain": {
+      "symbol": "scifort_signal_design_group_delay_zpk_real_poles_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_zpk_real_poles_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "group_delay_zpk_real_poles_complex_gain": {
+      "symbol": "scifort_signal_design_group_delay_zpk_real_poles_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_delay1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_delay": [
+          "n_out_delay1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native group_delay_zpk_real_poles_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "grid count, default 512",
+        "whole": "use full circle, default false",
+        "fs": "sample rate, default 2*pi",
+        "w": "explicit physical frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_delay": "group delay in samples",
+        "out_delay_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "sosfreqz_real": {
+      "symbol": "scifort_signal_design_sosfreqz_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sosfreqz_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "real SOS matrix",
+        "worn": "frequency-bin count",
+        "whole": "whole circle",
+        "fs": "sampling rate",
+        "w": "frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "sosfreqz_complex": {
+      "symbol": "scifort_signal_design_sosfreqz_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sosfreqz_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "complex SOS matrix",
+        "worn": "frequency-bin count",
+        "whole": "whole circle",
+        "fs": "sampling rate",
+        "w": "frequencies",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_worn": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "worn": "has_worn",
+        "whole": "has_whole",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "butter_scalar": {
+      "symbol": "scifort_signal_design_butter_scalar",
+      "dimensions": [
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native butter_scalar.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "positive analog prototype order, up to 20",
+        "cutoff": "digital critical frequency",
+        "btype": "lowpass (default) or highpass",
+        "fs": "sampling rate, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_btype": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_analog": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "analog": "has_analog"
+      },
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "butter_vector": {
+      "symbol": "scifort_signal_design_butter_vector",
+      "dimensions": [
+        {
+          "name": "n_cutoff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native butter_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "positive analog prototype order, up to 20",
+        "cutoff": "one or two critical digital frequencies",
+        "btype": "lowpass, highpass, bandpass, bandstop",
+        "fs": "sampling rate, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_btype": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_analog": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "analog": "has_analog"
+      },
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cheby1_scalar": {
+      "symbol": "scifort_signal_design_cheby1_scalar",
+      "dimensions": [
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cheby1_scalar.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "Chebyshev type I prototype order, up to 20",
+        "rp": "maximum passband ripple in dB, strictly positive",
+        "cutoff": "critical digital frequency",
+        "btype": "lowpass (default) or highpass",
+        "fs": "sampling frequency, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_btype": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_analog": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "analog": "has_analog"
+      },
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cheby1_vector": {
+      "symbol": "scifort_signal_design_cheby1_vector",
+      "dimensions": [
+        {
+          "name": "n_cutoff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cheby1_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "Chebyshev type I prototype order, up to 20",
+        "rp": "maximum passband ripple in dB, strictly positive",
+        "cutoff": "one or two critical digital frequencies",
+        "btype": "lowpass, highpass, bandpass, bandstop",
+        "fs": "sampling frequency, default 2",
+        "analog": "analog s-domain design, default false",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_btype": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_analog": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "analog": "has_analog"
+      },
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "kaiser_beta": {
+      "symbol": "scifort_signal_design_kaiser_beta",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kaiser_beta.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "attenuation": "required stopband attenuation in dB",
+        "values": "native numerical result",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "scalar_only": true
+    },
+    "kaiser_atten": {
+      "symbol": "scifort_signal_design_kaiser_atten",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kaiser_atten.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "numtaps": "FIR filter length",
+        "width": "transition width normalized to Nyquist",
+        "values": "native numerical result",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "scalar_only": true
+    },
+    "kaiserord": {
+      "symbol": "scifort_signal_design_kaiserord",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kaiserord.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "ripple": "desired ripple attenuation in dB, magnitude >= 8",
+        "width": "positive transition width normalized to Nyquist",
+        "out_numtaps": "recommended FIR length",
+        "out_beta": "Kaiser window shape parameter",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "scalar_only": true
+    },
+    "sos2tf": {
+      "symbol": "scifort_signal_design_sos2tf",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sos2tf.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "sections",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_cutoff1": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "n_w1": "caller buffer extent",
+    "n_out_frequencies1": "caller buffer extent",
+    "n_out_response1": "caller buffer extent",
+    "n_z1": "caller buffer extent",
+    "n_p1": "caller buffer extent",
+    "n_out_delay1": "caller buffer extent",
+    "n_sos1": "caller buffer extent",
+    "n_sos2": "caller buffer extent",
+    "n_out_b1": "caller buffer extent",
+    "n_out_a1": "caller buffer extent",
+    "n_out_sos1": "caller buffer extent",
+    "n_out_sos2": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_design_generated.f90",
+    "header": "include/scifort_generated_signal_design.h",
+    "coverage": "bindings/cabi_config/signal_design_coverage.json",
+    "shape_documentation": "docs/signal_design_shapes.md"
+  }
+}

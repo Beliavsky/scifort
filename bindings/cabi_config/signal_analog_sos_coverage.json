@@ -1,0 +1,562 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_ftype",
+        "ftype",
+        "has_rp",
+        "rp",
+        "has_rs",
+        "rs",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        }
+      },
+      "dimension_order": [
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "btype": "has_btype",
+        "ftype": "has_ftype",
+        "rp": "has_rp",
+        "rs": "has_rs"
+      },
+      "procedure": "iirfilter_sos_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_sos_iirfilter_sos_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_ftype",
+        "ftype",
+        "has_rp",
+        "rp",
+        "has_rs",
+        "rs",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        }
+      },
+      "dimension_order": [
+        "n_cutoff1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_cutoff1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "btype": "has_btype",
+        "ftype": "has_ftype",
+        "rp": "has_rp",
+        "rs": "has_rs"
+      },
+      "procedure": "iirfilter_sos_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cutoff1": {
+            "argument": "cutoff",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_cutoff1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_sos_iirfilter_sos_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_ftype",
+        "ftype",
+        "has_rp",
+        "rp",
+        "has_rs",
+        "rs",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        }
+      },
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "btype": "has_btype",
+        "ftype": "has_ftype",
+        "rp": "has_rp",
+        "rs": "has_rs"
+      },
+      "procedure": "iirfilter_zpk_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_sos_iirfilter_zpk_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_ftype",
+        "ftype",
+        "has_rp",
+        "rp",
+        "has_rs",
+        "rs",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        }
+      },
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_cutoff1",
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_cutoff1": 0,
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "btype": "has_btype",
+        "ftype": "has_ftype",
+        "rp": "has_rp",
+        "rs": "has_rs"
+      },
+      "procedure": "iirfilter_zpk_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cutoff1": {
+            "argument": "cutoff",
+            "axis": 1
+          },
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cutoff1": 0,
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_sos_iirfilter_zpk_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sosfreqs",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_sos_sosfreqs"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_sos1": 0,
+        "n_out_sos2": 0,
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "zpk2sos_analog",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0,
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_sos_zpk2sos_analog"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/signal_analog_sos_bridge.f90",
+  "source_sha256": "f64409837b2b464847617f412403ac3e773d7dabf8ff26153e2a16ba364825fa"
+}

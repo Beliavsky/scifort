@@ -1,0 +1,207 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_bessel_design_bridge.f90",
+  "module": "scifort_signal_bessel_design_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_bessel_design",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_BESSEL_DESIGN_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "bessel_scalar": {
+      "symbol": "scifort_signal_bessel_design_bessel_scalar",
+      "dimensions": [
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bessel_scalar.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "filter prototype order, 1 through 20",
+        "cutoff": "critical frequency, rad/s or fs units",
+        "btype": "lowpass (default) or highpass",
+        "analog": "design an analog s-plane filter",
+        "norm": "phase (default), delay, or mag",
+        "fs": "sample rate; digital default is 2",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_btype": "zero absent; one present",
+        "has_analog": "zero absent; one present",
+        "has_norm": "zero absent; one present",
+        "has_fs": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        },
+        "norm": {
+          "phase": 0,
+          "delay": 1,
+          "mag": 2
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype",
+        "analog": "has_analog",
+        "norm": "has_norm",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "bessel_vector": {
+      "symbol": "scifort_signal_bessel_design_bessel_vector",
+      "dimensions": [
+        {
+          "name": "n_cutoff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bessel_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "filter prototype order, 1 through 20",
+        "cutoff": "positive critical frequencies, increasing for bands",
+        "btype": "lowpass/highpass/bandpass/bandstop",
+        "analog": "true for continuous-time design",
+        "norm": "phase (default), delay, or mag",
+        "fs": "sample rate for digital design, default 2",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_btype": "zero absent; one present",
+        "has_analog": "zero absent; one present",
+        "has_norm": "zero absent; one present",
+        "has_fs": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        },
+        "norm": {
+          "phase": 0,
+          "delay": 1,
+          "mag": 2
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype",
+        "analog": "has_analog",
+        "norm": "has_norm",
+        "fs": "has_fs"
+      },
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_out_b1": "caller buffer extent",
+    "n_out_a1": "caller buffer extent",
+    "n_out_sos1": "caller buffer extent",
+    "n_out_sos2": "caller buffer extent",
+    "n_cutoff1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_bessel_design_generated.f90",
+    "header": "include/scifort_generated_signal_bessel_design.h",
+    "coverage": "bindings/cabi_config/signal_bessel_design_coverage.json",
+    "shape_documentation": "docs/signal_bessel_design_shapes.md"
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_analog_sos.f90",
+  "native_module": "scifort_signal_analog_sos",
+  "module": "scifort_signal_analog_sos_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "iirfilter_zpk_scalar",
+      "target": "iirfilter_zpk",
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native iirfilter_zpk_scalar.",
+      "argument_docs": {
+        "order": "analog prototype order, 1 through 20",
+        "cutoff": "critical angular frequency in rad/s",
+        "btype": "lowpass or highpass",
+        "ftype": "butter, cheby1, cheby2, ellip, bessel",
+        "rp": "passband ripple in dB",
+        "rs": "stopband attenuation in dB",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "iirfilter_zpk_scalar",
+      "result_record": {
+        "source": "src/signal_analog_sos.f90",
+        "module": "scifort_signal_analog_sos",
+        "type": "analog_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "iirfilter_zpk_vector",
+      "target": "iirfilter_zpk",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native iirfilter_zpk_vector.",
+      "argument_docs": {
+        "order": "analog prototype order, 1 through 20",
+        "cutoff": "positive critical frequencies, increasing for bands",
+        "btype": "lowpass/highpass/bandpass/bandstop",
+        "ftype": "butter, cheby1, cheby2, ellip, bessel",
+        "rp": "passband ripple in dB",
+        "rs": "stopband attenuation in dB",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "iirfilter_zpk_vector",
+      "result_record": {
+        "source": "src/signal_analog_sos.f90",
+        "module": "scifort_signal_analog_sos",
+        "type": "analog_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "iirfilter_sos_scalar",
+      "target": "iirfilter_sos",
+      "shapes": {
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iirfilter_sos_scalar.",
+      "argument_docs": {
+        "order": "analog prototype order",
+        "cutoff": "critical angular frequency",
+        "btype": "lowpass or highpass",
+        "ftype": "butter, cheby1, cheby2, ellip, bessel",
+        "rp": "passband ripple in dB",
+        "rs": "stopband attenuation in dB",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "iirfilter_sos_scalar",
+      "result_record": {
+        "source": "src/signal_analog_sos.f90",
+        "module": "scifort_signal_analog_sos",
+        "type": "analog_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "iirfilter_sos_vector",
+      "target": "iirfilter_sos",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native iirfilter_sos_vector.",
+      "argument_docs": {
+        "order": "analog prototype order",
+        "cutoff": "positive critical frequencies, increasing for bands",
+        "btype": "lowpass/highpass/bandpass/bandstop",
+        "ftype": "butter, cheby1, cheby2, ellip, bessel",
+        "rp": "passband ripple in dB",
+        "rs": "stopband attenuation in dB",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "iirfilter_sos_vector",
+      "result_record": {
+        "source": "src/signal_analog_sos.f90",
+        "module": "scifort_signal_analog_sos",
+        "type": "analog_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2sos_analog",
+      "target": "zpk2sos_analog",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native zpk2sos_analog.",
+      "argument_docs": {
+        "z": "finite transmission zeros",
+        "p": "finite poles",
+        "k": "transfer function gain",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_analog_sos.f90",
+        "module": "scifort_signal_analog_sos",
+        "type": "analog_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "sosfreqs",
+      "target": "sosfreqs",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "description": "Forward native sosfreqs.",
+      "argument_docs": {
+        "sos": "analog sections in descending powers of s",
+        "w": "angular frequencies in rad/s",
+        "out_frequencies": "evaluation frequencies in the native fs convention",
+        "out_frequencies_used1": "used native result extent",
+        "out_response": "complex transfer function at the returned frequencies",
+        "out_response_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_analog_sos_bridge.f90"
+}

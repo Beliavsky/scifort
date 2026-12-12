@@ -129,7 +129,7 @@ contains
         attenuation = 2.285_dp * (real(numtaps, dp) - 1.0_dp) * pi * width + 7.95_dp
     end function kaiser_atten
 
-    pure function kaiserord(ripple, width) result(design)
+    recursive pure function kaiserord(ripple, width) result(design)
         real(dp), intent(in) :: ripple !! desired ripple attenuation in dB, magnitude >= 8
         real(dp), intent(in) :: width !! positive transition width normalized to Nyquist
         type(kaiser_order_result) :: design
@@ -157,8 +157,10 @@ contains
 
     recursive function firwin_vector(numtaps, cutoff, pass_zero, window, fs, scale, status, &
             window_parameter, width) result(taps)
+        !! n_cutoff = size(cutoff) >= 0.
+        !! n_cutoff >= 1; strictly increasing band edges in (0, fs/2).
         integer, intent(in) :: numtaps !! positive FIR length
-        real(dp), intent(in) :: cutoff(:) !! strictly increasing frequencies in (0, fs/2)
+        real(dp), intent(in) :: cutoff(:) !! shape (n_cutoff); strictly increasing frequencies in (0, fs/2)
         character(*), intent(in), optional :: pass_zero !! default lowpass or bandstop
         character(*), intent(in), optional :: window !! symmetric window, default hamming
         real(dp), intent(in), optional :: fs !! sampling rate, default 2 (Nyquist = 1)
@@ -274,7 +276,7 @@ contains
         if (present(status)) status = design_status_success
     end function firwin_vector
 
-    function firwin_scalar(numtaps, cutoff, pass_zero, window, fs, scale, status, &
+    recursive function firwin_scalar(numtaps, cutoff, pass_zero, window, fs, scale, status, &
             window_parameter, width) result(taps)
         integer, intent(in) :: numtaps !! positive number of FIR coefficients
         real(dp), intent(in) :: cutoff !! scalar cutoff in physical sample-frequency units
@@ -291,10 +293,12 @@ contains
             status, window_parameter, width)
     end function firwin_scalar
 
-    function firwin_vector_logical(numtaps, cutoff, pass_zero, window, fs, scale, &
+    recursive function firwin_vector_logical(numtaps, cutoff, pass_zero, window, fs, scale, &
             status, window_parameter, width) result(taps)
+        !! n_cutoff = size(cutoff) >= 0.
+        !! n_cutoff >= 1; strictly increasing band edges in (0, fs/2).
         integer, intent(in) :: numtaps !! positive number of FIR coefficients
-        real(dp), intent(in) :: cutoff(:) !! strictly increasing band edges
+        real(dp), intent(in) :: cutoff(:) !! shape (n_cutoff); strictly increasing band edges
         logical, intent(in) :: pass_zero !! true for DC passband, false for DC stopband
         character(*), intent(in), optional :: window !! symmetric FIR window name
         real(dp), intent(in), optional :: fs !! sample frequency; default 2
@@ -316,7 +320,7 @@ contains
             status, window_parameter, width)
     end function firwin_vector_logical
 
-    function firwin_scalar_logical(numtaps, cutoff, pass_zero, window, fs, scale, &
+    recursive function firwin_scalar_logical(numtaps, cutoff, pass_zero, window, fs, scale, &
             status, window_parameter, width) result(taps)
         integer, intent(in) :: numtaps !! positive number of FIR coefficients
         real(dp), intent(in) :: cutoff !! scalar cutoff in physical sample-frequency units
@@ -333,12 +337,14 @@ contains
             status, window_parameter, width)
     end function firwin_scalar_logical
 
-    function make_frequencies(worn, whole, fs, include_nyquist, w, ok) result(f)
+    recursive function make_frequencies(worn, whole, fs, include_nyquist, w, ok) result(f)
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
         integer, intent(in), optional :: worn !! number of equally spaced frequencies, default 512
         logical, intent(in), optional :: whole !! include full unit circle, default false
         real(dp), intent(in), optional :: fs !! sampling rate, default 2*pi
         logical, intent(in), optional :: include_nyquist !! include Nyquist endpoint (half circle)
-        real(dp), intent(in), optional :: w(:) !! optional caller-supplied physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); optional caller-supplied physical frequencies
         logical, intent(out) :: ok !! true on valid frequencies
         real(dp), allocatable :: f(:)
         integer :: n, i
@@ -378,7 +384,8 @@ contains
     end function make_frequencies
 
     pure recursive complex(dp) function poly_eval(coefs, q) result(y)
-        complex(dp), intent(in) :: coefs(:) !! ascending coefficients of delay polynomial
+        !! n_coefs = size(coefs) >= 0.
+        complex(dp), intent(in) :: coefs(:) !! shape (n_coefs); ascending coefficients of delay polynomial
         complex(dp), intent(in) :: q !! exp(-i*omega)
         integer :: i
         y = (0.0_dp, 0.0_dp)
@@ -387,14 +394,19 @@ contains
         end do
     end function poly_eval
 
-    function freqz_real(b, a, worn, whole, fs, include_nyquist, w) result(out)
-        real(dp), intent(in) :: b(:) !! feedforward coefficients
-        real(dp), intent(in), optional :: a(:) !! feedback coefficients, default [1]
+    recursive function freqz_real(b, a, worn, whole, fs, include_nyquist, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0 when present.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! n_b >= 1 and n_a >= 1 when a is present; absent a means [1].
+        real(dp), intent(in) :: b(:) !! shape (n_b); feedforward coefficients
+        real(dp), intent(in), optional :: a(:) !! shape (n_a); feedback coefficients, default [1]
         integer, intent(in), optional :: worn !! frequency-bin count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sampling rate, default 2*pi
         logical, intent(in), optional :: include_nyquist !! include endpoint on half-circle
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies
         type(frequency_response) :: out
         complex(dp), allocatable :: ac(:)
         if (present(a)) then
@@ -423,14 +435,19 @@ contains
         end if
     end function freqz_real
 
-    function freqz_complex(b, a, worn, whole, fs, include_nyquist, w) result(out)
-        complex(dp), intent(in) :: b(:) !! complex feedforward coefficients
-        complex(dp), intent(in), optional :: a(:) !! feedback coefficients, default [1]
+    recursive function freqz_complex(b, a, worn, whole, fs, include_nyquist, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0 when present.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! n_b >= 1 and n_a >= 1 when a is present; absent a means [1].
+        complex(dp), intent(in) :: b(:) !! shape (n_b); complex feedforward coefficients
+        complex(dp), intent(in), optional :: a(:) !! shape (n_a); feedback coefficients, default [1]
         integer, intent(in), optional :: worn !! frequency-bin count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sampling rate, default 2*pi
         logical, intent(in), optional :: include_nyquist !! include endpoint on half-circle
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies
         type(frequency_response) :: out
         complex(dp), allocatable :: ac(:)
         if (present(a)) then
@@ -459,14 +476,19 @@ contains
         end if
     end function freqz_complex
 
-    function freqz_core(b, a, worn, whole, fs, include_nyquist, w) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
+    recursive function freqz_core(b, a, worn, whole, fs, include_nyquist, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
+        complex(dp), intent(in) :: b(:) !! shape (n_b); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (n_a); denominator coefficients
         integer, intent(in), optional :: worn !! frequency-bin count
         logical, intent(in), optional :: whole !! evaluate complete circle
         real(dp), intent(in), optional :: fs !! sampling rate
         logical, intent(in), optional :: include_nyquist !! include Nyquist endpoint
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies
         type(frequency_response) :: out
         complex(dp) :: q, den, numerator
         real(dp) :: rate, angle
@@ -515,14 +537,18 @@ contains
     end function freqz_core
 
 
-    function freqz_zpk_real_gain(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! digital filter zeros
-        complex(dp), intent(in) :: p(:) !! digital filter poles
+    recursive function freqz_zpk_real_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); digital filter zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); digital filter poles
         real(dp), intent(in) :: k !! real scalar gain
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! include full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies in units of fs
         type(frequency_response) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -546,14 +572,18 @@ contains
         end if
     end function freqz_zpk_real_gain
 
-    function freqz_zpk_complex_gain(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! digital filter zeros
-        complex(dp), intent(in) :: p(:) !! digital filter poles
+    recursive function freqz_zpk_complex_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); digital filter zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); digital filter poles
         complex(dp), intent(in) :: k !! complex scalar gain
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! include full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies in units of fs
         type(frequency_response) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -577,14 +607,18 @@ contains
         end if
     end function freqz_zpk_complex_gain
 
-    function freqz_zpk_real_roots(z, p, k, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: z(:) !! real digital filter zeros
-        real(dp), intent(in) :: p(:) !! real digital filter poles
+    recursive function freqz_zpk_real_roots(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        real(dp), intent(in) :: z(:) !! shape (n_z); real digital filter zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real digital filter poles
         real(dp), intent(in) :: k !! real scalar gain
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! include full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies in units of fs
         type(frequency_response) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -608,14 +642,18 @@ contains
         end if
     end function freqz_zpk_real_roots
 
-    function freqz_zpk_real_roots_complex_gain(z, p, k, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: z(:) !! real digital filter zeros
-        real(dp), intent(in) :: p(:) !! real digital filter poles
+    recursive function freqz_zpk_real_roots_complex_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        real(dp), intent(in) :: z(:) !! shape (n_z); real digital filter zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real digital filter poles
         complex(dp), intent(in) :: k !! complex scalar gain
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! include full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies in units of fs
         type(frequency_response) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -639,14 +677,18 @@ contains
         end if
     end function freqz_zpk_real_roots_complex_gain
 
-    function freqz_zpk_real_zeros_real_gain(z, p, k, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: z(:) !! filter zero locations
-        complex(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function freqz_zpk_real_zeros_real_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        real(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        complex(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         real(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! grid count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit physical frequencies
         type(frequency_response) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -670,14 +712,18 @@ contains
         end if
     end function freqz_zpk_real_zeros_real_gain
 
-    function freqz_zpk_real_zeros_complex_gain(z, p, k, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: z(:) !! filter zero locations
-        complex(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function freqz_zpk_real_zeros_complex_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        real(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        complex(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         complex(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! grid count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit physical frequencies
         type(frequency_response) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -701,14 +747,18 @@ contains
         end if
     end function freqz_zpk_real_zeros_complex_gain
 
-    function freqz_zpk_real_poles_real_gain(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! filter zero locations
-        real(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function freqz_zpk_real_poles_real_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        real(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         real(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! grid count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit physical frequencies
         type(frequency_response) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -732,14 +782,18 @@ contains
         end if
     end function freqz_zpk_real_poles_real_gain
 
-    function freqz_zpk_real_poles_complex_gain(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! filter zero locations
-        real(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function freqz_zpk_real_poles_complex_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        real(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         complex(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! grid count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit physical frequencies
         type(frequency_response) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -763,14 +817,18 @@ contains
         end if
     end function freqz_zpk_real_poles_complex_gain
 
-    function freqz_zpk_core(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! zero locations in the z plane
-        complex(dp), intent(in) :: p(:) !! pole locations in the z plane
+    recursive function freqz_zpk_core(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); zero locations in the z plane
+        complex(dp), intent(in) :: p(:) !! shape (n_p); pole locations in the z plane
         complex(dp), intent(in) :: k !! scalar response gain
         integer, intent(in), optional :: worn !! frequency count
         logical, intent(in), optional :: whole !! full frequency circle
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequency positions
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequency positions
         type(frequency_response) :: out
         real(dp) :: rate, angle
         complex(dp) :: numerator, denominator, zz
@@ -823,14 +881,18 @@ contains
         end do
     end function freqz_zpk_core
 
-    function group_delay_zpk_real_gain(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! digital filter zeros
-        complex(dp), intent(in) :: p(:) !! digital filter poles
+    recursive function group_delay_zpk_real_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); digital filter zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); digital filter poles
         real(dp), intent(in) :: k !! real scalar gain
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! include full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies in units of fs
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -854,14 +916,18 @@ contains
         end if
     end function group_delay_zpk_real_gain
 
-    function group_delay_zpk_complex_gain(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! digital filter zeros
-        complex(dp), intent(in) :: p(:) !! digital filter poles
+    recursive function group_delay_zpk_complex_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); digital filter zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); digital filter poles
         complex(dp), intent(in) :: k !! complex scalar gain
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! include full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies in units of fs
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -885,14 +951,18 @@ contains
         end if
     end function group_delay_zpk_complex_gain
 
-    function group_delay_zpk_real_roots(z, p, k, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: z(:) !! real digital filter zeros
-        real(dp), intent(in) :: p(:) !! real digital filter poles
+    recursive function group_delay_zpk_real_roots(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        real(dp), intent(in) :: z(:) !! shape (n_z); real digital filter zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real digital filter poles
         real(dp), intent(in) :: k !! real scalar gain
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! include full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies in units of fs
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -916,14 +986,18 @@ contains
         end if
     end function group_delay_zpk_real_roots
 
-    function group_delay_zpk_real_roots_complex_gain(z, p, k, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: z(:) !! real digital filter zeros
-        real(dp), intent(in) :: p(:) !! real digital filter poles
+    recursive function group_delay_zpk_real_roots_complex_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        real(dp), intent(in) :: z(:) !! shape (n_z); real digital filter zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real digital filter poles
         complex(dp), intent(in) :: k !! complex scalar gain
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! include full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies in units of fs
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -947,14 +1021,18 @@ contains
         end if
     end function group_delay_zpk_real_roots_complex_gain
 
-    function group_delay_zpk_real_zeros_real_gain(z, p, k, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: z(:) !! filter zero locations
-        complex(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function group_delay_zpk_real_zeros_real_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        real(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        complex(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         real(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! grid count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit physical frequencies
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -978,14 +1056,18 @@ contains
         end if
     end function group_delay_zpk_real_zeros_real_gain
 
-    function group_delay_zpk_real_zeros_complex_gain(z, p, k, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: z(:) !! filter zero locations
-        complex(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function group_delay_zpk_real_zeros_complex_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        real(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        complex(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         complex(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! grid count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit physical frequencies
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -1009,14 +1091,18 @@ contains
         end if
     end function group_delay_zpk_real_zeros_complex_gain
 
-    function group_delay_zpk_real_poles_real_gain(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! filter zero locations
-        real(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function group_delay_zpk_real_poles_real_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        real(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         real(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! grid count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit physical frequencies
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -1040,14 +1126,18 @@ contains
         end if
     end function group_delay_zpk_real_poles_real_gain
 
-    function group_delay_zpk_real_poles_complex_gain(z, p, k, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! filter zero locations
-        real(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function group_delay_zpk_real_poles_complex_gain(z, p, k, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        real(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         complex(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! grid count, default 512
         logical, intent(in), optional :: whole !! use full circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit physical frequencies
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -1076,14 +1166,18 @@ contains
     !   np-nz - sum Re[zi/(exp(i*w)-zi)] + sum Re[pi/(exp(i*w)-pi)].
     ! This includes the net z-power when the root counts differ. The gain
     ! affects the phase offset, but not its derivative.
-    function group_delay_zpk_core(z, p, gain, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: z(:) !! numerator zeros in the z-plane (can be empty)
-        complex(dp), intent(in) :: p(:) !! denominator poles in the z-plane (can be empty)
+    recursive function group_delay_zpk_core(z, p, gain, worn, whole, fs, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); numerator zeros in the z-plane (can be empty)
+        complex(dp), intent(in) :: p(:) !! shape (n_p); denominator poles in the z-plane (can be empty)
         complex(dp), intent(in) :: gain !! finite nonzero scalar transfer gain
         integer, intent(in), optional :: worn !! grid size, default 512
         logical, intent(in), optional :: whole !! whole frequency circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit grid, in fs units
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit grid, in fs units
         type(group_delay_result) :: out
         complex(dp) :: unit, difference
         real(dp) :: rate, angle, nanval, total, correction, term, updated, threshold
@@ -1172,13 +1266,18 @@ contains
         end do
     end function group_delay_zpk_core
 
-    function group_delay_real(b, a, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients, increasing delay powers
-        real(dp), intent(in), optional :: a(:) !! denominator coefficients, default [1]
+    recursive function group_delay_real(b, a, worn, whole, fs, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0 when present.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! n_b >= 1 and n_a >= 1 when a is present; absent a means [1].
+        real(dp), intent(in) :: b(:) !! shape (n_b); numerator coefficients, increasing delay powers
+        real(dp), intent(in), optional :: a(:) !! shape (n_a); denominator coefficients, default [1]
         integer, intent(in), optional :: worn !! number of bins, default 512
         logical, intent(in), optional :: whole !! use full frequency circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies, overriding worn
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies, overriding worn
         type(group_delay_result) :: out
         complex(dp), allocatable :: ac(:)
 
@@ -1203,13 +1302,18 @@ contains
         end if
     end function group_delay_real
 
-    function group_delay_complex(b, a, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, increasing delay powers
-        complex(dp), intent(in), optional :: a(:) !! denominator coefficients, default [1]
+    recursive function group_delay_complex(b, a, worn, whole, fs, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0 when present.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! n_b >= 1 and n_a >= 1 when a is present; absent a means [1].
+        complex(dp), intent(in) :: b(:) !! shape (n_b); numerator coefficients, increasing delay powers
+        complex(dp), intent(in), optional :: a(:) !! shape (n_a); denominator coefficients, default [1]
         integer, intent(in), optional :: worn !! number of bins, default 512
         logical, intent(in), optional :: whole !! use full frequency circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequencies, overriding worn
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequencies, overriding worn
         type(group_delay_result) :: out
         complex(dp), allocatable :: ac(:)
 
@@ -1234,16 +1338,21 @@ contains
         end if
     end function group_delay_complex
 
-    function group_delay_core(b, a, worn, whole, fs, w) result(out)
+    recursive function group_delay_core(b, a, worn, whole, fs, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! n_b >= 1 and n_a >= 1; the two lengths may differ.
         ! For H(q)=B(q)/A(q), q=exp(-i*w), the group delay is
         ! real(q*B'(q)/B(q) - q*A'(q)/A(q)).
         ! Horner evaluation avoids finite differences of wrapped phase.
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
+        complex(dp), intent(in) :: b(:) !! shape (n_b); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (n_a); denominator coefficients
         integer, intent(in), optional :: worn !! number of frequency bins
         logical, intent(in), optional :: whole !! use full frequency circle
         real(dp), intent(in), optional :: fs !! sample rate
-        real(dp), intent(in), optional :: w(:) !! caller-specified frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); caller-specified frequencies
         type(group_delay_result) :: out
         complex(dp), allocatable :: bs(:), as(:)
         complex(dp) :: q, bv, av, bm, am
@@ -1325,12 +1434,15 @@ contains
     ! polynomials, avoiding catastrophic coefficient cancellation.
     ! For q=exp(-i*w), each section contributes
     !   Re[q*B'(q)/B(q) - q*A'(q)/A(q)].
-    function group_delay_sos_real(sos, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: sos(:,:) !! normalized real SOS, (nsections,6)
+    recursive function group_delay_sos_real(sos, worn, whole, fs, w) result(out)
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! nsec = size(sos,1) >= 1; each row has six coefficients.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized real SOS, (nsections,6)
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! use full unit circle, default false
         real(dp), intent(in), optional :: fs !! sampling rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequency grid, in fs units
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequency grid, in fs units
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -1350,12 +1462,15 @@ contains
         end if
     end function group_delay_sos_real
 
-    function group_delay_sos_complex(sos, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! normalized complex SOS, (nsections,6)
+    recursive function group_delay_sos_complex(sos, worn, whole, fs, w) result(out)
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! nsec = size(sos,1) >= 1; each row has six coefficients.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized complex SOS, (nsections,6)
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! use full unit circle, default false
         real(dp), intent(in), optional :: fs !! sampling rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequency grid, in fs units
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequency grid, in fs units
         type(group_delay_result) :: out
 
         ! Preserve absence at the allocated-result call boundary.
@@ -1375,12 +1490,15 @@ contains
         end if
     end function group_delay_sos_complex
 
-    function group_delay_sos_core(sos, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! numerator/denominator triplets, shape (nsec,6)
+    recursive function group_delay_sos_core(sos, worn, whole, fs, w) result(out)
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! nsec = size(sos,1) >= 1; each row has six coefficients.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); numerator/denominator triplets
         integer, intent(in), optional :: worn !! frequency count, default 512
         logical, intent(in), optional :: whole !! full frequency circle, default false
         real(dp), intent(in), optional :: fs !! sample rate, default 2*pi
-        real(dp), intent(in), optional :: w(:) !! explicit frequency grid
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit frequency grid
         type(group_delay_result) :: out
         real(dp), allocatable :: bscale(:), ascale(:)
         complex(dp) :: q, q2, bv, av, bm, am, b0, b1, b2, a0, a1, a2
@@ -1464,12 +1582,13 @@ contains
         end do
     end function group_delay_sos_core
 
-    function sos2tf(sos) result(out)
+    recursive function sos2tf(sos) result(out)
+        !! nsec = size(sos,1) >= 0; each row has six coefficients.
         ! Multiply the numerator and denominator polynomials of an SOS cascade.
         ! Coefficients are ordered by increasing powers of z**(-1), as in
         ! scipy.signal.sos2tf.  High-order polynomial coefficients can be
         ! ill-conditioned, so filtering should generally retain SOS form.
-        real(dp), intent(in) :: sos(:,:) !! sections, shape (nsections, 6)
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); sections
         type(butter_result) :: out
         real(dp), allocatable :: next_b(:), next_a(:)
         integer :: n, i, j, old_length
@@ -1503,12 +1622,15 @@ contains
         out%status = design_status_success
     end function sos2tf
 
-    function sosfreqz_real(sos, worn, whole, fs, w) result(out)
-        real(dp), intent(in) :: sos(:,:) !! real SOS matrix with shape (nsections,6)
+    recursive function sosfreqz_real(sos, worn, whole, fs, w) result(out)
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! nsec = size(sos,1) >= 1; each row has six coefficients.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); real SOS matrix
         integer, intent(in), optional :: worn !! frequency-bin count
         logical, intent(in), optional :: whole !! whole circle
         real(dp), intent(in), optional :: fs !! sampling rate
-        real(dp), intent(in), optional :: w(:) !! frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); frequencies
         type(frequency_response) :: out
         ! Preserve absence at the allocated-result call boundary.
         if (present(w)) then
@@ -1527,12 +1649,15 @@ contains
         end if
     end function sosfreqz_real
 
-    function sosfreqz_complex(sos, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS matrix with shape (nsections,6)
+    recursive function sosfreqz_complex(sos, worn, whole, fs, w) result(out)
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! nsec = size(sos,1) >= 1; each row has six coefficients.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); complex SOS matrix
         integer, intent(in), optional :: worn !! frequency-bin count
         logical, intent(in), optional :: whole !! whole circle
         real(dp), intent(in), optional :: fs !! sampling rate
-        real(dp), intent(in), optional :: w(:) !! frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); frequencies
         type(frequency_response) :: out
         ! Preserve absence at the allocated-result call boundary.
         if (present(w)) then
@@ -1551,12 +1676,15 @@ contains
         end if
     end function sosfreqz_complex
 
-    function sosfreqz_core(sos, worn, whole, fs, w) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! SOS matrix (nsections,6)
+    recursive function sosfreqz_core(sos, worn, whole, fs, w) result(out)
+        !! n_w = size(w) >= 0 when present.
+        !! An explicit w may be empty; otherwise the default grid uses worn >= 1.
+        !! nsec = size(sos,1) >= 1; each row has six coefficients.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); SOS matrix (nsections,6)
         integer, intent(in), optional :: worn !! frequency-bin count
         logical, intent(in), optional :: whole !! whole circle
         real(dp), intent(in), optional :: fs !! sampling rate
-        real(dp), intent(in), optional :: w(:) !! frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); frequencies
         type(frequency_response) :: out
         complex(dp) :: q, den, numerator, h
         real(dp) :: rate, angle
@@ -1604,7 +1732,7 @@ contains
         end do
     end function sosfreqz_core
 
-    function butter_scalar(order, cutoff, btype, fs, analog) result(out)
+    recursive function butter_scalar(order, cutoff, btype, fs, analog) result(out)
         integer, intent(in) :: order !! positive analog prototype order, up to 20
         real(dp), intent(in) :: cutoff !! digital critical frequency
         character(*), intent(in), optional :: btype !! lowpass (default) or highpass
@@ -1614,9 +1742,11 @@ contains
         out = butter_vector(order, [cutoff], btype, fs, analog)
     end function butter_scalar
 
-    function butter_vector(order, cutoff, btype, fs, analog) result(out)
+    recursive function butter_vector(order, cutoff, btype, fs, analog) result(out)
+        !! n_cutoff = size(cutoff) >= 0.
+        !! n_cutoff is one for low/highpass or two for a band filter.
         integer, intent(in) :: order !! positive analog prototype order, up to 20
-        real(dp), intent(in) :: cutoff(:) !! one or two critical digital frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (n_cutoff); one or two critical digital frequencies
         character(*), intent(in), optional :: btype !! lowpass, highpass, bandpass, bandstop
         real(dp), intent(in), optional :: fs !! sampling rate, default 2
         logical, intent(in), optional :: analog !! analog s-domain design, default false
@@ -1635,10 +1765,12 @@ contains
         out = design_iir(order, [cutoff], btype, fs, rp, analog)
     end function cheby1_scalar
 
-    function cheby1_vector(order, rp, cutoff, btype, fs, analog) result(out)
+    recursive function cheby1_vector(order, rp, cutoff, btype, fs, analog) result(out)
+        !! n_cutoff = size(cutoff) >= 0.
+        !! n_cutoff is one for low/highpass or two for a band filter.
         integer, intent(in) :: order !! Chebyshev type I prototype order, up to 20
         real(dp), intent(in) :: rp !! maximum passband ripple in dB, strictly positive
-        real(dp), intent(in) :: cutoff(:) !! one or two critical digital frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (n_cutoff); one or two critical digital frequencies
         character(*), intent(in), optional :: btype !! lowpass, highpass, bandpass, bandstop
         real(dp), intent(in), optional :: fs !! sampling frequency, default 2
         logical, intent(in), optional :: analog !! analog s-domain design, default false
@@ -1647,8 +1779,10 @@ contains
     end function cheby1_vector
 
     recursive function design_iir(order, cutoff, btype, fs, ripple, analog) result(out)
+        !! n_cutoff = size(cutoff) >= 0.
+        !! n_cutoff is one for low/highpass or two for a band filter.
         integer, intent(in) :: order !! positive prototype order, at most 20
-        real(dp), intent(in) :: cutoff(:) !! one or two critical digital frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (n_cutoff); one or two critical digital frequencies
         character(*), intent(in), optional :: btype !! lowpass, highpass, bandpass, bandstop
         real(dp), intent(in), optional :: fs !! sampling rate, default 2
         real(dp), intent(in), optional :: ripple !! Chebyshev I passband ripple in dB
@@ -1857,8 +1991,10 @@ contains
     end function design_iir
 
     pure recursive function conv_real(a,b) result(c)
-        real(dp), intent(in) :: a(:) !! first polynomial
-        real(dp), intent(in) :: b(:) !! second polynomial
+        !! n_a = size(a) >= 0.
+        !! n_b = size(b) >= 0.
+        real(dp), intent(in) :: a(:) !! shape (n_a); first polynomial
+        real(dp), intent(in) :: b(:) !! shape (n_b); second polynomial
         real(dp) :: c(size(a)+size(b)-1)
         integer :: i,j
         c = 0.0_dp

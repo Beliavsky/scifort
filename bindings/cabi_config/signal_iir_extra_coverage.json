@@ -1,0 +1,1857 @@
+{
+  "generated_symbol_count": 20,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_order",
+        "out_cutoff",
+        "out_cutoffs",
+        "out_cutoffs_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_out_cutoffs1"
+      ],
+      "dimensions": {
+        "n_out_cutoffs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs"
+      },
+      "procedure": "buttord_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_cutoffs1": {
+            "argument": "out_cutoffs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_cutoffs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_buttord_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_order",
+        "out_cutoff",
+        "out_cutoffs",
+        "out_cutoffs_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_wp1",
+        "n_ws1",
+        "n_out_cutoffs1"
+      ],
+      "dimensions": {
+        "n_out_cutoffs1": 0,
+        "n_wp1": 0,
+        "n_ws1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs"
+      },
+      "procedure": "buttord_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_cutoffs1": {
+            "argument": "out_cutoffs",
+            "axis": 1
+          },
+          "n_wp1": {
+            "argument": "wp",
+            "axis": 1
+          },
+          "n_ws1": {
+            "argument": "ws",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_cutoffs1": 0,
+          "n_wp1": 0,
+          "n_ws1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ],
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_buttord_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_order",
+        "out_cutoff",
+        "out_cutoffs",
+        "out_cutoffs_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_out_cutoffs1"
+      ],
+      "dimensions": {
+        "n_out_cutoffs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs"
+      },
+      "procedure": "cheb1ord_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_cutoffs1": {
+            "argument": "out_cutoffs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_cutoffs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_cheb1ord_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_order",
+        "out_cutoff",
+        "out_cutoffs",
+        "out_cutoffs_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_wp1",
+        "n_ws1",
+        "n_out_cutoffs1"
+      ],
+      "dimensions": {
+        "n_out_cutoffs1": 0,
+        "n_wp1": 0,
+        "n_ws1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs"
+      },
+      "procedure": "cheb1ord_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_cutoffs1": {
+            "argument": "out_cutoffs",
+            "axis": 1
+          },
+          "n_wp1": {
+            "argument": "wp",
+            "axis": 1
+          },
+          "n_ws1": {
+            "argument": "ws",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_cutoffs1": 0,
+          "n_wp1": 0,
+          "n_ws1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ],
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_cheb1ord_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_order",
+        "out_cutoff",
+        "out_cutoffs",
+        "out_cutoffs_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_out_cutoffs1"
+      ],
+      "dimensions": {
+        "n_out_cutoffs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs"
+      },
+      "procedure": "cheb2ord_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_cutoffs1": {
+            "argument": "out_cutoffs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_cutoffs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_cheb2ord_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_order",
+        "out_cutoff",
+        "out_cutoffs",
+        "out_cutoffs_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_wp1",
+        "n_ws1",
+        "n_out_cutoffs1"
+      ],
+      "dimensions": {
+        "n_out_cutoffs1": 0,
+        "n_wp1": 0,
+        "n_ws1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs"
+      },
+      "procedure": "cheb2ord_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_cutoffs1": {
+            "argument": "out_cutoffs",
+            "axis": 1
+          },
+          "n_wp1": {
+            "argument": "wp",
+            "axis": 1
+          },
+          "n_ws1": {
+            "argument": "ws",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_cutoffs1": 0,
+          "n_wp1": 0,
+          "n_ws1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ],
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_cheb2ord_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "rs",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        }
+      },
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs"
+      },
+      "procedure": "cheby2_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_cheby2_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "rs",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        }
+      },
+      "dimension_order": [
+        "n_cutoff1",
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_cutoff1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs"
+      },
+      "procedure": "cheby2_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cutoff1": {
+            "argument": "cutoff",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_cutoff1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_cheby2_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "rp",
+        "rs",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        }
+      },
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs"
+      },
+      "procedure": "ellip_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_ellip_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "rp",
+        "rs",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        }
+      },
+      "dimension_order": [
+        "n_cutoff1",
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_cutoff1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs"
+      },
+      "procedure": "ellip_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cutoff1": {
+            "argument": "cutoff",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_cutoff1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_ellip_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_order",
+        "out_cutoff",
+        "out_cutoffs",
+        "out_cutoffs_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_out_cutoffs1"
+      ],
+      "dimensions": {
+        "n_out_cutoffs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs"
+      },
+      "procedure": "ellipord_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_cutoffs1": {
+            "argument": "out_cutoffs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_cutoffs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_ellipord_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_order",
+        "out_cutoff",
+        "out_cutoffs",
+        "out_cutoffs_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_wp1",
+        "n_ws1",
+        "n_out_cutoffs1"
+      ],
+      "dimensions": {
+        "n_out_cutoffs1": 0,
+        "n_wp1": 0,
+        "n_ws1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs"
+      },
+      "procedure": "ellipord_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_cutoffs1": {
+            "argument": "out_cutoffs",
+            "axis": 1
+          },
+          "n_wp1": {
+            "argument": "wp",
+            "axis": 1
+          },
+          "n_ws1": {
+            "argument": "ws",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_cutoffs1": 0,
+          "n_wp1": 0,
+          "n_ws1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_cutoffs": [
+          "n_out_cutoffs1"
+        ],
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_ellipord_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "freq",
+        "ftype",
+        "has_order",
+        "order",
+        "has_numtaps",
+        "numtaps",
+        "has_fs",
+        "fs",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "ftype": {
+          "fir": 0,
+          "iir": 1
+        }
+      },
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fs": "has_fs",
+        "numtaps": "has_numtaps",
+        "order": "has_order"
+      },
+      "procedure": "gammatone",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_gammatone"
+      ]
+    },
+    {
+      "arguments": [
+        "w0",
+        "qfactor",
+        "has_ftype",
+        "ftype",
+        "has_fs",
+        "fs",
+        "has_pass_zero",
+        "pass_zero",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "ftype": {
+          "notch": 0,
+          "peak": 1
+        }
+      },
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "pass_zero": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fs": "has_fs",
+        "ftype": "has_ftype",
+        "pass_zero": "has_pass_zero"
+      },
+      "procedure": "iircomb",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_iircomb"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_ftype",
+        "ftype",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        }
+      },
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs",
+        "ftype": "has_ftype"
+      },
+      "procedure": "iirdesign_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_iirdesign_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "wp",
+        "ws",
+        "gpass",
+        "gstop",
+        "has_ftype",
+        "ftype",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        }
+      },
+      "dimension_order": [
+        "n_wp1",
+        "n_ws1",
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0,
+        "n_wp1": 0,
+        "n_ws1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "fs": "has_fs",
+        "ftype": "has_ftype"
+      },
+      "procedure": "iirdesign_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          },
+          "n_wp1": {
+            "argument": "wp",
+            "axis": 1
+          },
+          "n_ws1": {
+            "argument": "ws",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0,
+          "n_wp1": 0,
+          "n_ws1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ],
+        "wp": [
+          "n_wp1"
+        ],
+        "ws": [
+          "n_ws1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_iirdesign_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_ftype",
+        "ftype",
+        "has_rp",
+        "rp",
+        "has_rs",
+        "rs",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        }
+      },
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "ftype": "has_ftype",
+        "rp": "has_rp",
+        "rs": "has_rs"
+      },
+      "procedure": "iirfilter_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_iirfilter_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_ftype",
+        "ftype",
+        "has_rp",
+        "rp",
+        "has_rs",
+        "rs",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        }
+      },
+      "dimension_order": [
+        "n_cutoff1",
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_cutoff1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "ftype": "has_ftype",
+        "rp": "has_rp",
+        "rs": "has_rs"
+      },
+      "procedure": "iirfilter_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cutoff1": {
+            "argument": "cutoff",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_cutoff1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_iirfilter_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "w0",
+        "qfactor",
+        "has_fs",
+        "fs",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fs": "has_fs"
+      },
+      "procedure": "iirnotch",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_iirnotch"
+      ]
+    },
+    {
+      "arguments": [
+        "w0",
+        "qfactor",
+        "has_fs",
+        "fs",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fs": "has_fs"
+      },
+      "procedure": "iirpeak",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_iir_extra_iirpeak"
+      ]
+    }
+  ],
+  "public_api_count": 20,
+  "source": "src/c_api/generated/signal_iir_extra_bridge.f90",
+  "source_sha256": "64d1f864be322979e6091730453fbaa56d15562a092dc81219f6b913a93f2170"
+}

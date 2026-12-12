@@ -1,3 +1,13 @@
+## 2026-12-12 - Generated filter-design interfaces
+
+- Register 102 raw C/Python methods across nine filter-design, prototype,
+  response and TF/ZPK/SOS conversion providers.
+- Document constrained native array arguments, including private helpers,
+  empty extents and independently sized coefficient/root vectors.
+- Give the reviewed foreign-callable design and Bessel helper call chains
+  explicit recursive storage while retaining pure/elemental API properties.
+- Add production reference, concurrency, capacity, layout and C/C++ client tests.
+
 ## 2026-12-12 - Required Python inputs after optional arguments
 
 - Generate keyword-only Python inputs when a required native input follows an

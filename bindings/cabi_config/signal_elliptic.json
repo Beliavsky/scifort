@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_elliptic_bridge.f90",
+  "module": "scifort_signal_elliptic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_elliptic",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_ELLIPTIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "elliptic_k": {
+      "symbol": "scifort_signal_elliptic_elliptic_k",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native elliptic_k.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "parameter (modulus squared), 0 <= m < 1",
+        "values": "native numerical result",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "scalar_only": true
+    },
+    "elliptic_k_complement": {
+      "symbol": "scifort_signal_elliptic_elliptic_k_complement",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native elliptic_k_complement.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "complementary parameter, 0 < m <= 1",
+        "values": "native numerical result",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "scalar_only": true
+    },
+    "elliptic_analog_zpk": {
+      "symbol": "scifort_signal_elliptic_elliptic_analog_zpk",
+      "dimensions": [
+        {
+          "name": "n_cutoff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native elliptic_analog_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "prototype order, 1 through 20",
+        "rp": "passband ripple in dB",
+        "rs": "stopband attenuation in dB",
+        "cutoff": "positive critical frequencies, increasing for bands",
+        "btype": "lowpass (default), highpass, bandpass, bandstop",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_btype": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_cutoff1": "caller buffer extent",
+    "n_out_zeros1": "caller buffer extent",
+    "n_out_poles1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_elliptic_generated.f90",
+    "header": "include/scifort_generated_signal_elliptic.h",
+    "coverage": "bindings/cabi_config/signal_elliptic_coverage.json",
+    "shape_documentation": "docs/signal_elliptic_shapes.md"
+  }
+}

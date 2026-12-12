@@ -59,7 +59,7 @@ contains
         y = jv(v, x)
     end function jn
 
-    pure elemental function jv(v, x) result(y)
+    recursive pure elemental function jv(v, x) result(y)
         real(dp), intent(in) :: v !! real cylindrical-Bessel order
         real(dp), intent(in) :: x !! real argument; negative values require integer order
         real(dp) :: y
@@ -136,7 +136,7 @@ contains
         end if
     end function jve
 
-    pure elemental function yv(v, x) result(y)
+    recursive pure elemental function yv(v, x) result(y)
         real(dp), intent(in) :: v !! real cylindrical-Bessel order
         real(dp), intent(in) :: x !! nonnegative real argument
         real(dp) :: y
@@ -202,7 +202,7 @@ contains
         end if
     end function yve
 
-    pure elemental function jv_at_zero(v, kind_arg) result(y)
+    recursive pure elemental function jv_at_zero(v, kind_arg) result(y)
         real(dp), intent(in) :: v !! finite real order evaluated at zero
         real(dp), intent(in) :: kind_arg !! real-kind selector for IEEE special values
         real(dp) :: y
@@ -221,7 +221,7 @@ contains
         end if
     end function jv_at_zero
 
-    pure elemental function integer_negative_x_jv(v, x) result(y)
+    recursive pure elemental function integer_negative_x_jv(v, x) result(y)
         real(dp), intent(in) :: v !! finite integer-valued real order
         real(dp), intent(in) :: x !! negative finite argument
         real(dp) :: y
@@ -237,7 +237,7 @@ contains
         y = parity * y
     end function integer_negative_x_jv
 
-    pure elemental function reflected_jv(jpos, ypos, nu, kind_arg) result(y)
+    recursive pure elemental function reflected_jv(jpos, ypos, nu, kind_arg) result(y)
         real(dp), intent(in) :: jpos !! J_nu(x) for positive nu
         real(dp), intent(in) :: ypos !! Y_nu(x) for positive nu
         real(dp), intent(in) :: nu !! positive reflected order
@@ -268,7 +268,7 @@ contains
         end if
     end function reflected_jv
 
-    pure elemental function reflected_yv(jpos, ypos, nu, kind_arg) result(y)
+    recursive pure elemental function reflected_yv(jpos, ypos, nu, kind_arg) result(y)
         real(dp), intent(in) :: jpos !! J_nu(x) for positive nu
         real(dp), intent(in) :: ypos !! Y_nu(x) for positive nu
         real(dp), intent(in) :: nu !! positive reflected order
@@ -299,7 +299,7 @@ contains
         end if
     end function reflected_yv
 
-    pure elemental function jv_nonnegative(nu, x) result(y)
+    recursive pure elemental function jv_nonnegative(nu, x) result(y)
         real(dp), intent(in) :: nu !! finite nonnegative real order
         real(dp), intent(in) :: x !! positive finite real argument
         real(dp) :: y
@@ -336,7 +336,7 @@ contains
         y = math77_jv_positive(nu, x)
     end function jv_nonnegative
 
-    pure elemental function yv_nonnegative(nu, x) result(y)
+    recursive pure elemental function yv_nonnegative(nu, x) result(y)
         real(dp), intent(in) :: nu !! finite nonnegative real order
         real(dp), intent(in) :: x !! positive finite real argument
         real(dp) :: y
@@ -363,7 +363,7 @@ contains
         y = math77_yv_positive(nu, x)
     end function yv_nonnegative
 
-    pure elemental function math77_jv_positive(alpha, x) result(y)
+    recursive pure elemental function math77_jv_positive(alpha, x) result(y)
         real(dp), intent(in) :: alpha !! finite nonnegative noninteger order
         real(dp), intent(in) :: x !! positive finite real argument
         real(dp) :: y
@@ -519,7 +519,7 @@ contains
         y = besvp1
     end function math77_jv_positive
 
-    pure elemental function math77_yv_positive(alpha, x) result(y)
+    recursive pure elemental function math77_yv_positive(alpha, x) result(y)
         real(dp), intent(in) :: alpha !! finite positive noninteger order
         real(dp), intent(in) :: x !! positive finite real argument
         real(dp) :: y
@@ -718,10 +718,13 @@ contains
         y = yv1
     end function math77_yv_positive
 
-    pure subroutine math77_fractional_j_sequence(x, v, aj, mu_out, bgam, q2dxpv, ok)
+    recursive pure subroutine math77_fractional_j_sequence(x, v, aj, mu_out, bgam, q2dxpv, ok)
+        !! capacity = size(aj) >= 0; success requires capacity >= mu_out+1.
+        !! The needed recurrence length depends on x and v and is checked before writes.
+        !! Insufficient capacity returns ok false, mu_out zero and a zeroed workspace.
         real(dp), intent(in) :: x !! positive argument, no larger than the MATH77 middle cutoff
         real(dp), intent(in) :: v !! fractional order in the open interval (0,1)
-        real(dp), intent(out) :: aj(:) !! workspace receiving J_v through J_(v+mu)
+        real(dp), intent(out) :: aj(:) !! shape (capacity); J_v through J_(v+mu_out) on success
         integer, intent(out) :: mu_out !! highest fractional-order offset stored in aj
         real(dp), intent(out) :: bgam !! gamma(v+1) used by the companion Y algorithm
         real(dp), intent(out) :: q2dxpv !! (2/x)**v used by the companion Y algorithm
@@ -828,7 +831,7 @@ contains
         ok = .true.
     end subroutine math77_fractional_j_sequence
 
-    pure elemental function jv_power_series(nu, x) result(y)
+    recursive pure elemental function jv_power_series(nu, x) result(y)
         real(dp), intent(in) :: nu !! finite nonnegative order
         real(dp), intent(in) :: x !! positive argument no larger than 0.1
         real(dp) :: y
@@ -856,7 +859,7 @@ contains
         y = exp(log_leading) * sum_value
     end function jv_power_series
 
-    pure subroutine math77_bespq(x, v, p, q)
+    recursive pure subroutine math77_bespq(x, v, p, q)
         real(dp), intent(in) :: x !! large positive argument
         real(dp), intent(in) :: v !! order in the closed interval [0,2]
         real(dp), intent(out) :: p !! asymptotic P auxiliary function
@@ -907,19 +910,19 @@ contains
         q = q1 + qsum
     end subroutine math77_bespq
 
-    pure elemental logical function is_integer_value(v) result(is_integer)
+    recursive pure elemental logical function is_integer_value(v) result(is_integer)
         real(dp), intent(in) :: v !! finite real order to classify
 
         is_integer = v == anint(v)
     end function is_integer_value
 
-    pure elemental logical function odd_integer_value(v) result(is_odd)
+    recursive pure elemental logical function odd_integer_value(v) result(is_odd)
         real(dp), intent(in) :: v !! finite integer-valued real order
 
         is_odd = modulo(abs(v), 2.0_dp) == 1.0_dp
     end function odd_integer_value
 
-    pure elemental function sinpi_value(v) result(y)
+    recursive pure elemental function sinpi_value(v) result(y)
         real(dp), intent(in) :: v !! finite real multiplier of pi
         real(dp) :: y
         real(dp) :: r
@@ -940,7 +943,7 @@ contains
         end if
     end function sinpi_value
 
-    pure elemental function cospi_value(v) result(y)
+    recursive pure elemental function cospi_value(v) result(y)
         real(dp), intent(in) :: v !! finite real multiplier of pi
         real(dp) :: y
         real(dp) :: r

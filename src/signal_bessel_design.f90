@@ -27,7 +27,7 @@ module scifort_signal_bessel_design
 
 contains
 
-    function bessel_scalar(order, cutoff, btype, analog, norm, fs) result(out)
+    recursive function bessel_scalar(order, cutoff, btype, analog, norm, fs) result(out)
         integer, intent(in) :: order !! filter prototype order, 1 through 20
         real(dp), intent(in) :: cutoff !! critical frequency, rad/s or fs units
         character(*), intent(in), optional :: btype !! lowpass (default) or highpass
@@ -39,9 +39,10 @@ contains
         out = bessel_vector(order, [cutoff], btype, analog, norm, fs)
     end function bessel_scalar
 
-    function bessel_vector(order, cutoff, btype, analog, norm, fs) result(out)
+    recursive function bessel_vector(order, cutoff, btype, analog, norm, fs) result(out)
+        !! nedge = size(cutoff): one edge for low/highpass, two increasing edges for bands.
         integer, intent(in) :: order !! filter prototype order, 1 through 20
-        real(dp), intent(in) :: cutoff(:) !! one or two critical frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (nedge); positive critical frequencies in rad/s or digital fs units
         character(*), intent(in), optional :: btype !! lowpass/highpass/bandpass/bandstop
         logical, intent(in), optional :: analog !! true for continuous-time design
         character(*), intent(in), optional :: norm !! phase (default), delay, or mag
@@ -136,8 +137,9 @@ contains
         out%status = design_status_success
     end function bessel_vector
 
-    pure logical function nearly_real(values) result(ok)
-        complex(dp), intent(in) :: values(:) !! expected conjugate-symmetric polynomial data
+    recursive pure logical function nearly_real(values) result(ok)
+        !! The number of polynomial values is unrestricted; an empty array is accepted.
+        complex(dp), intent(in) :: values(:) !! polynomial data whose imaginary parts should be negligible
 
         ok = all(ieee_is_finite(real(values,dp))) .and. &
             all(ieee_is_finite(aimag(values)))

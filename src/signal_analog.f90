@@ -85,7 +85,7 @@ contains
         if (present(status)) status = design_status_success
     end function findfreqs_complex
 
-    pure logical function valid_complex(x) result(ok)
+    recursive pure logical function valid_complex(x) result(ok)
         complex(dp), intent(in) :: x(:) !! finite complex-valued coefficients or roots
         ok = all(ieee_is_finite(real(x,dp))) .and. all(ieee_is_finite(aimag(x)))
     end function valid_complex
@@ -380,9 +380,12 @@ contains
         end if
     end function nearest_even
 
-    subroutine polynomial_roots(c, roots, ok)
-        complex(dp), intent(in) :: c(:) !! descending polynomial coefficients
-        complex(dp), allocatable, intent(out) :: roots(:) !! estimated polynomial roots
+    recursive subroutine polynomial_roots(c, roots, ok)
+        !! nc = size(c) >= 1. After leading zeros, degree is the remaining length minus one.
+        !! Allocate degree roots; all-zero coefficients return an empty list with ok true.
+        !! Empty c returns an empty list with ok false; failed estimates must not be used.
+        complex(dp), intent(in) :: c(:) !! shape (nc); descending polynomial coefficients
+        complex(dp), allocatable, intent(out) :: roots(:) !! allocated shape (degree); estimated roots
         logical, intent(out) :: ok !! true if all roots were resolved
         complex(dp), allocatable :: q(:), previous(:), active(:)
         complex(dp) :: f, df, step, interaction, y

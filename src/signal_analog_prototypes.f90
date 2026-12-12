@@ -33,7 +33,7 @@ module scifort_signal_analog_prototypes
 
 contains
 
-    function buttap(n) result(out)
+    recursive function buttap(n) result(out)
         integer, intent(in) :: n !! prototype order, 0 through 64
         type(analog_prototype_result) :: out
         integer :: i
@@ -49,7 +49,7 @@ contains
         out%status = prototype_success
     end function buttap
 
-    function cheb1ap(n, rp) result(out)
+    recursive function cheb1ap(n, rp) result(out)
         integer, intent(in) :: n !! prototype order, 0 through 64
         real(dp), intent(in) :: rp !! positive passband ripple (decibels)
         type(analog_prototype_result) :: out
@@ -78,7 +78,7 @@ contains
         out%status = prototype_success
     end function cheb1ap
 
-    function cheb2ap(n, rs) result(out)
+    recursive function cheb2ap(n, rs) result(out)
         integer, intent(in) :: n !! prototype order, 0 through 64
         real(dp), intent(in) :: rs !! positive stopband attenuation (decibels)
         type(analog_prototype_result) :: out
@@ -115,7 +115,7 @@ contains
     end function cheb2ap
 
     ! Evaluate 10**(db/10)-1 accurately for very small ripple levels.
-    pure real(dp) function ripple_energy(db) result(energy)
+    recursive pure real(dp) function ripple_energy(db) result(energy)
         real(dp), intent(in) :: db !! positive attenuation in decibels
         real(dp) :: x
 
@@ -127,7 +127,7 @@ contains
         end if
     end function ripple_energy
 
-    function besselap(n, norm) result(out)
+    recursive function besselap(n, norm) result(out)
         integer, intent(in) :: n !! order, 0 to 20 for the DP root solver
         character(*), intent(in), optional :: norm !! 'phase' (default), 'delay', or 'mag'
         type(analog_prototype_result) :: out
@@ -180,9 +180,10 @@ contains
         out%status = prototype_success
     end function besselap
 
-    subroutine reverse_bessel_roots(n, poles, ok)
+    recursive subroutine reverse_bessel_roots(n, poles, ok)
+        !! The caller supplies exactly n output slots; 1 <= n <= 20.
         integer, intent(in) :: n !! positive polynomial degree, at most 20
-        complex(dp), intent(out) :: poles(:) !! poles in delay normalization
+        complex(dp), intent(out) :: poles(:) !! shape (n); poles in delay normalization
         logical, intent(out) :: ok !! true for distinct, stable, validated poles
         real(dp) :: a1, a2, b0, b1, b2, b3, s, r, x, k
         real(dp) :: last_step, threshold
@@ -273,7 +274,7 @@ contains
         ok = .true.
     end subroutine reverse_bessel_roots
 
-    pure subroutine bessel_zero_function(n, x, f, df)
+    recursive pure subroutine bessel_zero_function(n, x, f, df)
         integer, intent(in) :: n !! degree of the ordinary Bessel polynomial
         complex(dp), intent(in) :: x !! complex nonzero evaluation point
         complex(dp), intent(out) :: f !! scaled modified-Bessel-K value
@@ -288,13 +289,14 @@ contains
         df = (0.5_dp*(km+kp)-f)/(x*x)
     end subroutine bessel_zero_function
 
-    pure logical function finite_complex_scalar(z) result(ok)
+    recursive pure logical function finite_complex_scalar(z) result(ok)
         complex(dp), intent(in) :: z !! value checked for finite parts
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex_scalar
 
-    pure real(dp) function bessel_half_power_frequency(poles) result(w)
-        complex(dp), intent(in) :: poles(:) !! delay-normalized poles
+    recursive pure real(dp) function bessel_half_power_frequency(poles) result(w)
+        !! n = size(poles) >= 1; use a nonempty delay-normalized Bessel prototype.
+        complex(dp), intent(in) :: poles(:) !! shape (n); delay-normalized poles
         real(dp) :: lower, upper, midpoint, log_magnitude
         integer :: i
 

@@ -1,0 +1,243 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_analog",
+        "analog",
+        "has_norm",
+        "norm",
+        "has_fs",
+        "fs",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "norm": {
+          "delay": 1,
+          "mag": 2,
+          "phase": 0
+        }
+      },
+      "dimension_order": [
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "norm": "has_norm"
+      },
+      "procedure": "bessel_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_bessel_design_bessel_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_analog",
+        "analog",
+        "has_norm",
+        "norm",
+        "has_fs",
+        "fs",
+        "out_b",
+        "out_b_used1",
+        "out_a",
+        "out_a_used1",
+        "out_sos",
+        "out_sos_used1",
+        "out_sos_used2",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "norm": {
+          "delay": 1,
+          "mag": 2,
+          "phase": 0
+        }
+      },
+      "dimension_order": [
+        "n_cutoff1",
+        "n_out_b1",
+        "n_out_a1",
+        "n_out_sos1",
+        "n_out_sos2"
+      ],
+      "dimensions": {
+        "n_cutoff1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_sos1": 0,
+        "n_out_sos2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "norm": "has_norm"
+      },
+      "procedure": "bessel_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cutoff1": {
+            "argument": "cutoff",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_sos1": {
+            "argument": "out_sos",
+            "axis": 1
+          },
+          "n_out_sos2": {
+            "argument": "out_sos",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_cutoff1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_bessel_design_bessel_vector"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/signal_bessel_design_bridge.f90",
+  "source_sha256": "42a9001023e7f04fce9dd60d84f55a8c50e83d11c3434faf1ed9bb7cbd848ffd"
+}

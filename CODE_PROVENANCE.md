@@ -15597,3 +15597,24 @@ SciPy 1.15.3 public outputs and analytic solutions provide reference comparisons
 direct native/C tests additionally compare work counts, trajectories, messages,
 events and interpolants exactly. See `docs/sparse_ode_c_api.md` for ownership,
 shape, validation and compatibility contracts.
+
+## Generated filter-design and response interfaces
+
+The nine filter-design forwarding recipes and C/Python integration policies,
+capacity/record adapters, shape documentation and integration tests are original
+SciFort MIT code. They transport existing native FIR/IIR, prototype, elliptic,
+frequency-transform and TF/ZPK/SOS routines without copying numerical algorithms.
+Existing native source provenance and third-party notices remain authoritative.
+
+The reviewed native design and Bessel helper call chains gain explicit recursive
+procedure attributes for independent concurrent calls. Pure and elemental
+properties, numerical statements, constants, coefficients and existing notices
+are retained. No upstream implementation, dependency or license is imported by
+this storage/declaration change. Native array comments document reviewed shape
+constraints and permitted empty extents; they add no executable checks.
+
+The integration references call installed SciPy public APIs. The existing SciFort
+root-comparison test helper under tools/signal_reference is reused to match root
+sets independently of ordering; no SciPy numerical implementation is copied.
+See docs/filter_design_c_api.md for native defaults, capacity/status behavior,
+complex transport, and remaining convenience-facade work.

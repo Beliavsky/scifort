@@ -63,7 +63,7 @@ module scifort_hankel
 
 contains
 
-    pure elemental function hankel1_real(v, x) result(value)
+    recursive pure elemental function hankel1_real(v, x) result(value)
         !! Evaluate H1_v(x) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of the Hankel function
         real(dp), intent(in) :: x !! finite real argument; zero is singular
@@ -83,7 +83,7 @@ contains
         end if
     end function hankel1_real
 
-    pure elemental function hankel2_real(v, x) result(value)
+    recursive pure elemental function hankel2_real(v, x) result(value)
         !! Evaluate H2_v(x) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of the Hankel function
         real(dp), intent(in) :: x !! finite real argument; zero is singular
@@ -113,7 +113,7 @@ contains
         end if
     end function hankel2_real
 
-    pure elemental function hankel1e_real(v, x) result(value)
+    recursive pure elemental function hankel1e_real(v, x) result(value)
         !! Evaluate exp(-i*x)*H1_v(x) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of exp(-i*x)*H1_v(x)
         real(dp), intent(in) :: x !! finite nonzero real argument
@@ -126,7 +126,7 @@ contains
         end if
     end function hankel1e_real
 
-    pure elemental function hankel2e_real(v, x) result(value)
+    recursive pure elemental function hankel2e_real(v, x) result(value)
         !! Evaluate exp(+i*x)*H2_v(x) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of exp(+i*x)*H2_v(x)
         real(dp), intent(in) :: x !! finite nonzero real argument
@@ -248,7 +248,7 @@ contains
         end if
     end function hankel2_complex
 
-    pure elemental function hankel1e_complex(v, z) result(value)
+    recursive pure elemental function hankel1e_complex(v, z) result(value)
         !! Evaluate exp(-i*z)*H1_v(z) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of exp(-i*z)*H1_v(z)
         complex(dp), intent(in) :: z !! finite nonzero complex argument
@@ -263,7 +263,7 @@ contains
         end if
     end function hankel1e_complex
 
-    pure elemental function hankel2e_complex(v, z) result(value)
+    recursive pure elemental function hankel2e_complex(v, z) result(value)
         !! Evaluate exp(+i*z)*H2_v(z) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of exp(+i*z)*H2_v(z)
         complex(dp), intent(in) :: z !! finite nonzero complex argument
@@ -330,7 +330,7 @@ contains
         end if
     end function h2vp_complex
 
-    pure function complex_hankel_scaled(v, z, kind_index) result(value)
+    recursive pure function complex_hankel_scaled(v, z, kind_index) result(value)
         real(dp), intent(in) :: v !! finite real Hankel order
         complex(dp), intent(in) :: z !! finite nonzero complex argument
         integer, intent(in) :: kind_index !! Hankel kind, 1 or 2
@@ -377,7 +377,7 @@ contains
         end if
     end function complex_hankel_scaled
 
-    pure function right_half_hankel_scaled(v, z, kind_index) result(value)
+    recursive pure function right_half_hankel_scaled(v, z, kind_index) result(value)
         real(dp), intent(in) :: v !! finite real Hankel order
         complex(dp), intent(in) :: z !! nonzero argument with nonnegative real part
         integer, intent(in) :: kind_index !! Hankel kind, 1 or 2
@@ -408,7 +408,7 @@ contains
         end if
     end function right_half_hankel_scaled
 
-    pure function complex_kve_right(v, z) result(value)
+    recursive pure function complex_kve_right(v, z) result(value)
         real(dp), intent(in) :: v !! finite real modified-Bessel order
         complex(dp), intent(in) :: z !! nonzero argument with nonnegative real part
         complex(dp) :: value
@@ -443,7 +443,7 @@ contains
         if (.not. success) value = complex_nan()
     end function complex_kve_right
 
-    pure function continued_hankel_scaled(v, z, kind_index) result(value)
+    recursive pure function continued_hankel_scaled(v, z, kind_index) result(value)
         real(dp), intent(in) :: v !! finite real Hankel order
         complex(dp), intent(in) :: z !! nonreal right-half-plane argument
         integer, intent(in) :: kind_index !! Hankel kind, 1 or 2
@@ -482,7 +482,7 @@ contains
         if (.not. success) value = complex_nan()
     end function continued_hankel_scaled
 
-    pure subroutine integrate_scaled_arc(v, radius, theta_end, equation, sign_index, &
+    recursive pure subroutine integrate_scaled_arc(v, radius, theta_end, equation, sign_index, &
             value, derivative, success)
         ! Dormand-Prince embedded RK5(4) coefficients from
         ! J. Comput. Appl. Math. 6 (1980), 19-26,
@@ -621,7 +621,7 @@ contains
         success = .true.
     end subroutine integrate_scaled_arc
 
-    pure subroutine scaled_arc_rhs(v, radius, theta, equation, sign_index, &
+    recursive pure subroutine scaled_arc_rhs(v, radius, theta, equation, sign_index, &
             value, derivative, rhs_value, rhs_derivative)
         real(dp), intent(in) :: v !! finite real Bessel order
         real(dp), intent(in) :: radius !! positive radius of the continuation arc
@@ -742,7 +742,7 @@ contains
         value = scaled_sum * exp(real(sign_index, dp) * imaginary_unit * z)
     end function complex_hankel_derivative
 
-    pure elemental function positive_hankel(v, x, kind_index) result(value)
+    recursive pure elemental function positive_hankel(v, x, kind_index) result(value)
         real(dp), intent(in) :: v !! finite real order
         real(dp), intent(in) :: x !! positive finite real argument
         integer, intent(in) :: kind_index !! Hankel kind, 1 or 2
@@ -779,19 +779,19 @@ contains
         end if
     end function positive_hankel_derivative
 
-    pure elemental logical function complex_is_zero(z) result(zero)
+    recursive pure elemental logical function complex_is_zero(z) result(zero)
         complex(dp), intent(in) :: z !! finite complex value to test for exact zero
 
         zero = is_zero(real(z, dp)) .and. is_zero(aimag(z))
     end function complex_is_zero
 
-    pure elemental logical function complex_is_finite(z) result(finite)
+    recursive pure elemental logical function complex_is_finite(z) result(finite)
         complex(dp), intent(in) :: z !! complex value to classify
 
         finite = ieee_is_finite(real(z, dp)) .and. ieee_is_finite(aimag(z))
     end function complex_is_finite
 
-    pure elemental logical function invalid_complex_inputs(v, z) result(invalid)
+    recursive pure elemental logical function invalid_complex_inputs(v, z) result(invalid)
         real(dp), intent(in) :: v !! Hankel order to validate
         complex(dp), intent(in) :: z !! complex argument to validate
 
@@ -800,13 +800,13 @@ contains
         invalid = .not. ieee_is_finite(v) .or. .not. complex_is_finite(z)
     end function invalid_complex_inputs
 
-    pure elemental logical function is_zero(x) result(zero)
+    recursive pure elemental logical function is_zero(x) result(zero)
         real(dp), intent(in) :: x !! finite real value to test for either signed zero
 
         zero = .not. (x < 0.0_dp .or. x > 0.0_dp)
     end function is_zero
 
-    pure elemental logical function invalid_real_inputs(v, x) result(invalid)
+    recursive pure elemental logical function invalid_real_inputs(v, x) result(invalid)
         real(dp), intent(in) :: v !! Hankel order to validate
         real(dp), intent(in) :: x !! real argument to validate
 
@@ -815,7 +815,7 @@ contains
         invalid = .not. ieee_is_finite(v) .or. .not. ieee_is_finite(x)
     end function invalid_real_inputs
 
-    pure elemental function phase_pi(v, sign_imaginary) result(value)
+    recursive pure elemental function phase_pi(v, sign_imaginary) result(value)
         real(dp), intent(in) :: v !! finite real multiplier of pi
         integer, intent(in) :: sign_imaginary !! +1 for exp(+i*pi*v), -1 for exp(-i*pi*v)
         complex(dp) :: value
@@ -824,14 +824,14 @@ contains
             real(sign_imaginary, dp) * sinpi_value(v), kind=dp)
     end function phase_pi
 
-    pure elemental function unit_phase(theta) result(value)
+    recursive pure elemental function unit_phase(theta) result(value)
         real(dp), intent(in) :: theta !! finite real phase in radians
         complex(dp) :: value
 
         value = cmplx(cos(theta), sin(theta), kind=dp)
     end function unit_phase
 
-    pure elemental function sinpi_value(v) result(value)
+    recursive pure elemental function sinpi_value(v) result(value)
         real(dp), intent(in) :: v !! finite real argument of sin(pi*v)
         real(dp) :: value
 
@@ -848,7 +848,7 @@ contains
         end if
     end function sinpi_value
 
-    pure elemental function cospi_value(v) result(value)
+    recursive pure elemental function cospi_value(v) result(value)
         real(dp), intent(in) :: v !! finite real argument of cos(pi*v)
         real(dp) :: value
 
@@ -863,7 +863,7 @@ contains
         end if
     end function cospi_value
 
-    pure elemental function complex_nan() result(value)
+    recursive pure elemental function complex_nan() result(value)
         complex(dp) :: value
 
         value = cmplx(quiet_nan(0.0_dp), quiet_nan(0.0_dp), kind=dp)

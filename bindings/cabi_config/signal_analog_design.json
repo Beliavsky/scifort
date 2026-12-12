@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_analog_design_bridge.f90",
+  "module": "scifort_signal_analog_design_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_analog_design",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_ANALOG_DESIGN_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "analog_iir": {
+      "symbol": "scifort_signal_analog_design_analog_iir",
+      "dimensions": [
+        {
+          "name": "n_cutoff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native analog_iir.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "analog lowpass prototype order (1 through 20)",
+        "cutoff": "positive critical frequencies, increasing for bands",
+        "btype": "lowpass, highpass, bandpass, bandstop",
+        "family": "butter, cheby1, or cheby2",
+        "attenuation": "Chebyshev pass/stop dB",
+        "roots_only": "skip potentially overflowing BA expansion",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_btype": "zero absent; one present",
+        "has_attenuation": "zero absent; one present",
+        "has_roots_only": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        },
+        "family": {
+          "butter": 0,
+          "butterworth": 1,
+          "cheby1": 2,
+          "chebyshev1": 3,
+          "cheby2": 4,
+          "chebyshev2": 5
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype",
+        "attenuation": "has_attenuation",
+        "roots_only": "has_roots_only"
+      },
+      "logical_inputs": {
+        "roots_only": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_cutoff1": "caller buffer extent",
+    "n_out_b1": "caller buffer extent",
+    "n_out_a1": "caller buffer extent",
+    "n_out_zeros1": "caller buffer extent",
+    "n_out_poles1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_analog_design_generated.f90",
+    "header": "include/scifort_generated_signal_analog_design.h",
+    "coverage": "bindings/cabi_config/signal_analog_design_coverage.json",
+    "shape_documentation": "docs/signal_analog_design_shapes.md"
+  }
+}

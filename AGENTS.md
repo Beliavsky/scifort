@@ -216,6 +216,8 @@ Never trade away correctness or provenance merely to add more functions.
   real eigenbasis conversion and SVD diagonal construction overloads also opt in.
   Reviewed multirate/Fourier-resampling, Hilbert, detrending and
   Savitzky-Golay utility bridge procedures also opt into the prototype.
+  Reviewed filter-design, analog-prototype, frequency-response/transform and
+  TF/ZPK/SOS conversion bridge procedures also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

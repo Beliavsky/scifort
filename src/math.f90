@@ -30,21 +30,21 @@ contains
         if (y > x) y = y - 1.0_dp
     end function floor_real
 
-    pure elemental function quiet_nan(x) result(y)
+    recursive pure elemental function quiet_nan(x) result(y)
         real(dp), intent(in) :: x !! argument whose real kind selects the kind of the result
         real(dp) :: y
 
         y = ieee_value(x, ieee_quiet_nan)
     end function quiet_nan
 
-    pure elemental function positive_infinity(x) result(y)
+    recursive pure elemental function positive_infinity(x) result(y)
         real(dp), intent(in) :: x !! argument whose real kind selects the kind of the result
         real(dp) :: y
 
         y = ieee_value(x, ieee_positive_inf)
     end function positive_infinity
 
-    pure elemental function negative_infinity(x) result(y)
+    recursive pure elemental function negative_infinity(x) result(y)
         real(dp), intent(in) :: x !! argument whose real kind selects the kind of the result
         real(dp) :: y
 

@@ -100,7 +100,7 @@ contains
         end if
     end function kv
 
-    pure elemental function kve(v, x) result(y)
+    recursive pure elemental function kve(v, x) result(y)
         real(dp), intent(in) :: v !! real order of exp(x)*K_v(x)
         real(dp), intent(in) :: x !! nonnegative finite real argument
         real(dp) :: y
@@ -258,7 +258,7 @@ contains
         end if
     end function signed_log_sum
 
-    pure elemental function exp_from_log(log_value, kind_arg) result(y)
+    recursive pure elemental function exp_from_log(log_value, kind_arg) result(y)
         real(dp), intent(in) :: log_value !! logarithm of a nonnegative magnitude
         real(dp), intent(in) :: kind_arg !! real-kind selector for IEEE special values
         real(dp) :: y

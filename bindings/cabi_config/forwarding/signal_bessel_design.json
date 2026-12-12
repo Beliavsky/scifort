@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_bessel_design.f90",
+  "native_module": "scifort_signal_bessel_design",
+  "module": "scifort_signal_bessel_design_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "bessel_scalar",
+      "target": "bessel",
+      "shapes": {
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native bessel_scalar.",
+      "argument_docs": {
+        "order": "filter prototype order, 1 through 20",
+        "cutoff": "critical frequency, rad/s or fs units",
+        "btype": "lowpass (default) or highpass",
+        "analog": "design an analog s-plane filter",
+        "norm": "phase (default), delay, or mag",
+        "fs": "sample rate; digital default is 2",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "bessel_scalar",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "bessel_vector",
+      "target": "bessel",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native bessel_vector.",
+      "argument_docs": {
+        "order": "filter prototype order, 1 through 20",
+        "cutoff": "positive critical frequencies, increasing for bands",
+        "btype": "lowpass/highpass/bandpass/bandstop",
+        "analog": "true for continuous-time design",
+        "norm": "phase (default), delay, or mag",
+        "fs": "sample rate for digital design, default 2",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "bessel_vector",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "butter_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_bessel_design_bridge.f90"
+}

@@ -28,9 +28,10 @@ module scifort_signal_analog_design
 contains
 
     ! Construct an analog transfer function H(s) from normalized prototypes.
-    function analog_iir(order, cutoff, btype, family, attenuation, roots_only) result(out)
+    recursive function analog_iir(order, cutoff, btype, family, attenuation, roots_only) result(out)
+        !! nedge = size(cutoff): one edge for low/highpass, two increasing edges for bands.
         integer, intent(in) :: order !! analog lowpass prototype order (1 through 20)
-        real(dp), intent(in) :: cutoff(:) !! rad/s critical frequencies
+        real(dp), intent(in) :: cutoff(:) !! shape (nedge); positive critical frequencies in rad/s
         character(*), intent(in), optional :: btype !! lowpass, highpass, bandpass, bandstop
         character(*), intent(in) :: family !! butter, cheby1, or cheby2
         real(dp), intent(in), optional :: attenuation !! Chebyshev pass/stop dB
@@ -196,9 +197,10 @@ contains
         out%status = analog_design_success
     end function analog_iir
 
-    pure function gain_at_infinity(z, p) result(r)
-        complex(dp), intent(in) :: z(:) !! finite lowpass prototype zeros
-        complex(dp), intent(in) :: p(:) !! lowpass prototype poles
+    recursive pure function gain_at_infinity(z, p) result(r)
+        !! nz = size(z), np = size(p); independently sized root lists may be empty.
+        complex(dp), intent(in) :: z(:) !! shape (nz); finite lowpass prototype zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); nonzero lowpass prototype poles
         complex(dp) :: r
         integer :: i
         r = cmplx(1.0_dp, 0.0_dp, dp)
@@ -210,9 +212,10 @@ contains
         end do
     end function gain_at_infinity
 
-    pure subroutine polynomial(roots, coeff)
-        complex(dp), intent(in) :: roots(:) !! complex roots of real polynomial
-        real(dp), allocatable, intent(out) :: coeff(:) !! descending real coefficients
+    recursive pure subroutine polynomial(roots, coeff)
+        !! n = size(roots) >= 0; allocate n+1 coefficients, including [1] for no roots.
+        complex(dp), intent(in) :: roots(:) !! shape (n); roots of a real polynomial, in conjugate pairs
+        real(dp), allocatable, intent(out) :: coeff(:) !! allocated shape (n+1); descending real coefficients
         complex(dp) :: c(size(roots)+1)
         integer :: i, j
         c = cmplx(0.0_dp, 0.0_dp, dp)
@@ -225,7 +228,7 @@ contains
         coeff = real(c, dp)
     end subroutine polynomial
 
-    pure logical function valid_complex(z) result(ok)
+    recursive pure logical function valid_complex(z) result(ok)
         complex(dp), intent(in) :: z !! candidate complex gain
         ok = ieee_is_finite(real(z, dp)) .and. ieee_is_finite(aimag(z))
     end function valid_complex

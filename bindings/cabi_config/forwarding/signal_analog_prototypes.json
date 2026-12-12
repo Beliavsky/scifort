@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_analog_prototypes.f90",
+  "native_module": "scifort_signal_analog_prototypes",
+  "module": "scifort_signal_analog_prototypes_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "buttap",
+      "target": "buttap",
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native buttap.",
+      "argument_docs": {
+        "n": "prototype order, 0 through 64",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_analog_prototypes.f90",
+        "module": "scifort_signal_analog_prototypes",
+        "type": "analog_prototype_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cheb1ap",
+      "target": "cheb1ap",
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native cheb1ap.",
+      "argument_docs": {
+        "n": "prototype order, 0 through 64",
+        "rp": "positive passband ripple (decibels)",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_analog_prototypes.f90",
+        "module": "scifort_signal_analog_prototypes",
+        "type": "analog_prototype_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cheb2ap",
+      "target": "cheb2ap",
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native cheb2ap.",
+      "argument_docs": {
+        "n": "prototype order, 0 through 64",
+        "rs": "positive stopband attenuation (decibels)",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_analog_prototypes.f90",
+        "module": "scifort_signal_analog_prototypes",
+        "type": "analog_prototype_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "besselap",
+      "target": "besselap",
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native besselap.",
+      "argument_docs": {
+        "n": "order, 0 to 20 for the DP root solver",
+        "norm": "'phase' (default), 'delay', or 'mag'",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_analog_prototypes.f90",
+        "module": "scifort_signal_analog_prototypes",
+        "type": "analog_prototype_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_analog_prototypes_bridge.f90"
+}

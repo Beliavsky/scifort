@@ -1,0 +1,707 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_zpk_conversion.f90",
+  "native_module": "scifort_signal_zpk_conversion",
+  "module": "scifort_signal_zpk_conversion_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "tf2sos_real",
+      "target": "tf2sos",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native tf2sos_real.",
+      "argument_docs": {
+        "b": "numerator polynomial coefficients",
+        "a": "denominator polynomial coefficients",
+        "pairing": "nearest, keep_odd, or minimal",
+        "analog": "true for analog s-plane sections",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "tf2sos_real",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "tf2sos_complex",
+      "target": "tf2sos",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native tf2sos_complex.",
+      "argument_docs": {
+        "b": "numerator polynomial coefficients",
+        "a": "denominator polynomial coefficients",
+        "pairing": "nearest, keep_odd, or minimal",
+        "analog": "analog mode requires minimal pairing",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "tf2sos_complex",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "tf2zpk_real",
+      "target": "tf2zpk",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native tf2zpk_real.",
+      "argument_docs": {
+        "b": "numerator polynomial, descending powers",
+        "a": "denominator polynomial, descending powers",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "tf2zpk_real",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "tf2zpk_complex",
+      "target": "tf2zpk",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native tf2zpk_complex.",
+      "argument_docs": {
+        "b": "numerator polynomial, descending powers",
+        "a": "denominator polynomial, descending powers",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "tf2zpk_complex",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2tf_complex",
+      "target": "zpk2tf",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "description": "Forward native zpk2tf_complex.",
+      "argument_docs": {
+        "z": "numerator roots",
+        "p": "denominator roots",
+        "k": "complex gain",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "zpk2tf_complex",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2tf_real_gain",
+      "target": "zpk2tf",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "description": "Forward native zpk2tf_real_gain.",
+      "argument_docs": {
+        "z": "numerator roots",
+        "p": "denominator roots",
+        "k": "real gain",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "zpk2tf_real_gain",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2tf_real_roots",
+      "target": "zpk2tf",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "description": "Forward native zpk2tf_real_roots.",
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "real gain",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "zpk2tf_real_roots",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2tf_real_roots_complex_gain",
+      "target": "zpk2tf",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "description": "Forward native zpk2tf_real_roots_complex_gain.",
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "complex gain",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "zpk2tf_real_roots_complex_gain",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2sos_complex",
+      "target": "zpk2sos",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native zpk2sos_complex.",
+      "argument_docs": {
+        "z": "complex zeros",
+        "p": "complex poles",
+        "k": "complex gain",
+        "pairing": "nearest (default), keep_odd, or minimal",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "zpk2sos_complex",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2sos_real_gain",
+      "target": "zpk2sos",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native zpk2sos_real_gain.",
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "real gain",
+        "pairing": "nearest (default), keep_odd, or minimal",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "zpk2sos_real_gain",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2sos_real_roots",
+      "target": "zpk2sos",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native zpk2sos_real_roots.",
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "real gain",
+        "pairing": "nearest (default), keep_odd, or minimal",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "zpk2sos_real_roots",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "zpk2sos_real_roots_complex_gain",
+      "target": "zpk2sos",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_sos": [
+          "n_out_sos1",
+          "n_out_sos2"
+        ]
+      },
+      "description": "Forward native zpk2sos_real_roots_complex_gain.",
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "complex gain",
+        "pairing": "nearest (default), keep_odd, or minimal",
+        "out_sos": "native second-order sections, retaining native coefficient ordering",
+        "out_sos_used1": "used native result extent",
+        "out_sos_used2": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "zpk2sos_real_roots_complex_gain",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_sos_result",
+        "status": "status",
+        "fields": {
+          "sos": {
+            "argument": "out_sos",
+            "sizes": [
+              "out_sos_used1",
+              "out_sos_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "sos2zpk_real",
+      "target": "sos2zpk",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native sos2zpk_real.",
+      "argument_docs": {
+        "sos": "SOS coefficients (nsections,6)",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "sos2zpk_real",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "sos2zpk_complex",
+      "target": "sos2zpk",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "description": "Forward native sos2zpk_complex.",
+      "argument_docs": {
+        "sos": "SOS coefficients (nsections,6)",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity"
+      },
+      "specific": "sos2zpk_complex",
+      "result_record": {
+        "source": "src/signal_zpk_conversion.f90",
+        "module": "scifort_signal_zpk_conversion",
+        "type": "filter_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_zpk_conversion_bridge.f90"
+}

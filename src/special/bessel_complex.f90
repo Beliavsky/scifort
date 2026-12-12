@@ -205,7 +205,7 @@ contains
         end if
     end function kv_complex
 
-    pure elemental function kve_complex(v, z) result(value)
+    recursive pure elemental function kve_complex(v, z) result(value)
         !! Evaluate exp(z)*K_v(z) on the native principal branch.
         real(dp), intent(in) :: v !! real order of exp(z)*K_v(z)
         complex(dp), intent(in) :: z !! finite nonzero complex argument on the principal branch
@@ -540,7 +540,7 @@ contains
         value = cmplx(infinity_value, 0.0_dp, kind=dp)
     end function y_at_zero
 
-    pure elemental function phase_half_pi(v, sign_phase) result(value)
+    recursive pure elemental function phase_half_pi(v, sign_phase) result(value)
         real(dp), intent(in) :: v !! finite real order in exp(sign*i*pi*v/2)
         integer, intent(in) :: sign_phase !! phase sign, -1 or +1
         complex(dp) :: value
@@ -552,7 +552,7 @@ contains
         value = unit_phase(angle)
     end function phase_half_pi
 
-    pure elemental function unit_phase(angle) result(value)
+    recursive pure elemental function unit_phase(angle) result(value)
         real(dp), intent(in) :: angle !! finite phase angle in radians
         complex(dp) :: value
 
@@ -630,7 +630,7 @@ contains
         end if
     end function multiply_complex_exp
 
-    pure elemental logical function invalid_inputs(v, z) result(invalid)
+    recursive pure elemental logical function invalid_inputs(v, z) result(invalid)
         real(dp), intent(in) :: v !! Bessel order to classify
         complex(dp), intent(in) :: z !! complex Bessel argument to classify
 
@@ -638,7 +638,7 @@ contains
             .not. complex_is_finite(z)
     end function invalid_inputs
 
-    pure elemental logical function complex_is_zero(z) result(is_zero)
+    recursive pure elemental logical function complex_is_zero(z) result(is_zero)
         complex(dp), intent(in) :: z !! complex value to compare with zero
 
         is_zero = real(z, dp) == 0.0_dp .and. aimag(z) == 0.0_dp
@@ -650,7 +650,7 @@ contains
         is_nan = ieee_is_nan(real(z, dp)) .or. ieee_is_nan(aimag(z))
     end function complex_is_nan
 
-    pure elemental logical function complex_is_finite(z) result(is_finite)
+    recursive pure elemental logical function complex_is_finite(z) result(is_finite)
         complex(dp), intent(in) :: z !! complex value to classify
 
         is_finite = ieee_is_finite(real(z, dp)) .and. ieee_is_finite(aimag(z))
@@ -668,7 +668,7 @@ contains
         is_odd = modulo(abs(v), 2.0_dp) == 1.0_dp
     end function odd_integer_value
 
-    pure elemental function complex_nan() result(value)
+    recursive pure elemental function complex_nan() result(value)
         complex(dp) :: value
         real(dp) :: nan_value
 

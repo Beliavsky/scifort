@@ -31311,6 +31311,572 @@
           "n_a1": 0
         }
       }
+    },
+    "signal_design": {
+      "manifests": [
+        "bindings/cabi_config/signal_design.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "firwin_vector": {
+          "n_values1": 0
+        },
+        "firwin_scalar": {
+          "n_values1": 0
+        },
+        "firwin_vector_logical": {
+          "n_values1": 0
+        },
+        "firwin_scalar_logical": {
+          "n_values1": 0
+        },
+        "freqz_real": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_zpk_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_zpk_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_zpk_real_roots": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_zpk_real_roots_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_zpk_real_zeros_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_zpk_real_zeros_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_zpk_real_poles_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqz_zpk_real_poles_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "group_delay_real": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_sos_real": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_sos_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_zpk_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_zpk_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_zpk_real_roots": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_zpk_real_roots_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_zpk_real_zeros_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_zpk_real_zeros_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_zpk_real_poles_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "group_delay_zpk_real_poles_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_delay1": 0
+        },
+        "sosfreqz_real": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "sosfreqz_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "butter_scalar": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "butter_vector": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "cheby1_scalar": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "cheby1_vector": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "sos2tf": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        }
+      },
+      "dimension_defaults": {
+        "freqz_real": {
+          "n_a1": 0,
+          "n_w1": 0
+        },
+        "freqz_complex": {
+          "n_a1": 0,
+          "n_w1": 0
+        },
+        "freqz_zpk_real_gain": {
+          "n_w1": 0
+        },
+        "freqz_zpk_complex_gain": {
+          "n_w1": 0
+        },
+        "freqz_zpk_real_roots": {
+          "n_w1": 0
+        },
+        "freqz_zpk_real_roots_complex_gain": {
+          "n_w1": 0
+        },
+        "freqz_zpk_real_zeros_real_gain": {
+          "n_w1": 0
+        },
+        "freqz_zpk_real_zeros_complex_gain": {
+          "n_w1": 0
+        },
+        "freqz_zpk_real_poles_real_gain": {
+          "n_w1": 0
+        },
+        "freqz_zpk_real_poles_complex_gain": {
+          "n_w1": 0
+        },
+        "group_delay_real": {
+          "n_a1": 0,
+          "n_w1": 0
+        },
+        "group_delay_complex": {
+          "n_a1": 0,
+          "n_w1": 0
+        },
+        "group_delay_sos_real": {
+          "n_w1": 0
+        },
+        "group_delay_sos_complex": {
+          "n_w1": 0
+        },
+        "group_delay_zpk_complex_gain": {
+          "n_w1": 0
+        },
+        "group_delay_zpk_real_gain": {
+          "n_w1": 0
+        },
+        "group_delay_zpk_real_roots": {
+          "n_w1": 0
+        },
+        "group_delay_zpk_real_roots_complex_gain": {
+          "n_w1": 0
+        },
+        "group_delay_zpk_real_zeros_real_gain": {
+          "n_w1": 0
+        },
+        "group_delay_zpk_real_zeros_complex_gain": {
+          "n_w1": 0
+        },
+        "group_delay_zpk_real_poles_real_gain": {
+          "n_w1": 0
+        },
+        "group_delay_zpk_real_poles_complex_gain": {
+          "n_w1": 0
+        },
+        "sosfreqz_real": {
+          "n_w1": 0
+        },
+        "sosfreqz_complex": {
+          "n_w1": 0
+        }
+      }
+    },
+    "signal_analog_design": {
+      "manifests": [
+        "bindings/cabi_config/signal_analog_design.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "analog_iir": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
+    },
+    "signal_analog_prototypes": {
+      "manifests": [
+        "bindings/cabi_config/signal_analog_prototypes.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "buttap": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "cheb1ap": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "cheb2ap": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "besselap": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
+    },
+    "signal_bessel_design": {
+      "manifests": [
+        "bindings/cabi_config/signal_bessel_design.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "bessel_scalar": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "bessel_vector": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        }
+      }
+    },
+    "signal_frequency_transforms": {
+      "manifests": [
+        "bindings/cabi_config/signal_frequency_transforms.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "lp2lp_real": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "lp2lp_complex": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "lp2hp_real": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "lp2hp_complex": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "lp2bp_real": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "lp2bp_complex": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "lp2bs_real": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "lp2bs_complex": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "lp2lp_zpk_real_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "lp2lp_zpk_complex_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "lp2hp_zpk_real_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "lp2hp_zpk_complex_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "lp2bp_zpk_real_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "lp2bp_zpk_complex_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "lp2bs_zpk_real_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "lp2bs_zpk_complex_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
+    },
+    "signal_zpk_conversion": {
+      "manifests": [
+        "bindings/cabi_config/signal_zpk_conversion.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "tf2sos_real": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "tf2sos_complex": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "tf2zpk_real": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "tf2zpk_complex": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "zpk2tf_complex": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "zpk2tf_real_gain": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "zpk2tf_real_roots": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "zpk2tf_real_roots_complex_gain": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "zpk2sos_complex": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "zpk2sos_real_gain": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "zpk2sos_real_roots": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "zpk2sos_real_roots_complex_gain": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "sos2zpk_real": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "sos2zpk_complex": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
+    },
+    "signal_iir_extra": {
+      "manifests": [
+        "bindings/cabi_config/signal_iir_extra.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "cheby2_scalar": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "cheby2_vector": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "ellip_scalar": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "ellip_vector": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "iirfilter_scalar": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "iirfilter_vector": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "buttord_scalar": {
+          "n_out_cutoffs1": 0
+        },
+        "buttord_vector": {
+          "n_out_cutoffs1": 0
+        },
+        "cheb1ord_scalar": {
+          "n_out_cutoffs1": 0
+        },
+        "cheb1ord_vector": {
+          "n_out_cutoffs1": 0
+        },
+        "cheb2ord_scalar": {
+          "n_out_cutoffs1": 0
+        },
+        "cheb2ord_vector": {
+          "n_out_cutoffs1": 0
+        },
+        "ellipord_scalar": {
+          "n_out_cutoffs1": 0
+        },
+        "ellipord_vector": {
+          "n_out_cutoffs1": 0
+        },
+        "iirdesign_scalar": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "iirdesign_vector": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "iircomb": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "gammatone": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "iirnotch": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "iirpeak": {
+          "n_out_b1": 0,
+          "n_out_a1": 0,
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        }
+      }
+    },
+    "signal_analog_sos": {
+      "manifests": [
+        "bindings/cabi_config/signal_analog_sos.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "iirfilter_zpk_scalar": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "iirfilter_zpk_vector": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "iirfilter_sos_scalar": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "iirfilter_sos_vector": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "zpk2sos_analog": {
+          "n_out_sos1": 0,
+          "n_out_sos2": 0
+        },
+        "sosfreqs": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        }
+      }
+    },
+    "signal_elliptic": {
+      "manifests": [
+        "bindings/cabi_config/signal_elliptic.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "elliptic_analog_zpk": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

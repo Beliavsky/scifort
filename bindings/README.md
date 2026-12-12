@@ -1,5 +1,9 @@
 # Language bindings
 
+The generated [filter-design interfaces](../docs/filter_design_c_api.md) expose
+102 raw C/Python methods for designs, prototypes, responses and TF/ZPK/SOS
+conversion, with caller-owned result buffers and documented native conventions.
+
 The generated [convolution interfaces](../docs/convolution_c_api.md) cover 55
 methods, with Python array dispatch for ranks 1 through 15, matrix boundary
 modes, lag indices and native method selection.

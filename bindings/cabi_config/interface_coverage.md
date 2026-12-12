@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4816 |
+| exports | 4918 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3518 |
+| array_adapters | 3620 |
 | elementwise | 1192 |
-| python | 4710 |
+| python | 4812 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4036,11 +4036,24 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_pdf | scifort_semicircular_pdf_f64 | scifort_semicircular_pdf_vec_f64 |  | scifort_semicircular_pdf_elementwise_f64 | semicircular.pdf |
 | scifort_semicircular_probability_bridge | semicircular_ppf | scifort_semicircular_ppf_f64 | scifort_semicircular_ppf_vec_f64 |  | scifort_semicircular_ppf_elementwise_f64 | semicircular.ppf |
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
+| scifort_signal_analog_design_bridge | analog_iir |  |  | scifort_signal_analog_design_analog_iir |  | signal_analog_design.analog_iir |
+| scifort_signal_analog_prototypes_bridge | besselap |  |  | scifort_signal_analog_prototypes_besselap |  | signal_analog_prototypes.besselap |
+| scifort_signal_analog_prototypes_bridge | buttap |  |  | scifort_signal_analog_prototypes_buttap |  | signal_analog_prototypes.buttap |
+| scifort_signal_analog_prototypes_bridge | cheb1ap |  |  | scifort_signal_analog_prototypes_cheb1ap |  | signal_analog_prototypes.cheb1ap |
+| scifort_signal_analog_prototypes_bridge | cheb2ap |  |  | scifort_signal_analog_prototypes_cheb2ap |  | signal_analog_prototypes.cheb2ap |
+| scifort_signal_analog_sos_bridge | iirfilter_sos_scalar |  |  | scifort_signal_analog_sos_iirfilter_sos_scalar |  | signal_analog_sos.iirfilter_sos_scalar |
+| scifort_signal_analog_sos_bridge | iirfilter_sos_vector |  |  | scifort_signal_analog_sos_iirfilter_sos_vector |  | signal_analog_sos.iirfilter_sos_vector |
+| scifort_signal_analog_sos_bridge | iirfilter_zpk_scalar |  |  | scifort_signal_analog_sos_iirfilter_zpk_scalar |  | signal_analog_sos.iirfilter_zpk_scalar |
+| scifort_signal_analog_sos_bridge | iirfilter_zpk_vector |  |  | scifort_signal_analog_sos_iirfilter_zpk_vector |  | signal_analog_sos.iirfilter_zpk_vector |
+| scifort_signal_analog_sos_bridge | sosfreqs |  |  | scifort_signal_analog_sos_sosfreqs |  | signal_analog_sos.sosfreqs |
+| scifort_signal_analog_sos_bridge | zpk2sos_analog |  |  | scifort_signal_analog_sos_zpk2sos_analog |  | signal_analog_sos.zpk2sos_analog |
 | scifort_signal_analytic_bridge | hilbert |  |  | scifort_signal_analytic_hilbert |  | signal_analytic.hilbert |
 | scifort_signal_analytic_bridge | hilbert2_shape |  |  | scifort_signal_analytic_hilbert2_shape |  | signal_analytic.hilbert2_shape |
 | scifort_signal_analytic_bridge | hilbert2_square |  |  | scifort_signal_analytic_hilbert2_square |  | signal_analytic.hilbert2_square |
 | scifort_signal_analytic_nd_bridge | hilbert2_into |  |  | scifort_signal_analytic_nd_hilbert2_into |  | signal_analytic_nd.hilbert2_into |
 | scifort_signal_analytic_nd_bridge | hilbert_into |  |  | scifort_signal_analytic_nd_hilbert_into |  | signal_analytic_nd.hilbert_into |
+| scifort_signal_bessel_design_bridge | bessel_scalar |  |  | scifort_signal_bessel_design_bessel_scalar |  | signal_bessel_design.bessel_scalar |
+| scifort_signal_bessel_design_bridge | bessel_vector |  |  | scifort_signal_bessel_design_bessel_vector |  | signal_bessel_design.bessel_vector |
 | scifort_signal_convolution2d_bridge | convolve2d_complex |  |  | scifort_signal_convolution2d_convolve2d_complex |  | signal_convolution2d.convolve2d_complex |
 | scifort_signal_convolution2d_bridge | convolve2d_complex_real |  |  | scifort_signal_convolution2d_convolve2d_complex_real |  | signal_convolution2d.convolve2d_complex_real |
 | scifort_signal_convolution2d_bridge | convolve2d_real |  |  | scifort_signal_convolution2d_convolve2d_real |  | signal_convolution2d.convolve2d_real |
@@ -4071,6 +4084,42 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_convolution_nd_bridge | correlate_nd_cr |  |  | scifort_signal_convolution_nd_correlate_nd_cr |  | signal_convolution_nd.correlate_nd_cr |
 | scifort_signal_convolution_nd_bridge | correlate_nd_rc |  |  | scifort_signal_convolution_nd_correlate_nd_rc |  | signal_convolution_nd.correlate_nd_rc |
 | scifort_signal_convolution_nd_bridge | correlate_nd_rr |  |  | scifort_signal_convolution_nd_correlate_nd_rr |  | signal_convolution_nd.correlate_nd_rr |
+| scifort_signal_design_bridge | butter_scalar |  |  | scifort_signal_design_butter_scalar |  | signal_design.butter_scalar |
+| scifort_signal_design_bridge | butter_vector |  |  | scifort_signal_design_butter_vector |  | signal_design.butter_vector |
+| scifort_signal_design_bridge | cheby1_scalar |  |  | scifort_signal_design_cheby1_scalar |  | signal_design.cheby1_scalar |
+| scifort_signal_design_bridge | cheby1_vector |  |  | scifort_signal_design_cheby1_vector |  | signal_design.cheby1_vector |
+| scifort_signal_design_bridge | firwin_scalar |  |  | scifort_signal_design_firwin_scalar |  | signal_design.firwin_scalar |
+| scifort_signal_design_bridge | firwin_scalar_logical |  |  | scifort_signal_design_firwin_scalar_logical |  | signal_design.firwin_scalar_logical |
+| scifort_signal_design_bridge | firwin_vector |  |  | scifort_signal_design_firwin_vector |  | signal_design.firwin_vector |
+| scifort_signal_design_bridge | firwin_vector_logical |  |  | scifort_signal_design_firwin_vector_logical |  | signal_design.firwin_vector_logical |
+| scifort_signal_design_bridge | freqz_complex |  |  | scifort_signal_design_freqz_complex |  | signal_design.freqz_complex |
+| scifort_signal_design_bridge | freqz_real |  |  | scifort_signal_design_freqz_real |  | signal_design.freqz_real |
+| scifort_signal_design_bridge | freqz_zpk_complex_gain |  |  | scifort_signal_design_freqz_zpk_complex_gain |  | signal_design.freqz_zpk_complex_gain |
+| scifort_signal_design_bridge | freqz_zpk_real_gain |  |  | scifort_signal_design_freqz_zpk_real_gain |  | signal_design.freqz_zpk_real_gain |
+| scifort_signal_design_bridge | freqz_zpk_real_poles_complex_gain |  |  | scifort_signal_design_freqz_zpk_real_poles_complex_gain |  | signal_design.freqz_zpk_real_poles_complex_gain |
+| scifort_signal_design_bridge | freqz_zpk_real_poles_real_gain |  |  | scifort_signal_design_freqz_zpk_real_poles_real_gain |  | signal_design.freqz_zpk_real_poles_real_gain |
+| scifort_signal_design_bridge | freqz_zpk_real_roots |  |  | scifort_signal_design_freqz_zpk_real_roots |  | signal_design.freqz_zpk_real_roots |
+| scifort_signal_design_bridge | freqz_zpk_real_roots_complex_gain |  |  | scifort_signal_design_freqz_zpk_real_roots_complex_gain |  | signal_design.freqz_zpk_real_roots_complex_gain |
+| scifort_signal_design_bridge | freqz_zpk_real_zeros_complex_gain |  |  | scifort_signal_design_freqz_zpk_real_zeros_complex_gain |  | signal_design.freqz_zpk_real_zeros_complex_gain |
+| scifort_signal_design_bridge | freqz_zpk_real_zeros_real_gain |  |  | scifort_signal_design_freqz_zpk_real_zeros_real_gain |  | signal_design.freqz_zpk_real_zeros_real_gain |
+| scifort_signal_design_bridge | group_delay_complex |  |  | scifort_signal_design_group_delay_complex |  | signal_design.group_delay_complex |
+| scifort_signal_design_bridge | group_delay_real |  |  | scifort_signal_design_group_delay_real |  | signal_design.group_delay_real |
+| scifort_signal_design_bridge | group_delay_sos_complex |  |  | scifort_signal_design_group_delay_sos_complex |  | signal_design.group_delay_sos_complex |
+| scifort_signal_design_bridge | group_delay_sos_real |  |  | scifort_signal_design_group_delay_sos_real |  | signal_design.group_delay_sos_real |
+| scifort_signal_design_bridge | group_delay_zpk_complex_gain |  |  | scifort_signal_design_group_delay_zpk_complex_gain |  | signal_design.group_delay_zpk_complex_gain |
+| scifort_signal_design_bridge | group_delay_zpk_real_gain |  |  | scifort_signal_design_group_delay_zpk_real_gain |  | signal_design.group_delay_zpk_real_gain |
+| scifort_signal_design_bridge | group_delay_zpk_real_poles_complex_gain |  |  | scifort_signal_design_group_delay_zpk_real_poles_complex_gain |  | signal_design.group_delay_zpk_real_poles_complex_gain |
+| scifort_signal_design_bridge | group_delay_zpk_real_poles_real_gain |  |  | scifort_signal_design_group_delay_zpk_real_poles_real_gain |  | signal_design.group_delay_zpk_real_poles_real_gain |
+| scifort_signal_design_bridge | group_delay_zpk_real_roots |  |  | scifort_signal_design_group_delay_zpk_real_roots |  | signal_design.group_delay_zpk_real_roots |
+| scifort_signal_design_bridge | group_delay_zpk_real_roots_complex_gain |  |  | scifort_signal_design_group_delay_zpk_real_roots_complex_gain |  | signal_design.group_delay_zpk_real_roots_complex_gain |
+| scifort_signal_design_bridge | group_delay_zpk_real_zeros_complex_gain |  |  | scifort_signal_design_group_delay_zpk_real_zeros_complex_gain |  | signal_design.group_delay_zpk_real_zeros_complex_gain |
+| scifort_signal_design_bridge | group_delay_zpk_real_zeros_real_gain |  |  | scifort_signal_design_group_delay_zpk_real_zeros_real_gain |  | signal_design.group_delay_zpk_real_zeros_real_gain |
+| scifort_signal_design_bridge | kaiser_atten |  |  | scifort_signal_design_kaiser_atten |  | signal_design.kaiser_atten |
+| scifort_signal_design_bridge | kaiser_beta |  |  | scifort_signal_design_kaiser_beta |  | signal_design.kaiser_beta |
+| scifort_signal_design_bridge | kaiserord |  |  | scifort_signal_design_kaiserord |  | signal_design.kaiserord |
+| scifort_signal_design_bridge | sos2tf |  |  | scifort_signal_design_sos2tf |  | signal_design.sos2tf |
+| scifort_signal_design_bridge | sosfreqz_complex |  |  | scifort_signal_design_sosfreqz_complex |  | signal_design.sosfreqz_complex |
+| scifort_signal_design_bridge | sosfreqz_real |  |  | scifort_signal_design_sosfreqz_real |  | signal_design.sosfreqz_real |
 | scifort_signal_detrending_bridge | detrend_complex_1d |  |  | scifort_signal_detrending_detrend_complex_1d |  | signal_detrending.detrend_complex_1d |
 | scifort_signal_detrending_bridge | detrend_complex_2d |  |  | scifort_signal_detrending_detrend_complex_2d |  | signal_detrending.detrend_complex_2d |
 | scifort_signal_detrending_bridge | detrend_complex_3d |  |  | scifort_signal_detrending_detrend_complex_3d |  | signal_detrending.detrend_complex_3d |
@@ -4079,6 +4128,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_detrending_bridge | detrend_real_3d |  |  | scifort_signal_detrending_detrend_real_3d |  | signal_detrending.detrend_real_3d |
 | scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
 | scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
+| scifort_signal_elliptic_bridge | elliptic_analog_zpk |  |  | scifort_signal_elliptic_elliptic_analog_zpk |  | signal_elliptic.elliptic_analog_zpk |
+| scifort_signal_elliptic_bridge | elliptic_k |  |  | scifort_signal_elliptic_elliptic_k |  | signal_elliptic.elliptic_k |
+| scifort_signal_elliptic_bridge | elliptic_k_complement |  |  | scifort_signal_elliptic_elliptic_k_complement |  | signal_elliptic.elliptic_k_complement |
 | scifort_signal_fftconvolution_bridge | fftconvolve_complex |  |  | scifort_signal_fftconvolution_fftconvolve_complex |  | signal_fftconvolution.fftconvolve_complex |
 | scifort_signal_fftconvolution_bridge | fftconvolve_complex_real |  |  | scifort_signal_fftconvolution_fftconvolve_complex_real |  | signal_fftconvolution.fftconvolve_complex_real |
 | scifort_signal_fftconvolution_bridge | fftconvolve_flat |  |  | scifort_signal_fftconvolution_fftconvolve_flat |  | signal_fftconvolution.fftconvolve_flat |
@@ -4196,6 +4248,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_fourier_rate_bridge | resample_nd_r2 |  |  | scifort_signal_fourier_rate_resample_nd_r2 |  | signal_fourier_rate.resample_nd_r2 |
 | scifort_signal_fourier_rate_bridge | resample_nd_r3 |  |  | scifort_signal_fourier_rate_resample_nd_r3 |  | signal_fourier_rate.resample_nd_r3 |
 | scifort_signal_fourier_rate_bridge | resample_real |  |  | scifort_signal_fourier_rate_resample_real |  | signal_fourier_rate.resample_real |
+| scifort_signal_frequency_transforms_bridge | lp2bp_complex |  |  | scifort_signal_frequency_transforms_lp2bp_complex |  | signal_frequency_transforms.lp2bp_complex |
+| scifort_signal_frequency_transforms_bridge | lp2bp_real |  |  | scifort_signal_frequency_transforms_lp2bp_real |  | signal_frequency_transforms.lp2bp_real |
+| scifort_signal_frequency_transforms_bridge | lp2bp_zpk_complex_gain |  |  | scifort_signal_frequency_transforms_lp2bp_zpk_complex_gain |  | signal_frequency_transforms.lp2bp_zpk_complex_gain |
+| scifort_signal_frequency_transforms_bridge | lp2bp_zpk_real_gain |  |  | scifort_signal_frequency_transforms_lp2bp_zpk_real_gain |  | signal_frequency_transforms.lp2bp_zpk_real_gain |
+| scifort_signal_frequency_transforms_bridge | lp2bs_complex |  |  | scifort_signal_frequency_transforms_lp2bs_complex |  | signal_frequency_transforms.lp2bs_complex |
+| scifort_signal_frequency_transforms_bridge | lp2bs_real |  |  | scifort_signal_frequency_transforms_lp2bs_real |  | signal_frequency_transforms.lp2bs_real |
+| scifort_signal_frequency_transforms_bridge | lp2bs_zpk_complex_gain |  |  | scifort_signal_frequency_transforms_lp2bs_zpk_complex_gain |  | signal_frequency_transforms.lp2bs_zpk_complex_gain |
+| scifort_signal_frequency_transforms_bridge | lp2bs_zpk_real_gain |  |  | scifort_signal_frequency_transforms_lp2bs_zpk_real_gain |  | signal_frequency_transforms.lp2bs_zpk_real_gain |
+| scifort_signal_frequency_transforms_bridge | lp2hp_complex |  |  | scifort_signal_frequency_transforms_lp2hp_complex |  | signal_frequency_transforms.lp2hp_complex |
+| scifort_signal_frequency_transforms_bridge | lp2hp_real |  |  | scifort_signal_frequency_transforms_lp2hp_real |  | signal_frequency_transforms.lp2hp_real |
+| scifort_signal_frequency_transforms_bridge | lp2hp_zpk_complex_gain |  |  | scifort_signal_frequency_transforms_lp2hp_zpk_complex_gain |  | signal_frequency_transforms.lp2hp_zpk_complex_gain |
+| scifort_signal_frequency_transforms_bridge | lp2hp_zpk_real_gain |  |  | scifort_signal_frequency_transforms_lp2hp_zpk_real_gain |  | signal_frequency_transforms.lp2hp_zpk_real_gain |
+| scifort_signal_frequency_transforms_bridge | lp2lp_complex |  |  | scifort_signal_frequency_transforms_lp2lp_complex |  | signal_frequency_transforms.lp2lp_complex |
+| scifort_signal_frequency_transforms_bridge | lp2lp_real |  |  | scifort_signal_frequency_transforms_lp2lp_real |  | signal_frequency_transforms.lp2lp_real |
+| scifort_signal_frequency_transforms_bridge | lp2lp_zpk_complex_gain |  |  | scifort_signal_frequency_transforms_lp2lp_zpk_complex_gain |  | signal_frequency_transforms.lp2lp_zpk_complex_gain |
+| scifort_signal_frequency_transforms_bridge | lp2lp_zpk_real_gain |  |  | scifort_signal_frequency_transforms_lp2lp_zpk_real_gain |  | signal_frequency_transforms.lp2lp_zpk_real_gain |
 | scifort_signal_gust_filter_bridge | gust_complex |  |  | scifort_signal_gust_filter_gust_complex |  | signal_gust_filter.gust_complex |
 | scifort_signal_gust_filter_bridge | gust_complex_coeff_real_signal |  |  | scifort_signal_gust_filter_gust_complex_coeff_real_signal |  | signal_gust_filter.gust_complex_coeff_real_signal |
 | scifort_signal_gust_filter_bridge | gust_real |  |  | scifort_signal_gust_filter_gust_real |  | signal_gust_filter.gust_real |
@@ -4204,6 +4272,26 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_gust_filter_bridge | sos_gust_complex_coeff_real_signal |  |  | scifort_signal_gust_filter_sos_gust_complex_coeff_real_signal |  | signal_gust_filter.sos_gust_complex_coeff_real_signal |
 | scifort_signal_gust_filter_bridge | sos_gust_real |  |  | scifort_signal_gust_filter_sos_gust_real |  | signal_gust_filter.sos_gust_real |
 | scifort_signal_gust_filter_bridge | sos_gust_real_coeff_complex_signal |  |  | scifort_signal_gust_filter_sos_gust_real_coeff_complex_signal |  | signal_gust_filter.sos_gust_real_coeff_complex_signal |
+| scifort_signal_iir_extra_bridge | buttord_scalar |  |  | scifort_signal_iir_extra_buttord_scalar |  | signal_iir_extra.buttord_scalar |
+| scifort_signal_iir_extra_bridge | buttord_vector |  |  | scifort_signal_iir_extra_buttord_vector |  | signal_iir_extra.buttord_vector |
+| scifort_signal_iir_extra_bridge | cheb1ord_scalar |  |  | scifort_signal_iir_extra_cheb1ord_scalar |  | signal_iir_extra.cheb1ord_scalar |
+| scifort_signal_iir_extra_bridge | cheb1ord_vector |  |  | scifort_signal_iir_extra_cheb1ord_vector |  | signal_iir_extra.cheb1ord_vector |
+| scifort_signal_iir_extra_bridge | cheb2ord_scalar |  |  | scifort_signal_iir_extra_cheb2ord_scalar |  | signal_iir_extra.cheb2ord_scalar |
+| scifort_signal_iir_extra_bridge | cheb2ord_vector |  |  | scifort_signal_iir_extra_cheb2ord_vector |  | signal_iir_extra.cheb2ord_vector |
+| scifort_signal_iir_extra_bridge | cheby2_scalar |  |  | scifort_signal_iir_extra_cheby2_scalar |  | signal_iir_extra.cheby2_scalar |
+| scifort_signal_iir_extra_bridge | cheby2_vector |  |  | scifort_signal_iir_extra_cheby2_vector |  | signal_iir_extra.cheby2_vector |
+| scifort_signal_iir_extra_bridge | ellip_scalar |  |  | scifort_signal_iir_extra_ellip_scalar |  | signal_iir_extra.ellip_scalar |
+| scifort_signal_iir_extra_bridge | ellip_vector |  |  | scifort_signal_iir_extra_ellip_vector |  | signal_iir_extra.ellip_vector |
+| scifort_signal_iir_extra_bridge | ellipord_scalar |  |  | scifort_signal_iir_extra_ellipord_scalar |  | signal_iir_extra.ellipord_scalar |
+| scifort_signal_iir_extra_bridge | ellipord_vector |  |  | scifort_signal_iir_extra_ellipord_vector |  | signal_iir_extra.ellipord_vector |
+| scifort_signal_iir_extra_bridge | gammatone |  |  | scifort_signal_iir_extra_gammatone |  | signal_iir_extra.gammatone |
+| scifort_signal_iir_extra_bridge | iircomb |  |  | scifort_signal_iir_extra_iircomb |  | signal_iir_extra.iircomb |
+| scifort_signal_iir_extra_bridge | iirdesign_scalar |  |  | scifort_signal_iir_extra_iirdesign_scalar |  | signal_iir_extra.iirdesign_scalar |
+| scifort_signal_iir_extra_bridge | iirdesign_vector |  |  | scifort_signal_iir_extra_iirdesign_vector |  | signal_iir_extra.iirdesign_vector |
+| scifort_signal_iir_extra_bridge | iirfilter_scalar |  |  | scifort_signal_iir_extra_iirfilter_scalar |  | signal_iir_extra.iirfilter_scalar |
+| scifort_signal_iir_extra_bridge | iirfilter_vector |  |  | scifort_signal_iir_extra_iirfilter_vector |  | signal_iir_extra.iirfilter_vector |
+| scifort_signal_iir_extra_bridge | iirnotch |  |  | scifort_signal_iir_extra_iirnotch |  | signal_iir_extra.iirnotch |
+| scifort_signal_iir_extra_bridge | iirpeak |  |  | scifort_signal_iir_extra_iirpeak |  | signal_iir_extra.iirpeak |
 | scifort_signal_inverse_stft_bridge | istft_complex |  |  | scifort_signal_inverse_stft_istft_complex |  | signal_inverse_stft.istft_complex |
 | scifort_signal_inverse_stft_bridge | istft_real |  |  | scifort_signal_inverse_stft_istft_real |  | signal_inverse_stft.istft_real |
 | scifort_signal_inverse_stft_nd_bridge | istft_into_complex |  |  | scifort_signal_inverse_stft_nd_istft_into_complex |  | signal_inverse_stft_nd.istft_into_complex |
@@ -4528,6 +4616,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_windows_bridge | kaiser_bessel_derived |  |  | scifort_signal_windows_kaiser_bessel_derived |  | signal_windows.kaiser_bessel_derived |
 | scifort_signal_windows_bridge | taylor |  |  | scifort_signal_windows_taylor |  | signal_windows.taylor |
 | scifort_signal_windows_bridge | window_samples |  |  | scifort_signal_windows_window_samples |  | signal_windows.window_samples |
+| scifort_signal_zpk_conversion_bridge | sos2zpk_complex |  |  | scifort_signal_zpk_conversion_sos2zpk_complex |  | signal_zpk_conversion.sos2zpk_complex |
+| scifort_signal_zpk_conversion_bridge | sos2zpk_real |  |  | scifort_signal_zpk_conversion_sos2zpk_real |  | signal_zpk_conversion.sos2zpk_real |
+| scifort_signal_zpk_conversion_bridge | tf2sos_complex |  |  | scifort_signal_zpk_conversion_tf2sos_complex |  | signal_zpk_conversion.tf2sos_complex |
+| scifort_signal_zpk_conversion_bridge | tf2sos_real |  |  | scifort_signal_zpk_conversion_tf2sos_real |  | signal_zpk_conversion.tf2sos_real |
+| scifort_signal_zpk_conversion_bridge | tf2zpk_complex |  |  | scifort_signal_zpk_conversion_tf2zpk_complex |  | signal_zpk_conversion.tf2zpk_complex |
+| scifort_signal_zpk_conversion_bridge | tf2zpk_real |  |  | scifort_signal_zpk_conversion_tf2zpk_real |  | signal_zpk_conversion.tf2zpk_real |
+| scifort_signal_zpk_conversion_bridge | zpk2sos_complex |  |  | scifort_signal_zpk_conversion_zpk2sos_complex |  | signal_zpk_conversion.zpk2sos_complex |
+| scifort_signal_zpk_conversion_bridge | zpk2sos_real_gain |  |  | scifort_signal_zpk_conversion_zpk2sos_real_gain |  | signal_zpk_conversion.zpk2sos_real_gain |
+| scifort_signal_zpk_conversion_bridge | zpk2sos_real_roots |  |  | scifort_signal_zpk_conversion_zpk2sos_real_roots |  | signal_zpk_conversion.zpk2sos_real_roots |
+| scifort_signal_zpk_conversion_bridge | zpk2sos_real_roots_complex_gain |  |  | scifort_signal_zpk_conversion_zpk2sos_real_roots_complex_gain |  | signal_zpk_conversion.zpk2sos_real_roots_complex_gain |
+| scifort_signal_zpk_conversion_bridge | zpk2tf_complex |  |  | scifort_signal_zpk_conversion_zpk2tf_complex |  | signal_zpk_conversion.zpk2tf_complex |
+| scifort_signal_zpk_conversion_bridge | zpk2tf_real_gain |  |  | scifort_signal_zpk_conversion_zpk2tf_real_gain |  | signal_zpk_conversion.zpk2tf_real_gain |
+| scifort_signal_zpk_conversion_bridge | zpk2tf_real_roots |  |  | scifort_signal_zpk_conversion_zpk2tf_real_roots |  | signal_zpk_conversion.zpk2tf_real_roots |
+| scifort_signal_zpk_conversion_bridge | zpk2tf_real_roots_complex_gain |  |  | scifort_signal_zpk_conversion_zpk2tf_real_roots_complex_gain |  | signal_zpk_conversion.zpk2tf_real_roots_complex_gain |
 | scifort_skellam_probability_bridge | skellam_cdf | scifort_skellam_cdf_f64 | scifort_skellam_cdf_vec_f64 |  | scifort_skellam_cdf_elementwise_f64 | skellam.cdf |
 | scifort_skellam_probability_bridge | skellam_isf | scifort_skellam_isf_f64 | scifort_skellam_isf_vec_f64 |  | scifort_skellam_isf_elementwise_f64 | skellam.isf |
 | scifort_skellam_probability_bridge | skellam_logcdf | scifort_skellam_logcdf_f64 | scifort_skellam_logcdf_vec_f64 |  | scifort_skellam_logcdf_elementwise_f64 | skellam.logcdf |

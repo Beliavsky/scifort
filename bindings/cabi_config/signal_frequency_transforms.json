@@ -1,0 +1,933 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_frequency_transforms_bridge.f90",
+  "module": "scifort_signal_frequency_transforms_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_frequency_transforms",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_FREQUENCY_TRANSFORMS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "lp2lp_real": {
+      "symbol": "scifort_signal_frequency_transforms_lp2lp_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2lp_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "real lowpass numerator, descending powers",
+        "a": "real lowpass denominator, descending powers",
+        "wo": "new lowpass cutoff, rad/s",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo"
+      }
+    },
+    "lp2lp_complex": {
+      "symbol": "scifort_signal_frequency_transforms_lp2lp_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2lp_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "complex numerator, descending powers",
+        "a": "complex denominator, descending powers",
+        "wo": "new lowpass cutoff, rad/s",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo"
+      }
+    },
+    "lp2hp_real": {
+      "symbol": "scifort_signal_frequency_transforms_lp2hp_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2hp_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "real lowpass numerator, descending powers",
+        "a": "real lowpass denominator, descending powers",
+        "wo": "highpass corner, rad/s",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo"
+      }
+    },
+    "lp2hp_complex": {
+      "symbol": "scifort_signal_frequency_transforms_lp2hp_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2hp_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "complex numerator, descending powers",
+        "a": "complex denominator, descending powers",
+        "wo": "highpass corner, rad/s",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo"
+      }
+    },
+    "lp2bp_real": {
+      "symbol": "scifort_signal_frequency_transforms_lp2bp_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2bp_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "real lowpass numerator, descending powers",
+        "a": "real lowpass denominator, descending powers",
+        "wo": "bandpass center, rad/s",
+        "bw": "bandpass bandwidth, rad/s",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present",
+        "has_bw": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo",
+        "bw": "has_bw"
+      }
+    },
+    "lp2bp_complex": {
+      "symbol": "scifort_signal_frequency_transforms_lp2bp_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2bp_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "complex numerator, descending powers",
+        "a": "complex denominator, descending powers",
+        "wo": "bandpass center, rad/s",
+        "bw": "bandpass bandwidth, rad/s",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present",
+        "has_bw": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo",
+        "bw": "has_bw"
+      }
+    },
+    "lp2bs_real": {
+      "symbol": "scifort_signal_frequency_transforms_lp2bs_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2bs_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "real lowpass numerator, descending powers",
+        "a": "real lowpass denominator, descending powers",
+        "wo": "bandstop center, rad/s",
+        "bw": "bandstop bandwidth, rad/s",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present",
+        "has_bw": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo",
+        "bw": "has_bw"
+      }
+    },
+    "lp2bs_complex": {
+      "symbol": "scifort_signal_frequency_transforms_lp2bs_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2bs_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "complex numerator, descending powers",
+        "a": "complex denominator, descending powers",
+        "wo": "bandstop center, rad/s",
+        "bw": "bandstop bandwidth, rad/s",
+        "out_b": "numerator coefficients in the native polynomial convention",
+        "out_b_used1": "used native result extent",
+        "out_a": "denominator coefficients in the native polynomial convention",
+        "out_a_used1": "used native result extent",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present",
+        "has_bw": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo",
+        "bw": "has_bw"
+      }
+    },
+    "lp2lp_zpk_real_gain": {
+      "symbol": "scifort_signal_frequency_transforms_lp2lp_zpk_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2lp_zpk_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "prototype finite zeros",
+        "p": "prototype finite poles",
+        "k": "prototype real gain",
+        "wo": "center frequency",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo"
+      }
+    },
+    "lp2lp_zpk_complex_gain": {
+      "symbol": "scifort_signal_frequency_transforms_lp2lp_zpk_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2lp_zpk_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "prototype finite zeros",
+        "p": "prototype finite poles",
+        "k": "prototype complex gain",
+        "wo": "center frequency",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo"
+      }
+    },
+    "lp2hp_zpk_real_gain": {
+      "symbol": "scifort_signal_frequency_transforms_lp2hp_zpk_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2hp_zpk_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "prototype finite zeros",
+        "p": "prototype finite poles",
+        "k": "prototype real gain",
+        "wo": "corner frequency",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo"
+      }
+    },
+    "lp2hp_zpk_complex_gain": {
+      "symbol": "scifort_signal_frequency_transforms_lp2hp_zpk_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2hp_zpk_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "prototype finite zeros",
+        "p": "prototype finite poles",
+        "k": "prototype complex gain",
+        "wo": "corner frequency",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo"
+      }
+    },
+    "lp2bp_zpk_real_gain": {
+      "symbol": "scifort_signal_frequency_transforms_lp2bp_zpk_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2bp_zpk_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "prototype finite zeros",
+        "p": "prototype finite poles",
+        "k": "prototype real gain",
+        "wo": "center frequency",
+        "bw": "bandwidth",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present",
+        "has_bw": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo",
+        "bw": "has_bw"
+      }
+    },
+    "lp2bp_zpk_complex_gain": {
+      "symbol": "scifort_signal_frequency_transforms_lp2bp_zpk_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2bp_zpk_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "prototype finite zeros",
+        "p": "prototype finite poles",
+        "k": "prototype complex gain",
+        "wo": "center frequency",
+        "bw": "bandwidth",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present",
+        "has_bw": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo",
+        "bw": "has_bw"
+      }
+    },
+    "lp2bs_zpk_real_gain": {
+      "symbol": "scifort_signal_frequency_transforms_lp2bs_zpk_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2bs_zpk_real_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "prototype finite zeros",
+        "p": "prototype finite poles",
+        "k": "prototype real gain",
+        "wo": "center frequency",
+        "bw": "bandwidth",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present",
+        "has_bw": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo",
+        "bw": "has_bw"
+      }
+    },
+    "lp2bs_zpk_complex_gain": {
+      "symbol": "scifort_signal_frequency_transforms_lp2bs_zpk_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native lp2bs_zpk_complex_gain.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "prototype finite zeros",
+        "p": "prototype finite poles",
+        "k": "prototype complex gain",
+        "wo": "center frequency",
+        "bw": "bandwidth",
+        "out_zeros": "finite transmission zeros in the native complex plane",
+        "out_zeros_used1": "used native result extent",
+        "out_poles": "finite poles in the native complex plane",
+        "out_poles_used1": "used native result extent",
+        "out_gain": "multiplicative zero-pole gain",
+        "status": "native completion; 9 invalid shape or result capacity",
+        "has_wo": "zero absent; one present",
+        "has_bw": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "wo": "has_wo",
+        "bw": "has_bw"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "n_out_b1": "caller buffer extent",
+    "n_out_a1": "caller buffer extent",
+    "n_z1": "caller buffer extent",
+    "n_p1": "caller buffer extent",
+    "n_out_zeros1": "caller buffer extent",
+    "n_out_poles1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_frequency_transforms_generated.f90",
+    "header": "include/scifort_generated_signal_frequency_transforms.h",
+    "coverage": "bindings/cabi_config/signal_frequency_transforms_coverage.json",
+    "shape_documentation": "docs/signal_frequency_transforms_shapes.md"
+  }
+}

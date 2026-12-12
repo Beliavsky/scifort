@@ -39,7 +39,7 @@ module scifort_bessel_k
 
 contains
 
-    pure elemental function log_besselk(nu, x) result(y)
+    recursive pure elemental function log_besselk(nu, x) result(y)
         real(dp), intent(in) :: nu !! real order of K_nu
         real(dp), intent(in) :: x !! positive real argument
         real(dp) :: y
@@ -82,7 +82,7 @@ contains
         end if
     end function log_besselk
 
-    pure elemental function log_besselk_scaled(nu, x) result(y)
+    recursive pure elemental function log_besselk_scaled(nu, x) result(y)
         real(dp), intent(in) :: nu !! real order of exp(x)*K_nu(x)
         real(dp), intent(in) :: x !! positive real argument
         real(dp) :: y
@@ -162,7 +162,7 @@ contains
         y = -0.5_dp * (exp(lp - l0) + exp(lm - l0))
     end function besselk_log_derivative_x
 
-    pure elemental function log_besselk_asymptotic(nu, x) result(y)
+    recursive pure elemental function log_besselk_asymptotic(nu, x) result(y)
         real(dp), intent(in) :: nu !! nonnegative real order
         real(dp), intent(in) :: x !! positive large argument
         real(dp) :: y
@@ -185,7 +185,7 @@ contains
         end if
     end function log_besselk_asymptotic
 
-    pure elemental function log_besselk_asymptotic_scaled(nu, x) result(y)
+    recursive pure elemental function log_besselk_asymptotic_scaled(nu, x) result(y)
         real(dp), intent(in) :: nu !! nonnegative real order
         real(dp), intent(in) :: x !! positive large argument
         real(dp) :: y
@@ -208,7 +208,7 @@ contains
         end if
     end function log_besselk_asymptotic_scaled
 
-    pure elemental function log_besselk_integral(nu, x) result(y)
+    recursive pure elemental function log_besselk_integral(nu, x) result(y)
         real(dp), intent(in) :: nu !! nonnegative real order
         real(dp), intent(in) :: x !! positive real argument
         real(dp) :: y, tpeak, tmax, hmax, integral
@@ -223,7 +223,7 @@ contains
         y = hmax + log(integral)
     end function log_besselk_integral
 
-    pure function integrate_scaled(nu, x, hmax, tmax) result(value)
+    recursive pure function integrate_scaled(nu, x, hmax, tmax) result(value)
         real(dp), intent(in) :: nu !! nonnegative Bessel order
         real(dp), intent(in) :: x !! positive Bessel argument
         real(dp), intent(in) :: hmax !! logarithmic scale for the integrand
@@ -251,7 +251,7 @@ contains
         end do
     end function integrate_scaled
 
-    pure function integrate_scaled_besselk(nu, x, hmax, tmax) result(value)
+    recursive pure function integrate_scaled_besselk(nu, x, hmax, tmax) result(value)
         real(dp), intent(in) :: nu !! nonnegative Bessel order
         real(dp), intent(in) :: x !! positive Bessel argument
         real(dp), intent(in) :: hmax !! logarithmic scale for the scaled integrand
@@ -307,7 +307,7 @@ contains
         end do
     end function integrate_scaled_order_moment
 
-    pure elemental function log_integrand(t, nu, x) result(y)
+    recursive pure elemental function log_integrand(t, nu, x) result(y)
         real(dp), intent(in) :: t !! nonnegative integration coordinate
         real(dp), intent(in) :: nu !! nonnegative Bessel order
         real(dp), intent(in) :: x !! positive Bessel argument
@@ -315,7 +315,7 @@ contains
         y = -x * cosh(t) + log_cosh(nu * t)
     end function log_integrand
 
-    pure elemental function log_integrand_scaled(t, nu, x) result(y)
+    recursive pure elemental function log_integrand_scaled(t, nu, x) result(y)
         real(dp), intent(in) :: t !! nonnegative integration coordinate
         real(dp), intent(in) :: nu !! nonnegative integration order
         real(dp), intent(in) :: x !! positive Bessel argument
@@ -323,7 +323,7 @@ contains
         y = -x * (cosh(t) - 1.0_dp) + log_cosh(nu * t)
     end function log_integrand_scaled
 
-    pure elemental function log_cosh(x) result(y)
+    recursive pure elemental function log_cosh(x) result(y)
         real(dp), intent(in) :: x !! real argument
         real(dp) :: y, ax
         ax = abs(x)

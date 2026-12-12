@@ -23,7 +23,7 @@ module scifort_signal_bilinear
         module procedure bilinear_zpk_real_gain, bilinear_zpk_complex_gain
     end interface bilinear_zpk
 contains
-    pure logical function finite_complex(z) result(ok)
+    recursive pure logical function finite_complex(z) result(ok)
         complex(dp), intent(in) :: z(:) !! complex array to validate
         ok = all(ieee_is_finite(real(z, dp))) .and. all(ieee_is_finite(aimag(z)))
     end function finite_complex
@@ -106,7 +106,7 @@ contains
         out = bilinear_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),fs)
     end function bilinear_real
 
-    function bilinear_zpk_complex_gain(z, p, k, fs) result(out)
+    recursive function bilinear_zpk_complex_gain(z, p, k, fs) result(out)
         complex(dp), intent(in) :: z(:) !! analog zeros
         complex(dp), intent(in) :: p(:) !! analog poles
         complex(dp), intent(in) :: k !! analog gain
@@ -143,7 +143,7 @@ contains
         out%status = frequency_transform_success
     end function bilinear_zpk_complex_gain
 
-    function bilinear_zpk_real_gain(z, p, k, fs) result(out)
+    recursive function bilinear_zpk_real_gain(z, p, k, fs) result(out)
         complex(dp), intent(in) :: z(:) !! analog zeros
         complex(dp), intent(in) :: p(:) !! analog poles
         real(dp), intent(in) :: k !! real analog gain
