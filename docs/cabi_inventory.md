@@ -11,10 +11,11 @@ This is broader than the historical stats/special-only
 callable from Python. C reachability can be an internal implementation call,
 with no direct argument-level C contract or usable Python method.
 
-The last published inventory snapshot has 9,391 export records: 203 configured, 2,249 with
-observed C reachability, 1,841 candidates without either, and 5,098 unresolved.
+The December 11 snapshot after commit `c76bc92` has 9,455 export records:
+335 configured, 2,352 with observed C reachability, 1,663 candidates without
+either, and 5,105 unresolved.
 Records include reexports, types and constants, so these counts are not counts
-of distinct numerical procedures. Twenty-five source-inspection errors also
+of distinct numerical procedures. Nineteen source-inspection errors also
 remain. They are parser/projection limitations, not compiler failures, and are
 listed in the report. Wildcard reexports, type-bound methods, callbacks,
 external procedures and options/overloads need additional manual review.

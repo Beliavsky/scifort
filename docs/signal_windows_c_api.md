@@ -142,6 +142,8 @@ The consuming tests passed in both profiles with GNU Fortran/GCC/G++ 17.0.0
 (20261129 experimental), Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3. Each
 profile compiled the 21-source production closure. The numerical suite outside
 the affected window/DPSS paths was not rerun for this batch.
+The complete reusable-generator regression suite also passed all 262 tests;
+its recorded source hashes match the final generator files used for this batch.
 
 The advanced window implementations retain their existing SciPy BSD-3-Clause
 provenance and full notices in `THIRD_PARTY_LICENSES.md`; the forwarding and
