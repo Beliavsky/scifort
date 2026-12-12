@@ -1,3 +1,11 @@
+## Convolution optional-axis call boundaries
+
+The explicit absent-array branches in `src/signal_fftconvolve.f90` and
+`src/signal_convolve_nd.f90`, plus their direct native regression, are original
+MIT maintenance code. They preserve the existing numerical implementations and
+make native optional-array omission explicit at allocated-result call boundaries.
+No third-party implementation, coefficients or algorithm is introduced.
+
 ## Generated fixed-length character-result enums
 
 The declaration inspection, reviewed enum conversion and independent fixtures

@@ -1,3 +1,11 @@
+## 2026-12-12 - Omitted convolution axes in checked builds
+
+- Explicitly omit absent optional axes at native FFT convolution and output-shape
+  function call boundaries, avoiding checked gfortran 17 descriptor crashes.
+- Add direct Fortran comparisons of omitted versus explicit axes across rank-one
+  through rank-three real/complex/mixed FFT calls and direct ND convolution and
+  correlation. Preserve the numerical algorithms and parameter defaults.
+
 ## 2026-12-12 - Generated character-result enums
 
 - Add configured integer transport for fixed-length native character function

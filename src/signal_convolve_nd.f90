@@ -264,7 +264,12 @@ contains
         how = 'auto'
         if (present(method)) how = trim(method)
         if (how/='auto' .and. how/='direct' .and. how/='fft') return
-        count = convolution_shape_nd(n,m,which,axes)
+        ! Explicit omission avoids descriptor reads at the allocated-result call.
+        if (present(axes)) then
+            count = convolution_shape_nd(n,m,which,axes)
+        else
+            count = convolution_shape_nd(n,m,which)
+        end if
         if (size(count)/=size(n)) return
         if (any(ydims/=count)) return
         ny = checked_product(count)

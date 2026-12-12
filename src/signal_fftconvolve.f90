@@ -315,7 +315,12 @@ contains
         integer, intent(in), optional :: axes(:) !! selected one-based axis; only [1] is valid
         complex(dp), allocatable :: y(:)
 
-        y = fftconvolve_complex(cmplx(in1, 0.0_dp, dp), in2, mode, status, axes)
+        ! Explicit omission avoids descriptor reads for an absent optional array.
+        if (present(axes)) then
+            y = fftconvolve_complex(cmplx(in1, 0.0_dp, dp), in2, mode, status, axes)
+        else
+            y = fftconvolve_complex(cmplx(in1, 0.0_dp, dp), in2, mode, status)
+        end if
     end function fftconvolve_real_complex
 
     function fftconvolve_complex_real(in1, in2, mode, status, axes) result(y)
@@ -326,7 +331,11 @@ contains
         integer, intent(in), optional :: axes(:) !! selected one-based axis; only [1] is valid
         complex(dp), allocatable :: y(:)
 
-        y = fftconvolve_complex(in1, cmplx(in2, 0.0_dp, dp), mode, status, axes)
+        if (present(axes)) then
+            y = fftconvolve_complex(in1, cmplx(in2, 0.0_dp, dp), mode, status, axes)
+        else
+            y = fftconvolve_complex(in1, cmplx(in2, 0.0_dp, dp), mode, status)
+        end if
     end function fftconvolve_complex_real
 
     function oaconvolve_real(in1,in2,mode,status) result(y)
@@ -718,7 +727,12 @@ contains
         real(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
 
-        work = fftconvolve_core2(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp),mode,axes,status)
+        ! Keep absent arrays out of the allocated-result call's actual arguments.
+        if (present(axes)) then
+            work = fftconvolve_core2(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp),mode,axes,status)
+        else
+            work = fftconvolve_core2(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp),mode,status=status)
+        end if
         y = real(work,dp)
     end function fftconvolve_r2_real
 
@@ -731,7 +745,11 @@ contains
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
 
-        work = fftconvolve_core2(a,b,mode,axes,status)
+        if (present(axes)) then
+            work = fftconvolve_core2(a,b,mode,axes,status)
+        else
+            work = fftconvolve_core2(a,b,mode,status=status)
+        end if
         y = work
     end function fftconvolve_r2_complex
 
@@ -744,7 +762,11 @@ contains
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
 
-        work = fftconvolve_core2(cmplx(a,0.0_dp,dp),b,mode,axes,status)
+        if (present(axes)) then
+            work = fftconvolve_core2(cmplx(a,0.0_dp,dp),b,mode,axes,status)
+        else
+            work = fftconvolve_core2(cmplx(a,0.0_dp,dp),b,mode,status=status)
+        end if
         y = work
     end function fftconvolve_r2_real_complex
 
@@ -757,7 +779,11 @@ contains
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
 
-        work = fftconvolve_core2(a,cmplx(b,0.0_dp,dp),mode,axes,status)
+        if (present(axes)) then
+            work = fftconvolve_core2(a,cmplx(b,0.0_dp,dp),mode,axes,status)
+        else
+            work = fftconvolve_core2(a,cmplx(b,0.0_dp,dp),mode,status=status)
+        end if
         y = work
     end function fftconvolve_r2_complex_real
 
@@ -770,7 +796,11 @@ contains
         real(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: work(:,:,:)
 
-        work = fftconvolve_core3(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp),mode,axes,status)
+        if (present(axes)) then
+            work = fftconvolve_core3(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp),mode,axes,status)
+        else
+            work = fftconvolve_core3(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp),mode,status=status)
+        end if
         y = real(work,dp)
     end function fftconvolve_r3_real
 
@@ -783,7 +813,11 @@ contains
         complex(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: work(:,:,:)
 
-        work = fftconvolve_core3(a,b,mode,axes,status)
+        if (present(axes)) then
+            work = fftconvolve_core3(a,b,mode,axes,status)
+        else
+            work = fftconvolve_core3(a,b,mode,status=status)
+        end if
         y = work
     end function fftconvolve_r3_complex
 
@@ -796,7 +830,11 @@ contains
         complex(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: work(:,:,:)
 
-        work = fftconvolve_core3(cmplx(a,0.0_dp,dp),b,mode,axes,status)
+        if (present(axes)) then
+            work = fftconvolve_core3(cmplx(a,0.0_dp,dp),b,mode,axes,status)
+        else
+            work = fftconvolve_core3(cmplx(a,0.0_dp,dp),b,mode,status=status)
+        end if
         y = work
     end function fftconvolve_r3_real_complex
 
@@ -809,7 +847,11 @@ contains
         complex(dp), allocatable :: y(:,:,:)
         complex(dp), allocatable :: work(:,:,:)
 
-        work = fftconvolve_core3(a,cmplx(b,0.0_dp,dp),mode,axes,status)
+        if (present(axes)) then
+            work = fftconvolve_core3(a,cmplx(b,0.0_dp,dp),mode,axes,status)
+        else
+            work = fftconvolve_core3(a,cmplx(b,0.0_dp,dp),mode,status=status)
+        end if
         y = work
     end function fftconvolve_r3_complex_real
 
