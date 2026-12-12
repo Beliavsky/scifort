@@ -155,5 +155,5 @@ clients check public declarations and owner lifecycle. The generic generator's
 independent tests cover transactional nested allocations, native-error rollback,
 capacity padding, handle aliases and transport rejection policies.
 
-The next integration batch is the native `ShortTimeFFT` object API, which
-requires reviewed type-bound method inspection and owned method forwarding.
+The [owned ShortTimeFFT interfaces](short_time_fft_c_api.md) use reviewed
+type-bound method inspection, owned forwarding and public component getters.

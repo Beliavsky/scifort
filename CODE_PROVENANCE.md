@@ -1,3 +1,13 @@
+## Generated multidimensional ShortTimeFFT interfaces
+
+The additional 134 multidimensional methods, 10 public-component getters,
+Python dispatch and consuming tests are original MIT interface code using the
+existing provider. Native changes add readable array constraints and recursion
+declarations; executable numerical statements are unchanged. No third-party
+implementation is imported. Existing ShortTimeFFT provenance applies. SciPy
+1.15.3 is a test oracle, evaluated per channel to avoid its multidimensional
+dispatcher limitations; inverse round trips independently check reconstruction.
+
 ## Generated owned-component and high-rank record protocols
 
 Public component inspection/getters, character-enum transport, free-form

@@ -149,7 +149,7 @@ class ShortTimeFFTTests(unittest.TestCase):
         with self.api.short_time_fft(w,4,2.) as plan:
             for operation in (copy.copy,copy.deepcopy,pickle.dumps):
                 with self.assertRaises(TypeError):operation(plan)
-            for data in ([],[1.],np.full(25,np.nan),np.ones((2,25))):
+            for data in ([],[1.],np.full(25,np.nan),np.ones((1,)*15)):
                 with self.assertRaises(ValueError):plan.stft(data)
             with self.assertRaises(ValueError):plan.spectrogram(x,x[:-1])
             with self.assertRaises(ValueError):plan.istft(np.ones(5))
@@ -199,11 +199,11 @@ class ShortTimeFFTTests(unittest.TestCase):
         config=json.loads((ROOT/'bindings/cabi_config/signal_short_time_fft.json').read_text())
         parameters={symbol:re.findall(r'\barg_(\w+)\b',args)
                     for symbol,args in re.findall(r'void (\w+)\(([^;]+)\);',header)}
-        self.assertEqual(len(parameters),38)
+        self.assertEqual(len(parameters),182)
         lines=['#include "scifort_generated_signal_short_time_fft.h"',
                'int main(void){','void *handle=0; int status=0,value=0;']
         for symbol in parameters:lines.append('(void)&'+symbol+';')
-        for name in ('create','initialize_window','frequency_count','destroy'):
+        for name in ('create','initialize_window','frequency_count','get_hop','get_mfft','get_fft_mode','destroy'):
             policy=config['subroutines'][name];symbol=policy['symbol']
             values=dict(handle='&handle',self='handle',status='&status',value='&value',nperseg='8',
                         hop='4',fs='2.0',name=str(policy.get('character_inputs',{}).get('name',{}).get('hann',0)))
@@ -211,6 +211,9 @@ class ShortTimeFFTTests(unittest.TestCase):
                       'if(status)return 1;']
             if name=='create':lines.append('if(!handle)return 2;')
             if name=='frequency_count':lines.append('if(value!=5)return 3;')
+            if name=='get_hop':lines.append('if(value!=4)return 5;')
+            if name=='get_mfft':lines.append('if(value!=8)return 6;')
+            if name=='get_fft_mode':lines.append('if(value!=0)return 7;')
             if name=='destroy':lines.append('if(handle)return 4;')
         lines+=['return 0;','}']
         source=self.folder/'shorttime-client.c';source.write_text('\n'.join(lines)+'\n',encoding='ascii')

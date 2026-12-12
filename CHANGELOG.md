@@ -1,3 +1,14 @@
+## 2026-12-12 - Multidimensional ShortTimeFFT interfaces
+
+- Add 134 generated multidimensional methods and 10 public component getters,
+  expanding the owned ShortTimeFFT C/Python group from 38 to 182 methods.
+- Dispatch Python signal ranks 1 through 14 and inverse coefficient ranks 2
+  through 15, with explicit axis selection and rank-1 through rank-3 callbacks.
+- Document constrained native multidimensional arrays and mark their reviewed
+  call paths recursive without changing numerical statements.
+- Add every-rank real/complex comparisons, inverse axis permutations, component
+  copies, callback lifetime/reentry and focused native regression coverage.
+
 ## 2026-12-12 - Generated owned properties and high-rank records
 
 - Generate checked getters for reviewed public scalar/array components using

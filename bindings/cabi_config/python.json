@@ -27649,6 +27649,1602 @@
         "cross_spectrogram_complex_real": {
           "values_capacity1": 0,
           "values_capacity2": 0
+        },
+        "stft_nd2_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd2_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd3_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd3_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd4_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd4_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd5_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd5_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd6_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd6_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd7_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd7_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd8_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd8_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd9_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd9_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd10_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd10_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd11_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd11_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd12_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd12_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd13_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd13_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd14_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "values_capacity15": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_nd14_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "values_capacity15": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_callable_nd2_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_callable_nd2_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_callable_nd3_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_callable_nd3_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd2_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd2_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd3_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd3_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd4_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd4_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd5_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd5_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd6_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd6_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd7_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd7_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd8_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd8_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd9_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd9_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd10_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd10_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd11_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd11_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd12_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd12_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd13_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd13_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd14_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "values_capacity15": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_nd14_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "values_capacity15": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "istft_nd3_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0
+        },
+        "istft_nd3_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0
+        },
+        "istft_nd4_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0
+        },
+        "istft_nd4_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0
+        },
+        "istft_nd5_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0
+        },
+        "istft_nd5_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0
+        },
+        "istft_nd6_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0
+        },
+        "istft_nd6_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0
+        },
+        "istft_nd7_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0
+        },
+        "istft_nd7_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0
+        },
+        "istft_nd8_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0
+        },
+        "istft_nd8_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0
+        },
+        "istft_nd9_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0
+        },
+        "istft_nd9_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0
+        },
+        "istft_nd10_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0
+        },
+        "istft_nd10_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0
+        },
+        "istft_nd11_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0
+        },
+        "istft_nd11_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0
+        },
+        "istft_nd12_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0,
+          "x_capacity11": 0
+        },
+        "istft_nd12_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0,
+          "x_capacity11": 0
+        },
+        "istft_nd13_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0,
+          "x_capacity11": 0,
+          "x_capacity12": 0
+        },
+        "istft_nd13_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0,
+          "x_capacity11": 0,
+          "x_capacity12": 0
+        },
+        "istft_nd14_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0,
+          "x_capacity11": 0,
+          "x_capacity12": 0,
+          "x_capacity13": 0
+        },
+        "istft_nd14_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0,
+          "x_capacity11": 0,
+          "x_capacity12": 0,
+          "x_capacity13": 0
+        },
+        "istft_nd15_real": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0,
+          "x_capacity11": 0,
+          "x_capacity12": 0,
+          "x_capacity13": 0,
+          "x_capacity14": 0
+        },
+        "istft_nd15_complex": {
+          "x_capacity1": 0,
+          "x_capacity2": 0,
+          "x_capacity3": 0,
+          "x_capacity4": 0,
+          "x_capacity5": 0,
+          "x_capacity6": 0,
+          "x_capacity7": 0,
+          "x_capacity8": 0,
+          "x_capacity9": 0,
+          "x_capacity10": 0,
+          "x_capacity11": 0,
+          "x_capacity12": 0,
+          "x_capacity13": 0,
+          "x_capacity14": 0
+        },
+        "spectrogram_nd2_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd2_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd3_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd3_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd4_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd4_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd5_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd5_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd6_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd6_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd7_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd7_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd8_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd8_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd9_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd9_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd10_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd10_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd11_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "power_capacity12": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd11_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "power_capacity12": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd12_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "power_capacity12": 0,
+          "power_capacity13": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd12_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "power_capacity12": 0,
+          "power_capacity13": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd13_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "power_capacity12": 0,
+          "power_capacity13": 0,
+          "power_capacity14": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd13_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "power_capacity12": 0,
+          "power_capacity13": 0,
+          "power_capacity14": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd14_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "power_capacity12": 0,
+          "power_capacity13": 0,
+          "power_capacity14": 0,
+          "power_capacity15": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_nd14_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "power_capacity4": 0,
+          "power_capacity5": 0,
+          "power_capacity6": 0,
+          "power_capacity7": 0,
+          "power_capacity8": 0,
+          "power_capacity9": 0,
+          "power_capacity10": 0,
+          "power_capacity11": 0,
+          "power_capacity12": 0,
+          "power_capacity13": 0,
+          "power_capacity14": 0,
+          "power_capacity15": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "cross_spectrogram_nd2_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0
+        },
+        "cross_spectrogram_nd2_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0
+        },
+        "cross_spectrogram_nd3_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0
+        },
+        "cross_spectrogram_nd3_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0
+        },
+        "cross_spectrogram_nd4_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0
+        },
+        "cross_spectrogram_nd4_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0
+        },
+        "cross_spectrogram_nd5_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0
+        },
+        "cross_spectrogram_nd5_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0
+        },
+        "cross_spectrogram_nd6_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0
+        },
+        "cross_spectrogram_nd6_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0
+        },
+        "cross_spectrogram_nd7_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0
+        },
+        "cross_spectrogram_nd7_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0
+        },
+        "cross_spectrogram_nd8_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0
+        },
+        "cross_spectrogram_nd8_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0
+        },
+        "cross_spectrogram_nd9_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0
+        },
+        "cross_spectrogram_nd9_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0
+        },
+        "cross_spectrogram_nd10_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0
+        },
+        "cross_spectrogram_nd10_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0
+        },
+        "cross_spectrogram_nd11_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0
+        },
+        "cross_spectrogram_nd11_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0
+        },
+        "cross_spectrogram_nd12_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0
+        },
+        "cross_spectrogram_nd12_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0
+        },
+        "cross_spectrogram_nd13_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0
+        },
+        "cross_spectrogram_nd13_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0
+        },
+        "cross_spectrogram_nd14_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "values_capacity15": 0
+        },
+        "cross_spectrogram_nd14_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "values_capacity4": 0,
+          "values_capacity5": 0,
+          "values_capacity6": 0,
+          "values_capacity7": 0,
+          "values_capacity8": 0,
+          "values_capacity9": 0,
+          "values_capacity10": 0,
+          "values_capacity11": 0,
+          "values_capacity12": 0,
+          "values_capacity13": 0,
+          "values_capacity14": 0,
+          "values_capacity15": 0
+        },
+        "get_win": {
+          "win_capacity1": 0
+        },
+        "get_dual_win": {
+          "dual_win_capacity1": 0
         }
       },
       "dimension_defaults": {
@@ -27766,6 +29362,438 @@
           "self": "plan"
         },
         "cross_spectrogram_complex_real": {
+          "self": "plan"
+        },
+        "stft_nd2_real": {
+          "self": "plan"
+        },
+        "stft_nd2_complex": {
+          "self": "plan"
+        },
+        "stft_nd3_real": {
+          "self": "plan"
+        },
+        "stft_nd3_complex": {
+          "self": "plan"
+        },
+        "stft_nd4_real": {
+          "self": "plan"
+        },
+        "stft_nd4_complex": {
+          "self": "plan"
+        },
+        "stft_nd5_real": {
+          "self": "plan"
+        },
+        "stft_nd5_complex": {
+          "self": "plan"
+        },
+        "stft_nd6_real": {
+          "self": "plan"
+        },
+        "stft_nd6_complex": {
+          "self": "plan"
+        },
+        "stft_nd7_real": {
+          "self": "plan"
+        },
+        "stft_nd7_complex": {
+          "self": "plan"
+        },
+        "stft_nd8_real": {
+          "self": "plan"
+        },
+        "stft_nd8_complex": {
+          "self": "plan"
+        },
+        "stft_nd9_real": {
+          "self": "plan"
+        },
+        "stft_nd9_complex": {
+          "self": "plan"
+        },
+        "stft_nd10_real": {
+          "self": "plan"
+        },
+        "stft_nd10_complex": {
+          "self": "plan"
+        },
+        "stft_nd11_real": {
+          "self": "plan"
+        },
+        "stft_nd11_complex": {
+          "self": "plan"
+        },
+        "stft_nd12_real": {
+          "self": "plan"
+        },
+        "stft_nd12_complex": {
+          "self": "plan"
+        },
+        "stft_nd13_real": {
+          "self": "plan"
+        },
+        "stft_nd13_complex": {
+          "self": "plan"
+        },
+        "stft_nd14_real": {
+          "self": "plan"
+        },
+        "stft_nd14_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_callable_nd2_real": {
+          "self": "plan"
+        },
+        "stft_detrend_callable_nd2_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_callable_nd3_real": {
+          "self": "plan"
+        },
+        "stft_detrend_callable_nd3_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd2_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd2_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd3_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd3_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd4_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd4_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd5_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd5_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd6_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd6_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd7_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd7_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd8_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd8_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd9_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd9_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd10_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd10_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd11_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd11_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd12_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd12_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd13_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd13_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_nd14_real": {
+          "self": "plan"
+        },
+        "stft_detrend_nd14_complex": {
+          "self": "plan"
+        },
+        "istft_nd3_real": {
+          "self": "plan"
+        },
+        "istft_nd3_complex": {
+          "self": "plan"
+        },
+        "istft_nd4_real": {
+          "self": "plan"
+        },
+        "istft_nd4_complex": {
+          "self": "plan"
+        },
+        "istft_nd5_real": {
+          "self": "plan"
+        },
+        "istft_nd5_complex": {
+          "self": "plan"
+        },
+        "istft_nd6_real": {
+          "self": "plan"
+        },
+        "istft_nd6_complex": {
+          "self": "plan"
+        },
+        "istft_nd7_real": {
+          "self": "plan"
+        },
+        "istft_nd7_complex": {
+          "self": "plan"
+        },
+        "istft_nd8_real": {
+          "self": "plan"
+        },
+        "istft_nd8_complex": {
+          "self": "plan"
+        },
+        "istft_nd9_real": {
+          "self": "plan"
+        },
+        "istft_nd9_complex": {
+          "self": "plan"
+        },
+        "istft_nd10_real": {
+          "self": "plan"
+        },
+        "istft_nd10_complex": {
+          "self": "plan"
+        },
+        "istft_nd11_real": {
+          "self": "plan"
+        },
+        "istft_nd11_complex": {
+          "self": "plan"
+        },
+        "istft_nd12_real": {
+          "self": "plan"
+        },
+        "istft_nd12_complex": {
+          "self": "plan"
+        },
+        "istft_nd13_real": {
+          "self": "plan"
+        },
+        "istft_nd13_complex": {
+          "self": "plan"
+        },
+        "istft_nd14_real": {
+          "self": "plan"
+        },
+        "istft_nd14_complex": {
+          "self": "plan"
+        },
+        "istft_nd15_real": {
+          "self": "plan"
+        },
+        "istft_nd15_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd2_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd2_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd3_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd3_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd4_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd4_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd5_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd5_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd6_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd6_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd7_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd7_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd8_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd8_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd9_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd9_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd10_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd10_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd11_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd11_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd12_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd12_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd13_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd13_complex": {
+          "self": "plan"
+        },
+        "spectrogram_nd14_real": {
+          "self": "plan"
+        },
+        "spectrogram_nd14_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd2_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd2_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd3_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd3_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd4_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd4_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd5_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd5_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd6_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd6_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd7_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd7_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd8_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd8_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd9_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd9_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd10_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd10_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd11_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd11_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd12_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd12_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd13_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd13_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd14_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_nd14_complex": {
+          "self": "plan"
+        },
+        "get_win": {
+          "self": "plan"
+        },
+        "get_dual_win": {
+          "self": "plan"
+        },
+        "get_hop": {
+          "self": "plan"
+        },
+        "get_mfft": {
+          "self": "plan"
+        },
+        "get_fs": {
+          "self": "plan"
+        },
+        "get_fft_mode": {
+          "self": "plan"
+        },
+        "get_scaling": {
+          "self": "plan"
+        },
+        "get_phase_shift": {
+          "self": "plan"
+        },
+        "get_p_min": {
+          "self": "plan"
+        },
+        "get_status": {
           "self": "plan"
         }
       }

@@ -113,6 +113,1826 @@ The by-value C input is ignored when absent. Python None preserves native defaul
 `padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
 The by-value C input is ignored when absent. Python None preserves native defaults.
 
+## cross_spectrogram_nd10_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd10_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd11_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `n_y11` | `size(y,11)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd11_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `n_y11` | `size(y,11)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd12_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `n_y11` | `size(y,11)` | 0 |
+| `n_y12` | `size(y,12)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd12_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `n_y11` | `size(y,11)` | 0 |
+| `n_y12` | `size(y,12)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd13_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `n_y11` | `size(y,11)` | 0 |
+| `n_y12` | `size(y,12)` | 0 |
+| `n_y13` | `size(y,13)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12,n_y13)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12,n_y13)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd13_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `n_y11` | `size(y,11)` | 0 |
+| `n_y12` | `size(y,12)` | 0 |
+| `n_y13` | `size(y,13)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12,n_y13)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd14_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_x14` | `size(x,14)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `n_y11` | `size(y,11)` | 0 |
+| `n_y12` | `size(y,12)` | 0 |
+| `n_y13` | `size(y,13)` | 0 |
+| `n_y14` | `size(y,14)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `values_capacity15` | `size(values,15)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12,n_y13,n_y14)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12,n_y13,n_y14)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd14_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_x14` | `size(x,14)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `n_y10` | `size(y,10)` | 0 |
+| `n_y11` | `size(y,11)` | 0 |
+| `n_y12` | `size(y,12)` | 0 |
+| `n_y13` | `size(y,13)` | 0 |
+| `n_y14` | `size(y,14)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `values_capacity15` | `size(values,15)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,n_y12,n_y13,n_y14)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd2_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `y` | `(:,:)` | `(n_y1,n_y2)` | matching second batch |
+| `values` | `(:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd2_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `y` | `(:,:)` | `(n_y1,n_y2)` | matching second batch |
+| `values` | `(:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd3_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `y` | `(:,:,:)` | `(n_y1,n_y2,n_y3)` | matching second batch |
+| `values` | `(:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd3_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `y` | `(:,:,:)` | `(n_y1,n_y2,n_y3)` | matching second batch |
+| `values` | `(:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd4_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4)` | input or reconstructed batch |
+| `y` | `(:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4)` | matching second batch |
+| `values` | `(:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd4_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4)` | input or reconstructed batch |
+| `y` | `(:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4)` | matching second batch |
+| `values` | `(:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd5_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5)` | matching second batch |
+| `values` | `(:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd5_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5)` | matching second batch |
+| `values` | `(:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd6_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd6_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd7_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd7_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd8_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd8_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd9_complex
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)` | complex batch spectra |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)`.
+
+`y` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## cross_spectrogram_nd9_real
+
+Invoke native cross_spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_y1` | `size(y,1)` | 0 |
+| `n_y2` | `size(y,2)` | 0 |
+| `n_y3` | `size(y,3)` | 0 |
+| `n_y4` | `size(y,4)` | 0 |
+| `n_y5` | `size(y,5)` | 0 |
+| `n_y6` | `size(y,6)` | 0 |
+| `n_y7` | `size(y,7)` | 0 |
+| `n_y8` | `size(y,8)` | 0 |
+| `n_y9` | `size(y,9)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)` | input or reconstructed batch |
+| `y` | `(:,:,:,:,:,:,:,:,:)` | `(n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9)` | matching second batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)` | complex batch spectra |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
 ## cross_spectrogram_real
 
 Invoke native ShortTimeFFT cross_spectrogram.
@@ -381,6 +2201,134 @@ Invoke native ShortTimeFFT frequency_points.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `value` | `(:)` | `(value_capacity1)` | native method result |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_dual_win
+
+Read native dual_win without exposing its storage.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `dual_win_capacity1` | `size(value,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `value` | `(:)` | `(dual_win_capacity1)` | native component data |
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,dual_win_capacity1)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_fft_mode
+
+Read native fft_mode without exposing its storage.
+
+Scalar native arguments; no array shape constraints.
+
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_fs
+
+Read native fs without exposing its storage.
+
+Scalar native arguments; no array shape constraints.
+
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_hop
+
+Read native hop without exposing its storage.
+
+Scalar native arguments; no array shape constraints.
+
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_mfft
+
+Read native mfft without exposing its storage.
+
+Scalar native arguments; no array shape constraints.
+
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_p_min
+
+Read native p_min without exposing its storage.
+
+Scalar native arguments; no array shape constraints.
+
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_phase_shift
+
+Read native phase_shift without exposing its storage.
+
+Scalar native arguments; no array shape constraints.
+
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_scaling
+
+Read native scaling without exposing its storage.
+
+Scalar native arguments; no array shape constraints.
+
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_status
+
+Read native status without exposing its storage.
+
+Scalar native arguments; no array shape constraints.
+
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+## get_win
+
+Read native win without exposing its storage.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `win_capacity1` | `size(value,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `value` | `(:)` | `(win_capacity1)` | native component data |
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,win_capacity1)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
 
 `self` is an opaque `short_time_fft` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
@@ -738,6 +2686,1384 @@ The by-value C input is ignored when absent. Python None preserves native defaul
 `p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
 The by-value C input is ignored when absent. Python None preserves native defaults.
 
+## istft_nd10_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd10_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd11_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd11_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd12_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `n_s12` | `size(s,12)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+| `x_capacity11` | `size(x,11)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd12_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `n_s12` | `size(s,12)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+| `x_capacity11` | `size(x,11)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd13_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `n_s12` | `size(s,12)` | 0 |
+| `n_s13` | `size(s,13)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+| `x_capacity11` | `size(x,11)` | 0 |
+| `x_capacity12` | `size(x,12)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd13_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `n_s12` | `size(s,12)` | 0 |
+| `n_s13` | `size(s,13)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+| `x_capacity11` | `size(x,11)` | 0 |
+| `x_capacity12` | `size(x,12)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd14_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `n_s12` | `size(s,12)` | 0 |
+| `n_s13` | `size(s,13)` | 0 |
+| `n_s14` | `size(s,14)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+| `x_capacity11` | `size(x,11)` | 0 |
+| `x_capacity12` | `size(x,12)` | 0 |
+| `x_capacity13` | `size(x,13)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd14_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `n_s12` | `size(s,12)` | 0 |
+| `n_s13` | `size(s,13)` | 0 |
+| `n_s14` | `size(s,14)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+| `x_capacity11` | `size(x,11)` | 0 |
+| `x_capacity12` | `size(x,12)` | 0 |
+| `x_capacity13` | `size(x,13)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd15_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `n_s12` | `size(s,12)` | 0 |
+| `n_s13` | `size(s,13)` | 0 |
+| `n_s14` | `size(s,14)` | 0 |
+| `n_s15` | `size(s,15)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+| `x_capacity11` | `size(x,11)` | 0 |
+| `x_capacity12` | `size(x,12)` | 0 |
+| `x_capacity13` | `size(x,13)` | 0 |
+| `x_capacity14` | `size(x,14)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14,n_s15)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13,x_capacity14)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14,n_s15)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13,x_capacity14)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd15_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `n_s10` | `size(s,10)` | 0 |
+| `n_s11` | `size(s,11)` | 0 |
+| `n_s12` | `size(s,12)` | 0 |
+| `n_s13` | `size(s,13)` | 0 |
+| `n_s14` | `size(s,14)` | 0 |
+| `n_s15` | `size(s,15)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+| `x_capacity9` | `size(x,9)` | 0 |
+| `x_capacity10` | `size(x,10)` | 0 |
+| `x_capacity11` | `size(x,11)` | 0 |
+| `x_capacity12` | `size(x,12)` | 0 |
+| `x_capacity13` | `size(x,13)` | 0 |
+| `x_capacity14` | `size(x,14)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14,n_s15)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13,x_capacity14)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,n_s11,n_s12,n_s13,n_s14,n_s15)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd3_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:)` | `(n_s1,n_s2,n_s3)` | coefficient batch |
+| `x` | `(:,:)` | `(x_capacity1,x_capacity2)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd3_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:)` | `(n_s1,n_s2,n_s3)` | coefficient batch |
+| `x` | `(:,:)` | `(x_capacity1,x_capacity2)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd4_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4)` | coefficient batch |
+| `x` | `(:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd4_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4)` | coefficient batch |
+| `x` | `(:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd5_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5)` | coefficient batch |
+| `x` | `(:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd5_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5)` | coefficient batch |
+| `x` | `(:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd6_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6)` | coefficient batch |
+| `x` | `(:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd6_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6)` | coefficient batch |
+| `x` | `(:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd7_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd7_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd8_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd8_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd9_complex
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9)`.
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## istft_nd9_real
+
+Invoke native istft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_s1` | `size(s,1)` | 0 |
+| `n_s2` | `size(s,2)` | 0 |
+| `n_s3` | `size(s,3)` | 0 |
+| `n_s4` | `size(s,4)` | 0 |
+| `n_s5` | `size(s,5)` | 0 |
+| `n_s6` | `size(s,6)` | 0 |
+| `n_s7` | `size(s,7)` | 0 |
+| `n_s8` | `size(s,8)` | 0 |
+| `n_s9` | `size(s,9)` | 0 |
+| `x_capacity1` | `size(x,1)` | 0 |
+| `x_capacity2` | `size(x,2)` | 0 |
+| `x_capacity3` | `size(x,3)` | 0 |
+| `x_capacity4` | `size(x,4)` | 0 |
+| `x_capacity5` | `size(x,5)` | 0 |
+| `x_capacity6` | `size(x,6)` | 0 |
+| `x_capacity7` | `size(x,7)` | 0 |
+| `x_capacity8` | `size(x,8)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `s` | `(:,:,:,:,:,:,:,:,:)` | `(n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9)` | coefficient batch |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,x_capacity6,x_capacity7,x_capacity8)` | input or reconstructed batch |
+
+`s` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`k0` is an optional native scalar: C flag `has_k0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k1` is an optional native scalar: C flag `has_k1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`f_axis` is an optional native scalar: C flag `has_f_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`t_axis` is an optional native scalar: C flag `has_t_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
 ## istft_real
 
 Invoke native ShortTimeFFT istft.
@@ -904,6 +4230,1553 @@ The by-value C input is ignored when absent. Python None preserves native defaul
 `padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
 The by-value C input is ignored when absent. Python None preserves native defaults.
 
+## spectrogram_nd10_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd10_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd11_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `power_capacity12` | `size(power,12)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11,power_capacity12)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd11_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `power_capacity12` | `size(power,12)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11,power_capacity12)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd12_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `power_capacity12` | `size(power,12)` | 0 |
+| `power_capacity13` | `size(power,13)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11,power_capacity12,power_capacity13)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd12_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `power_capacity12` | `size(power,12)` | 0 |
+| `power_capacity13` | `size(power,13)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11,power_capacity12,power_capacity13)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd13_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `power_capacity12` | `size(power,12)` | 0 |
+| `power_capacity13` | `size(power,13)` | 0 |
+| `power_capacity14` | `size(power,14)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11,power_capacity12,power_capacity13,power_capacity14)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd13_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `power_capacity12` | `size(power,12)` | 0 |
+| `power_capacity13` | `size(power,13)` | 0 |
+| `power_capacity14` | `size(power,14)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11,power_capacity12,power_capacity13,power_capacity14)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd14_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_x14` | `size(x,14)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `power_capacity12` | `size(power,12)` | 0 |
+| `power_capacity13` | `size(power,13)` | 0 |
+| `power_capacity14` | `size(power,14)` | 0 |
+| `power_capacity15` | `size(power,15)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11,power_capacity12,power_capacity13,power_capacity14,power_capacity15)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd14_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_x14` | `size(x,14)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `power_capacity11` | `size(power,11)` | 0 |
+| `power_capacity12` | `size(power,12)` | 0 |
+| `power_capacity13` | `size(power,13)` | 0 |
+| `power_capacity14` | `size(power,14)` | 0 |
+| `power_capacity15` | `size(power,15)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,power_capacity11,power_capacity12,power_capacity13,power_capacity14,power_capacity15)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd2_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `power` | `(:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd2_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `power` | `(:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd3_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `power` | `(:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd3_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `power` | `(:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd4_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd4_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd5_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd5_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd6_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd6_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd7_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd7_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd8_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd8_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd9_complex
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)`.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## spectrogram_nd9_real
+
+Invoke native spectrogram on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `power_capacity1` | `size(power,1)` | 0 |
+| `power_capacity2` | `size(power,2)` | 0 |
+| `power_capacity3` | `size(power,3)` | 0 |
+| `power_capacity4` | `size(power,4)` | 0 |
+| `power_capacity5` | `size(power,5)` | 0 |
+| `power_capacity6` | `size(power,6)` | 0 |
+| `power_capacity7` | `size(power,7)` | 0 |
+| `power_capacity8` | `size(power,8)` | 0 |
+| `power_capacity9` | `size(power,9)` | 0 |
+| `power_capacity10` | `size(power,10)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)` | input or reconstructed batch |
+| `power` | `(:,:,:,:,:,:,:,:,:,:)` | `(power_capacity1,power_capacity2,power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10)` | native power |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
 ## spectrogram_real
 
 Invoke native ShortTimeFFT spectrogram.
@@ -1047,6 +5920,228 @@ The by-value C input is ignored when absent. Python None preserves native defaul
 `padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
 The by-value C input is ignored when absent. Python None preserves native defaults.
 
+## stft_detrend_callable_nd2_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `values` | `(:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_callable_nd2_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `values` | `(:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_callable_nd3_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `values` | `(:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_callable_nd3_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `values` | `(:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
 ## stft_detrend_callable_real
 
 Invoke native ShortTimeFFT stft_detrend.
@@ -1154,6 +6249,1943 @@ The by-value C input is ignored when absent. Python None preserves native defaul
 `padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
 The by-value C input is ignored when absent. Python None preserves native defaults.
 
+## stft_detrend_nd10_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd10_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd11_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd11_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd12_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd12_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd13_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd13_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd14_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_x14` | `size(x,14)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `values_capacity15` | `size(values,15)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd14_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_x14` | `size(x,14)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `values_capacity15` | `size(values,15)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd2_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `values` | `(:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd2_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `values` | `(:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd3_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `values` | `(:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd3_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `values` | `(:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd4_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd4_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd5_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd5_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd6_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd6_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd7_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd7_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd8_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd8_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd9_complex
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_detrend_nd9_real
+
+Invoke native stft_detrend on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`detrend` uses an integer enum selecting a native character literal:
+
+- `0`: `"none"`
+- `1`: `"constant"`
+- `2`: `"linear"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
 ## stft_detrend_real
 
 Invoke native ShortTimeFFT stft_detrend.
@@ -1208,6 +8240,1735 @@ The by-value C input is ignored when absent. Python None preserves native defaul
 The by-value C input is ignored when absent. Python None preserves native defaults.
 
 `padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd10_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd10_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd11_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd11_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd12_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd12_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd13_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd13_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd14_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_x14` | `size(x,14)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `values_capacity15` | `size(values,15)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd14_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `n_x10` | `size(x,10)` | 0 |
+| `n_x11` | `size(x,11)` | 0 |
+| `n_x12` | `size(x,12)` | 0 |
+| `n_x13` | `size(x,13)` | 0 |
+| `n_x14` | `size(x,14)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `values_capacity11` | `size(values,11)` | 0 |
+| `values_capacity12` | `size(values,12)` | 0 |
+| `values_capacity13` | `size(values,13)` | 0 |
+| `values_capacity14` | `size(values,14)` | 0 |
+| `values_capacity15` | `size(values,15)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,n_x12,n_x13,n_x14)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd2_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `values` | `(:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd2_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_x1,n_x2)` | input or reconstructed batch |
+| `values` | `(:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd3_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `values` | `(:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd3_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:)` | `(n_x1,n_x2,n_x3)` | input or reconstructed batch |
+| `values` | `(:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd4_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd4_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd5_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd5_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd6_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd6_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd7_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd7_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd8_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd8_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd9_complex
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)`.
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+## stft_nd9_real
+
+Invoke native stft on a fixed-rank batch.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_x1` | `size(x,1)` | 0 |
+| `n_x2` | `size(x,2)` | 0 |
+| `n_x3` | `size(x,3)` | 0 |
+| `n_x4` | `size(x,4)` | 0 |
+| `n_x5` | `size(x,5)` | 0 |
+| `n_x6` | `size(x,6)` | 0 |
+| `n_x7` | `size(x,7)` | 0 |
+| `n_x8` | `size(x,8)` | 0 |
+| `n_x9` | `size(x,9)` | 0 |
+| `values_capacity1` | `size(values,1)` | 0 |
+| `values_capacity2` | `size(values,2)` | 0 |
+| `values_capacity3` | `size(values,3)` | 0 |
+| `values_capacity4` | `size(values,4)` | 0 |
+| `values_capacity5` | `size(values,5)` | 0 |
+| `values_capacity6` | `size(values,6)` | 0 |
+| `values_capacity7` | `size(values,7)` | 0 |
+| `values_capacity8` | `size(values,8)` | 0 |
+| `values_capacity9` | `size(values,9)` | 0 |
+| `values_capacity10` | `size(values,10)` | 0 |
+| `frequencies_capacity1` | `size(frequencies,1)` | 0 |
+| `times_capacity1` | `size(times,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9)` | input or reconstructed batch |
+| `values` | `(:,:,:,:,:,:,:,:,:,:)` | `(values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)` | native values |
+| `frequencies` | `(:)` | `(frequencies_capacity1)` | native frequencies |
+| `times` | `(:)` | `(times_capacity1)` | native times |
+
+`values` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,values_capacity1,values_capacity2,values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `short_time_fft` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_signal_short_time_fft_destroy`; copied aliases become invalid.
+
+`padding` uses an integer enum selecting a native character literal:
+
+- `0`: `"zeros"`
+- `1`: `"edge"`
+- `2`: `"even"`
+- `3`: `"odd"`
+
+Unknown enums fail before native execution; no C character storage is exposed.
+
+`p0` is an optional native scalar: C flag `has_p0` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`p1` is an optional native scalar: C flag `has_p1` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`k_offset` is an optional native scalar: C flag `has_k_offset` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`padding` is an optional native scalar: C flag `has_padding` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
+`axis` is an optional native scalar: C flag `has_axis` is 0 absent or 1 present.
 The by-value C input is ignored when absent. Python None preserves native defaults.
 
 ## stft_real

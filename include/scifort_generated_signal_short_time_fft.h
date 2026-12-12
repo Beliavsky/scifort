@@ -58,6 +58,454 @@ void scifort_signal_short_time_fft_cross_spectrogram_complex(int arg_n_x1, int a
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_signal_short_time_fft_cross_spectrogram_complex_real(int arg_n_x1, int arg_n_y1, int arg_values_capacity1, int arg_values_capacity2, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int * arg_values_used1, int * arg_values_used2);
 
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd10_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd10_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd11_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_n_y11, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd11_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_n_y11, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd12_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_n_y11, int arg_n_y12, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd12_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_n_y11, int arg_n_y12, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd13_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_n_y11, int arg_n_y12, int arg_n_y13, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd13_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_n_y11, int arg_n_y12, int arg_n_y13, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Rank-fifteen complex arrays use flat assumed-size component buffers.
+ * Twice each nonempty complex element count must fit the default Fortran integer.
+ * Oversized complex element counts return invalid status before complex-buffer access.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd14_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_x14, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_n_y11, int arg_n_y12, int arg_n_y13, int arg_n_y14, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_values_capacity15, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, int * arg_values_used15);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Rank-fifteen complex arrays use flat assumed-size component buffers.
+ * Twice each nonempty complex element count must fit the default Fortran integer.
+ * Oversized complex element counts return invalid status before complex-buffer access.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd14_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_x14, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_n_y10, int arg_n_y11, int arg_n_y12, int arg_n_y13, int arg_n_y14, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_values_capacity15, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, int * arg_values_used15);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd2_complex(int arg_n_x1, int arg_n_x2, int arg_n_y1, int arg_n_y2, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd2_real(int arg_n_x1, int arg_n_x2, int arg_n_y1, int arg_n_y2, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd3_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd3_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd4_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd4_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd5_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd5_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd6_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd6_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd7_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd7_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd8_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd8_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd9_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10);
+
+/* Invoke native cross_spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_cross_spectrogram_nd9_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_y1, int arg_n_y2, int arg_n_y3, int arg_n_y4, int arg_n_y5, int arg_n_y6, int arg_n_y7, int arg_n_y8, int arg_n_y9, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, void * arg_self, const double * arg_x, const double * arg_y, double * arg_values, int *arg_status, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10);
+
 /* Invoke native ShortTimeFFT cross_spectrogram.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -184,6 +632,96 @@ void scifort_signal_short_time_fft_frequency_count(void * arg_self, int * arg_va
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_signal_short_time_fft_frequency_points(int arg_value_capacity1, void * arg_self, double * arg_value, int *arg_status);
 
+/* Read native dual_win without exposing its storage.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_dual_win(int arg_dual_win_capacity1, void * arg_self, double * arg_value, int * arg_dual_win_used1, int *arg_status);
+
+/* Read native fft_mode without exposing its storage.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_fft_mode(void * arg_self, int * arg_value, int *arg_status);
+
+/* Read native fs without exposing its storage.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_fs(void * arg_self, double * arg_value, int *arg_status);
+
+/* Read native hop without exposing its storage.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_hop(void * arg_self, int * arg_value, int *arg_status);
+
+/* Read native mfft without exposing its storage.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_mfft(void * arg_self, int * arg_value, int *arg_status);
+
+/* Read native p_min without exposing its storage.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_p_min(void * arg_self, int * arg_value, int *arg_status);
+
+/* Read native phase_shift without exposing its storage.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_phase_shift(void * arg_self, int * arg_value, int *arg_status);
+
+/* Read native scaling without exposing its storage.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_scaling(void * arg_self, int * arg_value, int *arg_status);
+
+/* Read native status without exposing its storage.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_status(void * arg_self, int * arg_value, int *arg_status);
+
+/* Read native win without exposing its storage.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_get_win(int arg_win_capacity1, void * arg_self, double * arg_value, int * arg_win_used1, int *arg_status);
+
 /* Invoke native ShortTimeFFT initialize.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -291,6 +829,402 @@ void scifort_signal_short_time_fft_invertible(void * arg_self, int * arg_value, 
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_signal_short_time_fft_istft_complex(int arg_n_s1, int arg_n_s2, int arg_x_capacity1, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int * arg_x_used1);
 
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd10_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd10_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd11_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd11_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd12_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_n_s12, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, int arg_x_capacity11, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10, int * arg_x_used11);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd12_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_n_s12, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, int arg_x_capacity11, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10, int * arg_x_used11);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd13_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_n_s12, int arg_n_s13, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, int arg_x_capacity11, int arg_x_capacity12, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10, int * arg_x_used11, int * arg_x_used12);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd13_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_n_s12, int arg_n_s13, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, int arg_x_capacity11, int arg_x_capacity12, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10, int * arg_x_used11, int * arg_x_used12);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd14_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_n_s12, int arg_n_s13, int arg_n_s14, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, int arg_x_capacity11, int arg_x_capacity12, int arg_x_capacity13, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10, int * arg_x_used11, int * arg_x_used12, int * arg_x_used13);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd14_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_n_s12, int arg_n_s13, int arg_n_s14, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, int arg_x_capacity11, int arg_x_capacity12, int arg_x_capacity13, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10, int * arg_x_used11, int * arg_x_used12, int * arg_x_used13);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Rank-fifteen complex arrays use flat assumed-size component buffers.
+ * Twice each nonempty complex element count must fit the default Fortran integer.
+ * Oversized complex element counts return invalid status before complex-buffer access.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd15_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_n_s12, int arg_n_s13, int arg_n_s14, int arg_n_s15, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, int arg_x_capacity11, int arg_x_capacity12, int arg_x_capacity13, int arg_x_capacity14, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10, int * arg_x_used11, int * arg_x_used12, int * arg_x_used13, int * arg_x_used14);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Rank-fifteen complex arrays use flat assumed-size component buffers.
+ * Twice each nonempty complex element count must fit the default Fortran integer.
+ * Oversized complex element counts return invalid status before complex-buffer access.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd15_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_n_s10, int arg_n_s11, int arg_n_s12, int arg_n_s13, int arg_n_s14, int arg_n_s15, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, int arg_x_capacity9, int arg_x_capacity10, int arg_x_capacity11, int arg_x_capacity12, int arg_x_capacity13, int arg_x_capacity14, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8, int * arg_x_used9, int * arg_x_used10, int * arg_x_used11, int * arg_x_used12, int * arg_x_used13, int * arg_x_used14);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd3_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_x_capacity1, int arg_x_capacity2, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd3_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_x_capacity1, int arg_x_capacity2, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd4_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd4_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd5_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd5_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd6_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd6_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd7_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd7_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd8_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd8_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd9_complex(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8);
+
+/* Invoke native istft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_istft_nd9_real(int arg_n_s1, int arg_n_s2, int arg_n_s3, int arg_n_s4, int arg_n_s5, int arg_n_s6, int arg_n_s7, int arg_n_s8, int arg_n_s9, int arg_x_capacity1, int arg_x_capacity2, int arg_x_capacity3, int arg_x_capacity4, int arg_x_capacity5, int arg_x_capacity6, int arg_x_capacity7, int arg_x_capacity8, void * arg_self, const double * arg_s, double * arg_x, int *arg_status, int arg_has_k0, int arg_k0, int arg_has_k1, int arg_k1, int arg_has_p0, int arg_p0, int arg_has_f_axis, int arg_f_axis, int arg_has_t_axis, int arg_t_axis, int * arg_x_used1, int * arg_x_used2, int * arg_x_used3, int * arg_x_used4, int * arg_x_used5, int * arg_x_used6, int * arg_x_used7, int * arg_x_used8);
+
 /* Invoke native ShortTimeFFT istft.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -388,6 +1322,422 @@ void scifort_signal_short_time_fft_p_range(void * arg_self, int arg_n, int * arg
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_signal_short_time_fft_spectrogram_complex(int arg_n_x1, int arg_power_capacity1, int arg_power_capacity2, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, double * arg_power, int * arg_power_used1, int * arg_power_used2, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
 
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd10_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd10_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd11_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_power_capacity12, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, int * arg_power_used12, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd11_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_power_capacity12, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, int * arg_power_used12, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd12_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_power_capacity12, int arg_power_capacity13, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, int * arg_power_used12, int * arg_power_used13, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd12_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_power_capacity12, int arg_power_capacity13, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, int * arg_power_used12, int * arg_power_used13, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd13_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_power_capacity12, int arg_power_capacity13, int arg_power_capacity14, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, int * arg_power_used12, int * arg_power_used13, int * arg_power_used14, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd13_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_power_capacity12, int arg_power_capacity13, int arg_power_capacity14, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, int * arg_power_used12, int * arg_power_used13, int * arg_power_used14, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd14_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_x14, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_power_capacity12, int arg_power_capacity13, int arg_power_capacity14, int arg_power_capacity15, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, int * arg_power_used12, int * arg_power_used13, int * arg_power_used14, int * arg_power_used15, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd14_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_x14, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_power_capacity11, int arg_power_capacity12, int arg_power_capacity13, int arg_power_capacity14, int arg_power_capacity15, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, int * arg_power_used11, int * arg_power_used12, int * arg_power_used13, int * arg_power_used14, int * arg_power_used15, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd2_complex(int arg_n_x1, int arg_n_x2, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd2_real(int arg_n_x1, int arg_n_x2, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd3_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd3_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd4_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd4_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd5_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd5_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd6_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd6_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd7_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd7_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd8_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd8_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd9_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native spectrogram on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_spectrogram_nd9_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_power_capacity1, int arg_power_capacity2, int arg_power_capacity3, int arg_power_capacity4, int arg_power_capacity5, int arg_power_capacity6, int arg_power_capacity7, int arg_power_capacity8, int arg_power_capacity9, int arg_power_capacity10, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_power, int * arg_power_used1, int * arg_power_used2, int * arg_power_used3, int * arg_power_used4, int * arg_power_used5, int * arg_power_used6, int * arg_power_used7, int * arg_power_used8, int * arg_power_used9, int * arg_power_used10, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
 /* Invoke native ShortTimeFFT spectrogram.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -447,6 +1797,114 @@ void scifort_signal_short_time_fft_stft_complex(int arg_n_x1, int arg_values_cap
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_signal_short_time_fft_stft_detrend_callable_complex(int arg_n_x1, int arg_values_capacity1, int arg_values_capacity2, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int (*arg_detrend)(int, const double *, int, double *, void *), void * arg_callback_context, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, double * arg_values, int * arg_values_used1, int * arg_values_used2, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
 
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
+ * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
+ * detrend ABI: int callback(int, const double *, int, double *, void *).
+ * Scalar/array callbacks use explicit per-axis extents and column-major array storage.
+ * Input arrays are borrowed/read-only; fill every requested output element and return 0.
+ * Nonzero callback status preserves ordinary caller outputs and skips later foreign callbacks.
+ * Never retain array pointers; context side effects cannot be rolled back.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Newly owned handles are staged; C callback failure releases them before returning.
+ * Existing caller handle slots remain unchanged on callback failure.
+ * Native destructors must be infallible for valid newly owned objects.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_callable_nd2_complex(int arg_n_x1, int arg_n_x2, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int (*arg_detrend)(int, const double *, int, double *, void *), void * arg_callback_context, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
+ * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
+ * detrend ABI: int callback(int, const double *, int, double *, void *).
+ * Scalar/array callbacks use explicit per-axis extents and column-major array storage.
+ * Input arrays are borrowed/read-only; fill every requested output element and return 0.
+ * Nonzero callback status preserves ordinary caller outputs and skips later foreign callbacks.
+ * Never retain array pointers; context side effects cannot be rolled back.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Newly owned handles are staged; C callback failure releases them before returning.
+ * Existing caller handle slots remain unchanged on callback failure.
+ * Native destructors must be infallible for valid newly owned objects.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_callable_nd2_real(int arg_n_x1, int arg_n_x2, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int (*arg_detrend)(int, const double *, int, double *, void *), void * arg_callback_context, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
+ * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
+ * detrend ABI: int callback(int, const double *, int, double *, void *).
+ * Scalar/array callbacks use explicit per-axis extents and column-major array storage.
+ * Input arrays are borrowed/read-only; fill every requested output element and return 0.
+ * Nonzero callback status preserves ordinary caller outputs and skips later foreign callbacks.
+ * Never retain array pointers; context side effects cannot be rolled back.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Newly owned handles are staged; C callback failure releases them before returning.
+ * Existing caller handle slots remain unchanged on callback failure.
+ * Native destructors must be infallible for valid newly owned objects.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_callable_nd3_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int (*arg_detrend)(int, const double *, int, double *, void *), void * arg_callback_context, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
+ * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
+ * detrend ABI: int callback(int, const double *, int, double *, void *).
+ * Scalar/array callbacks use explicit per-axis extents and column-major array storage.
+ * Input arrays are borrowed/read-only; fill every requested output element and return 0.
+ * Nonzero callback status preserves ordinary caller outputs and skips later foreign callbacks.
+ * Never retain array pointers; context side effects cannot be rolled back.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Newly owned handles are staged; C callback failure releases them before returning.
+ * Existing caller handle slots remain unchanged on callback failure.
+ * Native destructors must be infallible for valid newly owned objects.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_callable_nd3_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int (*arg_detrend)(int, const double *, int, double *, void *), void * arg_callback_context, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
 /* Invoke native ShortTimeFFT stft_detrend.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -491,6 +1949,454 @@ void scifort_signal_short_time_fft_stft_detrend_callable_real(int arg_n_x1, int 
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_signal_short_time_fft_stft_detrend_complex(int arg_n_x1, int arg_values_capacity1, int arg_values_capacity2, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, double * arg_values, int * arg_values_used1, int * arg_values_used2, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
 
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd10_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd10_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd11_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd11_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd12_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd12_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd13_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd13_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Rank-fifteen complex arrays use flat assumed-size component buffers.
+ * Twice each nonempty complex element count must fit the default Fortran integer.
+ * Oversized complex element counts return invalid status before complex-buffer access.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd14_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_x14, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_values_capacity15, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, int * arg_values_used15, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Rank-fifteen complex arrays use flat assumed-size component buffers.
+ * Twice each nonempty complex element count must fit the default Fortran integer.
+ * Oversized complex element counts return invalid status before complex-buffer access.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd14_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_x14, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_values_capacity15, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, int * arg_values_used15, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd2_complex(int arg_n_x1, int arg_n_x2, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd2_real(int arg_n_x1, int arg_n_x2, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd3_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd3_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd4_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd4_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd5_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd5_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd6_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd6_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd7_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd7_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd8_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd8_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd9_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft_detrend on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_detrend_nd9_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
 /* Invoke native ShortTimeFFT stft_detrend.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -507,6 +2413,454 @@ void scifort_signal_short_time_fft_stft_detrend_complex(int arg_n_x1, int arg_va
  * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_signal_short_time_fft_stft_detrend_real(int arg_n_x1, int arg_values_capacity1, int arg_values_capacity2, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_detrend, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, double * arg_values, int * arg_values_used1, int * arg_values_used2, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd10_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd10_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd11_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd11_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd12_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd12_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd13_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd13_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Rank-fifteen complex arrays use flat assumed-size component buffers.
+ * Twice each nonempty complex element count must fit the default Fortran integer.
+ * Oversized complex element counts return invalid status before complex-buffer access.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd14_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_x14, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_values_capacity15, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, int * arg_values_used15, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Rank-fifteen complex arrays use flat assumed-size component buffers.
+ * Twice each nonempty complex element count must fit the default Fortran integer.
+ * Oversized complex element counts return invalid status before complex-buffer access.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd14_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_n_x10, int arg_n_x11, int arg_n_x12, int arg_n_x13, int arg_n_x14, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_values_capacity11, int arg_values_capacity12, int arg_values_capacity13, int arg_values_capacity14, int arg_values_capacity15, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, int * arg_values_used11, int * arg_values_used12, int * arg_values_used13, int * arg_values_used14, int * arg_values_used15, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd2_complex(int arg_n_x1, int arg_n_x2, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd2_real(int arg_n_x1, int arg_n_x2, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd3_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd3_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd4_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd4_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd5_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd5_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd6_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd6_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd7_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd7_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd8_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd8_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd9_complex(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
+
+/* Invoke native stft on a fixed-rank batch.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Character inputs use reviewed integer enums; no character buffers cross the ABI.
+ * Unknown enum values return invalid status without native execution or output writes.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_short_time_fft_stft_nd9_real(int arg_n_x1, int arg_n_x2, int arg_n_x3, int arg_n_x4, int arg_n_x5, int arg_n_x6, int arg_n_x7, int arg_n_x8, int arg_n_x9, int arg_values_capacity1, int arg_values_capacity2, int arg_values_capacity3, int arg_values_capacity4, int arg_values_capacity5, int arg_values_capacity6, int arg_values_capacity7, int arg_values_capacity8, int arg_values_capacity9, int arg_values_capacity10, int arg_frequencies_capacity1, int arg_times_capacity1, void * arg_self, const double * arg_x, int arg_has_p0, int arg_p0, int arg_has_p1, int arg_p1, int arg_has_k_offset, int arg_k_offset, int arg_has_padding, int arg_padding, int arg_has_axis, int arg_axis, double * arg_values, int * arg_values_used1, int * arg_values_used2, int * arg_values_used3, int * arg_values_used4, int * arg_values_used5, int * arg_values_used6, int * arg_values_used7, int * arg_values_used8, int * arg_values_used9, int * arg_values_used10, double * arg_frequencies, int * arg_frequencies_used1, double * arg_times, int * arg_times_used1, int * arg_first_slice, int *arg_status);
 
 /* Invoke native ShortTimeFFT stft.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.

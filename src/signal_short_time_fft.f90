@@ -1656,9 +1656,14 @@ contains
         if (axis < 1 .or. axis > rank) axis = 0
     end function fft_resolve_axis
 
-    subroutine stft_nd2_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd2_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        real(dp), intent(in) :: x(:,:) !! input signal batch
+        real(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_fft_result_3d), intent(out) :: result !! frequency and time coefficients
         integer, intent(in), optional :: axis !! signal axis, 1-based or negative
         integer, intent(in), optional :: p0 !! first slice, zero-based
@@ -1669,9 +1674,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd2_real
 
-    subroutine stft_detrend_nd2_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd2_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        real(dp), intent(in) :: x(:,:) !! input signal batch
+        real(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_fft_result_3d), intent(out) :: result !! frequency and time coefficients
         character(*), intent(in) :: detrend !! detrending mode
         integer, intent(in), optional :: axis !! signal axis, 1-based or negative
@@ -1683,9 +1693,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd2_real
 
-    subroutine stft_nd2_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd2_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        complex(dp), intent(in) :: x(:,:) !! input signal batch
+        complex(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_fft_result_3d), intent(out) :: result !! frequency and time coefficients
         integer, intent(in), optional :: axis !! signal axis, 1-based or negative
         integer, intent(in), optional :: p0 !! first slice, zero-based
@@ -1696,9 +1711,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd2_complex
 
-    subroutine stft_detrend_nd2_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd2_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        complex(dp), intent(in) :: x(:,:) !! input signal batch
+        complex(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_fft_result_3d), intent(out) :: result !! frequency and time coefficients
         character(*), intent(in) :: detrend !! detrending mode
         integer, intent(in), optional :: axis !! signal axis, 1-based or negative
@@ -1710,9 +1730,14 @@ contains
             k_offset, padding, .true., detrend)
     end subroutine stft_detrend_nd2_complex
 
-    subroutine stft_nd3_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd3_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        real(dp), intent(in) :: x(:,:,:) !! input signal batch
+        real(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_fft_result_4d), intent(out) :: result !! frequency and time coefficients
         integer, intent(in), optional :: axis !! signal axis, 1-based or negative
         integer, intent(in), optional :: p0 !! first slice, zero-based
@@ -1723,9 +1748,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd3_real
 
-    subroutine stft_detrend_nd3_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd3_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        real(dp), intent(in) :: x(:,:,:) !! input signal batch
+        real(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_fft_result_4d), intent(out) :: result !! frequency and time coefficients
         character(*), intent(in) :: detrend !! detrending mode
         integer, intent(in), optional :: axis !! signal axis, 1-based or negative
@@ -1737,9 +1767,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd3_real
 
-    subroutine stft_nd3_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd3_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        complex(dp), intent(in) :: x(:,:,:) !! input signal batch
+        complex(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_fft_result_4d), intent(out) :: result !! frequency and time coefficients
         integer, intent(in), optional :: axis !! signal axis, 1-based or negative
         integer, intent(in), optional :: p0 !! first slice, zero-based
@@ -1750,9 +1785,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd3_complex
 
-    subroutine stft_detrend_nd3_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd3_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        complex(dp), intent(in) :: x(:,:,:) !! input signal batch
+        complex(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_fft_result_4d), intent(out) :: result !! frequency and time coefficients
         character(*), intent(in) :: detrend !! detrending mode
         integer, intent(in), optional :: axis !! signal axis, 1-based or negative
@@ -1764,9 +1804,14 @@ contains
             k_offset, padding, .true., detrend)
     end subroutine stft_detrend_nd3_complex
 
-    subroutine stft_detrend_callable_nd2_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_callable_nd2_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! initialized analysis plan
-        real(dp), intent(in) :: x(:,:) !! rank-2 input samples
+        real(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_fft_result_3d), intent(out) :: result !! batch STFT coefficients
         procedure(stft_real_detrend_callback) :: detrend !! per-channel, per-slice transform
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -1779,9 +1824,14 @@ contains
             k_offset, padding, .false., real_callback=detrend)
     end subroutine stft_detrend_callable_nd2_real
 
-    subroutine stft_detrend_callable_nd2_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_callable_nd2_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! initialized analysis plan
-        complex(dp), intent(in) :: x(:,:) !! rank-2 input samples
+        complex(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_fft_result_3d), intent(out) :: result !! batch STFT coefficients
         procedure(stft_complex_detrend_callback) :: detrend !! per-channel, per-slice transform
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -1794,9 +1844,14 @@ contains
             k_offset, padding, .true., complex_callback=detrend)
     end subroutine stft_detrend_callable_nd2_complex
 
-    subroutine stft_detrend_callable_nd3_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_callable_nd3_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! initialized analysis plan
-        real(dp), intent(in) :: x(:,:,:) !! rank-3 input samples
+        real(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_fft_result_4d), intent(out) :: result !! batch STFT coefficients
         procedure(stft_real_detrend_callback) :: detrend !! per-channel, per-slice transform
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -1809,9 +1864,14 @@ contains
             k_offset, padding, .false., real_callback=detrend)
     end subroutine stft_detrend_callable_nd3_real
 
-    subroutine stft_detrend_callable_nd3_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_callable_nd3_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! initialized analysis plan
-        complex(dp), intent(in) :: x(:,:,:) !! rank-3 input samples
+        complex(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_fft_result_4d), intent(out) :: result !! batch STFT coefficients
         procedure(stft_complex_detrend_callback) :: detrend !! per-channel, per-slice transform
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -1824,10 +1884,15 @@ contains
             k_offset, padding, .true., complex_callback=detrend)
     end subroutine stft_detrend_callable_nd3_complex
 
-    subroutine stft_nd2_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend, &
+    recursive subroutine stft_nd2_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend, &
             real_callback, complex_callback)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        complex(dp), intent(in) :: x(:,:) !! batch of input signals
+        complex(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_fft_result_3d), intent(out) :: result !! 3D spectrum
         integer, intent(in), optional :: axis !! input signal dimension
         integer, intent(in), optional :: p0 !! first zero-based slice
@@ -1878,10 +1943,15 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd2_kernel
 
-    subroutine stft_nd3_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend, &
+    recursive subroutine stft_nd3_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend, &
             real_callback, complex_callback)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        complex(dp), intent(in) :: x(:,:,:) !! rank-3 input signals
+        complex(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_fft_result_4d), intent(out) :: result !! rank-4 spectrum
         integer, intent(in), optional :: axis !! signal axis, defaults to 3
         integer, intent(in), optional :: p0 !! first time slice
@@ -1954,10 +2024,18 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd3_kernel
 
-    subroutine istft_nd3_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd3_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 3; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        complex(dp), intent(in) :: s(:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:) !! shape (d1,d2,d3); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (o1,o2); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive upper sample
@@ -1973,10 +2051,18 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd3_real
 
-    subroutine istft_nd3_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd3_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 3; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        complex(dp), intent(in) :: s(:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:) !! shape (d1,d2,d3); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:) !! shape (o1,o2); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive upper sample
@@ -1992,10 +2078,18 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd3_complex
 
-    subroutine istft_nd4_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd4_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 4; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        complex(dp), intent(in) :: s(:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:) !! shape (d1,d2,d3,d4); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:) !! shape (o1,o2,o3); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive upper sample
@@ -2011,10 +2105,18 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd4_real
 
-    subroutine istft_nd4_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd4_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 4; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! transform configuration
-        complex(dp), intent(in) :: s(:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:) !! shape (d1,d2,d3,d4); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:) !! shape (o1,o2,o3); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive upper sample
@@ -2030,10 +2132,18 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd4_complex
 
-    subroutine inverse_nd3_kernel(self,s,x,status,k0,k1,p0,f_axis,t_axis)
+    recursive subroutine inverse_nd3_kernel(self,s,x,status,k0,k1,p0,f_axis,t_axis)
+        !! r = 3; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! configured plan
-        complex(dp), intent(in) :: s(:,:,:) !! multidimensional STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:) !! reconstructed samples
+        complex(dp), intent(in) :: s(:,:,:) !! shape (d1,d2,d3); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:) !! shape (o1,o2); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive end sample
@@ -2080,10 +2190,18 @@ contains
         status = short_fft_success
     end subroutine inverse_nd3_kernel
 
-    subroutine inverse_nd4_kernel(self,s,x,status,k0,k1,p0,f_axis,t_axis)
+    recursive subroutine inverse_nd4_kernel(self,s,x,status,k0,k1,p0,f_axis,t_axis)
+        !! r = 4; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! configured plan
-        complex(dp), intent(in) :: s(:,:,:,:) !! rank-4 STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:) !! rank-3 reconstructed samples
+        complex(dp), intent(in) :: s(:,:,:,:) !! shape (d1,d2,d3,d4); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:) !! shape (o1,o2,o3); reconstructed batch
         integer, intent(out) :: status !! operation status
         integer, intent(in), optional :: k0 !! first output sample
         integer, intent(in), optional :: k1 !! exclusive final sample
@@ -2133,9 +2251,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd4_kernel
 
-    subroutine spectrogram_nd2_real(self,x,result,p0,p1,padding,axis)
+    recursive subroutine spectrogram_nd2_real(self,x,result,p0,p1,padding,axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        real(dp), intent(in) :: x(:,:) !! time series
+        real(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_spectrogram_result_3d), intent(out) :: result !! squared magnitude
         integer, intent(in), optional :: p0 !! starting time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2152,9 +2275,14 @@ contains
         result%p0 = st%p0
     end subroutine spectrogram_nd2_real
 
-    subroutine spectrogram_nd2_complex(self,x,result,p0,p1,padding,axis)
+    recursive subroutine spectrogram_nd2_complex(self,x,result,p0,p1,padding,axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        complex(dp), intent(in) :: x(:,:) !! time series
+        complex(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
         type(short_time_spectrogram_result_3d), intent(out) :: result !! squared magnitude
         integer, intent(in), optional :: p0 !! starting time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2171,9 +2299,14 @@ contains
         result%p0 = st%p0
     end subroutine spectrogram_nd2_complex
 
-    subroutine spectrogram_nd3_real(self,x,result,p0,p1,padding,axis)
+    recursive subroutine spectrogram_nd3_real(self,x,result,p0,p1,padding,axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        real(dp), intent(in) :: x(:,:,:) !! time series
+        real(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_spectrogram_result_4d), intent(out) :: result !! squared magnitude
         integer, intent(in), optional :: p0 !! starting time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2190,9 +2323,14 @@ contains
         result%p0 = st%p0
     end subroutine spectrogram_nd3_real
 
-    subroutine spectrogram_nd3_complex(self,x,result,p0,p1,padding,axis)
+    recursive subroutine spectrogram_nd3_complex(self,x,result,p0,p1,padding,axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        complex(dp), intent(in) :: x(:,:,:) !! time series
+        complex(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
         type(short_time_spectrogram_result_4d), intent(out) :: result !! squared magnitude
         integer, intent(in), optional :: p0 !! starting time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2209,11 +2347,17 @@ contains
         result%p0 = st%p0
     end subroutine spectrogram_nd3_complex
 
-    subroutine cross_spectrogram_nd2_real(self,x,y,values,status,p0,p1,padding,axis)
+    recursive subroutine cross_spectrogram_nd2_real(self,x,y,values,status,p0,p1,padding,axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        real(dp), intent(in) :: x(:,:) !! first time series batch
-        real(dp), intent(in) :: y(:,:) !! second time series batch
-        complex(dp), allocatable, intent(out) :: values(:,:,:) !! cross power spectrum
+        real(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
+        real(dp), intent(in) :: y(:,:) !! shape (d1,d2); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:) !! shape (v1,v2,v3); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final time slice
@@ -2232,11 +2376,17 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd2_real
 
-    subroutine cross_spectrogram_nd2_complex(self,x,y,values,status,p0,p1,padding,axis)
+    recursive subroutine cross_spectrogram_nd2_complex(self,x,y,values,status,p0,p1,padding,axis)
+        !! r = 2; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        complex(dp), intent(in) :: x(:,:) !! first time series batch
-        complex(dp), intent(in) :: y(:,:) !! second time series batch
-        complex(dp), allocatable, intent(out) :: values(:,:,:) !! cross power spectrum
+        complex(dp), intent(in) :: x(:,:) !! shape (d1,d2); input signal batch
+        complex(dp), intent(in) :: y(:,:) !! shape (d1,d2); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:) !! shape (v1,v2,v3); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final time slice
@@ -2255,11 +2405,17 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd2_complex
 
-    subroutine cross_spectrogram_nd3_real(self,x,y,values,status,p0,p1,padding,axis)
+    recursive subroutine cross_spectrogram_nd3_real(self,x,y,values,status,p0,p1,padding,axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        real(dp), intent(in) :: x(:,:,:) !! first time series batch
-        real(dp), intent(in) :: y(:,:,:) !! second time series batch
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:) !! cross power spectrum
+        real(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
+        real(dp), intent(in) :: y(:,:,:) !! shape (d1,d2,d3); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:) !! shape (v1,v2,v3,v4); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final time slice
@@ -2278,11 +2434,17 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd3_real
 
-    subroutine cross_spectrogram_nd3_complex(self,x,y,values,status,p0,p1,padding,axis)
+    recursive subroutine cross_spectrogram_nd3_complex(self,x,y,values,status,p0,p1,padding,axis)
+        !! r = 3; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured plan
-        complex(dp), intent(in) :: x(:,:,:) !! first time series batch
-        complex(dp), intent(in) :: y(:,:,:) !! second time series batch
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:) !! cross power spectrum
+        complex(dp), intent(in) :: x(:,:,:) !! shape (d1,d2,d3); input signal batch
+        complex(dp), intent(in) :: y(:,:,:) !! shape (d1,d2,d3); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:) !! shape (v1,v2,v3,v4); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final time slice
@@ -2301,9 +2463,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd3_complex
 
-    subroutine stft_nd4_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd4_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
         type(short_time_fft_result_5d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -2314,9 +2481,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd4_real
 
-    subroutine stft_detrend_nd4_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd4_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
         type(short_time_fft_result_5d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2328,9 +2500,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd4_real
 
-    subroutine stft_nd4_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd4_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
         type(short_time_fft_result_5d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -2341,9 +2518,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd4_complex
 
-    subroutine stft_detrend_nd4_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd4_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
         type(short_time_fft_result_5d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2357,9 +2539,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd4_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd4_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
         type(short_time_fft_result_5d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2414,10 +2601,18 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd4_kernel
 
-    subroutine istft_nd5_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd5_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 5; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:) !! shape (o1,o2,o3,o4); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -2433,10 +2628,18 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd5_real
 
-    subroutine istft_nd5_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd5_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 5; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:) !! shape (o1,o2,o3,o4); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -2452,10 +2655,18 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd5_complex
 
-    subroutine inverse_nd5_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd5_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 5; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:) !! shape (o1,o2,o3,o4); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -2509,9 +2720,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd5_kernel
 
-    subroutine spectrogram_nd4_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd4_real(self, x, result, p0, p1, padding, axis)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
         type(short_time_spectrogram_result_5d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2528,9 +2744,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd4_real
 
-    subroutine spectrogram_nd4_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd4_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
         type(short_time_spectrogram_result_5d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2547,11 +2768,17 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd4_complex
 
-    subroutine cross_spectrogram_nd4_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd4_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:) !! shape (d1,d2,d3,d4); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:) !! shape (v1,v2,v3,v4,v5); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2570,11 +2797,17 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd4_real
 
-    subroutine cross_spectrogram_nd4_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd4_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 4; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:) !! shape (d1,d2,d3,d4); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:) !! shape (d1,d2,d3,d4); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:) !! shape (v1,v2,v3,v4,v5); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2593,9 +2826,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd4_complex
 
-    subroutine stft_nd5_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd5_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
         type(short_time_fft_result_6d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -2606,9 +2844,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd5_real
 
-    subroutine stft_detrend_nd5_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd5_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
         type(short_time_fft_result_6d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2620,9 +2863,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd5_real
 
-    subroutine stft_nd5_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd5_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
         type(short_time_fft_result_6d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -2633,9 +2881,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd5_complex
 
-    subroutine stft_detrend_nd5_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd5_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
         type(short_time_fft_result_6d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2649,9 +2902,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd5_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd5_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
         type(short_time_fft_result_6d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2706,10 +2964,18 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd5_kernel
 
-    subroutine istft_nd6_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd6_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 6; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:) !! shape (o1,o2,o3,o4,o5); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -2725,10 +2991,18 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd6_real
 
-    subroutine istft_nd6_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd6_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 6; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:) !! shape (o1,o2,o3,o4,o5); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -2744,10 +3018,18 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd6_complex
 
-    subroutine inverse_nd6_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd6_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 6; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:) !! shape (o1,o2,o3,o4,o5); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -2801,9 +3083,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd6_kernel
 
-    subroutine spectrogram_nd5_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd5_real(self, x, result, p0, p1, padding, axis)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
         type(short_time_spectrogram_result_6d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2820,9 +3107,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd5_real
 
-    subroutine spectrogram_nd5_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd5_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
         type(short_time_spectrogram_result_6d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2839,11 +3131,18 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd5_complex
 
-    subroutine cross_spectrogram_nd5_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd5_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6); cross-spectrogram result on
+        !! success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2862,11 +3161,18 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd5_real
 
-    subroutine cross_spectrogram_nd5_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd5_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 5; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:) !! shape (d1,d2,d3,d4,d5); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6); cross-spectrogram result on
+        !! success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -2885,9 +3191,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd5_complex
 
-    subroutine stft_nd6_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd6_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
         type(short_time_fft_result_7d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -2898,9 +3209,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd6_real
 
-    subroutine stft_detrend_nd6_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd6_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
         type(short_time_fft_result_7d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2912,9 +3228,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd6_real
 
-    subroutine stft_nd6_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd6_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
         type(short_time_fft_result_7d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -2925,9 +3246,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd6_complex
 
-    subroutine stft_detrend_nd6_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd6_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
         type(short_time_fft_result_7d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2941,9 +3267,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd6_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd6_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
         type(short_time_fft_result_7d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -2998,10 +3329,18 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd6_kernel
 
-    subroutine istft_nd7_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd7_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 7; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3017,10 +3356,18 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd7_real
 
-    subroutine istft_nd7_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd7_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 7; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3036,10 +3383,18 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd7_complex
 
-    subroutine inverse_nd7_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd7_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 7; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3093,9 +3448,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd7_kernel
 
-    subroutine spectrogram_nd6_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd6_real(self, x, result, p0, p1, padding, axis)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
         type(short_time_spectrogram_result_7d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3112,9 +3472,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd6_real
 
-    subroutine spectrogram_nd6_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd6_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
         type(short_time_spectrogram_result_7d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3131,11 +3496,18 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd6_complex
 
-    subroutine cross_spectrogram_nd6_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd6_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7); cross-spectrogram result on
+        !! success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3154,11 +3526,18 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd6_real
 
-    subroutine cross_spectrogram_nd6_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd6_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 6; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7); cross-spectrogram result on
+        !! success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3177,9 +3556,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd6_complex
 
-    subroutine stft_nd7_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd7_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
         type(short_time_fft_result_8d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -3190,9 +3574,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd7_real
 
-    subroutine stft_detrend_nd7_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd7_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
         type(short_time_fft_result_8d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3204,9 +3593,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd7_real
 
-    subroutine stft_nd7_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd7_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
         type(short_time_fft_result_8d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -3217,9 +3611,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd7_complex
 
-    subroutine stft_detrend_nd7_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd7_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
         type(short_time_fft_result_8d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3233,9 +3632,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd7_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd7_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
         type(short_time_fft_result_8d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3290,10 +3694,18 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd7_kernel
 
-    subroutine istft_nd8_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd8_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 8; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3309,10 +3721,18 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd8_real
 
-    subroutine istft_nd8_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd8_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 8; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3328,10 +3748,18 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd8_complex
 
-    subroutine inverse_nd8_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd8_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 8; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3385,9 +3813,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd8_kernel
 
-    subroutine spectrogram_nd7_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd7_real(self, x, result, p0, p1, padding, axis)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
         type(short_time_spectrogram_result_8d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3404,9 +3837,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd7_real
 
-    subroutine spectrogram_nd7_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd7_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
         type(short_time_spectrogram_result_8d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3423,11 +3861,18 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd7_complex
 
-    subroutine cross_spectrogram_nd7_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd7_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8); cross-spectrogram
+        !! result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3446,11 +3891,18 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd7_real
 
-    subroutine cross_spectrogram_nd7_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd7_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 7; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8); cross-spectrogram
+        !! result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3469,9 +3921,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd7_complex
 
-    subroutine stft_nd8_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd8_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
         type(short_time_fft_result_9d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -3482,9 +3939,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd8_real
 
-    subroutine stft_detrend_nd8_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd8_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
         type(short_time_fft_result_9d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3496,9 +3958,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd8_real
 
-    subroutine stft_nd8_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd8_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
         type(short_time_fft_result_9d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -3509,9 +3976,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd8_complex
 
-    subroutine stft_detrend_nd8_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd8_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
         type(short_time_fft_result_9d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3525,9 +3997,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd8_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd8_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
         type(short_time_fft_result_9d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3582,10 +4059,18 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd8_kernel
 
-    subroutine istft_nd9_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd9_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 9; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3601,10 +4086,18 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd9_real
 
-    subroutine istft_nd9_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd9_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 9; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3620,10 +4113,18 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd9_complex
 
-    subroutine inverse_nd9_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd9_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 9; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3677,9 +4178,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd9_kernel
 
-    subroutine spectrogram_nd8_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd8_real(self, x, result, p0, p1, padding, axis)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
         type(short_time_spectrogram_result_9d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3696,9 +4202,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd8_real
 
-    subroutine spectrogram_nd8_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd8_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
         type(short_time_spectrogram_result_9d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3715,11 +4226,18 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd8_complex
 
-    subroutine cross_spectrogram_nd8_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd8_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9); cross-spectrogram
+        !! result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3738,11 +4256,18 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd8_real
 
-    subroutine cross_spectrogram_nd8_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd8_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 8; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9); cross-spectrogram
+        !! result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3761,9 +4286,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd8_complex
 
-    subroutine stft_nd9_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd9_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
         type(short_time_fft_result_10d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -3774,9 +4304,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd9_real
 
-    subroutine stft_detrend_nd9_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd9_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
         type(short_time_fft_result_10d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3788,9 +4323,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd9_real
 
-    subroutine stft_nd9_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd9_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
         type(short_time_fft_result_10d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -3801,9 +4341,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd9_complex
 
-    subroutine stft_detrend_nd9_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd9_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
         type(short_time_fft_result_10d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3817,9 +4362,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd9_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd9_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
         type(short_time_fft_result_10d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -3875,10 +4425,18 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd9_kernel
 
-    subroutine istft_nd10_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd10_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 10; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3894,10 +4452,18 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd10_real
 
-    subroutine istft_nd10_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd10_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 10; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3913,10 +4479,18 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd10_complex
 
-    subroutine inverse_nd10_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd10_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 10; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -3970,9 +4544,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd10_kernel
 
-    subroutine spectrogram_nd9_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd9_real(self, x, result, p0, p1, padding, axis)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
         type(short_time_spectrogram_result_10d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -3989,9 +4568,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd9_real
 
-    subroutine spectrogram_nd9_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd9_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
         type(short_time_spectrogram_result_10d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4008,11 +4592,18 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd9_complex
 
-    subroutine cross_spectrogram_nd9_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd9_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10);
+        !! cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4031,11 +4622,18 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd9_real
 
-    subroutine cross_spectrogram_nd9_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd9_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 9; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10);
+        !! cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4054,9 +4652,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd9_complex
 
-    subroutine stft_nd10_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd10_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
         type(short_time_fft_result_11d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -4067,9 +4670,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd10_real
 
-    subroutine stft_detrend_nd10_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd10_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
         type(short_time_fft_result_11d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4081,9 +4689,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd10_real
 
-    subroutine stft_nd10_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd10_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
         type(short_time_fft_result_11d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -4094,9 +4707,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd10_complex
 
-    subroutine stft_detrend_nd10_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd10_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
         type(short_time_fft_result_11d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4110,9 +4728,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd10_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd10_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
         type(short_time_fft_result_11d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4168,10 +4791,18 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd10_kernel
 
-    subroutine istft_nd11_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd11_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 11; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4187,10 +4818,19 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd11_real
 
-    subroutine istft_nd11_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd11_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 11; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10); reconstructed
+        !! batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4206,10 +4846,19 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd11_complex
 
-    subroutine inverse_nd11_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd11_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 11; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10); reconstructed
+        !! batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4263,9 +4912,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd11_kernel
 
-    subroutine spectrogram_nd10_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd10_real(self, x, result, p0, p1, padding, axis)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
         type(short_time_spectrogram_result_11d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4282,9 +4936,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd10_real
 
-    subroutine spectrogram_nd10_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd10_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
         type(short_time_spectrogram_result_11d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4301,11 +4960,18 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd10_complex
 
-    subroutine cross_spectrogram_nd10_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd10_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11);
+        !! cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4324,11 +4990,18 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd10_real
 
-    subroutine cross_spectrogram_nd10_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd10_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 10; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11);
+        !! cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4347,9 +5020,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd10_complex
 
-    subroutine stft_nd11_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd11_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
         type(short_time_fft_result_12d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -4360,9 +5038,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd11_real
 
-    subroutine stft_detrend_nd11_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd11_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
         type(short_time_fft_result_12d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4374,9 +5057,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd11_real
 
-    subroutine stft_nd11_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd11_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
         type(short_time_fft_result_12d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -4387,9 +5075,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd11_complex
 
-    subroutine stft_detrend_nd11_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd11_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
         type(short_time_fft_result_12d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4403,9 +5096,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd11_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd11_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
         type(short_time_fft_result_12d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4462,10 +5160,19 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd11_kernel
 
-    subroutine istft_nd12_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd12_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 12; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11); reconstructed
+        !! batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4481,10 +5188,19 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd12_real
 
-    subroutine istft_nd12_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd12_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 12; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11);
+        !! reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4500,10 +5216,19 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd12_complex
 
-    subroutine inverse_nd12_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd12_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 12; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11);
+        !! reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4557,9 +5282,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd12_kernel
 
-    subroutine spectrogram_nd11_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd11_real(self, x, result, p0, p1, padding, axis)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
         type(short_time_spectrogram_result_12d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4576,9 +5306,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd11_real
 
-    subroutine spectrogram_nd11_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd11_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
         type(short_time_spectrogram_result_12d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4595,11 +5330,18 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd11_complex
 
-    subroutine cross_spectrogram_nd11_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd11_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12);
+        !! cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4618,11 +5360,19 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd11_real
 
-    subroutine cross_spectrogram_nd11_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd11_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 11; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11); matching second input
+        !! batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12);
+        !! cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4641,9 +5391,14 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd11_complex
 
-    subroutine stft_nd12_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd12_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
         type(short_time_fft_result_13d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -4654,9 +5409,14 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd12_real
 
-    subroutine stft_detrend_nd12_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd12_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
         type(short_time_fft_result_13d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4668,9 +5428,14 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd12_real
 
-    subroutine stft_nd12_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd12_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
         type(short_time_fft_result_13d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -4681,9 +5446,14 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd12_complex
 
-    subroutine stft_detrend_nd12_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd12_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
         type(short_time_fft_result_13d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4697,9 +5467,14 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd12_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd12_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
         type(short_time_fft_result_13d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4756,10 +5531,20 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd12_kernel
 
-    subroutine istft_nd13_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd13_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 13; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); coefficient
+        !! batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12);
+        !! reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4775,10 +5560,20 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd13_real
 
-    subroutine istft_nd13_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd13_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 13; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); coefficient
+        !! batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12);
+        !! reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4794,10 +5589,20 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd13_complex
 
-    subroutine inverse_nd13_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd13_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 13; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); coefficient
+        !! batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12);
+        !! reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -4852,9 +5657,14 @@ contains
         status = short_fft_success
     end subroutine inverse_nd13_kernel
 
-    subroutine spectrogram_nd12_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd12_real(self, x, result, p0, p1, padding, axis)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
         type(short_time_spectrogram_result_13d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4871,9 +5681,14 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd12_real
 
-    subroutine spectrogram_nd12_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd12_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
         type(short_time_spectrogram_result_13d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4890,11 +5705,19 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd12_complex
 
-    subroutine cross_spectrogram_nd12_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd12_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); matching second input
+        !! batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,
+        !! v13); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4913,11 +5736,19 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd12_real
 
-    subroutine cross_spectrogram_nd12_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd12_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 12; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); input signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12); matching second
+        !! input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,
+        !! v13); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -4936,9 +5767,15 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd12_complex
 
-    subroutine stft_nd13_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd13_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
         type(short_time_fft_result_14d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -4949,9 +5786,15 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd13_real
 
-    subroutine stft_detrend_nd13_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd13_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
         type(short_time_fft_result_14d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4963,9 +5806,15 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd13_real
 
-    subroutine stft_nd13_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd13_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
         type(short_time_fft_result_14d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -4976,9 +5825,15 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd13_complex
 
-    subroutine stft_detrend_nd13_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd13_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
         type(short_time_fft_result_14d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -4992,9 +5847,15 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd13_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd13_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
         type(short_time_fft_result_14d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -5051,10 +5912,20 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd13_kernel
 
-    subroutine istft_nd14_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd14_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 14; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14);
+        !! coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13);
+        !! reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -5070,10 +5941,20 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd14_real
 
-    subroutine istft_nd14_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd14_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 14; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14);
+        !! coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13);
+        !! reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -5089,10 +5970,20 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd14_complex
 
-    subroutine inverse_nd14_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd14_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 14; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14);
+        !! coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13);
+        !! reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -5150,9 +6041,15 @@ contains
         status = short_fft_success
     end subroutine inverse_nd14_kernel
 
-    subroutine spectrogram_nd13_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd13_real(self, x, result, p0, p1, padding, axis)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
         type(short_time_spectrogram_result_14d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -5169,9 +6066,15 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd13_real
 
-    subroutine spectrogram_nd13_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd13_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
         type(short_time_spectrogram_result_14d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -5188,11 +6091,20 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd13_complex
 
-    subroutine cross_spectrogram_nd13_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd13_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); matching second
+        !! input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,
+        !! v12,v13,v14); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -5211,11 +6123,20 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd13_real
 
-    subroutine cross_spectrogram_nd13_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd13_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 13; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); input signal
+        !! batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13); matching
+        !! second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,
+        !! v12,v13,v14); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -5234,9 +6155,15 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd13_complex
 
-    subroutine stft_nd14_real(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd14_real(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
         type(short_time_fft_result_15d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -5247,9 +6174,15 @@ contains
             k_offset, padding, .false.)
     end subroutine stft_nd14_real
 
-    subroutine stft_detrend_nd14_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd14_real(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
         type(short_time_fft_result_15d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -5261,9 +6194,15 @@ contains
             k_offset, padding, .false., detrend)
     end subroutine stft_detrend_nd14_real
 
-    subroutine stft_nd14_complex(self, x, result, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_nd14_complex(self, x, result, p0, p1, k_offset, padding, axis)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
         type(short_time_fft_result_15d), intent(out) :: result !! spectrum
         integer, intent(in), optional :: p0 !! first zero-based time slice
         integer, intent(in), optional :: p1 !! exclusive upper time slice
@@ -5274,9 +6213,15 @@ contains
             k_offset, padding, .true.)
     end subroutine stft_nd14_complex
 
-    subroutine stft_detrend_nd14_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+    recursive subroutine stft_detrend_nd14_complex(self, x, result, detrend, p0, p1, k_offset, padding, axis)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! input time series
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
         type(short_time_fft_result_15d), intent(out) :: result !! spectrum
         character(*), intent(in) :: detrend !! constant or linear segment detrending
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -5290,9 +6235,15 @@ contains
 
     ! Flatten only the batch-index traversal: each one-dimensional signal is
     ! transformed by the same verified STFT kernel as ranks one through three.
-    subroutine stft_nd14_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+    recursive subroutine stft_nd14_kernel(self, x, result, axis, p0, p1, k_offset, padding, complex_input, detrend)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! configured STFT plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! input signals
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
         type(short_time_fft_result_15d), intent(out) :: result !! output spectrum
         integer, intent(in), optional :: axis !! signal axis
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -5349,10 +6300,20 @@ contains
         result%status = short_fft_success
     end subroutine stft_nd14_kernel
 
-    subroutine istft_nd15_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd15_real(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 15; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14,d15);
+        !! coefficient batch
+        real(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,
+        !! o14); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -5368,10 +6329,20 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_nd15_real
 
-    subroutine istft_nd15_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine istft_nd15_complex(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 15; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed signal
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14,d15);
+        !! coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,
+        !! o13,o14); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -5387,10 +6358,20 @@ contains
         if (status == short_fft_success) x = z
     end subroutine istft_nd15_complex
 
-    subroutine inverse_nd15_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+    recursive subroutine inverse_nd15_kernel(self, s, x, status, k0, k1, p0, f_axis, t_axis)
+        !! r = 15; d_j = size(s,j) >= 1 for j=1..r.
+        !! f and t are resolved one-based frequency and slice axes; defaults are r-1,r.
+        !! They must be distinct; d_f = self%frequency_count(), and nt=d_t >= 1.
+        !! On success, (o1,...,o(r-1)) removes axis t and replaces axis f by ns.
+        !! nw=size(self%win); first=p0 or self%p_min; start=k0 or zero.
+        !! finish=k1 or (first+nt-1)*self%hop+nw-nw/2; ns=finish-start > 0.
+        !! The requested sample interval must lie within the coefficient support.
+        !! Output shape is specified on success; failed native outputs are not usable.
         class(short_time_fft), intent(in) :: self !! inverse transform plan
-        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! STFT coefficients
-        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! reconstructed series
+        complex(dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14,d15);
+        !! coefficient batch
+        complex(dp), allocatable, intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,
+        !! o13,o14); reconstructed batch
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -5448,9 +6429,15 @@ contains
         status = short_fft_success
     end subroutine inverse_nd15_kernel
 
-    subroutine spectrogram_nd14_real(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd14_real(self, x, result, p0, p1, padding, axis)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! signal array
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
         type(short_time_spectrogram_result_15d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -5467,9 +6454,15 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd14_real
 
-    subroutine spectrogram_nd14_complex(self, x, result, p0, p1, padding, axis)
+    recursive subroutine spectrogram_nd14_complex(self, x, result, p0, p1, padding, axis)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! signal array
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
         type(short_time_spectrogram_result_15d), intent(out) :: result !! power spectrum
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -5486,11 +6479,20 @@ contains
         result%p0 = spectrum%p0
     end subroutine spectrogram_nd14_complex
 
-    subroutine cross_spectrogram_nd14_real(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd14_real(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        real(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
+        real(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); matching
+        !! second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,
+        !! v12,v13,v14,v15); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -5509,11 +6511,20 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_nd14_real
 
-    subroutine cross_spectrogram_nd14_complex(self, x, y, values, status, p0, p1, padding, axis)
+    recursive subroutine cross_spectrogram_nd14_complex(self, x, y, values, status, p0, p1, padding, axis)
+        !! r = 14; d_j = size(x,j) >= 1 for j=1..r.
+        !! a is the resolved one-based signal axis, default r; nw=size(self%win) >= 1.
+        !! The selected extent d_a must be at least nw-nw/2; paired inputs match shape.
+        !! Successful output replaces axis a by nf=self%frequency_count() and appends
+        !! nt slice positions as its final axis; native p_range determines nt.
         class(short_time_fft), intent(in) :: self !! transform plan
-        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! first array of signals
-        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! second array of signals
-        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! cross spectrum
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14); input
+        !! signal batch
+        complex(dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (d1,d2,d3,d4,d5,d6,d7,d8,d9,d10,d11,d12,d13,d14);
+        !! matching second input batch
+        !! v_j are the successful output extents described above.
+        complex(dp), allocatable, intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,
+        !! v12,v13,v14,v15); cross-spectrogram result on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! exclusive final slice

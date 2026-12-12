@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4449 |
+| exports | 4593 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3151 |
+| array_adapters | 3295 |
 | elementwise | 1192 |
-| python | 4343 |
+| python | 4487 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4085,6 +4085,32 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_short_time_fft_bridge | create |  |  | scifort_signal_short_time_fft_create |  | signal_short_time_fft.create |
 | scifort_signal_short_time_fft_bridge | cross_spectrogram_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_complex |  | signal_short_time_fft.cross_spectrogram_complex |
 | scifort_signal_short_time_fft_bridge | cross_spectrogram_complex_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_complex_real |  | signal_short_time_fft.cross_spectrogram_complex_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd10_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd10_complex |  | signal_short_time_fft.cross_spectrogram_nd10_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd10_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd10_real |  | signal_short_time_fft.cross_spectrogram_nd10_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd11_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd11_complex |  | signal_short_time_fft.cross_spectrogram_nd11_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd11_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd11_real |  | signal_short_time_fft.cross_spectrogram_nd11_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd12_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd12_complex |  | signal_short_time_fft.cross_spectrogram_nd12_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd12_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd12_real |  | signal_short_time_fft.cross_spectrogram_nd12_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd13_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd13_complex |  | signal_short_time_fft.cross_spectrogram_nd13_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd13_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd13_real |  | signal_short_time_fft.cross_spectrogram_nd13_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd14_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd14_complex |  | signal_short_time_fft.cross_spectrogram_nd14_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd14_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd14_real |  | signal_short_time_fft.cross_spectrogram_nd14_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd2_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd2_complex |  | signal_short_time_fft.cross_spectrogram_nd2_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd2_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd2_real |  | signal_short_time_fft.cross_spectrogram_nd2_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd3_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd3_complex |  | signal_short_time_fft.cross_spectrogram_nd3_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd3_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd3_real |  | signal_short_time_fft.cross_spectrogram_nd3_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd4_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd4_complex |  | signal_short_time_fft.cross_spectrogram_nd4_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd4_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd4_real |  | signal_short_time_fft.cross_spectrogram_nd4_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd5_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd5_complex |  | signal_short_time_fft.cross_spectrogram_nd5_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd5_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd5_real |  | signal_short_time_fft.cross_spectrogram_nd5_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd6_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd6_complex |  | signal_short_time_fft.cross_spectrogram_nd6_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd6_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd6_real |  | signal_short_time_fft.cross_spectrogram_nd6_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd7_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd7_complex |  | signal_short_time_fft.cross_spectrogram_nd7_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd7_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd7_real |  | signal_short_time_fft.cross_spectrogram_nd7_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd8_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd8_complex |  | signal_short_time_fft.cross_spectrogram_nd8_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd8_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd8_real |  | signal_short_time_fft.cross_spectrogram_nd8_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd9_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd9_complex |  | signal_short_time_fft.cross_spectrogram_nd9_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_nd9_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_nd9_real |  | signal_short_time_fft.cross_spectrogram_nd9_real |
 | scifort_signal_short_time_fft_bridge | cross_spectrogram_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_real |  | signal_short_time_fft.cross_spectrogram_real |
 | scifort_signal_short_time_fft_bridge | cross_spectrogram_real_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_real_complex |  | signal_short_time_fft.cross_spectrogram_real_complex |
 | scifort_signal_short_time_fft_bridge | delta_f |  |  | scifort_signal_short_time_fft_delta_f |  | signal_short_time_fft.delta_f |
@@ -4095,6 +4121,16 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_short_time_fft_bridge | extent |  |  | scifort_signal_short_time_fft_extent |  | signal_short_time_fft.extent |
 | scifort_signal_short_time_fft_bridge | frequency_count |  |  | scifort_signal_short_time_fft_frequency_count |  | signal_short_time_fft.frequency_count |
 | scifort_signal_short_time_fft_bridge | frequency_points |  |  | scifort_signal_short_time_fft_frequency_points |  | signal_short_time_fft.frequency_points |
+| scifort_signal_short_time_fft_bridge | get_dual_win |  |  | scifort_signal_short_time_fft_get_dual_win |  | signal_short_time_fft.get_dual_win |
+| scifort_signal_short_time_fft_bridge | get_fft_mode |  |  | scifort_signal_short_time_fft_get_fft_mode |  | signal_short_time_fft.get_fft_mode |
+| scifort_signal_short_time_fft_bridge | get_fs |  |  | scifort_signal_short_time_fft_get_fs |  | signal_short_time_fft.get_fs |
+| scifort_signal_short_time_fft_bridge | get_hop |  |  | scifort_signal_short_time_fft_get_hop |  | signal_short_time_fft.get_hop |
+| scifort_signal_short_time_fft_bridge | get_mfft |  |  | scifort_signal_short_time_fft_get_mfft |  | signal_short_time_fft.get_mfft |
+| scifort_signal_short_time_fft_bridge | get_p_min |  |  | scifort_signal_short_time_fft_get_p_min |  | signal_short_time_fft.get_p_min |
+| scifort_signal_short_time_fft_bridge | get_phase_shift |  |  | scifort_signal_short_time_fft_get_phase_shift |  | signal_short_time_fft.get_phase_shift |
+| scifort_signal_short_time_fft_bridge | get_scaling |  |  | scifort_signal_short_time_fft_get_scaling |  | signal_short_time_fft.get_scaling |
+| scifort_signal_short_time_fft_bridge | get_status |  |  | scifort_signal_short_time_fft_get_status |  | signal_short_time_fft.get_status |
+| scifort_signal_short_time_fft_bridge | get_win |  |  | scifort_signal_short_time_fft_get_win |  | signal_short_time_fft.get_win |
 | scifort_signal_short_time_fft_bridge | initialize_complex |  |  | scifort_signal_short_time_fft_initialize_complex |  | signal_short_time_fft.initialize_complex |
 | scifort_signal_short_time_fft_bridge | initialize_from_dual_complex |  |  | scifort_signal_short_time_fft_initialize_from_dual_complex |  | signal_short_time_fft.initialize_from_dual_complex |
 | scifort_signal_short_time_fft_bridge | initialize_from_dual_real |  |  | scifort_signal_short_time_fft_initialize_from_dual_real |  | signal_short_time_fft.initialize_from_dual_real |
@@ -4102,6 +4138,32 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_short_time_fft_bridge | initialize_window |  |  | scifort_signal_short_time_fft_initialize_window |  | signal_short_time_fft.initialize_window |
 | scifort_signal_short_time_fft_bridge | invertible |  |  | scifort_signal_short_time_fft_invertible |  | signal_short_time_fft.invertible |
 | scifort_signal_short_time_fft_bridge | istft_complex |  |  | scifort_signal_short_time_fft_istft_complex |  | signal_short_time_fft.istft_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd10_complex |  |  | scifort_signal_short_time_fft_istft_nd10_complex |  | signal_short_time_fft.istft_nd10_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd10_real |  |  | scifort_signal_short_time_fft_istft_nd10_real |  | signal_short_time_fft.istft_nd10_real |
+| scifort_signal_short_time_fft_bridge | istft_nd11_complex |  |  | scifort_signal_short_time_fft_istft_nd11_complex |  | signal_short_time_fft.istft_nd11_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd11_real |  |  | scifort_signal_short_time_fft_istft_nd11_real |  | signal_short_time_fft.istft_nd11_real |
+| scifort_signal_short_time_fft_bridge | istft_nd12_complex |  |  | scifort_signal_short_time_fft_istft_nd12_complex |  | signal_short_time_fft.istft_nd12_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd12_real |  |  | scifort_signal_short_time_fft_istft_nd12_real |  | signal_short_time_fft.istft_nd12_real |
+| scifort_signal_short_time_fft_bridge | istft_nd13_complex |  |  | scifort_signal_short_time_fft_istft_nd13_complex |  | signal_short_time_fft.istft_nd13_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd13_real |  |  | scifort_signal_short_time_fft_istft_nd13_real |  | signal_short_time_fft.istft_nd13_real |
+| scifort_signal_short_time_fft_bridge | istft_nd14_complex |  |  | scifort_signal_short_time_fft_istft_nd14_complex |  | signal_short_time_fft.istft_nd14_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd14_real |  |  | scifort_signal_short_time_fft_istft_nd14_real |  | signal_short_time_fft.istft_nd14_real |
+| scifort_signal_short_time_fft_bridge | istft_nd15_complex |  |  | scifort_signal_short_time_fft_istft_nd15_complex |  | signal_short_time_fft.istft_nd15_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd15_real |  |  | scifort_signal_short_time_fft_istft_nd15_real |  | signal_short_time_fft.istft_nd15_real |
+| scifort_signal_short_time_fft_bridge | istft_nd3_complex |  |  | scifort_signal_short_time_fft_istft_nd3_complex |  | signal_short_time_fft.istft_nd3_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd3_real |  |  | scifort_signal_short_time_fft_istft_nd3_real |  | signal_short_time_fft.istft_nd3_real |
+| scifort_signal_short_time_fft_bridge | istft_nd4_complex |  |  | scifort_signal_short_time_fft_istft_nd4_complex |  | signal_short_time_fft.istft_nd4_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd4_real |  |  | scifort_signal_short_time_fft_istft_nd4_real |  | signal_short_time_fft.istft_nd4_real |
+| scifort_signal_short_time_fft_bridge | istft_nd5_complex |  |  | scifort_signal_short_time_fft_istft_nd5_complex |  | signal_short_time_fft.istft_nd5_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd5_real |  |  | scifort_signal_short_time_fft_istft_nd5_real |  | signal_short_time_fft.istft_nd5_real |
+| scifort_signal_short_time_fft_bridge | istft_nd6_complex |  |  | scifort_signal_short_time_fft_istft_nd6_complex |  | signal_short_time_fft.istft_nd6_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd6_real |  |  | scifort_signal_short_time_fft_istft_nd6_real |  | signal_short_time_fft.istft_nd6_real |
+| scifort_signal_short_time_fft_bridge | istft_nd7_complex |  |  | scifort_signal_short_time_fft_istft_nd7_complex |  | signal_short_time_fft.istft_nd7_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd7_real |  |  | scifort_signal_short_time_fft_istft_nd7_real |  | signal_short_time_fft.istft_nd7_real |
+| scifort_signal_short_time_fft_bridge | istft_nd8_complex |  |  | scifort_signal_short_time_fft_istft_nd8_complex |  | signal_short_time_fft.istft_nd8_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd8_real |  |  | scifort_signal_short_time_fft_istft_nd8_real |  | signal_short_time_fft.istft_nd8_real |
+| scifort_signal_short_time_fft_bridge | istft_nd9_complex |  |  | scifort_signal_short_time_fft_istft_nd9_complex |  | signal_short_time_fft.istft_nd9_complex |
+| scifort_signal_short_time_fft_bridge | istft_nd9_real |  |  | scifort_signal_short_time_fft_istft_nd9_real |  | signal_short_time_fft.istft_nd9_real |
 | scifort_signal_short_time_fft_bridge | istft_real |  |  | scifort_signal_short_time_fft_istft_real |  | signal_short_time_fft.istft_real |
 | scifort_signal_short_time_fft_bridge | k_max |  |  | scifort_signal_short_time_fft_k_max |  | signal_short_time_fft.k_max |
 | scifort_signal_short_time_fft_bridge | k_min |  |  | scifort_signal_short_time_fft_k_min |  | signal_short_time_fft.k_min |
@@ -4111,12 +4173,94 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_short_time_fft_bridge | p_num |  |  | scifort_signal_short_time_fft_p_num |  | signal_short_time_fft.p_num |
 | scifort_signal_short_time_fft_bridge | p_range |  |  | scifort_signal_short_time_fft_p_range |  | signal_short_time_fft.p_range |
 | scifort_signal_short_time_fft_bridge | spectrogram_complex |  |  | scifort_signal_short_time_fft_spectrogram_complex |  | signal_short_time_fft.spectrogram_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd10_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd10_complex |  | signal_short_time_fft.spectrogram_nd10_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd10_real |  |  | scifort_signal_short_time_fft_spectrogram_nd10_real |  | signal_short_time_fft.spectrogram_nd10_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd11_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd11_complex |  | signal_short_time_fft.spectrogram_nd11_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd11_real |  |  | scifort_signal_short_time_fft_spectrogram_nd11_real |  | signal_short_time_fft.spectrogram_nd11_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd12_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd12_complex |  | signal_short_time_fft.spectrogram_nd12_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd12_real |  |  | scifort_signal_short_time_fft_spectrogram_nd12_real |  | signal_short_time_fft.spectrogram_nd12_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd13_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd13_complex |  | signal_short_time_fft.spectrogram_nd13_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd13_real |  |  | scifort_signal_short_time_fft_spectrogram_nd13_real |  | signal_short_time_fft.spectrogram_nd13_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd14_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd14_complex |  | signal_short_time_fft.spectrogram_nd14_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd14_real |  |  | scifort_signal_short_time_fft_spectrogram_nd14_real |  | signal_short_time_fft.spectrogram_nd14_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd2_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd2_complex |  | signal_short_time_fft.spectrogram_nd2_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd2_real |  |  | scifort_signal_short_time_fft_spectrogram_nd2_real |  | signal_short_time_fft.spectrogram_nd2_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd3_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd3_complex |  | signal_short_time_fft.spectrogram_nd3_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd3_real |  |  | scifort_signal_short_time_fft_spectrogram_nd3_real |  | signal_short_time_fft.spectrogram_nd3_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd4_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd4_complex |  | signal_short_time_fft.spectrogram_nd4_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd4_real |  |  | scifort_signal_short_time_fft_spectrogram_nd4_real |  | signal_short_time_fft.spectrogram_nd4_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd5_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd5_complex |  | signal_short_time_fft.spectrogram_nd5_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd5_real |  |  | scifort_signal_short_time_fft_spectrogram_nd5_real |  | signal_short_time_fft.spectrogram_nd5_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd6_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd6_complex |  | signal_short_time_fft.spectrogram_nd6_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd6_real |  |  | scifort_signal_short_time_fft_spectrogram_nd6_real |  | signal_short_time_fft.spectrogram_nd6_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd7_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd7_complex |  | signal_short_time_fft.spectrogram_nd7_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd7_real |  |  | scifort_signal_short_time_fft_spectrogram_nd7_real |  | signal_short_time_fft.spectrogram_nd7_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd8_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd8_complex |  | signal_short_time_fft.spectrogram_nd8_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd8_real |  |  | scifort_signal_short_time_fft_spectrogram_nd8_real |  | signal_short_time_fft.spectrogram_nd8_real |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd9_complex |  |  | scifort_signal_short_time_fft_spectrogram_nd9_complex |  | signal_short_time_fft.spectrogram_nd9_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_nd9_real |  |  | scifort_signal_short_time_fft_spectrogram_nd9_real |  | signal_short_time_fft.spectrogram_nd9_real |
 | scifort_signal_short_time_fft_bridge | spectrogram_real |  |  | scifort_signal_short_time_fft_spectrogram_real |  | signal_short_time_fft.spectrogram_real |
 | scifort_signal_short_time_fft_bridge | stft_complex |  |  | scifort_signal_short_time_fft_stft_complex |  | signal_short_time_fft.stft_complex |
 | scifort_signal_short_time_fft_bridge | stft_detrend_callable_complex |  |  | scifort_signal_short_time_fft_stft_detrend_callable_complex |  | signal_short_time_fft.stft_detrend_callable_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_callable_nd2_complex |  |  | scifort_signal_short_time_fft_stft_detrend_callable_nd2_complex |  | signal_short_time_fft.stft_detrend_callable_nd2_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_callable_nd2_real |  |  | scifort_signal_short_time_fft_stft_detrend_callable_nd2_real |  | signal_short_time_fft.stft_detrend_callable_nd2_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_callable_nd3_complex |  |  | scifort_signal_short_time_fft_stft_detrend_callable_nd3_complex |  | signal_short_time_fft.stft_detrend_callable_nd3_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_callable_nd3_real |  |  | scifort_signal_short_time_fft_stft_detrend_callable_nd3_real |  | signal_short_time_fft.stft_detrend_callable_nd3_real |
 | scifort_signal_short_time_fft_bridge | stft_detrend_callable_real |  |  | scifort_signal_short_time_fft_stft_detrend_callable_real |  | signal_short_time_fft.stft_detrend_callable_real |
 | scifort_signal_short_time_fft_bridge | stft_detrend_complex |  |  | scifort_signal_short_time_fft_stft_detrend_complex |  | signal_short_time_fft.stft_detrend_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd10_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd10_complex |  | signal_short_time_fft.stft_detrend_nd10_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd10_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd10_real |  | signal_short_time_fft.stft_detrend_nd10_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd11_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd11_complex |  | signal_short_time_fft.stft_detrend_nd11_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd11_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd11_real |  | signal_short_time_fft.stft_detrend_nd11_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd12_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd12_complex |  | signal_short_time_fft.stft_detrend_nd12_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd12_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd12_real |  | signal_short_time_fft.stft_detrend_nd12_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd13_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd13_complex |  | signal_short_time_fft.stft_detrend_nd13_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd13_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd13_real |  | signal_short_time_fft.stft_detrend_nd13_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd14_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd14_complex |  | signal_short_time_fft.stft_detrend_nd14_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd14_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd14_real |  | signal_short_time_fft.stft_detrend_nd14_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd2_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd2_complex |  | signal_short_time_fft.stft_detrend_nd2_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd2_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd2_real |  | signal_short_time_fft.stft_detrend_nd2_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd3_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd3_complex |  | signal_short_time_fft.stft_detrend_nd3_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd3_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd3_real |  | signal_short_time_fft.stft_detrend_nd3_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd4_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd4_complex |  | signal_short_time_fft.stft_detrend_nd4_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd4_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd4_real |  | signal_short_time_fft.stft_detrend_nd4_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd5_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd5_complex |  | signal_short_time_fft.stft_detrend_nd5_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd5_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd5_real |  | signal_short_time_fft.stft_detrend_nd5_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd6_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd6_complex |  | signal_short_time_fft.stft_detrend_nd6_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd6_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd6_real |  | signal_short_time_fft.stft_detrend_nd6_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd7_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd7_complex |  | signal_short_time_fft.stft_detrend_nd7_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd7_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd7_real |  | signal_short_time_fft.stft_detrend_nd7_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd8_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd8_complex |  | signal_short_time_fft.stft_detrend_nd8_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd8_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd8_real |  | signal_short_time_fft.stft_detrend_nd8_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd9_complex |  |  | scifort_signal_short_time_fft_stft_detrend_nd9_complex |  | signal_short_time_fft.stft_detrend_nd9_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_nd9_real |  |  | scifort_signal_short_time_fft_stft_detrend_nd9_real |  | signal_short_time_fft.stft_detrend_nd9_real |
 | scifort_signal_short_time_fft_bridge | stft_detrend_real |  |  | scifort_signal_short_time_fft_stft_detrend_real |  | signal_short_time_fft.stft_detrend_real |
+| scifort_signal_short_time_fft_bridge | stft_nd10_complex |  |  | scifort_signal_short_time_fft_stft_nd10_complex |  | signal_short_time_fft.stft_nd10_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd10_real |  |  | scifort_signal_short_time_fft_stft_nd10_real |  | signal_short_time_fft.stft_nd10_real |
+| scifort_signal_short_time_fft_bridge | stft_nd11_complex |  |  | scifort_signal_short_time_fft_stft_nd11_complex |  | signal_short_time_fft.stft_nd11_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd11_real |  |  | scifort_signal_short_time_fft_stft_nd11_real |  | signal_short_time_fft.stft_nd11_real |
+| scifort_signal_short_time_fft_bridge | stft_nd12_complex |  |  | scifort_signal_short_time_fft_stft_nd12_complex |  | signal_short_time_fft.stft_nd12_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd12_real |  |  | scifort_signal_short_time_fft_stft_nd12_real |  | signal_short_time_fft.stft_nd12_real |
+| scifort_signal_short_time_fft_bridge | stft_nd13_complex |  |  | scifort_signal_short_time_fft_stft_nd13_complex |  | signal_short_time_fft.stft_nd13_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd13_real |  |  | scifort_signal_short_time_fft_stft_nd13_real |  | signal_short_time_fft.stft_nd13_real |
+| scifort_signal_short_time_fft_bridge | stft_nd14_complex |  |  | scifort_signal_short_time_fft_stft_nd14_complex |  | signal_short_time_fft.stft_nd14_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd14_real |  |  | scifort_signal_short_time_fft_stft_nd14_real |  | signal_short_time_fft.stft_nd14_real |
+| scifort_signal_short_time_fft_bridge | stft_nd2_complex |  |  | scifort_signal_short_time_fft_stft_nd2_complex |  | signal_short_time_fft.stft_nd2_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd2_real |  |  | scifort_signal_short_time_fft_stft_nd2_real |  | signal_short_time_fft.stft_nd2_real |
+| scifort_signal_short_time_fft_bridge | stft_nd3_complex |  |  | scifort_signal_short_time_fft_stft_nd3_complex |  | signal_short_time_fft.stft_nd3_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd3_real |  |  | scifort_signal_short_time_fft_stft_nd3_real |  | signal_short_time_fft.stft_nd3_real |
+| scifort_signal_short_time_fft_bridge | stft_nd4_complex |  |  | scifort_signal_short_time_fft_stft_nd4_complex |  | signal_short_time_fft.stft_nd4_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd4_real |  |  | scifort_signal_short_time_fft_stft_nd4_real |  | signal_short_time_fft.stft_nd4_real |
+| scifort_signal_short_time_fft_bridge | stft_nd5_complex |  |  | scifort_signal_short_time_fft_stft_nd5_complex |  | signal_short_time_fft.stft_nd5_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd5_real |  |  | scifort_signal_short_time_fft_stft_nd5_real |  | signal_short_time_fft.stft_nd5_real |
+| scifort_signal_short_time_fft_bridge | stft_nd6_complex |  |  | scifort_signal_short_time_fft_stft_nd6_complex |  | signal_short_time_fft.stft_nd6_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd6_real |  |  | scifort_signal_short_time_fft_stft_nd6_real |  | signal_short_time_fft.stft_nd6_real |
+| scifort_signal_short_time_fft_bridge | stft_nd7_complex |  |  | scifort_signal_short_time_fft_stft_nd7_complex |  | signal_short_time_fft.stft_nd7_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd7_real |  |  | scifort_signal_short_time_fft_stft_nd7_real |  | signal_short_time_fft.stft_nd7_real |
+| scifort_signal_short_time_fft_bridge | stft_nd8_complex |  |  | scifort_signal_short_time_fft_stft_nd8_complex |  | signal_short_time_fft.stft_nd8_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd8_real |  |  | scifort_signal_short_time_fft_stft_nd8_real |  | signal_short_time_fft.stft_nd8_real |
+| scifort_signal_short_time_fft_bridge | stft_nd9_complex |  |  | scifort_signal_short_time_fft_stft_nd9_complex |  | signal_short_time_fft.stft_nd9_complex |
+| scifort_signal_short_time_fft_bridge | stft_nd9_real |  |  | scifort_signal_short_time_fft_stft_nd9_real |  | signal_short_time_fft.stft_nd9_real |
 | scifort_signal_short_time_fft_bridge | stft_real |  |  | scifort_signal_short_time_fft_stft_real |  | signal_short_time_fft.stft_real |
 | scifort_signal_short_time_fft_bridge | time_points |  |  | scifort_signal_short_time_fft_time_points |  | signal_short_time_fft.time_points |
 | scifort_signal_short_time_fft_bridge | upper_border_begin |  |  | scifort_signal_short_time_fft_upper_border_begin |  | signal_short_time_fft.upper_border_begin |

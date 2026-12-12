@@ -1,5 +1,10 @@
 # Language bindings
 
+The generated [owned ShortTimeFFT interfaces](../docs/short_time_fft_c_api.md)
+cover 182 methods, including multidimensional transforms, inverse transforms,
+callback detrending and public plan properties. Their Python facade accepts
+signal ranks 1 through 14 and uses zero-based axis selection.
+
 Language bindings are intentionally not implemented as separate numerical
 libraries. They will wrap the stable C ABI declared in `include/scifort.h`.
 

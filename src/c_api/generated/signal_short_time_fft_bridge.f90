@@ -5,7 +5,33 @@ module scifort_signal_short_time_fft_bridge
     use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_associated,c_null_ptr
     use scifort_signal_short_time_fft, only: fb_owned_type_short_time_fft => short_time_fft
     use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result => short_time_fft_result
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_10d => short_time_fft_result_10d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_11d => short_time_fft_result_11d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_12d => short_time_fft_result_12d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_13d => short_time_fft_result_13d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_14d => short_time_fft_result_14d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_15d => short_time_fft_result_15d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_3d => short_time_fft_result_3d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_4d => short_time_fft_result_4d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_5d => short_time_fft_result_5d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_6d => short_time_fft_result_6d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_7d => short_time_fft_result_7d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_8d => short_time_fft_result_8d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_fft_result_9d => short_time_fft_result_9d
     use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result => short_time_spectrogram_result
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_10d => short_time_spectrogram_result_10d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_11d => short_time_spectrogram_result_11d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_12d => short_time_spectrogram_result_12d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_13d => short_time_spectrogram_result_13d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_14d => short_time_spectrogram_result_14d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_15d => short_time_spectrogram_result_15d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_3d => short_time_spectrogram_result_3d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_4d => short_time_spectrogram_result_4d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_5d => short_time_spectrogram_result_5d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_6d => short_time_spectrogram_result_6d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_7d => short_time_spectrogram_result_7d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_8d => short_time_spectrogram_result_8d
+    use scifort_signal_short_time_fft, only: fb_type_short_time_spectrogram_result_9d => short_time_spectrogram_result_9d
     implicit none
     private
     type :: fb_owned_box_short_time_fft
@@ -14,6 +40,32 @@ module scifort_signal_short_time_fft_bridge
     public :: create
     public :: cross_spectrogram_complex
     public :: cross_spectrogram_complex_real
+    public :: cross_spectrogram_nd10_complex
+    public :: cross_spectrogram_nd10_real
+    public :: cross_spectrogram_nd11_complex
+    public :: cross_spectrogram_nd11_real
+    public :: cross_spectrogram_nd12_complex
+    public :: cross_spectrogram_nd12_real
+    public :: cross_spectrogram_nd13_complex
+    public :: cross_spectrogram_nd13_real
+    public :: cross_spectrogram_nd14_complex
+    public :: cross_spectrogram_nd14_real
+    public :: cross_spectrogram_nd2_complex
+    public :: cross_spectrogram_nd2_real
+    public :: cross_spectrogram_nd3_complex
+    public :: cross_spectrogram_nd3_real
+    public :: cross_spectrogram_nd4_complex
+    public :: cross_spectrogram_nd4_real
+    public :: cross_spectrogram_nd5_complex
+    public :: cross_spectrogram_nd5_real
+    public :: cross_spectrogram_nd6_complex
+    public :: cross_spectrogram_nd6_real
+    public :: cross_spectrogram_nd7_complex
+    public :: cross_spectrogram_nd7_real
+    public :: cross_spectrogram_nd8_complex
+    public :: cross_spectrogram_nd8_real
+    public :: cross_spectrogram_nd9_complex
+    public :: cross_spectrogram_nd9_real
     public :: cross_spectrogram_real
     public :: cross_spectrogram_real_complex
     public :: delta_f
@@ -24,6 +76,16 @@ module scifort_signal_short_time_fft_bridge
     public :: extent
     public :: frequency_count
     public :: frequency_points
+    public :: get_dual_win
+    public :: get_fft_mode
+    public :: get_fs
+    public :: get_hop
+    public :: get_mfft
+    public :: get_p_min
+    public :: get_phase_shift
+    public :: get_scaling
+    public :: get_status
+    public :: get_win
     public :: initialize_complex
     public :: initialize_from_dual_complex
     public :: initialize_from_dual_real
@@ -31,6 +93,32 @@ module scifort_signal_short_time_fft_bridge
     public :: initialize_window
     public :: invertible
     public :: istft_complex
+    public :: istft_nd10_complex
+    public :: istft_nd10_real
+    public :: istft_nd11_complex
+    public :: istft_nd11_real
+    public :: istft_nd12_complex
+    public :: istft_nd12_real
+    public :: istft_nd13_complex
+    public :: istft_nd13_real
+    public :: istft_nd14_complex
+    public :: istft_nd14_real
+    public :: istft_nd15_complex
+    public :: istft_nd15_real
+    public :: istft_nd3_complex
+    public :: istft_nd3_real
+    public :: istft_nd4_complex
+    public :: istft_nd4_real
+    public :: istft_nd5_complex
+    public :: istft_nd5_real
+    public :: istft_nd6_complex
+    public :: istft_nd6_real
+    public :: istft_nd7_complex
+    public :: istft_nd7_real
+    public :: istft_nd8_complex
+    public :: istft_nd8_real
+    public :: istft_nd9_complex
+    public :: istft_nd9_real
     public :: istft_real
     public :: k_max
     public :: k_min
@@ -40,12 +128,94 @@ module scifort_signal_short_time_fft_bridge
     public :: p_num
     public :: p_range
     public :: spectrogram_complex
+    public :: spectrogram_nd10_complex
+    public :: spectrogram_nd10_real
+    public :: spectrogram_nd11_complex
+    public :: spectrogram_nd11_real
+    public :: spectrogram_nd12_complex
+    public :: spectrogram_nd12_real
+    public :: spectrogram_nd13_complex
+    public :: spectrogram_nd13_real
+    public :: spectrogram_nd14_complex
+    public :: spectrogram_nd14_real
+    public :: spectrogram_nd2_complex
+    public :: spectrogram_nd2_real
+    public :: spectrogram_nd3_complex
+    public :: spectrogram_nd3_real
+    public :: spectrogram_nd4_complex
+    public :: spectrogram_nd4_real
+    public :: spectrogram_nd5_complex
+    public :: spectrogram_nd5_real
+    public :: spectrogram_nd6_complex
+    public :: spectrogram_nd6_real
+    public :: spectrogram_nd7_complex
+    public :: spectrogram_nd7_real
+    public :: spectrogram_nd8_complex
+    public :: spectrogram_nd8_real
+    public :: spectrogram_nd9_complex
+    public :: spectrogram_nd9_real
     public :: spectrogram_real
     public :: stft_complex
     public :: stft_detrend_callable_complex
+    public :: stft_detrend_callable_nd2_complex
+    public :: stft_detrend_callable_nd2_real
+    public :: stft_detrend_callable_nd3_complex
+    public :: stft_detrend_callable_nd3_real
     public :: stft_detrend_callable_real
     public :: stft_detrend_complex
+    public :: stft_detrend_nd10_complex
+    public :: stft_detrend_nd10_real
+    public :: stft_detrend_nd11_complex
+    public :: stft_detrend_nd11_real
+    public :: stft_detrend_nd12_complex
+    public :: stft_detrend_nd12_real
+    public :: stft_detrend_nd13_complex
+    public :: stft_detrend_nd13_real
+    public :: stft_detrend_nd14_complex
+    public :: stft_detrend_nd14_real
+    public :: stft_detrend_nd2_complex
+    public :: stft_detrend_nd2_real
+    public :: stft_detrend_nd3_complex
+    public :: stft_detrend_nd3_real
+    public :: stft_detrend_nd4_complex
+    public :: stft_detrend_nd4_real
+    public :: stft_detrend_nd5_complex
+    public :: stft_detrend_nd5_real
+    public :: stft_detrend_nd6_complex
+    public :: stft_detrend_nd6_real
+    public :: stft_detrend_nd7_complex
+    public :: stft_detrend_nd7_real
+    public :: stft_detrend_nd8_complex
+    public :: stft_detrend_nd8_real
+    public :: stft_detrend_nd9_complex
+    public :: stft_detrend_nd9_real
     public :: stft_detrend_real
+    public :: stft_nd10_complex
+    public :: stft_nd10_real
+    public :: stft_nd11_complex
+    public :: stft_nd11_real
+    public :: stft_nd12_complex
+    public :: stft_nd12_real
+    public :: stft_nd13_complex
+    public :: stft_nd13_real
+    public :: stft_nd14_complex
+    public :: stft_nd14_real
+    public :: stft_nd2_complex
+    public :: stft_nd2_real
+    public :: stft_nd3_complex
+    public :: stft_nd3_real
+    public :: stft_nd4_complex
+    public :: stft_nd4_real
+    public :: stft_nd5_complex
+    public :: stft_nd5_real
+    public :: stft_nd6_complex
+    public :: stft_nd6_real
+    public :: stft_nd7_complex
+    public :: stft_nd7_real
+    public :: stft_nd8_complex
+    public :: stft_nd8_real
+    public :: stft_nd9_complex
+    public :: stft_nd9_real
     public :: stft_real
     public :: time_points
     public :: upper_border_begin
@@ -1596,4 +1766,16592 @@ contains
         if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2)=fb_capacity_values
         status=0
     end subroutine cross_spectrogram_complex_real
+    recursive subroutine stft_nd2_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_3d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd2_real
+    recursive subroutine stft_nd2_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_3d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd2_complex
+    recursive subroutine stft_nd3_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_4d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd3_real
+    recursive subroutine stft_nd3_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_4d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd3_complex
+    recursive subroutine stft_nd4_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_5d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4, &
+            & 1:values_used5)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd4_real
+    recursive subroutine stft_nd4_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_5d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4, &
+            & 1:values_used5)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd4_complex
+    recursive subroutine stft_nd5_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_6d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd5_real
+    recursive subroutine stft_nd5_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_6d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd5_complex
+    recursive subroutine stft_nd6_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_7d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd6_real
+    recursive subroutine stft_nd6_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_7d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd6_complex
+    recursive subroutine stft_nd7_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        values_used8,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_8d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd7_real
+    recursive subroutine stft_nd7_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_8d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd7_complex
+    recursive subroutine stft_nd8_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        values_used8,values_used9,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8); input or reconstructed
+        !! batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_9d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd8_real
+    recursive subroutine stft_nd8_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8); input or
+        !! reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_9d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd8_complex
+    recursive subroutine stft_nd9_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        values_used8,values_used9,values_used10,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9); input or
+        !! reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10);
+        !! native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_10d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd9_real
+    recursive subroutine stft_nd9_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,frequencies,frequencies_used1, &
+        times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9); input or
+        !! reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10);
+        !! native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_10d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd9_complex
+    recursive subroutine stft_nd10_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        values_used8,values_used9,values_used10,values_used11,frequencies,frequencies_used1, &
+        times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10); input or
+        !! reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,
+        !! values_capacity11); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_11d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd10_real
+    recursive subroutine stft_nd10_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10); input
+        !! or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,
+        !! values_capacity11); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_11d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd10_complex
+    recursive subroutine stft_nd11_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        values_used8,values_used9,values_used10,values_used11,values_used12,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11);
+        !! input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_12d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11, &
+            & 1:values_used12)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd11_real
+    recursive subroutine stft_nd11_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_12d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11, &
+            & 1:values_used12)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd11_complex
+    recursive subroutine stft_nd12_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        values_used8,values_used9,values_used10,values_used11,values_used12,values_used13, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,
+        !! n_x12); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_13d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd12_real
+    recursive subroutine stft_nd12_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_13d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd12_complex
+    recursive subroutine stft_nd13_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        values_used8,values_used9,values_used10,values_used11,values_used12,values_used13, &
+        values_used14,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_14d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+            values_used14=size(fb_result%values,14)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd13_real
+    recursive subroutine stft_nd13_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_14d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+            values_used14=size(fb_result%values,14)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd13_complex
+    recursive subroutine stft_nd14_real(self,x,p0,p1,k_offset,padding,axis,values,values_used1, &
+        values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+        values_used8,values_used9,values_used10,values_used11,values_used12,values_used13, &
+        values_used14,values_used15,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_x14 = size(x,14)
+        !! @require n_x14 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension values_capacity15 = size(values,15)
+        !! @require values_capacity15 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13,n_x14); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15); native
+        !! values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        integer, intent(out) :: values_used15 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_15d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        values_used15=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+            values_used14=size(fb_result%values,14)
+            values_used15=size(fb_result%values,15)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14, &
+            & values_used15])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14,1:values_used15)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd14_real
+    recursive subroutine stft_nd14_complex(self,x,p0,p1,k_offset,padding,axis,values, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14,values_used15,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native stft on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_x14 = size(x,14)
+        !! @require n_x14 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension values_capacity15 = size(values,15)
+        !! @require values_capacity15 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13,n_x14); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15); native
+        !! values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        integer, intent(out) :: values_used15 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_15d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        values_used15=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+            values_used14=size(fb_result%values,14)
+            values_used15=size(fb_result%values,15)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14, &
+            & values_used15])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14,1:values_used15)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_nd14_complex
+    recursive subroutine stft_detrend_callable_nd2_real(self,x,detrend,p0,p1,k_offset,padding, &
+        axis,values,values_used1,values_used2,values_used3,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        procedure(fb_pair_real_1) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        integer :: fb_callback_failure
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_owned_type_short_time_fft), allocatable :: fb_work_self
+        integer :: fb_allocation_self
+        type(fb_type_short_time_fft_result_3d) :: fb_result
+        fb_callback_failure=0
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=8
+        allocate(fb_work_self,source=fb_object_self%value,stat=fb_allocation_self)
+        if (fb_allocation_self/=0) return
+        status=0
+        call fb_work_self%stft_detrend( &
+            x=x, &
+            detrend=fb_adapter_detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        if (fb_callback_failure/=0) then
+            status=fb_callback_failure
+            return
+        end if
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    contains
+        recursive subroutine fb_adapter_detrend(fb_values)
+            !! n1=size(fb_values,1)>=0
+            real(dp), intent(inout) :: fb_values(:) !! shape (n1); values
+            real(dp), allocatable :: fb_output(:)
+            integer :: fb_allocation_status
+            if (fb_callback_failure/=0) return
+            allocate(fb_output,mold=fb_values,stat=fb_allocation_status)
+            if (fb_allocation_status/=0) then
+                fb_callback_failure=9
+                return
+            end if
+            call detrend(fb_values,fb_output)
+            fb_values=fb_output
+        end subroutine fb_adapter_detrend
+    end subroutine stft_detrend_callable_nd2_real
+    recursive subroutine stft_detrend_callable_nd2_complex(self,x,detrend,p0,p1,k_offset, &
+        padding,axis,values,values_used1,values_used2,values_used3,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        procedure(fb_pair_complex_1) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        integer :: fb_callback_failure
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_owned_type_short_time_fft), allocatable :: fb_work_self
+        integer :: fb_allocation_self
+        type(fb_type_short_time_fft_result_3d) :: fb_result
+        fb_callback_failure=0
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=8
+        allocate(fb_work_self,source=fb_object_self%value,stat=fb_allocation_self)
+        if (fb_allocation_self/=0) return
+        status=0
+        call fb_work_self%stft_detrend( &
+            x=x, &
+            detrend=fb_adapter_detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        if (fb_callback_failure/=0) then
+            status=fb_callback_failure
+            return
+        end if
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    contains
+        recursive subroutine fb_adapter_detrend(fb_values)
+            !! n1=size(fb_values,1)>=0
+            complex(dp), intent(inout) :: fb_values(:) !! shape (n1); values
+            complex(dp), allocatable :: fb_output(:)
+            integer :: fb_allocation_status
+            if (fb_callback_failure/=0) return
+            allocate(fb_output,mold=fb_values,stat=fb_allocation_status)
+            if (fb_allocation_status/=0) then
+                fb_callback_failure=9
+                return
+            end if
+            call detrend(fb_values,fb_output)
+            fb_values=fb_output
+        end subroutine fb_adapter_detrend
+    end subroutine stft_detrend_callable_nd2_complex
+    recursive subroutine stft_detrend_callable_nd3_real(self,x,detrend,p0,p1,k_offset,padding, &
+        axis,values,values_used1,values_used2,values_used3,values_used4,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        procedure(fb_pair_real_1) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        integer :: fb_callback_failure
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_owned_type_short_time_fft), allocatable :: fb_work_self
+        integer :: fb_allocation_self
+        type(fb_type_short_time_fft_result_4d) :: fb_result
+        fb_callback_failure=0
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=8
+        allocate(fb_work_self,source=fb_object_self%value,stat=fb_allocation_self)
+        if (fb_allocation_self/=0) return
+        status=0
+        call fb_work_self%stft_detrend( &
+            x=x, &
+            detrend=fb_adapter_detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        if (fb_callback_failure/=0) then
+            status=fb_callback_failure
+            return
+        end if
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    contains
+        recursive subroutine fb_adapter_detrend(fb_values)
+            !! n1=size(fb_values,1)>=0
+            real(dp), intent(inout) :: fb_values(:) !! shape (n1); values
+            real(dp), allocatable :: fb_output(:)
+            integer :: fb_allocation_status
+            if (fb_callback_failure/=0) return
+            allocate(fb_output,mold=fb_values,stat=fb_allocation_status)
+            if (fb_allocation_status/=0) then
+                fb_callback_failure=9
+                return
+            end if
+            call detrend(fb_values,fb_output)
+            fb_values=fb_output
+        end subroutine fb_adapter_detrend
+    end subroutine stft_detrend_callable_nd3_real
+    recursive subroutine stft_detrend_callable_nd3_complex(self,x,detrend,p0,p1,k_offset, &
+        padding,axis,values,values_used1,values_used2,values_used3,values_used4,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        procedure(fb_pair_complex_1) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        integer :: fb_callback_failure
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_owned_type_short_time_fft), allocatable :: fb_work_self
+        integer :: fb_allocation_self
+        type(fb_type_short_time_fft_result_4d) :: fb_result
+        fb_callback_failure=0
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=8
+        allocate(fb_work_self,source=fb_object_self%value,stat=fb_allocation_self)
+        if (fb_allocation_self/=0) return
+        status=0
+        call fb_work_self%stft_detrend( &
+            x=x, &
+            detrend=fb_adapter_detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        if (fb_callback_failure/=0) then
+            status=fb_callback_failure
+            return
+        end if
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    contains
+        recursive subroutine fb_adapter_detrend(fb_values)
+            !! n1=size(fb_values,1)>=0
+            complex(dp), intent(inout) :: fb_values(:) !! shape (n1); values
+            complex(dp), allocatable :: fb_output(:)
+            integer :: fb_allocation_status
+            if (fb_callback_failure/=0) return
+            allocate(fb_output,mold=fb_values,stat=fb_allocation_status)
+            if (fb_allocation_status/=0) then
+                fb_callback_failure=9
+                return
+            end if
+            call detrend(fb_values,fb_output)
+            fb_values=fb_output
+        end subroutine fb_adapter_detrend
+    end subroutine stft_detrend_callable_nd3_complex
+    recursive subroutine stft_detrend_nd2_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_3d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd2_real
+    recursive subroutine stft_detrend_nd2_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_3d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd2_complex
+    recursive subroutine stft_detrend_nd3_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_4d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd3_real
+    recursive subroutine stft_detrend_nd3_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_4d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd3_complex
+    recursive subroutine stft_detrend_nd4_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_5d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4, &
+            & 1:values_used5)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd4_real
+    recursive subroutine stft_detrend_nd4_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_5d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4, &
+            & 1:values_used5)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd4_complex
+    recursive subroutine stft_detrend_nd5_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_6d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd5_real
+    recursive subroutine stft_detrend_nd5_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_6d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd5_complex
+    recursive subroutine stft_detrend_nd6_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_7d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd6_real
+    recursive subroutine stft_detrend_nd6_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_7d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd6_complex
+    recursive subroutine stft_detrend_nd7_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_8d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd7_real
+    recursive subroutine stft_detrend_nd7_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_8d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd7_complex
+    recursive subroutine stft_detrend_nd8_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8); input or reconstructed
+        !! batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_9d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd8_real
+    recursive subroutine stft_detrend_nd8_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8); input or
+        !! reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_9d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd8_complex
+    recursive subroutine stft_detrend_nd9_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,frequencies,frequencies_used1, &
+        times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9); input or
+        !! reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10);
+        !! native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_10d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd9_real
+    recursive subroutine stft_detrend_nd9_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,frequencies,frequencies_used1, &
+        times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9); input or
+        !! reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10);
+        !! native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_10d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd9_complex
+    recursive subroutine stft_detrend_nd10_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10); input or
+        !! reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,
+        !! values_capacity11); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_11d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd10_real
+    recursive subroutine stft_detrend_nd10_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10); input
+        !! or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,
+        !! values_capacity11); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_11d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd10_complex
+    recursive subroutine stft_detrend_nd11_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11);
+        !! input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_12d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11, &
+            & 1:values_used12)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd11_real
+    recursive subroutine stft_detrend_nd11_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_12d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11, &
+            & 1:values_used12)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd11_complex
+    recursive subroutine stft_detrend_nd12_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,
+        !! n_x12); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_13d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd12_real
+    recursive subroutine stft_detrend_nd12_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_13d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd12_complex
+    recursive subroutine stft_detrend_nd13_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_14d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+            values_used14=size(fb_result%values,14)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd13_real
+    recursive subroutine stft_detrend_nd13_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14); native values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_14d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+            values_used14=size(fb_result%values,14)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd13_complex
+    recursive subroutine stft_detrend_nd14_real(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14,values_used15,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_x14 = size(x,14)
+        !! @require n_x14 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension values_capacity15 = size(values,15)
+        !! @require values_capacity15 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13,n_x14); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15); native
+        !! values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        integer, intent(out) :: values_used15 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_15d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        values_used15=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+            values_used14=size(fb_result%values,14)
+            values_used15=size(fb_result%values,15)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14, &
+            & values_used15])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14,1:values_used15)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd14_real
+    recursive subroutine stft_detrend_nd14_complex(self,x,detrend,p0,p1,k_offset,padding,axis, &
+        values,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14,values_used15,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native stft_detrend on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_x14 = size(x,14)
+        !! @require n_x14 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension values_capacity15 = size(values,15)
+        !! @require values_capacity15 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13,n_x14); input or reconstructed batch
+        character(len=*), intent(in) :: detrend !! built-in trend or synchronous slice transform
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        integer, intent(in), optional :: k_offset !! sample offset
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15); native
+        !! values
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        integer, intent(out) :: values_used15 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_fft_result_15d) :: fb_result
+        values=0
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        values_used15=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%stft_detrend( &
+            x=x, &
+            detrend=detrend, &
+            p0=p0, &
+            p1=p1, &
+            k_offset=k_offset, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%values)) then
+            values_used1=size(fb_result%values,1)
+            values_used2=size(fb_result%values,2)
+            values_used3=size(fb_result%values,3)
+            values_used4=size(fb_result%values,4)
+            values_used5=size(fb_result%values,5)
+            values_used6=size(fb_result%values,6)
+            values_used7=size(fb_result%values,7)
+            values_used8=size(fb_result%values,8)
+            values_used9=size(fb_result%values,9)
+            values_used10=size(fb_result%values,10)
+            values_used11=size(fb_result%values,11)
+            values_used12=size(fb_result%values,12)
+            values_used13=size(fb_result%values,13)
+            values_used14=size(fb_result%values,14)
+            values_used15=size(fb_result%values,15)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14, &
+            & values_used15])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14,1:values_used15)=fb_result%values
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine stft_detrend_nd14_complex
+    recursive subroutine istft_nd3_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:) !! shape (n_s1,n_s2,n_s3); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:) !! shape (x_capacity1,x_capacity2); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2)=fb_capacity_x
+        status=0
+    end subroutine istft_nd3_real
+    recursive subroutine istft_nd3_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:) !! shape (n_s1,n_s2,n_s3); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:) !! shape (x_capacity1,x_capacity2); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2)=fb_capacity_x
+        status=0
+    end subroutine istft_nd3_complex
+    recursive subroutine istft_nd4_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3)=fb_capacity_x
+        status=0
+    end subroutine istft_nd4_real
+    recursive subroutine istft_nd4_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3)=fb_capacity_x
+        status=0
+    end subroutine istft_nd4_complex
+    recursive subroutine istft_nd5_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4); input or reconstructed
+        !! batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4)=fb_capacity_x
+        status=0
+    end subroutine istft_nd5_real
+    recursive subroutine istft_nd5_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4); input or
+        !! reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4)=fb_capacity_x
+        status=0
+    end subroutine istft_nd5_complex
+    recursive subroutine istft_nd6_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5); input or
+        !! reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5)=fb_capacity_x
+        status=0
+    end subroutine istft_nd6_real
+    recursive subroutine istft_nd6_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5); input
+        !! or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5)=fb_capacity_x
+        status=0
+    end subroutine istft_nd6_complex
+    recursive subroutine istft_nd7_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6)=fb_capacity_x
+        status=0
+    end subroutine istft_nd7_real
+    recursive subroutine istft_nd7_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6)=fb_capacity_x
+        status=0
+    end subroutine istft_nd7_complex
+    recursive subroutine istft_nd8_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6,x_used7)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6,x_capacity7); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7)=fb_capacity_x
+        status=0
+    end subroutine istft_nd8_real
+    recursive subroutine istft_nd8_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6,x_used7)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6,x_capacity7); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7)=fb_capacity_x
+        status=0
+    end subroutine istft_nd8_complex
+    recursive subroutine istft_nd9_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6,x_used7,x_used8)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9); coefficient
+        !! batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6,x_capacity7,x_capacity8); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7, &
+            & 1:x_used8)=fb_capacity_x
+        status=0
+    end subroutine istft_nd9_real
+    recursive subroutine istft_nd9_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9); coefficient
+        !! batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6,x_capacity7,x_capacity8); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7, &
+            & 1:x_used8)=fb_capacity_x
+        status=0
+    end subroutine istft_nd9_complex
+    recursive subroutine istft_nd10_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10);
+        !! coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6,x_capacity7,x_capacity8,x_capacity9); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8, &
+            & 1:x_used9)=fb_capacity_x
+        status=0
+    end subroutine istft_nd10_real
+    recursive subroutine istft_nd10_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10);
+        !! coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6,x_capacity7,x_capacity8,x_capacity9); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8, &
+            & 1:x_used9)=fb_capacity_x
+        status=0
+    end subroutine istft_nd10_complex
+    recursive subroutine istft_nd11_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,
+        !! n_s11); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,x_capacity5,
+        !! x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10)=fb_capacity_x
+        status=0
+    end subroutine istft_nd11_real
+    recursive subroutine istft_nd11_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,
+        !! n_s11); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10)=fb_capacity_x
+        status=0
+    end subroutine istft_nd11_complex
+    recursive subroutine istft_nd12_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension n_s12 = size(s,12)
+        !! @require n_s12 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        !! @dimension x_capacity11 = size(x,11)
+        !! @require x_capacity11 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,
+        !! n_s11,n_s12); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        integer, intent(out) :: x_used11 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x_used11=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+            x_used11=size(fb_capacity_x,11)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10,1:x_used11)=fb_capacity_x
+        status=0
+    end subroutine istft_nd12_real
+    recursive subroutine istft_nd12_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension n_s12 = size(s,12)
+        !! @require n_s12 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        !! @dimension x_capacity11 = size(x,11)
+        !! @require x_capacity11 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,
+        !! n_s11,n_s12); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        integer, intent(out) :: x_used11 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x_used11=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+            x_used11=size(fb_capacity_x,11)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10,1:x_used11)=fb_capacity_x
+        status=0
+    end subroutine istft_nd12_complex
+    recursive subroutine istft_nd13_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11,x_used12)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension n_s12 = size(s,12)
+        !! @require n_s12 >= 0
+        !! @dimension n_s13 = size(s,13)
+        !! @require n_s13 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        !! @dimension x_capacity11 = size(x,11)
+        !! @require x_capacity11 >= 0
+        !! @dimension x_capacity12 = size(x,12)
+        !! @require x_capacity12 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,
+        !! n_s11,n_s12,n_s13); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12); input or
+        !! reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        integer, intent(out) :: x_used11 !! used extent
+        integer, intent(out) :: x_used12 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x_used11=0
+        x_used12=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+            x_used11=size(fb_capacity_x,11)
+            x_used12=size(fb_capacity_x,12)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11, &
+            & x_used12])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10,1:x_used11,1:x_used12)=fb_capacity_x
+        status=0
+    end subroutine istft_nd13_real
+    recursive subroutine istft_nd13_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11, &
+        x_used12)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension n_s12 = size(s,12)
+        !! @require n_s12 >= 0
+        !! @dimension n_s13 = size(s,13)
+        !! @require n_s13 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        !! @dimension x_capacity11 = size(x,11)
+        !! @require x_capacity11 >= 0
+        !! @dimension x_capacity12 = size(x,12)
+        !! @require x_capacity12 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,
+        !! n_s11,n_s12,n_s13); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12); input or
+        !! reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        integer, intent(out) :: x_used11 !! used extent
+        integer, intent(out) :: x_used12 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x_used11=0
+        x_used12=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+            x_used11=size(fb_capacity_x,11)
+            x_used12=size(fb_capacity_x,12)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11, &
+            & x_used12])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10,1:x_used11,1:x_used12)=fb_capacity_x
+        status=0
+    end subroutine istft_nd13_complex
+    recursive subroutine istft_nd14_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11,x_used12, &
+        x_used13)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension n_s12 = size(s,12)
+        !! @require n_s12 >= 0
+        !! @dimension n_s13 = size(s,13)
+        !! @require n_s13 >= 0
+        !! @dimension n_s14 = size(s,14)
+        !! @require n_s14 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        !! @dimension x_capacity11 = size(x,11)
+        !! @require x_capacity11 >= 0
+        !! @dimension x_capacity12 = size(x,12)
+        !! @require x_capacity12 >= 0
+        !! @dimension x_capacity13 = size(x,13)
+        !! @require x_capacity13 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,
+        !! n_s11,n_s12,n_s13,n_s14); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13); input
+        !! or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        integer, intent(out) :: x_used11 !! used extent
+        integer, intent(out) :: x_used12 !! used extent
+        integer, intent(out) :: x_used13 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x_used11=0
+        x_used12=0
+        x_used13=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+            x_used11=size(fb_capacity_x,11)
+            x_used12=size(fb_capacity_x,12)
+            x_used13=size(fb_capacity_x,13)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11,x_used12, &
+            & x_used13])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10,1:x_used11,1:x_used12,1:x_used13)=fb_capacity_x
+        status=0
+    end subroutine istft_nd14_real
+    recursive subroutine istft_nd14_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11, &
+        x_used12,x_used13)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension n_s12 = size(s,12)
+        !! @require n_s12 >= 0
+        !! @dimension n_s13 = size(s,13)
+        !! @require n_s13 >= 0
+        !! @dimension n_s14 = size(s,14)
+        !! @require n_s14 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        !! @dimension x_capacity11 = size(x,11)
+        !! @require x_capacity11 >= 0
+        !! @dimension x_capacity12 = size(x,12)
+        !! @require x_capacity12 >= 0
+        !! @dimension x_capacity13 = size(x,13)
+        !! @require x_capacity13 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,n_s10,
+        !! n_s11,n_s12,n_s13,n_s14); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13); input
+        !! or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        integer, intent(out) :: x_used11 !! used extent
+        integer, intent(out) :: x_used12 !! used extent
+        integer, intent(out) :: x_used13 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x_used11=0
+        x_used12=0
+        x_used13=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+            x_used11=size(fb_capacity_x,11)
+            x_used12=size(fb_capacity_x,12)
+            x_used13=size(fb_capacity_x,13)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11,x_used12, &
+            & x_used13])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10,1:x_used11,1:x_used12,1:x_used13)=fb_capacity_x
+        status=0
+    end subroutine istft_nd14_complex
+    recursive subroutine istft_nd15_real(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1,x_used2, &
+        x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11,x_used12, &
+        x_used13,x_used14)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension n_s12 = size(s,12)
+        !! @require n_s12 >= 0
+        !! @dimension n_s13 = size(s,13)
+        !! @require n_s13 >= 0
+        !! @dimension n_s14 = size(s,14)
+        !! @require n_s14 >= 0
+        !! @dimension n_s15 = size(s,15)
+        !! @require n_s15 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        !! @dimension x_capacity11 = size(x,11)
+        !! @require x_capacity11 >= 0
+        !! @dimension x_capacity12 = size(x,12)
+        !! @require x_capacity12 >= 0
+        !! @dimension x_capacity13 = size(x,13)
+        !! @require x_capacity13 >= 0
+        !! @dimension x_capacity14 = size(x,14)
+        !! @require x_capacity14 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,
+        !! n_s10,n_s11,n_s12,n_s13,n_s14,n_s15); coefficient batch
+        real(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13,
+        !! x_capacity14); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        integer, intent(out) :: x_used11 !! used extent
+        integer, intent(out) :: x_used12 !! used extent
+        integer, intent(out) :: x_used13 !! used extent
+        integer, intent(out) :: x_used14 !! used extent
+        real(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x_used11=0
+        x_used12=0
+        x_used13=0
+        x_used14=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+            x_used11=size(fb_capacity_x,11)
+            x_used12=size(fb_capacity_x,12)
+            x_used13=size(fb_capacity_x,13)
+            x_used14=size(fb_capacity_x,14)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11,x_used12, &
+            & x_used13,x_used14])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10,1:x_used11,1:x_used12,1:x_used13,1:x_used14)=fb_capacity_x
+        status=0
+    end subroutine istft_nd15_real
+    recursive subroutine istft_nd15_complex(self,s,x,status,k0,k1,p0,f_axis,t_axis,x_used1, &
+        x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11, &
+        x_used12,x_used13,x_used14)
+        !! Invoke native istft on a fixed-rank batch.
+        !! @dimension n_s1 = size(s,1)
+        !! @require n_s1 >= 0
+        !! @dimension n_s2 = size(s,2)
+        !! @require n_s2 >= 0
+        !! @dimension n_s3 = size(s,3)
+        !! @require n_s3 >= 0
+        !! @dimension n_s4 = size(s,4)
+        !! @require n_s4 >= 0
+        !! @dimension n_s5 = size(s,5)
+        !! @require n_s5 >= 0
+        !! @dimension n_s6 = size(s,6)
+        !! @require n_s6 >= 0
+        !! @dimension n_s7 = size(s,7)
+        !! @require n_s7 >= 0
+        !! @dimension n_s8 = size(s,8)
+        !! @require n_s8 >= 0
+        !! @dimension n_s9 = size(s,9)
+        !! @require n_s9 >= 0
+        !! @dimension n_s10 = size(s,10)
+        !! @require n_s10 >= 0
+        !! @dimension n_s11 = size(s,11)
+        !! @require n_s11 >= 0
+        !! @dimension n_s12 = size(s,12)
+        !! @require n_s12 >= 0
+        !! @dimension n_s13 = size(s,13)
+        !! @require n_s13 >= 0
+        !! @dimension n_s14 = size(s,14)
+        !! @require n_s14 >= 0
+        !! @dimension n_s15 = size(s,15)
+        !! @require n_s15 >= 0
+        !! @dimension x_capacity1 = size(x,1)
+        !! @require x_capacity1 >= 0
+        !! @dimension x_capacity2 = size(x,2)
+        !! @require x_capacity2 >= 0
+        !! @dimension x_capacity3 = size(x,3)
+        !! @require x_capacity3 >= 0
+        !! @dimension x_capacity4 = size(x,4)
+        !! @require x_capacity4 >= 0
+        !! @dimension x_capacity5 = size(x,5)
+        !! @require x_capacity5 >= 0
+        !! @dimension x_capacity6 = size(x,6)
+        !! @require x_capacity6 >= 0
+        !! @dimension x_capacity7 = size(x,7)
+        !! @require x_capacity7 >= 0
+        !! @dimension x_capacity8 = size(x,8)
+        !! @require x_capacity8 >= 0
+        !! @dimension x_capacity9 = size(x,9)
+        !! @require x_capacity9 >= 0
+        !! @dimension x_capacity10 = size(x,10)
+        !! @require x_capacity10 >= 0
+        !! @dimension x_capacity11 = size(x,11)
+        !! @require x_capacity11 >= 0
+        !! @dimension x_capacity12 = size(x,12)
+        !! @require x_capacity12 >= 0
+        !! @dimension x_capacity13 = size(x,13)
+        !! @require x_capacity13 >= 0
+        !! @dimension x_capacity14 = size(x,14)
+        !! @require x_capacity14 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: s(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_s1,n_s2,n_s3,n_s4,n_s5,n_s6,n_s7,n_s8,n_s9,
+        !! n_s10,n_s11,n_s12,n_s13,n_s14,n_s15); coefficient batch
+        complex(kind=dp), intent(out) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (x_capacity1,x_capacity2,x_capacity3,x_capacity4,
+        !! x_capacity5,x_capacity6,x_capacity7,x_capacity8,x_capacity9,x_capacity10,x_capacity11,x_capacity12,x_capacity13,
+        !! x_capacity14); input or reconstructed batch
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: k0 !! inclusive first output sample
+        integer, intent(in), optional :: k1 !! exclusive final output sample
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: f_axis !! one-based or negative frequency axis
+        integer, intent(in), optional :: t_axis !! one-based or negative slice axis
+        integer, intent(out) :: x_used1 !! used extent
+        integer, intent(out) :: x_used2 !! used extent
+        integer, intent(out) :: x_used3 !! used extent
+        integer, intent(out) :: x_used4 !! used extent
+        integer, intent(out) :: x_used5 !! used extent
+        integer, intent(out) :: x_used6 !! used extent
+        integer, intent(out) :: x_used7 !! used extent
+        integer, intent(out) :: x_used8 !! used extent
+        integer, intent(out) :: x_used9 !! used extent
+        integer, intent(out) :: x_used10 !! used extent
+        integer, intent(out) :: x_used11 !! used extent
+        integer, intent(out) :: x_used12 !! used extent
+        integer, intent(out) :: x_used13 !! used extent
+        integer, intent(out) :: x_used14 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        x_used1=0
+        x_used2=0
+        x_used3=0
+        x_used4=0
+        x_used5=0
+        x_used6=0
+        x_used7=0
+        x_used8=0
+        x_used9=0
+        x_used10=0
+        x_used11=0
+        x_used12=0
+        x_used13=0
+        x_used14=0
+        x=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%istft( &
+            s=s, &
+            x=fb_capacity_x, &
+            status=status, &
+            k0=k0, &
+            k1=k1, &
+            p0=p0, &
+            f_axis=f_axis, &
+            t_axis=t_axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_x)) then
+            x_used1=size(fb_capacity_x,1)
+            x_used2=size(fb_capacity_x,2)
+            x_used3=size(fb_capacity_x,3)
+            x_used4=size(fb_capacity_x,4)
+            x_used5=size(fb_capacity_x,5)
+            x_used6=size(fb_capacity_x,6)
+            x_used7=size(fb_capacity_x,7)
+            x_used8=size(fb_capacity_x,8)
+            x_used9=size(fb_capacity_x,9)
+            x_used10=size(fb_capacity_x,10)
+            x_used11=size(fb_capacity_x,11)
+            x_used12=size(fb_capacity_x,12)
+            x_used13=size(fb_capacity_x,13)
+            x_used14=size(fb_capacity_x,14)
+        end if
+        if (.not.allocated(fb_capacity_x)) return
+        if (any(shape(x)<[x_used1,x_used2,x_used3,x_used4,x_used5,x_used6,x_used7,x_used8,x_used9,x_used10,x_used11,x_used12, &
+            & x_used13,x_used14])) return
+        if (allocated(fb_capacity_x)) x(1:x_used1,1:x_used2,1:x_used3,1:x_used4,1:x_used5,1:x_used6,1:x_used7,1:x_used8,1:x_used9, &
+            & 1:x_used10,1:x_used11,1:x_used12,1:x_used13,1:x_used14)=fb_capacity_x
+        status=0
+    end subroutine istft_nd15_complex
+    recursive subroutine spectrogram_nd2_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_3d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd2_real
+    recursive subroutine spectrogram_nd2_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_3d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd2_complex
+    recursive subroutine spectrogram_nd3_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,power_capacity4);
+        !! native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_4d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd3_real
+    recursive subroutine spectrogram_nd3_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,power_capacity4);
+        !! native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_4d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd3_complex
+    recursive subroutine spectrogram_nd4_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,power_capacity4,
+        !! power_capacity5); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_5d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd4_real
+    recursive subroutine spectrogram_nd4_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,power_capacity4,
+        !! power_capacity5); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_5d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd4_complex
+    recursive subroutine spectrogram_nd5_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,power_capacity4,
+        !! power_capacity5,power_capacity6); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_6d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5, &
+            & 1:power_used6)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd5_real
+    recursive subroutine spectrogram_nd5_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,power_capacity4,
+        !! power_capacity5,power_capacity6); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_6d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5, &
+            & 1:power_used6)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd5_complex
+    recursive subroutine spectrogram_nd6_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_7d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd6_real
+    recursive subroutine spectrogram_nd6_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_7d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd6_complex
+    recursive subroutine spectrogram_nd7_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_8d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7, &
+            & power_used8])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd7_real
+    recursive subroutine spectrogram_nd7_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_8d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7, &
+            & power_used8])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd7_complex
+    recursive subroutine spectrogram_nd8_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8); input or reconstructed
+        !! batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_9d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd8_real
+    recursive subroutine spectrogram_nd8_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8); input or
+        !! reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_9d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd8_complex
+    recursive subroutine spectrogram_nd9_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9); input or
+        !! reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10);
+        !! native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_10d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd9_real
+    recursive subroutine spectrogram_nd9_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,frequencies,frequencies_used1,times,times_used1,first_slice, &
+        status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9); input or
+        !! reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10);
+        !! native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_10d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd9_complex
+    recursive subroutine spectrogram_nd10_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10); input or
+        !! reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,
+        !! power_capacity11); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_11d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd10_real
+    recursive subroutine spectrogram_nd10_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,frequencies,frequencies_used1,times,times_used1, &
+        first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10); input
+        !! or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,
+        !! power_capacity11); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_11d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd10_complex
+    recursive subroutine spectrogram_nd11_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,power_used12,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension power_capacity12 = size(power,12)
+        !! @require power_capacity12 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11);
+        !! input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,
+        !! power_capacity11,power_capacity12); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        integer, intent(out) :: power_used12 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_12d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        power_used12=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+            power_used12=size(fb_result%power,12)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11,power_used12])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11,1:power_used12)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd11_real
+    recursive subroutine spectrogram_nd11_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,power_used12,frequencies,frequencies_used1,times, &
+        times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension power_capacity12 = size(power,12)
+        !! @require power_capacity12 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,
+        !! power_capacity11,power_capacity12); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        integer, intent(out) :: power_used12 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_12d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        power_used12=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+            power_used12=size(fb_result%power,12)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11,power_used12])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11,1:power_used12)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd11_complex
+    recursive subroutine spectrogram_nd12_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,power_used12,power_used13,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension power_capacity12 = size(power,12)
+        !! @require power_capacity12 >= 0
+        !! @dimension power_capacity13 = size(power,13)
+        !! @require power_capacity13 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,
+        !! n_x12); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,
+        !! power_capacity11,power_capacity12,power_capacity13); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        integer, intent(out) :: power_used12 !! used extent
+        integer, intent(out) :: power_used13 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_13d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        power_used12=0
+        power_used13=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+            power_used12=size(fb_result%power,12)
+            power_used13=size(fb_result%power,13)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11,power_used12,power_used13])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11,1:power_used12,1:power_used13)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd12_real
+    recursive subroutine spectrogram_nd12_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,power_used12,power_used13,frequencies, &
+        frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension power_capacity12 = size(power,12)
+        !! @require power_capacity12 >= 0
+        !! @dimension power_capacity13 = size(power,13)
+        !! @require power_capacity13 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,
+        !! power_capacity11,power_capacity12,power_capacity13); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        integer, intent(out) :: power_used12 !! used extent
+        integer, intent(out) :: power_used13 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_13d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        power_used12=0
+        power_used13=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+            power_used12=size(fb_result%power,12)
+            power_used13=size(fb_result%power,13)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11,power_used12,power_used13])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11,1:power_used12,1:power_used13)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd12_complex
+    recursive subroutine spectrogram_nd13_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,power_used12,power_used13,power_used14, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension power_capacity12 = size(power,12)
+        !! @require power_capacity12 >= 0
+        !! @dimension power_capacity13 = size(power,13)
+        !! @require power_capacity13 >= 0
+        !! @dimension power_capacity14 = size(power,14)
+        !! @require power_capacity14 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,
+        !! power_capacity11,power_capacity12,power_capacity13,power_capacity14); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        integer, intent(out) :: power_used12 !! used extent
+        integer, intent(out) :: power_used13 !! used extent
+        integer, intent(out) :: power_used14 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_14d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        power_used12=0
+        power_used13=0
+        power_used14=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+            power_used12=size(fb_result%power,12)
+            power_used13=size(fb_result%power,13)
+            power_used14=size(fb_result%power,14)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11,power_used12,power_used13,power_used14])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11,1:power_used12,1:power_used13, &
+            & 1:power_used14)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd13_real
+    recursive subroutine spectrogram_nd13_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,power_used12,power_used13,power_used14, &
+        frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension power_capacity12 = size(power,12)
+        !! @require power_capacity12 >= 0
+        !! @dimension power_capacity13 = size(power,13)
+        !! @require power_capacity13 >= 0
+        !! @dimension power_capacity14 = size(power,14)
+        !! @require power_capacity14 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,power_capacity3,
+        !! power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,power_capacity10,
+        !! power_capacity11,power_capacity12,power_capacity13,power_capacity14); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        integer, intent(out) :: power_used12 !! used extent
+        integer, intent(out) :: power_used13 !! used extent
+        integer, intent(out) :: power_used14 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_14d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        power_used12=0
+        power_used13=0
+        power_used14=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+            power_used12=size(fb_result%power,12)
+            power_used13=size(fb_result%power,13)
+            power_used14=size(fb_result%power,14)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11,power_used12,power_used13,power_used14])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11,1:power_used12,1:power_used13, &
+            & 1:power_used14)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd13_complex
+    recursive subroutine spectrogram_nd14_real(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,power_used12,power_used13,power_used14, &
+        power_used15,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_x14 = size(x,14)
+        !! @require n_x14 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension power_capacity12 = size(power,12)
+        !! @require power_capacity12 >= 0
+        !! @dimension power_capacity13 = size(power,13)
+        !! @require power_capacity13 >= 0
+        !! @dimension power_capacity14 = size(power,14)
+        !! @require power_capacity14 >= 0
+        !! @dimension power_capacity15 = size(power,15)
+        !! @require power_capacity15 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13,n_x14); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,
+        !! power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,
+        !! power_capacity10,power_capacity11,power_capacity12,power_capacity13,power_capacity14,power_capacity15); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        integer, intent(out) :: power_used12 !! used extent
+        integer, intent(out) :: power_used13 !! used extent
+        integer, intent(out) :: power_used14 !! used extent
+        integer, intent(out) :: power_used15 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_15d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        power_used12=0
+        power_used13=0
+        power_used14=0
+        power_used15=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+            power_used12=size(fb_result%power,12)
+            power_used13=size(fb_result%power,13)
+            power_used14=size(fb_result%power,14)
+            power_used15=size(fb_result%power,15)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11,power_used12,power_used13,power_used14,power_used15])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11,1:power_used12,1:power_used13, &
+            & 1:power_used14,1:power_used15)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd14_real
+    recursive subroutine spectrogram_nd14_complex(self,x,p0,p1,padding,axis,power,power_used1, &
+        power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+        power_used9,power_used10,power_used11,power_used12,power_used13,power_used14, &
+        power_used15,frequencies,frequencies_used1,times,times_used1,first_slice,status)
+        !! Invoke native spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_x14 = size(x,14)
+        !! @require n_x14 >= 0
+        !! @dimension power_capacity1 = size(power,1)
+        !! @require power_capacity1 >= 0
+        !! @dimension power_capacity2 = size(power,2)
+        !! @require power_capacity2 >= 0
+        !! @dimension power_capacity3 = size(power,3)
+        !! @require power_capacity3 >= 0
+        !! @dimension power_capacity4 = size(power,4)
+        !! @require power_capacity4 >= 0
+        !! @dimension power_capacity5 = size(power,5)
+        !! @require power_capacity5 >= 0
+        !! @dimension power_capacity6 = size(power,6)
+        !! @require power_capacity6 >= 0
+        !! @dimension power_capacity7 = size(power,7)
+        !! @require power_capacity7 >= 0
+        !! @dimension power_capacity8 = size(power,8)
+        !! @require power_capacity8 >= 0
+        !! @dimension power_capacity9 = size(power,9)
+        !! @require power_capacity9 >= 0
+        !! @dimension power_capacity10 = size(power,10)
+        !! @require power_capacity10 >= 0
+        !! @dimension power_capacity11 = size(power,11)
+        !! @require power_capacity11 >= 0
+        !! @dimension power_capacity12 = size(power,12)
+        !! @require power_capacity12 >= 0
+        !! @dimension power_capacity13 = size(power,13)
+        !! @require power_capacity13 >= 0
+        !! @dimension power_capacity14 = size(power,14)
+        !! @require power_capacity14 >= 0
+        !! @dimension power_capacity15 = size(power,15)
+        !! @require power_capacity15 >= 0
+        !! @dimension frequencies_capacity1 = size(frequencies,1)
+        !! @require frequencies_capacity1 >= 0
+        !! @dimension times_capacity1 = size(times,1)
+        !! @require times_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13,n_x14); input or reconstructed batch
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        real(kind=dp), intent(out) :: power(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (power_capacity1,power_capacity2,
+        !! power_capacity3,power_capacity4,power_capacity5,power_capacity6,power_capacity7,power_capacity8,power_capacity9,
+        !! power_capacity10,power_capacity11,power_capacity12,power_capacity13,power_capacity14,power_capacity15); native power
+        integer, intent(out) :: power_used1 !! used extent
+        integer, intent(out) :: power_used2 !! used extent
+        integer, intent(out) :: power_used3 !! used extent
+        integer, intent(out) :: power_used4 !! used extent
+        integer, intent(out) :: power_used5 !! used extent
+        integer, intent(out) :: power_used6 !! used extent
+        integer, intent(out) :: power_used7 !! used extent
+        integer, intent(out) :: power_used8 !! used extent
+        integer, intent(out) :: power_used9 !! used extent
+        integer, intent(out) :: power_used10 !! used extent
+        integer, intent(out) :: power_used11 !! used extent
+        integer, intent(out) :: power_used12 !! used extent
+        integer, intent(out) :: power_used13 !! used extent
+        integer, intent(out) :: power_used14 !! used extent
+        integer, intent(out) :: power_used15 !! used extent
+        real(kind=dp), intent(out) :: frequencies(:) !! shape (frequencies_capacity1); native frequencies
+        integer, intent(out) :: frequencies_used1 !! used extent
+        real(kind=dp), intent(out) :: times(:) !! shape (times_capacity1); native times
+        integer, intent(out) :: times_used1 !! used extent
+        integer, intent(out) :: first_slice !! native p0
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        type(fb_type_short_time_spectrogram_result_15d) :: fb_result
+        power=0
+        power_used1=0
+        power_used2=0
+        power_used3=0
+        power_used4=0
+        power_used5=0
+        power_used6=0
+        power_used7=0
+        power_used8=0
+        power_used9=0
+        power_used10=0
+        power_used11=0
+        power_used12=0
+        power_used13=0
+        power_used14=0
+        power_used15=0
+        frequencies=0
+        frequencies_used1=0
+        times=0
+        times_used1=0
+        first_slice=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%spectrogram( &
+            x=x, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis, &
+            result=fb_result)
+        status=fb_result%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%power)) then
+            power_used1=size(fb_result%power,1)
+            power_used2=size(fb_result%power,2)
+            power_used3=size(fb_result%power,3)
+            power_used4=size(fb_result%power,4)
+            power_used5=size(fb_result%power,5)
+            power_used6=size(fb_result%power,6)
+            power_used7=size(fb_result%power,7)
+            power_used8=size(fb_result%power,8)
+            power_used9=size(fb_result%power,9)
+            power_used10=size(fb_result%power,10)
+            power_used11=size(fb_result%power,11)
+            power_used12=size(fb_result%power,12)
+            power_used13=size(fb_result%power,13)
+            power_used14=size(fb_result%power,14)
+            power_used15=size(fb_result%power,15)
+        end if
+        if (allocated(fb_result%frequencies)) then
+            frequencies_used1=size(fb_result%frequencies,1)
+        end if
+        if (allocated(fb_result%times)) then
+            times_used1=size(fb_result%times,1)
+        end if
+        if (.not.allocated(fb_result%power)) return
+        if (any(shape(power)<[power_used1,power_used2,power_used3,power_used4,power_used5,power_used6,power_used7,power_used8, &
+            & power_used9,power_used10,power_used11,power_used12,power_used13,power_used14,power_used15])) return
+        if (.not.allocated(fb_result%frequencies)) return
+        if (any(shape(frequencies)<[frequencies_used1])) return
+        if (.not.allocated(fb_result%times)) return
+        if (any(shape(times)<[times_used1])) return
+        if (allocated(fb_result%power)) power(1:power_used1,1:power_used2,1:power_used3,1:power_used4,1:power_used5,1:power_used6, &
+            & 1:power_used7,1:power_used8,1:power_used9,1:power_used10,1:power_used11,1:power_used12,1:power_used13, &
+            & 1:power_used14,1:power_used15)=fb_result%power
+        if (allocated(fb_result%frequencies)) frequencies(1:frequencies_used1)=fb_result%frequencies
+        if (allocated(fb_result%times)) times(1:times_used1)=fb_result%times
+        first_slice=fb_result%p0
+        status=0
+    end subroutine spectrogram_nd14_complex
+    recursive subroutine cross_spectrogram_nd2_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:) !! shape (n_y1,n_y2); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3); complex batch
+        !! spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd2_real
+    recursive subroutine cross_spectrogram_nd2_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:) !! shape (n_x1,n_x2); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:) !! shape (n_y1,n_y2); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3); complex batch
+        !! spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd2_complex
+    recursive subroutine cross_spectrogram_nd3_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:) !! shape (n_y1,n_y2,n_y3); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd3_real
+    recursive subroutine cross_spectrogram_nd3_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:) !! shape (n_x1,n_x2,n_x3); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:) !! shape (n_y1,n_y2,n_y3); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd3_complex
+    recursive subroutine cross_spectrogram_nd4_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4, &
+            & 1:values_used5)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd4_real
+    recursive subroutine cross_spectrogram_nd4_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4, &
+            & 1:values_used5)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd4_complex
+    recursive subroutine cross_spectrogram_nd5_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd5_real
+    recursive subroutine cross_spectrogram_nd5_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd5_complex
+    recursive subroutine cross_spectrogram_nd6_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd6_real
+    recursive subroutine cross_spectrogram_nd6_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd6_complex
+    recursive subroutine cross_spectrogram_nd7_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd7_real
+    recursive subroutine cross_spectrogram_nd7_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd7_complex
+    recursive subroutine cross_spectrogram_nd8_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8); input or reconstructed
+        !! batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9); complex batch
+        !! spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd8_real
+    recursive subroutine cross_spectrogram_nd8_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8); input or
+        !! reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9); complex batch
+        !! spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd8_complex
+    recursive subroutine cross_spectrogram_nd9_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9); input or
+        !! reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9); matching second
+        !! batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10);
+        !! complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd9_real
+    recursive subroutine cross_spectrogram_nd9_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9); input or
+        !! reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9); matching
+        !! second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10);
+        !! complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd9_complex
+    recursive subroutine cross_spectrogram_nd10_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10); input or
+        !! reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10); matching
+        !! second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,
+        !! values_capacity11); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd10_real
+    recursive subroutine cross_spectrogram_nd10_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10); input
+        !! or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10);
+        !! matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,values_capacity3,
+        !! values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,values_capacity10,
+        !! values_capacity11); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd10_complex
+    recursive subroutine cross_spectrogram_nd11_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension n_y11 = size(y,11)
+        !! @require n_y11 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11);
+        !! input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11);
+        !! matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+            values_used12=size(fb_capacity_values,12)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11, &
+            & 1:values_used12)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd11_real
+    recursive subroutine cross_spectrogram_nd11_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension n_y11 = size(y,11)
+        !! @require n_y11 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,
+        !! n_y11); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+            values_used12=size(fb_capacity_values,12)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11, &
+            & 1:values_used12)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd11_complex
+    recursive subroutine cross_spectrogram_nd12_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension n_y11 = size(y,11)
+        !! @require n_y11 >= 0
+        !! @dimension n_y12 = size(y,12)
+        !! @require n_y12 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,n_x11,
+        !! n_x12); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,n_y11,
+        !! n_y12); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+            values_used12=size(fb_capacity_values,12)
+            values_used13=size(fb_capacity_values,13)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd12_real
+    recursive subroutine cross_spectrogram_nd12_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension n_y11 = size(y,11)
+        !! @require n_y11 >= 0
+        !! @dimension n_y12 = size(y,12)
+        !! @require n_y12 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,
+        !! n_y11,n_y12); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+            values_used12=size(fb_capacity_values,12)
+            values_used13=size(fb_capacity_values,13)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd12_complex
+    recursive subroutine cross_spectrogram_nd13_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension n_y11 = size(y,11)
+        !! @require n_y11 >= 0
+        !! @dimension n_y12 = size(y,12)
+        !! @require n_y12 >= 0
+        !! @dimension n_y13 = size(y,13)
+        !! @require n_y13 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,
+        !! n_y11,n_y12,n_y13); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+            values_used12=size(fb_capacity_values,12)
+            values_used13=size(fb_capacity_values,13)
+            values_used14=size(fb_capacity_values,14)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd13_real
+    recursive subroutine cross_spectrogram_nd13_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension n_y11 = size(y,11)
+        !! @require n_y11 >= 0
+        !! @dimension n_y12 = size(y,12)
+        !! @require n_y12 >= 0
+        !! @dimension n_y13 = size(y,13)
+        !! @require n_y13 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,
+        !! n_y11,n_y12,n_y13); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14); complex batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+            values_used12=size(fb_capacity_values,12)
+            values_used13=size(fb_capacity_values,13)
+            values_used14=size(fb_capacity_values,14)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd13_complex
+    recursive subroutine cross_spectrogram_nd14_real(self,x,y,values,status,p0,p1,padding,axis, &
+        values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14,values_used15)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_x14 = size(x,14)
+        !! @require n_x14 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension n_y11 = size(y,11)
+        !! @require n_y11 >= 0
+        !! @dimension n_y12 = size(y,12)
+        !! @require n_y12 >= 0
+        !! @dimension n_y13 = size(y,13)
+        !! @require n_y13 >= 0
+        !! @dimension n_y14 = size(y,14)
+        !! @require n_y14 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension values_capacity15 = size(values,15)
+        !! @require values_capacity15 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13,n_x14); input or reconstructed batch
+        real(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,
+        !! n_y11,n_y12,n_y13,n_y14); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15); complex
+        !! batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        integer, intent(out) :: values_used15 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        values_used15=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+            values_used12=size(fb_capacity_values,12)
+            values_used13=size(fb_capacity_values,13)
+            values_used14=size(fb_capacity_values,14)
+            values_used15=size(fb_capacity_values,15)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14, &
+            & values_used15])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14,1:values_used15)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd14_real
+    recursive subroutine cross_spectrogram_nd14_complex(self,x,y,values,status,p0,p1,padding, &
+        axis,values_used1,values_used2,values_used3,values_used4,values_used5,values_used6, &
+        values_used7,values_used8,values_used9,values_used10,values_used11,values_used12, &
+        values_used13,values_used14,values_used15)
+        !! Invoke native cross_spectrogram on a fixed-rank batch.
+        !! @dimension n_x1 = size(x,1)
+        !! @require n_x1 >= 0
+        !! @dimension n_x2 = size(x,2)
+        !! @require n_x2 >= 0
+        !! @dimension n_x3 = size(x,3)
+        !! @require n_x3 >= 0
+        !! @dimension n_x4 = size(x,4)
+        !! @require n_x4 >= 0
+        !! @dimension n_x5 = size(x,5)
+        !! @require n_x5 >= 0
+        !! @dimension n_x6 = size(x,6)
+        !! @require n_x6 >= 0
+        !! @dimension n_x7 = size(x,7)
+        !! @require n_x7 >= 0
+        !! @dimension n_x8 = size(x,8)
+        !! @require n_x8 >= 0
+        !! @dimension n_x9 = size(x,9)
+        !! @require n_x9 >= 0
+        !! @dimension n_x10 = size(x,10)
+        !! @require n_x10 >= 0
+        !! @dimension n_x11 = size(x,11)
+        !! @require n_x11 >= 0
+        !! @dimension n_x12 = size(x,12)
+        !! @require n_x12 >= 0
+        !! @dimension n_x13 = size(x,13)
+        !! @require n_x13 >= 0
+        !! @dimension n_x14 = size(x,14)
+        !! @require n_x14 >= 0
+        !! @dimension n_y1 = size(y,1)
+        !! @require n_y1 >= 0
+        !! @dimension n_y2 = size(y,2)
+        !! @require n_y2 >= 0
+        !! @dimension n_y3 = size(y,3)
+        !! @require n_y3 >= 0
+        !! @dimension n_y4 = size(y,4)
+        !! @require n_y4 >= 0
+        !! @dimension n_y5 = size(y,5)
+        !! @require n_y5 >= 0
+        !! @dimension n_y6 = size(y,6)
+        !! @require n_y6 >= 0
+        !! @dimension n_y7 = size(y,7)
+        !! @require n_y7 >= 0
+        !! @dimension n_y8 = size(y,8)
+        !! @require n_y8 >= 0
+        !! @dimension n_y9 = size(y,9)
+        !! @require n_y9 >= 0
+        !! @dimension n_y10 = size(y,10)
+        !! @require n_y10 >= 0
+        !! @dimension n_y11 = size(y,11)
+        !! @require n_y11 >= 0
+        !! @dimension n_y12 = size(y,12)
+        !! @require n_y12 >= 0
+        !! @dimension n_y13 = size(y,13)
+        !! @require n_y13 >= 0
+        !! @dimension n_y14 = size(y,14)
+        !! @require n_y14 >= 0
+        !! @dimension values_capacity1 = size(values,1)
+        !! @require values_capacity1 >= 0
+        !! @dimension values_capacity2 = size(values,2)
+        !! @require values_capacity2 >= 0
+        !! @dimension values_capacity3 = size(values,3)
+        !! @require values_capacity3 >= 0
+        !! @dimension values_capacity4 = size(values,4)
+        !! @require values_capacity4 >= 0
+        !! @dimension values_capacity5 = size(values,5)
+        !! @require values_capacity5 >= 0
+        !! @dimension values_capacity6 = size(values,6)
+        !! @require values_capacity6 >= 0
+        !! @dimension values_capacity7 = size(values,7)
+        !! @require values_capacity7 >= 0
+        !! @dimension values_capacity8 = size(values,8)
+        !! @require values_capacity8 >= 0
+        !! @dimension values_capacity9 = size(values,9)
+        !! @require values_capacity9 >= 0
+        !! @dimension values_capacity10 = size(values,10)
+        !! @require values_capacity10 >= 0
+        !! @dimension values_capacity11 = size(values,11)
+        !! @require values_capacity11 >= 0
+        !! @dimension values_capacity12 = size(values,12)
+        !! @require values_capacity12 >= 0
+        !! @dimension values_capacity13 = size(values,13)
+        !! @require values_capacity13 >= 0
+        !! @dimension values_capacity14 = size(values,14)
+        !! @require values_capacity14 >= 0
+        !! @dimension values_capacity15 = size(values,15)
+        !! @require values_capacity15 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_x1,n_x2,n_x3,n_x4,n_x5,n_x6,n_x7,n_x8,n_x9,n_x10,
+        !! n_x11,n_x12,n_x13,n_x14); input or reconstructed batch
+        complex(kind=dp), intent(in) :: y(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_y1,n_y2,n_y3,n_y4,n_y5,n_y6,n_y7,n_y8,n_y9,n_y10,
+        !! n_y11,n_y12,n_y13,n_y14); matching second batch
+        complex(kind=dp), intent(out) :: values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (values_capacity1,values_capacity2,
+        !! values_capacity3,values_capacity4,values_capacity5,values_capacity6,values_capacity7,values_capacity8,values_capacity9,
+        !! values_capacity10,values_capacity11,values_capacity12,values_capacity13,values_capacity14,values_capacity15); complex
+        !! batch spectra
+        integer, intent(out) :: status !! native completion; 9 shape/capacity
+        integer, intent(in), optional :: p0 !! inclusive first slice
+        integer, intent(in), optional :: p1 !! exclusive final slice
+        character(len=*), intent(in), optional :: padding !! zeros, edge, even or odd extension
+        integer, intent(in), optional :: axis !! one-based or negative signal axis
+        integer, intent(out) :: values_used1 !! used extent
+        integer, intent(out) :: values_used2 !! used extent
+        integer, intent(out) :: values_used3 !! used extent
+        integer, intent(out) :: values_used4 !! used extent
+        integer, intent(out) :: values_used5 !! used extent
+        integer, intent(out) :: values_used6 !! used extent
+        integer, intent(out) :: values_used7 !! used extent
+        integer, intent(out) :: values_used8 !! used extent
+        integer, intent(out) :: values_used9 !! used extent
+        integer, intent(out) :: values_used10 !! used extent
+        integer, intent(out) :: values_used11 !! used extent
+        integer, intent(out) :: values_used12 !! used extent
+        integer, intent(out) :: values_used13 !! used extent
+        integer, intent(out) :: values_used14 !! used extent
+        integer, intent(out) :: values_used15 !! used extent
+        complex(kind=dp), allocatable :: fb_capacity_values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        type(fb_owned_box_short_time_fft), pointer :: fb_object_self
+        values_used1=0
+        values_used2=0
+        values_used3=0
+        values_used4=0
+        values_used5=0
+        values_used6=0
+        values_used7=0
+        values_used8=0
+        values_used9=0
+        values_used10=0
+        values_used11=0
+        values_used12=0
+        values_used13=0
+        values_used14=0
+        values_used15=0
+        values=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=0
+        call fb_object_self%value%cross_spectrogram( &
+            x=x, &
+            y=y, &
+            values=fb_capacity_values, &
+            status=status, &
+            p0=p0, &
+            p1=p1, &
+            padding=padding, &
+            axis=axis)
+        if (status/=0) return
+        status=9
+        if (allocated(fb_capacity_values)) then
+            values_used1=size(fb_capacity_values,1)
+            values_used2=size(fb_capacity_values,2)
+            values_used3=size(fb_capacity_values,3)
+            values_used4=size(fb_capacity_values,4)
+            values_used5=size(fb_capacity_values,5)
+            values_used6=size(fb_capacity_values,6)
+            values_used7=size(fb_capacity_values,7)
+            values_used8=size(fb_capacity_values,8)
+            values_used9=size(fb_capacity_values,9)
+            values_used10=size(fb_capacity_values,10)
+            values_used11=size(fb_capacity_values,11)
+            values_used12=size(fb_capacity_values,12)
+            values_used13=size(fb_capacity_values,13)
+            values_used14=size(fb_capacity_values,14)
+            values_used15=size(fb_capacity_values,15)
+        end if
+        if (.not.allocated(fb_capacity_values)) return
+        if (any(shape(values)<[values_used1,values_used2,values_used3,values_used4,values_used5,values_used6,values_used7, &
+            & values_used8,values_used9,values_used10,values_used11,values_used12,values_used13,values_used14, &
+            & values_used15])) return
+        if (allocated(fb_capacity_values)) values(1:values_used1,1:values_used2,1:values_used3,1:values_used4,1:values_used5, &
+            & 1:values_used6,1:values_used7,1:values_used8,1:values_used9,1:values_used10,1:values_used11,1:values_used12, &
+            & 1:values_used13,1:values_used14,1:values_used15)=fb_capacity_values
+        status=0
+    end subroutine cross_spectrogram_nd14_complex
+    recursive subroutine get_win(self,value,win_used1,status)
+        !! Read native win without exposing its storage.
+        !! @dimension win_capacity1 = size(value,1)
+        !! @require win_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(out) :: value(:) !! shape (win_capacity1); native component data
+        integer, intent(out) :: win_used1 !! used extent
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        win_used1=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        if (.not.allocated(fb_property_owner%value%win)) then
+            status=0
+            return
+        end if
+        win_used1=size(fb_property_owner%value%win,1)
+        if (any(shape(value)<[win_used1])) return
+        value(1:win_used1)=fb_property_owner%value%win
+        status=0
+    end subroutine get_win
+    recursive subroutine get_dual_win(self,value,dual_win_used1,status)
+        !! Read native dual_win without exposing its storage.
+        !! @dimension dual_win_capacity1 = size(value,1)
+        !! @require dual_win_capacity1 >= 0
+        type(c_ptr), intent(in) :: self !! live owned plan
+        complex(kind=dp), intent(out) :: value(:) !! shape (dual_win_capacity1); native component data
+        integer, intent(out) :: dual_win_used1 !! used extent
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        dual_win_used1=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        if (.not.allocated(fb_property_owner%value%dual_win)) then
+            status=0
+            return
+        end if
+        dual_win_used1=size(fb_property_owner%value%dual_win,1)
+        if (any(shape(value)<[dual_win_used1])) return
+        value(1:dual_win_used1)=fb_property_owner%value%dual_win
+        status=0
+    end subroutine get_dual_win
+    recursive subroutine get_hop(self,value,status)
+        !! Read native hop without exposing its storage.
+        type(c_ptr), intent(in) :: self !! live owned plan
+        integer, intent(out) :: value !! native component data
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        value=fb_property_owner%value%hop
+        status=0
+    end subroutine get_hop
+    recursive subroutine get_mfft(self,value,status)
+        !! Read native mfft without exposing its storage.
+        type(c_ptr), intent(in) :: self !! live owned plan
+        integer, intent(out) :: value !! native component data
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        value=fb_property_owner%value%mfft
+        status=0
+    end subroutine get_mfft
+    recursive subroutine get_fs(self,value,status)
+        !! Read native fs without exposing its storage.
+        type(c_ptr), intent(in) :: self !! live owned plan
+        real(kind=dp), intent(out) :: value !! native component data
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        value=fb_property_owner%value%fs
+        status=0
+    end subroutine get_fs
+    recursive subroutine get_fft_mode(self,value,status)
+        !! Read native fft_mode without exposing its storage.
+        type(c_ptr), intent(in) :: self !! live owned plan
+        integer, intent(out) :: value !! 0 onesided; 1 onesided2X; 2 twosided; 3 centered
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        select case (trim(fb_property_owner%value%fft_mode))
+        case ('onesided')
+            value=0
+        case ('onesided2X')
+            value=1
+        case ('twosided')
+            value=2
+        case ('centered')
+            value=3
+        case default
+            return
+        end select
+        status=0
+    end subroutine get_fft_mode
+    recursive subroutine get_scaling(self,value,status)
+        !! Read native scaling without exposing its storage.
+        type(c_ptr), intent(in) :: self !! live owned plan
+        integer, intent(out) :: value !! 0 none; 1 magnitude; 2 psd; 3 unitary
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        select case (trim(fb_property_owner%value%scaling))
+        case ('none')
+            value=0
+        case ('magnitude')
+            value=1
+        case ('psd')
+            value=2
+        case ('unitary')
+            value=3
+        case default
+            return
+        end select
+        status=0
+    end subroutine get_scaling
+    recursive subroutine get_phase_shift(self,value,status)
+        !! Read native phase_shift without exposing its storage.
+        type(c_ptr), intent(in) :: self !! live owned plan
+        integer, intent(out) :: value !! native component data
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        value=fb_property_owner%value%phase_shift
+        status=0
+    end subroutine get_phase_shift
+    recursive subroutine get_p_min(self,value,status)
+        !! Read native p_min without exposing its storage.
+        type(c_ptr), intent(in) :: self !! live owned plan
+        integer, intent(out) :: value !! native component data
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        value=fb_property_owner%value%p_min
+        status=0
+    end subroutine get_p_min
+    recursive subroutine get_status(self,value,status)
+        !! Read native status without exposing its storage.
+        type(c_ptr), intent(in) :: self !! live owned plan
+        integer, intent(out) :: value !! native component data
+        integer, intent(out) :: status !! call status
+        type(fb_owned_box_short_time_fft), pointer :: fb_property_owner
+        status=9
+        value=0
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_property_owner)
+        if (.not.allocated(fb_property_owner%value)) return
+        value=fb_property_owner%value%status
+        status=0
+    end subroutine get_status
 end module scifort_signal_short_time_fft_bridge

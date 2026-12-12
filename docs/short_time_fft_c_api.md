@@ -1,9 +1,9 @@
 # Owned ShortTimeFFT interfaces
 
-The `signal_short_time_fft` configuration generates 38 C/Python methods calling
-the existing `scifort_signal_short_time_fft` provider. This batch covers
-one-dimensional signals; native multidimensional overloads and public window
-component queries remain subsequent interface work.
+The `signal_short_time_fft` configuration generates 182 C/Python methods calling
+the existing `scifort_signal_short_time_fft` provider. Signal ranks 1 through 14,
+inverse coefficient ranks 2 through 15, and public plan component queries are
+covered. Callable detrending supports signal ranks 1 through 3.
 
 | Methods | Count |
 | --- | ---: |
@@ -13,7 +13,12 @@ component queries remain subsequent interface work.
 | Real/complex STFT and inverse STFT | 4 |
 | Built-in and callable real/complex detrending | 4 |
 | Real/complex power and four cross-spectrogram forms | 6 |
-| Total | 38 |
+| Multidimensional real/complex transforms and built-in detrending | 52 |
+| Multidimensional callable detrending | 4 |
+| Multidimensional inverse transforms | 26 |
+| Multidimensional power and cross-spectrograms | 52 |
+| Public component getters | 10 |
+| Total | 182 |
 
 ## Python
 
@@ -53,9 +58,12 @@ The object exposes `p_min`, `f_pts`, `f`, `delta_t`, `delta_f`, `invertible`,
 Native scalar support queries retain their sentinel behavior for rejected
 lengths; status-returning range/coordinate methods raise `ValueError` on failure.
 
-`stft` returns a complex `(frequency,slice)` array. `spectrogram(x)` returns
+`stft` replaces the selected sample axis with frequencies and appends a slice
+axis. For a vector this gives a complex `(frequency,slice)` array. Python
+`axis` defaults to -1 and accepts zero-based positive or negative indices.
+`spectrogram(x)` returns
 squared magnitudes; `spectrogram(x,y)` returns `Sx * conjg(Sy)` for equal-length
-inputs, including mixed real/complex signals. The Python cross-spectrogram
+inputs with identical shapes, including mixed real/complex signals. The Python cross-spectrogram
 facade copies paired inputs so shared views such as `spectrogram(x,x)` are valid.
 Raw interfaces retain their disjoint-buffer contract.
 
@@ -63,7 +71,7 @@ Raw interfaces retain their disjoint-buffer contract.
 A callable receives an independent read-only unwindowed slice and returns an
 equally sized transformed vector. The facade sizes all output arrays using
 native range/frequency queries before entering callbacks, so a successful
-transform invokes the callback once per slice. A native snapshot protects the
+transform invokes the callback once per slice per batch channel. A native snapshot protects the
 outer transform if a callback reenters the same plan or closes it. Python
 exceptions propagate after native cleanup, with their original identity.
 
@@ -71,8 +79,10 @@ exceptions propagate after native cleanup, with their original identity.
 modes. Set `k1` to the original sample length to discard extension samples.
 Without `k1`, the native coefficient-support endpoint determines the result
 length. Coefficients must have the configured frequency count and at least one
-slice. A plan can support forward analysis while being noninvertible; inspect
-`invertible` before relying on synthesis.
+slice. `f_axis` and `t_axis` default to -2 and -1 and must be distinct. The
+inverse removes the slice axis and replaces the frequency axis with samples.
+The current initializer rejects noninvertible windows with status 2; the Python
+factory raises `ValueError`. `invertible` is also available as a native query.
 
 Use a context manager or `close()` to release ownership. Repeated close is
 harmless. Copying and pickling ownership are rejected. Calls requiring native
@@ -80,6 +90,14 @@ access reject closed objects. `p_min` is cached
 configuration metadata. Independent plans can run concurrently; facade operations
 on one plan are serialized. The raw generated group remains available as
 `api.signal_short_time_fft`, with native receiver `self` named `plan` in Python.
+
+Properties `win` and `dual_win` return independent complex128 window copies.
+`dual_win` raises `ValueError` for a noninvertible plan. Other component getters
+expose `hop`, `mfft`, `fs`, `fft_mode`, `scaling`, `phase_shift` and `status`.
+`scaling` returns `None`, `magnitude` or `psd`, or `unitary` for the native
+equal-dual construction. The `unitary` equal-dual option is a SciFort extension.
+`status` is a SciFort extension reporting the native initialization status.
+No getter exposes a view of native storage.
 
 ## C ownership, buffers and completion
 
@@ -113,6 +131,14 @@ real outputs can be cleared on failure, while complex results are unpublished.
 Raw capacity queries may execute callbacks and a retry may execute them again;
 determine capacities first when callback side effects must occur once.
 
+Array component getters use the same capacity/used-size convention. An
+unallocated dual-window component returns status 0 and used size 0 through the
+raw getter. Character component getters return integer codes: FFT modes
+`onesided`, `onesided2X`, `twosided`, `centered` map to 0 through 3; scaling
+`none`, `magnitude`, `psd`, `unitary` maps to 0 through 3. Only the equal-dual
+initializer accepts `unitary`. Raw multidimensional
+axis arguments use native one-based indices; Python converts its indices.
+
 Coordinate function results require exact output shapes: two entries for border
 pairs, four for plotting bounds, `frequency_count()` for frequencies and
 `last-first` from `p_range()` for times. A mismatched function-result buffer returns
@@ -130,7 +156,8 @@ constitute a promise of recovery from every native/compiler allocation failure.
 The [forwarding recipe](../bindings/cabi_config/forwarding/signal_short_time_fft.json)
 and [C policy](../bindings/cabi_config/signal_short_time_fft.json) contain project
 choices; generator implementation remains project-independent. Native dummy
-array constraints are documented on the reviewed one-dimensional call paths.
+array constraints are documented on the reviewed one-dimensional and
+multidimensional call paths, including private helpers.
 The [generated shape reference](signal_short_time_fft_shapes.md) records C extents
 and scalar conversions.
 
@@ -140,12 +167,12 @@ CMD commands from the repository root:
 build\cabi-generator-venv\Scripts\python.exe bindings\cabi_config\generate_signal_interfaces.py --check
 set PYTHONPATH=bindings\python;bindings\python\tests
 set SCIFORT_QUADRATURE_CHECKED=1
-python -m unittest test_short_time_fft_c_api -v
+python -m unittest test_short_time_fft_c_api test_short_time_fft_nd_c_api -v
 set SCIFORT_QUADRATURE_CHECKED=0
-python -m unittest test_short_time_fft_c_api -v
+python -m unittest test_short_time_fft_c_api test_short_time_fft_nd_c_api -v
 ```
 
-Focused checks cover all 38 raw methods, SciPy comparisons, every constructor,
+Focused checks cover all 182 raw methods, SciPy comparisons, every constructor,
 coordinate helpers, inverse round trips, callback count/reentry/closure/errors,
 independent threads, native regression programs, and strict C11/C++11 clients.
 The generator's independent snapshot fixtures also test C callback destruction,

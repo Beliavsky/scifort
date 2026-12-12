@@ -1,8 +1,8 @@
 # SciFort C ABI configuration
 
 The [ShortTimeFFT configuration](../../docs/short_time_fft_c_api.md) selects
-38 owned constructor, coordinate and one-dimensional transform methods through
-public native type-bound bindings, including private generic specifics.
+182 owned constructor, coordinate, one-/multidimensional transform and component
+getter methods through public native bindings and reviewed public components.
 
 The [streaming signal configuration](../../docs/signal_stream_c_api.md) selects
 36 generated methods across four owned single/multichannel stream types. It
