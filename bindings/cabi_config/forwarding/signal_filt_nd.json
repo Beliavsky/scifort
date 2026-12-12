@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_filtfilt_nd.f90",
+  "native_module": "scifort_signal_filtfilt_nd",
+  "module": "scifort_signal_filt_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "filtfilt_nd_real",
+      "target": "filtfilt_nd",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native filtfilt_nd_real.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust"
+      },
+      "specific": "filtfilt_nd_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filtfilt_nd_complex",
+      "target": "filtfilt_nd",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native filtfilt_nd_complex.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust"
+      },
+      "specific": "filtfilt_nd_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filtfilt_nd_complex_real_input",
+      "target": "filtfilt_nd",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native filtfilt_nd_complex_real_input.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust"
+      },
+      "specific": "filtfilt_nd_complex_real_input",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filtfilt_nd_mixed_rrc",
+      "target": "filtfilt_nd",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native filtfilt_nd_mixed_rrc.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust"
+      },
+      "specific": "filtfilt_nd_mixed_rrc",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filtfilt_nd_mixed_rcr",
+      "target": "filtfilt_nd",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native filtfilt_nd_mixed_rcr.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust"
+      },
+      "specific": "filtfilt_nd_mixed_rcr",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filtfilt_nd_mixed_rcc",
+      "target": "filtfilt_nd",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native filtfilt_nd_mixed_rcc.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust"
+      },
+      "specific": "filtfilt_nd_mixed_rcc",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filtfilt_nd_mixed_crr",
+      "target": "filtfilt_nd",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native filtfilt_nd_mixed_crr.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust"
+      },
+      "specific": "filtfilt_nd_mixed_crr",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filtfilt_nd_mixed_crc",
+      "target": "filtfilt_nd",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native filtfilt_nd_mixed_crc.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust"
+      },
+      "specific": "filtfilt_nd_mixed_crc",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "sosfiltfilt_nd_real",
+      "target": "sosfiltfilt_nd",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_nd_real.",
+      "argument_docs": {
+        "sos": "sections, with a0=1",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response cutoff"
+      },
+      "specific": "sosfiltfilt_nd_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "sosfiltfilt_nd_complex",
+      "target": "sosfiltfilt_nd",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_nd_complex.",
+      "argument_docs": {
+        "sos": "sections, with a0=1",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response cutoff"
+      },
+      "specific": "sosfiltfilt_nd_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "sosfiltfilt_nd_real_sos_complex_input",
+      "target": "sosfiltfilt_nd",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_nd_real_sos_complex_input.",
+      "argument_docs": {
+        "sos": "real SOS coefficients",
+        "x": "complex samples",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "pad or gust",
+        "irlen": "positive impulse response cutoff"
+      },
+      "specific": "sosfiltfilt_nd_real_sos_complex_input",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "sosfiltfilt_nd_complex_sos_real_input",
+      "target": "sosfiltfilt_nd",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_nd_complex_sos_real_input.",
+      "argument_docs": {
+        "sos": "sections, with a0=1",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response cutoff"
+      },
+      "specific": "sosfiltfilt_nd_complex_sos_real_input",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_filt_nd_bridge.f90"
+}

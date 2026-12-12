@@ -30108,6 +30108,618 @@
           "n_axes1": 0
         }
       }
+    },
+    "signal_filter": {
+      "manifests": [
+        "bindings/cabi_config/signal_filter.json"
+      ],
+      "defaults": {
+        "lfilter_nd_real": {
+          "want_zf": 0
+        },
+        "lfilter_nd_complex": {
+          "want_zf": 0
+        },
+        "lfilter_nd_mixed_rrc": {
+          "want_zf": 0
+        },
+        "lfilter_nd_mixed_rcr": {
+          "want_zf": 0
+        },
+        "lfilter_nd_mixed_rcc": {
+          "want_zf": 0
+        },
+        "lfilter_nd_mixed_crr": {
+          "want_zf": 0
+        },
+        "lfilter_nd_mixed_crc": {
+          "want_zf": 0
+        },
+        "lfilter_nd_mixed_ccr": {
+          "want_zf": 0
+        }
+      },
+      "output_dimensions": {
+        "lfilter_real": {
+          "n_zf1": 0,
+          "n_values1": 0
+        },
+        "lfilter_complex": {
+          "n_zf1": 0,
+          "n_values1": 0
+        },
+        "lfilter_matrix_real": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "lfilter_matrix_complex": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "lfilter_rank3_real": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "lfilter_rank3_complex": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "lfilter_mixed_rrc_1d": {
+          "n_zf1": 0,
+          "n_values1": 0
+        },
+        "lfilter_mixed_rcr_1d": {
+          "n_zf1": 0,
+          "n_values1": 0
+        },
+        "lfilter_mixed_rcc_1d": {
+          "n_zf1": 0,
+          "n_values1": 0
+        },
+        "lfilter_mixed_crr_1d": {
+          "n_zf1": 0,
+          "n_values1": 0
+        },
+        "lfilter_mixed_crc_1d": {
+          "n_zf1": 0,
+          "n_values1": 0
+        },
+        "lfilter_mixed_ccr_1d": {
+          "n_zf1": 0,
+          "n_values1": 0
+        },
+        "lfilter_mixed_rrc_2d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "lfilter_mixed_rcr_2d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "lfilter_mixed_rcc_2d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "lfilter_mixed_crr_2d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "lfilter_mixed_crc_2d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "lfilter_mixed_ccr_2d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "lfilter_mixed_rrc_3d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "lfilter_mixed_rcr_3d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "lfilter_mixed_rcc_3d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "lfilter_mixed_crr_3d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "lfilter_mixed_crc_3d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "lfilter_mixed_ccr_3d": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "lfilter_nd_real": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "lfilter_nd_complex": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "lfilter_nd_mixed_rrc": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "lfilter_nd_mixed_rcr": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "lfilter_nd_mixed_rcc": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "lfilter_nd_mixed_crr": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "lfilter_nd_mixed_crc": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "lfilter_nd_mixed_ccr": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "lfilter_zi_real": {
+          "n_values1": 0
+        },
+        "lfilter_zi_complex": {
+          "n_values1": 0
+        },
+        "lfiltic_real": {
+          "n_values1": 0
+        },
+        "lfiltic_complex": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {
+        "lfilter_real": {
+          "n_zi1": 0
+        },
+        "lfilter_complex": {
+          "n_zi1": 0
+        },
+        "lfilter_matrix_real": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "lfilter_matrix_complex": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "lfilter_rank3_real": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "lfilter_rank3_complex": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "lfilter_mixed_rrc_1d": {
+          "n_zi1": 0
+        },
+        "lfilter_mixed_rcr_1d": {
+          "n_zi1": 0
+        },
+        "lfilter_mixed_rcc_1d": {
+          "n_zi1": 0
+        },
+        "lfilter_mixed_crr_1d": {
+          "n_zi1": 0
+        },
+        "lfilter_mixed_crc_1d": {
+          "n_zi1": 0
+        },
+        "lfilter_mixed_ccr_1d": {
+          "n_zi1": 0
+        },
+        "lfilter_mixed_rrc_2d": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "lfilter_mixed_rcr_2d": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "lfilter_mixed_rcc_2d": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "lfilter_mixed_crr_2d": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "lfilter_mixed_crc_2d": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "lfilter_mixed_ccr_2d": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "lfilter_mixed_rrc_3d": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "lfilter_mixed_rcr_3d": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "lfilter_mixed_rcc_3d": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "lfilter_mixed_crr_3d": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "lfilter_mixed_crc_3d": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "lfilter_mixed_ccr_3d": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "lfilter_nd_real": {
+          "n_zi": 0
+        },
+        "lfilter_nd_complex": {
+          "n_zi": 0
+        },
+        "lfilter_nd_mixed_rrc": {
+          "n_zi": 0
+        },
+        "lfilter_nd_mixed_rcr": {
+          "n_zi": 0
+        },
+        "lfilter_nd_mixed_rcc": {
+          "n_zi": 0
+        },
+        "lfilter_nd_mixed_crr": {
+          "n_zi": 0
+        },
+        "lfilter_nd_mixed_crc": {
+          "n_zi": 0
+        },
+        "lfilter_nd_mixed_ccr": {
+          "n_zi": 0
+        },
+        "lfiltic_real": {
+          "n_x1": 0
+        },
+        "lfiltic_complex": {
+          "n_x1": 0
+        }
+      }
+    },
+    "signal_sos_filter": {
+      "manifests": [
+        "bindings/cabi_config/signal_sos_filter.json"
+      ],
+      "defaults": {
+        "sosfilt_nd_real": {
+          "want_zf": 0
+        },
+        "sosfilt_nd_complex": {
+          "want_zf": 0
+        },
+        "sosfilt_nd_real_sos_complex_input": {
+          "want_zf": 0
+        },
+        "sosfilt_nd_complex_sos_real_input": {
+          "want_zf": 0
+        }
+      },
+      "output_dimensions": {
+        "sosfilt_real": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0
+        },
+        "sosfilt_complex": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_values1": 0
+        },
+        "sosfilt_matrix_real": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "sosfilt_matrix_complex": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "sosfilt_rank3_real": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zf4": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "sosfilt_rank3_complex": {
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zf4": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "sosfilt_nd_real": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "sosfilt_nd_complex": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "sosfilt_nd_real_sos_complex_input": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "sosfilt_nd_complex_sos_real_input": {
+          "n_zf": 0,
+          "n_y": 0
+        },
+        "sosfilt_zi_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "sosfilt_zi_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {
+        "sosfilt_real": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "sosfilt_complex": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "sosfilt_matrix_real": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "sosfilt_matrix_complex": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "sosfilt_rank3_real": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0,
+          "n_zi4": 0
+        },
+        "sosfilt_rank3_complex": {
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0,
+          "n_zi4": 0
+        },
+        "sosfilt_nd_real": {
+          "n_zi": 0
+        },
+        "sosfilt_nd_complex": {
+          "n_zi": 0
+        },
+        "sosfilt_nd_real_sos_complex_input": {
+          "n_zi": 0
+        },
+        "sosfilt_nd_complex_sos_real_input": {
+          "n_zi": 0
+        }
+      }
+    },
+    "signal_filtfilt": {
+      "manifests": [
+        "bindings/cabi_config/signal_filtfilt.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "filtfilt_real": {
+          "n_values1": 0
+        },
+        "filtfilt_complex": {
+          "n_values1": 0
+        },
+        "filtfilt_matrix_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "filtfilt_matrix_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "filtfilt_rank3_real": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "filtfilt_rank3_complex": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "sosfiltfilt_real": {
+          "n_values1": 0
+        },
+        "sosfiltfilt_complex": {
+          "n_values1": 0
+        },
+        "sosfiltfilt_matrix_real": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "sosfiltfilt_matrix_complex": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "sosfiltfilt_rank3_real": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "sosfiltfilt_rank3_complex": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        }
+      }
+    },
+    "signal_gust_filter": {
+      "manifests": [
+        "bindings/cabi_config/signal_gust_filter.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "gust_real": {
+          "n_values1": 0
+        },
+        "gust_complex": {
+          "n_values1": 0
+        },
+        "gust_real_coeff_complex_signal": {
+          "n_values1": 0
+        },
+        "gust_complex_coeff_real_signal": {
+          "n_values1": 0
+        },
+        "sos_gust_real": {
+          "n_values1": 0
+        },
+        "sos_gust_complex": {
+          "n_values1": 0
+        },
+        "sos_gust_real_coeff_complex_signal": {
+          "n_values1": 0
+        },
+        "sos_gust_complex_coeff_real_signal": {
+          "n_values1": 0
+        }
+      }
+    },
+    "signal_filt_nd": {
+      "manifests": [
+        "bindings/cabi_config/signal_filt_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "filtfilt_nd_real": {
+          "n_y": 0
+        },
+        "filtfilt_nd_complex": {
+          "n_y": 0
+        },
+        "filtfilt_nd_complex_real_input": {
+          "n_y": 0
+        },
+        "filtfilt_nd_mixed_rrc": {
+          "n_y": 0
+        },
+        "filtfilt_nd_mixed_rcr": {
+          "n_y": 0
+        },
+        "filtfilt_nd_mixed_rcc": {
+          "n_y": 0
+        },
+        "filtfilt_nd_mixed_crr": {
+          "n_y": 0
+        },
+        "filtfilt_nd_mixed_crc": {
+          "n_y": 0
+        },
+        "sosfiltfilt_nd_real": {
+          "n_y": 0
+        },
+        "sosfiltfilt_nd_complex": {
+          "n_y": 0
+        },
+        "sosfiltfilt_nd_real_sos_complex_input": {
+          "n_y": 0
+        },
+        "sosfiltfilt_nd_complex_sos_real_input": {
+          "n_y": 0
+        }
+      }
     }
   },
   "reduction_facades": {

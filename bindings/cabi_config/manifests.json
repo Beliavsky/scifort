@@ -589,5 +589,10 @@
   "signal_convolution.json",
   "signal_convolution2d.json",
   "signal_fftconvolution.json",
-  "signal_convolution_nd.json"
+  "signal_convolution_nd.json",
+  "signal_filter.json",
+  "signal_sos_filter.json",
+  "signal_filtfilt.json",
+  "signal_gust_filter.json",
+  "signal_filt_nd.json"
 ]

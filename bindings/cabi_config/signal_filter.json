@@ -1,0 +1,3520 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_filter_bridge.f90",
+  "module": "scifort_signal_filter_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_filter",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_FILTER_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "lfilter_real": {
+      "symbol": "scifort_signal_filter_lfilter_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator transfer-function coefficients, lowest lag first",
+        "a": "denominator coefficients, nonzero leading coefficient",
+        "x": "input samples in chronological order",
+        "zi": "starting direct-form-II delay values",
+        "zf": "final delays on success; empty on failure",
+        "status": "zero on success; nonzero for invalid coefficients",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      }
+    },
+    "lfilter_complex": {
+      "symbol": "scifort_signal_filter_lfilter_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator transfer-function coefficients, lowest lag first",
+        "a": "denominator coefficients, nonzero leading coefficient",
+        "x": "input samples in chronological order",
+        "zi": "starting direct-form-II delay values",
+        "zf": "final delays on success; empty on failure",
+        "status": "zero on success; nonzero for invalid coefficients",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      }
+    },
+    "lfilter_matrix_real": {
+      "symbol": "scifort_signal_filter_lfilter_matrix_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_matrix_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients in increasing lag order",
+        "a": "denominator coefficients, with nonzero leading value",
+        "x": "input signal matrix",
+        "zi": "initial states, shaped as x with axis length nstate",
+        "zf": "final delays on success; empty on failure",
+        "status": "zero on success",
+        "axis": "filter axis: 1 or 2; default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_matrix_complex": {
+      "symbol": "scifort_signal_filter_lfilter_matrix_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_matrix_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients in increasing lag order",
+        "a": "denominator coefficients, with nonzero leading value",
+        "x": "input signal matrix",
+        "zi": "initial states, shaped as x with axis length nstate",
+        "zf": "final delays on success; empty on failure",
+        "status": "zero on success",
+        "axis": "filter axis: 1 or 2; default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_rank3_real": {
+      "symbol": "scifort_signal_filter_lfilter_rank3_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_rank3_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients in increasing lag order",
+        "a": "denominator coefficients, nonzero leading value",
+        "x": "input rank-three array",
+        "zi": "initial DF-II states on each filtered lane",
+        "zf": "final delays on success; empty on failure",
+        "status": "zero on success",
+        "axis": "one-based filtering axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_rank3_complex": {
+      "symbol": "scifort_signal_filter_lfilter_rank3_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_rank3_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients in increasing lag order",
+        "a": "denominator coefficients, nonzero leading value",
+        "x": "input rank-three array",
+        "zi": "initial DF-II states on each filtered lane",
+        "zf": "final delays on success; empty on failure",
+        "status": "zero on success",
+        "axis": "one-based filtering axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_rrc_1d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rrc_1d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rrc_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      }
+    },
+    "lfilter_mixed_rcr_1d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rcr_1d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rcr_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      }
+    },
+    "lfilter_mixed_rcc_1d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rcc_1d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rcc_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      }
+    },
+    "lfilter_mixed_crr_1d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_crr_1d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_crr_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      }
+    },
+    "lfilter_mixed_crc_1d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_crc_1d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_crc_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      }
+    },
+    "lfilter_mixed_ccr_1d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_ccr_1d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_ccr_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      }
+    },
+    "lfilter_mixed_rrc_2d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rrc_2d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rrc_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_rcr_2d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rcr_2d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rcr_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_rcc_2d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rcc_2d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rcc_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_crr_2d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_crr_2d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_crr_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_crc_2d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_crc_2d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_crc_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_ccr_2d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_ccr_2d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_ccr_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 2",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_rrc_3d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rrc_3d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rrc_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_rcr_3d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rcr_3d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rcr_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_rcc_3d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_rcc_3d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_rcc_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_crr_3d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_crr_3d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_crr_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_crc_3d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_crc_3d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_crc_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_mixed_ccr_3d": {
+      "symbol": "scifort_signal_filter_lfilter_mixed_ccr_3d",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_mixed_ccr_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "input samples",
+        "zi": "initial complex delay states",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid-input status",
+        "axis": "filter axis, default 3",
+        "values": "native result in an exact-size caller buffer",
+        "has_zi": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "output_error_status": 11,
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_nd_real": {
+      "symbol": "scifort_signal_filter_lfilter_nd_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zi",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zf",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_nd_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, lowest lag first",
+        "a": "denominator coefficients, a(1) nonzero",
+        "x": "input rank 1 through 15",
+        "x_shape": "native extents for x",
+        "y": "caller-allocated output, shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial states, shape(x) with axis length ns",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final states, same shape as zi",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "success or invalid-input status",
+        "axis": "one-based axis, defaults to last",
+        "has_zi": "zero absent; one present",
+        "want_zf": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "output_error_status": 11,
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_nd_complex": {
+      "symbol": "scifort_signal_filter_lfilter_nd_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zi",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zf",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_nd_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, lowest lag first",
+        "a": "denominator coefficients, a(1) nonzero",
+        "x": "input rank 1 through 15",
+        "x_shape": "native extents for x",
+        "y": "caller-allocated output, shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial states, shape(x) with axis length ns",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final states, same shape as zi",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "success or invalid-input status",
+        "axis": "one-based axis, defaults to last",
+        "has_zi": "zero absent; one present",
+        "want_zf": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "output_error_status": 11,
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_nd_mixed_rrc": {
+      "symbol": "scifort_signal_filter_lfilter_nd_mixed_rrc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zi",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zf",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_nd_mixed_rrc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator filter coefficients",
+        "a": "denominator filter coefficients",
+        "x": "input array up to rank 15",
+        "x_shape": "native extents for x",
+        "y": "complex output, shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial states",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final states",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "success or invalid-input status",
+        "axis": "one-based filter axis, default last",
+        "has_zi": "zero absent; one present",
+        "want_zf": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "output_error_status": 11,
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_nd_mixed_rcr": {
+      "symbol": "scifort_signal_filter_lfilter_nd_mixed_rcr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zi",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zf",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_nd_mixed_rcr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator filter coefficients",
+        "a": "denominator filter coefficients",
+        "x": "input array up to rank 15",
+        "x_shape": "native extents for x",
+        "y": "complex output, shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial states",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final states",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "success or invalid-input status",
+        "axis": "one-based filter axis, default last",
+        "has_zi": "zero absent; one present",
+        "want_zf": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "output_error_status": 11,
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_nd_mixed_rcc": {
+      "symbol": "scifort_signal_filter_lfilter_nd_mixed_rcc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zi",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zf",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_nd_mixed_rcc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator filter coefficients",
+        "a": "denominator filter coefficients",
+        "x": "input array up to rank 15",
+        "x_shape": "native extents for x",
+        "y": "complex output, shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial states",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final states",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "success or invalid-input status",
+        "axis": "one-based filter axis, default last",
+        "has_zi": "zero absent; one present",
+        "want_zf": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "output_error_status": 11,
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_nd_mixed_crr": {
+      "symbol": "scifort_signal_filter_lfilter_nd_mixed_crr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zi",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zf",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_nd_mixed_crr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator filter coefficients",
+        "a": "denominator filter coefficients",
+        "x": "input array up to rank 15",
+        "x_shape": "native extents for x",
+        "y": "complex output, shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial states",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final states",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "success or invalid-input status",
+        "axis": "one-based filter axis, default last",
+        "has_zi": "zero absent; one present",
+        "want_zf": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "output_error_status": 11,
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_nd_mixed_crc": {
+      "symbol": "scifort_signal_filter_lfilter_nd_mixed_crc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zi",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zf",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_nd_mixed_crc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator filter coefficients",
+        "a": "denominator filter coefficients",
+        "x": "input array up to rank 15",
+        "x_shape": "native extents for x",
+        "y": "complex output, shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial states",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final states",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "success or invalid-input status",
+        "axis": "one-based filter axis, default last",
+        "has_zi": "zero absent; one present",
+        "want_zf": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "output_error_status": 11,
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_nd_mixed_ccr": {
+      "symbol": "scifort_signal_filter_lfilter_nd_mixed_ccr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zi",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi",
+          "minimum": 0
+        },
+        {
+          "name": "rank_zf",
+          "minimum": 0
+        },
+        {
+          "name": "n_zf",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_nd_mixed_ccr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator filter coefficients",
+        "a": "denominator filter coefficients",
+        "x": "input array up to rank 15",
+        "x_shape": "native extents for x",
+        "y": "complex output, shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial states",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final states",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "success or invalid-input status",
+        "axis": "one-based filter axis, default last",
+        "has_zi": "zero absent; one present",
+        "want_zf": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "output_error_status": 11,
+      "optional_scalars": {
+        "axis": "has_axis"
+      }
+    },
+    "lfilter_zi_real": {
+      "symbol": "scifort_signal_filter_lfilter_zi_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_zi_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator transfer-function coefficients",
+        "a": "denominator coefficients, nonzero leading coefficient",
+        "status": "zero on success; nonzero if invalid or pole at one",
+        "values": "native result in an exact-size caller buffer"
+      }
+    },
+    "lfilter_zi_complex": {
+      "symbol": "scifort_signal_filter_lfilter_zi_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfilter_zi_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator transfer-function coefficients",
+        "a": "denominator coefficients, nonzero leading coefficient",
+        "status": "zero on success; nonzero if invalid or pole at one",
+        "values": "native result in an exact-size caller buffer"
+      }
+    },
+    "lfiltic_real": {
+      "symbol": "scifort_signal_filter_lfiltic_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfiltic_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients in increasing lag order",
+        "a": "denominator coefficients with nonzero a(1)",
+        "y": "output history, newest first; empty permitted",
+        "x": "input history, newest first; empty permitted",
+        "status": "zero on success, nonzero on invalid inputs",
+        "values": "native result in an exact-size caller buffer",
+        "has_x": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "x": "has_x"
+      }
+    },
+    "lfiltic_complex": {
+      "symbol": "scifort_signal_filter_lfiltic_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native lfiltic_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients in increasing lag order",
+        "a": "denominator coefficients with nonzero a(1)",
+        "y": "output history, newest first; empty permitted",
+        "x": "input history, newest first; empty permitted",
+        "status": "zero on success, nonzero on invalid inputs",
+        "values": "native result in an exact-size caller buffer",
+        "has_x": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "x": "has_x"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "n_x1": "caller buffer extent",
+    "n_zi1": "caller buffer extent",
+    "n_zf1": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_x2": "caller buffer extent",
+    "n_zi2": "caller buffer extent",
+    "n_zf2": "caller buffer extent",
+    "n_values2": "caller buffer extent",
+    "n_x3": "caller buffer extent",
+    "n_zi3": "caller buffer extent",
+    "n_zf3": "caller buffer extent",
+    "n_values3": "caller buffer extent",
+    "rank_x": "caller buffer extent",
+    "n_x": "caller buffer extent",
+    "rank_y": "caller buffer extent",
+    "n_y": "caller buffer extent",
+    "rank_zi": "caller buffer extent",
+    "n_zi": "caller buffer extent",
+    "rank_zf": "caller buffer extent",
+    "n_zf": "caller buffer extent",
+    "n_y1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_filter_generated.f90",
+    "header": "include/scifort_generated_signal_filter.h",
+    "coverage": "bindings/cabi_config/signal_filter_coverage.json",
+    "shape_documentation": "docs/signal_filter_shapes.md"
+  }
+}

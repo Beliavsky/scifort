@@ -1,0 +1,431 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_gust_filter_bridge.f90",
+  "module": "scifort_signal_gust_filter_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_gust_filter",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_GUST_FILTER_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "gust_real": {
+      "symbol": "scifort_signal_gust_filter_gust_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native gust_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator, in increasing lag order",
+        "a": "denominator, nonzero first coefficient",
+        "x": "real-valued input signal",
+        "irlen": "positive impulse-response truncation length",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_irlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    },
+    "gust_complex": {
+      "symbol": "scifort_signal_gust_filter_gust_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native gust_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator, in increasing lag order",
+        "a": "denominator, nonzero first coefficient",
+        "x": "complex-valued input signal",
+        "irlen": "positive impulse-response truncation length",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_irlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    },
+    "gust_real_coeff_complex_signal": {
+      "symbol": "scifort_signal_gust_filter_gust_real_coeff_complex_signal",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native gust_real_coeff_complex_signal.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "real numerator",
+        "a": "real denominator",
+        "x": "complex input",
+        "irlen": "impulse-response truncation length",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_irlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    },
+    "gust_complex_coeff_real_signal": {
+      "symbol": "scifort_signal_gust_filter_gust_complex_coeff_real_signal",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native gust_complex_coeff_real_signal.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "complex numerator",
+        "a": "complex denominator",
+        "x": "real-valued input",
+        "irlen": "impulse-response truncation length",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_irlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    },
+    "sos_gust_real": {
+      "symbol": "scifort_signal_gust_filter_sos_gust_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sos_gust_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS rows (nsections,6), a0=1",
+        "x": "input samples",
+        "irlen": "positive impulse response cutoff",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_irlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    },
+    "sos_gust_complex": {
+      "symbol": "scifort_signal_gust_filter_sos_gust_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sos_gust_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS rows (nsections,6), a0=1",
+        "x": "input samples",
+        "irlen": "positive impulse response cutoff",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_irlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    },
+    "sos_gust_real_coeff_complex_signal": {
+      "symbol": "scifort_signal_gust_filter_sos_gust_real_coeff_complex_signal",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sos_gust_real_coeff_complex_signal.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "real SOS rows",
+        "x": "complex input signal",
+        "irlen": "positive impulse response cutoff",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_irlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    },
+    "sos_gust_complex_coeff_real_signal": {
+      "symbol": "scifort_signal_gust_filter_sos_gust_complex_coeff_real_signal",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sos_gust_complex_coeff_real_signal.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "complex SOS rows",
+        "x": "real input signal",
+        "irlen": "positive impulse response cutoff",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer",
+        "has_irlen": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "n_x1": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_sos1": "caller buffer extent",
+    "n_sos2": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_gust_filter_generated.f90",
+    "header": "include/scifort_generated_signal_gust_filter.h",
+    "coverage": "bindings/cabi_config/signal_gust_filter_coverage.json",
+    "shape_documentation": "docs/signal_gust_filter_shapes.md"
+  }
+}

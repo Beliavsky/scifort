@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_filtfilt_gust.f90",
+  "native_module": "scifort_signal_filtfilt_gust",
+  "module": "scifort_signal_gust_filter_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "gust_real",
+      "target": "filtfilt_gust",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native gust_real.",
+      "argument_docs": {
+        "b": "numerator, in increasing lag order",
+        "a": "denominator, nonzero first coefficient",
+        "x": "real-valued input signal",
+        "irlen": "positive impulse-response truncation length",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "gust_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "gust_complex",
+      "target": "filtfilt_gust",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native gust_complex.",
+      "argument_docs": {
+        "b": "numerator, in increasing lag order",
+        "a": "denominator, nonzero first coefficient",
+        "x": "complex-valued input signal",
+        "irlen": "positive impulse-response truncation length",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "gust_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "gust_real_coeff_complex_signal",
+      "target": "filtfilt_gust",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native gust_real_coeff_complex_signal.",
+      "argument_docs": {
+        "b": "real numerator",
+        "a": "real denominator",
+        "x": "complex input",
+        "irlen": "impulse-response truncation length",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "gust_real_coeff_complex_signal",
+      "result_argument": "values"
+    },
+    {
+      "name": "gust_complex_coeff_real_signal",
+      "target": "filtfilt_gust",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native gust_complex_coeff_real_signal.",
+      "argument_docs": {
+        "b": "complex numerator",
+        "a": "complex denominator",
+        "x": "real-valued input",
+        "irlen": "impulse-response truncation length",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "gust_complex_coeff_real_signal",
+      "result_argument": "values"
+    },
+    {
+      "name": "sos_gust_real",
+      "target": "sosfiltfilt_gust",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native sos_gust_real.",
+      "argument_docs": {
+        "sos": "SOS rows (nsections,6), a0=1",
+        "x": "input samples",
+        "irlen": "positive impulse response cutoff",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sos_gust_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "sos_gust_complex",
+      "target": "sosfiltfilt_gust",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native sos_gust_complex.",
+      "argument_docs": {
+        "sos": "SOS rows (nsections,6), a0=1",
+        "x": "input samples",
+        "irlen": "positive impulse response cutoff",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sos_gust_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "sos_gust_real_coeff_complex_signal",
+      "target": "sosfiltfilt_gust",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native sos_gust_real_coeff_complex_signal.",
+      "argument_docs": {
+        "sos": "real SOS rows",
+        "x": "complex input signal",
+        "irlen": "positive impulse response cutoff",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sos_gust_real_coeff_complex_signal",
+      "result_argument": "values"
+    },
+    {
+      "name": "sos_gust_complex_coeff_real_signal",
+      "target": "sosfiltfilt_gust",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native sos_gust_complex_coeff_real_signal.",
+      "argument_docs": {
+        "sos": "complex SOS rows",
+        "x": "real input signal",
+        "irlen": "positive impulse response cutoff",
+        "status": "zero on success",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sos_gust_complex_coeff_real_signal",
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_gust_filter_bridge.f90"
+}

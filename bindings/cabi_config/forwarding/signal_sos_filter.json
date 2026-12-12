@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_sos.f90",
+  "native_module": "scifort_signal_sos",
+  "module": "scifort_signal_sos_filter_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "sosfilt_real",
+      "target": "sosfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native sosfilt_real.",
+      "argument_docs": {
+        "sos": "SOS coefficients (nsections,6); a0 must equal one",
+        "x": "input samples",
+        "zi": "initial delays (nsections,2)",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid input",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfilt_real",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "zf"
+      ]
+    },
+    {
+      "name": "sosfilt_complex",
+      "target": "sosfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native sosfilt_complex.",
+      "argument_docs": {
+        "sos": "SOS coefficients (nsections,6); a0 must equal one",
+        "x": "input samples",
+        "zi": "initial delays (nsections,2)",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid input",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfilt_complex",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "zf"
+      ]
+    },
+    {
+      "name": "sosfilt_matrix_real",
+      "target": "sosfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native sosfilt_matrix_real.",
+      "argument_docs": {
+        "sos": "coefficients, one section per row",
+        "x": "input data",
+        "zi": "initial SOS delays",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid input",
+        "axis": "one-based axis, default 2",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfilt_matrix_real",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "zf"
+      ]
+    },
+    {
+      "name": "sosfilt_matrix_complex",
+      "target": "sosfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native sosfilt_matrix_complex.",
+      "argument_docs": {
+        "sos": "coefficients, one section per row",
+        "x": "input data",
+        "zi": "initial SOS delays",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid input",
+        "axis": "one-based axis, default 2",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfilt_matrix_complex",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "zf"
+      ]
+    },
+    {
+      "name": "sosfilt_rank3_real",
+      "target": "sosfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3",
+          "n_zi4"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3",
+          "n_zf4"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native sosfilt_rank3_real.",
+      "argument_docs": {
+        "sos": "coefficients, one section per row",
+        "x": "input data",
+        "zi": "initial SOS delays",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid input",
+        "axis": "one-based axis, default 3",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfilt_rank3_real",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "zf"
+      ]
+    },
+    {
+      "name": "sosfilt_rank3_complex",
+      "target": "sosfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3",
+          "n_zi4"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3",
+          "n_zf4"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native sosfilt_rank3_complex.",
+      "argument_docs": {
+        "sos": "coefficients, one section per row",
+        "x": "input data",
+        "zi": "initial SOS delays",
+        "zf": "final delays on success; empty on failure",
+        "status": "success or invalid input",
+        "axis": "one-based axis, default 3",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfilt_rank3_complex",
+      "result_argument": "values",
+      "allocatable_outputs": [
+        "zf"
+      ]
+    },
+    {
+      "name": "sosfilt_nd_real",
+      "target": "sosfilt_nd",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "description": "Invoke native sosfilt_nd_real.",
+      "argument_docs": {
+        "sos": "SOS matrix (nsections,6), with a0=1",
+        "x": "data, rank 1 through 15",
+        "x_shape": "native extents for x",
+        "y": "output with shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial delays",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final delays",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "zero on success, one for invalid input",
+        "axis": "one-based filtered axis, default last"
+      },
+      "specific": "sosfilt_nd_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "zi": "zi_shape",
+          "zf": "zf_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "zi",
+          "zf"
+        ],
+        "fixed_ranks": {
+          "zi": 1,
+          "zf": 1
+        }
+      }
+    },
+    {
+      "name": "sosfilt_nd_complex",
+      "target": "sosfilt_nd",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "description": "Invoke native sosfilt_nd_complex.",
+      "argument_docs": {
+        "sos": "SOS matrix (nsections,6), with a0=1",
+        "x": "data, rank 1 through 15",
+        "x_shape": "native extents for x",
+        "y": "output with shape(x)",
+        "y_shape": "native extents for y",
+        "zi": "initial delays",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final delays",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "zero on success, one for invalid input",
+        "axis": "one-based filtered axis, default last"
+      },
+      "specific": "sosfilt_nd_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "zi": "zi_shape",
+          "zf": "zf_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "zi",
+          "zf"
+        ],
+        "fixed_ranks": {
+          "zi": 1,
+          "zf": 1
+        }
+      }
+    },
+    {
+      "name": "sosfilt_nd_real_sos_complex_input",
+      "target": "sosfilt_nd",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "description": "Invoke native sosfilt_nd_real_sos_complex_input.",
+      "argument_docs": {
+        "sos": "real SOS matrix, with a0=1",
+        "x": "complex input, rank 1 through 15",
+        "x_shape": "native extents for x",
+        "y": "complex filtered output",
+        "y_shape": "native extents for y",
+        "zi": "initial delays",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final delays",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "zero on success, one for invalid input",
+        "axis": "one-based filtered axis, default last"
+      },
+      "specific": "sosfilt_nd_real_sos_complex_input",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "zi": "zi_shape",
+          "zf": "zf_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "zi",
+          "zf"
+        ],
+        "fixed_ranks": {
+          "zi": 1,
+          "zf": 1
+        }
+      }
+    },
+    {
+      "name": "sosfilt_nd_complex_sos_real_input",
+      "target": "sosfilt_nd",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zf": [
+          "n_zf"
+        ]
+      },
+      "description": "Invoke native sosfilt_nd_complex_sos_real_input.",
+      "argument_docs": {
+        "sos": "complex SOS matrix, with a0=1",
+        "x": "real input, rank 1 through 15",
+        "x_shape": "native extents for x",
+        "y": "complex filtered output",
+        "y_shape": "native extents for y",
+        "zi": "initial delays",
+        "zi_shape": "native extents for zi; ignored when the optional buffer is absent",
+        "zf": "final delays",
+        "zf_shape": "native extents for zf; ignored when the optional buffer is absent",
+        "status": "zero on success, one for invalid input",
+        "axis": "one-based filtered axis, default last"
+      },
+      "specific": "sosfilt_nd_complex_sos_real_input",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "zi": "zi_shape",
+          "zf": "zf_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "zi",
+          "zf"
+        ],
+        "fixed_ranks": {
+          "zi": 1,
+          "zf": 1
+        }
+      }
+    },
+    {
+      "name": "sosfilt_zi_real",
+      "target": "sosfilt_zi",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native sosfilt_zi_real.",
+      "argument_docs": {
+        "sos": "section coefficients (nsections,6)",
+        "status": "success, invalid, or no steady state",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfilt_zi_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "sosfilt_zi_complex",
+      "target": "sosfilt_zi",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native sosfilt_zi_complex.",
+      "argument_docs": {
+        "sos": "section coefficients (nsections,6)",
+        "status": "success, invalid, or no steady state",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfilt_zi_complex",
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_sos_filter_bridge.f90"
+}

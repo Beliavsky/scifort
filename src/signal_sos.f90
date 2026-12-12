@@ -36,7 +36,8 @@ module scifort_signal_sos
 contains
 
     pure recursive logical function sos_real_valid(sos) result(ok)
-        real(dp), intent(in) :: sos(:,:) !! sections with six coefficients per row
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); sections with six coefficients per row
         ok = .false.
         if (size(sos, 1) < 1 .or. size(sos, 2) /= 6) return
         if (.not. all(ieee_is_finite(sos))) return
@@ -45,7 +46,8 @@ contains
     end function
 
     pure recursive logical function sos_complex_valid(sos) result(ok)
-        complex(dp), intent(in) :: sos(:,:) !! sections with six coefficients per row
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); sections with six coefficients per row
         ok = .false.
         if (size(sos, 1) < 1 .or. size(sos, 2) /= 6) return
         if (.not. all(ieee_is_finite(real(sos, dp)))) return
@@ -55,10 +57,15 @@ contains
     end function
 
     recursive function sosfilt_real(sos, x, zi, zf, status) result(y)
-        real(dp), intent(in) :: sos(:,:) !! SOS coefficients (nsections,6); a0 must equal one
-        real(dp), intent(in) :: x(:) !! input samples
-        real(dp), intent(in), optional :: zi(:,:) !! initial delays (nsections,2)
-        real(dp), allocatable, intent(out), optional :: zf(:,:) !! final delays (nsections,2)
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS coefficients (nsections,6); a0 must equal one
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
+        real(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial delays (nsections,2)
+        real(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:)
         real(dp), allocatable :: state(:,:)
@@ -93,10 +100,15 @@ contains
     end function
 
     recursive function sosfilt_complex(sos, x, zi, zf, status) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! SOS coefficients (nsections,6); a0 must equal one
-        complex(dp), intent(in) :: x(:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial delays (nsections,2)
-        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! final delays (nsections,2)
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS coefficients (nsections,6); a0 must equal one
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial delays (nsections,2)
+        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:)
         complex(dp), allocatable :: state(:,:)
@@ -134,7 +146,8 @@ contains
     end function
 
     recursive function sosfilt_zi_real(sos, status) result(zi)
-        real(dp), intent(in) :: sos(:,:) !! section coefficients (nsections,6)
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); section coefficients (nsections,6)
         integer, intent(out), optional :: status !! success, invalid, or no steady state
         real(dp), allocatable :: zi(:,:)
         real(dp), allocatable :: state(:)
@@ -163,7 +176,8 @@ contains
     end function
 
     recursive function sosfilt_zi_complex(sos, status) result(zi)
-        complex(dp), intent(in) :: sos(:,:) !! section coefficients (nsections,6)
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); section coefficients (nsections,6)
         integer, intent(out), optional :: status !! success, invalid, or no steady state
         complex(dp), allocatable :: zi(:,:)
         complex(dp), allocatable :: state(:)
@@ -194,10 +208,15 @@ contains
     end function
 
     recursive function sosfilt_matrix_real(sos, x, zi, zf, status, axis) result(y)
-        real(dp), intent(in) :: sos(:,:) !! coefficients, one section per row
-        real(dp), intent(in) :: x(:,:) !! input data
-        real(dp), intent(in), optional :: zi(:,:,:) !! initial SOS delays
-        real(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final SOS delays
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); coefficients, one section per row
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input data
+        real(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial SOS delays
+        real(dp), allocatable, intent(out), optional :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid input
         integer, intent(in), optional :: axis !! one-based axis, default 2
         real(dp), allocatable :: y(:,:)
@@ -256,10 +275,16 @@ contains
     end function sosfilt_matrix_real
 
     recursive function sosfilt_matrix_complex(sos, x, zi, zf, status, axis) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! coefficients, one section per row
-        complex(dp), intent(in) :: x(:,:) !! input data
-        complex(dp), intent(in), optional :: zi(:,:,:) !! initial SOS delays
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final SOS delays
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); coefficients, one section per row
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input data
+        complex(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial SOS delays
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid input
         integer, intent(in), optional :: axis !! one-based axis, default 2
         complex(dp), allocatable :: y(:,:)
@@ -319,10 +344,15 @@ contains
     end function sosfilt_matrix_complex
 
     recursive function sosfilt_rank3_real(sos, x, zi, zf, status, axis) result(y)
-        real(dp), intent(in) :: sos(:,:) !! coefficients, one section per row
-        real(dp), intent(in) :: x(:,:,:) !! input data
-        real(dp), intent(in), optional :: zi(:,:,:,:) !! initial SOS delays
-        real(dp), allocatable, intent(out), optional :: zf(:,:,:,:) !! final SOS delays
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); coefficients, one section per row
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input data
+        real(dp), intent(in), optional :: zi(:,:,:,:) !! shape (state_dims); initial SOS delays
+        real(dp), allocatable, intent(out), optional :: zf(:,:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid input
         integer, intent(in), optional :: axis !! one-based axis, default 3
         real(dp), allocatable :: y(:,:,:)
@@ -399,10 +429,16 @@ contains
     end function sosfilt_rank3_real
 
     recursive function sosfilt_rank3_complex(sos, x, zi, zf, status, axis) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! coefficients, one section per row
-        complex(dp), intent(in) :: x(:,:,:) !! input data
-        complex(dp), intent(in), optional :: zi(:,:,:,:) !! initial SOS delays
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:,:) !! final SOS delays
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); coefficients, one section per row
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input data
+        complex(dp), intent(in), optional :: zi(:,:,:,:) !! shape (state_dims); initial SOS delays
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid input
         integer, intent(in), optional :: axis !! one-based axis, default 3
         complex(dp), allocatable :: y(:,:,:)
@@ -486,9 +522,12 @@ contains
     ! is the column-major flattening of the above conceptual state layout.
     pure recursive logical function sos_nd_state_valid(state_dims, state_rank, dims, axis, &
         nsections) result(ok)
-        integer, intent(in) :: state_dims(:) !! extents of caller-supplied state storage
+        !! r = size(dims), 1 <= r <= 15; 1 <= axis <= r; nsections >= 1.
+        !! state_rank is 1 for packed states or r+1 for natural states.
+        !! state_dims has state_rank entries; extents are nonnegative.
+        integer, intent(in) :: state_dims(:) !! shape (state_rank); extents of caller-supplied state storage
         integer, intent(in) :: state_rank !! actual state-array rank
-        integer, intent(in) :: dims(:) !! extents of the input data
+        integer, intent(in) :: dims(:) !! shape (r); extents of the input data
         integer, intent(in) :: axis !! one-based filtering axis
         integer, intent(in) :: nsections !! number of biquad sections
         integer :: expected(size(dims)+1)
@@ -504,11 +543,18 @@ contains
     end function sos_nd_state_valid
 
     recursive subroutine sosfilt_nd_real(sos, x, y, zi, zf, status, axis)
-        real(dp), intent(in) :: sos(:,:) !! SOS matrix (nsections,6), with a0=1
-        real(dp), contiguous, target, intent(in) :: x(..) !! data, rank 1 through 15
-        real(dp), contiguous, target, intent(out) :: y(..) !! output with shape(x)
-        real(dp), contiguous, target, intent(in), optional :: zi(..) !! per-channel or packed states
-        real(dp), contiguous, target, intent(out), optional :: zf(..) !! final SOS delays
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        !! States may instead have shape (product(state_dims)), packed in column-major order.
+        !! The packed form also supports r = 15 without a rank-sixteen Fortran array.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS matrix (nsections,6), with a0=1
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); data, rank 1 through 15
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); output with shape(x)
+        real(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims) or packed vector; initial delays
+        real(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims) or packed vector; final delays
         integer, intent(out), optional :: status !! zero on success, one for invalid input
         integer, intent(in), optional :: axis !! one-based filtered axis, default last
         real(dp), pointer :: xin(:), yout(:)
@@ -591,11 +637,18 @@ contains
     end subroutine sosfilt_nd_real
 
     recursive subroutine sosfilt_nd_complex(sos, x, y, zi, zf, status, axis)
-        complex(dp), intent(in) :: sos(:,:) !! SOS matrix (nsections,6), with a0=1
-        complex(dp), contiguous, target, intent(in) :: x(..) !! data, rank 1 through 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! output with shape(x)
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial SOS delays
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final SOS delays
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        !! States may instead have shape (product(state_dims)), packed in column-major order.
+        !! The packed form also supports r = 15 without a rank-sixteen Fortran array.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS matrix (nsections,6), with a0=1
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); data, rank 1 through 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); output with shape(x)
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims) or packed vector; initial delays
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims) or packed vector; final delays
         integer, intent(out), optional :: status !! zero on success, one for invalid input
         integer, intent(in), optional :: axis !! one-based filtered axis, default last
         complex(dp), pointer :: xin(:), yout(:)
@@ -681,11 +734,18 @@ contains
 
     ! Convert only the small coefficient matrix, never the signal array.
     recursive subroutine sosfilt_nd_real_sos_complex_input(sos, x, y, zi, zf, status, axis)
-        real(dp), intent(in) :: sos(:,:) !! real SOS matrix, with a0=1
-        complex(dp), contiguous, target, intent(in) :: x(..) !! complex input, rank 1 through 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex filtered output
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! complex initial states
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! complex final states
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        !! States may instead have shape (product(state_dims)), packed in column-major order.
+        !! The packed form also supports r = 15 without a rank-sixteen Fortran array.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); real SOS matrix, with a0=1
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); complex input, rank 1 through 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex filtered output
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims) or packed vector; initial delays
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims) or packed vector; final delays
         integer, intent(out), optional :: status !! zero on success, one for invalid input
         integer, intent(in), optional :: axis !! one-based filtered axis, default last
 
@@ -694,11 +754,18 @@ contains
 
     ! Keep real samples real in memory; promote one sample per filter step.
     recursive subroutine sosfilt_nd_complex_sos_real_input(sos, x, y, zi, zf, status, axis)
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS matrix, with a0=1
-        real(dp), contiguous, target, intent(in) :: x(..) !! real input, rank 1 through 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex filtered output
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! complex initial states
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! complex final states
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = [nsections,dims], with state_dims(ax+1) replaced by 2.
+        !! States may instead have shape (product(state_dims)), packed in column-major order.
+        !! The packed form also supports r = 15 without a rank-sixteen Fortran array.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); complex SOS matrix, with a0=1
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); real input, rank 1 through 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex filtered output
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims) or packed vector; initial delays
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims) or packed vector; final delays
         integer, intent(out), optional :: status !! zero on success, one for invalid input
         integer, intent(in), optional :: axis !! one-based filtered axis, default last
         real(dp), pointer :: xin(:)

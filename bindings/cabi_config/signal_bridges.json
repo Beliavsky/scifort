@@ -18,5 +18,10 @@
   "forwarding/signal_convolution.json",
   "forwarding/signal_convolution2d.json",
   "forwarding/signal_fftconvolution.json",
-  "forwarding/signal_convolution_nd.json"
+  "forwarding/signal_convolution_nd.json",
+  "forwarding/signal_filter.json",
+  "forwarding/signal_sos_filter.json",
+  "forwarding/signal_filtfilt.json",
+  "forwarding/signal_gust_filter.json",
+  "forwarding/signal_filt_nd.json"
 ]

@@ -1,3 +1,14 @@
+## 2026-12-12 - Generated digital-filter interfaces
+
+- Generate 82 C/Python entry points for real/complex/mixed direct-form and SOS
+  filtering, state initialization, padded forward/backward and Gustafsson methods.
+- Add Python signal filtering methods with zero-based axes, natural state shapes,
+  rank-one packed SOS transport, history helpers and optional final-state returns.
+- Document constrained assumed-shape arrays in all five reviewed native providers,
+  including private filtering and least-squares helpers.
+- Add focused checked/optimized raw, facade, native, concurrency and strict
+  C11/C++11 integration tests; retain generator implementation independence.
+
 ## 2026-12-12 - Independent signal buffer views and optional filter states
 
 - Guard both optional state arrays at mixed lfilter array-result call boundaries,

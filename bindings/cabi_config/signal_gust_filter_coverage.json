@@ -1,0 +1,641 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_irlen",
+        "irlen",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      },
+      "procedure": "gust_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_gust_filter_gust_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_irlen",
+        "irlen",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      },
+      "procedure": "gust_complex_coeff_real_signal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_gust_filter_gust_complex_coeff_real_signal"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_irlen",
+        "irlen",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      },
+      "procedure": "gust_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_gust_filter_gust_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_irlen",
+        "irlen",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      },
+      "procedure": "gust_real_coeff_complex_signal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_gust_filter_gust_real_coeff_complex_signal"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "x",
+        "has_irlen",
+        "irlen",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "sos": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      },
+      "procedure": "sos_gust_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_gust_filter_sos_gust_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "x",
+        "has_irlen",
+        "irlen",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "sos": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      },
+      "procedure": "sos_gust_complex_coeff_real_signal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_gust_filter_sos_gust_complex_coeff_real_signal"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "x",
+        "has_irlen",
+        "irlen",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      },
+      "procedure": "sos_gust_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_gust_filter_sos_gust_real"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "x",
+        "has_irlen",
+        "irlen",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      },
+      "procedure": "sos_gust_real_coeff_complex_signal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_gust_filter_sos_gust_real_coeff_complex_signal"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/signal_gust_filter_bridge.f90",
+  "source_sha256": "b7a9d2bcb92f139d04a35f49a6fbd5b91b63c3eae6c1685eb050fe23551fc5ef"
+}

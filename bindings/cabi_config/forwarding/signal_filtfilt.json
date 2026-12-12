@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_filtfilt.f90",
+  "native_module": "scifort_signal_filtfilt",
+  "module": "scifort_signal_filtfilt_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "filtfilt_real",
+      "target": "filtfilt",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native filtfilt_real.",
+      "argument_docs": {
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, ascending lag",
+        "x": "input samples",
+        "padtype": "odd (default), even, constant, none",
+        "padlen": "padding length, default 3*max(size(a),size(b))",
+        "status": "zero on success",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "filtfilt_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "filtfilt_complex",
+      "target": "filtfilt",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native filtfilt_complex.",
+      "argument_docs": {
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, ascending lag",
+        "x": "input samples",
+        "padtype": "odd (default), even, constant, none",
+        "padlen": "padding length, default 3*max(size(a),size(b))",
+        "status": "zero on success",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "filtfilt_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "filtfilt_matrix_real",
+      "target": "filtfilt",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native filtfilt_matrix_real.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 2",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "filtfilt_matrix_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "filtfilt_matrix_complex",
+      "target": "filtfilt",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native filtfilt_matrix_complex.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 2",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "filtfilt_matrix_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "filtfilt_rank3_real",
+      "target": "filtfilt",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native filtfilt_rank3_real.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 3",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "filtfilt_rank3_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "filtfilt_rank3_complex",
+      "target": "filtfilt",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native filtfilt_rank3_complex.",
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 3",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "filtfilt_rank3_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "sosfiltfilt_real",
+      "target": "sosfiltfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_real.",
+      "argument_docs": {
+        "sos": "SOS rows (nsections,6), with a0=1",
+        "x": "signal to filter",
+        "padtype": "odd (default), even, constant, none",
+        "padlen": "optional padding length",
+        "status": "zero on success",
+        "method": "pad (default) or gust",
+        "irlen": "positive Gustafsson truncation length",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfiltfilt_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "sosfiltfilt_complex",
+      "target": "sosfiltfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_complex.",
+      "argument_docs": {
+        "sos": "SOS rows (nsections,6), with a0=1",
+        "x": "signal to filter",
+        "padtype": "odd (default), even, constant, none",
+        "padlen": "optional padding length",
+        "status": "zero on success",
+        "method": "pad (default) or gust",
+        "irlen": "positive Gustafsson truncation length",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfiltfilt_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "sosfiltfilt_matrix_real",
+      "target": "sosfiltfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_matrix_real.",
+      "argument_docs": {
+        "sos": "SOS coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 2",
+        "method": "pad (default) or gust",
+        "irlen": "positive truncation length for gust",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfiltfilt_matrix_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "sosfiltfilt_matrix_complex",
+      "target": "sosfiltfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_matrix_complex.",
+      "argument_docs": {
+        "sos": "SOS coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 2",
+        "method": "pad (default) or gust",
+        "irlen": "positive truncation length for gust",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfiltfilt_matrix_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "sosfiltfilt_rank3_real",
+      "target": "sosfiltfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_rank3_real.",
+      "argument_docs": {
+        "sos": "SOS coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 3",
+        "method": "pad (default) or gust",
+        "irlen": "positive truncation length for gust",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfiltfilt_rank3_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "sosfiltfilt_rank3_complex",
+      "target": "sosfiltfilt",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "description": "Invoke native sosfiltfilt_rank3_complex.",
+      "argument_docs": {
+        "sos": "SOS coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 3",
+        "method": "pad (default) or gust",
+        "irlen": "positive truncation length for gust",
+        "values": "native result in an exact-size caller buffer"
+      },
+      "specific": "sosfiltfilt_rank3_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "valid_sos_gust_real",
+      "target": "valid_sos_gust_real",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ]
+      },
+      "description": "Invoke native valid_sos_gust_real.",
+      "argument_docs": {
+        "sos": "SOS matrix",
+        "n": "selected dimension length",
+        "irlen": "optional positive impulse response length",
+        "values": "native result in an exact-size caller buffer",
+        "status": "native completion; 9 invalid rank, shape or transport"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "valid_sos_gust_complex",
+      "target": "valid_sos_gust_complex",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ]
+      },
+      "description": "Invoke native valid_sos_gust_complex.",
+      "argument_docs": {
+        "sos": "SOS matrix",
+        "n": "selected dimension length",
+        "irlen": "optional positive impulse response length",
+        "values": "native result in an exact-size caller buffer",
+        "status": "native completion; 9 invalid rank, shape or transport"
+      },
+      "result_argument": "values"
+    }
+  ],
+  "output": "src/c_api/generated/signal_filtfilt_bridge.f90"
+}

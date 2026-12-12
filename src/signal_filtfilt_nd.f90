@@ -59,8 +59,10 @@ contains
     ! These checks also apply when the array has zero outer channels, and
     ! prevent such cases from silently accepting invalid filter parameters.
     pure recursive logical function nd_valid_gust_real(b, a, n, irlen) result(ok)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
         integer, intent(in) :: n !! extent of filtered axis
         integer, optional, intent(in) :: irlen !! positive truncation length
         ok = .false.
@@ -75,8 +77,10 @@ contains
     end function nd_valid_gust_real
 
     pure recursive logical function nd_valid_gust_complex(b, a, n, irlen) result(ok)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
         integer, intent(in) :: n !! extent of filtered axis
         integer, optional, intent(in) :: irlen !! positive truncation length
         ok = .false.
@@ -96,10 +100,16 @@ contains
     ! column-major striding used for arbitrary-rank lfilter_nd/sosfilt_nd.
     ! A line occupies addresses outer*block + inner + 1 + sample*stride.
     recursive subroutine filtfilt_nd_real(b, a, x, y, padtype, padlen, status, axis, method, irlen)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
-        real(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); rank 1 through 15 signal
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); same shape as x
         character(len=*), optional, intent(in) :: padtype !! odd, even, constant, none
         integer, optional, intent(in) :: padlen !! padding on each end
         integer, optional, intent(out) :: status !! zero on success
@@ -187,10 +197,16 @@ contains
     end subroutine filtfilt_nd_real
 
     recursive subroutine filtfilt_nd_complex(b, a, x, y, padtype, padlen, status, axis, method, irlen)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); rank 1 through 15 signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); same shape as x
         character(len=*), optional, intent(in) :: padtype !! odd, even, constant, none
         integer, optional, intent(in) :: padlen !! padding on each end
         integer, optional, intent(out) :: status !! zero on success
@@ -278,10 +294,16 @@ contains
     end subroutine filtfilt_nd_complex
 
     recursive subroutine filtfilt_nd_complex_real_input(b, a, x, y, padtype, padlen, status, axis, method, irlen)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); rank 1 through 15 signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); same shape as x
         character(len=*), optional, intent(in) :: padtype !! odd, even, constant, none
         integer, optional, intent(in) :: padlen !! padding on each end
         integer, optional, intent(out) :: status !! zero on success
@@ -369,9 +391,14 @@ contains
     end subroutine filtfilt_nd_complex_real_input
 
     recursive subroutine sosfiltfilt_nd_real(sos, x, y, padtype, padlen, status, axis, method, irlen)
-        real(dp), intent(in) :: sos(:,:) !! sections, with a0=1
-        real(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
-        real(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); sections, with a0=1
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); rank 1 through 15 signal
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); same shape as x
         character(len=*), optional, intent(in) :: padtype !! odd, even, constant, none
         integer, optional, intent(in) :: padlen !! padding on each end
         integer, optional, intent(out) :: status !! zero on success
@@ -461,9 +488,14 @@ contains
     end subroutine sosfiltfilt_nd_real
 
     recursive subroutine sosfiltfilt_nd_complex(sos, x, y, padtype, padlen, status, axis, method, irlen)
-        complex(dp), intent(in) :: sos(:,:) !! sections, with a0=1
-        complex(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); sections, with a0=1
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); rank 1 through 15 signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); same shape as x
         character(len=*), optional, intent(in) :: padtype !! odd, even, constant, none
         integer, optional, intent(in) :: padlen !! padding on each end
         integer, optional, intent(out) :: status !! zero on success
@@ -553,10 +585,16 @@ contains
     end subroutine sosfiltfilt_nd_complex
 
     recursive subroutine filtfilt_nd_mixed_rrc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), contiguous, target, intent(in) :: x(..) !! signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output
         character(len=*), optional, intent(in) :: padtype !! padding mode
         integer, optional, intent(in) :: padlen !! padding length
         integer, optional, intent(out) :: status !! result status
@@ -567,10 +605,16 @@ contains
     end subroutine filtfilt_nd_mixed_rrc
 
     recursive subroutine filtfilt_nd_mixed_rcr(b, a, x, y, padtype, padlen, status, axis, method, irlen)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), contiguous, target, intent(in) :: x(..) !! signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output
         character(len=*), optional, intent(in) :: padtype !! padding mode
         integer, optional, intent(in) :: padlen !! padding length
         integer, optional, intent(out) :: status !! result status
@@ -581,10 +625,16 @@ contains
     end subroutine filtfilt_nd_mixed_rcr
 
     recursive subroutine filtfilt_nd_mixed_rcc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), contiguous, target, intent(in) :: x(..) !! signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output
         character(len=*), optional, intent(in) :: padtype !! padding mode
         integer, optional, intent(in) :: padlen !! padding length
         integer, optional, intent(out) :: status !! result status
@@ -595,10 +645,16 @@ contains
     end subroutine filtfilt_nd_mixed_rcc
 
     recursive subroutine filtfilt_nd_mixed_crr(b, a, x, y, padtype, padlen, status, axis, method, irlen)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), contiguous, target, intent(in) :: x(..) !! signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output
         character(len=*), optional, intent(in) :: padtype !! padding mode
         integer, optional, intent(in) :: padlen !! padding length
         integer, optional, intent(out) :: status !! result status
@@ -609,10 +665,16 @@ contains
     end subroutine filtfilt_nd_mixed_crr
 
     recursive subroutine filtfilt_nd_mixed_crc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), contiguous, target, intent(in) :: x(..) !! signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output
         character(len=*), optional, intent(in) :: padtype !! padding mode
         integer, optional, intent(in) :: padlen !! padding length
         integer, optional, intent(out) :: status !! result status
@@ -623,9 +685,14 @@ contains
     end subroutine filtfilt_nd_mixed_crc
 
     recursive subroutine sosfiltfilt_nd_real_sos_complex_input(sos,x,y,padtype,padlen,status,axis,method,irlen)
-        real(dp), intent(in) :: sos(:,:) !! real SOS coefficients
-        complex(dp), contiguous, target, intent(in) :: x(..) !! complex samples
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); real SOS coefficients
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); complex samples
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output
         character(len=*), optional, intent(in) :: padtype !! padding mode
         integer, optional, intent(in) :: padlen !! padding length
         integer, optional, intent(out) :: status !! result status
@@ -637,9 +704,14 @@ contains
     end subroutine sosfiltfilt_nd_real_sos_complex_input
 
     recursive subroutine sosfiltfilt_nd_complex_sos_real_input(sos, x, y, padtype, padlen, status, axis, method, irlen)
-        complex(dp), intent(in) :: sos(:,:) !! sections, with a0=1
-        real(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
-        complex(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); sections, with a0=1
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); rank 1 through 15 signal
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); same shape as x
         character(len=*), optional, intent(in) :: padtype !! odd, even, constant, none
         integer, optional, intent(in) :: padlen !! padding on each end
         integer, optional, intent(out) :: status !! zero on success

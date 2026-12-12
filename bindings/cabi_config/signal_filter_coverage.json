@@ -1,0 +1,5161 @@
+{
+  "generated_symbol_count": 36,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_zi1",
+        "n_zf1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_zf1": 0,
+        "n_zi1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "lfilter_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_zf1": 0,
+          "n_zi1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "zi": [
+          "n_zi1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_complex"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_zi1",
+        "n_zi2",
+        "n_zf1",
+        "n_zf2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_matrix_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_matrix_complex"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_zi1",
+        "n_zi2",
+        "n_zf1",
+        "n_zf2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_matrix_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_matrix_real"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_zi1",
+        "n_zf1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_zf1": 0,
+        "n_zi1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_ccr_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_zf1": 0,
+          "n_zi1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "zi": [
+          "n_zi1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_ccr_1d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_zi1",
+        "n_zi2",
+        "n_zf1",
+        "n_zf2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_ccr_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_ccr_2d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_zf1",
+        "n_zf2",
+        "n_zf3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zf3": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_ccr_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zf3": {
+            "argument": "zf",
+            "axis": 3
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_ccr_3d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_zi1",
+        "n_zf1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_zf1": 0,
+        "n_zi1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_crc_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_zf1": 0,
+          "n_zi1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "zi": [
+          "n_zi1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_crc_1d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_zi1",
+        "n_zi2",
+        "n_zf1",
+        "n_zf2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_crc_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_crc_2d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_zf1",
+        "n_zf2",
+        "n_zf3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zf3": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_crc_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zf3": {
+            "argument": "zf",
+            "axis": 3
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_crc_3d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_zi1",
+        "n_zf1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_zf1": 0,
+        "n_zi1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_crr_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_zf1": 0,
+          "n_zi1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "zi": [
+          "n_zi1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_crr_1d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_zi1",
+        "n_zi2",
+        "n_zf1",
+        "n_zf2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_crr_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_crr_2d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_zf1",
+        "n_zf2",
+        "n_zf3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zf3": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_crr_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zf3": {
+            "argument": "zf",
+            "axis": 3
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_crr_3d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_zi1",
+        "n_zf1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_zf1": 0,
+        "n_zi1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rcc_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_zf1": 0,
+          "n_zi1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "zi": [
+          "n_zi1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rcc_1d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_zi1",
+        "n_zi2",
+        "n_zf1",
+        "n_zf2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rcc_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rcc_2d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_zf1",
+        "n_zf2",
+        "n_zf3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zf3": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rcc_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zf3": {
+            "argument": "zf",
+            "axis": 3
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rcc_3d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_zi1",
+        "n_zf1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_zf1": 0,
+        "n_zi1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rcr_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_zf1": 0,
+          "n_zi1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "zi": [
+          "n_zi1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rcr_1d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_zi1",
+        "n_zi2",
+        "n_zf1",
+        "n_zf2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rcr_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rcr_2d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "values": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_zf1",
+        "n_zf2",
+        "n_zf3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zf3": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rcr_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zf3": {
+            "argument": "zf",
+            "axis": 3
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rcr_3d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_zi1",
+        "n_zf1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_zf1": 0,
+        "n_zi1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rrc_1d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_zf1": 0,
+          "n_zi1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "zi": [
+          "n_zi1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rrc_1d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_zi1",
+        "n_zi2",
+        "n_zf1",
+        "n_zf2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rrc_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rrc_2d"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_zf1",
+        "n_zf2",
+        "n_zf3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zf3": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_mixed_rrc_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zf3": {
+            "argument": "zf",
+            "axis": 3
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_mixed_rrc_3d"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "zi_shape",
+        "zf_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_zi",
+        "zi",
+        "want_zf",
+        "zf",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "rank_zi",
+        "n_zi",
+        "rank_zf",
+        "n_zf"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "n_zf": 0,
+        "n_zi": 0,
+        "rank_x": 0,
+        "rank_y": 0,
+        "rank_zf": 0,
+        "rank_zi": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_nd_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_zf": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          },
+          "rank_zf": {
+            "argument": "zf_shape",
+            "axis": 1
+          },
+          "rank_zi": {
+            "argument": "zi_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "n_zf": 0,
+          "n_zi": 0,
+          "rank_x": 0,
+          "rank_y": 0,
+          "rank_zf": 0,
+          "rank_zi": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "zf": [
+          "n_zf"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_nd_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "zi_shape",
+        "zf_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_zi",
+        "zi",
+        "want_zf",
+        "zf",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "y": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "rank_zi",
+        "n_zi",
+        "rank_zf",
+        "n_zf"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "n_zf": 0,
+        "n_zi": 0,
+        "rank_x": 0,
+        "rank_y": 0,
+        "rank_zf": 0,
+        "rank_zi": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_nd_mixed_ccr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_zf": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          },
+          "rank_zf": {
+            "argument": "zf_shape",
+            "axis": 1
+          },
+          "rank_zi": {
+            "argument": "zi_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "n_zf": 0,
+          "n_zi": 0,
+          "rank_x": 0,
+          "rank_y": 0,
+          "rank_zf": 0,
+          "rank_zi": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "zf": [
+          "n_zf"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_nd_mixed_ccr"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "zi_shape",
+        "zf_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_zi",
+        "zi",
+        "want_zf",
+        "zf",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "rank_zi",
+        "n_zi",
+        "rank_zf",
+        "n_zf"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "n_zf": 0,
+        "n_zi": 0,
+        "rank_x": 0,
+        "rank_y": 0,
+        "rank_zf": 0,
+        "rank_zi": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_nd_mixed_crc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_zf": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          },
+          "rank_zf": {
+            "argument": "zf_shape",
+            "axis": 1
+          },
+          "rank_zi": {
+            "argument": "zi_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "n_zf": 0,
+          "n_zi": 0,
+          "rank_x": 0,
+          "rank_y": 0,
+          "rank_zf": 0,
+          "rank_zi": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "zf": [
+          "n_zf"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_nd_mixed_crc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "zi_shape",
+        "zf_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_zi",
+        "zi",
+        "want_zf",
+        "zf",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "y": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "rank_zi",
+        "n_zi",
+        "rank_zf",
+        "n_zf"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "n_zf": 0,
+        "n_zi": 0,
+        "rank_x": 0,
+        "rank_y": 0,
+        "rank_zf": 0,
+        "rank_zi": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_nd_mixed_crr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_zf": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          },
+          "rank_zf": {
+            "argument": "zf_shape",
+            "axis": 1
+          },
+          "rank_zi": {
+            "argument": "zi_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "n_zf": 0,
+          "n_zi": 0,
+          "rank_x": 0,
+          "rank_y": 0,
+          "rank_zf": 0,
+          "rank_zi": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "zf": [
+          "n_zf"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_nd_mixed_crr"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "zi_shape",
+        "zf_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_zi",
+        "zi",
+        "want_zf",
+        "zf",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "rank_zi",
+        "n_zi",
+        "rank_zf",
+        "n_zf"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "n_zf": 0,
+        "n_zi": 0,
+        "rank_x": 0,
+        "rank_y": 0,
+        "rank_zf": 0,
+        "rank_zi": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_nd_mixed_rcc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_zf": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          },
+          "rank_zf": {
+            "argument": "zf_shape",
+            "axis": 1
+          },
+          "rank_zi": {
+            "argument": "zi_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "n_zf": 0,
+          "n_zi": 0,
+          "rank_x": 0,
+          "rank_y": 0,
+          "rank_zf": 0,
+          "rank_zi": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "zf": [
+          "n_zf"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_nd_mixed_rcc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "zi_shape",
+        "zf_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_zi",
+        "zi",
+        "want_zf",
+        "zf",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "y": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "rank_zi",
+        "n_zi",
+        "rank_zf",
+        "n_zf"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "n_zf": 0,
+        "n_zi": 0,
+        "rank_x": 0,
+        "rank_y": 0,
+        "rank_zf": 0,
+        "rank_zi": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_nd_mixed_rcr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_zf": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          },
+          "rank_zf": {
+            "argument": "zf_shape",
+            "axis": 1
+          },
+          "rank_zi": {
+            "argument": "zi_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "n_zf": 0,
+          "n_zi": 0,
+          "rank_x": 0,
+          "rank_y": 0,
+          "rank_zf": 0,
+          "rank_zi": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "zf": [
+          "n_zf"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_nd_mixed_rcr"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "zi_shape",
+        "zf_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_zi",
+        "zi",
+        "want_zf",
+        "zf",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "rank_zi",
+        "n_zi",
+        "rank_zf",
+        "n_zf"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "n_zf": 0,
+        "n_zi": 0,
+        "rank_x": 0,
+        "rank_y": 0,
+        "rank_zf": 0,
+        "rank_zi": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_nd_mixed_rrc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_zf": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          },
+          "rank_zf": {
+            "argument": "zf_shape",
+            "axis": 1
+          },
+          "rank_zi": {
+            "argument": "zi_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "n_zf": 0,
+          "n_zi": 0,
+          "rank_x": 0,
+          "rank_y": 0,
+          "rank_zf": 0,
+          "rank_zi": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "zf": [
+          "n_zf"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_nd_mixed_rrc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "zi_shape",
+        "zf_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_zi",
+        "zi",
+        "want_zf",
+        "zf",
+        "status",
+        "has_axis",
+        "axis"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y",
+        "rank_zi",
+        "n_zi",
+        "rank_zf",
+        "n_zf"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "n_zf": 0,
+        "n_zi": 0,
+        "rank_x": 0,
+        "rank_y": 0,
+        "rank_zf": 0,
+        "rank_zi": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "zf": [
+          "contiguous",
+          "target"
+        ],
+        "zi": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_outputs": {
+        "zf": "want_zf"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_nd_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_zf": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          },
+          "rank_zf": {
+            "argument": "zf_shape",
+            "axis": 1
+          },
+          "rank_zi": {
+            "argument": "zi_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "n_zf": 0,
+          "n_zi": 0,
+          "rank_x": 0,
+          "rank_y": 0,
+          "rank_zf": 0,
+          "rank_zi": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "zf": [
+          "n_zf"
+        ],
+        "zf_shape": [
+          "rank_zf"
+        ],
+        "zi": [
+          "n_zi"
+        ],
+        "zi_shape": [
+          "rank_zi"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_nd_real"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "zf": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_zf1",
+        "n_zf2",
+        "n_zf3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zf3": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_rank3_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zf3": {
+            "argument": "zf",
+            "axis": 3
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_rank3_complex"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "has_axis",
+        "axis",
+        "values"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_x2",
+        "n_x3",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_zf1",
+        "n_zf2",
+        "n_zf3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_x3": 0,
+        "n_zf1": 0,
+        "n_zf2": 0,
+        "n_zf3": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "output_error_status": 11,
+      "procedure": "lfilter_rank3_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zf2": {
+            "argument": "zf",
+            "axis": 2
+          },
+          "n_zf3": {
+            "argument": "zf",
+            "axis": 3
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_x3": 0,
+          "n_zf1": 0,
+          "n_zf2": 0,
+          "n_zf3": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "zf": [
+          "n_zf1",
+          "n_zf2",
+          "n_zf3"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_rank3_real"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zf"
+      ],
+      "arguments": [
+        "b",
+        "a",
+        "x",
+        "has_zi",
+        "zi",
+        "zf",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_x1",
+        "n_zi1",
+        "n_zf1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_zf1": 0,
+        "n_zi1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 11,
+      "procedure": "lfilter_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_zf1": {
+            "argument": "zf",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_zf1": 0,
+          "n_zi1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "zf": [
+          "n_zf1"
+        ],
+        "zi": [
+          "n_zi1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "lfilter_zi_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_zi_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "lfilter_zi_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfilter_zi_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "y",
+        "has_x",
+        "x",
+        "status",
+        "values"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_y1",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "x": "has_x"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "lfiltic_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfiltic_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "y",
+        "has_x",
+        "x",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_y1",
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "x": "has_x"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "lfiltic_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filter_lfiltic_real"
+      ]
+    }
+  ],
+  "public_api_count": 36,
+  "source": "src/c_api/generated/signal_filter_bridge.f90",
+  "source_sha256": "d4ea30ecd28e8a4a2b81442eb92c36f0e9a6a19df5b08b9ecca967bf5b47fa24"
+}

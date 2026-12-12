@@ -1,0 +1,1639 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "filtfilt_nd_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_filtfilt_nd_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "filtfilt_nd_complex_real_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_filtfilt_nd_complex_real_input"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "filtfilt_nd_mixed_crc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_filtfilt_nd_mixed_crc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "filtfilt_nd_mixed_crr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_filtfilt_nd_mixed_crr"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "filtfilt_nd_mixed_rcc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_filtfilt_nd_mixed_rcc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "filtfilt_nd_mixed_rcr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_filtfilt_nd_mixed_rcr"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "filtfilt_nd_mixed_rrc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_filtfilt_nd_mixed_rrc"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "b",
+        "a",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "filtfilt_nd_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_filtfilt_nd_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "sos",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "sos": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "sosfiltfilt_nd_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_sosfiltfilt_nd_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "sos",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "sos": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "sosfiltfilt_nd_complex_sos_real_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_sosfiltfilt_nd_complex_sos_real_input"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "sos",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "sosfiltfilt_nd_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_sosfiltfilt_nd_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "sos",
+        "x",
+        "y",
+        "has_padtype",
+        "padtype",
+        "has_padlen",
+        "padlen",
+        "status",
+        "has_axis",
+        "axis",
+        "has_method",
+        "method",
+        "has_irlen",
+        "irlen"
+      ],
+      "character_inputs": {
+        "method": {
+          "gust": 1,
+          "pad": 0
+        },
+        "padtype": {
+          "constant": 2,
+          "even": 1,
+          "none": 3,
+          "odd": 0
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "rank_x",
+        "n_x",
+        "rank_y",
+        "n_y"
+      ],
+      "dimensions": {
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "irlen": "has_irlen",
+        "method": "has_method",
+        "padlen": "has_padlen",
+        "padtype": "has_padtype"
+      },
+      "procedure": "sosfiltfilt_nd_real_sos_complex_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_filt_nd_sosfiltfilt_nd_real_sos_complex_input"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/signal_filt_nd_bridge.f90",
+  "source_sha256": "af9881e518d77a3b05ad25e00a97e368baa5adc88fe10c77f672da4adf6b0cdc"
+}

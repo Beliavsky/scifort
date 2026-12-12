@@ -1,0 +1,1241 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_filt_nd_bridge.f90",
+  "module": "scifort_signal_filt_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_filt_nd",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_FILT_ND_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "filtfilt_nd_real": {
+      "symbol": "scifort_signal_filt_nd_filtfilt_nd_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_nd_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_nd_complex": {
+      "symbol": "scifort_signal_filt_nd_filtfilt_nd_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_nd_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_nd_complex_real_input": {
+      "symbol": "scifort_signal_filt_nd_filtfilt_nd_complex_real_input",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_nd_complex_real_input.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_nd_mixed_rrc": {
+      "symbol": "scifort_signal_filt_nd_filtfilt_nd_mixed_rrc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_nd_mixed_rrc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_nd_mixed_rcr": {
+      "symbol": "scifort_signal_filt_nd_filtfilt_nd_mixed_rcr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_nd_mixed_rcr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_nd_mixed_rcc": {
+      "symbol": "scifort_signal_filt_nd_filtfilt_nd_mixed_rcc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_nd_mixed_rcc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_nd_mixed_crr": {
+      "symbol": "scifort_signal_filt_nd_filtfilt_nd_mixed_crr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_nd_mixed_crr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_nd_mixed_crc": {
+      "symbol": "scifort_signal_filt_nd_filtfilt_nd_mixed_crc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_nd_mixed_crc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response length for gust",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_nd_real": {
+      "symbol": "scifort_signal_filt_nd_sosfiltfilt_nd_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_nd_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "sections, with a0=1",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response cutoff",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_nd_complex": {
+      "symbol": "scifort_signal_filt_nd_sosfiltfilt_nd_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_nd_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "sections, with a0=1",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response cutoff",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_nd_real_sos_complex_input": {
+      "symbol": "scifort_signal_filt_nd_sosfiltfilt_nd_real_sos_complex_input",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_nd_real_sos_complex_input.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "real SOS coefficients",
+        "x": "complex samples",
+        "x_shape": "native extents for x",
+        "y": "complex output",
+        "y_shape": "native extents for y",
+        "padtype": "padding mode",
+        "padlen": "padding length",
+        "status": "result status",
+        "axis": "one-based axis",
+        "method": "pad or gust",
+        "irlen": "positive impulse response cutoff",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_nd_complex_sos_real_input": {
+      "symbol": "scifort_signal_filt_nd_sosfiltfilt_nd_complex_sos_real_input",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_nd_complex_sos_real_input.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "sections, with a0=1",
+        "x": "rank 1 through 15 signal",
+        "x_shape": "native extents for x",
+        "y": "same shape as x",
+        "y_shape": "native extents for y",
+        "padtype": "odd, even, constant, none",
+        "padlen": "padding on each end",
+        "status": "zero on success",
+        "axis": "one-based axis, default last",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "positive impulse response cutoff",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "rank_x": "caller buffer extent",
+    "n_x": "caller buffer extent",
+    "rank_y": "caller buffer extent",
+    "n_y": "caller buffer extent",
+    "n_sos1": "caller buffer extent",
+    "n_sos2": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_filt_nd_generated.f90",
+    "header": "include/scifort_generated_signal_filt_nd.h",
+    "coverage": "bindings/cabi_config/signal_filt_nd_coverage.json",
+    "shape_documentation": "docs/signal_filt_nd_shapes.md"
+  }
+}

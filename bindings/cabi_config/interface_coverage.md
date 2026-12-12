@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4648 |
+| exports | 4730 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3350 |
+| array_adapters | 3432 |
 | elementwise | 1192 |
-| python | 4542 |
+| python | 4624 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4093,6 +4093,68 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_fftconvolution_bridge | oaconvolve_nd_rr |  |  | scifort_signal_fftconvolution_oaconvolve_nd_rr |  | signal_fftconvolution.oaconvolve_nd_rr |
 | scifort_signal_fftconvolution_bridge | oaconvolve_real |  |  | scifort_signal_fftconvolution_oaconvolve_real |  | signal_fftconvolution.oaconvolve_real |
 | scifort_signal_fftconvolution_bridge | oaconvolve_real_complex |  |  | scifort_signal_fftconvolution_oaconvolve_real_complex |  | signal_fftconvolution.oaconvolve_real_complex |
+| scifort_signal_filt_nd_bridge | filtfilt_nd_complex |  |  | scifort_signal_filt_nd_filtfilt_nd_complex |  | signal_filt_nd.filtfilt_nd_complex |
+| scifort_signal_filt_nd_bridge | filtfilt_nd_complex_real_input |  |  | scifort_signal_filt_nd_filtfilt_nd_complex_real_input |  | signal_filt_nd.filtfilt_nd_complex_real_input |
+| scifort_signal_filt_nd_bridge | filtfilt_nd_mixed_crc |  |  | scifort_signal_filt_nd_filtfilt_nd_mixed_crc |  | signal_filt_nd.filtfilt_nd_mixed_crc |
+| scifort_signal_filt_nd_bridge | filtfilt_nd_mixed_crr |  |  | scifort_signal_filt_nd_filtfilt_nd_mixed_crr |  | signal_filt_nd.filtfilt_nd_mixed_crr |
+| scifort_signal_filt_nd_bridge | filtfilt_nd_mixed_rcc |  |  | scifort_signal_filt_nd_filtfilt_nd_mixed_rcc |  | signal_filt_nd.filtfilt_nd_mixed_rcc |
+| scifort_signal_filt_nd_bridge | filtfilt_nd_mixed_rcr |  |  | scifort_signal_filt_nd_filtfilt_nd_mixed_rcr |  | signal_filt_nd.filtfilt_nd_mixed_rcr |
+| scifort_signal_filt_nd_bridge | filtfilt_nd_mixed_rrc |  |  | scifort_signal_filt_nd_filtfilt_nd_mixed_rrc |  | signal_filt_nd.filtfilt_nd_mixed_rrc |
+| scifort_signal_filt_nd_bridge | filtfilt_nd_real |  |  | scifort_signal_filt_nd_filtfilt_nd_real |  | signal_filt_nd.filtfilt_nd_real |
+| scifort_signal_filt_nd_bridge | sosfiltfilt_nd_complex |  |  | scifort_signal_filt_nd_sosfiltfilt_nd_complex |  | signal_filt_nd.sosfiltfilt_nd_complex |
+| scifort_signal_filt_nd_bridge | sosfiltfilt_nd_complex_sos_real_input |  |  | scifort_signal_filt_nd_sosfiltfilt_nd_complex_sos_real_input |  | signal_filt_nd.sosfiltfilt_nd_complex_sos_real_input |
+| scifort_signal_filt_nd_bridge | sosfiltfilt_nd_real |  |  | scifort_signal_filt_nd_sosfiltfilt_nd_real |  | signal_filt_nd.sosfiltfilt_nd_real |
+| scifort_signal_filt_nd_bridge | sosfiltfilt_nd_real_sos_complex_input |  |  | scifort_signal_filt_nd_sosfiltfilt_nd_real_sos_complex_input |  | signal_filt_nd.sosfiltfilt_nd_real_sos_complex_input |
+| scifort_signal_filter_bridge | lfilter_complex |  |  | scifort_signal_filter_lfilter_complex |  | signal_filter.lfilter_complex |
+| scifort_signal_filter_bridge | lfilter_matrix_complex |  |  | scifort_signal_filter_lfilter_matrix_complex |  | signal_filter.lfilter_matrix_complex |
+| scifort_signal_filter_bridge | lfilter_matrix_real |  |  | scifort_signal_filter_lfilter_matrix_real |  | signal_filter.lfilter_matrix_real |
+| scifort_signal_filter_bridge | lfilter_mixed_ccr_1d |  |  | scifort_signal_filter_lfilter_mixed_ccr_1d |  | signal_filter.lfilter_mixed_ccr_1d |
+| scifort_signal_filter_bridge | lfilter_mixed_ccr_2d |  |  | scifort_signal_filter_lfilter_mixed_ccr_2d |  | signal_filter.lfilter_mixed_ccr_2d |
+| scifort_signal_filter_bridge | lfilter_mixed_ccr_3d |  |  | scifort_signal_filter_lfilter_mixed_ccr_3d |  | signal_filter.lfilter_mixed_ccr_3d |
+| scifort_signal_filter_bridge | lfilter_mixed_crc_1d |  |  | scifort_signal_filter_lfilter_mixed_crc_1d |  | signal_filter.lfilter_mixed_crc_1d |
+| scifort_signal_filter_bridge | lfilter_mixed_crc_2d |  |  | scifort_signal_filter_lfilter_mixed_crc_2d |  | signal_filter.lfilter_mixed_crc_2d |
+| scifort_signal_filter_bridge | lfilter_mixed_crc_3d |  |  | scifort_signal_filter_lfilter_mixed_crc_3d |  | signal_filter.lfilter_mixed_crc_3d |
+| scifort_signal_filter_bridge | lfilter_mixed_crr_1d |  |  | scifort_signal_filter_lfilter_mixed_crr_1d |  | signal_filter.lfilter_mixed_crr_1d |
+| scifort_signal_filter_bridge | lfilter_mixed_crr_2d |  |  | scifort_signal_filter_lfilter_mixed_crr_2d |  | signal_filter.lfilter_mixed_crr_2d |
+| scifort_signal_filter_bridge | lfilter_mixed_crr_3d |  |  | scifort_signal_filter_lfilter_mixed_crr_3d |  | signal_filter.lfilter_mixed_crr_3d |
+| scifort_signal_filter_bridge | lfilter_mixed_rcc_1d |  |  | scifort_signal_filter_lfilter_mixed_rcc_1d |  | signal_filter.lfilter_mixed_rcc_1d |
+| scifort_signal_filter_bridge | lfilter_mixed_rcc_2d |  |  | scifort_signal_filter_lfilter_mixed_rcc_2d |  | signal_filter.lfilter_mixed_rcc_2d |
+| scifort_signal_filter_bridge | lfilter_mixed_rcc_3d |  |  | scifort_signal_filter_lfilter_mixed_rcc_3d |  | signal_filter.lfilter_mixed_rcc_3d |
+| scifort_signal_filter_bridge | lfilter_mixed_rcr_1d |  |  | scifort_signal_filter_lfilter_mixed_rcr_1d |  | signal_filter.lfilter_mixed_rcr_1d |
+| scifort_signal_filter_bridge | lfilter_mixed_rcr_2d |  |  | scifort_signal_filter_lfilter_mixed_rcr_2d |  | signal_filter.lfilter_mixed_rcr_2d |
+| scifort_signal_filter_bridge | lfilter_mixed_rcr_3d |  |  | scifort_signal_filter_lfilter_mixed_rcr_3d |  | signal_filter.lfilter_mixed_rcr_3d |
+| scifort_signal_filter_bridge | lfilter_mixed_rrc_1d |  |  | scifort_signal_filter_lfilter_mixed_rrc_1d |  | signal_filter.lfilter_mixed_rrc_1d |
+| scifort_signal_filter_bridge | lfilter_mixed_rrc_2d |  |  | scifort_signal_filter_lfilter_mixed_rrc_2d |  | signal_filter.lfilter_mixed_rrc_2d |
+| scifort_signal_filter_bridge | lfilter_mixed_rrc_3d |  |  | scifort_signal_filter_lfilter_mixed_rrc_3d |  | signal_filter.lfilter_mixed_rrc_3d |
+| scifort_signal_filter_bridge | lfilter_nd_complex |  |  | scifort_signal_filter_lfilter_nd_complex |  | signal_filter.lfilter_nd_complex |
+| scifort_signal_filter_bridge | lfilter_nd_mixed_ccr |  |  | scifort_signal_filter_lfilter_nd_mixed_ccr |  | signal_filter.lfilter_nd_mixed_ccr |
+| scifort_signal_filter_bridge | lfilter_nd_mixed_crc |  |  | scifort_signal_filter_lfilter_nd_mixed_crc |  | signal_filter.lfilter_nd_mixed_crc |
+| scifort_signal_filter_bridge | lfilter_nd_mixed_crr |  |  | scifort_signal_filter_lfilter_nd_mixed_crr |  | signal_filter.lfilter_nd_mixed_crr |
+| scifort_signal_filter_bridge | lfilter_nd_mixed_rcc |  |  | scifort_signal_filter_lfilter_nd_mixed_rcc |  | signal_filter.lfilter_nd_mixed_rcc |
+| scifort_signal_filter_bridge | lfilter_nd_mixed_rcr |  |  | scifort_signal_filter_lfilter_nd_mixed_rcr |  | signal_filter.lfilter_nd_mixed_rcr |
+| scifort_signal_filter_bridge | lfilter_nd_mixed_rrc |  |  | scifort_signal_filter_lfilter_nd_mixed_rrc |  | signal_filter.lfilter_nd_mixed_rrc |
+| scifort_signal_filter_bridge | lfilter_nd_real |  |  | scifort_signal_filter_lfilter_nd_real |  | signal_filter.lfilter_nd_real |
+| scifort_signal_filter_bridge | lfilter_rank3_complex |  |  | scifort_signal_filter_lfilter_rank3_complex |  | signal_filter.lfilter_rank3_complex |
+| scifort_signal_filter_bridge | lfilter_rank3_real |  |  | scifort_signal_filter_lfilter_rank3_real |  | signal_filter.lfilter_rank3_real |
+| scifort_signal_filter_bridge | lfilter_real |  |  | scifort_signal_filter_lfilter_real |  | signal_filter.lfilter_real |
+| scifort_signal_filter_bridge | lfilter_zi_complex |  |  | scifort_signal_filter_lfilter_zi_complex |  | signal_filter.lfilter_zi_complex |
+| scifort_signal_filter_bridge | lfilter_zi_real |  |  | scifort_signal_filter_lfilter_zi_real |  | signal_filter.lfilter_zi_real |
+| scifort_signal_filter_bridge | lfiltic_complex |  |  | scifort_signal_filter_lfiltic_complex |  | signal_filter.lfiltic_complex |
+| scifort_signal_filter_bridge | lfiltic_real |  |  | scifort_signal_filter_lfiltic_real |  | signal_filter.lfiltic_real |
+| scifort_signal_filtfilt_bridge | filtfilt_complex |  |  | scifort_signal_filtfilt_filtfilt_complex |  | signal_filtfilt.filtfilt_complex |
+| scifort_signal_filtfilt_bridge | filtfilt_matrix_complex |  |  | scifort_signal_filtfilt_filtfilt_matrix_complex |  | signal_filtfilt.filtfilt_matrix_complex |
+| scifort_signal_filtfilt_bridge | filtfilt_matrix_real |  |  | scifort_signal_filtfilt_filtfilt_matrix_real |  | signal_filtfilt.filtfilt_matrix_real |
+| scifort_signal_filtfilt_bridge | filtfilt_rank3_complex |  |  | scifort_signal_filtfilt_filtfilt_rank3_complex |  | signal_filtfilt.filtfilt_rank3_complex |
+| scifort_signal_filtfilt_bridge | filtfilt_rank3_real |  |  | scifort_signal_filtfilt_filtfilt_rank3_real |  | signal_filtfilt.filtfilt_rank3_real |
+| scifort_signal_filtfilt_bridge | filtfilt_real |  |  | scifort_signal_filtfilt_filtfilt_real |  | signal_filtfilt.filtfilt_real |
+| scifort_signal_filtfilt_bridge | sosfiltfilt_complex |  |  | scifort_signal_filtfilt_sosfiltfilt_complex |  | signal_filtfilt.sosfiltfilt_complex |
+| scifort_signal_filtfilt_bridge | sosfiltfilt_matrix_complex |  |  | scifort_signal_filtfilt_sosfiltfilt_matrix_complex |  | signal_filtfilt.sosfiltfilt_matrix_complex |
+| scifort_signal_filtfilt_bridge | sosfiltfilt_matrix_real |  |  | scifort_signal_filtfilt_sosfiltfilt_matrix_real |  | signal_filtfilt.sosfiltfilt_matrix_real |
+| scifort_signal_filtfilt_bridge | sosfiltfilt_rank3_complex |  |  | scifort_signal_filtfilt_sosfiltfilt_rank3_complex |  | signal_filtfilt.sosfiltfilt_rank3_complex |
+| scifort_signal_filtfilt_bridge | sosfiltfilt_rank3_real |  |  | scifort_signal_filtfilt_sosfiltfilt_rank3_real |  | signal_filtfilt.sosfiltfilt_rank3_real |
+| scifort_signal_filtfilt_bridge | sosfiltfilt_real |  |  | scifort_signal_filtfilt_sosfiltfilt_real |  | signal_filtfilt.sosfiltfilt_real |
+| scifort_signal_filtfilt_bridge | valid_sos_gust_complex |  |  | scifort_signal_filtfilt_valid_sos_gust_complex |  | signal_filtfilt.valid_sos_gust_complex |
+| scifort_signal_filtfilt_bridge | valid_sos_gust_real |  |  | scifort_signal_filtfilt_valid_sos_gust_real |  | signal_filtfilt.valid_sos_gust_real |
 | scifort_signal_forward_stream_bridge | create |  |  | scifort_signal_forward_stream_create |  | signal_forward_stream.create |
 | scifort_signal_forward_stream_bridge | destroy |  |  | scifort_signal_forward_stream_destroy |  | signal_forward_stream.destroy |
 | scifort_signal_forward_stream_bridge | finish |  |  | scifort_signal_forward_stream_finish |  | signal_forward_stream.finish |
@@ -4115,6 +4177,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_forward_stream_multi_bridge | spectrogram_finish |  |  | scifort_signal_forward_stream_multi_spectrogram_finish |  | signal_forward_stream_multi.spectrogram_finish |
 | scifort_signal_forward_stream_multi_bridge | spectrogram_push_complex |  |  | scifort_signal_forward_stream_multi_spectrogram_push_complex |  | signal_forward_stream_multi.spectrogram_push_complex |
 | scifort_signal_forward_stream_multi_bridge | spectrogram_push_real |  |  | scifort_signal_forward_stream_multi_spectrogram_push_real |  | signal_forward_stream_multi.spectrogram_push_real |
+| scifort_signal_gust_filter_bridge | gust_complex |  |  | scifort_signal_gust_filter_gust_complex |  | signal_gust_filter.gust_complex |
+| scifort_signal_gust_filter_bridge | gust_complex_coeff_real_signal |  |  | scifort_signal_gust_filter_gust_complex_coeff_real_signal |  | signal_gust_filter.gust_complex_coeff_real_signal |
+| scifort_signal_gust_filter_bridge | gust_real |  |  | scifort_signal_gust_filter_gust_real |  | signal_gust_filter.gust_real |
+| scifort_signal_gust_filter_bridge | gust_real_coeff_complex_signal |  |  | scifort_signal_gust_filter_gust_real_coeff_complex_signal |  | signal_gust_filter.gust_real_coeff_complex_signal |
+| scifort_signal_gust_filter_bridge | sos_gust_complex |  |  | scifort_signal_gust_filter_sos_gust_complex |  | signal_gust_filter.sos_gust_complex |
+| scifort_signal_gust_filter_bridge | sos_gust_complex_coeff_real_signal |  |  | scifort_signal_gust_filter_sos_gust_complex_coeff_real_signal |  | signal_gust_filter.sos_gust_complex_coeff_real_signal |
+| scifort_signal_gust_filter_bridge | sos_gust_real |  |  | scifort_signal_gust_filter_sos_gust_real |  | signal_gust_filter.sos_gust_real |
+| scifort_signal_gust_filter_bridge | sos_gust_real_coeff_complex_signal |  |  | scifort_signal_gust_filter_sos_gust_real_coeff_complex_signal |  | signal_gust_filter.sos_gust_real_coeff_complex_signal |
 | scifort_signal_inverse_stft_bridge | istft_complex |  |  | scifort_signal_inverse_stft_istft_complex |  | signal_inverse_stft.istft_complex |
 | scifort_signal_inverse_stft_bridge | istft_real |  |  | scifort_signal_inverse_stft_istft_real |  | signal_inverse_stft.istft_real |
 | scifort_signal_inverse_stft_nd_bridge | istft_into_complex |  |  | scifort_signal_inverse_stft_nd_istft_into_complex |  | signal_inverse_stft_nd.istft_into_complex |
@@ -4319,6 +4389,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_short_time_fft_bridge | stft_real |  |  | scifort_signal_short_time_fft_stft_real |  | signal_short_time_fft.stft_real |
 | scifort_signal_short_time_fft_bridge | time_points |  |  | scifort_signal_short_time_fft_time_points |  | signal_short_time_fft.time_points |
 | scifort_signal_short_time_fft_bridge | upper_border_begin |  |  | scifort_signal_short_time_fft_upper_border_begin |  | signal_short_time_fft.upper_border_begin |
+| scifort_signal_sos_filter_bridge | sosfilt_complex |  |  | scifort_signal_sos_filter_sosfilt_complex |  | signal_sos_filter.sosfilt_complex |
+| scifort_signal_sos_filter_bridge | sosfilt_matrix_complex |  |  | scifort_signal_sos_filter_sosfilt_matrix_complex |  | signal_sos_filter.sosfilt_matrix_complex |
+| scifort_signal_sos_filter_bridge | sosfilt_matrix_real |  |  | scifort_signal_sos_filter_sosfilt_matrix_real |  | signal_sos_filter.sosfilt_matrix_real |
+| scifort_signal_sos_filter_bridge | sosfilt_nd_complex |  |  | scifort_signal_sos_filter_sosfilt_nd_complex |  | signal_sos_filter.sosfilt_nd_complex |
+| scifort_signal_sos_filter_bridge | sosfilt_nd_complex_sos_real_input |  |  | scifort_signal_sos_filter_sosfilt_nd_complex_sos_real_input |  | signal_sos_filter.sosfilt_nd_complex_sos_real_input |
+| scifort_signal_sos_filter_bridge | sosfilt_nd_real |  |  | scifort_signal_sos_filter_sosfilt_nd_real |  | signal_sos_filter.sosfilt_nd_real |
+| scifort_signal_sos_filter_bridge | sosfilt_nd_real_sos_complex_input |  |  | scifort_signal_sos_filter_sosfilt_nd_real_sos_complex_input |  | signal_sos_filter.sosfilt_nd_real_sos_complex_input |
+| scifort_signal_sos_filter_bridge | sosfilt_rank3_complex |  |  | scifort_signal_sos_filter_sosfilt_rank3_complex |  | signal_sos_filter.sosfilt_rank3_complex |
+| scifort_signal_sos_filter_bridge | sosfilt_rank3_real |  |  | scifort_signal_sos_filter_sosfilt_rank3_real |  | signal_sos_filter.sosfilt_rank3_real |
+| scifort_signal_sos_filter_bridge | sosfilt_real |  |  | scifort_signal_sos_filter_sosfilt_real |  | signal_sos_filter.sosfilt_real |
+| scifort_signal_sos_filter_bridge | sosfilt_zi_complex |  |  | scifort_signal_sos_filter_sosfilt_zi_complex |  | signal_sos_filter.sosfilt_zi_complex |
+| scifort_signal_sos_filter_bridge | sosfilt_zi_real |  |  | scifort_signal_sos_filter_sosfilt_zi_real |  | signal_sos_filter.sosfilt_zi_real |
 | scifort_signal_spectral_complex_bridge | coherence_complex |  |  | scifort_signal_spectral_complex_coherence_complex |  | signal_spectral_complex.coherence_complex |
 | scifort_signal_spectral_complex_bridge | coherence_complex_real |  |  | scifort_signal_spectral_complex_coherence_complex_real |  | signal_spectral_complex.coherence_complex_real |
 | scifort_signal_spectral_complex_bridge | coherence_real_complex |  |  | scifort_signal_spectral_complex_coherence_real_complex |  | signal_spectral_complex.coherence_real_complex |

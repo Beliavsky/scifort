@@ -55,7 +55,8 @@ contains
 
 
     pure recursive logical function valid_sos_gust_real(sos,n,irlen) result(ok)
-        real(dp), intent(in) :: sos(:,:) !! SOS matrix
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS matrix
         integer, intent(in) :: n !! selected dimension length
         integer, optional, intent(in) :: irlen !! optional positive impulse response length
         ok = .false.
@@ -69,7 +70,8 @@ contains
     end function valid_sos_gust_real
 
     pure recursive logical function valid_sos_gust_complex(sos,n,irlen) result(ok)
-        complex(dp), intent(in) :: sos(:,:) !! SOS matrix
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS matrix
         integer, intent(in) :: n !! selected dimension length
         integer, optional, intent(in) :: irlen !! optional positive impulse response length
         ok = .false.
@@ -84,7 +86,10 @@ contains
     end function valid_sos_gust_complex
 
     recursive function extend_real(x, edge, padtype) result(out)
-        real(dp), intent(in) :: x(:) !! signal to extend
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! 0 <= edge < size(x); the output adds edge samples at both ends.
+        real(dp), intent(in) :: x(:) !! shape (dims); signal to extend
         integer, intent(in) :: edge !! samples added at each end
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, or none
         real(dp), allocatable :: out(:)
@@ -112,9 +117,15 @@ contains
     end function extend_real
 
     recursive function filtfilt_real(b, a, x, padtype, padlen, status, method, irlen) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients, ascending lag
-        real(dp), intent(in) :: a(:) !! denominator coefficients, ascending lag
-        real(dp), intent(in) :: x(:) !! input samples
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, ascending lag
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         character(len=*), intent(in), optional :: padtype !! odd (default), even, constant, none
         integer, intent(in), optional :: padlen !! padding length, default 3*max(size(a),size(b))
         character(len=*), intent(in), optional :: method !! 'pad' (default) or 'gust'
@@ -163,8 +174,13 @@ contains
     end function filtfilt_real
 
     recursive function sosfiltfilt_real(sos, x, padtype, padlen, status, method, irlen) result(y)
-        real(dp), intent(in) :: sos(:,:) !! SOS rows (nsections,6), with a0=1
-        real(dp), intent(in) :: x(:) !! signal to filter
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS rows (nsections,6), with a0=1
+        real(dp), intent(in) :: x(:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd (default), even, constant, none
         integer, intent(in), optional :: padlen !! optional padding length
         integer, intent(out), optional :: status !! zero on success
@@ -215,7 +231,10 @@ contains
     end function sosfiltfilt_real
 
     recursive function extend_complex(x, edge, padtype) result(out)
-        complex(dp), intent(in) :: x(:) !! signal to extend
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! 0 <= edge < size(x); the output adds edge samples at both ends.
+        complex(dp), intent(in) :: x(:) !! shape (dims); signal to extend
         integer, intent(in) :: edge !! samples added at each end
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, or none
         complex(dp), allocatable :: out(:)
@@ -243,9 +262,15 @@ contains
     end function extend_complex
 
     recursive function filtfilt_complex(b, a, x, padtype, padlen, status, method, irlen) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, ascending lag
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, ascending lag
-        complex(dp), intent(in) :: x(:) !! input samples
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, ascending lag
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         character(len=*), intent(in), optional :: padtype !! odd (default), even, constant, none
         integer, intent(in), optional :: padlen !! padding length, default 3*max(size(a),size(b))
         character(len=*), intent(in), optional :: method !! 'pad' (default) or 'gust'
@@ -294,8 +319,13 @@ contains
     end function filtfilt_complex
 
     recursive function sosfiltfilt_complex(sos, x, padtype, padlen, status, method, irlen) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! SOS rows (nsections,6), with a0=1
-        complex(dp), intent(in) :: x(:) !! signal to filter
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS rows (nsections,6), with a0=1
+        complex(dp), intent(in) :: x(:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd (default), even, constant, none
         integer, intent(in), optional :: padlen !! optional padding length
         integer, intent(out), optional :: status !! zero on success
@@ -347,9 +377,15 @@ contains
 
 
     recursive function filtfilt_matrix_real(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:,:) !! signal to filter
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:,:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
         integer, intent(in), optional :: padlen !! number of samples padded
         character(len=*), intent(in), optional :: method !! 'pad' (default) or 'gust'
@@ -424,9 +460,15 @@ contains
     end function filtfilt_matrix_real
 
     recursive function filtfilt_matrix_complex(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:,:) !! signal to filter
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
         integer, intent(in), optional :: padlen !! number of samples padded
         character(len=*), intent(in), optional :: method !! 'pad' (default) or 'gust'
@@ -503,9 +545,15 @@ contains
     end function filtfilt_matrix_complex
 
     recursive function filtfilt_rank3_real(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:,:,:) !! signal to filter
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
         integer, intent(in), optional :: padlen !! number of samples padded
         character(len=*), intent(in), optional :: method !! 'pad' (default) or 'gust'
@@ -597,9 +645,15 @@ contains
     end function filtfilt_rank3_real
 
     recursive function filtfilt_rank3_complex(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:,:,:) !! signal to filter
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
         integer, intent(in), optional :: padlen !! number of samples padded
         character(len=*), intent(in), optional :: method !! 'pad' (default) or 'gust'
@@ -693,8 +747,13 @@ contains
     end function filtfilt_rank3_complex
 
     recursive function sosfiltfilt_matrix_real(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
-        real(dp), intent(in) :: sos(:,:) !! SOS coefficients
-        real(dp), intent(in) :: x(:,:) !! signal to filter
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS coefficients
+        real(dp), intent(in) :: x(:,:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
         integer, intent(in), optional :: padlen !! number of samples padded
         integer, intent(out), optional :: status !! success or error
@@ -768,8 +827,13 @@ contains
     end function sosfiltfilt_matrix_real
 
     recursive function sosfiltfilt_matrix_complex(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! SOS coefficients
-        complex(dp), intent(in) :: x(:,:) !! signal to filter
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS coefficients
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
         integer, intent(in), optional :: padlen !! number of samples padded
         integer, intent(out), optional :: status !! success or error
@@ -843,8 +907,13 @@ contains
     end function sosfiltfilt_matrix_complex
 
     recursive function sosfiltfilt_rank3_real(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
-        real(dp), intent(in) :: sos(:,:) !! SOS coefficients
-        real(dp), intent(in) :: x(:,:,:) !! signal to filter
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS coefficients
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
         integer, intent(in), optional :: padlen !! number of samples padded
         integer, intent(out), optional :: status !! success or error
@@ -935,8 +1004,13 @@ contains
     end function sosfiltfilt_rank3_real
 
     recursive function sosfiltfilt_rank3_complex(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! SOS coefficients
-        complex(dp), intent(in) :: x(:,:,:) !! signal to filter
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! The filtered extent must exceed the padding width for method pad,
+        !! or be at least one for Gustafsson filtering; other extents may be zero.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS coefficients
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
         integer, intent(in), optional :: padlen !! number of samples padded
         integer, intent(out), optional :: status !! success or error

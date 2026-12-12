@@ -1,0 +1,1115 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_filtfilt_bridge.f90",
+  "module": "scifort_signal_filtfilt_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_filtfilt",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_FILTFILT_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "filtfilt_real": {
+      "symbol": "scifort_signal_filtfilt_filtfilt_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, ascending lag",
+        "x": "input samples",
+        "padtype": "odd (default), even, constant, none",
+        "padlen": "padding length, default 3*max(size(a),size(b))",
+        "status": "zero on success",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_complex": {
+      "symbol": "scifort_signal_filtfilt_filtfilt_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, ascending lag",
+        "a": "denominator coefficients, ascending lag",
+        "x": "input samples",
+        "padtype": "odd (default), even, constant, none",
+        "padlen": "padding length, default 3*max(size(a),size(b))",
+        "status": "zero on success",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_matrix_real": {
+      "symbol": "scifort_signal_filtfilt_filtfilt_matrix_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_matrix_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 2",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_matrix_complex": {
+      "symbol": "scifort_signal_filtfilt_filtfilt_matrix_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_matrix_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 2",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_rank3_real": {
+      "symbol": "scifort_signal_filtfilt_filtfilt_rank3_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_rank3_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 3",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "filtfilt_rank3_complex": {
+      "symbol": "scifort_signal_filtfilt_filtfilt_rank3_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native filtfilt_rank3_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 3",
+        "method": "'pad' (default) or 'gust'",
+        "irlen": "impulse-response length for Gustafsson method",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_real": {
+      "symbol": "scifort_signal_filtfilt_sosfiltfilt_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS rows (nsections,6), with a0=1",
+        "x": "signal to filter",
+        "padtype": "odd (default), even, constant, none",
+        "padlen": "optional padding length",
+        "status": "zero on success",
+        "method": "pad (default) or gust",
+        "irlen": "positive Gustafsson truncation length",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_complex": {
+      "symbol": "scifort_signal_filtfilt_sosfiltfilt_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS rows (nsections,6), with a0=1",
+        "x": "signal to filter",
+        "padtype": "odd (default), even, constant, none",
+        "padlen": "optional padding length",
+        "status": "zero on success",
+        "method": "pad (default) or gust",
+        "irlen": "positive Gustafsson truncation length",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_matrix_real": {
+      "symbol": "scifort_signal_filtfilt_sosfiltfilt_matrix_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_matrix_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 2",
+        "method": "pad (default) or gust",
+        "irlen": "positive truncation length for gust",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_matrix_complex": {
+      "symbol": "scifort_signal_filtfilt_sosfiltfilt_matrix_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_matrix_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 2",
+        "method": "pad (default) or gust",
+        "irlen": "positive truncation length for gust",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_rank3_real": {
+      "symbol": "scifort_signal_filtfilt_sosfiltfilt_rank3_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_rank3_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 3",
+        "method": "pad (default) or gust",
+        "irlen": "positive truncation length for gust",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "sosfiltfilt_rank3_complex": {
+      "symbol": "scifort_signal_filtfilt_sosfiltfilt_rank3_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native sosfiltfilt_rank3_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS coefficients",
+        "x": "signal to filter",
+        "padtype": "odd, even, constant, none",
+        "padlen": "number of samples padded",
+        "status": "success or error",
+        "axis": "one-based axis, default 3",
+        "method": "pad (default) or gust",
+        "irlen": "positive truncation length for gust",
+        "values": "native result in an exact-size caller buffer",
+        "has_padtype": "zero absent; one present",
+        "has_padlen": "zero absent; one present",
+        "has_axis": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_irlen": "zero absent; one present"
+      },
+      "character_inputs": {
+        "padtype": {
+          "odd": 0,
+          "even": 1,
+          "constant": 2,
+          "none": 3
+        },
+        "method": {
+          "pad": 0,
+          "gust": 1
+        }
+      },
+      "optional_scalars": {
+        "padtype": "has_padtype",
+        "padlen": "has_padlen",
+        "axis": "has_axis",
+        "method": "has_method",
+        "irlen": "has_irlen"
+      }
+    },
+    "valid_sos_gust_real": {
+      "symbol": "scifort_signal_filtfilt_valid_sos_gust_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native valid_sos_gust_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS matrix",
+        "n": "selected dimension length",
+        "irlen": "optional positive impulse response length",
+        "values": "native result in an exact-size caller buffer",
+        "status": "native completion; 9 invalid rank, shape or transport",
+        "has_irlen": "zero absent; one present"
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    },
+    "valid_sos_gust_complex": {
+      "symbol": "scifort_signal_filtfilt_valid_sos_gust_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Invoke native valid_sos_gust_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "sos": "SOS matrix",
+        "n": "selected dimension length",
+        "irlen": "optional positive impulse response length",
+        "values": "native result in an exact-size caller buffer",
+        "status": "native completion; 9 invalid rank, shape or transport",
+        "has_irlen": "zero absent; one present"
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "irlen": "has_irlen"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "n_x1": "caller buffer extent",
+    "n_values1": "caller buffer extent",
+    "n_x2": "caller buffer extent",
+    "n_values2": "caller buffer extent",
+    "n_x3": "caller buffer extent",
+    "n_values3": "caller buffer extent",
+    "n_sos1": "caller buffer extent",
+    "n_sos2": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_filtfilt_generated.f90",
+    "header": "include/scifort_generated_signal_filtfilt.h",
+    "coverage": "bindings/cabi_config/signal_filtfilt_coverage.json",
+    "shape_documentation": "docs/signal_filtfilt_shapes.md"
+  }
+}

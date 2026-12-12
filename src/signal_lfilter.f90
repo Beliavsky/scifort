@@ -61,11 +61,17 @@ module scifort_signal_lfilter
 contains
 
     recursive function lfilter_real(b, a, x, zi, zf, status) result(y)
-        real(dp), intent(in) :: b(:) !! numerator transfer-function coefficients, lowest lag first
-        real(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading coefficient
-        real(dp), intent(in) :: x(:) !! input samples in chronological order
-        real(dp), intent(in), optional :: zi(:) !! starting direct-form-II delay values
-        real(dp), allocatable, intent(out), optional :: zf(:) !! ending delay values
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator transfer-function coefficients, lowest lag first
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, nonzero leading coefficient
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples in chronological order
+        real(dp), intent(in), optional :: zi(:) !! shape (state_dims); starting direct-form-II delay values
+        real(dp), allocatable, intent(out), optional :: zf(:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid coefficients
         real(dp), allocatable :: y(:)
 
@@ -109,8 +115,10 @@ contains
     end function lfilter_real
 
     recursive function lfilter_zi_real(b, a, status) result(zi)
-        real(dp), intent(in) :: b(:) !! numerator transfer-function coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading coefficient
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator transfer-function coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, nonzero leading coefficient
         integer, intent(out), optional :: status !! zero on success; nonzero if invalid or pole at one
         real(dp), allocatable :: zi(:)
 
@@ -149,11 +157,17 @@ contains
     end function lfilter_zi_real
 
     recursive function lfilter_complex(b, a, x, zi, zf, status) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator transfer-function coefficients, lowest lag first
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading coefficient
-        complex(dp), intent(in) :: x(:) !! input samples in chronological order
-        complex(dp), intent(in), optional :: zi(:) !! starting direct-form-II delay values
-        complex(dp), allocatable, intent(out), optional :: zf(:) !! ending delay values
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator transfer-function coefficients, lowest lag first
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, nonzero leading coefficient
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples in chronological order
+        complex(dp), intent(in), optional :: zi(:) !! shape (state_dims); starting direct-form-II delay values
+        complex(dp), allocatable, intent(out), optional :: zf(:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid coefficients
         complex(dp), allocatable :: y(:)
 
@@ -198,8 +212,10 @@ contains
     end function lfilter_complex
 
     recursive function lfilter_zi_complex(b, a, status) result(zi)
-        complex(dp), intent(in) :: b(:) !! numerator transfer-function coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading coefficient
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator transfer-function coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, nonzero leading coefficient
         integer, intent(out), optional :: status !! zero on success; nonzero if invalid or pole at one
         complex(dp), allocatable :: zi(:)
 
@@ -240,12 +256,16 @@ contains
 
 
     recursive function lfiltic_real(b, a, y, x, status) result(zi)
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! ny = size(y) >= 0; nx = size(x) >= 0 when x is present.
+        !! Missing history samples are treated as zero.
         ! Initialize the transposed direct-form-II state from past observations.
         ! Histories are newest-first: y(1)=y[-1], x(1)=x[-1].
-        real(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
-        real(dp), intent(in) :: a(:) !! denominator coefficients with nonzero a(1)
-        real(dp), intent(in) :: y(:) !! previous outputs, most recent first
-        real(dp), intent(in), optional :: x(:) !! previous inputs, most recent first; default zeros
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients in increasing lag order
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients with nonzero a(1)
+        real(dp), intent(in) :: y(:) !! shape (ny); output history, newest first; empty permitted
+        real(dp), intent(in), optional :: x(:) !! shape (nx); input history, newest first; empty permitted
         integer, intent(out), optional :: status !! zero on success, nonzero on invalid inputs
         real(dp), allocatable :: zi(:)
 
@@ -293,11 +313,15 @@ contains
     end function lfiltic_real
 
     recursive function lfiltic_complex(b, a, y, x, status) result(zi)
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! ny = size(y) >= 0; nx = size(x) >= 0 when x is present.
+        !! Missing history samples are treated as zero.
         ! Complex-coefficient counterpart of lfiltic_real.
-        complex(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
-        complex(dp), intent(in) :: a(:) !! denominator coefficients with nonzero a(1)
-        complex(dp), intent(in) :: y(:) !! previous outputs, most recent first
-        complex(dp), intent(in), optional :: x(:) !! previous inputs, most recent first; default zeros
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients in increasing lag order
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients with nonzero a(1)
+        complex(dp), intent(in) :: y(:) !! shape (ny); output history, newest first; empty permitted
+        complex(dp), intent(in), optional :: x(:) !! shape (nx); input history, newest first; empty permitted
         integer, intent(out), optional :: status !! zero on success, nonzero on invalid inputs
         complex(dp), allocatable :: zi(:)
 
@@ -359,11 +383,17 @@ contains
     ! independently to each row or column. The axis is one-based, default 2.
 
     recursive function lfilter_matrix_real(b,a,x,zi,zf,status,axis) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
-        real(dp), intent(in) :: a(:) !! denominator coefficients, with nonzero leading value
-        real(dp), intent(in) :: x(:,:) !! input signal matrix
-        real(dp), intent(in), optional :: zi(:,:) !! initial states, shaped as x with axis length nstate
-        real(dp), allocatable, intent(out), optional :: zf(:,:) !! final states, shaped as zi
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients in increasing lag order
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, with nonzero leading value
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input signal matrix
+        real(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial states, shaped as x with axis length nstate
+        real(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! zero on success
         integer, intent(in), optional :: axis !! filter axis: 1 or 2; default 2
         real(dp), allocatable :: y(:,:)
@@ -426,11 +456,17 @@ contains
     end function lfilter_matrix_real
 
     recursive function lfilter_matrix_complex(b,a,x,zi,zf,status,axis) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, with nonzero leading value
-        complex(dp), intent(in) :: x(:,:) !! input signal matrix
-        complex(dp), intent(in), optional :: zi(:,:) !! initial states, shaped as x with axis length nstate
-        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! final states, shaped as zi
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients in increasing lag order
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, with nonzero leading value
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input signal matrix
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial states, shaped as x with axis length nstate
+        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! zero on success
         integer, intent(in), optional :: axis !! filter axis: 1 or 2; default 2
         complex(dp), allocatable :: y(:,:)
@@ -497,11 +533,17 @@ contains
     ! Rank-three filtering follows the same one-based axis convention as rank two.
 
     recursive function lfilter_rank3_real(b,a,x,zi,zf,status,axis) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
-        real(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading value
-        real(dp), intent(in) :: x(:,:,:) !! input rank-three array
-        real(dp), intent(in), optional :: zi(:,:,:) !! initial DF-II states on each filtered lane
-        real(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients in increasing lag order
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, nonzero leading value
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input rank-three array
+        real(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial DF-II states on each filtered lane
+        real(dp), allocatable, intent(out), optional :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! zero on success
         integer, intent(in), optional :: axis !! one-based filtering axis, default 3
         real(dp), allocatable :: y(:,:,:)
@@ -575,11 +617,18 @@ contains
     end function lfilter_rank3_real
 
     recursive function lfilter_rank3_complex(b,a,x,zi,zf,status,axis) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading value
-        complex(dp), intent(in) :: x(:,:,:) !! input rank-three array
-        complex(dp), intent(in), optional :: zi(:,:,:) !! initial DF-II states on each filtered lane
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients in increasing lag order
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, nonzero leading value
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input rank-three array
+        complex(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial DF-II states on each filtered lane
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! zero on success
         integer, intent(in), optional :: axis !! one-based filtering axis, default 3
         complex(dp), allocatable :: y(:,:,:)
@@ -654,11 +703,17 @@ contains
     end function lfilter_rank3_complex
 
     recursive function lfilter_mixed_rrc_1d(b, a, x, zi, zf, status) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:) !! input samples
-        complex(dp), intent(in), optional :: zi(:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         complex(dp), allocatable :: y(:)
 
@@ -700,11 +755,17 @@ contains
     end function lfilter_mixed_rrc_1d
 
     recursive function lfilter_mixed_rcr_1d(b, a, x, zi, zf, status) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:) !! input samples
-        complex(dp), intent(in), optional :: zi(:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         complex(dp), allocatable :: y(:)
 
@@ -746,11 +807,17 @@ contains
     end function lfilter_mixed_rcr_1d
 
     recursive function lfilter_mixed_rcc_1d(b, a, x, zi, zf, status) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:) !! input samples
-        complex(dp), intent(in), optional :: zi(:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         complex(dp), allocatable :: y(:)
 
@@ -792,11 +859,17 @@ contains
     end function lfilter_mixed_rcc_1d
 
     recursive function lfilter_mixed_crr_1d(b, a, x, zi, zf, status) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:) !! input samples
-        complex(dp), intent(in), optional :: zi(:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         complex(dp), allocatable :: y(:)
 
@@ -838,11 +911,17 @@ contains
     end function lfilter_mixed_crr_1d
 
     recursive function lfilter_mixed_crc_1d(b, a, x, zi, zf, status) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:) !! input samples
-        complex(dp), intent(in), optional :: zi(:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         complex(dp), allocatable :: y(:)
 
@@ -884,11 +963,17 @@ contains
     end function lfilter_mixed_crc_1d
 
     recursive function lfilter_mixed_ccr_1d(b, a, x, zi, zf, status) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:) !! input samples
-        complex(dp), intent(in), optional :: zi(:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         complex(dp), allocatable :: y(:)
 
@@ -930,11 +1015,17 @@ contains
     end function lfilter_mixed_ccr_1d
 
     recursive function lfilter_mixed_rrc_2d(b, a, x, zi, zf, status, axis) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 2
         complex(dp), allocatable :: y(:,:)
@@ -981,11 +1072,17 @@ contains
     end function lfilter_mixed_rrc_2d
 
     recursive function lfilter_mixed_rcr_2d(b, a, x, zi, zf, status, axis) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 2
         complex(dp), allocatable :: y(:,:)
@@ -1032,11 +1129,17 @@ contains
     end function lfilter_mixed_rcr_2d
 
     recursive function lfilter_mixed_rcc_2d(b, a, x, zi, zf, status, axis) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 2
         complex(dp), allocatable :: y(:,:)
@@ -1083,11 +1186,17 @@ contains
     end function lfilter_mixed_rcc_2d
 
     recursive function lfilter_mixed_crr_2d(b, a, x, zi, zf, status, axis) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 2
         complex(dp), allocatable :: y(:,:)
@@ -1134,11 +1243,17 @@ contains
     end function lfilter_mixed_crr_2d
 
     recursive function lfilter_mixed_crc_2d(b, a, x, zi, zf, status, axis) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 2
         complex(dp), allocatable :: y(:,:)
@@ -1185,11 +1300,17 @@ contains
     end function lfilter_mixed_crc_2d
 
     recursive function lfilter_mixed_ccr_2d(b, a, x, zi, zf, status, axis) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 2.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional :: zf(:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 2
         complex(dp), allocatable :: y(:,:)
@@ -1236,11 +1357,18 @@ contains
     end function lfilter_mixed_ccr_2d
 
     recursive function lfilter_mixed_rrc_3d(b, a, x, zi, zf, status, axis) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 3
         complex(dp), allocatable :: y(:,:,:)
@@ -1287,11 +1415,18 @@ contains
     end function lfilter_mixed_rrc_3d
 
     recursive function lfilter_mixed_rcr_3d(b, a, x, zi, zf, status, axis) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:,:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 3
         complex(dp), allocatable :: y(:,:,:)
@@ -1338,11 +1473,18 @@ contains
     end function lfilter_mixed_rcr_3d
 
     recursive function lfilter_mixed_rcc_3d(b, a, x, zi, zf, status, axis) result(y)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 3
         complex(dp), allocatable :: y(:,:,:)
@@ -1389,11 +1531,18 @@ contains
     end function lfilter_mixed_rcc_3d
 
     recursive function lfilter_mixed_crr_3d(b, a, x, zi, zf, status, axis) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:,:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 3
         complex(dp), allocatable :: y(:,:,:)
@@ -1440,11 +1589,18 @@ contains
     end function lfilter_mixed_crr_3d
 
     recursive function lfilter_mixed_crc_3d(b, a, x, zi, zf, status, axis) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 3
         complex(dp), allocatable :: y(:,:,:)
@@ -1491,11 +1647,18 @@ contains
     end function lfilter_mixed_crc_3d
 
     recursive function lfilter_mixed_ccr_3d(b, a, x, zi, zf, status, axis) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in) :: x(:,:,:) !! input samples
-        complex(dp), intent(in), optional :: zi(:,:,:) !! initial complex delay states
-        complex(dp), allocatable, intent(out), optional :: zf(:,:,:) !! final complex delay states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 3.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
+        complex(dp), intent(in), optional :: zi(:,:,:) !! shape (state_dims); initial complex delay states
+        complex(dp), allocatable, intent(out), optional &
+            :: zf(:,:,:) !! shape (state_dims); final delays on success; empty on failure
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! filter axis, default 3
         complex(dp), allocatable :: y(:,:,:)
@@ -1544,11 +1707,13 @@ contains
     ! Each lane uses the same normalized coefficients and a private delay line.
     ! Strided array sections permit filtering without repacking the full array.
     recursive subroutine filter_line_real(x, y, b, a, state)
-        real(dp), intent(in) :: x(:) !! samples from one array channel
-        real(dp), intent(out) :: y(:) !! filtered samples
-        real(dp), intent(in) :: b(:) !! normalized padded numerator
-        real(dp), intent(in) :: a(:) !! normalized padded denominator
-        real(dp), intent(inout) :: state(:) !! transposed DF-II delay line
+        !! n = size(x) >= 0; ns = size(state) >= 0.
+        !! Both padded coefficient arrays have ns+1 entries.
+        real(dp), intent(in) :: x(:) !! shape (n); samples from one array channel
+        real(dp), intent(out) :: y(:) !! shape (n); filtered samples
+        real(dp), intent(in) :: b(:) !! shape (ns+1); normalized padded numerator
+        real(dp), intent(in) :: a(:) !! shape (ns+1); normalized padded denominator
+        real(dp), intent(inout) :: state(:) !! shape (ns); transposed DF-II delay line
         real(dp) :: value
         integer :: k, j, ns
 
@@ -1565,11 +1730,13 @@ contains
     end subroutine filter_line_real
 
     recursive subroutine filter_line_complex(x, y, b, a, state)
-        complex(dp), intent(in) :: x(:) !! samples from one array channel
-        complex(dp), intent(out) :: y(:) !! filtered samples
-        complex(dp), intent(in) :: b(:) !! normalized padded numerator
-        complex(dp), intent(in) :: a(:) !! normalized padded denominator
-        complex(dp), intent(inout) :: state(:) !! transposed DF-II delay line
+        !! n = size(x) >= 0; ns = size(state) >= 0.
+        !! Both padded coefficient arrays have ns+1 entries.
+        complex(dp), intent(in) :: x(:) !! shape (n); samples from one array channel
+        complex(dp), intent(out) :: y(:) !! shape (n); filtered samples
+        complex(dp), intent(in) :: b(:) !! shape (ns+1); normalized padded numerator
+        complex(dp), intent(in) :: a(:) !! shape (ns+1); normalized padded denominator
+        complex(dp), intent(inout) :: state(:) !! shape (ns); transposed DF-II delay line
         complex(dp) :: value
         integer :: k, j, ns
 
@@ -1589,12 +1756,19 @@ contains
     ! the actual arguments are array sections.  The C intrinsics only create
     ! rank-one views of these buffers; they do not invoke external C code.
     recursive subroutine lfilter_nd_real(b, a, x, y, zi, zf, status, axis)
-        real(dp), intent(in) :: b(:) !! numerator coefficients, lowest lag first
-        real(dp), intent(in) :: a(:) !! denominator coefficients, a(1) nonzero
-        real(dp), contiguous, target, intent(in) :: x(..) !! input rank 1 through 15
-        real(dp), contiguous, target, intent(out) :: y(..) !! caller-allocated output, shape(x)
-        real(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states, shape(x) with axis length ns
-        real(dp), contiguous, target, intent(out), optional :: zf(..) !! final states, same shape as zi
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, lowest lag first
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, a(1) nonzero
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input rank 1 through 15
+        real(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); caller-allocated output, shape(x)
+        real(dp), contiguous, target, intent(in), optional &
+            :: zi(..) !! shape (state_dims); initial states, shape(x) with axis length ns
+        real(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states, same shape as zi
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based axis, defaults to last
         real(dp), pointer :: xin(:), yout(:)
@@ -1682,12 +1856,19 @@ contains
     end subroutine lfilter_nd_real
 
     recursive subroutine lfilter_nd_complex(b, a, x, y, zi, zf, status, axis)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, lowest lag first
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, a(1) nonzero
-        complex(dp), contiguous, target, intent(in) :: x(..) !! input rank 1 through 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! caller-allocated output, shape(x)
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states, shape(x) with axis length ns
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states, same shape as zi
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, lowest lag first
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, a(1) nonzero
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input rank 1 through 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); caller-allocated output, shape(x)
+        complex(dp), contiguous, target, intent(in), optional &
+            :: zi(..) !! shape (state_dims); initial states, shape(x) with axis length ns
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states, same shape as zi
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based axis, defaults to last
         complex(dp), pointer :: xin(:), yout(:)
@@ -1781,12 +1962,18 @@ contains
     ! A real input with complex coefficients produces a complex output and
     ! complex filter states.  One complex work vector is reused per channel.
     recursive subroutine lfilter_nd_complex_real_input(b, a, x, y, zi, zf, status, axis)
-        complex(dp), intent(in) :: b(:) !! complex numerator coefficients
-        complex(dp), intent(in) :: a(:) !! complex denominator coefficients
-        real(dp), contiguous, target, intent(in) :: x(..) !! input ranks 1 through 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output, same shape as x
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states along axis
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states along axis
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); complex numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); complex denominator coefficients
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input ranks 1 through 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output, same shape as x
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims); initial states along axis
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states along axis
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based filter axis, default last
         real(dp), pointer :: xin(:)
@@ -1879,12 +2066,18 @@ contains
     end subroutine lfilter_nd_complex_real_input
 
     recursive subroutine lfilter_nd_mixed_rrc(b, a, x, y, zi, zf, status, axis)
-        real(dp), intent(in) :: b(:) !! numerator filter coefficients
-        real(dp), intent(in) :: a(:) !! denominator filter coefficients
-        complex(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output, shape(x)
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator filter coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator filter coefficients
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input array up to rank 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output, shape(x)
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims); initial states
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based filter axis, default last
 
@@ -1894,12 +2087,18 @@ contains
 
 
     recursive subroutine lfilter_nd_mixed_rcr(b, a, x, y, zi, zf, status, axis)
-        real(dp), intent(in) :: b(:) !! numerator filter coefficients
-        complex(dp), intent(in) :: a(:) !! denominator filter coefficients
-        real(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output, shape(x)
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator filter coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator filter coefficients
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input array up to rank 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output, shape(x)
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims); initial states
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based filter axis, default last
 
@@ -1909,12 +2108,18 @@ contains
 
 
     recursive subroutine lfilter_nd_mixed_rcc(b, a, x, y, zi, zf, status, axis)
-        real(dp), intent(in) :: b(:) !! numerator filter coefficients
-        complex(dp), intent(in) :: a(:) !! denominator filter coefficients
-        complex(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output, shape(x)
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator filter coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator filter coefficients
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input array up to rank 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output, shape(x)
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims); initial states
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based filter axis, default last
 
@@ -1924,12 +2129,18 @@ contains
 
 
     recursive subroutine lfilter_nd_mixed_crr(b, a, x, y, zi, zf, status, axis)
-        complex(dp), intent(in) :: b(:) !! numerator filter coefficients
-        real(dp), intent(in) :: a(:) !! denominator filter coefficients
-        real(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output, shape(x)
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator filter coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator filter coefficients
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input array up to rank 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output, shape(x)
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims); initial states
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based filter axis, default last
 
@@ -1939,12 +2150,18 @@ contains
 
 
     recursive subroutine lfilter_nd_mixed_crc(b, a, x, y, zi, zf, status, axis)
-        complex(dp), intent(in) :: b(:) !! numerator filter coefficients
-        real(dp), intent(in) :: a(:) !! denominator filter coefficients
-        complex(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output, shape(x)
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator filter coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); denominator filter coefficients
+        complex(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input array up to rank 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output, shape(x)
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims); initial states
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based filter axis, default last
 
@@ -1954,12 +2171,18 @@ contains
 
 
     recursive subroutine lfilter_nd_mixed_ccr(b, a, x, y, zi, zf, status, axis)
-        complex(dp), intent(in) :: b(:) !! numerator filter coefficients
-        complex(dp), intent(in) :: a(:) !! denominator filter coefficients
-        real(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
-        complex(dp), contiguous, target, intent(out) :: y(..) !! complex output, shape(x)
-        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! initial states
-        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x); 1 <= r <= 15.
+        !! ax is axis when present, otherwise r; 1 <= ax <= r.
+        !! Signal extents may be zero.
+        !! state_dims = dims, with state_dims(ax) replaced by ns.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator filter coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator filter coefficients
+        real(dp), contiguous, target, intent(in) :: x(..) !! shape (dims); input array up to rank 15
+        complex(dp), contiguous, target, intent(out) :: y(..) !! shape (dims); complex output, shape(x)
+        complex(dp), contiguous, target, intent(in), optional :: zi(..) !! shape (state_dims); initial states
+        complex(dp), contiguous, target, intent(out), optional :: zf(..) !! shape (state_dims); final states
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based filter axis, default last
 

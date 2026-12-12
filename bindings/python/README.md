@@ -1,5 +1,12 @@
 # SciFort Python interface
 
+The [digital-filter interfaces](../../docs/filtering_c_api.md) provide 82 generated
+entry points and `api.signal.lfilter`, `sosfilt`, `lfilter_zi`, `sosfilt_zi`,
+`lfiltic`, `filtfilt` and `sosfiltfilt`. The guide covers ranks 1 through 15,
+Python axes, initial/final states, packed SOS transport and Gustafsson options.
+The generator owns the adapters; the Python facade supplies array-layout and
+return-value conventions.
+
 The [owned ShortTimeFFT interface](../../docs/short_time_fft_c_api.md) adds
 38 generated methods, one-dimensional Python transforms and callback-safe
 plan snapshots, alongside support/coordinate queries and inverse reconstruction.

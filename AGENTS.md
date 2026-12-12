@@ -184,6 +184,9 @@ Never trade away correctness or provenance merely to add more functions.
   bridge procedures also opt into the prototype.
   Reviewed signal-window forwarding and allocated DPSS-result capacity bridges
   also opt into the prototype.
+  Reviewed direct-form/SOS filtering, state initialization and real/complex
+  forward/backward filtering bridges also opt into the prototype, including
+  optional runtime-rank state arrays and packed SOS state vectors.
   Reviewed real/complex native SVD and QR overloads also opt into the prototype.
   Reviewed real/complex native LU and ordinary/generalized eigenvalue overloads
   also opt into the prototype.

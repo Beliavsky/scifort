@@ -370,14 +370,19 @@
     "signal_convolution_nd",
     "signal_dpss",
     "signal_fftconvolution",
+    "signal_filt_nd",
+    "signal_filter",
+    "signal_filtfilt",
     "signal_forward_stream",
     "signal_forward_stream_multi",
+    "signal_gust_filter",
     "signal_inverse_stft",
     "signal_inverse_stft_nd",
     "signal_inverse_stream",
     "signal_inverse_stream_multi",
     "signal_overlap_checks",
     "signal_short_time_fft",
+    "signal_sos_filter",
     "signal_spectral_complex",
     "signal_spectral_nd_complex",
     "signal_spectral_nd_real",
@@ -3490,6 +3495,30 @@
       "src/c_api/generated/signal_fftconvolution_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_filt_nd_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_filtfilt_nd.f90"
+    ],
+    "src/c_api/generated/signal_filt_nd_generated.f90": [
+      "src/c_api/generated/signal_filt_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_filter_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_lfilter.f90"
+    ],
+    "src/c_api/generated/signal_filter_generated.f90": [
+      "src/c_api/generated/signal_filter_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_filtfilt_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_filtfilt.f90"
+    ],
+    "src/c_api/generated/signal_filtfilt_generated.f90": [
+      "src/c_api/generated/signal_filtfilt_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_forward_stream_bridge.f90": [
       "src/kinds.f90",
       "src/signal_stft_stream.f90"
@@ -3504,6 +3533,14 @@
     ],
     "src/c_api/generated/signal_forward_stream_multi_generated.f90": [
       "src/c_api/generated/signal_forward_stream_multi_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_gust_filter_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_filtfilt_gust.f90"
+    ],
+    "src/c_api/generated/signal_gust_filter_generated.f90": [
+      "src/c_api/generated/signal_gust_filter_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_inverse_stft_bridge.f90": [
@@ -3552,6 +3589,14 @@
     ],
     "src/c_api/generated/signal_short_time_fft_generated.f90": [
       "src/c_api/generated/signal_short_time_fft_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_sos_filter_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_sos.f90"
+    ],
+    "src/c_api/generated/signal_sos_filter_generated.f90": [
+      "src/c_api/generated/signal_sos_filter_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_spectral_complex_bridge.f90": [
@@ -5609,6 +5654,23 @@
       "src/kinds.f90",
       "src/signal_spectral.f90"
     ],
+    "src/signal_filtfilt.f90": [
+      "src/kinds.f90",
+      "src/signal_filtfilt_gust.f90",
+      "src/signal_lfilter.f90",
+      "src/signal_sos.f90"
+    ],
+    "src/signal_filtfilt_gust.f90": [
+      "src/kinds.f90",
+      "src/signal_lfilter.f90",
+      "src/signal_sos.f90"
+    ],
+    "src/signal_filtfilt_nd.f90": [
+      "src/kinds.f90",
+      "src/signal_filtfilt.f90",
+      "src/signal_lfilter.f90",
+      "src/signal_sos.f90"
+    ],
     "src/signal_istft.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90"
@@ -5623,9 +5685,16 @@
       "src/signal_istft.f90",
       "src/signal_spectral.f90"
     ],
+    "src/signal_lfilter.f90": [
+      "src/kinds.f90"
+    ],
     "src/signal_short_time_fft.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90"
+    ],
+    "src/signal_sos.f90": [
+      "src/kinds.f90",
+      "src/signal_lfilter.f90"
     ],
     "src/signal_spectral.f90": [
       "src/kinds.f90",
@@ -7803,14 +7872,19 @@
     "scifort_c_api_generated_signal_convolution_nd": "src/c_api/generated/signal_convolution_nd_generated.f90",
     "scifort_c_api_generated_signal_dpss": "src/c_api/generated/signal_dpss_generated.f90",
     "scifort_c_api_generated_signal_fftconvolution": "src/c_api/generated/signal_fftconvolution_generated.f90",
+    "scifort_c_api_generated_signal_filt_nd": "src/c_api/generated/signal_filt_nd_generated.f90",
+    "scifort_c_api_generated_signal_filter": "src/c_api/generated/signal_filter_generated.f90",
+    "scifort_c_api_generated_signal_filtfilt": "src/c_api/generated/signal_filtfilt_generated.f90",
     "scifort_c_api_generated_signal_forward_stream": "src/c_api/generated/signal_forward_stream_generated.f90",
     "scifort_c_api_generated_signal_forward_stream_multi": "src/c_api/generated/signal_forward_stream_multi_generated.f90",
+    "scifort_c_api_generated_signal_gust_filter": "src/c_api/generated/signal_gust_filter_generated.f90",
     "scifort_c_api_generated_signal_inverse_stft": "src/c_api/generated/signal_inverse_stft_generated.f90",
     "scifort_c_api_generated_signal_inverse_stft_nd": "src/c_api/generated/signal_inverse_stft_nd_generated.f90",
     "scifort_c_api_generated_signal_inverse_stream": "src/c_api/generated/signal_inverse_stream_generated.f90",
     "scifort_c_api_generated_signal_inverse_stream_multi": "src/c_api/generated/signal_inverse_stream_multi_generated.f90",
     "scifort_c_api_generated_signal_overlap_checks": "src/c_api/generated/signal_overlap_checks_generated.f90",
     "scifort_c_api_generated_signal_short_time_fft": "src/c_api/generated/signal_short_time_fft_generated.f90",
+    "scifort_c_api_generated_signal_sos_filter": "src/c_api/generated/signal_sos_filter_generated.f90",
     "scifort_c_api_generated_signal_spectral_complex": "src/c_api/generated/signal_spectral_complex_generated.f90",
     "scifort_c_api_generated_signal_spectral_nd_complex": "src/c_api/generated/signal_spectral_nd_complex_generated.f90",
     "scifort_c_api_generated_signal_spectral_nd_real": "src/c_api/generated/signal_spectral_nd_real_generated.f90",
@@ -8366,8 +8440,15 @@
     "scifort_signal_dpss_bridge": "src/c_api/generated/signal_dpss_bridge.f90",
     "scifort_signal_fftconvolution_bridge": "src/c_api/generated/signal_fftconvolution_bridge.f90",
     "scifort_signal_fftconvolve": "src/signal_fftconvolve.f90",
+    "scifort_signal_filt_nd_bridge": "src/c_api/generated/signal_filt_nd_bridge.f90",
+    "scifort_signal_filter_bridge": "src/c_api/generated/signal_filter_bridge.f90",
+    "scifort_signal_filtfilt": "src/signal_filtfilt.f90",
+    "scifort_signal_filtfilt_bridge": "src/c_api/generated/signal_filtfilt_bridge.f90",
+    "scifort_signal_filtfilt_gust": "src/signal_filtfilt_gust.f90",
+    "scifort_signal_filtfilt_nd": "src/signal_filtfilt_nd.f90",
     "scifort_signal_forward_stream_bridge": "src/c_api/generated/signal_forward_stream_bridge.f90",
     "scifort_signal_forward_stream_multi_bridge": "src/c_api/generated/signal_forward_stream_multi_bridge.f90",
+    "scifort_signal_gust_filter_bridge": "src/c_api/generated/signal_gust_filter_bridge.f90",
     "scifort_signal_inverse_stft_bridge": "src/c_api/generated/signal_inverse_stft_bridge.f90",
     "scifort_signal_inverse_stft_nd_bridge": "src/c_api/generated/signal_inverse_stft_nd_bridge.f90",
     "scifort_signal_inverse_stream_bridge": "src/c_api/generated/signal_inverse_stream_bridge.f90",
@@ -8375,9 +8456,12 @@
     "scifort_signal_istft": "src/signal_istft.f90",
     "scifort_signal_istft_nd": "src/signal_istft_nd.f90",
     "scifort_signal_istft_stream": "src/signal_istft_stream.f90",
+    "scifort_signal_lfilter": "src/signal_lfilter.f90",
     "scifort_signal_overlap_checks_bridge": "src/c_api/generated/signal_overlap_checks_bridge.f90",
     "scifort_signal_short_time_fft": "src/signal_short_time_fft.f90",
     "scifort_signal_short_time_fft_bridge": "src/c_api/generated/signal_short_time_fft_bridge.f90",
+    "scifort_signal_sos": "src/signal_sos.f90",
+    "scifort_signal_sos_filter_bridge": "src/c_api/generated/signal_sos_filter_bridge.f90",
     "scifort_signal_spectral": "src/signal_spectral.f90",
     "scifort_signal_spectral_complex": "src/signal_spectral_complex.f90",
     "scifort_signal_spectral_complex_bridge": "src/c_api/generated/signal_spectral_complex_bridge.f90",
@@ -9225,10 +9309,18 @@
     "src/c_api/generated/signal_dpss_generated.f90": "ba1a73c7667461361b5274ba2cb4d151975e27d75fb02efcb5bd29c9c77679f4",
     "src/c_api/generated/signal_fftconvolution_bridge.f90": "da80dad6dab7a138e5dd4d5e721b5054ca28719895a2d39de5c480630816df57",
     "src/c_api/generated/signal_fftconvolution_generated.f90": "6583c6cbb253d173e8f70fb87eb1dd2e7f81d1f406c16c9a96ace0b9056bd0dc",
+    "src/c_api/generated/signal_filt_nd_bridge.f90": "af9881e518d77a3b05ad25e00a97e368baa5adc88fe10c77f672da4adf6b0cdc",
+    "src/c_api/generated/signal_filt_nd_generated.f90": "94bc08f7c25c8711405cd7e89c28a87b0a3b907897f2fb2b2dfab7178f98c610",
+    "src/c_api/generated/signal_filter_bridge.f90": "d4ea30ecd28e8a4a2b81442eb92c36f0e9a6a19df5b08b9ecca967bf5b47fa24",
+    "src/c_api/generated/signal_filter_generated.f90": "dc96ebcdd713864cad5e65efb88cf3c81815d087f13e6eb1b4eebfd2a2bed7af",
+    "src/c_api/generated/signal_filtfilt_bridge.f90": "8bb47f83d62a15fbc1a7a5fb215807fba34f4e169b905dffb7a8e59d7b134a84",
+    "src/c_api/generated/signal_filtfilt_generated.f90": "e368950f08c990de0428de06bc96e4e9a0694911c175e56726083a01b353ef6c",
     "src/c_api/generated/signal_forward_stream_bridge.f90": "7051ca04659bea3509645a99c68f940c810784fbf6f14b05070116188d19d5c4",
     "src/c_api/generated/signal_forward_stream_generated.f90": "ae7d181fb9a9616e16ec62bd81aa0748ff5e2d5d9d25d88d5e9cb177b09d50ca",
     "src/c_api/generated/signal_forward_stream_multi_bridge.f90": "af2bd9e9b395b4e2ee02a0aca69422bdb92d7017ddacf09c0b720c08fd6b8cd7",
     "src/c_api/generated/signal_forward_stream_multi_generated.f90": "3e0670d675c765fa18fec48d71d83d633bbc80544c0f754975e3bc8b471ac8a9",
+    "src/c_api/generated/signal_gust_filter_bridge.f90": "b7a9d2bcb92f139d04a35f49a6fbd5b91b63c3eae6c1685eb050fe23551fc5ef",
+    "src/c_api/generated/signal_gust_filter_generated.f90": "c5c254651b6030974242501f90813058663028a835082dd93589f9d239065553",
     "src/c_api/generated/signal_inverse_stft_bridge.f90": "45d345582dd32d75dcaa00a230d3cb6f449bfed9aeeecaf626b60a39a9196016",
     "src/c_api/generated/signal_inverse_stft_generated.f90": "2e93b47f66b2ea6b5cf109a21bf778937311609b6e83258a338ff49cd2d58cc3",
     "src/c_api/generated/signal_inverse_stft_nd_bridge.f90": "a9571ba98c738a47137446f48744f651b3de45bf1ea46a02087718529cedb2af",
@@ -9241,6 +9333,8 @@
     "src/c_api/generated/signal_overlap_checks_generated.f90": "5c620c3c252a6f3cf57ae8c226158fb8be35fafcb9620eb82e788616fb48cedf",
     "src/c_api/generated/signal_short_time_fft_bridge.f90": "fdd72447cd0518a2729183349b225da9c085405566843b0a295a0d6408914ebb",
     "src/c_api/generated/signal_short_time_fft_generated.f90": "6c0fa9affa0981379d3c0a4e18ba559d18e0a6eb177db27e4163e7d191fea68a",
+    "src/c_api/generated/signal_sos_filter_bridge.f90": "10e0189a4ef46916e1f973de6800a30506eb85699602c133731cad62db49f8c9",
+    "src/c_api/generated/signal_sos_filter_generated.f90": "7a1cfdbd89028012e52de63e2034066b72bb0d67f124fed0faf151265cf840e9",
     "src/c_api/generated/signal_spectral_complex_bridge.f90": "22f5bc2928d6268695f74067b2cfe6e3d69420138a8fcd00b94e74d2fe09e0b0",
     "src/c_api/generated/signal_spectral_complex_generated.f90": "e2f79010939b69c17e80c7ac94b89f384306f438c6c423fa14baabb5b3afdfc9",
     "src/c_api/generated/signal_spectral_nd_complex_bridge.f90": "68010f4c9144c95419461610646c5d4c282761b0a9c2ccd55f40e140cc5cc181",
@@ -9615,10 +9709,15 @@
     "src/signal_convolve_nd.f90": "2f9b63cc2fb4b3b50449090e419e9faccba87db2c7ae0597e37535b284da1de8",
     "src/signal_dpss.f90": "84df2f23795d05516548c4119749288e905ab014f4ce560bee65dc22e16230fa",
     "src/signal_fftconvolve.f90": "8442465c637d8e94f383606f68be0df7bba212a1efa9dce959b2aaa0588b7749",
+    "src/signal_filtfilt.f90": "3d657f03886fc65eae8fb8694e82c614764ed9bf1e02d8c970131d3ac24ba150",
+    "src/signal_filtfilt_gust.f90": "33f6108ad3cf454118c1ec07e364b8f86334dcb86e6a18f6b08852adef546fbc",
+    "src/signal_filtfilt_nd.f90": "cff226588ec67f5f703045f604615e0ba23fa818422c36f819579ba7691d8858",
     "src/signal_istft.f90": "d86af14e986de534d03ac8c35c1a2e2925c0352efeda6f09c8abe1446d555b19",
     "src/signal_istft_nd.f90": "c9572aaac33bda16cd5cc577b419d8aef2207f8411a8e1fac3f9556c683a1624",
     "src/signal_istft_stream.f90": "f98ae084b17f3521a57b1bb80ef1be9d9466b4fac9e9598bb9637622de19113e",
+    "src/signal_lfilter.f90": "f585e086e64be75333349e52a5d027b216c02aff30e217dee3aa90a8427034c5",
     "src/signal_short_time_fft.f90": "21e854a619e78bf3ab2fa82548acb628c35c62b658dc50eeebc80981c87082cb",
+    "src/signal_sos.f90": "767722254950ff90a192555e9debf518928c5ca2a331fda23a59c71c8e47629f",
     "src/signal_spectral.f90": "b315920e040d1441038bd3af9be435c5cfbbfce1075cdc1a9d46ffc991c10ccc",
     "src/signal_spectral_complex.f90": "8fd4ec33639f39032b25e2ad02926cc0157201642301aab6722ceb0b7cb3773d",
     "src/signal_spectral_nd.f90": "4ede28283566f877aaeb71b264d6a6e7b0840e557facc4994805ed41299deaca",
@@ -11085,6 +11184,17 @@
     "src/c_api/generated/signal_dpss_generated.f90",
     "src/c_api/generated/signal_fftconvolution_bridge.f90",
     "src/c_api/generated/signal_fftconvolution_generated.f90",
+    "src/signal_lfilter.f90",
+    "src/signal_sos.f90",
+    "src/signal_filtfilt_gust.f90",
+    "src/signal_filtfilt.f90",
+    "src/signal_filtfilt_nd.f90",
+    "src/c_api/generated/signal_filt_nd_bridge.f90",
+    "src/c_api/generated/signal_filt_nd_generated.f90",
+    "src/c_api/generated/signal_filter_bridge.f90",
+    "src/c_api/generated/signal_filter_generated.f90",
+    "src/c_api/generated/signal_filtfilt_bridge.f90",
+    "src/c_api/generated/signal_filtfilt_generated.f90",
     "src/signal_stft_stream.f90",
     "src/c_api/generated/signal_forward_stream_bridge.f90",
     "src/c_api/generated/signal_forward_stream_generated.f90",
@@ -11093,6 +11203,8 @@
     "src/signal_stream_multi.f90",
     "src/c_api/generated/signal_forward_stream_multi_bridge.f90",
     "src/c_api/generated/signal_forward_stream_multi_generated.f90",
+    "src/c_api/generated/signal_gust_filter_bridge.f90",
+    "src/c_api/generated/signal_gust_filter_generated.f90",
     "src/c_api/generated/signal_inverse_stft_bridge.f90",
     "src/c_api/generated/signal_inverse_stft_generated.f90",
     "src/signal_spectral_complex.f90",
@@ -11109,6 +11221,8 @@
     "src/signal_short_time_fft.f90",
     "src/c_api/generated/signal_short_time_fft_bridge.f90",
     "src/c_api/generated/signal_short_time_fft_generated.f90",
+    "src/c_api/generated/signal_sos_filter_bridge.f90",
+    "src/c_api/generated/signal_sos_filter_generated.f90",
     "src/c_api/generated/signal_spectral_complex_bridge.f90",
     "src/c_api/generated/signal_spectral_complex_generated.f90",
     "src/c_api/generated/signal_spectral_nd_complex_bridge.f90",

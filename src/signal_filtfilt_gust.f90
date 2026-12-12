@@ -30,9 +30,14 @@ module scifort_signal_filtfilt_gust
 contains
 
     recursive function gust_real(b, a, x, irlen, status) result(y)
-        real(dp), intent(in) :: b(:) !! numerator, in increasing lag order
-        real(dp), intent(in) :: a(:) !! denominator, nonzero first coefficient
-        real(dp), intent(in) :: x(:) !! real-valued input signal
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator, in increasing lag order
+        real(dp), intent(in) :: a(:) !! shape (na); denominator, nonzero first coefficient
+        real(dp), intent(in) :: x(:) !! shape (dims); real-valued input signal
         integer, intent(in), optional :: irlen !! positive impulse-response truncation length
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: y(:)
@@ -46,9 +51,14 @@ contains
     end function gust_real
 
     recursive function gust_complex(b, a, x, irlen, status) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator, in increasing lag order
-        complex(dp), intent(in) :: a(:) !! denominator, nonzero first coefficient
-        complex(dp), intent(in) :: x(:) !! complex-valued input signal
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator, in increasing lag order
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator, nonzero first coefficient
+        complex(dp), intent(in) :: x(:) !! shape (dims); complex-valued input signal
         integer, intent(in), optional :: irlen !! positive impulse-response truncation length
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -59,9 +69,14 @@ contains
     end function gust_complex
 
     recursive function gust_real_coeff_complex_signal(b, a, x, irlen, status) result(y)
-        real(dp), intent(in) :: b(:) !! real numerator
-        real(dp), intent(in) :: a(:) !! real denominator
-        complex(dp), intent(in) :: x(:) !! complex input
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        real(dp), intent(in) :: b(:) !! shape (nb); real numerator
+        real(dp), intent(in) :: a(:) !! shape (na); real denominator
+        complex(dp), intent(in) :: x(:) !! shape (dims); complex input
         integer, intent(in), optional :: irlen !! impulse-response truncation length
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -72,9 +87,14 @@ contains
     end function gust_real_coeff_complex_signal
 
     recursive function gust_complex_coeff_real_signal(b, a, x, irlen, status) result(y)
-        complex(dp), intent(in) :: b(:) !! complex numerator
-        complex(dp), intent(in) :: a(:) !! complex denominator
-        real(dp), intent(in) :: x(:) !! real-valued input
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        complex(dp), intent(in) :: b(:) !! shape (nb); complex numerator
+        complex(dp), intent(in) :: a(:) !! shape (na); complex denominator
+        real(dp), intent(in) :: x(:) !! shape (dims); real-valued input
         integer, intent(in), optional :: irlen !! impulse-response truncation length
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -85,9 +105,14 @@ contains
     end function gust_complex_coeff_real_signal
 
     recursive function gust_kernel(b, a, x, irlen, status) result(y)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        complex(dp), intent(in) :: x(:) !! input samples
+        !! nb = size(b), na = size(a); nb >= 1 and na >= 1.
+        !! ns = max(nb,na)-1; ns = 0 is permitted for a constant filter.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: irlen !! positive effective impulse-response length
         integer, intent(out) :: status !! status code
         complex(dp), allocatable :: y(:)
@@ -203,8 +228,12 @@ contains
     ! sos2tf, every state-response column and filtering pass uses a cascade
     ! of second-order sections, avoiding high-order polynomial coefficients.
     recursive function sos_gust_real(sos, x, irlen, status) result(y)
-        real(dp), intent(in) :: sos(:,:) !! SOS rows (nsections,6), a0=1
-        real(dp), intent(in) :: x(:) !! input samples
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS rows (nsections,6), a0=1
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: irlen !! positive impulse response cutoff
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: y(:)
@@ -217,8 +246,12 @@ contains
     end function sos_gust_real
 
     recursive function sos_gust_complex(sos, x, irlen, status) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! SOS rows (nsections,6), a0=1
-        complex(dp), intent(in) :: x(:) !! input samples
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS rows (nsections,6), a0=1
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: irlen !! positive impulse response cutoff
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -229,8 +262,12 @@ contains
     end function sos_gust_complex
 
     recursive function sos_gust_real_coeff_complex_signal(sos,x,irlen,status) result(y)
-        real(dp), intent(in) :: sos(:,:) !! real SOS rows
-        complex(dp), intent(in) :: x(:) !! complex input signal
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsections,6); real SOS rows
+        complex(dp), intent(in) :: x(:) !! shape (dims); complex input signal
         integer, intent(in), optional :: irlen !! positive impulse response cutoff
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -241,8 +278,12 @@ contains
     end function sos_gust_real_coeff_complex_signal
 
     recursive function sos_gust_complex_coeff_real_signal(sos,x,irlen,status) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS rows
-        real(dp), intent(in) :: x(:) !! real input signal
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); complex SOS rows
+        real(dp), intent(in) :: x(:) !! shape (dims); real input signal
         integer, intent(in), optional :: irlen !! positive impulse response cutoff
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -253,8 +294,12 @@ contains
     end function sos_gust_complex_coeff_real_signal
 
     recursive function sos_gust_kernel(sos,x,irlen,status) result(y)
-        complex(dp), intent(in) :: sos(:,:) !! SOS rows, with a0=1
-        complex(dp), intent(in) :: x(:) !! input samples
+        !! nsections = size(sos,1) >= 1; each row has six coefficients and a0 = 1.
+        !! dims = shape(x); r = rank(x) = 1.
+        !! ax = 1 is the filtered axis.
+        !! size(x) >= 1 is required by the Gustafsson kernel.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); SOS rows, with a0=1
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: irlen !! positive impulse-response cutoff
         integer, intent(out) :: status !! success or error
         complex(dp), allocatable :: y(:)
@@ -381,9 +426,11 @@ contains
     ! more accurately than modified Gram-Schmidt on ill-scaled SOS states.
     ! Rank-deficient systems fall back to the Jacobi SVD below.
     recursive subroutine householder_minimum_norm(matrix, rhs, solution, ok)
-        complex(dp), intent(in) :: matrix(:,:) !! original n-by-p design matrix
-        complex(dp), intent(in) :: rhs(:) !! n observations
-        complex(dp), allocatable, intent(out) :: solution(:) !! p minimum-norm states
+        !! n = size(matrix,1), p = size(matrix,2).
+        !! 1 <= n <= p; the solution has p entries.
+        complex(dp), intent(in) :: matrix(:,:) !! shape (n,p); original n-by-p design matrix
+        complex(dp), intent(in) :: rhs(:) !! shape (n); n observations
+        complex(dp), allocatable, intent(out) :: solution(:) !! shape (p); p minimum-norm states
         logical, intent(out) :: ok !! rows independent and finite solution
         complex(dp), allocatable :: hmat(:,:), reflect(:,:), v(:), tempcol(:), &
             z(:), reordered(:)
@@ -475,9 +522,11 @@ contains
     ! design columns, avoiding the squared condition of normal equations.
     ! The resulting Moore-Penrose solution is the minimum-norm one.
     recursive subroutine jacobi_least_squares(matrix, rhs, solution, ok)
-        complex(dp), intent(in) :: matrix(:,:) !! least-squares design
-        complex(dp), intent(in) :: rhs(:) !! right-hand side
-        complex(dp), allocatable, intent(out) :: solution(:) !! minimum-norm states
+        !! n = size(matrix,1), p = size(matrix,2).
+        !! n and p may be zero; the solution has p entries.
+        complex(dp), intent(in) :: matrix(:,:) !! shape (n,p); least-squares design
+        complex(dp), intent(in) :: rhs(:) !! shape (n); right-hand side
+        complex(dp), allocatable, intent(out) :: solution(:) !! shape (p); minimum-norm states
         logical, intent(out) :: ok !! true when converged with finite results
         complex(dp), allocatable :: cols(:,:), vectors(:,:), first(:), second(:), &
             vf(:), vs(:)
@@ -546,9 +595,11 @@ contains
     ! Reorthogonalized column-pivoted QR solve. The filter orders of interest
     ! are small compared with a signal; rank-deficient columns are omitted.
     recursive subroutine pivoted_least_squares(matrix, rhs, solution, ok)
-        complex(dp), intent(in) :: matrix(:,:) !! least-squares matrix, nobs by nstates
-        complex(dp), intent(in) :: rhs(:) !! discrepancy between filtering orders
-        complex(dp), allocatable, intent(out) :: solution(:) !! direct-form-II optimal states
+        !! n = size(matrix,1), p = size(matrix,2).
+        !! n >= 0, p >= 1; the solution has p entries.
+        complex(dp), intent(in) :: matrix(:,:) !! shape (n,p); least-squares matrix, nobs by nstates
+        complex(dp), intent(in) :: rhs(:) !! shape (n); discrepancy between filtering orders
+        complex(dp), allocatable, intent(out) :: solution(:) !! shape (p); direct-form-II optimal states
         logical, intent(out) :: ok !! true if a finite solution was computed
         complex(dp), allocatable :: residual(:,:), q(:,:), r(:,:), v(:), factors(:), &
             bmat(:,:), hmat(:,:), rhs_spd(:), tail(:), w(:)
@@ -662,9 +713,10 @@ contains
 
     ! Cholesky solve for a Hermitian positive definite matrix.
     recursive subroutine solve_hermitian_spd(hmat, rhs, sol, ok)
-        complex(dp), intent(in) :: hmat(:,:) !! Hermitian matrix
-        complex(dp), intent(in) :: rhs(:) !! right-hand side
-        complex(dp), intent(out) :: sol(:) !! solution
+        !! n = size(rhs) >= 0; hmat is square and sol has n entries.
+        complex(dp), intent(in) :: hmat(:,:) !! shape (n,n); Hermitian matrix
+        complex(dp), intent(in) :: rhs(:) !! shape (n); right-hand side
+        complex(dp), intent(out) :: sol(:) !! shape (n); solution
         logical, intent(out) :: ok !! false if matrix cannot be factored
         complex(dp), allocatable :: lower(:,:), intermediate(:)
         complex(dp) :: diagonal

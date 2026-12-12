@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3350,
+    "array_adapters": 3432,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4648,
-    "python": 4542,
+    "exports": 4730,
+    "python": 4624,
     "scalar": 1192
   },
   "procedures": [
@@ -28623,6 +28623,378 @@
       "python": "signal_fftconvolution.oaconvolve_real_complex"
     },
     {
+      "array_adapter": "scifort_signal_filt_nd_filtfilt_nd_complex",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "filtfilt_nd_complex",
+      "python": "signal_filt_nd.filtfilt_nd_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_filtfilt_nd_complex_real_input",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "filtfilt_nd_complex_real_input",
+      "python": "signal_filt_nd.filtfilt_nd_complex_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_filtfilt_nd_mixed_crc",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "filtfilt_nd_mixed_crc",
+      "python": "signal_filt_nd.filtfilt_nd_mixed_crc"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_filtfilt_nd_mixed_crr",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "filtfilt_nd_mixed_crr",
+      "python": "signal_filt_nd.filtfilt_nd_mixed_crr"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_filtfilt_nd_mixed_rcc",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "filtfilt_nd_mixed_rcc",
+      "python": "signal_filt_nd.filtfilt_nd_mixed_rcc"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_filtfilt_nd_mixed_rcr",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "filtfilt_nd_mixed_rcr",
+      "python": "signal_filt_nd.filtfilt_nd_mixed_rcr"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_filtfilt_nd_mixed_rrc",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "filtfilt_nd_mixed_rrc",
+      "python": "signal_filt_nd.filtfilt_nd_mixed_rrc"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_filtfilt_nd_real",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "filtfilt_nd_real",
+      "python": "signal_filt_nd.filtfilt_nd_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_sosfiltfilt_nd_complex",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "sosfiltfilt_nd_complex",
+      "python": "signal_filt_nd.sosfiltfilt_nd_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_sosfiltfilt_nd_complex_sos_real_input",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "sosfiltfilt_nd_complex_sos_real_input",
+      "python": "signal_filt_nd.sosfiltfilt_nd_complex_sos_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_sosfiltfilt_nd_real",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "sosfiltfilt_nd_real",
+      "python": "signal_filt_nd.sosfiltfilt_nd_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filt_nd_sosfiltfilt_nd_real_sos_complex_input",
+      "module": "scifort_signal_filt_nd_bridge",
+      "procedure": "sosfiltfilt_nd_real_sos_complex_input",
+      "python": "signal_filt_nd.sosfiltfilt_nd_real_sos_complex_input"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_complex",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_complex",
+      "python": "signal_filter.lfilter_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_matrix_complex",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_matrix_complex",
+      "python": "signal_filter.lfilter_matrix_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_matrix_real",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_matrix_real",
+      "python": "signal_filter.lfilter_matrix_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_ccr_1d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_ccr_1d",
+      "python": "signal_filter.lfilter_mixed_ccr_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_ccr_2d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_ccr_2d",
+      "python": "signal_filter.lfilter_mixed_ccr_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_ccr_3d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_ccr_3d",
+      "python": "signal_filter.lfilter_mixed_ccr_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_crc_1d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_crc_1d",
+      "python": "signal_filter.lfilter_mixed_crc_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_crc_2d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_crc_2d",
+      "python": "signal_filter.lfilter_mixed_crc_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_crc_3d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_crc_3d",
+      "python": "signal_filter.lfilter_mixed_crc_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_crr_1d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_crr_1d",
+      "python": "signal_filter.lfilter_mixed_crr_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_crr_2d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_crr_2d",
+      "python": "signal_filter.lfilter_mixed_crr_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_crr_3d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_crr_3d",
+      "python": "signal_filter.lfilter_mixed_crr_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rcc_1d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rcc_1d",
+      "python": "signal_filter.lfilter_mixed_rcc_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rcc_2d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rcc_2d",
+      "python": "signal_filter.lfilter_mixed_rcc_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rcc_3d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rcc_3d",
+      "python": "signal_filter.lfilter_mixed_rcc_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rcr_1d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rcr_1d",
+      "python": "signal_filter.lfilter_mixed_rcr_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rcr_2d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rcr_2d",
+      "python": "signal_filter.lfilter_mixed_rcr_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rcr_3d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rcr_3d",
+      "python": "signal_filter.lfilter_mixed_rcr_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rrc_1d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rrc_1d",
+      "python": "signal_filter.lfilter_mixed_rrc_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rrc_2d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rrc_2d",
+      "python": "signal_filter.lfilter_mixed_rrc_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_mixed_rrc_3d",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_mixed_rrc_3d",
+      "python": "signal_filter.lfilter_mixed_rrc_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_nd_complex",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_nd_complex",
+      "python": "signal_filter.lfilter_nd_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_nd_mixed_ccr",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_nd_mixed_ccr",
+      "python": "signal_filter.lfilter_nd_mixed_ccr"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_nd_mixed_crc",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_nd_mixed_crc",
+      "python": "signal_filter.lfilter_nd_mixed_crc"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_nd_mixed_crr",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_nd_mixed_crr",
+      "python": "signal_filter.lfilter_nd_mixed_crr"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_nd_mixed_rcc",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_nd_mixed_rcc",
+      "python": "signal_filter.lfilter_nd_mixed_rcc"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_nd_mixed_rcr",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_nd_mixed_rcr",
+      "python": "signal_filter.lfilter_nd_mixed_rcr"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_nd_mixed_rrc",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_nd_mixed_rrc",
+      "python": "signal_filter.lfilter_nd_mixed_rrc"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_nd_real",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_nd_real",
+      "python": "signal_filter.lfilter_nd_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_rank3_complex",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_rank3_complex",
+      "python": "signal_filter.lfilter_rank3_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_rank3_real",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_rank3_real",
+      "python": "signal_filter.lfilter_rank3_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_real",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_real",
+      "python": "signal_filter.lfilter_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_zi_complex",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_zi_complex",
+      "python": "signal_filter.lfilter_zi_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfilter_zi_real",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfilter_zi_real",
+      "python": "signal_filter.lfilter_zi_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfiltic_complex",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfiltic_complex",
+      "python": "signal_filter.lfiltic_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filter_lfiltic_real",
+      "module": "scifort_signal_filter_bridge",
+      "procedure": "lfiltic_real",
+      "python": "signal_filter.lfiltic_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_filtfilt_complex",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "filtfilt_complex",
+      "python": "signal_filtfilt.filtfilt_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_filtfilt_matrix_complex",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "filtfilt_matrix_complex",
+      "python": "signal_filtfilt.filtfilt_matrix_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_filtfilt_matrix_real",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "filtfilt_matrix_real",
+      "python": "signal_filtfilt.filtfilt_matrix_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_filtfilt_rank3_complex",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "filtfilt_rank3_complex",
+      "python": "signal_filtfilt.filtfilt_rank3_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_filtfilt_rank3_real",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "filtfilt_rank3_real",
+      "python": "signal_filtfilt.filtfilt_rank3_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_filtfilt_real",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "filtfilt_real",
+      "python": "signal_filtfilt.filtfilt_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_sosfiltfilt_complex",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "sosfiltfilt_complex",
+      "python": "signal_filtfilt.sosfiltfilt_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_sosfiltfilt_matrix_complex",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "sosfiltfilt_matrix_complex",
+      "python": "signal_filtfilt.sosfiltfilt_matrix_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_sosfiltfilt_matrix_real",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "sosfiltfilt_matrix_real",
+      "python": "signal_filtfilt.sosfiltfilt_matrix_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_sosfiltfilt_rank3_complex",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "sosfiltfilt_rank3_complex",
+      "python": "signal_filtfilt.sosfiltfilt_rank3_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_sosfiltfilt_rank3_real",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "sosfiltfilt_rank3_real",
+      "python": "signal_filtfilt.sosfiltfilt_rank3_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_sosfiltfilt_real",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "sosfiltfilt_real",
+      "python": "signal_filtfilt.sosfiltfilt_real"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_valid_sos_gust_complex",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "valid_sos_gust_complex",
+      "python": "signal_filtfilt.valid_sos_gust_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_filtfilt_valid_sos_gust_real",
+      "module": "scifort_signal_filtfilt_bridge",
+      "procedure": "valid_sos_gust_real",
+      "python": "signal_filtfilt.valid_sos_gust_real"
+    },
+    {
       "array_adapter": "scifort_signal_forward_stream_create",
       "module": "scifort_signal_forward_stream_bridge",
       "procedure": "create",
@@ -28753,6 +29125,54 @@
       "module": "scifort_signal_forward_stream_multi_bridge",
       "procedure": "spectrogram_push_real",
       "python": "signal_forward_stream_multi.spectrogram_push_real"
+    },
+    {
+      "array_adapter": "scifort_signal_gust_filter_gust_complex",
+      "module": "scifort_signal_gust_filter_bridge",
+      "procedure": "gust_complex",
+      "python": "signal_gust_filter.gust_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_gust_filter_gust_complex_coeff_real_signal",
+      "module": "scifort_signal_gust_filter_bridge",
+      "procedure": "gust_complex_coeff_real_signal",
+      "python": "signal_gust_filter.gust_complex_coeff_real_signal"
+    },
+    {
+      "array_adapter": "scifort_signal_gust_filter_gust_real",
+      "module": "scifort_signal_gust_filter_bridge",
+      "procedure": "gust_real",
+      "python": "signal_gust_filter.gust_real"
+    },
+    {
+      "array_adapter": "scifort_signal_gust_filter_gust_real_coeff_complex_signal",
+      "module": "scifort_signal_gust_filter_bridge",
+      "procedure": "gust_real_coeff_complex_signal",
+      "python": "signal_gust_filter.gust_real_coeff_complex_signal"
+    },
+    {
+      "array_adapter": "scifort_signal_gust_filter_sos_gust_complex",
+      "module": "scifort_signal_gust_filter_bridge",
+      "procedure": "sos_gust_complex",
+      "python": "signal_gust_filter.sos_gust_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_gust_filter_sos_gust_complex_coeff_real_signal",
+      "module": "scifort_signal_gust_filter_bridge",
+      "procedure": "sos_gust_complex_coeff_real_signal",
+      "python": "signal_gust_filter.sos_gust_complex_coeff_real_signal"
+    },
+    {
+      "array_adapter": "scifort_signal_gust_filter_sos_gust_real",
+      "module": "scifort_signal_gust_filter_bridge",
+      "procedure": "sos_gust_real",
+      "python": "signal_gust_filter.sos_gust_real"
+    },
+    {
+      "array_adapter": "scifort_signal_gust_filter_sos_gust_real_coeff_complex_signal",
+      "module": "scifort_signal_gust_filter_bridge",
+      "procedure": "sos_gust_real_coeff_complex_signal",
+      "python": "signal_gust_filter.sos_gust_real_coeff_complex_signal"
     },
     {
       "array_adapter": "scifort_signal_inverse_stft_istft_complex",
@@ -29977,6 +30397,78 @@
       "module": "scifort_signal_short_time_fft_bridge",
       "procedure": "upper_border_begin",
       "python": "signal_short_time_fft.upper_border_begin"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_complex",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_complex",
+      "python": "signal_sos_filter.sosfilt_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_matrix_complex",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_matrix_complex",
+      "python": "signal_sos_filter.sosfilt_matrix_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_matrix_real",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_matrix_real",
+      "python": "signal_sos_filter.sosfilt_matrix_real"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_nd_complex",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_nd_complex",
+      "python": "signal_sos_filter.sosfilt_nd_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_nd_complex_sos_real_input",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_nd_complex_sos_real_input",
+      "python": "signal_sos_filter.sosfilt_nd_complex_sos_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_nd_real",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_nd_real",
+      "python": "signal_sos_filter.sosfilt_nd_real"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_nd_real_sos_complex_input",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_nd_real_sos_complex_input",
+      "python": "signal_sos_filter.sosfilt_nd_real_sos_complex_input"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_rank3_complex",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_rank3_complex",
+      "python": "signal_sos_filter.sosfilt_rank3_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_rank3_real",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_rank3_real",
+      "python": "signal_sos_filter.sosfilt_rank3_real"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_real",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_real",
+      "python": "signal_sos_filter.sosfilt_real"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_zi_complex",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_zi_complex",
+      "python": "signal_sos_filter.sosfilt_zi_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_sos_filter_sosfilt_zi_real",
+      "module": "scifort_signal_sos_filter_bridge",
+      "procedure": "sosfilt_zi_real",
+      "python": "signal_sos_filter.sosfilt_zi_real"
     },
     {
       "array_adapter": "scifort_signal_spectral_complex_coherence_complex",

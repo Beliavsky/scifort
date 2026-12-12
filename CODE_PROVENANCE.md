@@ -1,3 +1,21 @@
+## Generated digital-filter transport and Python conventions
+
+The five filtering forwarding recipes and C/Python configurations, generated
+adapters, Python array/axis/state facade, readable native shape comments and
+integration tests are original MIT SciFort integration code. Numerical algorithms
+remain in the existing signal_lfilter, signal_sos, signal_filtfilt,
+signal_filtfilt_gust and signal_filtfilt_nd providers with their existing notices
+and provenance. Parsed native declarations and executable statements are unchanged
+by this interface batch. No third-party implementation is imported.
+
+The Python filtering_reference test helper preserves the existing original
+SciFort reference functions from tools/signal_reference/
+compare_signal_filtfilt_gust_scipy.py and compare_signal_sos_gust_scipy.py.
+They independently form Gustafsson linear systems using installed SciPy filter
+and least-squares APIs, including complex and SOS cases; no SciPy implementation
+source is copied. These references are test-only and introduce no native build
+dependency. The reusable generator contains no SciFort filtering catalogue.
+
 ## Signal buffer-view lifetimes and mixed-filter state omission
 
 The mixed lfilter optional-state branches, executable pointer nullification,
