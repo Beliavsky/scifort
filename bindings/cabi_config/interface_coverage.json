@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3965,
+    "array_adapters": 3974,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5271,
-    "python": 5157,
+    "exports": 5280,
+    "python": 5166,
     "scalar": 1192
   },
   "procedures": [
@@ -30683,6 +30683,18 @@
       "python": "signal_filtfilt.valid_sos_gust_real"
     },
     {
+      "array_adapter": "scifort_signal_fir2d_firwin_2d_scalar",
+      "module": "scifort_signal_fir2d_bridge",
+      "procedure": "firwin_2d_scalar",
+      "python": "signal_fir2d.firwin_2d_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_fir2d_firwin_2d_vector",
+      "module": "scifort_signal_fir2d_bridge",
+      "procedure": "firwin_2d_vector",
+      "python": "signal_fir2d.firwin_2d_vector"
+    },
+    {
       "array_adapter": "scifort_signal_forward_stream_create",
       "module": "scifort_signal_forward_stream_bridge",
       "procedure": "create",
@@ -32307,6 +32319,48 @@
       "module": "scifort_signal_rate_nd_bridge",
       "procedure": "upfirdn_into_rr",
       "python": "signal_rate_nd.upfirdn_into_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_relative_extrema_argrelextrema",
+      "module": "scifort_signal_relative_extrema_bridge",
+      "procedure": "argrelextrema",
+      "python": "signal_relative_extrema.argrelextrema"
+    },
+    {
+      "array_adapter": "scifort_signal_relative_extrema_argrelextrema_mask_into",
+      "module": "scifort_signal_relative_extrema_bridge",
+      "procedure": "argrelextrema_mask_into",
+      "python": "signal_relative_extrema.argrelextrema_mask_into"
+    },
+    {
+      "array_adapter": "scifort_signal_relative_extrema_argrelmax",
+      "module": "scifort_signal_relative_extrema_bridge",
+      "procedure": "argrelmax",
+      "python": "signal_relative_extrema.argrelmax"
+    },
+    {
+      "array_adapter": "scifort_signal_relative_extrema_argrelmax_mask_into",
+      "module": "scifort_signal_relative_extrema_bridge",
+      "procedure": "argrelmax_mask_into",
+      "python": "signal_relative_extrema.argrelmax_mask_into"
+    },
+    {
+      "array_adapter": "scifort_signal_relative_extrema_argrelmin",
+      "module": "scifort_signal_relative_extrema_bridge",
+      "procedure": "argrelmin",
+      "python": "signal_relative_extrema.argrelmin"
+    },
+    {
+      "array_adapter": "scifort_signal_relative_extrema_argrelmin_mask_into",
+      "module": "scifort_signal_relative_extrema_bridge",
+      "procedure": "argrelmin_mask_into",
+      "python": "signal_relative_extrema.argrelmin_mask_into"
+    },
+    {
+      "array_adapter": "scifort_signal_remez_remez",
+      "module": "scifort_signal_remez_bridge",
+      "procedure": "remez",
+      "python": "signal_remez.remez"
     },
     {
       "array_adapter": "scifort_signal_short_time_fft_create",

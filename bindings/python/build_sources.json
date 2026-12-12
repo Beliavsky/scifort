@@ -395,6 +395,7 @@
     "signal_filt_nd",
     "signal_filter",
     "signal_filtfilt",
+    "signal_fir2d",
     "signal_forward_stream",
     "signal_forward_stream_multi",
     "signal_fourier_rate",
@@ -417,6 +418,8 @@
     "signal_place_poles_mimo",
     "signal_polynomial",
     "signal_rate_nd",
+    "signal_relative_extrema",
+    "signal_remez",
     "signal_short_time_fft",
     "signal_sos_filter",
     "signal_spectral_complex",
@@ -3752,6 +3755,14 @@
       "src/c_api/generated/signal_filtfilt_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_fir2d_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_fir2d.f90"
+    ],
+    "src/c_api/generated/signal_fir2d_generated.f90": [
+      "src/c_api/generated/signal_fir2d_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_forward_stream_bridge.f90": [
       "src/kinds.f90",
       "src/signal_stft_stream.f90"
@@ -3928,6 +3939,22 @@
     ],
     "src/c_api/generated/signal_rate_nd_generated.f90": [
       "src/c_api/generated/signal_rate_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_relative_extrema_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_relative_extrema.f90"
+    ],
+    "src/c_api/generated/signal_relative_extrema_generated.f90": [
+      "src/c_api/generated/signal_relative_extrema_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_remez_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_remez.f90"
+    ],
+    "src/c_api/generated/signal_remez_generated.f90": [
+      "src/c_api/generated/signal_remez_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_short_time_fft_bridge.f90": [
@@ -6164,6 +6191,10 @@
       "src/signal_lfilter.f90",
       "src/signal_sos.f90"
     ],
+    "src/signal_fir2d.f90": [
+      "src/kinds.f90",
+      "src/signal_design.f90"
+    ],
     "src/signal_fourier_resample.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90"
@@ -6231,6 +6262,12 @@
     "src/signal_place_poles_mimo.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
+    ],
+    "src/signal_relative_extrema.f90": [
+      "src/kinds.f90"
+    ],
+    "src/signal_remez.f90": [
+      "src/kinds.f90"
     ],
     "src/signal_resample.f90": [
       "src/kinds.f90",
@@ -8476,6 +8513,7 @@
     "scifort_c_api_generated_signal_filt_nd": "src/c_api/generated/signal_filt_nd_generated.f90",
     "scifort_c_api_generated_signal_filter": "src/c_api/generated/signal_filter_generated.f90",
     "scifort_c_api_generated_signal_filtfilt": "src/c_api/generated/signal_filtfilt_generated.f90",
+    "scifort_c_api_generated_signal_fir2d": "src/c_api/generated/signal_fir2d_generated.f90",
     "scifort_c_api_generated_signal_forward_stream": "src/c_api/generated/signal_forward_stream_generated.f90",
     "scifort_c_api_generated_signal_forward_stream_multi": "src/c_api/generated/signal_forward_stream_multi_generated.f90",
     "scifort_c_api_generated_signal_fourier_rate": "src/c_api/generated/signal_fourier_rate_generated.f90",
@@ -8498,6 +8536,8 @@
     "scifort_c_api_generated_signal_place_poles_mimo": "src/c_api/generated/signal_place_poles_mimo_generated.f90",
     "scifort_c_api_generated_signal_polynomial": "src/c_api/generated/signal_polynomial_generated.f90",
     "scifort_c_api_generated_signal_rate_nd": "src/c_api/generated/signal_rate_nd_generated.f90",
+    "scifort_c_api_generated_signal_relative_extrema": "src/c_api/generated/signal_relative_extrema_generated.f90",
+    "scifort_c_api_generated_signal_remez": "src/c_api/generated/signal_remez_generated.f90",
     "scifort_c_api_generated_signal_short_time_fft": "src/c_api/generated/signal_short_time_fft_generated.f90",
     "scifort_c_api_generated_signal_sos_filter": "src/c_api/generated/signal_sos_filter_generated.f90",
     "scifort_c_api_generated_signal_spectral_complex": "src/c_api/generated/signal_spectral_complex_generated.f90",
@@ -9108,6 +9148,8 @@
     "scifort_signal_filtfilt_bridge": "src/c_api/generated/signal_filtfilt_bridge.f90",
     "scifort_signal_filtfilt_gust": "src/signal_filtfilt_gust.f90",
     "scifort_signal_filtfilt_nd": "src/signal_filtfilt_nd.f90",
+    "scifort_signal_fir2d": "src/signal_fir2d.f90",
+    "scifort_signal_fir2d_bridge": "src/c_api/generated/signal_fir2d_bridge.f90",
     "scifort_signal_forward_stream_bridge": "src/c_api/generated/signal_forward_stream_bridge.f90",
     "scifort_signal_forward_stream_multi_bridge": "src/c_api/generated/signal_forward_stream_multi_bridge.f90",
     "scifort_signal_fourier_rate_bridge": "src/c_api/generated/signal_fourier_rate_bridge.f90",
@@ -9146,6 +9188,10 @@
     "scifort_signal_place_poles_mimo_bridge": "src/c_api/generated/signal_place_poles_mimo_bridge.f90",
     "scifort_signal_polynomial_bridge": "src/c_api/generated/signal_polynomial_bridge.f90",
     "scifort_signal_rate_nd_bridge": "src/c_api/generated/signal_rate_nd_bridge.f90",
+    "scifort_signal_relative_extrema": "src/signal_relative_extrema.f90",
+    "scifort_signal_relative_extrema_bridge": "src/c_api/generated/signal_relative_extrema_bridge.f90",
+    "scifort_signal_remez": "src/signal_remez.f90",
+    "scifort_signal_remez_bridge": "src/c_api/generated/signal_remez_bridge.f90",
     "scifort_signal_resample": "src/signal_resample.f90",
     "scifort_signal_savgol": "src/signal_savgol.f90",
     "scifort_signal_short_time_fft": "src/signal_short_time_fft.f90",
@@ -10061,6 +10107,8 @@
     "src/c_api/generated/signal_filter_generated.f90": "dc96ebcdd713864cad5e65efb88cf3c81815d087f13e6eb1b4eebfd2a2bed7af",
     "src/c_api/generated/signal_filtfilt_bridge.f90": "8bb47f83d62a15fbc1a7a5fb215807fba34f4e169b905dffb7a8e59d7b134a84",
     "src/c_api/generated/signal_filtfilt_generated.f90": "e368950f08c990de0428de06bc96e4e9a0694911c175e56726083a01b353ef6c",
+    "src/c_api/generated/signal_fir2d_bridge.f90": "5f869919e8675020c650d6a79181cbb15d5eb10164e9b11fb3d5d862f4e0e63b",
+    "src/c_api/generated/signal_fir2d_generated.f90": "dfd27eb6de0061897223faa49db8b4b44aa7ca99b9686810f7b4f75b071db09c",
     "src/c_api/generated/signal_forward_stream_bridge.f90": "7051ca04659bea3509645a99c68f940c810784fbf6f14b05070116188d19d5c4",
     "src/c_api/generated/signal_forward_stream_generated.f90": "ae7d181fb9a9616e16ec62bd81aa0748ff5e2d5d9d25d88d5e9cb177b09d50ca",
     "src/c_api/generated/signal_forward_stream_multi_bridge.f90": "af2bd9e9b395b4e2ee02a0aca69422bdb92d7017ddacf09c0b720c08fd6b8cd7",
@@ -10105,6 +10153,10 @@
     "src/c_api/generated/signal_polynomial_generated.f90": "cef09e4982f0c63c7065359c53058dab994474d1d3e7a8539d5a02eb5254d269",
     "src/c_api/generated/signal_rate_nd_bridge.f90": "9e2544c3a787ee90fec13d2f4d30a84e1ae011e2f733f72daa2b8dde939d4f31",
     "src/c_api/generated/signal_rate_nd_generated.f90": "2a5a6af3829f4c583bf518592e103bfaab2397c567dc9c4f5d8a4fa0f60f74b7",
+    "src/c_api/generated/signal_relative_extrema_bridge.f90": "6dca08601a32362721db423ad65c7f66330d267bafed5613a44d7a43041ac431",
+    "src/c_api/generated/signal_relative_extrema_generated.f90": "34baf39ca6bfba65eb51285db27da566fa6c4e753e7a8fd9d099c438a11de58e",
+    "src/c_api/generated/signal_remez_bridge.f90": "707a2ef370ded6f0ef4c689a3c203e6342911bc3b5f35aa98cf451e0f753e28d",
+    "src/c_api/generated/signal_remez_generated.f90": "cc687990b376c6a6c37ffc60e05ccef4c36af33ac1404e25f2e0d310cf68801c",
     "src/c_api/generated/signal_short_time_fft_bridge.f90": "fdd72447cd0518a2729183349b225da9c085405566843b0a295a0d6408914ebb",
     "src/c_api/generated/signal_short_time_fft_generated.f90": "6c0fa9affa0981379d3c0a4e18ba559d18e0a6eb177db27e4163e7d191fea68a",
     "src/c_api/generated/signal_sos_filter_bridge.f90": "a262859d89e6a820698e0869b9788b0299f1ed5faad512a837414796b7b7a7a7",
@@ -10517,6 +10569,7 @@
     "src/signal_filtfilt.f90": "3d657f03886fc65eae8fb8694e82c614764ed9bf1e02d8c970131d3ac24ba150",
     "src/signal_filtfilt_gust.f90": "33f6108ad3cf454118c1ec07e364b8f86334dcb86e6a18f6b08852adef546fbc",
     "src/signal_filtfilt_nd.f90": "cff226588ec67f5f703045f604615e0ba23fa818422c36f819579ba7691d8858",
+    "src/signal_fir2d.f90": "f931e7ab7a0866bab1ff3075b740867928aa6a15cbda993443b7114185a97bc6",
     "src/signal_fourier_resample.f90": "706a02f06ecb2dca1bd60b8f347ec17b415fc5a7d108383e459f388b20b349e6",
     "src/signal_frequency_transforms.f90": "d0e83173cd61eb6647beb27476e5337cab7de2887d6619ea9f02241b27932f5c",
     "src/signal_hilbert.f90": "a0f090f5fa96245641c916d5ec935756b5d6e0ce24e3cf6d7f4e05a3430f5312",
@@ -10533,6 +10586,8 @@
     "src/signal_periodic.f90": "73665e18b6a55c37bdb4fd5dccb9a1be8c9a5b04f6bede66e64c04f5d866edda",
     "src/signal_place_poles.f90": "f3eb03e90f13c0504afc8facd3776fdb1f2faeb8d08adaf42fc4fdbc2a5541fc",
     "src/signal_place_poles_mimo.f90": "c4c2632779ead2e812ca0333a052ad2baba2148cfdc1e13bc7a5b83f179cf569",
+    "src/signal_relative_extrema.f90": "be98f6804902e011753c5ee78a9e18818fd9476db375a02cc084f326cc83b57f",
+    "src/signal_remez.f90": "3c46717c09599343259bcd93c5e4d97d82fe1ff5adec5c88585a5ee2a919cbbe",
     "src/signal_resample.f90": "bd1e02e56c61a22301379885537f0bf6de17d3c44bbb62d58ee0958a186ca4f4",
     "src/signal_savgol.f90": "90263d339bf86742ade42a1766cfc286d3a3043fdf5bffb9f4d0a542ce119baa",
     "src/signal_short_time_fft.f90": "21e854a619e78bf3ab2fa82548acb628c35c62b658dc50eeebc80981c87082cb",
@@ -12089,6 +12144,9 @@
     "src/c_api/generated/signal_filter_generated.f90",
     "src/c_api/generated/signal_filtfilt_bridge.f90",
     "src/c_api/generated/signal_filtfilt_generated.f90",
+    "src/signal_fir2d.f90",
+    "src/c_api/generated/signal_fir2d_bridge.f90",
+    "src/c_api/generated/signal_fir2d_generated.f90",
     "src/signal_stft_stream.f90",
     "src/c_api/generated/signal_forward_stream_bridge.f90",
     "src/c_api/generated/signal_forward_stream_generated.f90",
@@ -12150,6 +12208,12 @@
     "src/signal_multirate_nd_into.f90",
     "src/c_api/generated/signal_rate_nd_bridge.f90",
     "src/c_api/generated/signal_rate_nd_generated.f90",
+    "src/signal_relative_extrema.f90",
+    "src/c_api/generated/signal_relative_extrema_bridge.f90",
+    "src/c_api/generated/signal_relative_extrema_generated.f90",
+    "src/signal_remez.f90",
+    "src/c_api/generated/signal_remez_bridge.f90",
+    "src/c_api/generated/signal_remez_generated.f90",
     "src/signal_short_time_fft.f90",
     "src/c_api/generated/signal_short_time_fft_bridge.f90",
     "src/c_api/generated/signal_short_time_fft_generated.f90",

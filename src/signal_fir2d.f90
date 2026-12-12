@@ -17,9 +17,13 @@ module scifort_signal_fir2d
     public :: firwin_2d
 contains
 
-    function firwin_2d_scalar(hsize, window, fc, window2, circular, fs, &
+    recursive function firwin_2d_scalar(hsize, window, fc, window2, circular, fs, &
             pass_zero, scale, status, window_parameter, window_parameter2, &
             fc2, fs2, pass_zero2, scale2, ellipse_axes, ellipse_angle) result(taps)
+        !! hsize contains two positive extents, each <=100000; their product is <=20000000.
+        !! Separable results have shape (hsize(1),hsize(2)); radial results transpose those extents.
+        !! ncut>=1 is the first cutoff count; optional fc2 has ncut2>=1 entries and is separable-only.
+        !! The scalar first cutoff has ncut=1.
         integer, intent(in) :: hsize(2) !! number of taps along the two filter axes
         character(*), intent(in) :: window !! first-axis or radial window name
         real(dp), intent(in) :: fc !! first-axis scalar cutoff in the units of fs
@@ -31,7 +35,7 @@ contains
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), intent(in), optional :: window_parameter !! first or radial window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second-axis window shape parameter
-        real(dp), intent(in), optional :: fc2(:) !! second-axis cutoff edges, default first-axis fc
+        real(dp), intent(in), optional :: fc2(:) !! shape (ncut2); second-axis cutoff edges, default first-axis fc
         real(dp), intent(in), optional :: fs2 !! second-axis sample rate, default fs
         character(*), intent(in), optional :: pass_zero2 !! second-axis passband, default pass_zero
         logical, intent(in), optional :: scale2 !! second-axis scaling flag, default scale
@@ -39,17 +43,44 @@ contains
         real(dp), intent(in), optional :: ellipse_angle !! ellipse rotation in radians, default 0
         real(dp), allocatable :: taps(:,:)
 
-        taps = firwin_2d_vector(hsize,window,[fc],window2,circular,fs,pass_zero, &
-            scale,status,window_parameter,window_parameter2,fc2,fs2,pass_zero2, &
-            scale2,ellipse_axes,ellipse_angle)
+        ! Avoid evaluating descriptors for absent optional arrays in checked builds.
+        if (present(fc2)) then
+            if (present(ellipse_axes)) then
+                taps = firwin_2d_vector(hsize,window,[fc],window2,circular,fs,pass_zero, &
+                    scale,status,window_parameter,window_parameter2,fc2,fs2,pass_zero2, &
+                    scale2,ellipse_axes,ellipse_angle)
+            else
+                taps = firwin_2d_vector(hsize,window,[fc],window2=window2,circular=circular, &
+                    fs=fs,pass_zero=pass_zero,scale=scale,status=status, &
+                    window_parameter=window_parameter,window_parameter2=window_parameter2, &
+                    fc2=fc2,fs2=fs2,pass_zero2=pass_zero2,scale2=scale2,ellipse_angle=ellipse_angle)
+            end if
+        else
+            if (present(ellipse_axes)) then
+                taps = firwin_2d_vector(hsize,window,[fc],window2=window2,circular=circular, &
+                    fs=fs,pass_zero=pass_zero,scale=scale,status=status, &
+                    window_parameter=window_parameter,window_parameter2=window_parameter2, &
+                    fs2=fs2,pass_zero2=pass_zero2,scale2=scale2,ellipse_axes=ellipse_axes, &
+                    ellipse_angle=ellipse_angle)
+            else
+                taps = firwin_2d_vector(hsize,window,[fc],window2=window2,circular=circular, &
+                    fs=fs,pass_zero=pass_zero,scale=scale,status=status, &
+                    window_parameter=window_parameter,window_parameter2=window_parameter2, &
+                    fs2=fs2,pass_zero2=pass_zero2,scale2=scale2,ellipse_angle=ellipse_angle)
+            end if
+        end if
     end function firwin_2d_scalar
 
-    function firwin_2d_vector(hsize, window, fc, window2, circular, fs, &
+    recursive function firwin_2d_vector(hsize, window, fc, window2, circular, fs, &
             pass_zero, scale, status, window_parameter, window_parameter2, &
             fc2, fs2, pass_zero2, scale2, ellipse_axes, ellipse_angle) result(taps)
+        !! hsize contains two positive extents, each <=100000; their product is <=20000000.
+        !! Separable results have shape (hsize(1),hsize(2)); radial results transpose those extents.
+        !! ncut>=1 is the first cutoff count; optional fc2 has ncut2>=1 entries and is separable-only.
+        !! ncut=size(fc); cutoff counts and edge ordering follow firwin.
         integer, intent(in) :: hsize(2) !! row and column FIR lengths, both positive
         character(*), intent(in) :: window !! first-axis or radial window name
-        real(dp), intent(in) :: fc(:) !! first-axis ordered cutoff edges in (0,fs/2)
+        real(dp), intent(in) :: fc(:) !! shape (ncut); first-axis ordered cutoff edges in (0,fs/2)
         character(*), intent(in), optional :: window2 !! second-axis window, default window
         logical, intent(in), optional :: circular !! use a radial profile, default false
         real(dp), intent(in), optional :: fs !! first-axis sampling frequency, default 2
@@ -58,7 +89,7 @@ contains
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), intent(in), optional :: window_parameter !! first or radial window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second-axis window shape parameter
-        real(dp), intent(in), optional :: fc2(:) !! second-axis ordered cutoff edges, default fc
+        real(dp), intent(in), optional :: fc2(:) !! shape (ncut2); second-axis ordered cutoff edges, default fc
         real(dp), intent(in), optional :: fs2 !! second-axis sample rate, default fs
         character(*), intent(in), optional :: pass_zero2 !! second-axis passband, default pass_zero
         logical, intent(in), optional :: scale2 !! second-axis scaling flag, default scale

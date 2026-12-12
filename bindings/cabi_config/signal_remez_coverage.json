@@ -1,0 +1,116 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "numtaps",
+        "bands",
+        "desired",
+        "has_weight",
+        "weight",
+        "has_filter_type",
+        "filter_type",
+        "has_maxiter",
+        "maxiter",
+        "has_grid_density",
+        "grid_density",
+        "has_fs",
+        "fs",
+        "status",
+        "iterations",
+        "ripple",
+        "value"
+      ],
+      "character_inputs": {
+        "filter_type": {
+          "bandpass": 0,
+          "differentiator": 2,
+          "hilbert": 1
+        }
+      },
+      "dimension_order": [
+        "n_bands1",
+        "n_desired1",
+        "n_weight1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_bands1": 0,
+        "n_desired1": 0,
+        "n_value1": 0,
+        "n_weight1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "weight": "has_weight"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "ripple"
+      ],
+      "optional_scalars": {
+        "filter_type": "has_filter_type",
+        "fs": "has_fs",
+        "grid_density": "has_grid_density",
+        "maxiter": "has_maxiter"
+      },
+      "procedure": "remez",
+      "required_optional_outputs": [
+        "iterations",
+        "ripple"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bands1": {
+            "argument": "bands",
+            "axis": 1
+          },
+          "n_desired1": {
+            "argument": "desired",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_weight1": {
+            "argument": "weight",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bands1": 0,
+          "n_desired1": 0,
+          "n_value1": 0,
+          "n_weight1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bands": [
+          "n_bands1"
+        ],
+        "desired": [
+          "n_desired1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "weight": [
+          "n_weight1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_remez_remez"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/signal_remez_bridge.f90",
+  "source_sha256": "707a2ef370ded6f0ef4c689a3c203e6342911bc3b5f35aa98cf451e0f753e28d"
+}

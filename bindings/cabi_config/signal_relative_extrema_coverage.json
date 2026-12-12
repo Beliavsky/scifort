@@ -1,0 +1,530 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "comparator",
+        "comparator_context",
+        "has_order",
+        "order",
+        "has_mode",
+        "mode",
+        "status",
+        "value_used1",
+        "value"
+      ],
+      "callbacks": {
+        "comparator": {
+          "arity": 2,
+          "context": "comparator_context",
+          "interface": "fb_pure_predicate_2",
+          "signature": "pure_reals_to_real"
+        }
+      },
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode",
+        "order": "has_order"
+      },
+      "procedure": "argrelextrema",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_relative_extrema_argrelextrema"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "mask_shape",
+        "x",
+        "mask",
+        "comparator",
+        "comparator_context",
+        "has_axis",
+        "axis",
+        "has_order",
+        "order",
+        "has_mode",
+        "mode",
+        "status"
+      ],
+      "callbacks": {
+        "comparator": {
+          "arity": 2,
+          "context": "comparator_context",
+          "interface": "fb_pure_predicate_2",
+          "signature": "pure_reals_to_real"
+        }
+      },
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_mask",
+        "rank"
+      ],
+      "dimensions": {
+        "n_mask": 0,
+        "n_x": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "mask"
+      ],
+      "logical_outputs": {
+        "mask": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "mode": "has_mode",
+        "order": "has_order"
+      },
+      "output_error_status": 8,
+      "procedure": "argrelextrema_mask_into",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_mask": {
+            "argument": "mask",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_mask": 0,
+          "n_x": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "mask": [
+          "n_mask"
+        ],
+        "mask_shape": [
+          "rank"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_relative_extrema_argrelextrema_mask_into"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_order",
+        "order",
+        "has_mode",
+        "mode",
+        "status",
+        "value_used1",
+        "value"
+      ],
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode",
+        "order": "has_order"
+      },
+      "procedure": "argrelmax",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_relative_extrema_argrelmax"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "mask_shape",
+        "x",
+        "mask",
+        "has_axis",
+        "axis",
+        "has_order",
+        "order",
+        "has_mode",
+        "mode",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_mask",
+        "rank"
+      ],
+      "dimensions": {
+        "n_mask": 0,
+        "n_x": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "mask"
+      ],
+      "logical_outputs": {
+        "mask": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "mode": "has_mode",
+        "order": "has_order"
+      },
+      "output_error_status": 8,
+      "procedure": "argrelmax_mask_into",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_mask": {
+            "argument": "mask",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_mask": 0,
+          "n_x": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "mask": [
+          "n_mask"
+        ],
+        "mask_shape": [
+          "rank"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_relative_extrema_argrelmax_mask_into"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_order",
+        "order",
+        "has_mode",
+        "mode",
+        "status",
+        "value_used1",
+        "value"
+      ],
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "mode": "has_mode",
+        "order": "has_order"
+      },
+      "procedure": "argrelmin",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_relative_extrema_argrelmin"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "mask_shape",
+        "x",
+        "mask",
+        "has_axis",
+        "axis",
+        "has_order",
+        "order",
+        "has_mode",
+        "mode",
+        "status"
+      ],
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_mask",
+        "rank"
+      ],
+      "dimensions": {
+        "n_mask": 0,
+        "n_x": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "mask"
+      ],
+      "logical_outputs": {
+        "mask": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "mode": "has_mode",
+        "order": "has_order"
+      },
+      "output_error_status": 8,
+      "procedure": "argrelmin_mask_into",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_mask": {
+            "argument": "mask",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_mask": 0,
+          "n_x": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "mask": [
+          "n_mask"
+        ],
+        "mask_shape": [
+          "rank"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_relative_extrema_argrelmin_mask_into"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/signal_relative_extrema_bridge.f90",
+  "source_sha256": "6dca08601a32362721db423ad65c7f66330d267bafed5613a44d7a43041ac431"
+}

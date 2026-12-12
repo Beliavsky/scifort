@@ -1,0 +1,601 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "hsize",
+        "window",
+        "fc",
+        "has_window2",
+        "window2",
+        "has_circular",
+        "circular",
+        "has_fs",
+        "fs",
+        "has_pass_zero",
+        "pass_zero",
+        "has_scale",
+        "scale",
+        "status",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_fc2",
+        "fc2",
+        "has_fs2",
+        "fs2",
+        "has_pass_zero2",
+        "pass_zero2",
+        "has_scale2",
+        "scale2",
+        "has_ellipse_axes",
+        "ellipse_axes",
+        "has_ellipse_angle",
+        "ellipse_angle",
+        "value"
+      ],
+      "character_inputs": {
+        "pass_zero": {
+          "bandpass": 2,
+          "bandstop": 3,
+          "highpass": 1,
+          "lowpass": 0
+        },
+        "pass_zero2": {
+          "bandpass": 2,
+          "bandstop": 3,
+          "highpass": 1,
+          "lowpass": 0
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        },
+        "window2": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "n_hsize1",
+        "n_fc21",
+        "n_ellipse_axes1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_ellipse_axes1": 0,
+        "n_fc21": 0,
+        "n_hsize1": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "circular": {
+          "false": 0,
+          "true": 1
+        },
+        "scale": {
+          "false": 0,
+          "true": 1
+        },
+        "scale2": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "ellipse_axes": "has_ellipse_axes",
+        "fc2": "has_fc2"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "circular": "has_circular",
+        "ellipse_angle": "has_ellipse_angle",
+        "fs": "has_fs",
+        "fs2": "has_fs2",
+        "pass_zero": "has_pass_zero",
+        "pass_zero2": "has_pass_zero2",
+        "scale": "has_scale",
+        "scale2": "has_scale2",
+        "window2": "has_window2",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "procedure": "firwin_2d_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_ellipse_axes1": {
+            "argument": "ellipse_axes",
+            "axis": 1
+          },
+          "n_fc21": {
+            "argument": "fc2",
+            "axis": 1
+          },
+          "n_hsize1": {
+            "argument": "hsize",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_ellipse_axes1": 0,
+          "n_fc21": 0,
+          "n_hsize1": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ellipse_axes": [
+          "n_ellipse_axes1"
+        ],
+        "fc2": [
+          "n_fc21"
+        ],
+        "hsize": [
+          "n_hsize1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fir2d_firwin_2d_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "hsize",
+        "window",
+        "fc",
+        "has_window2",
+        "window2",
+        "has_circular",
+        "circular",
+        "has_fs",
+        "fs",
+        "has_pass_zero",
+        "pass_zero",
+        "has_scale",
+        "scale",
+        "status",
+        "has_window_parameter",
+        "window_parameter",
+        "has_window_parameter2",
+        "window_parameter2",
+        "has_fc2",
+        "fc2",
+        "has_fs2",
+        "fs2",
+        "has_pass_zero2",
+        "pass_zero2",
+        "has_scale2",
+        "scale2",
+        "has_ellipse_axes",
+        "ellipse_axes",
+        "has_ellipse_angle",
+        "ellipse_angle",
+        "value"
+      ],
+      "character_inputs": {
+        "pass_zero": {
+          "bandpass": 2,
+          "bandstop": 3,
+          "highpass": 1,
+          "lowpass": 0
+        },
+        "pass_zero2": {
+          "bandpass": 2,
+          "bandstop": 3,
+          "highpass": 1,
+          "lowpass": 0
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        },
+        "window2": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "n_hsize1",
+        "n_fc1",
+        "n_fc21",
+        "n_ellipse_axes1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_ellipse_axes1": 0,
+        "n_fc1": 0,
+        "n_fc21": 0,
+        "n_hsize1": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "circular": {
+          "false": 0,
+          "true": 1
+        },
+        "scale": {
+          "false": 0,
+          "true": 1
+        },
+        "scale2": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "ellipse_axes": "has_ellipse_axes",
+        "fc2": "has_fc2"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "circular": "has_circular",
+        "ellipse_angle": "has_ellipse_angle",
+        "fs": "has_fs",
+        "fs2": "has_fs2",
+        "pass_zero": "has_pass_zero",
+        "pass_zero2": "has_pass_zero2",
+        "scale": "has_scale",
+        "scale2": "has_scale2",
+        "window2": "has_window2",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "procedure": "firwin_2d_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_ellipse_axes1": {
+            "argument": "ellipse_axes",
+            "axis": 1
+          },
+          "n_fc1": {
+            "argument": "fc",
+            "axis": 1
+          },
+          "n_fc21": {
+            "argument": "fc2",
+            "axis": 1
+          },
+          "n_hsize1": {
+            "argument": "hsize",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_ellipse_axes1": 0,
+          "n_fc1": 0,
+          "n_fc21": 0,
+          "n_hsize1": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ellipse_axes": [
+          "n_ellipse_axes1"
+        ],
+        "fc": [
+          "n_fc1"
+        ],
+        "fc2": [
+          "n_fc21"
+        ],
+        "hsize": [
+          "n_hsize1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_fir2d_firwin_2d_vector"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/signal_fir2d_bridge.f90",
+  "source_sha256": "5f869919e8675020c650d6a79181cbb15d5eb10164e9b11fb3d5d862f4e0e63b"
+}

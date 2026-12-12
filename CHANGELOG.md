@@ -1,3 +1,15 @@
+## 2026-12-12 - Generated relative-extrema and FIR-design interfaces
+
+- Generate all six relative-extrema procedures, both 2D FIR overloads and Remez,
+  including pure custom predicates, rank-one through rank-fifteen logical masks,
+  bounded index results and native Remez diagnostics.
+- Add eight Python conveniences for zero-based coordinate tuples, masks,
+  separable/radial FIR design and equiripple design.
+- Document constrained public/private arrays and guard scalar 2D FIR forwarding
+  against absent-array descriptor evaluation in checked builds.
+- Add checked/optimized SciPy/identity, callback, C11/C++11 and six native
+  regression-program checks, preserving existing numerical algorithms.
+
 ## 2026-12-12 - Pure predicates and logical rank-output generation
 
 - Preserve pure logical native predicates through reviewed pure numeric scalar

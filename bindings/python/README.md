@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [relative-extrema and FIR-design interfaces](../../docs/extrema_design_c_api.md)
+add nine raw methods and eight conveniences, including pure comparisons,
+rank-one through rank-fifteen masks, 2D FIR design and Remez diagnostics.
+
 The [wavelet and ridge-peak interfaces](../../docs/wavelet_c_api.md) provide all
 12 native numerical entry points, nine conveniences, scalar kernel callbacks
 and peak-capacity handling, including complex-magnitude SciFort extensions.

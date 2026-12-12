@@ -636,5 +636,8 @@
   "czt_plan_ownership.json",
   "signal_czt.json",
   "signal_czt_nd.json",
-  "signal_cwt_peaks.json"
+  "signal_cwt_peaks.json",
+  "signal_relative_extrema.json",
+  "signal_fir2d.json",
+  "signal_remez.json"
 ]

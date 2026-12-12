@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_fir2d.f90",
+  "native_module": "scifort_signal_fir2d",
+  "module": "scifort_signal_fir2d_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "firwin_2d_scalar",
+      "target": "firwin_2d",
+      "description": "Forward native firwin_2d_scalar.",
+      "shapes": {
+        "hsize": [
+          "n_hsize1"
+        ],
+        "fc2": [
+          "n_fc21"
+        ],
+        "ellipse_axes": [
+          "n_ellipse_axes1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "hsize": "number of taps along the two filter axes",
+        "window": "first-axis or radial window name",
+        "fc": "first-axis scalar cutoff in the units of fs",
+        "window2": "second-axis window, default window",
+        "circular": "use a radial profile, default false",
+        "fs": "first-axis sampling frequency, default 2",
+        "pass_zero": "first-axis passband type",
+        "scale": "normalize first-axis passband, default true",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "window_parameter": "first or radial window shape parameter",
+        "window_parameter2": "second-axis window shape parameter",
+        "fc2": "second-axis cutoff edges, default first-axis fc",
+        "fs2": "second-axis sample rate, default fs",
+        "pass_zero2": "second-axis passband, default pass_zero",
+        "scale2": "second-axis scaling flag, default scale",
+        "ellipse_axes": "ellipse scales (>0), default [1,1]",
+        "ellipse_angle": "ellipse rotation in radians, default 0",
+        "value": "native result or result capacity"
+      },
+      "specific": "firwin_2d_scalar",
+      "result_argument": "value"
+    },
+    {
+      "name": "firwin_2d_vector",
+      "target": "firwin_2d",
+      "description": "Forward native firwin_2d_vector.",
+      "shapes": {
+        "hsize": [
+          "n_hsize1"
+        ],
+        "fc": [
+          "n_fc1"
+        ],
+        "fc2": [
+          "n_fc21"
+        ],
+        "ellipse_axes": [
+          "n_ellipse_axes1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "hsize": "row and column FIR lengths, both positive",
+        "window": "first-axis or radial window name",
+        "fc": "first-axis ordered cutoff edges in (0,fs/2)",
+        "window2": "second-axis window, default window",
+        "circular": "use a radial profile, default false",
+        "fs": "first-axis sampling frequency, default 2",
+        "pass_zero": "first-axis passband type",
+        "scale": "normalize first-axis passband, default true",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "window_parameter": "first or radial window shape parameter",
+        "window_parameter2": "second-axis window shape parameter",
+        "fc2": "second-axis ordered cutoff edges, default fc",
+        "fs2": "second-axis sample rate, default fs",
+        "pass_zero2": "second-axis passband, default pass_zero",
+        "scale2": "second-axis scaling flag, default scale",
+        "ellipse_axes": "radial axis scales (>0), default [1,1]",
+        "ellipse_angle": "radial rotation in radians, default 0",
+        "value": "native result or result capacity"
+      },
+      "specific": "firwin_2d_vector",
+      "result_argument": "value"
+    }
+  ],
+  "output": "src/c_api/generated/signal_fir2d_bridge.f90"
+}

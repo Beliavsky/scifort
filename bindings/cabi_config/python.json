@@ -34474,6 +34474,75 @@
           "n_max_distances1": 0
         }
       }
+    },
+    "signal_relative_extrema": {
+      "manifests": [
+        "bindings/cabi_config/signal_relative_extrema.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "argrelextrema": {
+          "n_value1": 0
+        },
+        "argrelextrema_mask_into": {
+          "n_mask": 0
+        },
+        "argrelmax": {
+          "n_value1": 0
+        },
+        "argrelmax_mask_into": {
+          "n_mask": 0
+        },
+        "argrelmin": {
+          "n_value1": 0
+        },
+        "argrelmin_mask_into": {
+          "n_mask": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "signal_fir2d": {
+      "manifests": [
+        "bindings/cabi_config/signal_fir2d.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "firwin_2d_scalar": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "firwin_2d_vector": {
+          "n_value1": 0,
+          "n_value2": 0
+        }
+      },
+      "dimension_defaults": {
+        "firwin_2d_scalar": {
+          "n_fc21": 0,
+          "n_ellipse_axes1": 0
+        },
+        "firwin_2d_vector": {
+          "n_fc21": 0,
+          "n_ellipse_axes1": 0
+        }
+      }
+    },
+    "signal_remez": {
+      "manifests": [
+        "bindings/cabi_config/signal_remez.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "remez": {
+          "n_value1": 0
+        }
+      },
+      "dimension_defaults": {
+        "remez": {
+          "n_weight1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

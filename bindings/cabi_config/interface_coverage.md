@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5271 |
+| exports | 5280 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3965 |
+| array_adapters | 3974 |
 | elementwise | 1192 |
-| python | 5157 |
+| python | 5166 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4435,6 +4435,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_filtfilt_bridge | sosfiltfilt_real |  |  | scifort_signal_filtfilt_sosfiltfilt_real |  | signal_filtfilt.sosfiltfilt_real |
 | scifort_signal_filtfilt_bridge | valid_sos_gust_complex |  |  | scifort_signal_filtfilt_valid_sos_gust_complex |  | signal_filtfilt.valid_sos_gust_complex |
 | scifort_signal_filtfilt_bridge | valid_sos_gust_real |  |  | scifort_signal_filtfilt_valid_sos_gust_real |  | signal_filtfilt.valid_sos_gust_real |
+| scifort_signal_fir2d_bridge | firwin_2d_scalar |  |  | scifort_signal_fir2d_firwin_2d_scalar |  | signal_fir2d.firwin_2d_scalar |
+| scifort_signal_fir2d_bridge | firwin_2d_vector |  |  | scifort_signal_fir2d_firwin_2d_vector |  | signal_fir2d.firwin_2d_vector |
 | scifort_signal_forward_stream_bridge | create |  |  | scifort_signal_forward_stream_create |  | signal_forward_stream.create |
 | scifort_signal_forward_stream_bridge | destroy |  |  | scifort_signal_forward_stream_destroy |  | signal_forward_stream.destroy |
 | scifort_signal_forward_stream_bridge | finish |  |  | scifort_signal_forward_stream_finish |  | signal_forward_stream.finish |
@@ -4706,6 +4708,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_rate_nd_bridge | upfirdn_into_cr |  |  | scifort_signal_rate_nd_upfirdn_into_cr |  | signal_rate_nd.upfirdn_into_cr |
 | scifort_signal_rate_nd_bridge | upfirdn_into_rc |  |  | scifort_signal_rate_nd_upfirdn_into_rc |  | signal_rate_nd.upfirdn_into_rc |
 | scifort_signal_rate_nd_bridge | upfirdn_into_rr |  |  | scifort_signal_rate_nd_upfirdn_into_rr |  | signal_rate_nd.upfirdn_into_rr |
+| scifort_signal_relative_extrema_bridge | argrelextrema |  |  | scifort_signal_relative_extrema_argrelextrema |  | signal_relative_extrema.argrelextrema |
+| scifort_signal_relative_extrema_bridge | argrelextrema_mask_into |  |  | scifort_signal_relative_extrema_argrelextrema_mask_into |  | signal_relative_extrema.argrelextrema_mask_into |
+| scifort_signal_relative_extrema_bridge | argrelmax |  |  | scifort_signal_relative_extrema_argrelmax |  | signal_relative_extrema.argrelmax |
+| scifort_signal_relative_extrema_bridge | argrelmax_mask_into |  |  | scifort_signal_relative_extrema_argrelmax_mask_into |  | signal_relative_extrema.argrelmax_mask_into |
+| scifort_signal_relative_extrema_bridge | argrelmin |  |  | scifort_signal_relative_extrema_argrelmin |  | signal_relative_extrema.argrelmin |
+| scifort_signal_relative_extrema_bridge | argrelmin_mask_into |  |  | scifort_signal_relative_extrema_argrelmin_mask_into |  | signal_relative_extrema.argrelmin_mask_into |
+| scifort_signal_remez_bridge | remez |  |  | scifort_signal_remez_remez |  | signal_remez.remez |
 | scifort_signal_short_time_fft_bridge | create |  |  | scifort_signal_short_time_fft_create |  | signal_short_time_fft.create |
 | scifort_signal_short_time_fft_bridge | cross_spectrogram_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_complex |  | signal_short_time_fft.cross_spectrogram_complex |
 | scifort_signal_short_time_fft_bridge | cross_spectrogram_complex_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_complex_real |  | signal_short_time_fft.cross_spectrogram_complex_real |

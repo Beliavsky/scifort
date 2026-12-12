@@ -24,12 +24,13 @@ module scifort_signal_remez
 
 contains
 
-    function remez(numtaps, bands, desired, weight, filter_type, maxiter, grid_density, fs, status, &
+    recursive function remez(numtaps, bands, desired, weight, filter_type, maxiter, grid_density, fs, status, &
         iterations, ripple) result(taps)
+        !! nb=size(desired)>=1; size(bands)=2*nb; when present, size(weight)=nb.
         integer, intent(in) :: numtaps !! number of FIR coefficients
-        real(dp), intent(in) :: bands(:) !! ascending band edge pairs in [0, fs/2]
-        real(dp), intent(in) :: desired(:) !! constant gain or differentiation slope per band
-        real(dp), intent(in), optional :: weight(:) !! positive error weight per band
+        real(dp), intent(in) :: bands(:) !! shape (2*nb); ascending band edge pairs in [0, fs/2]
+        real(dp), intent(in) :: desired(:) !! shape (nb); constant gain or differentiation slope per band
+        real(dp), intent(in), optional :: weight(:) !! shape (nb); positive error weight per band
         character(*), intent(in), optional :: filter_type !! 'bandpass' (default), 'hilbert', or 'differentiator'
         integer, intent(in), optional :: maxiter !! maximum exchanges, default 25
         integer, intent(in), optional :: grid_density !! grid points per tap per Nyquist interval, default 16
@@ -218,13 +219,14 @@ contains
         if (present(status)) status = remez_status_success
     end function remez
 
-    subroutine exchange_coefficients(x,d,w,nodes,values,lambdas,delta,ok)
-        real(wp), intent(in) :: x(:) !! extremal cosines, strictly decreasing
-        real(wp), intent(in) :: d(:) !! transformed desired response
-        real(wp), intent(in) :: w(:) !! transformed positive weights
-        real(wp), intent(out) :: nodes(:) !! interpolation nodes
-        real(wp), intent(out) :: values(:) !! interpolation values
-        real(wp), intent(out) :: lambdas(:) !! normalized barycentric weights
+    recursive subroutine exchange_coefficients(x,d,w,nodes,values,lambdas,delta,ok)
+        !! n=size(x)>=1; all six array arguments have n elements.
+        real(wp), intent(in) :: x(:) !! shape (n); extremal cosines, strictly decreasing
+        real(wp), intent(in) :: d(:) !! shape (n); transformed desired response
+        real(wp), intent(in) :: w(:) !! shape (n); transformed positive weights
+        real(wp), intent(out) :: nodes(:) !! shape (n); interpolation nodes
+        real(wp), intent(out) :: values(:) !! shape (n); interpolation values
+        real(wp), intent(out) :: lambdas(:) !! shape (n); normalized barycentric weights
         real(wp), intent(out) :: delta !! signed equiripple level
         logical, intent(out) :: ok !! valid exchange state
         real(wp) :: logs(size(x)), largest, numerator, denominator, dx
@@ -258,11 +260,12 @@ contains
         ok = all(ieee_is_finite(values))
     end subroutine exchange_coefficients
 
-    real(wp) function barycentric_value(x,nodes,values,lambdas) result(y)
+    recursive real(wp) function barycentric_value(x,nodes,values,lambdas) result(y)
+        !! n=size(nodes)>=1; size(values)=size(lambdas)=n.
         real(wp), intent(in) :: x !! evaluation point
-        real(wp), intent(in) :: nodes(:) !! interpolation nodes
-        real(wp), intent(in) :: values(:) !! polynomial values at nodes
-        real(wp), intent(in) :: lambdas(:) !! barycentric weights
+        real(wp), intent(in) :: nodes(:) !! shape (n); interpolation nodes
+        real(wp), intent(in) :: values(:) !! shape (n); polynomial values at nodes
+        real(wp), intent(in) :: lambdas(:) !! shape (n); barycentric weights
         real(wp) :: a, numerator, denominator
         integer :: k
 
@@ -280,10 +283,12 @@ contains
         y = numerator/denominator
     end function barycentric_value
 
-    subroutine choose_extrema(error, ne, result, ok)
-        real(wp), intent(in) :: error(:) !! current weighted approximation error
+    recursive subroutine choose_extrema(error, ne, result, ok)
+        !! ng=size(error)>=0; ne>=1; capacity=size(result)>=ne.
+        !! Successful selection fills result(1:ne); empty grids return failure.
+        real(wp), intent(in) :: error(:) !! shape (ng); current weighted approximation error
         integer, intent(in) :: ne !! number of required alternation extrema
-        integer, intent(out) :: result(:) !! selected grid indices
+        integer, intent(out) :: result(:) !! shape (capacity); selected grid indices
         logical, intent(out) :: ok !! whether selection succeeded
         integer :: candidate(size(error)), nc, i, j, k, best_i, s, last_sign
         integer :: even_i, odd_i
@@ -364,11 +369,12 @@ contains
         ok = .true.
     end subroutine choose_extrema
 
-    subroutine extract_cosine_coefficients(nodes,values,lambdas,c)
-        real(wp), intent(in) :: nodes(:) !! extremal cosines
-        real(wp), intent(in) :: values(:) !! polynomial values at nodes
-        real(wp), intent(in) :: lambdas(:) !! barycentric weights
-        real(wp), intent(out) :: c(:) !! Chebyshev polynomial coefficients
+    recursive subroutine extract_cosine_coefficients(nodes,values,lambdas,c)
+        !! n=size(nodes)>=1; size(values)=size(lambdas)=n; m=size(c)>=0.
+        real(wp), intent(in) :: nodes(:) !! shape (n); extremal cosines
+        real(wp), intent(in) :: values(:) !! shape (n); polynomial values at nodes
+        real(wp), intent(in) :: lambdas(:) !! shape (n); barycentric weights
+        real(wp), intent(out) :: c(:) !! shape (m); Chebyshev polynomial coefficients
         real(wp) :: ang, v
         integer :: i, k, m
 
@@ -385,8 +391,9 @@ contains
         c = c/real(m,wp)
     end subroutine extract_cosine_coefficients
 
-    real(wp) function realized_amplitude(taps,ktype,omega) result(amp)
-        real(dp), intent(in) :: taps(:) !! real FIR impulse response
+    recursive real(wp) function realized_amplitude(taps,ktype,omega) result(amp)
+        !! nt=size(taps)>=0; type-I evaluation (ktype=1) requires nt>=1.
+        real(dp), intent(in) :: taps(:) !! shape (nt); real FIR impulse response
         integer, intent(in) :: ktype !! linear-phase filter type
         real(wp), intent(in) :: omega !! angular frequency
         integer :: i, m
@@ -417,10 +424,12 @@ contains
         end select
     end function realized_amplitude
 
-    subroutine reconstruct_impulse(c,ktype,taps)
-        real(wp), intent(in) :: c(:) !! cosine polynomial coefficients, index 1 is constant
+    recursive subroutine reconstruct_impulse(c,ktype,taps)
+        !! m=size(c)>=1; ktype is 1, 2, 3 or 4.
+        !! Allocated nt is 2*m-1 for type I, 2*m for II/IV and 2*m+1 for III.
+        real(wp), intent(in) :: c(:) !! shape (m); cosine polynomial coefficients, index 1 is constant
         integer, intent(in) :: ktype !! linear-phase FIR type I, II, III or IV
-        real(dp), allocatable, intent(out) :: taps(:) !! symmetric/antisymmetric FIR taps
+        real(dp), allocatable, intent(out) :: taps(:) !! shape (nt); symmetric/antisymmetric FIR taps
         real(wp), allocatable :: b(:)
         integer :: m, i, n
 

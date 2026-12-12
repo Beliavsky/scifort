@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_remez_bridge.f90",
+  "module": "scifort_signal_remez_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_remez",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_REMEZ_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "remez": {
+      "symbol": "scifort_signal_remez_remez",
+      "dimensions": [
+        {
+          "name": "n_bands1",
+          "minimum": 0
+        },
+        {
+          "name": "n_desired1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weight1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "bands": [
+          "n_bands1"
+        ],
+        "desired": [
+          "n_desired1"
+        ],
+        "weight": [
+          "n_weight1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native remez.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "numtaps": "number of FIR coefficients",
+        "bands": "ascending band edge pairs in [0, fs/2]",
+        "desired": "constant gain or differentiation slope per band",
+        "weight": "positive error weight per band",
+        "filter_type": "'bandpass' (default), 'hilbert', or 'differentiator'",
+        "maxiter": "maximum exchanges, default 25",
+        "grid_density": "grid points per tap per Nyquist interval, default 16",
+        "fs": "sample frequency, default 1 (as in SciPy)",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "iterations": "number of completed exchange iterations",
+        "ripple": "maximum weighted response error on the design grid",
+        "value": "native result or result capacity",
+        "has_weight": "one when weight is present",
+        "has_filter_type": "one when filter_type is present",
+        "has_maxiter": "one when maxiter is present",
+        "has_grid_density": "one when grid_density is present",
+        "has_fs": "one when fs is present"
+      },
+      "optional_arrays": {
+        "weight": "has_weight"
+      },
+      "optional_scalars": {
+        "filter_type": "has_filter_type",
+        "maxiter": "has_maxiter",
+        "grid_density": "has_grid_density",
+        "fs": "has_fs"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "ripple"
+      ],
+      "character_inputs": {
+        "filter_type": {
+          "bandpass": 0,
+          "hilbert": 1,
+          "differentiator": 2
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_bands1": "caller dimension or result capacity extent",
+    "n_desired1": "caller dimension or result capacity extent",
+    "n_weight1": "caller dimension or result capacity extent",
+    "n_value1": "caller dimension or result capacity extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_remez_generated.f90",
+    "header": "include/scifort_generated_signal_remez.h",
+    "coverage": "bindings/cabi_config/signal_remez_coverage.json",
+    "shape_documentation": "docs/signal_remez_shapes.md"
+  }
+}

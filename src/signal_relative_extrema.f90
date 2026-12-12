@@ -25,8 +25,9 @@ module scifort_signal_relative_extrema
 
 contains
 
-    function argrelextrema(x, comparator, order, mode, status) result(indices)
-        real(dp), intent(in) :: x(:) !! one-dimensional signal
+    recursive function argrelextrema(x, comparator, order, mode, status) result(indices)
+        !! n=size(x)>=0; empty input is permitted; successful indices are one-based.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional signal
         procedure(extrema_comparator) :: comparator !! pure scalar comparison predicate
         integer, intent(in), optional :: order !! number of neighbors on each side, >= 1
         character(*), intent(in), optional :: mode !! 'clip' (default) or 'wrap'
@@ -87,8 +88,9 @@ contains
         if (present(status)) status = extrema_status_success
     end function argrelextrema
 
-    function argrelmax(x, order, mode, status) result(indices)
-        real(dp), intent(in) :: x(:) !! one-dimensional signal
+    recursive function argrelmax(x, order, mode, status) result(indices)
+        !! n=size(x)>=0; empty input is permitted; successful indices are one-based.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional signal
         integer, intent(in), optional :: order !! number of neighbors on each side
         character(*), intent(in), optional :: mode !! 'clip' or 'wrap'
         integer, intent(out), optional :: status !! zero on success
@@ -97,8 +99,9 @@ contains
         indices = argrelextrema(x, strictly_greater, order, mode, status)
     end function argrelmax
 
-    function argrelmin(x, order, mode, status) result(indices)
-        real(dp), intent(in) :: x(:) !! one-dimensional signal
+    recursive function argrelmin(x, order, mode, status) result(indices)
+        !! n=size(x)>=0; empty input is permitted; successful indices are one-based.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional signal
         integer, intent(in), optional :: order !! number of neighbors on each side
         character(*), intent(in), optional :: mode !! 'clip' or 'wrap'
         integer, intent(out), optional :: status !! zero on success
@@ -110,9 +113,11 @@ contains
 
     ! Logical masks are a SciFort extension to SciPy's coordinate-tuple output.
     ! This form supports all Fortran ranks, caller-owned storage, and strided arrays.
-    subroutine argrelextrema_mask_into(x, mask, comparator, axis, order, mode, status)
-        real(dp), intent(in) :: x(..) !! signal, rank one through fifteen
-        logical, intent(inout) :: mask(..) !! output extrema mask, same shape as x
+    recursive subroutine argrelextrema_mask_into(x, mask, comparator, axis, order, mode, status)
+        !! dims=shape(x)=shape(mask); rank(x)=rank(mask) is 1..15; all extents may be zero.
+        !! The selected one-based or negative axis is valid for that rank; default axis is 1.
+        real(dp), intent(in) :: x(..) !! shape (dims); signal, rank one through fifteen
+        logical, intent(inout) :: mask(..) !! shape (dims); output extrema mask, same shape as x
         procedure(extrema_comparator) :: comparator !! strict or user-defined comparison
         integer, intent(in), optional :: axis !! one-based axis, negative from the end, default 1
         integer, intent(in), optional :: order !! neighbors checked in each direction, default 1
@@ -265,9 +270,11 @@ contains
         if (present(status)) status = extrema_status_success
     end subroutine argrelextrema_mask_into
 
-    subroutine argrelmax_mask_into(x, mask, axis, order, mode, status)
-        real(dp), intent(in) :: x(..) !! signal, rank one through fifteen
-        logical, intent(inout) :: mask(..) !! location mask, with same shape as x
+    recursive subroutine argrelmax_mask_into(x, mask, axis, order, mode, status)
+        !! dims=shape(x)=shape(mask); rank(x)=rank(mask) is 1..15; all extents may be zero.
+        !! The selected one-based or negative axis is valid for that rank; default axis is 1.
+        real(dp), intent(in) :: x(..) !! shape (dims); signal, rank one through fifteen
+        logical, intent(inout) :: mask(..) !! shape (dims); location mask, with same shape as x
         integer, intent(in), optional :: axis !! one-based selected axis, default 1
         integer, intent(in), optional :: order !! strictly lower neighbors per side, default 1
         character(*), intent(in), optional :: mode !! 'clip' or 'wrap', default 'clip'
@@ -276,9 +283,11 @@ contains
         call argrelextrema_mask_into(x, mask, strictly_greater, axis, order, mode, status)
     end subroutine argrelmax_mask_into
 
-    subroutine argrelmin_mask_into(x, mask, axis, order, mode, status)
-        real(dp), intent(in) :: x(..) !! signal, rank one through fifteen
-        logical, intent(inout) :: mask(..) !! location mask, with same shape as x
+    recursive subroutine argrelmin_mask_into(x, mask, axis, order, mode, status)
+        !! dims=shape(x)=shape(mask); rank(x)=rank(mask) is 1..15; all extents may be zero.
+        !! The selected one-based or negative axis is valid for that rank; default axis is 1.
+        real(dp), intent(in) :: x(..) !! shape (dims); signal, rank one through fifteen
+        logical, intent(inout) :: mask(..) !! shape (dims); location mask, with same shape as x
         integer, intent(in), optional :: axis !! one-based selected axis, default 1
         integer, intent(in), optional :: order !! strictly greater neighbors per side, default 1
         character(*), intent(in), optional :: mode !! 'clip' or 'wrap', default 'clip'
@@ -287,13 +296,13 @@ contains
         call argrelextrema_mask_into(x, mask, strictly_less, axis, order, mode, status)
     end subroutine argrelmin_mask_into
 
-    pure logical function strictly_greater(a, b)
+    recursive pure logical function strictly_greater(a, b)
         real(dp), intent(in) :: a !! candidate value
         real(dp), intent(in) :: b !! neighbor value
         strictly_greater = a > b
     end function strictly_greater
 
-    pure logical function strictly_less(a, b)
+    recursive pure logical function strictly_less(a, b)
         real(dp), intent(in) :: a !! candidate value
         real(dp), intent(in) :: b !! neighbor value
         strictly_less = a < b

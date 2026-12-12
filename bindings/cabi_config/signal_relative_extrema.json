@@ -1,0 +1,415 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_relative_extrema_bridge.f90",
+  "module": "scifort_signal_relative_extrema_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_relative_extrema",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_RELATIVE_EXTREMA_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "argrelextrema": {
+      "symbol": "scifort_signal_relative_extrema_argrelextrema",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native argrelextrema.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "one-dimensional signal",
+        "comparator": "pure scalar comparison predicate",
+        "order": "number of neighbors on each side, >= 1",
+        "mode": "'clip' (default) or 'wrap'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based extrema indices",
+        "has_order": "one when order is present",
+        "has_mode": "one when mode is present",
+        "comparator_context": "borrowed read-only predicate context"
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "mode": "has_mode"
+      },
+      "callbacks": {
+        "comparator": {
+          "interface": "fb_pure_predicate_2",
+          "signature": "pure_reals_to_real",
+          "arity": 2,
+          "context": "comparator_context"
+        }
+      },
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      }
+    },
+    "argrelextrema_mask_into": {
+      "symbol": "scifort_signal_relative_extrema_argrelextrema_mask_into",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_mask",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "mask_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native argrelextrema_mask_into.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "signal, rank one through fifteen",
+        "mask": "output extrema mask, same shape as x",
+        "comparator": "strict or user-defined comparison",
+        "axis": "one-based axis, negative from the end, default 1",
+        "order": "neighbors checked in each direction, default 1",
+        "mode": "endpoint behavior: 'clip' or 'wrap'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "x_shape": "input shape vector",
+        "mask_shape": "output shape vector",
+        "has_axis": "one when axis is present",
+        "has_order": "one when order is present",
+        "has_mode": "one when mode is present",
+        "comparator_context": "borrowed read-only predicate context"
+      },
+      "optional_scalars": {
+        "axis": "has_axis",
+        "order": "has_order",
+        "mode": "has_mode"
+      },
+      "callbacks": {
+        "comparator": {
+          "interface": "fb_pure_predicate_2",
+          "signature": "pure_reals_to_real",
+          "arity": 2,
+          "context": "comparator_context"
+        }
+      },
+      "logical_outputs": {
+        "mask": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "output_error_status": 8,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "mask": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      }
+    },
+    "argrelmax": {
+      "symbol": "scifort_signal_relative_extrema_argrelmax",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native argrelmax.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "one-dimensional signal",
+        "order": "number of neighbors on each side",
+        "mode": "'clip' or 'wrap'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based extrema indices",
+        "has_order": "one when order is present",
+        "has_mode": "one when mode is present"
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "mode": "has_mode"
+      },
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      }
+    },
+    "argrelmax_mask_into": {
+      "symbol": "scifort_signal_relative_extrema_argrelmax_mask_into",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_mask",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "mask_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native argrelmax_mask_into.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "signal, rank one through fifteen",
+        "mask": "location mask, with same shape as x",
+        "axis": "one-based selected axis, default 1",
+        "order": "strictly lower neighbors per side, default 1",
+        "mode": "'clip' or 'wrap', default 'clip'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "x_shape": "input shape vector",
+        "mask_shape": "output shape vector",
+        "has_axis": "one when axis is present",
+        "has_order": "one when order is present",
+        "has_mode": "one when mode is present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis",
+        "order": "has_order",
+        "mode": "has_mode"
+      },
+      "logical_outputs": {
+        "mask": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "output_error_status": 8,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "mask": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      }
+    },
+    "argrelmin": {
+      "symbol": "scifort_signal_relative_extrema_argrelmin",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native argrelmin.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "one-dimensional signal",
+        "order": "number of neighbors on each side",
+        "mode": "'clip' or 'wrap'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based extrema indices",
+        "has_order": "one when order is present",
+        "has_mode": "one when mode is present"
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "mode": "has_mode"
+      },
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      }
+    },
+    "argrelmin_mask_into": {
+      "symbol": "scifort_signal_relative_extrema_argrelmin_mask_into",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_mask",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "mask_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native argrelmin_mask_into.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "signal, rank one through fifteen",
+        "mask": "location mask, with same shape as x",
+        "axis": "one-based selected axis, default 1",
+        "order": "strictly greater neighbors per side, default 1",
+        "mode": "'clip' or 'wrap', default 'clip'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "x_shape": "input shape vector",
+        "mask_shape": "output shape vector",
+        "has_axis": "one when axis is present",
+        "has_order": "one when order is present",
+        "has_mode": "one when mode is present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis",
+        "order": "has_order",
+        "mode": "has_mode"
+      },
+      "logical_outputs": {
+        "mask": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "output_error_status": 8,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "mask": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "character_inputs": {
+        "mode": {
+          "clip": 0,
+          "wrap": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "caller dimension or result capacity extent",
+    "n_value1": "caller dimension or result capacity extent",
+    "n_x": "caller dimension or result capacity extent",
+    "n_mask": "caller dimension or result capacity extent",
+    "rank": "caller dimension or result capacity extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_relative_extrema_generated.f90",
+    "header": "include/scifort_generated_signal_relative_extrema.h",
+    "coverage": "bindings/cabi_config/signal_relative_extrema_coverage.json",
+    "shape_documentation": "docs/signal_relative_extrema_shapes.md"
+  }
+}

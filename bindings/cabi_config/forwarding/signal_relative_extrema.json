@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_relative_extrema.f90",
+  "native_module": "scifort_signal_relative_extrema",
+  "module": "scifort_signal_relative_extrema_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "argrelextrema",
+      "target": "argrelextrema",
+      "description": "Forward native argrelextrema.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "one-dimensional signal",
+        "comparator": "pure scalar comparison predicate",
+        "order": "number of neighbors on each side, >= 1",
+        "mode": "'clip' (default) or 'wrap'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based extrema indices"
+      },
+      "result_argument": "value",
+      "result_capacity": {
+        "sizes": [
+          "value_used1"
+        ],
+        "allow_unallocated": false
+      },
+      "callback_adapters": {
+        "comparator": {
+          "source": "src/signal_relative_extrema.f90",
+          "module": "scifort_signal_relative_extrema",
+          "interface": "extrema_comparator",
+          "mode": "pure_predicate",
+          "scalar_count": 2,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "argrelextrema_mask_into",
+      "target": "argrelextrema_mask_into",
+      "description": "Forward native argrelextrema_mask_into.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "mask_shape": [
+          "rank"
+        ]
+      },
+      "argument_docs": {
+        "x": "signal, rank one through fifteen",
+        "mask": "output extrema mask, same shape as x",
+        "comparator": "strict or user-defined comparison",
+        "axis": "one-based axis, negative from the end, default 1",
+        "order": "neighbors checked in each direction, default 1",
+        "mode": "endpoint behavior: 'clip' or 'wrap'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "x_shape": "input shape vector",
+        "mask_shape": "output shape vector"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "mask": "mask_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "mask": "fresh result buffer; native methods overwrite every entry on success"
+      },
+      "callback_adapters": {
+        "comparator": {
+          "source": "src/signal_relative_extrema.f90",
+          "module": "scifort_signal_relative_extrema",
+          "interface": "extrema_comparator",
+          "mode": "pure_predicate",
+          "scalar_count": 2,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "argrelmax",
+      "target": "argrelmax",
+      "description": "Forward native argrelmax.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "one-dimensional signal",
+        "order": "number of neighbors on each side",
+        "mode": "'clip' or 'wrap'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based extrema indices"
+      },
+      "result_argument": "value",
+      "result_capacity": {
+        "sizes": [
+          "value_used1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "argrelmax_mask_into",
+      "target": "argrelmax_mask_into",
+      "description": "Forward native argrelmax_mask_into.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "mask_shape": [
+          "rank"
+        ]
+      },
+      "argument_docs": {
+        "x": "signal, rank one through fifteen",
+        "mask": "location mask, with same shape as x",
+        "axis": "one-based selected axis, default 1",
+        "order": "strictly lower neighbors per side, default 1",
+        "mode": "'clip' or 'wrap', default 'clip'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "x_shape": "input shape vector",
+        "mask_shape": "output shape vector"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "mask": "mask_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "mask": "fresh result buffer; native methods overwrite every entry on success"
+      }
+    },
+    {
+      "name": "argrelmin",
+      "target": "argrelmin",
+      "description": "Forward native argrelmin.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "one-dimensional signal",
+        "order": "number of neighbors on each side",
+        "mode": "'clip' or 'wrap'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based extrema indices"
+      },
+      "result_argument": "value",
+      "result_capacity": {
+        "sizes": [
+          "value_used1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "argrelmin_mask_into",
+      "target": "argrelmin_mask_into",
+      "description": "Forward native argrelmin_mask_into.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "mask_shape": [
+          "rank"
+        ]
+      },
+      "argument_docs": {
+        "x": "signal, rank one through fifteen",
+        "mask": "location mask, with same shape as x",
+        "axis": "one-based selected axis, default 1",
+        "order": "strictly greater neighbors per side, default 1",
+        "mode": "'clip' or 'wrap', default 'clip'",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "x_shape": "input shape vector",
+        "mask_shape": "output shape vector"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "mask": "mask_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "initialize_inout": {
+        "mask": "fresh result buffer; native methods overwrite every entry on success"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_relative_extrema_bridge.f90"
+}

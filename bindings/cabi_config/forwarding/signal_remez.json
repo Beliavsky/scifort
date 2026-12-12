@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_remez.f90",
+  "native_module": "scifort_signal_remez",
+  "module": "scifort_signal_remez_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "remez",
+      "target": "remez",
+      "description": "Forward native remez.",
+      "shapes": {
+        "bands": [
+          "n_bands1"
+        ],
+        "desired": [
+          "n_desired1"
+        ],
+        "weight": [
+          "n_weight1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "numtaps": "number of FIR coefficients",
+        "bands": "ascending band edge pairs in [0, fs/2]",
+        "desired": "constant gain or differentiation slope per band",
+        "weight": "positive error weight per band",
+        "filter_type": "'bandpass' (default), 'hilbert', or 'differentiator'",
+        "maxiter": "maximum exchanges, default 25",
+        "grid_density": "grid points per tap per Nyquist interval, default 16",
+        "fs": "sample frequency, default 1 (as in SciPy)",
+        "status": "zero success; native invalid input 1; transport/shape 9",
+        "iterations": "number of completed exchange iterations",
+        "ripple": "maximum weighted response error on the design grid",
+        "value": "native result or result capacity"
+      },
+      "result_argument": "value"
+    }
+  ],
+  "output": "src/c_api/generated/signal_remez_bridge.f90"
+}

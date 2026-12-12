@@ -263,7 +263,7 @@ class CallbackFrame:
         }
         if signature in array_types:
             return self._wrap_scalar_array(function,name,input_rank,output_rank,*array_types[signature])
-        if signature == 'reals_to_real':
+        if signature in ('reals_to_real','pure_reals_to_real'):
             return self._wrap_reals(function,name,arity)
         if signature == 'integer_and_vector_to_real_pair':
             return self._wrap_pair(function,name)

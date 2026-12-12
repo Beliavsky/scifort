@@ -1,3 +1,20 @@
+## Relative-extrema and FIR interface maintenance (2026-12-12)
+
+The generated adapters, pure predicate protocol, logical output rank remapping,
+Python conveniences and interface tests are original MIT integration code.
+No third-party numerical implementation is imported. The existing provenance
+for `src/signal_relative_extrema.f90`, `src/signal_fir2d.f90` and
+`src/signal_remez.f90` remains applicable; their formulas and algorithms are
+retained. Shape comments and recursive qualifiers are added to these providers.
+
+The scalar 2D FIR overload now branches on optional `fc2` and `ellipse_axes`
+presence before forwarding to its vector overload. Checked Windows builds with
+gfortran 17.0.0 20261129 reproduced an access violation at this call with absent
+array arguments; optimized builds passed those cases. The branches preserve
+optional absence and avoid constructing absent descriptors. The existing native
+anisotropic/public FIR regressions and new scalar/vector C/Python comparisons
+exercise the forwarding paths without changing filter arithmetic or defaults.
+
 ## Wavelet interface and optional-array maintenance (2026-12-12)
 
 The generated C/Python interfaces, scalar-driven allocated callback protocol,

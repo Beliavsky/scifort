@@ -182,6 +182,8 @@ Never trade away correctness or provenance merely to add more functions.
   bridges also opt into the prototype.
   Reviewed wavelet sample, CWT and ridge-peak callback/capacity bridges also opt
   into the prototype.
+  Reviewed relative-extrema predicate/mask, two-dimensional FIR and Remez design
+  bridges also opt into the prototype.
   Reviewed matrix-free ID/SVD capacity bridges and dense/operator spectral-norm
   and randomized-rank estimator procedures also opt into the prototype.
   Reviewed Fourier/real-to-real/Hankel forwarding bridges and owned FFT-plan
