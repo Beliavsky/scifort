@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5259 |
+| exports | 5271 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3953 |
+| array_adapters | 3965 |
 | elementwise | 1192 |
-| python | 5145 |
+| python | 5157 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4167,6 +4167,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_convolution_nd_bridge | correlate_nd_cr |  |  | scifort_signal_convolution_nd_correlate_nd_cr |  | signal_convolution_nd.correlate_nd_cr |
 | scifort_signal_convolution_nd_bridge | correlate_nd_rc |  |  | scifort_signal_convolution_nd_correlate_nd_rc |  | signal_convolution_nd.correlate_nd_rc |
 | scifort_signal_convolution_nd_bridge | correlate_nd_rr |  |  | scifort_signal_convolution_nd_correlate_nd_rr |  | signal_convolution_nd.correlate_nd_rr |
+| scifort_signal_cwt_peaks_bridge | cwt_complex_wavelet_complex |  |  | scifort_signal_cwt_peaks_cwt_complex_wavelet_complex |  | signal_cwt_peaks.cwt_complex_wavelet_complex |
+| scifort_signal_cwt_peaks_bridge | cwt_complex_wavelet_real |  |  | scifort_signal_cwt_peaks_cwt_complex_wavelet_real |  | signal_cwt_peaks.cwt_complex_wavelet_real |
+| scifort_signal_cwt_peaks_bridge | cwt_morlet2_complex |  |  | scifort_signal_cwt_peaks_cwt_morlet2_complex |  | signal_cwt_peaks.cwt_morlet2_complex |
+| scifort_signal_cwt_peaks_bridge | cwt_morlet2_real |  |  | scifort_signal_cwt_peaks_cwt_morlet2_real |  | signal_cwt_peaks.cwt_morlet2_real |
+| scifort_signal_cwt_peaks_bridge | cwt_ricker |  |  | scifort_signal_cwt_peaks_cwt_ricker |  | signal_cwt_peaks.cwt_ricker |
+| scifort_signal_cwt_peaks_bridge | cwt_wavelet |  |  | scifort_signal_cwt_peaks_cwt_wavelet |  | signal_cwt_peaks.cwt_wavelet |
+| scifort_signal_cwt_peaks_bridge | find_peaks_cwt |  |  | scifort_signal_cwt_peaks_find_peaks_cwt |  | signal_cwt_peaks.find_peaks_cwt |
+| scifort_signal_cwt_peaks_bridge | find_peaks_cwt_complex_complex |  |  | scifort_signal_cwt_peaks_find_peaks_cwt_complex_complex |  | signal_cwt_peaks.find_peaks_cwt_complex_complex |
+| scifort_signal_cwt_peaks_bridge | find_peaks_cwt_complex_real |  |  | scifort_signal_cwt_peaks_find_peaks_cwt_complex_real |  | signal_cwt_peaks.find_peaks_cwt_complex_real |
+| scifort_signal_cwt_peaks_bridge | find_peaks_cwt_magnitude |  |  | scifort_signal_cwt_peaks_find_peaks_cwt_magnitude |  | signal_cwt_peaks.find_peaks_cwt_magnitude |
+| scifort_signal_cwt_peaks_bridge | morlet2_wavelet |  |  | scifort_signal_cwt_peaks_morlet2_wavelet |  | signal_cwt_peaks.morlet2_wavelet |
+| scifort_signal_cwt_peaks_bridge | ricker_wavelet |  |  | scifort_signal_cwt_peaks_ricker_wavelet |  | signal_cwt_peaks.ricker_wavelet |
 | scifort_signal_czt_bridge | czt_complex |  |  | scifort_signal_czt_czt_complex |  | signal_czt.czt_complex |
 | scifort_signal_czt_bridge | czt_plan_initialize |  |  | scifort_signal_czt_czt_plan_initialize |  | signal_czt.czt_plan_initialize |
 | scifort_signal_czt_bridge | czt_plan_input_length |  |  | scifort_signal_czt_czt_plan_input_length |  | signal_czt.czt_plan_input_length |

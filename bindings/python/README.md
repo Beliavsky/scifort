@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [wavelet and ridge-peak interfaces](../../docs/wavelet_c_api.md) provide all
+12 native numerical entry points, nine conveniences, scalar kernel callbacks
+and peak-capacity handling, including complex-magnitude SciFort extensions.
+
 The [CZT and zoom-FFT interfaces](../../docs/czt_c_api.md) provide 36 generated
 numerical methods, four plan lifecycle methods and Python array/axis conveniences
 with reusable caller-owned plans.

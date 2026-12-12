@@ -1,0 +1,780 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_cwt_peaks_bridge.f90",
+  "module": "scifort_signal_cwt_peaks_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_cwt_peaks",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_CWT_PEAKS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "cwt_complex_wavelet_real": {
+      "symbol": "scifort_signal_cwt_peaks_cwt_complex_wavelet_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cwt_complex_wavelet_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite real signal",
+        "widths": "positive wavelet scales",
+        "wavelet": "complex wavelet callback",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity",
+        "wavelet_context": "borrowed synchronous callback context"
+      },
+      "callbacks": {
+        "wavelet": {
+          "interface": "fb_alloc_pair_real_2_complex",
+          "signature": "arrays_to_arrays",
+          "context": "wavelet_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    "cwt_complex_wavelet_complex": {
+      "symbol": "scifort_signal_cwt_peaks_cwt_complex_wavelet_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cwt_complex_wavelet_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite complex signal",
+        "widths": "positive wavelet scales",
+        "wavelet": "complex wavelet callback",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity",
+        "wavelet_context": "borrowed synchronous callback context"
+      },
+      "callbacks": {
+        "wavelet": {
+          "interface": "fb_alloc_pair_real_2_complex",
+          "signature": "arrays_to_arrays",
+          "context": "wavelet_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    "cwt_morlet2_real": {
+      "symbol": "scifort_signal_cwt_peaks_cwt_morlet2_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cwt_morlet2_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite real signal",
+        "widths": "strictly positive wavelet scales",
+        "omega0": "angular Morlet center frequency, default 5",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity",
+        "has_omega0": "one when omega0 is present"
+      },
+      "optional_scalars": {
+        "omega0": "has_omega0"
+      }
+    },
+    "cwt_morlet2_complex": {
+      "symbol": "scifort_signal_cwt_peaks_cwt_morlet2_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cwt_morlet2_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite complex signal",
+        "widths": "strictly positive wavelet scales",
+        "omega0": "angular Morlet center frequency, default 5",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity",
+        "has_omega0": "one when omega0 is present"
+      },
+      "optional_scalars": {
+        "omega0": "has_omega0"
+      }
+    },
+    "find_peaks_cwt_complex_real": {
+      "symbol": "scifort_signal_cwt_peaks_find_peaks_cwt_complex_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_max_distances1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native find_peaks_cwt_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued input signal",
+        "widths": "positive complex-wavelet scales",
+        "max_distances": "maximum ridge shifts",
+        "gap_thresh": "maximum missing rows",
+        "min_length": "minimum ridge length",
+        "min_snr": "minimum modulus/noise ratio",
+        "noise_perc": "local modulus percentile",
+        "window_size": "noise neighborhood length",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "wavelet": "custom complex kernel",
+        "omega0": "default Morlet angular frequency",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based peak indices",
+        "has_max_distances": "one when max_distances is present",
+        "has_gap_thresh": "one when gap_thresh is present",
+        "has_min_length": "one when min_length is present",
+        "has_min_snr": "one when min_snr is present",
+        "has_noise_perc": "one when noise_perc is present",
+        "has_window_size": "one when window_size is present",
+        "has_omega0": "one when omega0 is present",
+        "wavelet_context": "borrowed synchronous callback context"
+      },
+      "optional_arrays": {
+        "max_distances": "has_max_distances"
+      },
+      "optional_scalars": {
+        "gap_thresh": "has_gap_thresh",
+        "min_length": "has_min_length",
+        "min_snr": "has_min_snr",
+        "noise_perc": "has_noise_perc",
+        "window_size": "has_window_size",
+        "omega0": "has_omega0"
+      },
+      "callbacks": {
+        "wavelet": {
+          "interface": "fb_alloc_pair_real_2_complex",
+          "signature": "arrays_to_arrays",
+          "context": "wavelet_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "wavelet"
+      ]
+    },
+    "find_peaks_cwt_complex_complex": {
+      "symbol": "scifort_signal_cwt_peaks_find_peaks_cwt_complex_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_max_distances1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native find_peaks_cwt_complex_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "complex input signal",
+        "widths": "positive complex-wavelet scales",
+        "max_distances": "maximum ridge shifts",
+        "gap_thresh": "maximum missing rows",
+        "min_length": "minimum ridge length",
+        "min_snr": "minimum modulus/noise ratio",
+        "noise_perc": "local modulus percentile",
+        "window_size": "noise neighborhood length",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "wavelet": "custom complex kernel",
+        "omega0": "default Morlet angular frequency",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based peak indices",
+        "has_max_distances": "one when max_distances is present",
+        "has_gap_thresh": "one when gap_thresh is present",
+        "has_min_length": "one when min_length is present",
+        "has_min_snr": "one when min_snr is present",
+        "has_noise_perc": "one when noise_perc is present",
+        "has_window_size": "one when window_size is present",
+        "has_omega0": "one when omega0 is present",
+        "wavelet_context": "borrowed synchronous callback context"
+      },
+      "optional_arrays": {
+        "max_distances": "has_max_distances"
+      },
+      "optional_scalars": {
+        "gap_thresh": "has_gap_thresh",
+        "min_length": "has_min_length",
+        "min_snr": "has_min_snr",
+        "noise_perc": "has_noise_perc",
+        "window_size": "has_window_size",
+        "omega0": "has_omega0"
+      },
+      "callbacks": {
+        "wavelet": {
+          "interface": "fb_alloc_pair_real_2_complex",
+          "signature": "arrays_to_arrays",
+          "context": "wavelet_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "wavelet"
+      ]
+    },
+    "cwt_ricker": {
+      "symbol": "scifort_signal_cwt_peaks_cwt_ricker",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cwt_ricker.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite input signal",
+        "widths": "positive wavelet widths",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity"
+      }
+    },
+    "cwt_wavelet": {
+      "symbol": "scifort_signal_cwt_peaks_cwt_wavelet",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cwt_wavelet.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite input signal",
+        "widths": "finite positive wavelet widths",
+        "wavelet": "callback accepting (points, width)",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity",
+        "wavelet_context": "borrowed synchronous callback context"
+      },
+      "callbacks": {
+        "wavelet": {
+          "interface": "fb_alloc_pair_real_2_real",
+          "signature": "arrays_to_arrays",
+          "context": "wavelet_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    "find_peaks_cwt": {
+      "symbol": "scifort_signal_cwt_peaks_find_peaks_cwt",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_max_distances1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native find_peaks_cwt.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite input signal",
+        "widths": "positive wavelet scales",
+        "max_distances": "maximum ridge shifts",
+        "gap_thresh": "maximum unconnected rows",
+        "min_length": "minimum points in a ridge",
+        "min_snr": "minimum coefficient/noise ratio",
+        "noise_perc": "percentile of first-scale row",
+        "window_size": "percentile neighborhood size",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "wavelet": "custom real wavelet",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based peak indices",
+        "has_max_distances": "one when max_distances is present",
+        "has_gap_thresh": "one when gap_thresh is present",
+        "has_min_length": "one when min_length is present",
+        "has_min_snr": "one when min_snr is present",
+        "has_noise_perc": "one when noise_perc is present",
+        "has_window_size": "one when window_size is present",
+        "wavelet_context": "borrowed synchronous callback context"
+      },
+      "optional_arrays": {
+        "max_distances": "has_max_distances"
+      },
+      "optional_scalars": {
+        "gap_thresh": "has_gap_thresh",
+        "min_length": "has_min_length",
+        "min_snr": "has_min_snr",
+        "noise_perc": "has_noise_perc",
+        "window_size": "has_window_size"
+      },
+      "callbacks": {
+        "wavelet": {
+          "interface": "fb_alloc_pair_real_2_real",
+          "signature": "arrays_to_arrays",
+          "context": "wavelet_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "wavelet"
+      ]
+    },
+    "find_peaks_cwt_magnitude": {
+      "symbol": "scifort_signal_cwt_peaks_find_peaks_cwt_magnitude",
+      "dimensions": [
+        {
+          "name": "n_coefficients1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coefficients2",
+          "minimum": 0
+        },
+        {
+          "name": "n_widths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_max_distances1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "n_coefficients1",
+          "n_coefficients2"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native find_peaks_cwt_magnitude.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "coefficients": "scale x sample complex CWT",
+        "widths": "positive scales, one per matrix row",
+        "max_distances": "maximum ridge shifts",
+        "gap_thresh": "maximum missing rows",
+        "min_length": "minimum ridge length",
+        "min_snr": "minimum modulus/noise ratio",
+        "noise_perc": "local modulus percentile",
+        "window_size": "noise neighborhood length",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based peak indices",
+        "has_max_distances": "one when max_distances is present",
+        "has_gap_thresh": "one when gap_thresh is present",
+        "has_min_length": "one when min_length is present",
+        "has_min_snr": "one when min_snr is present",
+        "has_noise_perc": "one when noise_perc is present",
+        "has_window_size": "one when window_size is present"
+      },
+      "optional_arrays": {
+        "max_distances": "has_max_distances"
+      },
+      "optional_scalars": {
+        "gap_thresh": "has_gap_thresh",
+        "min_length": "has_min_length",
+        "min_snr": "has_min_snr",
+        "noise_perc": "has_noise_perc",
+        "window_size": "has_window_size"
+      }
+    },
+    "morlet2_wavelet": {
+      "symbol": "scifort_signal_cwt_peaks_morlet2_wavelet",
+      "dimensions": [
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native morlet2_wavelet.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "points": "wavelet length before rounding (can be fractional)",
+        "width": "positive scale parameter",
+        "value": "native result or result capacity",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8"
+      }
+    },
+    "ricker_wavelet": {
+      "symbol": "scifort_signal_cwt_peaks_ricker_wavelet",
+      "dimensions": [
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ricker_wavelet.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "points": "wavelet length before rounding, as in SciPy",
+        "width": "positive scale parameter",
+        "value": "native result or result capacity",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "caller dimension or result capacity extent",
+    "n_widths1": "caller dimension or result capacity extent",
+    "n_value1": "caller dimension or result capacity extent",
+    "n_value2": "caller dimension or result capacity extent",
+    "n_max_distances1": "caller dimension or result capacity extent",
+    "n_coefficients1": "caller dimension or result capacity extent",
+    "n_coefficients2": "caller dimension or result capacity extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_cwt_peaks_generated.f90",
+    "header": "include/scifort_generated_signal_cwt_peaks.h",
+    "coverage": "bindings/cabi_config/signal_cwt_peaks_coverage.json",
+    "shape_documentation": "docs/signal_cwt_peaks_shapes.md"
+  }
+}

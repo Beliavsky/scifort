@@ -180,6 +180,8 @@ Never trade away correctness or provenance merely to add more functions.
   opt into the prototype.
   Reviewed CZT/zoom-FFT point, plan and rank-one through rank-fifteen transform
   bridges also opt into the prototype.
+  Reviewed wavelet sample, CWT and ridge-peak callback/capacity bridges also opt
+  into the prototype.
   Reviewed matrix-free ID/SVD capacity bridges and dense/operator spectral-norm
   and randomized-rank estimator procedures also opt into the prototype.
   Reviewed Fourier/real-to-real/Hankel forwarding bridges and owned FFT-plan

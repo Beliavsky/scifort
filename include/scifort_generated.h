@@ -524,6 +524,7 @@
 #include "scifort_generated_signal_convolution.h"
 #include "scifort_generated_signal_convolution2d.h"
 #include "scifort_generated_signal_convolution_nd.h"
+#include "scifort_generated_signal_cwt_peaks.h"
 #include "scifort_generated_signal_czt.h"
 #include "scifort_generated_signal_czt_nd.h"
 #include "scifort_generated_signal_design.h"

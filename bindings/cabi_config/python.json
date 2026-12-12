@@ -34410,6 +34410,70 @@
           "n_y": 0
         }
       }
+    },
+    "signal_cwt_peaks": {
+      "manifests": [
+        "bindings/cabi_config/signal_cwt_peaks.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "cwt_complex_wavelet_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "cwt_complex_wavelet_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "cwt_morlet2_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "cwt_morlet2_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "find_peaks_cwt_complex_real": {
+          "n_value1": 0
+        },
+        "find_peaks_cwt_complex_complex": {
+          "n_value1": 0
+        },
+        "cwt_ricker": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "cwt_wavelet": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "find_peaks_cwt": {
+          "n_value1": 0
+        },
+        "find_peaks_cwt_magnitude": {
+          "n_value1": 0
+        },
+        "morlet2_wavelet": {
+          "n_value1": 0
+        },
+        "ricker_wavelet": {
+          "n_value1": 0
+        }
+      },
+      "dimension_defaults": {
+        "find_peaks_cwt_complex_real": {
+          "n_max_distances1": 0
+        },
+        "find_peaks_cwt_complex_complex": {
+          "n_max_distances1": 0
+        },
+        "find_peaks_cwt": {
+          "n_max_distances1": 0
+        },
+        "find_peaks_cwt_magnitude": {
+          "n_max_distances1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

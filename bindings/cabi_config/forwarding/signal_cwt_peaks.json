@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_cwt_peaks.f90",
+  "native_module": "scifort_signal_cwt_peaks",
+  "module": "scifort_signal_cwt_peaks_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "cwt_complex_wavelet_real",
+      "target": "cwt_complex_wavelet",
+      "description": "Forward native cwt_complex_wavelet_real.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real signal",
+        "widths": "positive wavelet scales",
+        "wavelet": "complex wavelet callback",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity"
+      },
+      "result_argument": "value",
+      "specific": "cwt_complex_wavelet_real",
+      "callback_adapters": {
+        "wavelet": {
+          "source": "src/signal_cwt_peaks.f90",
+          "module": "scifort_signal_cwt_peaks",
+          "interface": "cwt_complex_wavelet_callback",
+          "mode": "allocated_array_function",
+          "scalar_count": 2,
+          "result_category": "complex",
+          "extent_argument": "points",
+          "extent_rounding": "ceiling",
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "cwt_complex_wavelet_complex",
+      "target": "cwt_complex_wavelet",
+      "description": "Forward native cwt_complex_wavelet_complex.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite complex signal",
+        "widths": "positive wavelet scales",
+        "wavelet": "complex wavelet callback",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity"
+      },
+      "result_argument": "value",
+      "specific": "cwt_complex_wavelet_complex",
+      "callback_adapters": {
+        "wavelet": {
+          "source": "src/signal_cwt_peaks.f90",
+          "module": "scifort_signal_cwt_peaks",
+          "interface": "cwt_complex_wavelet_callback",
+          "mode": "allocated_array_function",
+          "scalar_count": 2,
+          "result_category": "complex",
+          "extent_argument": "points",
+          "extent_rounding": "ceiling",
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "cwt_morlet2_real",
+      "target": "cwt_morlet2",
+      "description": "Forward native cwt_morlet2_real.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real signal",
+        "widths": "strictly positive wavelet scales",
+        "omega0": "angular Morlet center frequency, default 5",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity"
+      },
+      "result_argument": "value",
+      "specific": "cwt_morlet2_real"
+    },
+    {
+      "name": "cwt_morlet2_complex",
+      "target": "cwt_morlet2",
+      "description": "Forward native cwt_morlet2_complex.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite complex signal",
+        "widths": "strictly positive wavelet scales",
+        "omega0": "angular Morlet center frequency, default 5",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity"
+      },
+      "result_argument": "value",
+      "specific": "cwt_morlet2_complex"
+    },
+    {
+      "name": "find_peaks_cwt_complex_real",
+      "target": "find_peaks_cwt_complex",
+      "description": "Forward native find_peaks_cwt_complex_real.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued input signal",
+        "widths": "positive complex-wavelet scales",
+        "max_distances": "maximum ridge shifts",
+        "gap_thresh": "maximum missing rows",
+        "min_length": "minimum ridge length",
+        "min_snr": "minimum modulus/noise ratio",
+        "noise_perc": "local modulus percentile",
+        "window_size": "noise neighborhood length",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "wavelet": "custom complex kernel",
+        "omega0": "default Morlet angular frequency",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based peak indices"
+      },
+      "result_argument": "value",
+      "specific": "find_peaks_cwt_complex_real",
+      "result_capacity": {
+        "sizes": [
+          "value_used1"
+        ],
+        "allow_unallocated": false
+      },
+      "callback_adapters": {
+        "wavelet": {
+          "source": "src/signal_cwt_peaks.f90",
+          "module": "scifort_signal_cwt_peaks",
+          "interface": "cwt_complex_wavelet_callback",
+          "mode": "allocated_array_function",
+          "scalar_count": 2,
+          "result_category": "complex",
+          "extent_argument": "points",
+          "extent_rounding": "ceiling",
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "find_peaks_cwt_complex_complex",
+      "target": "find_peaks_cwt_complex",
+      "description": "Forward native find_peaks_cwt_complex_complex.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex input signal",
+        "widths": "positive complex-wavelet scales",
+        "max_distances": "maximum ridge shifts",
+        "gap_thresh": "maximum missing rows",
+        "min_length": "minimum ridge length",
+        "min_snr": "minimum modulus/noise ratio",
+        "noise_perc": "local modulus percentile",
+        "window_size": "noise neighborhood length",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "wavelet": "custom complex kernel",
+        "omega0": "default Morlet angular frequency",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based peak indices"
+      },
+      "result_argument": "value",
+      "specific": "find_peaks_cwt_complex_complex",
+      "result_capacity": {
+        "sizes": [
+          "value_used1"
+        ],
+        "allow_unallocated": false
+      },
+      "callback_adapters": {
+        "wavelet": {
+          "source": "src/signal_cwt_peaks.f90",
+          "module": "scifort_signal_cwt_peaks",
+          "interface": "cwt_complex_wavelet_callback",
+          "mode": "allocated_array_function",
+          "scalar_count": 2,
+          "result_category": "complex",
+          "extent_argument": "points",
+          "extent_rounding": "ceiling",
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "cwt_ricker",
+      "target": "cwt_ricker",
+      "description": "Forward native cwt_ricker.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite input signal",
+        "widths": "positive wavelet widths",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity"
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "cwt_wavelet",
+      "target": "cwt_wavelet",
+      "description": "Forward native cwt_wavelet.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite input signal",
+        "widths": "finite positive wavelet widths",
+        "wavelet": "callback accepting (points, width)",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity"
+      },
+      "result_argument": "value",
+      "callback_adapters": {
+        "wavelet": {
+          "source": "src/signal_cwt_peaks.f90",
+          "module": "scifort_signal_cwt_peaks",
+          "interface": "cwt_wavelet_callback",
+          "mode": "allocated_array_function",
+          "scalar_count": 2,
+          "result_category": "real",
+          "extent_argument": "points",
+          "extent_rounding": "ceiling",
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "find_peaks_cwt",
+      "target": "find_peaks_cwt",
+      "description": "Forward native find_peaks_cwt.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite input signal",
+        "widths": "positive wavelet scales",
+        "max_distances": "maximum ridge shifts",
+        "gap_thresh": "maximum unconnected rows",
+        "min_length": "minimum points in a ridge",
+        "min_snr": "minimum coefficient/noise ratio",
+        "noise_perc": "percentile of first-scale row",
+        "window_size": "percentile neighborhood size",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "wavelet": "custom real wavelet",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based peak indices"
+      },
+      "result_argument": "value",
+      "result_capacity": {
+        "sizes": [
+          "value_used1"
+        ],
+        "allow_unallocated": false
+      },
+      "callback_adapters": {
+        "wavelet": {
+          "source": "src/signal_cwt_peaks.f90",
+          "module": "scifort_signal_cwt_peaks",
+          "interface": "cwt_wavelet_callback",
+          "mode": "allocated_array_function",
+          "scalar_count": 2,
+          "result_category": "real",
+          "extent_argument": "points",
+          "extent_rounding": "ceiling",
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "find_peaks_cwt_magnitude",
+      "target": "find_peaks_cwt_magnitude",
+      "description": "Forward native find_peaks_cwt_magnitude.",
+      "shapes": {
+        "coefficients": [
+          "n_coefficients1",
+          "n_coefficients2"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "coefficients": "scale x sample complex CWT",
+        "widths": "positive scales, one per matrix row",
+        "max_distances": "maximum ridge shifts",
+        "gap_thresh": "maximum missing rows",
+        "min_length": "minimum ridge length",
+        "min_snr": "minimum modulus/noise ratio",
+        "noise_perc": "local modulus percentile",
+        "window_size": "noise neighborhood length",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8",
+        "value": "native result or result capacity",
+        "value_used1": "number of valid one-based peak indices"
+      },
+      "result_argument": "value",
+      "result_capacity": {
+        "sizes": [
+          "value_used1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "morlet2_wavelet",
+      "target": "morlet2_wavelet",
+      "description": "Forward native morlet2_wavelet.",
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "points": "wavelet length before rounding (can be fractional)",
+        "width": "positive scale parameter",
+        "value": "native result or result capacity",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8"
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "ricker_wavelet",
+      "target": "ricker_wavelet",
+      "description": "Forward native ricker_wavelet.",
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "points": "wavelet length before rounding, as in SciPy",
+        "width": "positive scale parameter",
+        "value": "native result or result capacity",
+        "status": "zero success; native invalid input 1; transport/shape 9; foreign callback failure 8"
+      },
+      "result_argument": "value"
+    }
+  ],
+  "output": "src/c_api/generated/signal_cwt_peaks_bridge.f90"
+}

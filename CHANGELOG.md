@@ -1,3 +1,14 @@
+## 2026-12-12 - Generated wavelet and ridge-peak interfaces
+
+- Generate all 12 public numerical wavelet/peak entry points, including real and
+  complex custom kernels, fractional sample counts and bounded peak results.
+- Add nine Python conveniences with scalar callback arguments and zero-based
+  peak indices; document the complex magnitude methods as SciFort extensions.
+- Document native constrained arrays and guard five optional-array forwarding
+  calls against checked-build descriptor evaluation with absent inputs.
+- Validate transform/SciPy references, result capacities, callback errors,
+  reentry, concurrency, C11/C++11 clients and five native regression programs.
+
 ## 2026-12-12 - Allocated function result capacities
 
 - Add an opt-in generated capacity/used-extent protocol for allocated numeric

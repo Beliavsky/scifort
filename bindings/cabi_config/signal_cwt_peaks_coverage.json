@@ -1,0 +1,1069 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "wavelet",
+        "wavelet_context",
+        "status",
+        "value"
+      ],
+      "callbacks": {
+        "wavelet": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "wavelet_context",
+          "error_status": 8,
+          "interface": "fb_alloc_pair_real_2_complex",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "cwt_complex_wavelet_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_cwt_complex_wavelet_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "wavelet",
+        "wavelet_context",
+        "status",
+        "value"
+      ],
+      "callbacks": {
+        "wavelet": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "wavelet_context",
+          "error_status": 8,
+          "interface": "fb_alloc_pair_real_2_complex",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "cwt_complex_wavelet_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_cwt_complex_wavelet_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "has_omega0",
+        "omega0",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "omega0": "has_omega0"
+      },
+      "procedure": "cwt_morlet2_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_cwt_morlet2_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "has_omega0",
+        "omega0",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "omega0": "has_omega0"
+      },
+      "procedure": "cwt_morlet2_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_cwt_morlet2_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "cwt_ricker",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_cwt_ricker"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "wavelet",
+        "wavelet_context",
+        "status",
+        "value"
+      ],
+      "callbacks": {
+        "wavelet": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "wavelet_context",
+          "error_status": 8,
+          "interface": "fb_alloc_pair_real_2_real",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "cwt_wavelet",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_cwt_wavelet"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "has_max_distances",
+        "max_distances",
+        "has_gap_thresh",
+        "gap_thresh",
+        "has_min_length",
+        "min_length",
+        "has_min_snr",
+        "min_snr",
+        "has_noise_perc",
+        "noise_perc",
+        "has_window_size",
+        "window_size",
+        "status",
+        "wavelet",
+        "wavelet_context",
+        "value_used1",
+        "value"
+      ],
+      "callbacks": {
+        "wavelet": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "wavelet_context",
+          "error_status": 8,
+          "interface": "fb_alloc_pair_real_2_real",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_max_distances1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_max_distances1": 0,
+        "n_value1": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "wavelet"
+      ],
+      "optional_arrays": {
+        "max_distances": "has_max_distances"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "gap_thresh": "has_gap_thresh",
+        "min_length": "has_min_length",
+        "min_snr": "has_min_snr",
+        "noise_perc": "has_noise_perc",
+        "window_size": "has_window_size"
+      },
+      "procedure": "find_peaks_cwt",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_max_distances1": {
+            "argument": "max_distances",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_max_distances1": 0,
+          "n_value1": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_find_peaks_cwt"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "has_max_distances",
+        "max_distances",
+        "has_gap_thresh",
+        "gap_thresh",
+        "has_min_length",
+        "min_length",
+        "has_min_snr",
+        "min_snr",
+        "has_noise_perc",
+        "noise_perc",
+        "has_window_size",
+        "window_size",
+        "status",
+        "wavelet",
+        "wavelet_context",
+        "has_omega0",
+        "omega0",
+        "value_used1",
+        "value"
+      ],
+      "callbacks": {
+        "wavelet": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "wavelet_context",
+          "error_status": 8,
+          "interface": "fb_alloc_pair_real_2_complex",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_max_distances1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_max_distances1": 0,
+        "n_value1": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "wavelet"
+      ],
+      "optional_arrays": {
+        "max_distances": "has_max_distances"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "gap_thresh": "has_gap_thresh",
+        "min_length": "has_min_length",
+        "min_snr": "has_min_snr",
+        "noise_perc": "has_noise_perc",
+        "omega0": "has_omega0",
+        "window_size": "has_window_size"
+      },
+      "procedure": "find_peaks_cwt_complex_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_max_distances1": {
+            "argument": "max_distances",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_max_distances1": 0,
+          "n_value1": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_find_peaks_cwt_complex_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "widths",
+        "has_max_distances",
+        "max_distances",
+        "has_gap_thresh",
+        "gap_thresh",
+        "has_min_length",
+        "min_length",
+        "has_min_snr",
+        "min_snr",
+        "has_noise_perc",
+        "noise_perc",
+        "has_window_size",
+        "window_size",
+        "status",
+        "wavelet",
+        "wavelet_context",
+        "has_omega0",
+        "omega0",
+        "value_used1",
+        "value"
+      ],
+      "callbacks": {
+        "wavelet": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "wavelet_context",
+          "error_status": 8,
+          "interface": "fb_alloc_pair_real_2_complex",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_widths1",
+        "n_max_distances1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_max_distances1": 0,
+        "n_value1": 0,
+        "n_widths1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "wavelet"
+      ],
+      "optional_arrays": {
+        "max_distances": "has_max_distances"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "gap_thresh": "has_gap_thresh",
+        "min_length": "has_min_length",
+        "min_snr": "has_min_snr",
+        "noise_perc": "has_noise_perc",
+        "omega0": "has_omega0",
+        "window_size": "has_window_size"
+      },
+      "procedure": "find_peaks_cwt_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_max_distances1": {
+            "argument": "max_distances",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_max_distances1": 0,
+          "n_value1": 0,
+          "n_widths1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "widths": [
+          "n_widths1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_find_peaks_cwt_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "coefficients",
+        "widths",
+        "has_max_distances",
+        "max_distances",
+        "has_gap_thresh",
+        "gap_thresh",
+        "has_min_length",
+        "min_length",
+        "has_min_snr",
+        "min_snr",
+        "has_noise_perc",
+        "noise_perc",
+        "has_window_size",
+        "window_size",
+        "status",
+        "value_used1",
+        "value"
+      ],
+      "complex_arrays": {
+        "coefficients": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coefficients1",
+        "n_coefficients2",
+        "n_widths1",
+        "n_max_distances1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_coefficients1": 0,
+        "n_coefficients2": 0,
+        "n_max_distances1": 0,
+        "n_value1": 0,
+        "n_widths1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "max_distances": "has_max_distances"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "gap_thresh": "has_gap_thresh",
+        "min_length": "has_min_length",
+        "min_snr": "has_min_snr",
+        "noise_perc": "has_noise_perc",
+        "window_size": "has_window_size"
+      },
+      "procedure": "find_peaks_cwt_magnitude",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coefficients1": {
+            "argument": "coefficients",
+            "axis": 1
+          },
+          "n_coefficients2": {
+            "argument": "coefficients",
+            "axis": 2
+          },
+          "n_max_distances1": {
+            "argument": "max_distances",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_widths1": {
+            "argument": "widths",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coefficients1": 0,
+          "n_coefficients2": 0,
+          "n_max_distances1": 0,
+          "n_value1": 0,
+          "n_widths1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "n_coefficients1",
+          "n_coefficients2"
+        ],
+        "max_distances": [
+          "n_max_distances1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "widths": [
+          "n_widths1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_find_peaks_cwt_magnitude"
+      ]
+    },
+    {
+      "arguments": [
+        "points",
+        "width",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "morlet2_wavelet",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_morlet2_wavelet"
+      ]
+    },
+    {
+      "arguments": [
+        "points",
+        "width",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "ricker_wavelet",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cwt_peaks_ricker_wavelet"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/signal_cwt_peaks_bridge.f90",
+  "source_sha256": "40f7736eaf6387c8bd07e6d29ab28146e3a0cd56c69b1458fd6f7ee0c5c627ba"
+}

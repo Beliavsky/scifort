@@ -381,6 +381,7 @@
     "signal_convolution",
     "signal_convolution2d",
     "signal_convolution_nd",
+    "signal_cwt_peaks",
     "signal_czt",
     "signal_czt_nd",
     "signal_design",
@@ -3632,6 +3633,14 @@
       "src/c_api/generated/signal_convolution_nd_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_cwt_peaks_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_cwt_peaks.f90"
+    ],
+    "src/c_api/generated/signal_cwt_peaks_generated.f90": [
+      "src/c_api/generated/signal_cwt_peaks_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_czt_bridge.f90": [
       "src/c_api/generated/czt_plan_ownership.f90",
       "src/kinds.f90",
@@ -6091,6 +6100,9 @@
       "src/kinds.f90",
       "src/signal_fftconvolve.f90"
     ],
+    "src/signal_cwt_peaks.f90": [
+      "src/kinds.f90"
+    ],
     "src/signal_czt.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90"
@@ -8450,6 +8462,7 @@
     "scifort_c_api_generated_signal_convolution": "src/c_api/generated/signal_convolution_generated.f90",
     "scifort_c_api_generated_signal_convolution2d": "src/c_api/generated/signal_convolution2d_generated.f90",
     "scifort_c_api_generated_signal_convolution_nd": "src/c_api/generated/signal_convolution_nd_generated.f90",
+    "scifort_c_api_generated_signal_cwt_peaks": "src/c_api/generated/signal_cwt_peaks_generated.f90",
     "scifort_c_api_generated_signal_czt": "src/c_api/generated/signal_czt_generated.f90",
     "scifort_c_api_generated_signal_czt_nd": "src/c_api/generated/signal_czt_nd_generated.f90",
     "scifort_c_api_generated_signal_design": "src/c_api/generated/signal_design_generated.f90",
@@ -9067,6 +9080,8 @@
     "scifort_signal_convolve": "src/signal_convolve.f90",
     "scifort_signal_convolve2d": "src/signal_convolve2d.f90",
     "scifort_signal_convolve_nd": "src/signal_convolve_nd.f90",
+    "scifort_signal_cwt_peaks": "src/signal_cwt_peaks.f90",
+    "scifort_signal_cwt_peaks_bridge": "src/c_api/generated/signal_cwt_peaks_bridge.f90",
     "scifort_signal_czt": "src/signal_czt.f90",
     "scifort_signal_czt_bridge": "src/c_api/generated/signal_czt_bridge.f90",
     "scifort_signal_czt_nd": "src/signal_czt_nd.f90",
@@ -10018,6 +10033,8 @@
     "src/c_api/generated/signal_convolution_generated.f90": "409022757e0584dca2f54ed7a854f11d33d6291f97712588d88b763b328a1794",
     "src/c_api/generated/signal_convolution_nd_bridge.f90": "c18589f50ccaa0afc9281c53af4578452df82f3691da7897b638b3e74d705d4a",
     "src/c_api/generated/signal_convolution_nd_generated.f90": "ddfba5abeb56318b76563a5ae4c048858eeff4866ebc80bde77577be65025dd9",
+    "src/c_api/generated/signal_cwt_peaks_bridge.f90": "40f7736eaf6387c8bd07e6d29ab28146e3a0cd56c69b1458fd6f7ee0c5c627ba",
+    "src/c_api/generated/signal_cwt_peaks_generated.f90": "ba40c7de1379a9a87b7ac183f59c3e911ceae54a8c325620a38de92d6305926f",
     "src/c_api/generated/signal_czt_bridge.f90": "e8cc6c992c04cdd8ebf79c587b850ddb279ae7af1910a5a4c4718d9d93cbd16e",
     "src/c_api/generated/signal_czt_generated.f90": "a16db613a2dfc50f3bf0602dd6eb46a02acd91658ffe2fba6b1a7be2fce00af9",
     "src/c_api/generated/signal_czt_nd_bridge.f90": "449667bfaccb1e7311e3cbf96b7d80394466eb3fe2b5db2ec455c396c8856acd",
@@ -10486,6 +10503,7 @@
     "src/signal_convolve.f90": "734296e716af66c65e7daea7d137938c2af2210f03cc5109414f7e110263d965",
     "src/signal_convolve2d.f90": "5c504c11eb705e561f57498e7c03ebce12629735ee83f4785f0c823495c64cec",
     "src/signal_convolve_nd.f90": "2f9b63cc2fb4b3b50449090e419e9faccba87db2c7ae0597e37535b284da1de8",
+    "src/signal_cwt_peaks.f90": "021aa1ef82f9aa0da325b33b5b2bd052e1140cfd4514c545fc29a12134236095",
     "src/signal_czt.f90": "6543fc78981493bb8ac5ea4eb7969373caf890d946ecb96ec273eddab51369eb",
     "src/signal_czt_nd.f90": "ade5c923113d367a361b3c23060e2485bd7ff6d1c5f09d379e3c5a39282fcdd6",
     "src/signal_design.f90": "8e7ed10eeef9b777aa0f6888cd075d34348ec0e6d3a99c1530f6b83d39b4f120",
@@ -12036,6 +12054,9 @@
     "src/signal_convolve_nd.f90",
     "src/c_api/generated/signal_convolution_nd_bridge.f90",
     "src/c_api/generated/signal_convolution_nd_generated.f90",
+    "src/signal_cwt_peaks.f90",
+    "src/c_api/generated/signal_cwt_peaks_bridge.f90",
+    "src/c_api/generated/signal_cwt_peaks_generated.f90",
     "src/c_api/generated/signal_czt_bridge.f90",
     "src/c_api/generated/signal_czt_generated.f90",
     "src/signal_czt_nd.f90",

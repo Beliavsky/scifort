@@ -48,7 +48,7 @@ module scifort_signal_cwt_peaks
         end function cwt_complex_wavelet_callback
     end interface
 contains
-    pure function ricker_wavelet(points, width) result(w)
+    recursive pure function ricker_wavelet(points, width) result(w)
         real(dp), intent(in) :: points !! wavelet length before rounding, as in SciPy
         real(dp), intent(in) :: width !! positive scale parameter
         real(dp), allocatable :: w(:) !! sampled Mexican-hat wavelet
@@ -70,18 +70,22 @@ contains
         end do
     end function ricker_wavelet
 
-    function cwt_ricker(x, widths, status) result(cwt)
-        real(dp), intent(in) :: x(:) !! finite input signal
-        real(dp), intent(in) :: widths(:) !! positive wavelet widths
+    recursive function cwt_ricker(x, widths, status) result(cwt)
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        real(dp), intent(in) :: x(:) !! shape (n); finite input signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); positive wavelet widths
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: cwt(:,:) !! wavelet row, signal column
 
         cwt = cwt_wavelet(x, widths, ricker_wavelet, status)
     end function cwt_ricker
 
-    function cwt_wavelet(x, widths, wavelet, status) result(cwt)
-        real(dp), intent(in) :: x(:) !! finite input signal
-        real(dp), intent(in) :: widths(:) !! finite positive wavelet widths
+    recursive function cwt_wavelet(x, widths, wavelet, status) result(cwt)
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        real(dp), intent(in) :: x(:) !! shape (n); finite input signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); finite positive wavelet widths
         procedure(cwt_wavelet_callback) :: wavelet !! callback accepting (points, width)
         integer, intent(out), optional :: status !! zero on success, one for bad data or kernel
         real(dp), allocatable :: cwt(:,:) !! wavelet row, signal column; empty on error
@@ -134,7 +138,7 @@ contains
     ! scipy.signal._wavelets._cwt.  This is deliberately a separate API from
     ! the real-valued ridge peak finder: complex coefficients have no natural
     ! ordering for finding row maxima.
-    pure function morlet2_wavelet(points, width) result(w)
+    recursive pure function morlet2_wavelet(points, width) result(w)
         real(dp), intent(in) :: points !! wavelet length before rounding (can be fractional)
         real(dp), intent(in) :: width !! positive scale parameter
         complex(dp), allocatable :: w(:) !! complex Morlet wavelet at omega0=5
@@ -142,7 +146,7 @@ contains
         w = morlet2_samples(points, width, 5.0_dp)
     end function morlet2_wavelet
 
-    pure function morlet2_samples(points, width, omega0) result(w)
+    recursive pure function morlet2_samples(points, width, omega0) result(w)
         real(dp), intent(in) :: points !! requested unrounded length
         real(dp), intent(in) :: width !! time-frequency scale (>0)
         real(dp), intent(in) :: omega0 !! dimensionless angular center frequency
@@ -165,9 +169,11 @@ contains
         end do
     end function morlet2_samples
 
-    function cwt_complex_wavelet_real(x, widths, wavelet, status) result(cwt)
-        real(dp), intent(in) :: x(:) !! finite real signal
-        real(dp), intent(in) :: widths(:) !! positive wavelet scales
+    recursive function cwt_complex_wavelet_real(x, widths, wavelet, status) result(cwt)
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        real(dp), intent(in) :: x(:) !! shape (n); finite real signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); positive wavelet scales
         procedure(cwt_complex_wavelet_callback) :: wavelet !! complex wavelet callback
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: cwt(:,:) !! scale by position complex coefficients
@@ -176,9 +182,11 @@ contains
             wavelet=wavelet, status=status)
     end function cwt_complex_wavelet_real
 
-    function cwt_complex_wavelet_complex(x, widths, wavelet, status) result(cwt)
-        complex(dp), intent(in) :: x(:) !! finite complex signal
-        real(dp), intent(in) :: widths(:) !! positive wavelet scales
+    recursive function cwt_complex_wavelet_complex(x, widths, wavelet, status) result(cwt)
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite complex signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); positive wavelet scales
         procedure(cwt_complex_wavelet_callback) :: wavelet !! complex wavelet callback
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: cwt(:,:) !! scale by position complex coefficients
@@ -186,9 +194,11 @@ contains
         call complex_wavelet_kernel(x, widths, cwt, wavelet=wavelet, status=status)
     end function cwt_complex_wavelet_complex
 
-    function cwt_morlet2_real(x, widths, omega0, status) result(cwt)
-        real(dp), intent(in) :: x(:) !! finite real signal
-        real(dp), intent(in) :: widths(:) !! strictly positive wavelet scales
+    recursive function cwt_morlet2_real(x, widths, omega0, status) result(cwt)
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        real(dp), intent(in) :: x(:) !! shape (n); finite real signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); strictly positive wavelet scales
         real(dp), intent(in), optional :: omega0 !! angular Morlet center frequency, default 5
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: cwt(:,:) !! scale by position complex coefficients
@@ -197,9 +207,11 @@ contains
             omega0=omega0, status=status)
     end function cwt_morlet2_real
 
-    function cwt_morlet2_complex(x, widths, omega0, status) result(cwt)
-        complex(dp), intent(in) :: x(:) !! finite complex signal
-        real(dp), intent(in) :: widths(:) !! strictly positive wavelet scales
+    recursive function cwt_morlet2_complex(x, widths, omega0, status) result(cwt)
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite complex signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); strictly positive wavelet scales
         real(dp), intent(in), optional :: omega0 !! angular Morlet center frequency, default 5
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: cwt(:,:) !! scale by position complex coefficients
@@ -207,10 +219,13 @@ contains
         call complex_wavelet_kernel(x, widths, cwt, omega0=omega0, status=status)
     end function cwt_morlet2_complex
 
-    subroutine complex_wavelet_kernel(x, widths, cwt, wavelet, omega0, status)
-        complex(dp), intent(in) :: x(:) !! signal in the complex domain
-        real(dp), intent(in) :: widths(:) !! strictly positive wavelet scales
-        complex(dp), allocatable, intent(out) :: cwt(:,:) !! complex CWT (empty on error)
+    recursive subroutine complex_wavelet_kernel(x, widths, cwt, wavelet, omega0, status)
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        !! The successful CWT has nw rows and n columns; failures produce an empty allocation.
+        complex(dp), intent(in) :: x(:) !! shape (n); signal in the complex domain
+        real(dp), intent(in) :: widths(:) !! shape (nw); strictly positive wavelet scales
+        complex(dp), allocatable, intent(out) :: cwt(:,:) !! shape (nw,n); complex CWT (empty on error)
         procedure(cwt_complex_wavelet_callback), optional :: wavelet !! sampled custom wavelet
         real(dp), intent(in), optional :: omega0 !! Morlet angular center frequency
         integer, intent(out), optional :: status !! success or invalid input
@@ -262,8 +277,9 @@ contains
         if (present(status)) status = cwt_peak_success
     end subroutine complex_wavelet_kernel
 
-    pure function percentile(x, p) result(y)
-        real(dp), intent(in) :: x(:) !! finite vector with positive size
+    recursive pure function percentile(x, p) result(y)
+        !! n=size(x)>=1; p is a percentile from 0 through 100.
+        real(dp), intent(in) :: x(:) !! shape (n); finite vector with positive size
         real(dp), intent(in) :: p !! percentile on [0,100]
         real(dp) :: y, q, v
         real(dp) :: sorted(size(x))
@@ -285,11 +301,14 @@ contains
         y = sorted(lo) + (q - real(lo,dp))*(sorted(hi)-sorted(lo))
     end function percentile
 
-    function find_peaks_cwt(x, widths, max_distances, gap_thresh, min_length, &
+    recursive function find_peaks_cwt(x, widths, max_distances, gap_thresh, min_length, &
             min_snr, noise_perc, window_size, status, wavelet) result(peaks)
-        real(dp), intent(in) :: x(:) !! finite input signal
-        real(dp), intent(in) :: widths(:) !! positive wavelet scales
-        real(dp), intent(in), optional :: max_distances(:) !! maximum ridge shifts
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        !! When present, n_dist=size(max_distances)>=nw; extra entries are ignored.
+        real(dp), intent(in) :: x(:) !! shape (n); finite input signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); positive wavelet scales
+        real(dp), intent(in), optional :: max_distances(:) !! shape (n_dist); maximum ridge shifts
         real(dp), intent(in), optional :: gap_thresh !! maximum unconnected rows
         integer, intent(in), optional :: min_length !! minimum points in a ridge
         real(dp), intent(in), optional :: min_snr !! minimum coefficient/noise ratio
@@ -310,18 +329,27 @@ contains
             cwt = cwt_ricker(x, widths, code)
         end if
         if (code /= cwt_peak_success) return
-        peaks = ridge_peaks_real(cwt, widths, max_distances, gap_thresh, &
-            min_length, min_snr, noise_perc, window_size, status)
+        ! Omit absent array actuals before forming their descriptors under checked builds.
+        if (present(max_distances)) then
+            peaks = ridge_peaks_real(cwt, widths, max_distances, gap_thresh, &
+                min_length, min_snr, noise_perc, window_size, status)
+        else
+            peaks = ridge_peaks_real(cwt, widths, gap_thresh=gap_thresh, min_length=min_length, &
+                min_snr=min_snr, noise_perc=noise_perc, window_size=window_size, status=status)
+        end if
     end function find_peaks_cwt
 
     ! For complex wavelets, maxima and percentile noise are defined by the
     ! modulus of the complex CWT, NOT the real part or a signed coefficient.
     ! This deliberate extension is distinct from SciPy's Ricker peak finder.
-    function find_peaks_cwt_magnitude(coefficients, widths, max_distances, &
+    recursive function find_peaks_cwt_magnitude(coefficients, widths, max_distances, &
             gap_thresh, min_length, min_snr, noise_perc, window_size, status) result(peaks)
-        complex(dp), intent(in) :: coefficients(:,:) !! scale x sample complex CWT
-        real(dp), intent(in) :: widths(:) !! positive scales, one per matrix row
-        real(dp), intent(in), optional :: max_distances(:) !! maximum ridge shifts
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(coefficients,2); size(coefficients,1)=nw.
+        !! When present, n_dist=size(max_distances)>=nw; extra entries are ignored.
+        complex(dp), intent(in) :: coefficients(:,:) !! shape (nw,n); scale x sample complex CWT
+        real(dp), intent(in) :: widths(:) !! shape (nw); positive scales, one per matrix row
+        real(dp), intent(in), optional :: max_distances(:) !! shape (n_dist); maximum ridge shifts
         real(dp), intent(in), optional :: gap_thresh !! maximum missing rows
         integer, intent(in), optional :: min_length !! minimum ridge length
         real(dp), intent(in), optional :: min_snr !! minimum modulus/noise ratio
@@ -339,16 +367,25 @@ contains
                 .not. all(ieee_is_finite(aimag(coefficients)))) return
         magnitudes = abs(coefficients)
         if (.not. all(ieee_is_finite(magnitudes))) return
-        peaks = ridge_peaks_real(magnitudes, widths, max_distances, gap_thresh, &
-            min_length, min_snr, noise_perc, window_size, status)
+        if (present(max_distances)) then
+            peaks = ridge_peaks_real(magnitudes, widths, max_distances, gap_thresh, &
+                min_length, min_snr, noise_perc, window_size, status)
+        else
+            peaks = ridge_peaks_real(magnitudes, widths, gap_thresh=gap_thresh, &
+                min_length=min_length, min_snr=min_snr, noise_perc=noise_perc, &
+                window_size=window_size, status=status)
+        end if
     end function find_peaks_cwt_magnitude
 
-    function find_peaks_cwt_complex_real(x, widths, max_distances, &
+    recursive function find_peaks_cwt_complex_real(x, widths, max_distances, &
             gap_thresh, min_length, min_snr, noise_perc, window_size, status, &
             wavelet, omega0) result(peaks)
-        real(dp), intent(in) :: x(:) !! real-valued input signal
-        real(dp), intent(in) :: widths(:) !! positive complex-wavelet scales
-        real(dp), intent(in), optional :: max_distances(:) !! maximum ridge shifts
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        !! When present, n_dist=size(max_distances)>=nw; extra entries are ignored.
+        real(dp), intent(in) :: x(:) !! shape (n); real-valued input signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); positive complex-wavelet scales
+        real(dp), intent(in), optional :: max_distances(:) !! shape (n_dist); maximum ridge shifts
         real(dp), intent(in), optional :: gap_thresh !! maximum missing rows
         integer, intent(in), optional :: min_length !! minimum ridge length
         real(dp), intent(in), optional :: min_snr !! minimum modulus/noise ratio
@@ -359,17 +396,27 @@ contains
         real(dp), intent(in), optional :: omega0 !! default Morlet angular frequency
         integer, allocatable :: peaks(:) !! sorted one-based peak locations
 
-        call complex_peak_kernel(cmplx(x,0.0_dp,dp), widths, peaks, &
-            max_distances, gap_thresh, min_length, min_snr, noise_perc, &
-            window_size, status, wavelet, omega0)
+        if (present(max_distances)) then
+            call complex_peak_kernel(cmplx(x,0.0_dp,dp), widths, peaks, &
+                max_distances, gap_thresh, min_length, min_snr, noise_perc, &
+                window_size, status, wavelet, omega0)
+        else
+            call complex_peak_kernel(cmplx(x,0.0_dp,dp), widths, peaks, &
+                gap_thresh=gap_thresh, min_length=min_length, min_snr=min_snr, &
+                noise_perc=noise_perc, window_size=window_size, status=status, &
+                wavelet=wavelet, omega0=omega0)
+        end if
     end function find_peaks_cwt_complex_real
 
-    function find_peaks_cwt_complex_complex(x, widths, max_distances, &
+    recursive function find_peaks_cwt_complex_complex(x, widths, max_distances, &
             gap_thresh, min_length, min_snr, noise_perc, window_size, status, &
             wavelet, omega0) result(peaks)
-        complex(dp), intent(in) :: x(:) !! complex input signal
-        real(dp), intent(in) :: widths(:) !! positive complex-wavelet scales
-        real(dp), intent(in), optional :: max_distances(:) !! maximum ridge shifts
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        !! When present, n_dist=size(max_distances)>=nw; extra entries are ignored.
+        complex(dp), intent(in) :: x(:) !! shape (n); complex input signal
+        real(dp), intent(in) :: widths(:) !! shape (nw); positive complex-wavelet scales
+        real(dp), intent(in), optional :: max_distances(:) !! shape (n_dist); maximum ridge shifts
         real(dp), intent(in), optional :: gap_thresh !! maximum missing rows
         integer, intent(in), optional :: min_length !! minimum ridge length
         real(dp), intent(in), optional :: min_snr !! minimum modulus/noise ratio
@@ -380,16 +427,26 @@ contains
         real(dp), intent(in), optional :: omega0 !! default Morlet angular frequency
         integer, allocatable :: peaks(:) !! sorted one-based peak locations
 
-        call complex_peak_kernel(x, widths, peaks, max_distances, gap_thresh, &
-            min_length, min_snr, noise_perc, window_size, status, wavelet, omega0)
+        if (present(max_distances)) then
+            call complex_peak_kernel(x, widths, peaks, max_distances, gap_thresh, &
+                min_length, min_snr, noise_perc, window_size, status, wavelet, omega0)
+        else
+            call complex_peak_kernel(x, widths, peaks, gap_thresh=gap_thresh, &
+                min_length=min_length, min_snr=min_snr, noise_perc=noise_perc, &
+                window_size=window_size, status=status, wavelet=wavelet, omega0=omega0)
+        end if
     end function find_peaks_cwt_complex_complex
 
-    subroutine complex_peak_kernel(x, widths, peaks, max_distances, gap_thresh, &
+    recursive subroutine complex_peak_kernel(x, widths, peaks, max_distances, gap_thresh, &
             min_length, min_snr, noise_perc, window_size, status, wavelet, omega0)
-        complex(dp), intent(in) :: x(:) !! real or complex input in complex domain
-        real(dp), intent(in) :: widths(:) !! positive wavelet widths
-        integer, allocatable, intent(out) :: peaks(:) !! sorted one-based peak locations
-        real(dp), intent(in), optional :: max_distances(:) !! maximum ridge shifts
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! n=size(x); requested wavelet results have ceiling(points) samples.
+        !! When present, n_dist=size(max_distances)>=nw; extra entries are ignored.
+        !! On success, np=size(peaks) satisfies 0<=np<=n; indices are one-based.
+        complex(dp), intent(in) :: x(:) !! shape (n); real or complex input in complex domain
+        real(dp), intent(in) :: widths(:) !! shape (nw); positive wavelet widths
+        integer, allocatable, intent(out) :: peaks(:) !! shape (np); sorted one-based peak locations
+        real(dp), intent(in), optional :: max_distances(:) !! shape (n_dist); maximum ridge shifts
         real(dp), intent(in), optional :: gap_thresh !! maximum missing rows
         integer, intent(in), optional :: min_length !! minimum ridge length
         real(dp), intent(in), optional :: min_snr !! minimum modulus/noise ratio
@@ -406,15 +463,25 @@ contains
         call complex_wavelet_kernel(x, widths, coefficients, wavelet=wavelet, &
             omega0=omega0, status=code)
         if (code /= cwt_peak_success) return
-        peaks = find_peaks_cwt_magnitude(coefficients, widths, max_distances, &
-            gap_thresh, min_length, min_snr, noise_perc, window_size, status)
+        if (present(max_distances)) then
+            peaks = find_peaks_cwt_magnitude(coefficients, widths, max_distances, &
+                gap_thresh, min_length, min_snr, noise_perc, window_size, status)
+        else
+            peaks = find_peaks_cwt_magnitude(coefficients, widths, gap_thresh=gap_thresh, &
+                min_length=min_length, min_snr=min_snr, noise_perc=noise_perc, &
+                window_size=window_size, status=status)
+        end if
     end subroutine complex_peak_kernel
 
-    function ridge_peaks_real(cwt, widths, max_distances, gap_thresh, min_length, &
+    recursive function ridge_peaks_real(cwt, widths, max_distances, gap_thresh, min_length, &
             min_snr, noise_perc, window_size, status) result(peaks)
-        real(dp), intent(in) :: cwt(:,:) !! real wavelet response, scale by sample
-        real(dp), intent(in) :: widths(:) !! wavelet widths, positive
-        real(dp), intent(in), optional :: max_distances(:) !! maximum per-row ridge displacement
+        !! n is the number of signal samples; nw=size(widths); n>=1 and nw>=1.
+        !! The input CWT has nw rows and n columns.
+        !! n=size(cwt,2); size(cwt,1)=nw.
+        !! When present, n_dist=size(max_distances)>=nw; extra entries are ignored.
+        real(dp), intent(in) :: cwt(:,:) !! shape (nw,n); real wavelet response, scale by sample
+        real(dp), intent(in) :: widths(:) !! shape (nw); wavelet widths, positive
+        real(dp), intent(in), optional :: max_distances(:) !! shape (n_dist); maximum per-row ridge displacement
         real(dp), intent(in), optional :: gap_thresh !! maximum missing-scale rows
         integer, intent(in), optional :: min_length !! minimum ridge length
         real(dp), intent(in), optional :: min_snr !! minimum peak/noise ratio

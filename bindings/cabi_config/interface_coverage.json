@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3953,
+    "array_adapters": 3965,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5259,
-    "python": 5145,
+    "exports": 5271,
+    "python": 5157,
     "scalar": 1192
   },
   "procedures": [
@@ -29073,6 +29073,78 @@
       "module": "scifort_signal_convolution_nd_bridge",
       "procedure": "correlate_nd_rr",
       "python": "signal_convolution_nd.correlate_nd_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_cwt_complex_wavelet_complex",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "cwt_complex_wavelet_complex",
+      "python": "signal_cwt_peaks.cwt_complex_wavelet_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_cwt_complex_wavelet_real",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "cwt_complex_wavelet_real",
+      "python": "signal_cwt_peaks.cwt_complex_wavelet_real"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_cwt_morlet2_complex",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "cwt_morlet2_complex",
+      "python": "signal_cwt_peaks.cwt_morlet2_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_cwt_morlet2_real",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "cwt_morlet2_real",
+      "python": "signal_cwt_peaks.cwt_morlet2_real"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_cwt_ricker",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "cwt_ricker",
+      "python": "signal_cwt_peaks.cwt_ricker"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_cwt_wavelet",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "cwt_wavelet",
+      "python": "signal_cwt_peaks.cwt_wavelet"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_find_peaks_cwt",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "find_peaks_cwt",
+      "python": "signal_cwt_peaks.find_peaks_cwt"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_find_peaks_cwt_complex_complex",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "find_peaks_cwt_complex_complex",
+      "python": "signal_cwt_peaks.find_peaks_cwt_complex_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_find_peaks_cwt_complex_real",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "find_peaks_cwt_complex_real",
+      "python": "signal_cwt_peaks.find_peaks_cwt_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_find_peaks_cwt_magnitude",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "find_peaks_cwt_magnitude",
+      "python": "signal_cwt_peaks.find_peaks_cwt_magnitude"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_morlet2_wavelet",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "morlet2_wavelet",
+      "python": "signal_cwt_peaks.morlet2_wavelet"
+    },
+    {
+      "array_adapter": "scifort_signal_cwt_peaks_ricker_wavelet",
+      "module": "scifort_signal_cwt_peaks_bridge",
+      "procedure": "ricker_wavelet",
+      "python": "signal_cwt_peaks.ricker_wavelet"
     },
     {
       "array_adapter": "scifort_signal_czt_czt_complex",

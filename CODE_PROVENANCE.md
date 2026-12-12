@@ -1,3 +1,20 @@
+## Wavelet interface and optional-array maintenance (2026-12-12)
+
+The generated C/Python interfaces, scalar-driven allocated callback protocol,
+function-result capacity protocol, Python facade and interface regression tests
+are original MIT maintenance code. No new third-party numerical source was
+imported. The existing SciPy BSD-3-Clause adaptation and ridge-detection citations
+for `src/signal_cwt_peaks.f90` remain applicable; its notices are retained.
+
+Explicit presence branches at five native `max_distances` forwarding calls
+preserve absence without constructing an absent array descriptor. A standalone
+checked executable and GDB reproduced a gfortran 17.0.0 20261129 Windows crash
+at the real ridge-call boundary before this change. The wavelet formulas, ridge
+algorithm, parameter defaults and index conventions remain unchanged. The
+source also receives shape documentation and recursive procedure qualifiers.
+The five existing native wavelet regressions and focused C/Python paths validate
+present and absent optional inputs in checked and optimized configurations.
+
 ## Python required-input keyword boundaries
 
 The Python signature emission change and its independent affine/scalar fixtures

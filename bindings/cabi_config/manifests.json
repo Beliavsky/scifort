@@ -635,5 +635,6 @@
   "signal_periodic.json",
   "czt_plan_ownership.json",
   "signal_czt.json",
-  "signal_czt_nd.json"
+  "signal_czt_nd.json",
+  "signal_cwt_peaks.json"
 ]
