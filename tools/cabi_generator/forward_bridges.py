@@ -30,6 +30,7 @@ import forward_dispatch
 import forward_polymorphic
 import forward_owned_results
 import forward_ownership
+import forward_optional_arrays
 
 
 def comment(value):
@@ -77,7 +78,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -322,6 +323,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         raise ValueError('bridge arguments must have distinct names')
     if name in {a['name'] for a in args}:
         raise ValueError('bridge procedure name must differ from its dummy arguments')
+    optional_copies=forward_optional_arrays.prepare(entry,args,config,dtype)
     docs=entry['argument_docs'];shapes=entry['shapes']
     if not isinstance(docs,dict) or set(docs)!={a['name'] for a in args}:
         raise ValueError('argument_docs must describe every bridge argument exactly')
@@ -336,6 +338,17 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             generate.identifier(dim)
             if dim in {a['name'] for a in args}:raise ValueError('dimensions must not shadow arguments')
             definitions.setdefault(dim,(arg['name'],axis))
+    minimums=entry.get('dimension_minimums',{})
+    if (not isinstance(minimums,dict) or ('dimension_minimums' in entry and not minimums)
+            or set(minimums)-set(definitions)
+            or any(type(v) is not int or not 0<=v<2**31 for v in minimums.values())):
+        raise ValueError('dimension_minimums needs known dimensions and nonnegative C integer limits')
+    if minimums and dispatch:
+        raise ValueError('dimension_minimums currently requires fixed-rank arrays')
+    for dim in minimums:
+        argument=next(a for a in args if a['name']==definitions[dim][0])
+        if argument['optional']:
+            raise ValueError('dimension minimum must be defined by a required array')
     heading='    recursive subroutine '+name+'('+','.join(a['name'] for a in args)
     if len(heading)>96:
         parts=[];line='    recursive subroutine '+name+'('
@@ -349,12 +362,12 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     for arg,reason in omitted.items():lines+=['        !! Native optional '+arg+' is absent: '+reason]
     for dim,(arg,axis) in definitions.items():
         lines+=['        !! @dimension '+dim+' = size('+arg+','+str(axis)+')',
-                '        !! @require '+dim+' >= 0']
+                '        !! @require '+dim+' >= '+str(minimums.get(dim,0))]
     for note in entry.get('notes',[]):lines.append('        !! '+comment(note))
     for arg in args:
         lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
                                  shapes.get(arg['name']),required=arg['name']==status))
-    lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']+preconditions['declarations']
+    lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']+preconditions['declarations']+optional_copies['declarations']
     temporary='fb_result'
     if character_result:
         lines+=['        '+character_result['native_type']+' :: '+temporary]
@@ -409,8 +422,14 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         for axis,extent in enumerate(extents,1):
             lines+=[indent+'if (size('+arg+','+str(axis)+')/='+str(extent)+') return']
         if optional:lines+=['        end if']
+    if minimums:
+        lines+=['        '+status+'='+str(config['invalid_status'])]
+        for dim,minimum in minimums.items():
+            arg,axis=definitions[dim]
+            lines+=['        if (size('+arg+','+str(axis)+')<'+str(minimum)+') return']
     lines+=objects['prepare']
     lines+=preconditions['lines']
+    lines+=optional_copies['initial']
     lines+=['        '+status+'=0']
     call=(temporary+'=' if character_result or owned_result or function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
     if receiver:
@@ -418,7 +437,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     else:
         call+='fb_native_'+target+'('
         if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
-    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'])
+    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],**optional_copies['actuals'])
     if record_argument:native_actuals[record_argument]=temporary
     actuals=[n+'='+native_actuals.get(n,n) for n in names]
     if dispatch:
@@ -442,7 +461,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                     actual='fb_'+n+'_'+str(rank+offsets.get(n,0)) if n in dispatch['arrays'] else native_actuals.get(n,n)
                     lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
         lines+=['        end select']
-    elif (function or record or capacity['actuals'] or entry.get('polymorphic_inputs')) and any(a['optional'] and (a['rank'] or a['name'] in entry.get('polymorphic_inputs',{})) for a in args if a['name'] in names):
+    elif not optional_copies['actuals'] and (function or record or capacity['actuals'] or entry.get('polymorphic_inputs')) and any(a['optional'] and (a['rank'] or a['name'] in entry.get('polymorphic_inputs',{})) for a in args if a['name'] in names):
         optional_arrays=[a['name'] for a in args if a['name'] in names and a['optional'] and (a['rank'] or a['name'] in entry.get('polymorphic_inputs',{}))]
         if len(optional_arrays)>4:
             raise ValueError('presence-branch forwarding supports at most four optional inputs')

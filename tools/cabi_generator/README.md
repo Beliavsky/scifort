@@ -1,5 +1,42 @@
 # C ABI generator prototype
 
+## Many independent optional input arrays
+
+The default forwarding strategy emits explicit presence branches for up to four
+optional arrays. An entry with more independent filters can opt into:
+
+```json
+"copy_optional_arrays": {"allocation_status": 8}
+```
+
+Each present native optional input is copied using `allocate(source=...,stat=...)`
+into an invocation-local allocatable array. Absent inputs stay unallocated.
+Passing those locals to native optional nonallocatable dummies preserves absence
+under Fortran 2008 rules; allocated empty arrays remain present. This avoids
+exponential source growth and null optional-descriptor expression problems.
+Only plain read-only assumed-shape real, complex and integer inputs are allowed.
+Callbacks, runtime rank dispatch, polymorphic inputs, mutable arrays and pointer
+identity policies are rejected. Copy allocation failure returns the reviewed
+positive status before invoking native code. Local copies add memory and copy
+costs; consuming projects opt in after reviewing that tradeoff.
+
+`test_optional_array_copies.py` compiles ten independent arrays of mixed numeric
+categories and ranks 1-3. Checked/optimized Python tests exercise all 1,024
+presence combinations, including allocated empty arrays, plus concurrent calls;
+strict C11/C++11 clients also test absent versus present-empty inputs.
+
+## Nonzero forwarding dimension minimums
+
+A fixed-rank entry may add `"dimension_minimums": {"rows": 1, "cols": 2}`.
+Keys name its reviewed dimensions; limits must be nonnegative signed C integer
+values, and each dimension must be defined by a required array. The generator
+emits matching `@require` annotations and checks those extents before invoking
+native code. Configure the same minimums in the C manifest. Unknown dimensions,
+optional dimension providers and runtime dispatch are rejected. Defaults remain
+zero for existing entries. `test_forward_dimension_minimums.py` verifies matched
+annotations, rejection of invalid policies, empty/undersized input guards and
+checked/optimized native Fortran/C11/C++11/Python integration.
+
 ## Shared ownership across native providers
 
 Separately generated consumers can share one ownership registry:

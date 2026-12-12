@@ -1,3 +1,12 @@
+## 2026-12-12 - Scalable optional-array and minimum-dimension generation
+
+- Add reviewed local copies for many independent optional numeric arrays,
+  preserving absent versus present-empty inputs without exponential branching.
+- Add fixed-rank dimension minimums with matching structured annotations and
+  runtime guards before native evaluation.
+- Add checked/optimized native Fortran, C11/C++11/Python, all 1,024 ten-array
+  presence combinations, concurrency and policy-rejection tests.
+
 ## 2026-12-12 - Complete native LTI simulation and balanced-result interfaces
 
 - Generate all 70 standalone continuous/discrete SS, TF, ZPK and SOS simulation
