@@ -1,3 +1,11 @@
+## 2026-12-12 - Generated character-result enums
+
+- Add configured integer transport for fixed-length native character function
+  results, including public generic specifics and typed-prefix declarations.
+- Preserve native failures; reject unknown labels, unsupported ownership and
+  invalid enum policies without exposing native string descriptors.
+- Validate independent checked/optimized C11, C++11 and Python clients.
+
 ## 2026-12-12 - Multidimensional ShortTimeFFT interfaces
 
 - Add 134 generated multidimensional methods and 10 public component getters,

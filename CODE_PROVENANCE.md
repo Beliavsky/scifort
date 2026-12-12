@@ -1,3 +1,10 @@
+## Generated fixed-length character-result enums
+
+The declaration inspection, reviewed enum conversion and independent fixtures
+are original MIT interface code. They call original providers without copying
+numerical implementations or exposing compiler character descriptors. Label
+meanings and integer mappings belong to consuming-project configuration.
+
 ## Generated multidimensional ShortTimeFFT interfaces
 
 The additional 134 multidimensional methods, 10 public-component getters,

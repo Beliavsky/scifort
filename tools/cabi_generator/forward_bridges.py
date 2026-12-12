@@ -25,6 +25,7 @@ import forward_objects
 import forward_methods
 import fortran_lines
 import forward_properties
+import forward_character
 
 
 def comment(value):
@@ -72,7 +73,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -236,6 +237,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     function=isinstance(node,F.Function_Subprogram)
     result=None
     record=None
+    character_result=None
+    if 'character_result' in entry and (not function or 'result_record' in entry):
+        raise ValueError('character_result requires a scalar function without result_record')
     if function:
         suffix=node.content[0].items[3]
         if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
@@ -253,7 +257,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                             for stmt in walk(spec)):
                 raise ValueError('typed-prefix results cannot have separate ownership or shape attributes')
             result=dict(type=str(types[0]).lower(),rank=0,shape='',attributes=[])
-            dtype(result,config['kind_name'])
+            if 'character_result' not in entry:dtype(result,config['kind_name'])
         if 'result_record' in entry:
             if native_status or 'result_argument' in entry:
                 raise ValueError('record results cannot combine native status arguments or result_argument')
@@ -262,6 +266,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             result=None
         else:
             result=dict(result)
+        if 'character_result' in entry:
+            character_result=forward_character.prepare(entry['character_result'],result)
+            result=dict(result,type='integer')
         if result and set(result['attributes'])-{'allocatable'}:
             raise ValueError('function results may only use allocatable ownership')
         if result and result['rank'] and (result['shape'].replace(' ','')!=','.join(':' for _ in range(result['rank']))
@@ -322,12 +329,15 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                                  shapes.get(arg['name']),required=arg['name']==status))
     lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']
     temporary='fb_result'
+    if character_result:
+        lines+=['        '+character_result['native_type']+' :: '+temporary]
     if record:lines+=record['declarations']
     if result and result['rank']:
         lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
                 '('+','.join(':' for _ in range(result['rank']))+')']
         lines+=['        '+result['name']+'=0']
     initial=list(capacity['initial'])
+    if character_result:initial+=['        '+result['name']+'=0']
     if completion:initial+=['        '+completion['argument']+'=-1']
     for n,reason in initialized.items():
         initial+=['        !! Zero-initialized native inout: '+comment(reason),'        '+n+'=0']
@@ -364,7 +374,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if optional:lines+=['        end if']
     lines+=objects['prepare']
     lines+=['        '+status+'=0']
-    call=(temporary+'=' if function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
+    call=(temporary+'=' if character_result or function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
     if receiver:
         call+=objects['actuals'][receiver]+'%'+target+'('
     else:
@@ -417,6 +427,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 '        if (.not.allocated('+temporary+')) return',
                 '        if (any(shape('+result['name']+')/=shape('+temporary+'))) return',
                 '        '+result['name']+'='+temporary,'        '+status+'=0']
+    if character_result:
+        lines+=forward_character.finish(character_result,temporary,result['name'],status,config['invalid_status'])
     if callbacks['adapters']:
         lines+=['        if (fb_callback_failure/=0) then','            '+status+'=fb_callback_failure','            return','        end if']
     if record:lines+=record['finish']

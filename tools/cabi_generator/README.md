@@ -1,5 +1,23 @@
 # C ABI generator prototype
 
+## Fixed-length character function results
+
+A forwarding entry may set `character_result: {"choices": {"label": 0}}` to
+copy a fixed-length scalar default-character function result into a configured
+integer code. `result_argument` names the integer output, defaulting to `value`.
+The exact native declaration is inspected, including typed-prefix results and
+selected public generic specifics. Deferred/assumed lengths, character arrays,
+allocated/pointer results and numeric results are rejected by this protocol.
+Choices must be unique printable ASCII strings without trailing blanks, fit the
+declared length and have distinct signed C-int codes. Unknown native labels
+return the configured invalid status and a zero output. Native failure status
+is preserved before label conversion. Optional arguments retain native presence.
+No native character descriptor or compiler string representation crosses C.
+
+`test_forward_character.py` compiles independent checked/optimized providers and
+C11/C++11/Python clients, including quoted labels, integer limits, unknown values,
+native failures, concurrent calls and invalid policy/declaration rejection.
+
 ## Public owned-component queries and long record statements
 
 Forwarding configurations may add a nonempty `properties` list. Each entry
