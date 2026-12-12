@@ -33,6 +33,7 @@ import forward_ownership
 import forward_optional_arrays
 import forward_scalar_limits
 import forward_logical_inputs
+import forward_independent_ranks
 
 
 def comment(value):
@@ -197,9 +198,10 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             raise ValueError('mutable objects require bridge-validated capacities for allocated outputs')
     dispatch=entry.get('rank_dispatch')
     dispatch_optional=set();dispatch_fixed={}
+    dispatch_independent={}
     assumed={a['name'] for a in args if a.get('assumed_rank')}
     if dispatch is not None:
-        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets','optional_arrays','fixed_ranks'}!={'arrays','minimum_rank','maximum_rank'}
+        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets','optional_arrays','fixed_ranks','independent_arrays'}!={'arrays','minimum_rank','maximum_rank'}
                 or not isinstance(dispatch['arrays'],dict) or set(dispatch['arrays'])!=assumed or not assumed
                 or type(dispatch['minimum_rank']) is not int or type(dispatch['maximum_rank']) is not int
                 or not 0<=dispatch['minimum_rank']<=dispatch['maximum_rank']<=15 or 'ranks' in entry):
@@ -218,6 +220,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if isinstance(node,F.Function_Subprogram):raise ValueError('rank_dispatch currently requires a subroutine')
         if 'optional_arrays' in dispatch or 'fixed_ranks' in dispatch:
             dispatch_optional,dispatch_fixed=forward_dispatch.prepare(dispatch,args)
+        dispatch_independent=forward_independent_ranks.prepare(dispatch,args)
     ranks=entry.get('ranks',{})
     if not isinstance(ranks,dict) or set(ranks)-{a['name'] for a in args if a.get('assumed_rank')}:
         raise ValueError('ranks must select only original assumed-rank arguments')
@@ -429,13 +432,15 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if record:lines+=record['initial']
     if dispatch:
         lines+=['        integer :: fb_rank']
+        lines+=['        integer :: '+forward_independent_ranks.variable(n) for n in dispatch_independent]
         for a in args:
             if not a.get('runtime_array'):continue
             n=a['name'];typ=dtype(a,config['kind_name'])
             if typ!='logical':lines+=['        type(c_ptr) :: fb_address_'+n]
             lines+=['        '+typ+', target :: fb_dummy_'+n+'(1)']
+            rule=dispatch_independent.get(n,dispatch)
             base_ranks=([dispatch['minimum_rank']] if n in dispatch_fixed else
-                        range(dispatch['minimum_rank'],dispatch['maximum_rank']+1))
+                        range(rule['minimum_rank'],rule['maximum_rank']+1))
             for base_rank in base_ranks:
                 rank=forward_dispatch.rank(dispatch,n,base_rank)
                 extents='('+','.join(':' for _ in range(rank))+')' if rank else ''
@@ -449,9 +454,14 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         first=next(iter(dispatch['arrays'].values()))
         lines+=['        fb_rank=size('+first+')'+('-('+str(offsets[next(iter(dispatch['arrays']))])+')' if offsets.get(next(iter(dispatch['arrays'])),0) else ''),
                 '        if (fb_rank<'+str(dispatch['minimum_rank'])+'.or.fb_rank>'+str(dispatch['maximum_rank'])+') return']
+        for n,rule in dispatch_independent.items():
+            variable=forward_independent_ranks.variable(n)
+            lines+=['        '+variable+'=size('+dispatch['arrays'][n]+')',
+                '        if ('+variable+'<'+str(rule['minimum_rank'])+'.or.'+variable+'>'+str(rule['maximum_rank'])+') return']
         for n,shape in dispatch['arrays'].items():
             shifted=('+'+str(offsets[n]) if offsets.get(n,0)>0 else str(offsets[n]) if offsets.get(n,0)<0 else '')
-            expected=str(dispatch_fixed[n]) if n in dispatch_fixed else 'fb_rank'+shifted
+            expected=(forward_independent_ranks.variable(n) if n in dispatch_independent else
+                      str(dispatch_fixed[n]) if n in dispatch_fixed else 'fb_rank'+shifted)
             checks=['        if (size('+shape+')/='+expected+') return',
                     '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return']
             if next(a for a in args if a['name']==n)['type']!='logical':
@@ -492,6 +502,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
             lines+=['        case ('+str(rank)+')']
             for n,shape in dispatch['arrays'].items():
+                if n in dispatch_independent:continue
                 native_rank=forward_dispatch.rank(dispatch,n,rank)
                 if next(a for a in args if a['name']==n)['type']=='logical':
                     bounds=','.join('1:'+shape+'('+str(i+1)+')' for i in range(native_rank))
@@ -501,7 +512,10 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 if n in dispatch_optional:
                     lines+=['            if (present('+n+')) '+pointer]
                 else:lines+=['            '+pointer]
-            if dispatch_optional or dispatch_fixed:
+            if dispatch_independent:
+                lines+=forward_independent_ranks.emit(dispatch,dispatch_independent,rank,
+                                                      args,names,native_actuals,call)
+            elif dispatch_optional or dispatch_fixed:
                 options=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
                 selected=dict(native_actuals,**{n:'fb_'+n+'_'+str(forward_dispatch.rank(dispatch,n,rank))
                     for n in dispatch['arrays']})
@@ -555,7 +569,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if objects['commit']:
         lines+=['        if ('+status+'==0) then',*['    '+s for s in objects['commit']],
                 '        end if']
-    if callbacks['adapters']:lines+=['    contains',*callbacks['adapters']]
+    helpers=(forward_independent_ranks.helper(dispatch,dispatch_independent,args,names,
+                native_actuals,call,dtype,config['kind_name']) if dispatch_independent else [])
+    if callbacks['adapters'] or helpers:lines+=['    contains',*callbacks['adapters'],*helpers]
     lines+=['    end subroutine '+name]
     lines=fortran_lines.fold(lines)
     return lines,(None if receiver else target),record,callbacks,objects

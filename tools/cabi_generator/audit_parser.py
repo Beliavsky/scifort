@@ -2,7 +2,8 @@
 """Non-executable syntax projection for inventory and reviewed forwarding interfaces.
 
 Projected numerical bodies must never be emitted or compiled. The C emitter
-continues to require an ordinary, directly parsed F2008 provider or bridge.
+does not use this projection: public interfaces require directly parsed F2008
+syntax, with a separate explicit opt-in for omitting internal implementations.
 """
 from __future__ import annotations
 import re

@@ -18,6 +18,7 @@ from fparser.two.utils import FortranSyntaxError, walk
 import explicit_arrays
 import generation_cache
 import constant_exports
+import public_interfaces
 
 VERSION = "0.3.0"
 
@@ -28,10 +29,13 @@ def identifier(value):
     return value
 
 
-def public_api(path, module_name, *, tree=None, specifics=None):
+def public_api(path, module_name, *, tree=None, specifics=None, omit_internal_implementations=None):
     """Read an AST; never infer a procedure signature from its implementation."""
     if tree is None:
-        tree = generation_cache.parse_source(path)
+        tree = (public_interfaces.parse(Path(path),module_name,omit_internal_implementations)
+                if omit_internal_implementations is not None else generation_cache.parse_source(path))
+    elif omit_internal_implementations is not None:
+        raise ValueError('internal implementation omission cannot replace a supplied syntax tree')
     modules = [m for m in walk(tree, F.Module)
                if str(m.content[0].items[1]).lower() == module_name]
     if len(modules) != 1:
@@ -71,6 +75,10 @@ def public_api(path, module_name, *, tree=None, specifics=None):
     names = {name for name in procedures if access.get(name, default) == "public"}
     names.update(name for name, mode in access.items() if mode == "public")
     api = {name: procedures.get(name) for name in sorted(names)}
+    if omit_internal_implementations is not None and any(
+            name not in api or not isinstance(api[name],(F.Function_Subprogram,F.Subroutine_Subprogram))
+            for name in omit_internal_implementations):
+        raise ValueError('only public module procedures may opt into internal implementation omission')
     specifics = {} if specifics is None else specifics
     if not isinstance(specifics, dict):
         raise ValueError('generic_specifics must map public generic names to local procedures')
@@ -143,7 +151,7 @@ def _generate(config, root):
     required = {"schema_version", "source", "module", "kind_module", "kind_name",
                 "wrapper_module", "header_guard", "functions", "excluded", "outputs",
                 "argument_docs"}
-    if (not isinstance(config, dict) or set(config) - {"subroutines", "array_functions", "generic_specifics", "constants", "opaque_releases"} != required
+    if (not isinstance(config, dict) or set(config) - {"subroutines", "array_functions", "generic_specifics", "constants", "opaque_releases", "omit_internal_implementations"} != required
             or type(config["schema_version"]) is not int or config["schema_version"] not in (1, 2)):
         raise ValueError(f"schema versions 1/2 require these fields (plus optional subroutines): {sorted(required)}")
     default_array_style = "pointer" if config["schema_version"] == 1 else "explicit"
@@ -175,7 +183,11 @@ def _generate(config, root):
             raise ValueError(f'{key} must be an object')
     if not isinstance(config.get("generic_specifics", {}), dict):
         raise ValueError("generic_specifics must be an object")
-    api = public_api(source, config["module"], specifics=config.get("generic_specifics"))
+    if ('omit_internal_implementations' in config
+            and not isinstance(config['omit_internal_implementations'],list)):
+        raise ValueError('omit_internal_implementations requires reviewed procedure names')
+    api = public_api(source, config["module"], specifics=config.get("generic_specifics"),
+                    omit_internal_implementations=config.get('omit_internal_implementations'))
     selected, excluded = config["functions"], config["excluded"]
     subroutines = config.get("subroutines", {})
     array_functions = config.get('array_functions', {})

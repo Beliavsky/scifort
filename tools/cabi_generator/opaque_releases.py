@@ -57,7 +57,8 @@ def entries(config,root):
     for path,owner in refs:
         generate.generate(owner,root)
         source=(root/owner['source']).resolve()
-        api=generate.public_api(source,owner['module'],specifics=owner.get('generic_specifics'))
+        api=generate.public_api(source,owner['module'],specifics=owner.get('generic_specifics'),
+                               omit_internal_implementations=owner.get('omit_internal_implementations'))
         rows=explicit_arrays.prepare(owner,api,generate.identifier,source.read_text(encoding='utf-8').splitlines())
         for row in rows:
             symbol=row['policy']['symbol']

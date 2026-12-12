@@ -51,7 +51,8 @@ def prepare(policy, root, py_name):
             source = (root/config['source']).resolve()
             protected.update({manifest, source, *((root/p).resolve() for p in config['outputs'].values())})
             protected.update(generate.explicit_arrays.opaque_releases.protected_paths(config,root))
-            api = generate.public_api(source, config['module'], specifics=config.get('generic_specifics'))
+            api = generate.public_api(source, config['module'], specifics=config.get('generic_specifics'),
+                                      omit_internal_implementations=config.get('omit_internal_implementations'))
             entries = generate.explicit_arrays.prepare(config, api, generate.identifier,
                                                        source.read_text(encoding='utf-8').splitlines(), root=root)
             entries += generate.constant_exports.prepare(config,api,generate.identifier,source)

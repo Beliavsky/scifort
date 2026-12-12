@@ -1,5 +1,52 @@
 # C ABI generator prototype
 
+## Independently ranked arrays
+
+A `rank_dispatch` policy may select one additional required numeric array with
+an independent rank interval:
+
+```json
+"rank_dispatch": {
+  "arrays": {"values": "values_shape", "gradient": "gradient_shape", "source": "source_shape"},
+  "minimum_rank": 0,
+  "maximum_rank": 14,
+  "rank_offsets": {"gradient": 1},
+  "independent_arrays": {"source": {"minimum_rank": 0, "maximum_rank": 15}}
+}
+```
+
+The first array still defines the base rank. The independent array cannot be
+the first array, optional, logical, fixed-rank or offset-ranked. It must be a
+required numeric input or output; native `contiguous`/`target` attributes are
+permitted. Every shape vector, rank interval and buffer product is validated
+before pointer association. Empty extents and rank-zero scalars retain the
+existing transport rules; native mathematical restrictions still apply.
+
+Generated internal Fortran helpers forward the related arrays as assumed-rank
+arguments and select the independent rank separately. Native call sites grow
+with the independent interval rather than the Cartesian product of both
+intervals. Descriptors remain entirely inside Fortran. C continues to receive
+flat buffers, explicit lengths and shape vectors, with no descriptor ABI.
+
+The generated helper uses Fortran 2018 internally. Its C manifest must opt into
+`"omit_internal_implementations": ["public_wrapper_name"]` for every wrapper
+containing such helpers. This parsing mode blanks only the selected public
+module procedure's internal implementation part, preserving original public
+declarations, documentation and physical line spans. Every selected parent
+must have an internal part and a named END statement. Missing/nonpublic parents,
+duplicate names and source includes/preprocessing are rejected. Public syntax
+is still parsed directly as Fortran 2008; unsupported public declarations remain
+errors. This is separate from the audit parser's numerical syntax projection.
+The original complete source, including the internal helper, must compile in
+every integration test; the interface-reading text is never compiled or emitted.
+There is no automatic fallback to this mode.
+
+`test_independent_rank_dispatch.py` compiles checked/optimized Fortran, C11,
+C++11 and Python clients. It exercises all 240 combinations of source ranks
+0..15 and destination ranks 0..14, related derivative ranks, optional inputs,
+empty arrays, invalid ranks/products, protected complex outputs, concurrency,
+bounded generated call counts and strict public-interface parsing/line spans.
+
 ## Required logical array inputs
 
 A forwarding entry can review a fixed-rank default-logical input with

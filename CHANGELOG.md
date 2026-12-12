@@ -1,3 +1,16 @@
+## 2026-12-12 - Independent rank-dispatch foundation for ND splines
+
+- Add one independently ranked numeric array alongside related-rank arrays,
+  preserving all reviewed rank combinations through internal Fortran helpers.
+- Keep generated native call sites linear in the rank interval and keep all
+  descriptors inside Fortran; C retains flat buffers and explicit shape vectors.
+- Add explicit internal-implementation omission for interface parsing, preserving
+  public declarations and source spans; unsupported public syntax still fails.
+- Check 240 rank combinations, optional inputs, empty arrays, invalid buffers,
+  protected outputs, concurrency, strict parsing and C11/C++11 clients with
+  checked and optimized compilers. The 65-method ND-spline integration remains
+  in progress; this entry records the reusable generator foundation only.
+
 ## 2026-12-12 - Generated spatial, symmetric-IIR and Whittaker interfaces
 
 - Generate all 30 spatial-filter, eight symmetric-IIR and one Whittaker-Henderson
