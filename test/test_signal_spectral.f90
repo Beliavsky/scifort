@@ -3,6 +3,7 @@
 program test_signal_spectral
     use, intrinsic :: ieee_arithmetic, only : ieee_is_nan, ieee_value, ieee_quiet_nan
     use scifort_signal
+    use scifort_signal_spectral, only : spectral_named_window
     implicit none
 
     type(spectral_result) :: p, q

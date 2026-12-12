@@ -1,3 +1,8 @@
+## 2026-12-12 - Explicit spectral test helper import
+
+- Import spectral_named_window from its defining module in the spectral test,
+  giving its direct helper calls an explicit interface during fpm compilation.
+
 ## 2026-12-12 - Python filter-design convenience methods
 
 - Add automatically sized Python methods for designs, prototypes, order
