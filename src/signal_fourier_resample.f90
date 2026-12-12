@@ -177,9 +177,15 @@ contains
                 present(window_function) .or. present(complex_window_function)) then
             allocate(bin_weights(nx))
             if (present(window)) then
-                win = spectral_named_window(trim(window),nx,st, &
-                    parameter=window_parameter, parameter2=window_parameter2, &
-                    coefficients=window_coefficients, fftbins=.true.)
+                ! Omit an absent array descriptor at the allocated-result boundary.
+                if (present(window_coefficients)) then
+                    win = spectral_named_window(trim(window),nx,st, &
+                        parameter=window_parameter, parameter2=window_parameter2, &
+                        coefficients=window_coefficients, fftbins=.true.)
+                else
+                    win = spectral_named_window(trim(window),nx,st, &
+                        parameter=window_parameter, parameter2=window_parameter2, fftbins=.true.)
+                end if
                 if (st /= spectral_status_success) return
                 ! SciPy's fftshift of the periodic window, FFT bin order.
                 do k = 0, nx-1

@@ -1,3 +1,13 @@
+## Named resampling-window call boundaries
+
+The explicit coefficient-presence branches and native regression are original
+MIT maintenance code. A checked GNU Fortran 17.0.0 20261129 Windows executable
+reproduced an absent-descriptor access violation in the allocated named-window
+call. Omitting the absent keyword avoids that call-lowering failure. No numerical
+formula, coefficient, external source or dependency is introduced. Tests use
+constant Fourier spectra, the sample-time formula and agreement of the existing
+Kaiser parameterizations.
+
 ## Portable signal utility call boundaries
 
 The explicit optional-array presence branches, recursive call-chain declarations,

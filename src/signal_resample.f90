@@ -319,9 +319,15 @@ contains
                 present(window_coefficients)) then
             ! FIR prototype with a caller-parameterized symmetric window.
             ! Preserve the previous (unparameterized) Kaiser implementation.
-            win = spectral_named_window(window, 2*half+1, st, &
-                parameter=window_parameter, parameter2=window_parameter2, &
-                coefficients=window_coefficients, fftbins=.false.)
+            ! Omit an absent array descriptor at the allocated-result boundary.
+            if (present(window_coefficients)) then
+                win = spectral_named_window(window, 2*half+1, st, &
+                    parameter=window_parameter, parameter2=window_parameter2, &
+                    coefficients=window_coefficients, fftbins=.false.)
+            else
+                win = spectral_named_window(window, 2*half+1, st, &
+                    parameter=window_parameter, parameter2=window_parameter2, fftbins=.false.)
+            end if
             if (st /= spectral_status_success) return
             deallocate(taps)
             allocate(taps(2*half+1))

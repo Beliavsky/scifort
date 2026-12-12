@@ -1,3 +1,10 @@
+## 2026-12-12 - Named resampling windows with absent coefficients
+
+- Omit absent optional coefficient descriptors explicitly when Fourier and
+  polyphase resampling request allocated named-window results.
+- Add native real/complex, batched-timestamp and parameterized-Kaiser regressions.
+- Preserve native formulas, public signatures and status conventions.
+
 ## 2026-12-12 - Signal utility array contracts
 
 - Document 305 assumed-shape dummy arrays across multirate/Fourier resampling,
