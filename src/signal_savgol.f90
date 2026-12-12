@@ -219,10 +219,12 @@ contains
     end function make_savgol_kernel
 
     recursive subroutine apply_savgol_real(x, kernel, exterior, y)
-        real(dp), intent(in) :: x(:) !! input channel, length kernel%n
+        !! n = kernel%n >= 1; x and y each contain n samples.
+        !! The reviewed kernel supplies the center and interpolated-edge weights.
+        real(dp), intent(in) :: x(:) !! shape (n); input channel
         type(savgol_kernel), intent(in) :: kernel !! precomputed polynomial weights
         real(dp), intent(in) :: exterior !! constant extension value
-        real(dp), intent(out) :: y(:) !! filtered output with the same length as x
+        real(dp), intent(out) :: y(:) !! shape (n); filtered channel
         real(dp) :: value
         integer :: i, j, idx, n, nw, half
 
@@ -269,10 +271,12 @@ contains
     end subroutine apply_savgol_real
 
     recursive subroutine apply_savgol_complex(x, kernel, exterior, y)
-        complex(dp), intent(in) :: x(:) !! complex input channel
+        !! n = kernel%n >= 1; x and y each contain n samples.
+        !! The reviewed kernel supplies the center and interpolated-edge weights.
+        complex(dp), intent(in) :: x(:) !! shape (n); input channel
         type(savgol_kernel), intent(in) :: kernel !! precomputed polynomial weights
         complex(dp), intent(in) :: exterior !! complex constant extension
-        complex(dp), intent(out) :: y(:) !! filtered output with the same length as x
+        complex(dp), intent(out) :: y(:) !! shape (n); filtered channel
         complex(dp) :: value
         integer :: i, j, idx, n, nw, half
 
@@ -326,8 +330,14 @@ contains
     ! already-contiguous storage; no C code or external library is used.
     ! dp corresponds to the interoperable C double kind on supported targets.
     recursive subroutine savgol_filter_nd_real(x, y, window_length, polyorder, deriv, delta, mode, cval, status, axis)
-        real(dp), intent(in), target, contiguous :: x(..) !! input array, ranks 1 through 15
-        real(dp), intent(out), target, contiguous :: y(..) !! output, same shape as x
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! The filtered output has exactly the input shape.
+        real(dp), intent(in), target, contiguous :: x(..) !! shape (dims); input samples
+        real(dp), intent(out), target, contiguous :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: window_length !! number of samples in a fitting window
         integer, intent(in) :: polyorder !! fitting polynomial degree
         integer, intent(in), optional :: deriv !! derivative order, default zero
@@ -385,8 +395,14 @@ contains
     end subroutine savgol_filter_nd_real
 
     recursive subroutine savgol_filter_nd_complex(x, y, window_length, polyorder, deriv, delta, mode, cval, status, axis)
-        complex(dp), intent(in), target, contiguous :: x(..) !! complex input, ranks 1 through 15
-        complex(dp), intent(out), target, contiguous :: y(..) !! output, same shape as x
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! The filtered output has exactly the input shape.
+        complex(dp), intent(in), target, contiguous :: x(..) !! shape (dims); input samples
+        complex(dp), intent(out), target, contiguous :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: window_length !! number of samples in a fitting window
         integer, intent(in) :: polyorder !! fitting polynomial degree
         integer, intent(in), optional :: deriv !! derivative order, default zero
@@ -445,7 +461,12 @@ contains
     end subroutine savgol_filter_nd_complex
 
     recursive function savgol_filter_real_1d(x, window_length, polyorder, deriv, delta, mode, cval, status) result(y)
-        real(dp), intent(in) :: x(:) !! rank-1 input array
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! The filtered output has exactly the input shape.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
         integer, intent(in), optional :: deriv !! derivative order
@@ -461,7 +482,12 @@ contains
     end function savgol_filter_real_1d
 
     recursive function savgol_filter_real_2d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
-        real(dp), intent(in) :: x(:,:) !! rank-2 input array
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! The filtered output has exactly the input shape.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
         integer, intent(in), optional :: deriv !! derivative order
@@ -478,7 +504,12 @@ contains
     end function savgol_filter_real_2d
 
     recursive function savgol_filter_real_3d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! rank-3 input array
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! The filtered output has exactly the input shape.
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
         integer, intent(in), optional :: deriv !! derivative order
@@ -495,7 +526,12 @@ contains
     end function savgol_filter_real_3d
 
     recursive function savgol_filter_real_4d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
-        real(dp), intent(in) :: x(:,:,:,:) !! rank-4 input array
+        !! dims = shape(x); r = 4.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! The filtered output has exactly the input shape.
+        real(dp), intent(in) :: x(:,:,:,:) !! shape (dims); input samples
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
         integer, intent(in), optional :: deriv !! derivative order
@@ -512,7 +548,12 @@ contains
     end function savgol_filter_real_4d
 
     recursive function savgol_filter_complex_1d(x, window_length, polyorder, deriv, delta, mode, cval, status) result(y)
-        complex(dp), intent(in) :: x(:) !! rank-1 input array
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! The filtered output has exactly the input shape.
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
         integer, intent(in), optional :: deriv !! derivative order
@@ -528,7 +569,12 @@ contains
     end function savgol_filter_complex_1d
 
     recursive function savgol_filter_complex_2d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
-        complex(dp), intent(in) :: x(:,:) !! rank-2 input array
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! The filtered output has exactly the input shape.
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
         integer, intent(in), optional :: deriv !! derivative order
@@ -545,7 +591,12 @@ contains
     end function savgol_filter_complex_2d
 
     recursive function savgol_filter_complex_3d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
-        complex(dp), intent(in) :: x(:,:,:) !! rank-3 input array
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! The filtered output has exactly the input shape.
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
         integer, intent(in), optional :: deriv !! derivative order
@@ -562,7 +613,12 @@ contains
     end function savgol_filter_complex_3d
 
     recursive function savgol_filter_complex_4d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
-        complex(dp), intent(in) :: x(:,:,:,:) !! rank-4 input array
+        !! dims = shape(x); r = 4.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! The filtered extent is positive; unused batch extents may be zero.
+        !! For interpolation mode, the window length cannot exceed the filtered extent.
+        !! The filtered output has exactly the input shape.
+        complex(dp), intent(in) :: x(:,:,:,:) !! shape (dims); input samples
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
         integer, intent(in), optional :: deriv !! derivative order
@@ -583,7 +639,9 @@ contains
     ! Each output uses the nearest consecutive window_length observations and
     ! a weighted, centered Vandermonde QR; no normal equations are formed.
     pure recursive integer function irregular_window_start(x, at, count) result(first)
-        real(dp), intent(in) :: x(:) !! strictly increasing observation times
+        !! n = size(x); observation times are strictly increasing.
+        !! 1 <= count <= n; return the first index of the nearest consecutive window.
+        real(dp), intent(in) :: x(:) !! shape (n); local observation times
         real(dp), intent(in) :: at !! evaluation time
         integer, intent(in) :: count !! number of nearest observations
         integer :: lo, hi, mid, left, right, j, n
@@ -616,8 +674,10 @@ contains
     end function irregular_window_start
 
     recursive function irregular_savgol_weights(x, weights, at, polyorder, deriv, ok) result(coeff)
-        real(dp), intent(in) :: x(:) !! observation times for one local window
-        real(dp), intent(in) :: weights(:) !! nonnegative precision weights for this window
+        !! n = size(x); observation times are strictly increasing.
+        !! n >= 2; weights has n nonnegative entries; 0 <= polyorder < n; deriv >= 0.
+        real(dp), intent(in) :: x(:) !! shape (n); local observation times
+        real(dp), intent(in) :: weights(:) !! shape (n); relative precision weights
         real(dp), intent(in) :: at !! requested evaluation location
         integer, intent(in) :: polyorder !! fitted polynomial degree
         integer, intent(in) :: deriv !! derivative order, nonnegative
@@ -680,13 +740,17 @@ contains
     end function irregular_savgol_weights
 
     recursive function savgol_irregular_real(x, y, window_length, polyorder, deriv, weights, query, status) result(out)
-        real(dp), intent(in) :: x(:) !! strictly increasing, possibly nonuniform observation times
-        real(dp), intent(in) :: y(:) !! observed real signal, same length as x
+        !! n = size(x) = size(y) >= window_length >= 2; times are strictly increasing.
+        !! When present, weights has n nonnegative entries.
+        !! nq = size(query) when present, otherwise n; empty query vectors are permitted.
+        !! The allocated result has nq entries. This is a SciFort extension.
+        real(dp), intent(in) :: x(:) !! shape (n); observation times
+        real(dp), intent(in) :: y(:) !! shape (n); observed samples
         integer, intent(in) :: window_length !! number of nearest neighbors in each polynomial fit
         integer, intent(in) :: polyorder !! polynomial degree in [0,window_length)
         integer, intent(in), optional :: deriv !! derivative with respect to time, default zero
-        real(dp), intent(in), optional :: weights(:) !! nonnegative relative precision weights
-        real(dp), intent(in), optional :: query(:) !! output times, default x(:)
+        real(dp), intent(in), optional :: weights(:) !! shape (n); relative precisions
+        real(dp), intent(in), optional :: query(:) !! shape (nq); evaluation times
         integer, intent(out), optional :: status !! success, invalid input, or singular local fit
         real(dp), allocatable :: out(:)
         real(dp), allocatable :: weight_values(:), locations(:), coeff(:)
@@ -742,13 +806,17 @@ contains
     end function savgol_irregular_real
 
     recursive function savgol_irregular_complex(x, y, window_length, polyorder, deriv, weights, query, status) result(out)
-        real(dp), intent(in) :: x(:) !! strictly increasing, possibly nonuniform observation times
-        complex(dp), intent(in) :: y(:) !! complex observations, same length as x
+        !! n = size(x) = size(y) >= window_length >= 2; times are strictly increasing.
+        !! When present, weights has n nonnegative entries.
+        !! nq = size(query) when present, otherwise n; empty query vectors are permitted.
+        !! The allocated result has nq entries. This is a SciFort extension.
+        real(dp), intent(in) :: x(:) !! shape (n); observation times
+        complex(dp), intent(in) :: y(:) !! shape (n); observed samples
         integer, intent(in) :: window_length !! number of nearest neighbors in each polynomial fit
         integer, intent(in) :: polyorder !! polynomial degree in [0,window_length)
         integer, intent(in), optional :: deriv !! derivative with respect to time, default zero
-        real(dp), intent(in), optional :: weights(:) !! nonnegative relative precision weights
-        real(dp), intent(in), optional :: query(:) !! output times, default x(:)
+        real(dp), intent(in), optional :: weights(:) !! shape (n); relative precisions
+        real(dp), intent(in), optional :: query(:) !! shape (nq); evaluation times
         integer, intent(out), optional :: status !! success, invalid input, or singular local fit
         complex(dp), allocatable :: out(:)
         real(dp), allocatable :: weight_values(:), locations(:), coeff(:)

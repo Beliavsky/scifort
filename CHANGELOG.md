@@ -1,3 +1,13 @@
+## 2026-12-12 - Signal utility array contracts
+
+- Document 305 assumed-shape dummy arrays across multirate/Fourier resampling,
+  Hilbert transforms, detrending and Savitzky-Golay providers, including private
+  packing, stride, lane and irregular-fit helpers and abstract frequency inputs.
+- State axis conventions, output-size relationships, optional coefficient/time
+  lengths, empty-buffer behavior and callback argument meanings in native source.
+- Preserve parsed native declarations and executable statements; this is a
+  documentation-only follow-up to the reviewed call-boundary maintenance.
+
 ## 2026-12-12 - Portable signal utility call boundaries
 
 - Preserve optional-array absence explicitly at allocated/record-result calls in

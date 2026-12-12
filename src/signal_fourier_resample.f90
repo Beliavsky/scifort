@@ -24,13 +24,15 @@ module scifort_signal_fourier_resample
 
     abstract interface
         function real_frequency_window_callback(frequencies) result(weights)
+            !! nx = size(frequencies) >= 0; the result has nx entries.
             import dp
-            real(dp), intent(in) :: frequencies(:) !! FFT frequencies in cycles per sample
+            real(dp), intent(in) :: frequencies(:) !! shape (nx); FFT frequencies, cycles per sample
             real(dp) :: weights(size(frequencies)) !! one real weight per frequency bin
         end function real_frequency_window_callback
         function complex_frequency_window_callback(frequencies) result(weights)
+            !! nx = size(frequencies) >= 0; the result has nx entries.
             import dp
-            real(dp), intent(in) :: frequencies(:) !! FFT frequencies in cycles per sample
+            real(dp), intent(in) :: frequencies(:) !! shape (nx); FFT frequencies, cycles per sample
             complex(dp) :: weights(size(frequencies)) !! complex FFT-order weights
         end function complex_frequency_window_callback
     end interface
@@ -49,9 +51,11 @@ contains
     end subroutine fft_frequency_grid
 
     recursive subroutine evaluate_real_frequency_window(nx, callback, weights, status)
+        !! nx >= 1; the callback maps the FFT-order frequency grid to nx weights.
+        !! Output shape is required only on successful completion.
         integer, intent(in) :: nx !! positive FFT length
-        procedure(real_frequency_window_callback) :: callback
-        real(dp), allocatable, intent(out) :: weights(:) !! sampled real response
+        procedure(real_frequency_window_callback) :: callback !! map FFT frequencies to window weights
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (nx); allocated FFT-bin multipliers
         integer, intent(out) :: status !! zero if all sampled weights are finite
         real(dp), allocatable :: frequencies(:)
         status = fourier_resample_status_invalid_input
@@ -64,9 +68,11 @@ contains
     end subroutine evaluate_real_frequency_window
 
     recursive subroutine evaluate_complex_frequency_window(nx, callback, weights, status)
+        !! nx >= 1; the callback maps the FFT-order frequency grid to nx weights.
+        !! Output shape is required only on successful completion.
         integer, intent(in) :: nx !! positive FFT length
-        procedure(complex_frequency_window_callback) :: callback
-        complex(dp), allocatable, intent(out) :: weights(:) !! sampled complex response
+        procedure(complex_frequency_window_callback) :: callback !! map FFT frequencies to window weights
+        complex(dp), allocatable, intent(out) :: weights(:) !! shape (nx); allocated FFT-bin multipliers
         integer, intent(out) :: status !! zero if all sampled weights are finite
         real(dp), allocatable :: frequencies(:)
         status = fourier_resample_status_invalid_input
@@ -82,21 +88,30 @@ contains
     recursive function resample_complex(x, num, window, t, output_times, domain, status, &
             frequency_window, complex_window, real_input, window_function, complex_window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:) !! periodic input samples or Fourier coefficients
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nx = dims(ax); supplied FFT-bin weights contain nx entries.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! nt = size(t) >= 2 when supplied; only its first two time coordinates are used.
+        !! ntimes = num when t is present, otherwise zero, on successful completion.
+        !! num is positive; ny = num.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: num !! desired positive output sample count
         character(*), intent(in), optional :: window !! periodic spectral taper, optional
-        real(dp), intent(in), optional :: t(:) !! input time grid (first two values used)
-        real(dp), allocatable, intent(out), optional :: output_times(:) !! output grid
+        real(dp), intent(in), optional :: t(:) !! shape (nt); original sample-time coordinates
+        real(dp), allocatable, intent(out), optional :: output_times(:) !! shape (ntimes); allocated resampled time coordinates
         character(*), intent(in), optional :: domain !! time (default) or freq
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real bin weights
-        complex(dp), intent(in), optional :: complex_window(:) !! FFT-order complex weights
+        complex(dp), intent(in), optional :: complex_window(:) !! shape (nx); FFT-bin multipliers
         logical, intent(in), optional :: real_input !! internal flag for real-input folding
-        procedure(real_frequency_window_callback), optional :: window_function
-        procedure(complex_frequency_window_callback), optional :: complex_window_function
+        procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
+        procedure(complex_frequency_window_callback), optional :: complex_window_function !! map FFT frequencies to window weights
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:), spectrum(:), retained(:), bin_weights(:)
         real(dp), allocatable :: win(:), evaluated_real(:)
         complex(dp), allocatable :: evaluated_complex(:)
@@ -228,17 +243,26 @@ contains
 
     recursive function resample_real(x, num, window, t, output_times, status, frequency_window, window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:) !! periodic real samples
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nx = dims(ax); supplied FFT-bin weights contain nx entries.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! nt = size(t) >= 2 when supplied; only its first two time coordinates are used.
+        !! ntimes = num when t is present, otherwise zero, on successful completion.
+        !! num is positive; ny = num.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: num !! desired number of samples
         character(*), intent(in), optional :: window !! optional spectral taper
-        real(dp), intent(in), optional :: t(:) !! input time grid, first two entries used
-        real(dp), allocatable, intent(out), optional :: output_times(:) !! output timestamps
+        real(dp), intent(in), optional :: t(:) !! shape (nt); original sample-time coordinates
+        real(dp), allocatable, intent(out), optional :: output_times(:) !! shape (ntimes); allocated resampled time coordinates
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real bin weights
-        procedure(real_frequency_window_callback), optional :: window_function
+        real(dp), intent(in), optional :: frequency_window(:) !! shape (nx); FFT-bin multipliers
+        procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: y(:)
         complex(dp), allocatable :: z(:)
         ! Preserve absence at the allocated-result call boundary.
@@ -469,18 +493,27 @@ contains
     ! BEGIN GENERATED MULTIRATE ND WRAPPERS
     recursive function resample_nd_r2(x, num, window, t, output_times, axis, status, frequency_window, window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nx = dims(ax); supplied FFT-bin weights contain nx entries.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! nt = size(t) >= 2 when supplied; only its first two time coordinates are used.
+        !! ntimes = num when t is present, otherwise zero, on successful completion.
+        !! num is positive; ny = num.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: num !! output length along the transform axis
         character(*), intent(in), optional :: window !! periodic spectral window
-        real(dp), intent(in), optional :: t(:) !! original sample times
-        real(dp), allocatable, intent(out), optional :: output_times(:) !! resampled times
+        real(dp), intent(in), optional :: t(:) !! shape (nt); original sample-time coordinates
+        real(dp), allocatable, intent(out), optional :: output_times(:) !! shape (ntimes); allocated resampled time coordinates
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real weights
-        procedure(real_frequency_window_callback), optional :: window_function
+        real(dp), intent(in), optional :: frequency_window(:) !! shape (nx); FFT-bin multipliers
+        procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: cached_real_window(:)
         real(dp), allocatable :: y(:,:), line(:)
         integer :: a, code, sizes(2)
@@ -772,21 +805,30 @@ contains
     recursive function resample_nd_c2(x, num, window, t, output_times, domain, axis, status, frequency_window, complex_window, &
             window_function, complex_window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nx = dims(ax); supplied FFT-bin weights contain nx entries.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! nt = size(t) >= 2 when supplied; only its first two time coordinates are used.
+        !! ntimes = num when t is present, otherwise zero, on successful completion.
+        !! num is positive; ny = num.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: num !! output length along the transform axis
         character(*), intent(in), optional :: window !! periodic spectral window
-        real(dp), intent(in), optional :: t(:) !! original sample times
-        real(dp), allocatable, intent(out), optional :: output_times(:) !! resampled times
+        real(dp), intent(in), optional :: t(:) !! shape (nt); original sample-time coordinates
+        real(dp), allocatable, intent(out), optional :: output_times(:) !! shape (ntimes); allocated resampled time coordinates
         character(*), intent(in), optional :: domain !! time or freq
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real weights
-        complex(dp), intent(in), optional :: complex_window(:) !! FFT-order complex weights
-        procedure(real_frequency_window_callback), optional :: window_function
-        procedure(complex_frequency_window_callback), optional :: complex_window_function
+        real(dp), intent(in), optional :: frequency_window(:) !! shape (nx); FFT-bin multipliers
+        complex(dp), intent(in), optional :: complex_window(:) !! shape (nx); FFT-bin multipliers
+        procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
+        procedure(complex_frequency_window_callback), optional :: complex_window_function !! map FFT frequencies to window weights
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: cached_real_window(:)
         complex(dp), allocatable :: cached_complex_window(:)
         complex(dp), allocatable :: y(:,:), line(:)
@@ -1124,18 +1166,27 @@ contains
 
     recursive function resample_nd_r3(x, num, window, t, output_times, axis, status, frequency_window, window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nx = dims(ax); supplied FFT-bin weights contain nx entries.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! nt = size(t) >= 2 when supplied; only its first two time coordinates are used.
+        !! ntimes = num when t is present, otherwise zero, on successful completion.
+        !! num is positive; ny = num.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: num !! output length along the transform axis
         character(*), intent(in), optional :: window !! periodic spectral window
-        real(dp), intent(in), optional :: t(:) !! original sample times
-        real(dp), allocatable, intent(out), optional :: output_times(:) !! resampled times
+        real(dp), intent(in), optional :: t(:) !! shape (nt); original sample-time coordinates
+        real(dp), allocatable, intent(out), optional :: output_times(:) !! shape (ntimes); allocated resampled time coordinates
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real weights
-        procedure(real_frequency_window_callback), optional :: window_function
+        real(dp), intent(in), optional :: frequency_window(:) !! shape (nx); FFT-bin multipliers
+        procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: cached_real_window(:)
         real(dp), allocatable :: y(:,:,:), line(:)
         integer :: a, code, sizes(3)
@@ -1562,21 +1613,30 @@ contains
     recursive function resample_nd_c3(x, num, window, t, output_times, domain, axis, status, frequency_window, complex_window, &
             window_function, complex_window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nx = dims(ax); supplied FFT-bin weights contain nx entries.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! nt = size(t) >= 2 when supplied; only its first two time coordinates are used.
+        !! ntimes = num when t is present, otherwise zero, on successful completion.
+        !! num is positive; ny = num.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: num !! output length along the transform axis
         character(*), intent(in), optional :: window !! periodic spectral window
-        real(dp), intent(in), optional :: t(:) !! original sample times
-        real(dp), allocatable, intent(out), optional :: output_times(:) !! resampled times
+        real(dp), intent(in), optional :: t(:) !! shape (nt); original sample-time coordinates
+        real(dp), allocatable, intent(out), optional :: output_times(:) !! shape (ntimes); allocated resampled time coordinates
         character(*), intent(in), optional :: domain !! time or freq
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real weights
-        complex(dp), intent(in), optional :: complex_window(:) !! FFT-order complex weights
-        procedure(real_frequency_window_callback), optional :: window_function
-        procedure(complex_frequency_window_callback), optional :: complex_window_function
+        real(dp), intent(in), optional :: frequency_window(:) !! shape (nx); FFT-bin multipliers
+        complex(dp), intent(in), optional :: complex_window(:) !! shape (nx); FFT-bin multipliers
+        procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
+        procedure(complex_frequency_window_callback), optional :: complex_window_function !! map FFT frequencies to window weights
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: cached_real_window(:)
         complex(dp), allocatable :: cached_complex_window(:)
         complex(dp), allocatable :: y(:,:,:), line(:)

@@ -20,9 +20,14 @@ module scifort_signal_detrend
 contains
 
     recursive function detrend_real_1d(x, kind, breaks, status) result(y)
-        real(dp), intent(in) :: x(:) !! finite 1D observations
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! All extents may be zero; breakpoints are ignored for constant detrending.
+        !! nbreaks = size(breaks) >= 0 when present; linear segment starts lie in 1..dims(ax)+1.
+        !! The allocated result has exactly the input shape.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         character(len=*), intent(in), optional :: kind !! 'linear' (default) or 'constant'
-        integer, intent(in), optional :: breaks(:) !! one-based segment starts in [1,n+1]
+        integer, intent(in), optional :: breaks(:) !! shape (nbreaks); one-based linear segment starts
         integer, intent(out), optional :: status !! zero if valid, one otherwise
         real(dp), allocatable :: y(:)
 
@@ -102,9 +107,11 @@ contains
     ! Breakpoint conventions are intentionally one-based, matching the
     ! original SciFort 1D interface. SciPy's zero-based bp needs +1.
     recursive logical function valid_options(n,kind,breaks) result(ok)
+        !! n >= 0; nbreaks = size(breaks) >= 0 when supplied.
+        !! Linear segment starts lie in 1..n+1; constant detrending ignores breakpoints.
         integer, intent(in) :: n !! length along the selected axis
         character(*), intent(in), optional :: kind !! linear or constant
-        integer, intent(in), optional :: breaks(:) !! one-based segment starts
+        integer, intent(in), optional :: breaks(:) !! shape (nbreaks); one-based segment starts
         logical :: linear
 
         ok = .true.
@@ -119,9 +126,14 @@ contains
     end function valid_options
 
     recursive function detrend_complex_1d(x,kind,breaks,status) result(y)
-        complex(dp), intent(in) :: x(:) !! observations
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! All extents may be zero; breakpoints are ignored for constant detrending.
+        !! nbreaks = size(breaks) >= 0 when present; linear segment starts lie in 1..dims(ax)+1.
+        !! The allocated result has exactly the input shape.
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         character(*), intent(in), optional :: kind !! linear or constant
-        integer, intent(in), optional :: breaks(:) !! one-based breakpoints
+        integer, intent(in), optional :: breaks(:) !! shape (nbreaks); one-based linear segment starts
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
         real(dp), allocatable :: yr(:), yi(:)
@@ -167,9 +179,14 @@ contains
 
 
     recursive function detrend_real_2d(x,kind,breaks,axis,status) result(y)
-        real(dp), intent(in) :: x(:,:) !! data array
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! All extents may be zero; breakpoints are ignored for constant detrending.
+        !! nbreaks = size(breaks) >= 0 when present; linear segment starts lie in 1..dims(ax)+1.
+        !! The allocated result has exactly the input shape.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         character(*), intent(in), optional :: kind !! linear (default) or constant
-        integer, intent(in), optional :: breaks(:) !! one-based segment starts
+        integer, intent(in), optional :: breaks(:) !! shape (nbreaks); one-based linear segment starts
         integer, intent(in), optional :: axis !! one-based axis, default 2
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: y(:,:)
@@ -217,9 +234,14 @@ contains
     end function detrend_real_2d
 
     recursive function detrend_complex_2d(x,kind,breaks,axis,status) result(y)
-        complex(dp), intent(in) :: x(:,:) !! data array
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! All extents may be zero; breakpoints are ignored for constant detrending.
+        !! nbreaks = size(breaks) >= 0 when present; linear segment starts lie in 1..dims(ax)+1.
+        !! The allocated result has exactly the input shape.
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         character(*), intent(in), optional :: kind !! linear (default) or constant
-        integer, intent(in), optional :: breaks(:) !! one-based segment starts
+        integer, intent(in), optional :: breaks(:) !! shape (nbreaks); one-based linear segment starts
         integer, intent(in), optional :: axis !! one-based axis, default 2
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:,:)
@@ -269,9 +291,14 @@ contains
     end function detrend_complex_2d
 
     recursive function detrend_real_3d(x,kind,breaks,axis,status) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! data array
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! All extents may be zero; breakpoints are ignored for constant detrending.
+        !! nbreaks = size(breaks) >= 0 when present; linear segment starts lie in 1..dims(ax)+1.
+        !! The allocated result has exactly the input shape.
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         character(*), intent(in), optional :: kind !! linear (default) or constant
-        integer, intent(in), optional :: breaks(:) !! one-based segment starts
+        integer, intent(in), optional :: breaks(:) !! shape (nbreaks); one-based linear segment starts
         integer, intent(in), optional :: axis !! one-based axis, default 3
         integer, intent(out), optional :: status !! zero on success
         real(dp), allocatable :: y(:,:,:)
@@ -339,9 +366,14 @@ contains
     end function detrend_real_3d
 
     recursive function detrend_complex_3d(x,kind,breaks,axis,status) result(y)
-        complex(dp), intent(in) :: x(:,:,:) !! data array
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! All extents may be zero; breakpoints are ignored for constant detrending.
+        !! nbreaks = size(breaks) >= 0 when present; linear segment starts lie in 1..dims(ax)+1.
+        !! The allocated result has exactly the input shape.
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         character(*), intent(in), optional :: kind !! linear (default) or constant
-        integer, intent(in), optional :: breaks(:) !! one-based segment starts
+        integer, intent(in), optional :: breaks(:) !! shape (nbreaks); one-based linear segment starts
         integer, intent(in), optional :: axis !! one-based axis, default 3
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:,:,:)

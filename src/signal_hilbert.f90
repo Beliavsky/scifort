@@ -39,7 +39,10 @@ contains
     end function positive_frequency_mask
 
     recursive function hilbert(x, n, status) result(y)
-        real(dp), intent(in) :: x(:) !! real-valued input signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input and unused batch extents may be zero; selected output FFT lengths must be positive.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: n !! FFT length, truncates or zero-pads input
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:)
@@ -67,8 +70,11 @@ contains
     end function hilbert
 
     recursive function hilbert2_shape(x, n, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! two-dimensional real-valued samples
-        integer, intent(in), optional :: n(:) !! two transform lengths, optional
+        !! dims = shape(x); r = 2.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input and unused batch extents may be zero; selected output FFT lengths must be positive.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
+        integer, intent(in), optional :: n(:) !! shape (2); positive transform lengths
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: work(:,:)
@@ -124,7 +130,10 @@ contains
     end function hilbert2_shape
 
     recursive function hilbert2_square(x, n, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! real-valued two-dimensional samples
+        !! dims = shape(x); r = 2.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input and unused batch extents may be zero; selected output FFT lengths must be positive.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: n !! common FFT length for both axes
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:)

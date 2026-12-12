@@ -59,10 +59,12 @@ module scifort_signal_multirate_nd_into
 contains
 
     recursive subroutine check_shapes(x, y, axis, default_axis, a, status)
+        !! r = size(x) = size(y), 1 <= r <= 15; all extents are positive.
+        !! Only the processed axis may change extent; axes are normalized from 1..r or -r..-1.
         integer, intent(in) :: default_axis !! 1 for resample, -1 for filter/decimate
         ! Validate extent vectors before any lane is processed.
-        integer, intent(in) :: x(:) !! input dimensions
-        integer, intent(in) :: y(:) !! output dimensions
+        integer, intent(in) :: x(:) !! shape (r); input extent vector
+        integer, intent(in) :: y(:) !! shape (r); output extent vector
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out) :: a !! normalized processing axis
         integer, intent(out) :: status !! zero if shapes are compatible
@@ -82,7 +84,8 @@ contains
     end subroutine check_shapes
 
     recursive function run_lane(v, job, status) result(w)
-        complex(dp), intent(in) :: v(:) !! input complex signal lane
+        !! n = size(v) >= 1; result length is selected by the immutable job arguments.
+        complex(dp), intent(in) :: v(:) !! shape (n); one input channel
         type(multirate_job), intent(in) :: job !! fixed processing parameters
         integer, intent(out) :: status !! zero on success
         complex(dp), allocatable :: w(:)
@@ -145,9 +148,12 @@ contains
     end function run_lane
 
     recursive subroutine map_lanes(src, dst, dims, a, job, status)
-        complex(dp), intent(in) :: src(:) !! flat Fortran-order input
-        complex(dp), intent(out) :: dst(:) !! flat output staging buffer
-        integer, intent(in) :: dims(:) !! original input dimensions
+        !! r = size(dims), 1 <= r <= 15; dims are positive and 1 <= a <= r.
+        !! nin = product(dims); channels = product(dims excluding a).
+        !! nout = channels*ny, where ny >= 1 must match the selected kernel output length.
+        complex(dp), intent(in) :: src(:) !! shape (nin); column-major input samples
+        complex(dp), intent(out) :: dst(:) !! shape (nout); staged column-major output
+        integer, intent(in) :: dims(:) !! shape (r); input extents
         integer, intent(in) :: a !! positive processing axis
         type(multirate_job), intent(in) :: job !! transform arguments
         integer, intent(out) :: status !! zero only if every lane succeeds
@@ -183,8 +189,10 @@ contains
     end subroutine map_lanes
 
     recursive subroutine flatten_real(x, v)
-        real(dp), intent(in) :: x(..) !! input of any rank 1-15
-        complex(dp), allocatable, intent(out) :: v(:) !! flat complex copy
+        !! dims = shape(x); 1 <= rank(x) <= 15; zero extents are permitted.
+        !! n = size(x); the allocated result is a column-major copy on supported ranks.
+        real(dp), intent(in) :: x(..) !! shape (dims); input tensor
+        complex(dp), allocatable, intent(out) :: v(:) !! shape (n); allocated flattened samples
         select rank(x)
         ! BEGIN GENERATED FLATTEN REAL
         rank (1)
@@ -224,8 +232,10 @@ contains
     end subroutine flatten_real
 
     recursive subroutine flatten_complex(x, v)
-        complex(dp), intent(in) :: x(..) !! input of any rank 1-15
-        complex(dp), allocatable, intent(out) :: v(:) !! flat complex copy
+        !! dims = shape(x); 1 <= rank(x) <= 15; zero extents are permitted.
+        !! n = size(x); the allocated result is a column-major copy on supported ranks.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input tensor
+        complex(dp), allocatable, intent(out) :: v(:) !! shape (n); allocated flattened samples
         select rank(x)
         ! BEGIN GENERATED FLATTEN COMPLEX
         rank (1)
@@ -265,8 +275,10 @@ contains
     end subroutine flatten_complex
 
     recursive subroutine scatter_real(y, v)
-        real(dp), intent(inout) :: y(..) !! complete caller-provided result array
-        complex(dp), intent(in) :: v(:) !! staged output data
+        !! dims = shape(y); 1 <= rank(y) <= 15; zero extents are permitted.
+        !! n = size(y); the flat input must contain exactly n column-major samples.
+        real(dp), intent(inout) :: y(..) !! shape (dims); destination tensor
+        complex(dp), intent(in) :: v(:) !! shape (n); staged samples
         select rank(y)
         ! BEGIN GENERATED SCATTER REAL
         rank (1)
@@ -306,8 +318,10 @@ contains
     end subroutine scatter_real
 
     recursive subroutine scatter_complex(y, v)
-        complex(dp), intent(inout) :: y(..) !! complete caller-provided result array
-        complex(dp), intent(in) :: v(:) !! staged output data
+        !! dims = shape(y); 1 <= rank(y) <= 15; zero extents are permitted.
+        !! n = size(y); the flat input must contain exactly n column-major samples.
+        complex(dp), intent(inout) :: y(..) !! shape (dims); destination tensor
+        complex(dp), intent(in) :: v(:) !! shape (n); staged samples
         select rank(y)
         ! BEGIN GENERATED SCATTER COMPLEX
         rank (1)
@@ -347,8 +361,12 @@ contains
     end subroutine scatter_complex
 
     recursive subroutine apply_rr(x, y, axis, default_axis, job, status)
-        real(dp), intent(in) :: x(..) !! real input array, rank 1-15
-        real(dp), intent(inout) :: y(..) !! preallocated real output array
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        real(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in), optional :: axis !! one-based or negative transform axis
         integer, intent(in) :: default_axis !! default processing axis
         type(multirate_job), intent(in) :: job !! transform arguments
@@ -364,8 +382,12 @@ contains
     end subroutine apply_rr
 
     recursive subroutine apply_rc(x, y, axis, default_axis, job, status)
-        real(dp), intent(in) :: x(..) !! real input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated complex output
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in), optional :: axis !! processing axis
         integer, intent(in) :: default_axis !! default processing axis
         type(multirate_job), intent(in) :: job !! transform arguments
@@ -381,8 +403,12 @@ contains
     end subroutine apply_rc
 
     recursive subroutine apply_cc(x, y, axis, default_axis, job, status)
-        complex(dp), intent(in) :: x(..) !! complex input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated complex output
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in), optional :: axis !! processing axis
         integer, intent(in) :: default_axis !! default processing axis
         type(multirate_job), intent(in) :: job !! transform arguments
@@ -399,19 +425,29 @@ contains
 
     recursive subroutine resample_into_real(x, y, num, window, t, output_times, axis, status, frequency_window, window_function, &
             window_parameter, window_parameter2, window_coefficients)
-        real(dp), intent(in) :: x(..) !! input array, rank 1-15
-        real(dp), intent(inout) :: y(..) !! caller-allocated output array
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nx = dims(ax); supplied FFT-bin weights contain nx entries.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! nt = size(t) >= 2 when supplied; only its first two time coordinates are used.
+        !! ntimes = num when t is present, otherwise zero, on successful completion.
+        !! num is positive; ny = num.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        real(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: num !! desired output length along axis
         character(*), intent(in), optional :: window !! spectral taper
-        real(dp), intent(in), optional :: t(:) !! sample-time grid
-        real(dp), allocatable, intent(out), optional :: output_times(:) !! resampled times
+        real(dp), intent(in), optional :: t(:) !! shape (nt); original sample-time coordinates
+        real(dp), allocatable, intent(out), optional :: output_times(:) !! shape (ntimes); allocated resampled time coordinates
         integer, intent(in), optional :: axis !! one-based or negative axis; default 1
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real bin weights
-        procedure(real_frequency_window_callback), optional :: window_function
+        real(dp), intent(in), optional :: frequency_window(:) !! shape (nx); FFT-bin multipliers
+        procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         type(multirate_job) :: job
         integer :: st, a
         job%method = 1
@@ -458,22 +494,32 @@ contains
     recursive subroutine resample_into_complex(x, y, num, window, t, output_times, domain, axis, status, &
             frequency_window, complex_window, window_function, complex_window_function, &
             window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: x(..) !! input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! caller-allocated output array
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nx = dims(ax); supplied FFT-bin weights contain nx entries.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! nt = size(t) >= 2 when supplied; only its first two time coordinates are used.
+        !! ntimes = num when t is present, otherwise zero, on successful completion.
+        !! num is positive; ny = num.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: num !! desired output length along axis
         character(*), intent(in), optional :: window !! spectral taper
-        real(dp), intent(in), optional :: t(:) !! sample-time grid
-        real(dp), allocatable, intent(out), optional :: output_times(:) !! resampled times
+        real(dp), intent(in), optional :: t(:) !! shape (nt); original sample-time coordinates
+        real(dp), allocatable, intent(out), optional :: output_times(:) !! shape (ntimes); allocated resampled time coordinates
         character(*), intent(in), optional :: domain !! time or freq
         integer, intent(in), optional :: axis !! one-based or negative axis; default 1
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: frequency_window(:) !! FFT-order real bin weights
-        complex(dp), intent(in), optional :: complex_window(:) !! FFT-order complex bin weights
-        procedure(real_frequency_window_callback), optional :: window_function
-        procedure(complex_frequency_window_callback), optional :: complex_window_function
+        complex(dp), intent(in), optional :: complex_window(:) !! shape (nx); FFT-bin multipliers
+        procedure(real_frequency_window_callback), optional :: window_function !! map FFT frequencies to window weights
+        procedure(complex_frequency_window_callback), optional :: complex_window_function !! map FFT frequencies to window weights
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         type(multirate_job) :: job
         integer :: st, a
         job%method = 1
@@ -527,11 +573,20 @@ contains
 
     recursive subroutine poly_into_rr(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients)
-        real(dp), intent(in) :: x(..) !! input array, rank 1-15
-        real(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        real(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: up !! upsampling factor
         integer, intent(in) :: down !! downsampling factor
-        real(dp), intent(in), optional :: taps(:) !! FIR coefficients
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser beta
         character(*), intent(in), optional :: padtype !! padding mode
@@ -540,7 +595,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         type(multirate_job) :: job
         integer :: st
         job%method = 2
@@ -563,11 +618,20 @@ contains
 
     recursive subroutine poly_into_cc(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: x(..) !! input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: up !! upsampling factor
         integer, intent(in) :: down !! downsampling factor
-        real(dp), intent(in), optional :: taps(:) !! FIR coefficients
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser beta
         character(*), intent(in), optional :: padtype !! padding mode
@@ -576,7 +640,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         type(multirate_job) :: job
         integer :: st
         job%method = 2
@@ -599,11 +663,20 @@ contains
 
     recursive subroutine poly_into_rc(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients)
-        real(dp), intent(in) :: x(..) !! input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: up !! upsampling factor
         integer, intent(in) :: down !! downsampling factor
-        complex(dp), intent(in) :: taps(:) !! FIR coefficients
+        complex(dp), intent(in) :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser beta
         character(*), intent(in), optional :: padtype !! padding mode
@@ -612,7 +685,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         type(multirate_job) :: job
         integer :: st
         job%method = 2
@@ -635,11 +708,20 @@ contains
 
     recursive subroutine poly_into_cr(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: x(..) !! input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: up !! upsampling factor
         integer, intent(in) :: down !! downsampling factor
-        complex(dp), intent(in) :: taps(:) !! FIR coefficients
+        complex(dp), intent(in) :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser beta
         character(*), intent(in), optional :: padtype !! padding mode
@@ -648,7 +730,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         type(multirate_job) :: job
         integer :: st
         job%method = 2
@@ -670,9 +752,17 @@ contains
     end subroutine poly_into_cr
 
     recursive subroutine upfirdn_into_rr(h, x, y, up, down, mode, cval, axis, status)
-        real(dp), intent(in) :: h(:) !! FIR taps
-        real(dp), intent(in) :: x(..) !! input array, rank 1-15
-        real(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        real(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in), optional :: up !! upsampling factor
         integer, intent(in), optional :: down !! downsampling factor
         character(*), intent(in), optional :: mode !! padding mode
@@ -692,9 +782,17 @@ contains
     end subroutine upfirdn_into_rr
 
     recursive subroutine upfirdn_into_rc(h, x, y, up, down, mode, cval, axis, status)
-        real(dp), intent(in) :: h(:) !! FIR taps
-        complex(dp), intent(in) :: x(..) !! input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        complex(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in), optional :: up !! upsampling factor
         integer, intent(in), optional :: down !! downsampling factor
         character(*), intent(in), optional :: mode !! padding mode
@@ -714,9 +812,17 @@ contains
     end subroutine upfirdn_into_rc
 
     recursive subroutine upfirdn_into_cr(h, x, y, up, down, mode, cval, axis, status)
-        complex(dp), intent(in) :: h(:) !! FIR taps
-        real(dp), intent(in) :: x(..) !! input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in), optional :: up !! upsampling factor
         integer, intent(in), optional :: down !! downsampling factor
         character(*), intent(in), optional :: mode !! padding mode
@@ -736,9 +842,17 @@ contains
     end subroutine upfirdn_into_cr
 
     recursive subroutine upfirdn_into_cc(h, x, y, up, down, mode, cval, axis, status)
-        complex(dp), intent(in) :: h(:) !! FIR taps
-        complex(dp), intent(in) :: x(..) !! input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        complex(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in), optional :: up !! upsampling factor
         integer, intent(in), optional :: down !! downsampling factor
         character(*), intent(in), optional :: mode !! padding mode
@@ -758,18 +872,29 @@ contains
     end subroutine upfirdn_into_cc
 
     recursive subroutine decimate_into_real(x, y, q, n, ftype, zero_phase, axis, status, taps, sos, b, a)
-        real(dp), intent(in) :: x(..) !! input array, rank 1-15
-        real(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        real(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: q !! downsampling factor
         integer, intent(in), optional :: n !! filter order
         character(*), intent(in), optional :: ftype !! fir or iir
         logical, intent(in), optional :: zero_phase !! filtering phase
         integer, intent(in), optional :: axis !! default last axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: taps(:) !! optional real FIR taps
-        real(dp), intent(in), optional :: sos(:,:) !! optional real IIR SOS array
-        real(dp), intent(in), optional :: b(:) !! transfer-function numerator coefficients
-        real(dp), intent(in), optional :: a(:) !! transfer-function denominator coefficients
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        real(dp), intent(in), optional :: sos(:,:) !! shape (nsections,6); second-order section coefficients
+        real(dp), intent(in), optional :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        real(dp), intent(in), optional :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         type(multirate_job) :: job
         integer :: st
         job%method = 4
@@ -786,18 +911,29 @@ contains
     end subroutine decimate_into_real
 
     recursive subroutine decimate_into_complex(x, y, q, n, ftype, zero_phase, axis, status, taps, sos, b, a)
-        complex(dp), intent(in) :: x(..) !! input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! preallocated result
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: q !! downsampling factor
         integer, intent(in), optional :: n !! filter order
         character(*), intent(in), optional :: ftype !! fir or iir
         logical, intent(in), optional :: zero_phase !! filtering phase
         integer, intent(in), optional :: axis !! default last axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: taps(:) !! optional real FIR taps
-        real(dp), intent(in), optional :: sos(:,:) !! optional real IIR SOS array
-        complex(dp), intent(in), optional :: b(:) !! transfer-function numerator coefficients
-        complex(dp), intent(in), optional :: a(:) !! transfer-function denominator coefficients
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        real(dp), intent(in), optional :: sos(:,:) !! shape (nsections,6); second-order section coefficients
+        complex(dp), intent(in), optional :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in), optional :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         type(multirate_job) :: job
         integer :: st
         job%method = 4
@@ -813,11 +949,20 @@ contains
         if (present(status)) status = st
     end subroutine decimate_into_complex
     recursive subroutine decimate_into_real_complex_tf(x, y, q, b, a, zero_phase, axis, status)
-        real(dp), intent(in) :: x(..) !! real input array, rank 1-15
-        complex(dp), intent(inout) :: y(..) !! caller-allocated complex output
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, ascending lag
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading element
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         logical, intent(in), optional :: zero_phase !! default true
         integer, intent(in), optional :: axis !! default last axis
         integer, intent(out), optional :: status !! zero on success
@@ -833,10 +978,17 @@ contains
     end subroutine decimate_into_real_complex_tf
 
     recursive subroutine decimate_into_complex_sos(x, y, q, sos, zero_phase, axis, status)
-        complex(dp), intent(in) :: x(..) !! input array, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! preallocated complex result, unchanged on failure
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS (nsections,6), a0=1
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); second-order section coefficients
         logical, intent(in), optional :: zero_phase !! forward-backward filtering (default true)
         integer, intent(in), optional :: axis !! selected axis (default last)
         integer, intent(out), optional :: status !! zero on success
@@ -852,10 +1004,17 @@ contains
     end subroutine decimate_into_complex_sos
 
     recursive subroutine decimate_into_real_complex_sos(x, y, q, sos, zero_phase, axis, status)
-        real(dp), intent(in) :: x(..) !! real input array, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! preallocated complex result, unchanged on failure
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS (nsections,6), a0=1
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); second-order section coefficients
         logical, intent(in), optional :: zero_phase !! forward-backward filtering (default true)
         integer, intent(in), optional :: axis !! selected axis (default last)
         integer, intent(out), optional :: status !! zero on success

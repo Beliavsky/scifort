@@ -73,7 +73,9 @@ contains
 
     ! Values outside the signal are extended before insertion of upsampled zeros.
     pure recursive function extended_value(x, k, mode, cval) result(value)
-        complex(dp), intent(in) :: x(:) !! original signal
+        !! nx = size(x); nonconstant padding requires nx >= 1.
+        !! Constant padding also permits nx = 0 and returns cval.
+        complex(dp), intent(in) :: x(:) !! shape (nx); signal samples
         integer, intent(in) :: k !! zero-based sample index, possibly out of bounds
         character(*), intent(in) :: mode !! padding convention
         complex(dp), intent(in) :: cval !! constant extrapolation value
@@ -165,8 +167,15 @@ contains
     end function mode_valid
 
     recursive function upfirdn_cc(h, x, up, down, mode, cval, status) result(y)
-        complex(dp), intent(in) :: h(:) !! FIR coefficients in increasing time order
-        complex(dp), intent(in) :: x(:) !! input signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor, default 1
         integer, intent(in), optional :: down !! integer downsampling factor, default 1
         character(*), intent(in), optional :: mode !! boundary mode (see mode_valid)
@@ -212,8 +221,15 @@ contains
     end function upfirdn_cc
 
     recursive function upfirdn_rr(h, x, up, down, mode, cval, status) result(y)
-        real(dp), intent(in) :: h(:) !! real FIR coefficients
-        real(dp), intent(in) :: x(:) !! real input signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! upsampling factor
         integer, intent(in), optional :: down !! downsampling factor
         character(*), intent(in), optional :: mode !! boundary mode
@@ -230,8 +246,15 @@ contains
     end function upfirdn_rr
 
     recursive function upfirdn_rc(h, x, up, down, mode, cval, status) result(y)
-        real(dp), intent(in) :: h(:) !! real FIR coefficients
-        complex(dp), intent(in) :: x(:) !! complex input signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! upsampling factor
         integer, intent(in), optional :: down !! downsampling factor
         character(*), intent(in), optional :: mode !! boundary mode
@@ -242,8 +265,15 @@ contains
     end function upfirdn_rc
 
     recursive function upfirdn_cr(h, x, up, down, mode, cval, status) result(y)
-        complex(dp), intent(in) :: h(:) !! complex FIR coefficients
-        real(dp), intent(in) :: x(:) !! real input signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! upsampling factor
         integer, intent(in), optional :: down !! downsampling factor
         character(*), intent(in), optional :: mode !! boundary mode
@@ -269,13 +299,14 @@ contains
 
     recursive function default_taps(rate, window, beta, status, &
             window_parameter, window_parameter2, window_coefficients) result(taps)
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
         integer, intent(in) :: rate !! largest reduced up/down factor
         character(*), intent(in) :: window !! Kaiser or existing symmetric window
         real(dp), intent(in) :: beta !! Kaiser shape
         integer, intent(out) :: status !! design result status
         real(dp), intent(in), optional :: window_parameter !! first named window parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! cosine-series weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: taps(:), win(:)
         real(dp) :: w, u, r, norm
         integer :: half, i, st
@@ -343,7 +374,9 @@ contains
     end function complex_less
 
     recursive subroutine sort_complex(v, left, right)
-        complex(dp), intent(inout) :: v(:) !! complex values, sorted lexicographically
+        !! n = size(v) >= 0; values are sorted lexicographically.
+        !! For left < right require 1 <= left <= right <= n; empty ranges are permitted.
+        complex(dp), intent(inout) :: v(:) !! shape (n); values to sort
         integer, intent(in) :: left !! first index
         integer, intent(in) :: right !! last index
         integer :: i, j
@@ -372,7 +405,8 @@ contains
     end subroutine sort_complex
 
     recursive function padding_background(x, mode) result(background)
-        complex(dp), intent(in) :: x(:) !! signal samples, finite and nonempty
+        !! nx = size(x) >= 1.
+        complex(dp), intent(in) :: x(:) !! shape (nx); signal samples
         character(*), intent(in) :: mode !! mean, median, minimum, or maximum
         complex(dp) :: background
         complex(dp), allocatable :: work(:)
@@ -406,11 +440,20 @@ contains
 
     recursive function resample_poly_complex(x, up, down, taps, window, beta, padtype, cval, status, ctaps, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:) !! input samples
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nctaps = size(ctaps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling ratio numerator
         integer, intent(in) :: down !! integer downsampling ratio denominator
-        real(dp), intent(in), optional :: taps(:) !! optional user-designed real FIR kernel
-        complex(dp), intent(in), optional :: ctaps(:) !! optional user-designed complex FIR kernel
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        complex(dp), intent(in), optional :: ctaps(:) !! shape (nctaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! 'kaiser' (default) or window name
         real(dp), intent(in), optional :: beta !! Kaiser parameter, default 5
         character(*), intent(in), optional :: padtype !! constant (default), mean, edge, line, etc.
@@ -418,7 +461,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:), z(:), signal(:)
         real(dp), allocatable :: real_taps(:)
         complex(dp), allocatable :: h(:), padded(:)
@@ -524,10 +567,18 @@ contains
 
     recursive function resample_poly_real(x, up, down, taps, window, beta, padtype, cval, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:) !! input signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: up !! upsampling factor
         integer, intent(in) :: down !! downsampling factor
-        real(dp), intent(in), optional :: taps(:) !! optional FIR taps
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window name
         real(dp), intent(in), optional :: beta !! Kaiser shape
         character(*), intent(in), optional :: padtype !! boundary extension mode
@@ -535,7 +586,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: y(:)
         complex(dp), allocatable :: z(:)
         complex(dp) :: outer
@@ -663,10 +714,18 @@ contains
     ! necessarily produces a complex output, as in SciPy resample_poly.
     recursive function resample_poly_complex_taps(x, up, down, taps, window, beta, padtype, cval, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:) !! complex input samples
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: up !! upsampling factor
         integer, intent(in) :: down !! downsampling factor
-        complex(dp), intent(in) :: taps(:) !! complex FIR coefficients
+        complex(dp), intent(in) :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! used only for designed filters
         real(dp), intent(in), optional :: beta !! used only for designed filters
         character(*), intent(in), optional :: padtype !! boundary mode
@@ -674,7 +733,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:)
         ! Preserve absence at the allocated-result call boundary.
         if (present(window_coefficients)) then
@@ -709,10 +768,18 @@ contains
 
     recursive function resample_poly_real_taps(x, up, down, taps, window, beta, padtype, cval, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:) !! real input samples
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: up !! upsampling factor
         integer, intent(in) :: down !! downsampling factor
-        complex(dp), intent(in) :: taps(:) !! complex FIR coefficients
+        complex(dp), intent(in) :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! used only for designed filters
         real(dp), intent(in), optional :: beta !! used only for designed filters
         character(*), intent(in), optional :: padtype !! boundary mode
@@ -720,7 +787,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:)
         ! Preserve absence at the allocated-result call boundary.
         if (present(window_coefficients)) then
@@ -754,16 +821,26 @@ contains
     end function resample_poly_real_taps
 
     recursive function decimate_real(x, q, n, ftype, zero_phase, status, taps, sos, b, a) result(y)
-        real(dp), intent(in) :: x(:) !! finite input samples
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive downsampling factor
         integer, intent(in), optional :: n !! designed-filter order
         character(*), intent(in), optional :: ftype !! 'fir' or 'iir' (default)
         logical, intent(in), optional :: zero_phase !! compensate FIR delay or filter IIR both ways
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: taps(:) !! explicit FIR coefficients (alternative to ftype/n)
-        real(dp), intent(in), optional :: sos(:,:) !! explicit IIR sections (nsections,6), a0=1
-        real(dp), intent(in), optional :: b(:) !! numerator coefficients for a custom transfer function
-        real(dp), intent(in), optional :: a(:) !! denominator coefficients, starting with nonzero a(1)
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        real(dp), intent(in), optional :: sos(:,:) !! shape (nsections,6); second-order section coefficients
+        real(dp), intent(in), optional :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        real(dp), intent(in), optional :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         real(dp), allocatable :: y(:), h(:), temp(:), sections(:,:)
         type(butter_result) :: filt
         character(:), allocatable :: method
@@ -869,16 +946,26 @@ contains
     end function decimate_real
 
     recursive function decimate_complex(x, q, n, ftype, zero_phase, status, taps, sos, b, a) result(y)
-        complex(dp), intent(in) :: x(:) !! finite complex signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive downsampling factor
         integer, intent(in), optional :: n !! designed-filter order
         character(*), intent(in), optional :: ftype !! 'fir' or 'iir' (default)
         logical, intent(in), optional :: zero_phase !! compensate group delay or filter both ways
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: taps(:) !! explicit real FIR coefficients
-        real(dp), intent(in), optional :: sos(:,:) !! explicit real IIR sections (nsections,6)
-        complex(dp), intent(in), optional :: b(:) !! numerator coefficients for a custom transfer function
-        complex(dp), intent(in), optional :: a(:) !! denominator coefficients, starting with nonzero a(1)
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        real(dp), intent(in), optional :: sos(:,:) !! shape (nsections,6); second-order section coefficients
+        complex(dp), intent(in), optional :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in), optional :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         complex(dp), allocatable :: y(:), temp(:)
         complex(dp), allocatable :: h(:)
         real(dp), allocatable :: sections(:,:)
@@ -991,9 +1078,15 @@ contains
     ! A complex SOS has a different coefficient type than the legacy real-SOS
     ! keyword, so dedicated generic specifics preserve all earlier call forms.
     recursive function decimate_complex_sos(x, q, sos, zero_phase, status) result(y)
-        complex(dp), intent(in) :: x(:) !! finite signal to downsample
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); second-order section coefficients
         logical, intent(in), optional :: zero_phase !! forward-backward IIR filtering (default true)
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -1020,9 +1113,15 @@ contains
     end function decimate_complex_sos
 
     recursive function decimate_real_complex_sos(x, q, sos, zero_phase, status) result(y)
-        real(dp), intent(in) :: x(:) !! finite real signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); second-order section coefficients
         logical, intent(in), optional :: zero_phase !! forward-backward filtering (default true)
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -1031,9 +1130,15 @@ contains
     end function decimate_real_complex_sos
 
     recursive function decimate_nd_complex_sos2(x, q, sos, zero_phase, axis, status) result(y)
-        complex(dp), intent(in) :: x(:,:) !! rank-two signal
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); second-order section coefficients
         logical, intent(in), optional :: zero_phase !! forward-backward filtering (default true)
         integer, intent(in), optional :: axis !! one-based or negative axis (default last)
         integer, intent(out), optional :: status !! zero on success
@@ -1069,9 +1174,15 @@ contains
     end function decimate_nd_complex_sos2
 
     recursive function decimate_nd_complex_sos3(x, q, sos, zero_phase, axis, status) result(y)
-        complex(dp), intent(in) :: x(:,:,:) !! rank-three signal
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); second-order section coefficients
         logical, intent(in), optional :: zero_phase !! forward-backward filtering (default true)
         integer, intent(in), optional :: axis !! one-based or negative axis (default last)
         integer, intent(out), optional :: status !! zero on success
@@ -1110,9 +1221,15 @@ contains
     end function decimate_nd_complex_sos3
 
     recursive function decimate_nd_real_complex_sos2(x, q, sos, zero_phase, axis, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! rank-two real signal
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); second-order section coefficients
         logical, intent(in), optional :: zero_phase !! forward-backward filtering (default true)
         integer, intent(in), optional :: axis !! one-based or negative axis (default last)
         integer, intent(out), optional :: status !! zero on success
@@ -1122,9 +1239,15 @@ contains
     end function decimate_nd_real_complex_sos2
 
     recursive function decimate_nd_real_complex_sos3(x, q, sos, zero_phase, axis, status) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! rank-three real signal
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsections,6); second-order section coefficients
         logical, intent(in), optional :: zero_phase !! forward-backward filtering (default true)
         integer, intent(in), optional :: axis !! one-based or negative axis (default last)
         integer, intent(out), optional :: status !! zero on success
@@ -1134,10 +1257,18 @@ contains
     end function decimate_nd_real_complex_sos3
 
     recursive function decimate_real_complex_tf(x, q, b, a, zero_phase, status) result(y)
-        real(dp), intent(in) :: x(:) !! real input signal
+        !! dims = shape(x); r = 1.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:) !! shape (dims); input samples
         integer, intent(in) :: q !! positive decimation factor
-        complex(dp), intent(in) :: b(:) !! complex transfer-function numerator, ascending lag
-        complex(dp), intent(in) :: a(:) !! complex denominator, a(1) nonzero
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         logical, intent(in), optional :: zero_phase !! zero-phase filtering if true
         integer, intent(out), optional :: status !! zero on success
         complex(dp), allocatable :: y(:)
@@ -1146,10 +1277,18 @@ contains
     end function decimate_real_complex_tf
 
     recursive function decimate_nd_rc2(x, q, b, a, zero_phase, axis, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! real rank-2 input
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! downsampling factor
-        complex(dp), intent(in) :: b(:) !! complex numerator coefficients
-        complex(dp), intent(in) :: a(:) !! complex denominator coefficients
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         logical, intent(in), optional :: zero_phase !! zero-phase filtering if true
         integer, intent(in), optional :: axis !! selected axis (one-based or negative)
         integer, intent(out), optional :: status !! zero on success
@@ -1159,10 +1298,18 @@ contains
     end function decimate_nd_rc2
 
     recursive function decimate_nd_rc3(x, q, b, a, zero_phase, axis, status) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! real rank-3 input
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! downsampling factor
-        complex(dp), intent(in) :: b(:) !! complex numerator coefficients
-        complex(dp), intent(in) :: a(:) !! complex denominator coefficients
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         logical, intent(in), optional :: zero_phase !! zero-phase filtering if true
         integer, intent(in), optional :: axis !! selected axis (one-based or negative)
         integer, intent(out), optional :: status !! zero on success
@@ -1173,8 +1320,15 @@ contains
 
     ! BEGIN GENERATED MULTIRATE ND WRAPPERS
     recursive function upfirdn_nd_rr2(h, x, up, down, mode, cval, axis, status) result(y)
-        real(dp), intent(in) :: h(:) !! FIR coefficients
-        real(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor
         integer, intent(in), optional :: down !! integer downsampling factor
         character(*), intent(in), optional :: mode !! extension mode
@@ -1228,8 +1382,15 @@ contains
     end function upfirdn_nd_rr2
 
     recursive function upfirdn_nd_rc2(h, x, up, down, mode, cval, axis, status) result(y)
-        real(dp), intent(in) :: h(:) !! FIR coefficients
-        complex(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor
         integer, intent(in), optional :: down !! integer downsampling factor
         character(*), intent(in), optional :: mode !! extension mode
@@ -1283,8 +1444,15 @@ contains
     end function upfirdn_nd_rc2
 
     recursive function upfirdn_nd_cr2(h, x, up, down, mode, cval, axis, status) result(y)
-        complex(dp), intent(in) :: h(:) !! FIR coefficients
-        real(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor
         integer, intent(in), optional :: down !! integer downsampling factor
         character(*), intent(in), optional :: mode !! extension mode
@@ -1338,8 +1506,15 @@ contains
     end function upfirdn_nd_cr2
 
     recursive function upfirdn_nd_cc2(h, x, up, down, mode, cval, axis, status) result(y)
-        complex(dp), intent(in) :: h(:) !! FIR coefficients
-        complex(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor
         integer, intent(in), optional :: down !! integer downsampling factor
         character(*), intent(in), optional :: mode !! extension mode
@@ -1393,8 +1568,15 @@ contains
     end function upfirdn_nd_cc2
 
     recursive function upfirdn_nd_rr3(h, x, up, down, mode, cval, axis, status) result(y)
-        real(dp), intent(in) :: h(:) !! FIR coefficients
-        real(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor
         integer, intent(in), optional :: down !! integer downsampling factor
         character(*), intent(in), optional :: mode !! extension mode
@@ -1466,8 +1648,15 @@ contains
     end function upfirdn_nd_rr3
 
     recursive function upfirdn_nd_rc3(h, x, up, down, mode, cval, axis, status) result(y)
-        real(dp), intent(in) :: h(:) !! FIR coefficients
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor
         integer, intent(in), optional :: down !! integer downsampling factor
         character(*), intent(in), optional :: mode !! extension mode
@@ -1539,8 +1728,15 @@ contains
     end function upfirdn_nd_rc3
 
     recursive function upfirdn_nd_cr3(h, x, up, down, mode, cval, axis, status) result(y)
-        complex(dp), intent(in) :: h(:) !! FIR coefficients
-        real(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor
         integer, intent(in), optional :: down !! integer downsampling factor
         character(*), intent(in), optional :: mode !! extension mode
@@ -1612,8 +1808,15 @@ contains
     end function upfirdn_nd_cr3
 
     recursive function upfirdn_nd_cc3(h, x, up, down, mode, cval, axis, status) result(y)
-        complex(dp), intent(in) :: h(:) !! FIR coefficients
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! nh = size(h) >= 1.
+        !! u and d are the positive up/down factors, default one.
+        !! ny = floor(((dims(ax)-1)*u+nh-1)/d)+1.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: h(:) !! shape (nh); FIR coefficients in increasing lag order
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in), optional :: up !! integer upsampling factor
         integer, intent(in), optional :: down !! integer downsampling factor
         character(*), intent(in), optional :: mode !! extension mode
@@ -1686,10 +1889,18 @@ contains
 
     recursive function resample_poly_nd_r2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling factor
         integer, intent(in) :: down !! integer downsampling factor
-        real(dp), intent(in), optional :: taps(:) !! custom real FIR coefficients
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser parameter
         character(*), intent(in), optional :: padtype !! boundary extension
@@ -1698,7 +1909,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: y(:,:), line(:)
         integer :: a, code, sizes(2)
         integer :: i, j
@@ -1975,10 +2186,18 @@ contains
 
     recursive function resample_poly_nd_c2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling factor
         integer, intent(in) :: down !! integer downsampling factor
-        real(dp), intent(in), optional :: taps(:) !! custom real FIR coefficients
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser parameter
         character(*), intent(in), optional :: padtype !! boundary extension
@@ -1987,7 +2206,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:,:), line(:)
         integer :: a, code, sizes(2)
         integer :: i, j
@@ -2264,10 +2483,18 @@ contains
 
     recursive function resample_poly_nd_r3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling factor
         integer, intent(in) :: down !! integer downsampling factor
-        real(dp), intent(in), optional :: taps(:) !! custom real FIR coefficients
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser parameter
         character(*), intent(in), optional :: padtype !! boundary extension
@@ -2276,7 +2503,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         real(dp), allocatable :: y(:,:,:), line(:)
         integer :: a, code, sizes(3)
         integer :: i, j, k
@@ -2685,10 +2912,18 @@ contains
 
     recursive function resample_poly_nd_c3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling factor
         integer, intent(in) :: down !! integer downsampling factor
-        real(dp), intent(in), optional :: taps(:) !! custom real FIR coefficients
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser parameter
         character(*), intent(in), optional :: padtype !! boundary extension
@@ -2697,7 +2932,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:,:,:), line(:)
         integer :: a, code, sizes(3)
         integer :: i, j, k
@@ -3106,10 +3341,18 @@ contains
 
     recursive function resample_poly_ctaps_nd_r2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling factor
         integer, intent(in) :: down !! integer downsampling factor
-        complex(dp), intent(in) :: taps(:) !! required complex FIR coefficients
+        complex(dp), intent(in) :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser parameter
         character(*), intent(in), optional :: padtype !! boundary extension
@@ -3118,7 +3361,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:,:), line(:)
         integer :: a, code, sizes(2)
         integer :: i, j
@@ -3279,10 +3522,18 @@ contains
 
     recursive function resample_poly_ctaps_nd_c2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling factor
         integer, intent(in) :: down !! integer downsampling factor
-        complex(dp), intent(in) :: taps(:) !! required complex FIR coefficients
+        complex(dp), intent(in) :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser parameter
         character(*), intent(in), optional :: padtype !! boundary extension
@@ -3291,7 +3542,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:,:), line(:)
         integer :: a, code, sizes(2)
         integer :: i, j
@@ -3452,10 +3703,18 @@ contains
 
     recursive function resample_poly_ctaps_nd_r3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling factor
         integer, intent(in) :: down !! integer downsampling factor
-        complex(dp), intent(in) :: taps(:) !! required complex FIR coefficients
+        complex(dp), intent(in) :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser parameter
         character(*), intent(in), optional :: padtype !! boundary extension
@@ -3464,7 +3723,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:,:,:), line(:)
         integer :: a, code, sizes(3)
         integer :: i, j, k
@@ -3699,10 +3958,18 @@ contains
 
     recursive function resample_poly_ctaps_nd_c3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or 1 when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! ncoeff = size(window_coefficients) >= 1 when supplied.
+        !! up and down are positive; ny = ceiling(dims(ax)*up/down).
+        !! Custom taps exclude window_parameter, window_parameter2 and window_coefficients.
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: up !! integer upsampling factor
         integer, intent(in) :: down !! integer downsampling factor
-        complex(dp), intent(in) :: taps(:) !! required complex FIR coefficients
+        complex(dp), intent(in) :: taps(:) !! shape (ntaps); custom FIR coefficients
         character(*), intent(in), optional :: window !! FIR window
         real(dp), intent(in), optional :: beta !! Kaiser parameter
         character(*), intent(in), optional :: padtype !! boundary extension
@@ -3711,7 +3978,7 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (ncoeff); general-cosine window weights
         complex(dp), allocatable :: y(:,:,:), line(:)
         integer :: a, code, sizes(3)
         integer :: i, j, k
@@ -3945,17 +4212,27 @@ contains
     end function resample_poly_ctaps_nd_c3
 
     recursive function decimate_nd_r2(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
-        real(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! decimation factor
         integer, intent(in), optional :: n !! filter order
         character(*), intent(in), optional :: ftype !! fir or iir
         logical, intent(in), optional :: zero_phase !! noncausal if true
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: taps(:) !! supplied real FIR coefficients
-        real(dp), intent(in), optional :: sos(:,:) !! supplied real IIR SOS coefficients
-        real(dp), intent(in), optional :: b(:) !! transfer-function numerator
-        real(dp), intent(in), optional :: a(:) !! transfer-function denominator
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        real(dp), intent(in), optional :: sos(:,:) !! shape (nsections,6); second-order section coefficients
+        real(dp), intent(in), optional :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        real(dp), intent(in), optional :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         real(dp), allocatable :: y(:,:), line(:)
         integer :: ax, code, sizes(2)
         integer :: i, j
@@ -4759,17 +5036,27 @@ contains
     end function decimate_nd_r2
 
     recursive function decimate_nd_c2(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
-        complex(dp), intent(in) :: x(:,:) !! input samples
+        !! dims = shape(x); r = 2.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! decimation factor
         integer, intent(in), optional :: n !! filter order
         character(*), intent(in), optional :: ftype !! fir or iir
         logical, intent(in), optional :: zero_phase !! noncausal if true
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: taps(:) !! supplied real FIR coefficients
-        real(dp), intent(in), optional :: sos(:,:) !! supplied real IIR SOS coefficients
-        complex(dp), intent(in), optional :: b(:) !! transfer-function numerator
-        complex(dp), intent(in), optional :: a(:) !! transfer-function denominator
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        real(dp), intent(in), optional :: sos(:,:) !! shape (nsections,6); second-order section coefficients
+        complex(dp), intent(in), optional :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in), optional :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         complex(dp), allocatable :: y(:,:), line(:)
         integer :: ax, code, sizes(2)
         integer :: i, j
@@ -5573,17 +5860,27 @@ contains
     end function decimate_nd_c2
 
     recursive function decimate_nd_r3(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        real(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! decimation factor
         integer, intent(in), optional :: n !! filter order
         character(*), intent(in), optional :: ftype !! fir or iir
         logical, intent(in), optional :: zero_phase !! noncausal if true
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: taps(:) !! supplied real FIR coefficients
-        real(dp), intent(in), optional :: sos(:,:) !! supplied real IIR SOS coefficients
-        real(dp), intent(in), optional :: b(:) !! transfer-function numerator
-        real(dp), intent(in), optional :: a(:) !! transfer-function denominator
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        real(dp), intent(in), optional :: sos(:,:) !! shape (nsections,6); second-order section coefficients
+        real(dp), intent(in), optional :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        real(dp), intent(in), optional :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         real(dp), allocatable :: y(:,:,:), line(:)
         integer :: ax, code, sizes(3)
         integer :: i, j, k
@@ -6783,17 +7080,27 @@ contains
     end function decimate_nd_r3
 
     recursive function decimate_nd_c3(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
-        complex(dp), intent(in) :: x(:,:,:) !! input samples
+        !! dims = shape(x); r = 3.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input extents are positive. Output extents match input extents outside the processed axis.
+        !! ntaps = size(taps) >= 1 when supplied.
+        !! nb = size(b) >= 1 when supplied.
+        !! na = size(a) >= 1 when supplied.
+        !! nsections = size(sos,1) >= 1; column 4 contains unit leading denominator coefficients.
+        !! The b/a pair, FIR taps and SOS forms are alternatives; b and a occur together.
+        !! q is positive; ny = ceiling(dims(ax)/q).
+        !! The output shape equals dims with extent ax replaced by ny.
+        complex(dp), intent(in) :: x(:,:,:) !! shape (dims); input samples
         integer, intent(in) :: q !! decimation factor
         integer, intent(in), optional :: n !! filter order
         character(*), intent(in), optional :: ftype !! fir or iir
         logical, intent(in), optional :: zero_phase !! noncausal if true
         integer, intent(in), optional :: axis !! one-based or negative axis
         integer, intent(out), optional :: status !! zero on success
-        real(dp), intent(in), optional :: taps(:) !! supplied real FIR coefficients
-        real(dp), intent(in), optional :: sos(:,:) !! supplied real IIR SOS coefficients
-        complex(dp), intent(in), optional :: b(:) !! transfer-function numerator
-        complex(dp), intent(in), optional :: a(:) !! transfer-function denominator
+        real(dp), intent(in), optional :: taps(:) !! shape (ntaps); custom FIR coefficients
+        real(dp), intent(in), optional :: sos(:,:) !! shape (nsections,6); second-order section coefficients
+        complex(dp), intent(in), optional :: b(:) !! shape (nb); numerator coefficients, ascending lag
+        complex(dp), intent(in), optional :: a(:) !! shape (na); denominator coefficients, leading value nonzero
         complex(dp), allocatable :: y(:,:,:), line(:)
         integer :: ax, code, sizes(3)
         integer :: i, j, k

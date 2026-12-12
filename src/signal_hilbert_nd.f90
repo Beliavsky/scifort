@@ -16,8 +16,10 @@ module scifort_signal_hilbert_nd
 contains
 
     recursive subroutine flatten_input(x, values)
-        real(dp), intent(in) :: x(..) !! input of rank 1 to 15
-        real(dp), allocatable, intent(out) :: values(:) !! flat column-major samples
+        !! dims = shape(x); 1 <= rank(x) <= 15; zero extents are permitted.
+        !! n = size(x); the allocated result is a column-major copy on supported ranks.
+        real(dp), intent(in) :: x(..) !! shape (dims); input tensor
+        real(dp), allocatable, intent(out) :: values(:) !! shape (n); allocated flattened samples
         select rank(x)
         rank (1)
             values = reshape(x, [size(x)])
@@ -55,8 +57,10 @@ contains
     end subroutine flatten_input
 
     recursive subroutine commit_output(y, values)
-        complex(dp), intent(inout) :: y(..) !! validated output array of rank 1 to 15
-        complex(dp), intent(in) :: values(:) !! complete column-major output samples
+        !! dims = shape(y); 1 <= rank(y) <= 15; zero extents are permitted.
+        !! n = size(y); the flat input must contain exactly n column-major samples.
+        complex(dp), intent(inout) :: y(..) !! shape (dims); destination tensor
+        complex(dp), intent(in) :: values(:) !! shape (n); staged samples
         select rank(y)
         rank (1)
             y = reshape(values, shape(y))
@@ -94,10 +98,13 @@ contains
     end subroutine commit_output
 
     recursive subroutine validate_shapes(indims, outdims, axes, lengths, code)
-        integer, intent(in) :: indims(:) !! original shape
-        integer, intent(in) :: outdims(:) !! allocated destination shape
-        integer, intent(in) :: axes(:) !! requested one-based or negative axes
-        integer, intent(in) :: lengths(:) !! requested transform lengths
+        !! r = size(indims) = size(outdims) <= 15; k = size(axes) = size(lengths) <= r.
+        !! Extents are nonnegative; axes are distinct normalized indices in 1..r.
+        !! lengths are positive; outdims equals indims with the selected extents replaced.
+        integer, intent(in) :: indims(:) !! shape (r); input extents
+        integer, intent(in) :: outdims(:) !! shape (r); destination extents
+        integer, intent(in) :: axes(:) !! shape (k); normalized transform axes
+        integer, intent(in) :: lengths(:) !! shape (k); requested FFT lengths
         integer, intent(out) :: code !! status, zero if destination matches
         integer :: d, j, ax
 
@@ -116,8 +123,10 @@ contains
     end subroutine validate_shapes
 
     recursive subroutine make_strides(dims, strides)
-        integer, intent(in) :: dims(:) !! tensor shape
-        integer, intent(out) :: strides(:) !! Fortran column-major strides
+        !! r = size(dims) >= 1; size(strides) = r.
+        !! Extents are nonnegative; every required prefix product must fit a default integer.
+        integer, intent(in) :: dims(:) !! shape (r); tensor extents
+        integer, intent(out) :: strides(:) !! shape (r); column-major element strides
         integer :: d
         strides(1) = 1
         do d = 2, size(dims)
@@ -126,10 +135,12 @@ contains
     end subroutine make_strides
 
     recursive subroutine pad_or_truncate(x, indims, outdims, values)
-        real(dp), intent(in) :: x(:) !! flat original signal
-        integer, intent(in) :: indims(:) !! input shape
-        integer, intent(in) :: outdims(:) !! destination shape
-        complex(dp), intent(out) :: values(:) !! padded/truncated tensor as flat values
+        !! r = size(indims) = size(outdims), 1 <= r <= 15; extents are nonnegative.
+        !! nin = product(indims), nout = product(outdims); empty inputs/destinations are permitted.
+        real(dp), intent(in) :: x(:) !! shape (nin); flattened input
+        integer, intent(in) :: indims(:) !! shape (r); input extents
+        integer, intent(in) :: outdims(:) !! shape (r); destination extents
+        complex(dp), intent(out) :: values(:) !! shape (nout); zero-padded or truncated output
         integer :: ostride(size(outdims))
         integer :: coords(size(indims)), i, d, q, dest
         logical :: inside
@@ -157,8 +168,11 @@ contains
     end subroutine pad_or_truncate
 
     recursive subroutine transform_axis(values, dims, axis, plan, forward, code)
-        complex(dp), intent(inout) :: values(:) !! flat spectrum/samples
-        integer, intent(in) :: dims(:) !! tensor shape
+        !! r = size(dims), 1 <= r <= 15; n = product(dims); 1 <= axis <= r.
+        !! The buffer has n column-major entries; transformed extents are positive.
+        !! Unused batch extents may be zero. Nonempty stride products fit a default integer.
+        complex(dp), intent(inout) :: values(:) !! shape (n); samples or spectrum
+        integer, intent(in) :: dims(:) !! shape (r); tensor extents
         integer, intent(in) :: axis !! positive one-based transform dimension
         type(fft_plan), intent(inout) :: plan !! reusable FFT plan for this axis
         logical, intent(in) :: forward !! forward FFT if true, inverse otherwise
@@ -196,8 +210,11 @@ contains
     end subroutine transform_axis
 
     recursive subroutine apply_positive_mask(values, dims, axis, two_dimensional)
-        complex(dp), intent(inout) :: values(:) !! flat spectrum to multiply in place
-        integer, intent(in) :: dims(:) !! tensor dimensions
+        !! r = size(dims), 1 <= r <= 15; n = product(dims); 1 <= axis <= r.
+        !! The buffer has n column-major entries; transformed extents are positive.
+        !! Unused batch extents may be zero. Nonempty stride products fit a default integer.
+        complex(dp), intent(inout) :: values(:) !! shape (n); samples or spectrum
+        integer, intent(in) :: dims(:) !! shape (r); tensor extents
         integer, intent(in) :: axis !! selected transform dimension
         logical, intent(in) :: two_dimensional !! use SciPy hilbert2 Nyquist convention
         integer :: n, i, k, stride
@@ -224,9 +241,13 @@ contains
     end subroutine apply_positive_mask
 
     recursive subroutine analytic_transform(x, y, axes, code)
-        real(dp), intent(in) :: x(..) !! input real tensor, at most rank 15
-        complex(dp), intent(inout) :: y(..) !! destination, not touched until success
-        integer, intent(in) :: axes(:) !! distinct, normalized axes
+        !! dims = shape(x); outdims = shape(y); ranks agree in 1..15.
+        !! k = size(axes) <= rank(x); axes are distinct normalized indices in 1..rank(x).
+        !! Current analytic-signal callers select one or two axes.
+        !! Batch extents agree and may be zero; selected output FFT lengths are positive.
+        real(dp), intent(in) :: x(..) !! shape (dims); input tensor
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); staged analytic signal
+        integer, intent(in) :: axes(:) !! shape (k); transform axes
         integer, intent(out) :: code !! zero on successful transforms
         integer, allocatable :: indims(:), outdims(:)
         real(dp), allocatable :: flat_in(:)
@@ -287,8 +308,12 @@ contains
     end subroutine analytic_transform
 
     recursive subroutine hilbert_into(x, y, axis, n, status)
-        real(dp), intent(in) :: x(..) !! real samples, rank 1 to 15
-        complex(dp), intent(inout) :: y(..) !! analytic signal; same batch dimensions
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax is axis normalized to 1..r, or r when absent.
+        !! Input and unused batch extents may be zero; selected output FFT lengths must be positive.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
         integer, intent(in), optional :: axis !! one-based or negative axis, default last
         integer, intent(in), optional :: n !! transform length, default input axis length
         integer, intent(out), optional :: status !! zero if destination updated
@@ -313,10 +338,16 @@ contains
     end subroutine hilbert_into
 
     recursive subroutine hilbert2_into(x, y, axes, n, status)
-        real(dp), intent(in) :: x(..) !! real samples, rank 2 to 15
-        complex(dp), intent(inout) :: y(..) !! two-axis analytic signal
-        integer, intent(in), optional :: axes(:) !! two one-based or negative axes, default last two
-        integer, intent(in), optional :: n(:) !! two positive transform lengths
+        !! dims = shape(x); r = rank(x) in 1..15.
+        !! ax = 1 for a vector; two-axis Hilbert transforms use the selected axis pair.
+        !! Input and unused batch extents may be zero; selected output FFT lengths must be positive.
+        !! outdims = shape(y) has rank r and the required processed-axis output length.
+        !! axes defaults to the last two axes and accepts indices in 1..r or -r..-1.
+        !! n defaults to dims(axes), after normalizing axes; supplied lengths are positive.
+        real(dp), intent(in) :: x(..) !! shape (dims); input samples
+        complex(dp), intent(inout) :: y(..) !! shape (outdims); caller-owned output samples
+        integer, intent(in), optional :: axes(:) !! shape (2); distinct transform axes
+        integer, intent(in), optional :: n(:) !! shape (2); positive transform lengths
         integer, intent(out), optional :: status !! zero if destination updated
         integer, allocatable :: dims(:), odims(:)
         integer :: ax(2), lengths(2), code, d
