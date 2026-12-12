@@ -15,6 +15,7 @@ from .signal import Signal, SIGNAL_GROUPS
 from ._spectral import SPECTRAL_GROUPS, MULTIDIM_SPECTRAL_GROUPS
 from ._inverse_stft import INVERSE_STFT_GROUPS
 from ._streaming import STREAM_GROUPS
+from ._short_time_fft import SHORT_TIME_FFT_GROUPS
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
@@ -57,7 +58,8 @@ class Scifort(API):
         configure_discrete(self)
         self.fft = Transforms({name:getattr(self,name) for name in FFT_GROUPS})
         self.signal = Signal({name:getattr(self,name) for name in
-            SIGNAL_GROUPS+SPECTRAL_GROUPS+MULTIDIM_SPECTRAL_GROUPS+INVERSE_STFT_GROUPS+STREAM_GROUPS})
+            SIGNAL_GROUPS+SPECTRAL_GROUPS+MULTIDIM_SPECTRAL_GROUPS+INVERSE_STFT_GROUPS+
+            STREAM_GROUPS+SHORT_TIME_FFT_GROUPS})
         self.exponnorm = Exponnorm(self._library)
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)

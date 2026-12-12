@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [owned ShortTimeFFT interface](../../docs/short_time_fft_c_api.md) adds
+38 generated methods, one-dimensional Python transforms and callback-safe
+plan snapshots, alongside support/coordinate queries and inverse reconstruction.
+
 The [streaming signal interfaces](../../docs/signal_stream_c_api.md) provide
 36 generated methods and owned Python STFT, PSD spectrogram and inverse-STFT
 streams, including fixed multichannel layouts and transactional buffer retries.

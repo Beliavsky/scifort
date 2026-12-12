@@ -1,3 +1,14 @@
+## 2026-12-12 - Owned one-dimensional ShortTimeFFT interfaces
+
+- Generate 38 C/Python constructor, coordinate, transform, detrending, inverse
+  and power/cross-spectrogram methods through public native type-bound bindings.
+- Add owned Python plans, coordinate helpers, real/complex dispatch and output
+  sizing before callbacks, with explicit cleanup and callback-safe snapshots.
+- Document native one-dimensional array constraints and mark the reviewed call
+  chains recursive; preserve numerical statements and existing native defaults.
+- Cover all raw methods, SciPy comparisons, inverse round trips, callback
+  reentry/closure/errors, concurrent plans, native regressions and C/C++ clients.
+
 ## 2026-12-12 - Snapshot owned values during callbacks
 
 - Generate independent read-only native snapshots before foreign callbacks;

@@ -1,0 +1,2850 @@
+{
+  "generated_symbol_count": 38,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_create"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "y",
+        "values",
+        "status",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_padding",
+        "padding",
+        "values_used1",
+        "values_used2"
+      ],
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "values_capacity1",
+        "values_capacity2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "cross_spectrogram_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_cross_spectrogram_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "y",
+        "values",
+        "status",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_padding",
+        "padding",
+        "values_used1",
+        "values_used2"
+      ],
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "values_capacity1",
+        "values_capacity2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "cross_spectrogram_complex_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_cross_spectrogram_complex_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "y",
+        "values",
+        "status",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_padding",
+        "padding",
+        "values_used1",
+        "values_used2"
+      ],
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "values_capacity1",
+        "values_capacity2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "cross_spectrogram_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_cross_spectrogram_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "y",
+        "values",
+        "status",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_padding",
+        "padding",
+        "values_used1",
+        "values_used2"
+      ],
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "values_capacity1",
+        "values_capacity2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "cross_spectrogram_real_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_cross_spectrogram_real_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "delta_f",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_delta_f"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "delta_t",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_delta_t"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_destroy"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "desired_window",
+        "hop",
+        "fs",
+        "has_mfft",
+        "mfft",
+        "has_fft_mode",
+        "fft_mode",
+        "has_scale_to",
+        "scale_to",
+        "has_phase_shift",
+        "phase_shift",
+        "status"
+      ],
+      "character_inputs": {
+        "fft_mode": {
+          "centered": 3,
+          "onesided": 0,
+          "onesided2X": 1,
+          "twosided": 2
+        },
+        "scale_to": {
+          "magnitude": 1,
+          "none": 0,
+          "psd": 2,
+          "unitary": 3
+        }
+      },
+      "complex_arrays": {
+        "desired_window": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_desired_window1"
+      ],
+      "dimensions": {
+        "n_desired_window1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fft_mode": "has_fft_mode",
+        "mfft": "has_mfft",
+        "phase_shift": "has_phase_shift",
+        "scale_to": "has_scale_to"
+      },
+      "procedure": "equal_dual_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_desired_window1": {
+            "argument": "desired_window",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_desired_window1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "desired_window": [
+          "n_desired_window1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_equal_dual_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "desired_window",
+        "hop",
+        "fs",
+        "has_mfft",
+        "mfft",
+        "has_fft_mode",
+        "fft_mode",
+        "has_scale_to",
+        "scale_to",
+        "has_phase_shift",
+        "phase_shift",
+        "status"
+      ],
+      "character_inputs": {
+        "fft_mode": {
+          "centered": 3,
+          "onesided": 0,
+          "onesided2X": 1,
+          "twosided": 2
+        },
+        "scale_to": {
+          "magnitude": 1,
+          "none": 0,
+          "psd": 2,
+          "unitary": 3
+        }
+      },
+      "dimension_order": [
+        "n_desired_window1"
+      ],
+      "dimensions": {
+        "n_desired_window1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fft_mode": "has_fft_mode",
+        "mfft": "has_mfft",
+        "phase_shift": "has_phase_shift",
+        "scale_to": "has_scale_to"
+      },
+      "procedure": "equal_dual_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_desired_window1": {
+            "argument": "desired_window",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_desired_window1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "desired_window": [
+          "n_desired_window1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_equal_dual_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "bounds",
+        "status",
+        "has_axes_seq",
+        "axes_seq",
+        "has_center_bins",
+        "center_bins"
+      ],
+      "character_inputs": {
+        "axes_seq": {
+          "ft": 1,
+          "tf": 0
+        }
+      },
+      "dimension_order": [
+        "n_bounds1"
+      ],
+      "dimensions": {
+        "n_bounds1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "center_bins": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axes_seq": "has_axes_seq",
+        "center_bins": "has_center_bins"
+      },
+      "procedure": "extent",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bounds1": {
+            "argument": "bounds",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bounds1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bounds": [
+          "n_bounds1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_extent"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "frequency_count",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_frequency_count"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "value_capacity1"
+      ],
+      "dimensions": {
+        "value_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "frequency_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "value_capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "value_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "value_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_frequency_points"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "window",
+        "hop",
+        "fs",
+        "has_mfft",
+        "mfft",
+        "has_fft_mode",
+        "fft_mode",
+        "has_scale_to",
+        "scale_to",
+        "has_phase_shift",
+        "phase_shift",
+        "has_dual_window",
+        "dual_window",
+        "status"
+      ],
+      "character_inputs": {
+        "fft_mode": {
+          "centered": 3,
+          "onesided": 0,
+          "onesided2X": 1,
+          "twosided": 2
+        },
+        "scale_to": {
+          "magnitude": 1,
+          "none": 0,
+          "psd": 2,
+          "unitary": 3
+        }
+      },
+      "complex_arrays": {
+        "dual_window": "interleaved_f64",
+        "window": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_window1",
+        "n_dual_window1"
+      ],
+      "dimensions": {
+        "n_dual_window1": 0,
+        "n_window1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_arrays": {
+        "dual_window": "has_dual_window"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fft_mode": "has_fft_mode",
+        "mfft": "has_mfft",
+        "phase_shift": "has_phase_shift",
+        "scale_to": "has_scale_to"
+      },
+      "procedure": "initialize_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dual_window1": {
+            "argument": "dual_window",
+            "axis": 1
+          },
+          "n_window1": {
+            "argument": "window",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dual_window1": 0,
+          "n_window1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dual_window": [
+          "n_dual_window1"
+        ],
+        "window": [
+          "n_window1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_initialize_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "dual_window",
+        "hop",
+        "fs",
+        "has_mfft",
+        "mfft",
+        "has_fft_mode",
+        "fft_mode",
+        "has_phase_shift",
+        "phase_shift",
+        "status"
+      ],
+      "character_inputs": {
+        "fft_mode": {
+          "centered": 3,
+          "onesided": 0,
+          "onesided2X": 1,
+          "twosided": 2
+        }
+      },
+      "complex_arrays": {
+        "dual_window": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_dual_window1"
+      ],
+      "dimensions": {
+        "n_dual_window1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fft_mode": "has_fft_mode",
+        "mfft": "has_mfft",
+        "phase_shift": "has_phase_shift"
+      },
+      "procedure": "initialize_from_dual_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dual_window1": {
+            "argument": "dual_window",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dual_window1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dual_window": [
+          "n_dual_window1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_initialize_from_dual_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "dual_window",
+        "hop",
+        "fs",
+        "has_mfft",
+        "mfft",
+        "has_fft_mode",
+        "fft_mode",
+        "has_phase_shift",
+        "phase_shift",
+        "status"
+      ],
+      "character_inputs": {
+        "fft_mode": {
+          "centered": 3,
+          "onesided": 0,
+          "onesided2X": 1,
+          "twosided": 2
+        }
+      },
+      "dimension_order": [
+        "n_dual_window1"
+      ],
+      "dimensions": {
+        "n_dual_window1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fft_mode": "has_fft_mode",
+        "mfft": "has_mfft",
+        "phase_shift": "has_phase_shift"
+      },
+      "procedure": "initialize_from_dual_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dual_window1": {
+            "argument": "dual_window",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dual_window1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dual_window": [
+          "n_dual_window1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_initialize_from_dual_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "window",
+        "hop",
+        "fs",
+        "has_mfft",
+        "mfft",
+        "has_fft_mode",
+        "fft_mode",
+        "has_scale_to",
+        "scale_to",
+        "has_phase_shift",
+        "phase_shift",
+        "has_dual_window",
+        "dual_window",
+        "status"
+      ],
+      "character_inputs": {
+        "fft_mode": {
+          "centered": 3,
+          "onesided": 0,
+          "onesided2X": 1,
+          "twosided": 2
+        },
+        "scale_to": {
+          "magnitude": 1,
+          "none": 0,
+          "psd": 2,
+          "unitary": 3
+        }
+      },
+      "dimension_order": [
+        "n_window1",
+        "n_dual_window1"
+      ],
+      "dimensions": {
+        "n_dual_window1": 0,
+        "n_window1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_arrays": {
+        "dual_window": "has_dual_window"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fft_mode": "has_fft_mode",
+        "mfft": "has_mfft",
+        "phase_shift": "has_phase_shift",
+        "scale_to": "has_scale_to"
+      },
+      "procedure": "initialize_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dual_window1": {
+            "argument": "dual_window",
+            "axis": 1
+          },
+          "n_window1": {
+            "argument": "window",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dual_window1": 0,
+          "n_window1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dual_window": [
+          "n_dual_window1"
+        ],
+        "window": [
+          "n_window1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_initialize_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "name",
+        "nperseg",
+        "hop",
+        "fs",
+        "has_mfft",
+        "mfft",
+        "has_fft_mode",
+        "fft_mode",
+        "has_scale_to",
+        "scale_to",
+        "has_phase_shift",
+        "phase_shift",
+        "has_parameter",
+        "parameter",
+        "has_parameter2",
+        "parameter2",
+        "has_symmetric",
+        "symmetric",
+        "status"
+      ],
+      "character_inputs": {
+        "fft_mode": {
+          "centered": 3,
+          "onesided": 0,
+          "onesided2X": 1,
+          "twosided": 2
+        },
+        "name": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        },
+        "scale_to": {
+          "magnitude": 1,
+          "none": 0,
+          "psd": 2,
+          "unitary": 3
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "symmetric": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "fft_mode": "has_fft_mode",
+        "mfft": "has_mfft",
+        "parameter": "has_parameter",
+        "parameter2": "has_parameter2",
+        "phase_shift": "has_phase_shift",
+        "scale_to": "has_scale_to",
+        "symmetric": "has_symmetric"
+      },
+      "procedure": "initialize_window",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_initialize_window"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "invertible",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_invertible"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "s",
+        "x",
+        "status",
+        "has_k0",
+        "k0",
+        "has_k1",
+        "k1",
+        "has_p0",
+        "p0",
+        "x_used1"
+      ],
+      "complex_arrays": {
+        "s": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_s1",
+        "n_s2",
+        "x_capacity1"
+      ],
+      "dimensions": {
+        "n_s1": 0,
+        "n_s2": 0,
+        "x_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k0": "has_k0",
+        "k1": "has_k1",
+        "p0": "has_p0"
+      },
+      "procedure": "istft_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_s1": {
+            "argument": "s",
+            "axis": 1
+          },
+          "n_s2": {
+            "argument": "s",
+            "axis": 2
+          },
+          "x_capacity1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_s1": 0,
+          "n_s2": 0,
+          "x_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "s": [
+          "n_s1",
+          "n_s2"
+        ],
+        "x": [
+          "x_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_istft_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "s",
+        "x",
+        "status",
+        "has_k0",
+        "k0",
+        "has_k1",
+        "k1",
+        "has_p0",
+        "p0",
+        "x_used1"
+      ],
+      "complex_arrays": {
+        "s": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_s1",
+        "n_s2",
+        "x_capacity1"
+      ],
+      "dimensions": {
+        "n_s1": 0,
+        "n_s2": 0,
+        "x_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k0": "has_k0",
+        "k1": "has_k1",
+        "p0": "has_p0"
+      },
+      "procedure": "istft_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_s1": {
+            "argument": "s",
+            "axis": 1
+          },
+          "n_s2": {
+            "argument": "s",
+            "axis": 2
+          },
+          "x_capacity1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_s1": 0,
+          "n_s2": 0,
+          "x_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "s": [
+          "n_s1",
+          "n_s2"
+        ],
+        "x": [
+          "x_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_istft_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "k_max",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_k_max"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "k_min",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_k_min"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "value_capacity1"
+      ],
+      "dimensions": {
+        "value_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "lower_border_end",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "value_capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "value_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "value_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_lower_border_end"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "k",
+        "has_left",
+        "left",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "left": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "left": "has_left"
+      },
+      "procedure": "nearest_k_p",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_nearest_k_p"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "p_max",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_p_max"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "p_num",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_p_num"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "first",
+        "last",
+        "status",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "p0": "has_p0",
+        "p1": "has_p1"
+      },
+      "procedure": "p_range",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_p_range"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_padding",
+        "padding",
+        "power",
+        "power_used1",
+        "power_used2",
+        "frequencies",
+        "frequencies_used1",
+        "times",
+        "times_used1",
+        "first_slice",
+        "status"
+      ],
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "power_capacity1",
+        "power_capacity2",
+        "frequencies_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "frequencies_capacity1": 0,
+        "n_x1": 0,
+        "power_capacity1": 0,
+        "power_capacity2": 0,
+        "times_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "spectrogram_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "frequencies_capacity1": {
+            "argument": "frequencies",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "power_capacity1": {
+            "argument": "power",
+            "axis": 1
+          },
+          "power_capacity2": {
+            "argument": "power",
+            "axis": 2
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "frequencies_capacity1": 0,
+          "n_x1": 0,
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "power": [
+          "power_capacity1",
+          "power_capacity2"
+        ],
+        "times": [
+          "times_capacity1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_spectrogram_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_padding",
+        "padding",
+        "power",
+        "power_used1",
+        "power_used2",
+        "frequencies",
+        "frequencies_used1",
+        "times",
+        "times_used1",
+        "first_slice",
+        "status"
+      ],
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "power_capacity1",
+        "power_capacity2",
+        "frequencies_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "frequencies_capacity1": 0,
+        "n_x1": 0,
+        "power_capacity1": 0,
+        "power_capacity2": 0,
+        "times_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "spectrogram_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "frequencies_capacity1": {
+            "argument": "frequencies",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "power_capacity1": {
+            "argument": "power",
+            "axis": 1
+          },
+          "power_capacity2": {
+            "argument": "power",
+            "axis": 2
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "frequencies_capacity1": 0,
+          "n_x1": 0,
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "power": [
+          "power_capacity1",
+          "power_capacity2"
+        ],
+        "times": [
+          "times_capacity1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_spectrogram_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_k_offset",
+        "k_offset",
+        "has_padding",
+        "padding",
+        "values",
+        "values_used1",
+        "values_used2",
+        "frequencies",
+        "frequencies_used1",
+        "times",
+        "times_used1",
+        "first_slice",
+        "status"
+      ],
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "values_capacity1",
+        "values_capacity2",
+        "frequencies_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "frequencies_capacity1": 0,
+        "n_x1": 0,
+        "times_capacity1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k_offset": "has_k_offset",
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "stft_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "frequencies_capacity1": {
+            "argument": "frequencies",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "frequencies_capacity1": 0,
+          "n_x1": 0,
+          "times_capacity1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_stft_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "detrend",
+        "callback_context",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_k_offset",
+        "k_offset",
+        "has_padding",
+        "padding",
+        "values",
+        "values_used1",
+        "values_used2",
+        "frequencies",
+        "frequencies_used1",
+        "times",
+        "times_used1",
+        "first_slice",
+        "status"
+      ],
+      "callbacks": {
+        "detrend": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "callback_context",
+          "error_status": 10,
+          "interface": "fb_pair_complex_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "values_capacity1",
+        "values_capacity2",
+        "frequencies_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "frequencies_capacity1": 0,
+        "n_x1": 0,
+        "times_capacity1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k_offset": "has_k_offset",
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "stft_detrend_callable_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "frequencies_capacity1": {
+            "argument": "frequencies",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "frequencies_capacity1": 0,
+          "n_x1": 0,
+          "times_capacity1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_stft_detrend_callable_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "detrend",
+        "callback_context",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_k_offset",
+        "k_offset",
+        "has_padding",
+        "padding",
+        "values",
+        "values_used1",
+        "values_used2",
+        "frequencies",
+        "frequencies_used1",
+        "times",
+        "times_used1",
+        "first_slice",
+        "status"
+      ],
+      "callbacks": {
+        "detrend": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "callback_context",
+          "error_status": 10,
+          "interface": "fb_pair_real_1",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "values_capacity1",
+        "values_capacity2",
+        "frequencies_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "frequencies_capacity1": 0,
+        "n_x1": 0,
+        "times_capacity1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k_offset": "has_k_offset",
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "stft_detrend_callable_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "frequencies_capacity1": {
+            "argument": "frequencies",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "frequencies_capacity1": 0,
+          "n_x1": 0,
+          "times_capacity1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_stft_detrend_callable_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "detrend",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_k_offset",
+        "k_offset",
+        "has_padding",
+        "padding",
+        "values",
+        "values_used1",
+        "values_used2",
+        "frequencies",
+        "frequencies_used1",
+        "times",
+        "times_used1",
+        "first_slice",
+        "status"
+      ],
+      "character_inputs": {
+        "detrend": {
+          "constant": 1,
+          "linear": 2,
+          "none": 0
+        },
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "values_capacity1",
+        "values_capacity2",
+        "frequencies_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "frequencies_capacity1": 0,
+        "n_x1": 0,
+        "times_capacity1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k_offset": "has_k_offset",
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "stft_detrend_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "frequencies_capacity1": {
+            "argument": "frequencies",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "frequencies_capacity1": 0,
+          "n_x1": 0,
+          "times_capacity1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_stft_detrend_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "detrend",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_k_offset",
+        "k_offset",
+        "has_padding",
+        "padding",
+        "values",
+        "values_used1",
+        "values_used2",
+        "frequencies",
+        "frequencies_used1",
+        "times",
+        "times_used1",
+        "first_slice",
+        "status"
+      ],
+      "character_inputs": {
+        "detrend": {
+          "constant": 1,
+          "linear": 2,
+          "none": 0
+        },
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "values_capacity1",
+        "values_capacity2",
+        "frequencies_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "frequencies_capacity1": 0,
+        "n_x1": 0,
+        "times_capacity1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k_offset": "has_k_offset",
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "stft_detrend_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "frequencies_capacity1": {
+            "argument": "frequencies",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "frequencies_capacity1": 0,
+          "n_x1": 0,
+          "times_capacity1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_stft_detrend_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_k_offset",
+        "k_offset",
+        "has_padding",
+        "padding",
+        "values",
+        "values_used1",
+        "values_used2",
+        "frequencies",
+        "frequencies_used1",
+        "times",
+        "times_used1",
+        "first_slice",
+        "status"
+      ],
+      "character_inputs": {
+        "padding": {
+          "edge": 1,
+          "even": 2,
+          "odd": 3,
+          "zeros": 0
+        }
+      },
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "values_capacity1",
+        "values_capacity2",
+        "frequencies_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "frequencies_capacity1": 0,
+        "n_x1": 0,
+        "times_capacity1": 0,
+        "values_capacity1": 0,
+        "values_capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k_offset": "has_k_offset",
+        "p0": "has_p0",
+        "p1": "has_p1",
+        "padding": "has_padding"
+      },
+      "procedure": "stft_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "frequencies_capacity1": {
+            "argument": "frequencies",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          },
+          "values_capacity1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "values_capacity2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "frequencies_capacity1": 0,
+          "n_x1": 0,
+          "times_capacity1": 0,
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_stft_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "status",
+        "has_p0",
+        "p0",
+        "has_p1",
+        "p1",
+        "has_k_offset",
+        "k_offset",
+        "value"
+      ],
+      "dimension_order": [
+        "value_capacity1"
+      ],
+      "dimensions": {
+        "value_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k_offset": "has_k_offset",
+        "p0": "has_p0",
+        "p1": "has_p1"
+      },
+      "procedure": "time_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "value_capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "value_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "value_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_time_points"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "value_capacity1"
+      ],
+      "dimensions": {
+        "value_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_signal_short_time_fft_destroy",
+          "type": "short_time_fft"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "upper_border_begin",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "value_capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "value_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "value_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_short_time_fft_upper_border_begin"
+      ]
+    }
+  ],
+  "public_api_count": 38,
+  "source": "src/c_api/generated/signal_short_time_fft_bridge.f90",
+  "source_sha256": "17df09f208c26aa884dbde65778b6e67940a4bd7954d77cd546e90cf20e5588a"
+}

@@ -20,12 +20,18 @@ module scifort_signal_short_time_fft
     ! the input signal type and keep the public Fortran interface type safe.
     abstract interface
         subroutine stft_real_detrend_callback(samples)
+        !! Transform one unwindowed slice in place; n = size(samples) >= 1.
+        !! The slice length equals the configured analysis window length.
             import dp
-            real(dp), intent(inout) :: samples(:) !! one unwindowed real STFT slice
+            implicit none
+            real(dp), intent(inout) :: samples(:) !! shape (n); one unwindowed analysis slice
         end subroutine stft_real_detrend_callback
         subroutine stft_complex_detrend_callback(samples)
+        !! Transform one unwindowed slice in place; n = size(samples) >= 1.
+        !! The slice length equals the configured analysis window length.
             import dp
-            complex(dp), intent(inout) :: samples(:) !! one unwindowed complex STFT slice
+            implicit none
+            complex(dp), intent(inout) :: samples(:) !! shape (n); one unwindowed analysis slice
         end subroutine stft_complex_detrend_callback
     end interface
     public :: stft_real_detrend_callback, stft_complex_detrend_callback
@@ -455,8 +461,12 @@ module scifort_signal_short_time_fft
 
 contains
 
-    subroutine initialize_window(self, name, nperseg, hop, fs, mfft, fft_mode, scale_to, phase_shift, &
+    recursive subroutine initialize_window(self, name, nperseg, hop, fs, mfft, fft_mode, scale_to, phase_shift, &
             parameter, parameter2, symmetric)
+        !! Initialize an analysis/synthesis configuration and set self%status.
+        !! nw is the window-vector length, or nperseg for a named window; nw >= 1.
+        !! 1 <= hop <= nw; fs must be finite and positive; mfft defaults to nw.
+        !! An explicit mfft must be at least nw; an explicit dual has nw entries.
         class(short_time_fft), intent(inout) :: self !! analysis plan
         character(*), intent(in) :: name !! window name accepted by get_window
         integer, intent(in) :: nperseg !! window length
@@ -483,9 +493,13 @@ contains
         call self%initialize_real(w, hop, fs, mfft, fft_mode, scale_to, phase_shift)
     end subroutine initialize_window
 
-    subroutine equal_dual_real(self, desired_window, hop, fs, mfft, fft_mode, scale_to, phase_shift)
+    recursive subroutine equal_dual_real(self, desired_window, hop, fs, mfft, fft_mode, scale_to, phase_shift)
+        !! Initialize an analysis/synthesis configuration and set self%status.
+        !! nw is the window-vector length, or nperseg for a named window; nw >= 1.
+        !! 1 <= hop <= nw; fs must be finite and positive; mfft defaults to nw.
+        !! An explicit mfft must be at least nw; an explicit dual has nw entries.
         class(short_time_fft), intent(inout) :: self !! STFT plan
-        real(dp), intent(in) :: desired_window(:) !! approximate common window and dual
+        real(dp), intent(in) :: desired_window(:) !! shape (nw); approximate common window and dual
         integer, intent(in) :: hop !! sample step
         real(dp), intent(in) :: fs !! sample rate
         integer, intent(in), optional :: mfft !! FFT size
@@ -496,9 +510,13 @@ contains
             fft_mode, scale_to, phase_shift)
     end subroutine equal_dual_real
 
-    subroutine equal_dual_complex(self, desired_window, hop, fs, mfft, fft_mode, scale_to, phase_shift)
+    recursive subroutine equal_dual_complex(self, desired_window, hop, fs, mfft, fft_mode, scale_to, phase_shift)
+        !! Initialize an analysis/synthesis configuration and set self%status.
+        !! nw is the window-vector length, or nperseg for a named window; nw >= 1.
+        !! 1 <= hop <= nw; fs must be finite and positive; mfft defaults to nw.
+        !! An explicit mfft must be at least nw; an explicit dual has nw entries.
         class(short_time_fft), intent(inout) :: self !! STFT plan
-        complex(dp), intent(in) :: desired_window(:) !! target equal-dual window
+        complex(dp), intent(in) :: desired_window(:) !! shape (nw); target equal-dual window
         integer, intent(in) :: hop !! sample step
         real(dp), intent(in) :: fs !! sampling frequency
         integer, intent(in), optional :: mfft !! FFT length
@@ -547,9 +565,13 @@ contains
         end if
     end subroutine equal_dual_complex
 
-    subroutine initialize_from_dual_real(self, dual_window, hop, fs, mfft, fft_mode, phase_shift)
+    recursive subroutine initialize_from_dual_real(self, dual_window, hop, fs, mfft, fft_mode, phase_shift)
+        !! Initialize an analysis/synthesis configuration and set self%status.
+        !! nw is the window-vector length, or nperseg for a named window; nw >= 1.
+        !! 1 <= hop <= nw; fs must be finite and positive; mfft defaults to nw.
+        !! An explicit mfft must be at least nw; an explicit dual has nw entries.
         class(short_time_fft), intent(inout) :: self !! transform plan
-        real(dp), intent(in) :: dual_window(:) !! synthesis window
+        real(dp), intent(in) :: dual_window(:) !! shape (nw); synthesis window
         integer, intent(in) :: hop !! samples between time slices
         real(dp), intent(in) :: fs !! sample rate
         integer, intent(in), optional :: mfft !! FFT size
@@ -578,9 +600,13 @@ contains
             dual_window=cmplx(dual_window,0.0_dp,dp))
     end subroutine initialize_from_dual_real
 
-    subroutine initialize_from_dual_complex(self, dual_window, hop, fs, mfft, fft_mode, phase_shift)
+    recursive subroutine initialize_from_dual_complex(self, dual_window, hop, fs, mfft, fft_mode, phase_shift)
+        !! Initialize an analysis/synthesis configuration and set self%status.
+        !! nw is the window-vector length, or nperseg for a named window; nw >= 1.
+        !! 1 <= hop <= nw; fs must be finite and positive; mfft defaults to nw.
+        !! An explicit mfft must be at least nw; an explicit dual has nw entries.
         class(short_time_fft), intent(inout) :: self !! transform plan
-        complex(dp), intent(in) :: dual_window(:) !! synthesis window
+        complex(dp), intent(in) :: dual_window(:) !! shape (nw); synthesis window
         integer, intent(in) :: hop !! time-slice increment
         real(dp), intent(in) :: fs !! sampling rate
         integer, intent(in), optional :: mfft !! FFT size
@@ -609,16 +635,20 @@ contains
             dual_window=dual_window)
     end subroutine initialize_from_dual_complex
 
-    subroutine initialize_real(self, window, hop, fs, mfft, fft_mode, scale_to, phase_shift, dual_window)
+    recursive subroutine initialize_real(self, window, hop, fs, mfft, fft_mode, scale_to, phase_shift, dual_window)
+        !! Initialize an analysis/synthesis configuration and set self%status.
+        !! nw is the window-vector length, or nperseg for a named window; nw >= 1.
+        !! 1 <= hop <= nw; fs must be finite and positive; mfft defaults to nw.
+        !! An explicit mfft must be at least nw; an explicit dual has nw entries.
         class(short_time_fft), intent(inout) :: self !! FFT configuration
-        real(dp), intent(in) :: window(:) !! analysis window
+        real(dp), intent(in) :: window(:) !! shape (nw); analysis window
         integer, intent(in) :: hop !! sample step
         real(dp), intent(in) :: fs !! sample rate
         integer, intent(in), optional :: mfft !! transform length
         character(*), intent(in), optional :: fft_mode !! FFT output type
         character(*), intent(in), optional :: scale_to !! magnitude, psd, none
         integer, intent(in), optional :: phase_shift !! zero by default
-        real(dp), intent(in), optional :: dual_window(:) !! user-supplied synthesis window
+        real(dp), intent(in), optional :: dual_window(:) !! shape (nw); user-supplied synthesis window
         complex(dp), allocatable :: dual(:)
 
         if (present(dual_window)) dual = cmplx(dual_window, 0.0_dp, dp)
@@ -631,16 +661,20 @@ contains
         end if
     end subroutine initialize_real
 
-    subroutine initialize_complex(self, window, hop, fs, mfft, fft_mode, scale_to, phase_shift, dual_window)
+    recursive subroutine initialize_complex(self, window, hop, fs, mfft, fft_mode, scale_to, phase_shift, dual_window)
+        !! Initialize an analysis/synthesis configuration and set self%status.
+        !! nw is the window-vector length, or nperseg for a named window; nw >= 1.
+        !! 1 <= hop <= nw; fs must be finite and positive; mfft defaults to nw.
+        !! An explicit mfft must be at least nw; an explicit dual has nw entries.
         class(short_time_fft), intent(inout) :: self !! FFT configuration
-        complex(dp), intent(in) :: window(:) !! real or complex analysis window
+        complex(dp), intent(in) :: window(:) !! shape (nw); real or complex analysis window
         integer, intent(in) :: hop !! hop in samples
         real(dp), intent(in) :: fs !! sample rate
         integer, intent(in), optional :: mfft !! transform length
         character(*), intent(in), optional :: fft_mode !! FFT output layout
         character(*), intent(in), optional :: scale_to !! magnitude, psd, none
         integer, intent(in), optional :: phase_shift !! samples to shift FFT phase
-        complex(dp), intent(in), optional :: dual_window(:) !! explicit synthesis window
+        complex(dp), intent(in), optional :: dual_window(:) !! shape (nw); explicit synthesis window
         integer :: n, j, nf, phase
         real(dp) :: factor
         real(dp), allocatable :: energy(:)
@@ -729,7 +763,9 @@ contains
         self%status = short_fft_success
     end subroutine initialize_complex
 
-    integer function p_max(self, n) result(p1)
+    recursive integer function p_max(self, n) result(p1)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! configuration
         integer, intent(in) :: n !! input length
         integer :: p, next_first, last
@@ -757,7 +793,9 @@ contains
         end do
     end function p_max
 
-    integer function p_num(self, n) result(num)
+    recursive integer function p_num(self, n) result(num)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! plan
         integer, intent(in) :: n !! signal length
         num = 0
@@ -769,7 +807,9 @@ contains
     ! Coordinate and support helpers corresponding to SciPy's ShortTimeFFT.
     ! Sample and slice indices are zero-based; the returned Fortran arrays
     ! are one-based as usual.  Invalid plans and ranges return an error code.
-    subroutine p_range(self, n, first, last, status, p0, p1)
+    recursive subroutine p_range(self, n, first, last, status, p0, p1)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         integer, intent(in) :: n !! signal length
         integer, intent(out) :: first !! inclusive first slice
@@ -793,7 +833,9 @@ contains
         status = short_fft_success
     end subroutine p_range
 
-    integer function k_min(self) result(k)
+    recursive integer function k_min(self) result(k)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
 
         k = 0
@@ -801,7 +843,9 @@ contains
         k = self%p_min*self%hop - size(self%win)/2
     end function k_min
 
-    integer function k_max(self, n) result(k)
+    recursive integer function k_max(self, n) result(k)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         integer, intent(in) :: n !! signal length
         integer :: nw, pm
@@ -814,7 +858,9 @@ contains
         k = (pm-1)*self%hop - nw/2 + nw
     end function k_max
 
-    function lower_border_end(self) result(bound)
+    recursive function lower_border_end(self) result(bound)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         integer :: bound(2) !! first sample and slice free of left padding
         integer :: nw, m0, k0, k, q, mid
@@ -837,7 +883,9 @@ contains
         bound = [0,max(self%p_min,0)]
     end function lower_border_end
 
-    function upper_border_begin(self, n) result(bound)
+    recursive function upper_border_begin(self, n) result(bound)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         integer, intent(in) :: n !! signal length
         integer :: bound(2) !! sample and slice where right padding begins
@@ -865,7 +913,9 @@ contains
         end do
     end function upper_border_begin
 
-    integer function nearest_k_p(self, k, left) result(kp)
+    recursive integer function nearest_k_p(self, k, left) result(kp)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         integer, intent(in) :: k !! requested zero-based sample index
         logical, intent(in), optional :: left !! round left (default) or right
@@ -883,7 +933,9 @@ contains
         if (.not. round_left .and. kp /= k) kp = kp+self%hop
     end function nearest_k_p
 
-    function time_points(self, n, status, p0, p1, k_offset) result(times)
+    recursive function time_points(self, n, status, p0, p1, k_offset) result(times)
+        !! Return the configured coordinate grid in seconds or hertz.
+        !! For time coordinates, n must be at least nw-nw/2, with nw=size(self%win).
         class(short_time_fft), intent(in) :: self !! STFT plan
         integer, intent(in) :: n !! signal length
         integer, intent(out) :: status !! zero if successful
@@ -901,7 +953,9 @@ contains
         times = [(real(p*self%hop+off,dp)/self%fs,p=first,last-1)]
     end function time_points
 
-    integer function frequency_count(self) result(n)
+    recursive integer function frequency_count(self) result(n)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
 
         n = 0
@@ -910,7 +964,9 @@ contains
         if (self%fft_mode == 'onesided' .or. self%fft_mode == 'onesided2X') n = self%mfft/2+1
     end function frequency_count
 
-    function frequency_points(self) result(freq)
+    recursive function frequency_points(self) result(freq)
+        !! Return the configured coordinate grid in seconds or hertz.
+        !! For time coordinates, n must be at least nw-nw/2, with nw=size(self%win).
         class(short_time_fft), intent(in) :: self !! STFT plan
         real(dp), allocatable :: freq(:) !! frequencies in hertz
         integer :: nf, q, k
@@ -932,24 +988,32 @@ contains
         end do
     end function frequency_points
 
-    real(dp) function delta_t(self) result(dt)
+    recursive real(dp) function delta_t(self) result(dt)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         dt = 0.0_dp
         if (self%status == short_fft_success) dt = real(self%hop,dp)/self%fs
     end function delta_t
 
-    real(dp) function delta_f(self) result(df)
+    recursive real(dp) function delta_f(self) result(df)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         df = 0.0_dp
         if (self%status == short_fft_success) df = self%fs/real(self%mfft,dp)
     end function delta_f
 
-    logical function invertible(self) result(ok)
+    recursive logical function invertible(self) result(ok)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         ok = self%status == short_fft_success .and. allocated(self%dual_win)
     end function invertible
 
-    subroutine extent(self, n, bounds, status, axes_seq, center_bins)
+    recursive subroutine extent(self, n, bounds, status, axes_seq, center_bins)
+        !! Return the configured zero-based support or coordinate information.
+        !! Sample/slice range validation follows the native plan status contract.
         class(short_time_fft), intent(in) :: self !! STFT plan
         integer, intent(in) :: n !! number of input samples
         real(dp), intent(out) :: bounds(4) !! tf or ft plot extent
@@ -995,9 +1059,14 @@ contains
         status = short_fft_success
     end subroutine extent
 
-    subroutine stft_real(self, x, result, p0, p1, k_offset, padding)
+    recursive subroutine stft_real(self, x, result, p0, p1, k_offset, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! transform settings
-        real(dp), intent(in) :: x(:) !! time-domain signal
+        real(dp), intent(in) :: x(:) !! shape (n); time-domain signal
         type(short_time_fft_result), intent(out) :: result !! STFT spectrum and axes
         integer, intent(in), optional :: p0 !! first slice, zero-based
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -1006,9 +1075,14 @@ contains
         call stft_kernel(self, cmplx(x,0.0_dp,dp), result, p0, p1, k_offset, padding, .false.)
     end subroutine stft_real
 
-    subroutine stft_complex(self, x, result, p0, p1, k_offset, padding)
+    recursive subroutine stft_complex(self, x, result, p0, p1, k_offset, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! transform settings
-        complex(dp), intent(in) :: x(:) !! time-domain samples
+        complex(dp), intent(in) :: x(:) !! shape (n); time-domain samples
         type(short_time_fft_result), intent(out) :: result !! STFT spectrum and axes
         integer, intent(in), optional :: p0 !! first slice, zero-based
         integer, intent(in), optional :: p1 !! exclusive final slice
@@ -1017,9 +1091,14 @@ contains
         call stft_kernel(self, x, result, p0, p1, k_offset, padding, .true.)
     end subroutine stft_complex
 
-    subroutine stft_detrend_real(self, x, result, detrend, p0, p1, k_offset, padding)
+    recursive subroutine stft_detrend_real(self, x, result, detrend, p0, p1, k_offset, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! STFT configuration
-        real(dp), intent(in) :: x(:) !! time signal
+        real(dp), intent(in) :: x(:) !! shape (n); time signal
         type(short_time_fft_result), intent(out) :: result !! frequency by time slices
         character(*), intent(in) :: detrend !! constant, linear, or none
         integer, intent(in), optional :: p0 !! first slice index
@@ -1029,9 +1108,14 @@ contains
         call stft_kernel(self,cmplx(x,0.0_dp,dp),result,p0,p1,k_offset,padding,.false.,detrend)
     end subroutine stft_detrend_real
 
-    subroutine stft_detrend_complex(self, x, result, detrend, p0, p1, k_offset, padding)
+    recursive subroutine stft_detrend_complex(self, x, result, detrend, p0, p1, k_offset, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! transform settings
-        complex(dp), intent(in) :: x(:) !! samples
+        complex(dp), intent(in) :: x(:) !! shape (n); samples
         type(short_time_fft_result), intent(out) :: result !! transformed slices
         character(*), intent(in) :: detrend !! constant, linear, or none
         integer, intent(in), optional :: p0 !! first slice index
@@ -1041,9 +1125,14 @@ contains
         call stft_kernel(self,x,result,p0,p1,k_offset,padding,.true.,detrend)
     end subroutine stft_detrend_complex
 
-    subroutine stft_detrend_callable_real(self, x, result, detrend, p0, p1, k_offset, padding)
+    recursive subroutine stft_detrend_callable_real(self, x, result, detrend, p0, p1, k_offset, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! initialized ShortTimeFFT plan
-        real(dp), intent(in) :: x(:) !! time-domain real samples
+        real(dp), intent(in) :: x(:) !! shape (n); time-domain real samples
         type(short_time_fft_result), intent(out) :: result !! complex STFT and coordinates
         procedure(stft_real_detrend_callback) :: detrend !! callable on each real slice
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -1055,9 +1144,14 @@ contains
             k_offset, padding, .false., real_callback=detrend)
     end subroutine stft_detrend_callable_real
 
-    subroutine stft_detrend_callable_complex(self, x, result, detrend, p0, p1, k_offset, padding)
+    recursive subroutine stft_detrend_callable_complex(self, x, result, detrend, p0, p1, k_offset, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! initialized ShortTimeFFT plan
-        complex(dp), intent(in) :: x(:) !! time-domain complex samples
+        complex(dp), intent(in) :: x(:) !! shape (n); time-domain complex samples
         type(short_time_fft_result), intent(out) :: result !! complex STFT and coordinates
         procedure(stft_complex_detrend_callback) :: detrend !! callable on each complex slice
         integer, intent(in), optional :: p0 !! first zero-based time slice
@@ -1069,8 +1163,10 @@ contains
             .true., complex_callback=detrend)
     end subroutine stft_detrend_callable_complex
 
-    subroutine remove_trend(x, trend)
-        complex(dp), intent(inout) :: x(:) !! time slice to detrend
+    recursive subroutine remove_trend(x, trend)
+        !! Apply the selected slice operation using n = size(x).
+        !! Empty slices are permitted for detrending; extension requires n >= 1.
+        complex(dp), intent(inout) :: x(:) !! shape (n); time slice to detrend
         character(*), intent(in) :: trend !! constant, linear, none
         integer :: n, j
         complex(dp) :: mu, slope
@@ -1097,8 +1193,10 @@ contains
         end do
     end subroutine remove_trend
 
-    pure function extended_sample(x, k, pad) result(value)
-        complex(dp), intent(in) :: x(:) !! samples, n>=1
+    recursive pure function extended_sample(x, k, pad) result(value)
+        !! Apply the selected slice operation using n = size(x).
+        !! Empty slices are permitted for detrending; extension requires n >= 1.
+        complex(dp), intent(in) :: x(:) !! shape (n); samples, n>=1
         integer, intent(in) :: k !! zero-based possibly out-of-bounds position
         character(*), intent(in) :: pad !! padding rule
         complex(dp) :: value, offset
@@ -1143,10 +1241,15 @@ contains
         end select
     end function extended_sample
 
-    subroutine stft_kernel(self, x, result, p0, p1, k_offset, padding, complex_input, detrend, &
+    recursive subroutine stft_kernel(self, x, result, p0, p1, k_offset, padding, complex_input, detrend, &
             real_callback, complex_callback)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! configured FFT plan
-        complex(dp), intent(in) :: x(:) !! time-domain data
+        complex(dp), intent(in) :: x(:) !! shape (n); time-domain data
         type(short_time_fft_result), intent(out) :: result !! spectra and coordinates
         integer, intent(in), optional :: p0 !! zero-based first slice
         integer, intent(in), optional :: p1 !! exclusive last slice
@@ -1259,10 +1362,17 @@ contains
         result%status = short_fft_success
     end subroutine stft_kernel
 
-    subroutine istft_real(self, s, x, status, k0, k1, p0)
+    recursive subroutine istft_real(self, s, x, status, k0, k1, p0)
+        !! Reconstruct samples from a frequency-by-slice coefficient matrix.
+        !! nf = self%frequency_count() >= 1; nt = size(s,2) >= 1.
+        !! first = p0 when present, otherwise self%p_min; start = k0 or zero.
+        !! finish = k1, or (first+nt-1)*self%hop+nw-nw/2 when k1 is absent,
+        !! where nw = size(self%win). ns = finish-start must be positive on success.
+        !! The requested interval must lie within the coefficient support.
+        !! The allocated sample result has zero length on rejected input.
         class(short_time_fft), intent(in) :: self !! transform settings
-        complex(dp), intent(in) :: s(:,:) !! STFT coefficients
-        real(dp), allocatable, intent(out) :: x(:) !! reconstructed real samples
+        complex(dp), intent(in) :: s(:,:) !! shape (nf,nt); frequency-by-slice coefficients
+        real(dp), allocatable, intent(out) :: x(:) !! shape (ns); reconstructed samples
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! first output sample (zero-based)
         integer, intent(in), optional :: k1 !! exclusive upper output index
@@ -1276,10 +1386,17 @@ contains
         if (status == short_fft_success) x = real(z,dp)
     end subroutine istft_real
 
-    subroutine istft_complex(self, s, x, status, k0, k1, p0)
+    recursive subroutine istft_complex(self, s, x, status, k0, k1, p0)
+        !! Reconstruct samples from a frequency-by-slice coefficient matrix.
+        !! nf = self%frequency_count() >= 1; nt = size(s,2) >= 1.
+        !! first = p0 when present, otherwise self%p_min; start = k0 or zero.
+        !! finish = k1, or (first+nt-1)*self%hop+nw-nw/2 when k1 is absent,
+        !! where nw = size(self%win). ns = finish-start must be positive on success.
+        !! The requested interval must lie within the coefficient support.
+        !! The allocated sample result has zero length on rejected input.
         class(short_time_fft), intent(in) :: self !! transform settings
-        complex(dp), intent(in) :: s(:,:) !! STFT matrix
-        complex(dp), allocatable, intent(out) :: x(:) !! reconstructed complex samples
+        complex(dp), intent(in) :: s(:,:) !! shape (nf,nt); frequency-by-slice coefficients
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (ns); reconstructed samples
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: k0 !! inclusive first sample
         integer, intent(in), optional :: k1 !! exclusive last sample
@@ -1291,10 +1408,17 @@ contains
         call inverse_kernel(self,s,x,status,k0,k1,p0)
     end subroutine istft_complex
 
-    subroutine inverse_kernel(self,s,x,status,k0,k1,p0)
+    recursive subroutine inverse_kernel(self,s,x,status,k0,k1,p0)
+        !! Reconstruct samples from a frequency-by-slice coefficient matrix.
+        !! nf = self%frequency_count() >= 1; nt = size(s,2) >= 1.
+        !! first = p0 when present, otherwise self%p_min; start = k0 or zero.
+        !! finish = k1, or (first+nt-1)*self%hop+nw-nw/2 when k1 is absent,
+        !! where nw = size(self%win). ns = finish-start must be positive on success.
+        !! The requested interval must lie within the coefficient support.
+        !! The allocated sample result has zero length on rejected input.
         class(short_time_fft), intent(in) :: self !! inverse plan
-        complex(dp), intent(in) :: s(:,:) !! bin by time-slice coefficients
-        complex(dp), allocatable, intent(out) :: x(:) !! signal reconstruction
+        complex(dp), intent(in) :: s(:,:) !! shape (nf,nt); frequency-by-slice coefficients
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (ns); reconstructed samples
         integer, intent(out) :: status !! operation status
         integer, intent(in), optional :: k0 !! inclusive output start index
         integer, intent(in), optional :: k1 !! exclusive output end index
@@ -1362,9 +1486,14 @@ contains
         status = short_fft_success
     end subroutine inverse_kernel
 
-    subroutine spectrogram_real(self, x, result, p0, p1, padding)
+    recursive subroutine spectrogram_real(self, x, result, p0, p1, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! FFT settings
-        real(dp), intent(in) :: x(:) !! real time signal
+        real(dp), intent(in) :: x(:) !! shape (n); real time signal
         type(short_time_spectrogram_result), intent(out) :: result !! power and axes
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! last slice, exclusive
@@ -1374,9 +1503,14 @@ contains
         call from_stft(spectrum,result)
     end subroutine spectrogram_real
 
-    subroutine spectrogram_complex(self, x, result, p0, p1, padding)
+    recursive subroutine spectrogram_complex(self, x, result, p0, p1, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! FFT settings
-        complex(dp), intent(in) :: x(:) !! complex signal
+        complex(dp), intent(in) :: x(:) !! shape (n); complex signal
         type(short_time_spectrogram_result), intent(out) :: result !! squared magnitudes
         integer, intent(in), optional :: p0 !! first slice index
         integer, intent(in), optional :: p1 !! last slice, exclusive
@@ -1386,7 +1520,9 @@ contains
         call from_stft(spectrum,result)
     end subroutine spectrogram_complex
 
-    subroutine from_stft(spectrum,result)
+    recursive subroutine from_stft(spectrum,result)
+        !! Copy a completed STFT record into its squared-magnitude result.
+        !! On failure, propagate the source status without accessing its arrays.
         type(short_time_fft_result), intent(in) :: spectrum !! complex coefficients
         type(short_time_spectrogram_result), intent(out) :: result !! power spectrum
         result%status = spectrum%status
@@ -1397,11 +1533,16 @@ contains
         result%p0 = spectrum%p0
     end subroutine from_stft
 
-    subroutine cross_spectrogram_real(self, x, y, values, status, p0, p1, padding)
+    recursive subroutine cross_spectrogram_real(self, x, y, values, status, p0, p1, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! STFT plan
-        real(dp), intent(in) :: x(:) !! first real signal
-        real(dp), intent(in) :: y(:) !! second real signal
-        complex(dp), allocatable, intent(out) :: values(:,:) !! Sx * conjg(Sy)
+        real(dp), intent(in) :: x(:) !! shape (n); first real signal
+        real(dp), intent(in) :: y(:) !! shape (n); second input signal
+        complex(dp), allocatable, intent(out) :: values(:,:) !! shape (nf,nt); cross-spectrum Sx * conjg(Sy) on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! end time slice
@@ -1418,11 +1559,16 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_real
 
-    subroutine cross_spectrogram_complex(self, x, y, values, status, p0, p1, padding)
+    recursive subroutine cross_spectrogram_complex(self, x, y, values, status, p0, p1, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! STFT plan
-        complex(dp), intent(in) :: x(:) !! first signal
-        complex(dp), intent(in) :: y(:) !! second signal
-        complex(dp), allocatable, intent(out) :: values(:,:) !! Sx * conjg(Sy)
+        complex(dp), intent(in) :: x(:) !! shape (n); first signal
+        complex(dp), intent(in) :: y(:) !! shape (n); second input signal
+        complex(dp), allocatable, intent(out) :: values(:,:) !! shape (nf,nt); cross-spectrum Sx * conjg(Sy) on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first time slice
         integer, intent(in), optional :: p1 !! final slice, exclusive
@@ -1439,11 +1585,16 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_complex
 
-    subroutine cross_spectrogram_real_complex(self, x, y, values, status, p0, p1, padding)
+    recursive subroutine cross_spectrogram_real_complex(self, x, y, values, status, p0, p1, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! initialized analysis plan
-        real(dp), intent(in) :: x(:) !! first input signal
-        complex(dp), intent(in) :: y(:) !! second input signal
-        complex(dp), allocatable, intent(out) :: values(:,:) !! Sx * conjg(Sy)
+        real(dp), intent(in) :: x(:) !! shape (n); first input signal
+        complex(dp), intent(in) :: y(:) !! shape (n); second input signal
+        complex(dp), allocatable, intent(out) :: values(:,:) !! shape (nf,nt); cross-spectrum Sx * conjg(Sy) on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first slice index, inclusive
         integer, intent(in), optional :: p1 !! final slice index, exclusive
@@ -1463,11 +1614,16 @@ contains
         status = short_fft_success
     end subroutine cross_spectrogram_real_complex
 
-    subroutine cross_spectrogram_complex_real(self, x, y, values, status, p0, p1, padding)
+    recursive subroutine cross_spectrogram_complex_real(self, x, y, values, status, p0, p1, padding)
+        !! Evaluate centered time slices using the configured analysis window.
+        !! n = size(x); nw = size(self%win) >= 1; n >= nw-nw/2 is required.
+        !! nf = self%frequency_count() >= 1; nt is the returned slice count.
+        !! Cross-spectrogram inputs have equal length n. Invalid input sets status
+        !! in the result or status argument; allocated direct outputs are empty.
         class(short_time_fft), intent(in) :: self !! initialized analysis plan
-        complex(dp), intent(in) :: x(:) !! first input signal
-        real(dp), intent(in) :: y(:) !! second input signal
-        complex(dp), allocatable, intent(out) :: values(:,:) !! Sx * conjg(Sy)
+        complex(dp), intent(in) :: x(:) !! shape (n); first input signal
+        real(dp), intent(in) :: y(:) !! shape (n); second input signal
+        complex(dp), allocatable, intent(out) :: values(:,:) !! shape (nf,nt); cross-spectrum Sx * conjg(Sy) on success
         integer, intent(out) :: status !! zero on success
         integer, intent(in), optional :: p0 !! first slice index, inclusive
         integer, intent(in), optional :: p1 !! final slice index, exclusive

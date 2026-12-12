@@ -584,5 +584,6 @@
   "signal_forward_stream.json",
   "signal_inverse_stream.json",
   "signal_forward_stream_multi.json",
-  "signal_inverse_stream_multi.json"
+  "signal_inverse_stream_multi.json",
+  "signal_short_time_fft.json"
 ]

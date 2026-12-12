@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4411 |
+| exports | 4449 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3113 |
+| array_adapters | 3151 |
 | elementwise | 1192 |
-| python | 4305 |
+| python | 4343 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4082,6 +4082,44 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_overlap_checks_bridge | check_cola_values |  |  | scifort_signal_overlap_checks_check_cola_values |  | signal_overlap_checks.check_cola_values |
 | scifort_signal_overlap_checks_bridge | check_nola_named |  |  | scifort_signal_overlap_checks_check_nola_named |  | signal_overlap_checks.check_nola_named |
 | scifort_signal_overlap_checks_bridge | check_nola_values |  |  | scifort_signal_overlap_checks_check_nola_values |  | signal_overlap_checks.check_nola_values |
+| scifort_signal_short_time_fft_bridge | create |  |  | scifort_signal_short_time_fft_create |  | signal_short_time_fft.create |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_complex |  | signal_short_time_fft.cross_spectrogram_complex |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_complex_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_complex_real |  | signal_short_time_fft.cross_spectrogram_complex_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_real |  |  | scifort_signal_short_time_fft_cross_spectrogram_real |  | signal_short_time_fft.cross_spectrogram_real |
+| scifort_signal_short_time_fft_bridge | cross_spectrogram_real_complex |  |  | scifort_signal_short_time_fft_cross_spectrogram_real_complex |  | signal_short_time_fft.cross_spectrogram_real_complex |
+| scifort_signal_short_time_fft_bridge | delta_f |  |  | scifort_signal_short_time_fft_delta_f |  | signal_short_time_fft.delta_f |
+| scifort_signal_short_time_fft_bridge | delta_t |  |  | scifort_signal_short_time_fft_delta_t |  | signal_short_time_fft.delta_t |
+| scifort_signal_short_time_fft_bridge | destroy |  |  | scifort_signal_short_time_fft_destroy |  | signal_short_time_fft.destroy |
+| scifort_signal_short_time_fft_bridge | equal_dual_complex |  |  | scifort_signal_short_time_fft_equal_dual_complex |  | signal_short_time_fft.equal_dual_complex |
+| scifort_signal_short_time_fft_bridge | equal_dual_real |  |  | scifort_signal_short_time_fft_equal_dual_real |  | signal_short_time_fft.equal_dual_real |
+| scifort_signal_short_time_fft_bridge | extent |  |  | scifort_signal_short_time_fft_extent |  | signal_short_time_fft.extent |
+| scifort_signal_short_time_fft_bridge | frequency_count |  |  | scifort_signal_short_time_fft_frequency_count |  | signal_short_time_fft.frequency_count |
+| scifort_signal_short_time_fft_bridge | frequency_points |  |  | scifort_signal_short_time_fft_frequency_points |  | signal_short_time_fft.frequency_points |
+| scifort_signal_short_time_fft_bridge | initialize_complex |  |  | scifort_signal_short_time_fft_initialize_complex |  | signal_short_time_fft.initialize_complex |
+| scifort_signal_short_time_fft_bridge | initialize_from_dual_complex |  |  | scifort_signal_short_time_fft_initialize_from_dual_complex |  | signal_short_time_fft.initialize_from_dual_complex |
+| scifort_signal_short_time_fft_bridge | initialize_from_dual_real |  |  | scifort_signal_short_time_fft_initialize_from_dual_real |  | signal_short_time_fft.initialize_from_dual_real |
+| scifort_signal_short_time_fft_bridge | initialize_real |  |  | scifort_signal_short_time_fft_initialize_real |  | signal_short_time_fft.initialize_real |
+| scifort_signal_short_time_fft_bridge | initialize_window |  |  | scifort_signal_short_time_fft_initialize_window |  | signal_short_time_fft.initialize_window |
+| scifort_signal_short_time_fft_bridge | invertible |  |  | scifort_signal_short_time_fft_invertible |  | signal_short_time_fft.invertible |
+| scifort_signal_short_time_fft_bridge | istft_complex |  |  | scifort_signal_short_time_fft_istft_complex |  | signal_short_time_fft.istft_complex |
+| scifort_signal_short_time_fft_bridge | istft_real |  |  | scifort_signal_short_time_fft_istft_real |  | signal_short_time_fft.istft_real |
+| scifort_signal_short_time_fft_bridge | k_max |  |  | scifort_signal_short_time_fft_k_max |  | signal_short_time_fft.k_max |
+| scifort_signal_short_time_fft_bridge | k_min |  |  | scifort_signal_short_time_fft_k_min |  | signal_short_time_fft.k_min |
+| scifort_signal_short_time_fft_bridge | lower_border_end |  |  | scifort_signal_short_time_fft_lower_border_end |  | signal_short_time_fft.lower_border_end |
+| scifort_signal_short_time_fft_bridge | nearest_k_p |  |  | scifort_signal_short_time_fft_nearest_k_p |  | signal_short_time_fft.nearest_k_p |
+| scifort_signal_short_time_fft_bridge | p_max |  |  | scifort_signal_short_time_fft_p_max |  | signal_short_time_fft.p_max |
+| scifort_signal_short_time_fft_bridge | p_num |  |  | scifort_signal_short_time_fft_p_num |  | signal_short_time_fft.p_num |
+| scifort_signal_short_time_fft_bridge | p_range |  |  | scifort_signal_short_time_fft_p_range |  | signal_short_time_fft.p_range |
+| scifort_signal_short_time_fft_bridge | spectrogram_complex |  |  | scifort_signal_short_time_fft_spectrogram_complex |  | signal_short_time_fft.spectrogram_complex |
+| scifort_signal_short_time_fft_bridge | spectrogram_real |  |  | scifort_signal_short_time_fft_spectrogram_real |  | signal_short_time_fft.spectrogram_real |
+| scifort_signal_short_time_fft_bridge | stft_complex |  |  | scifort_signal_short_time_fft_stft_complex |  | signal_short_time_fft.stft_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_callable_complex |  |  | scifort_signal_short_time_fft_stft_detrend_callable_complex |  | signal_short_time_fft.stft_detrend_callable_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_callable_real |  |  | scifort_signal_short_time_fft_stft_detrend_callable_real |  | signal_short_time_fft.stft_detrend_callable_real |
+| scifort_signal_short_time_fft_bridge | stft_detrend_complex |  |  | scifort_signal_short_time_fft_stft_detrend_complex |  | signal_short_time_fft.stft_detrend_complex |
+| scifort_signal_short_time_fft_bridge | stft_detrend_real |  |  | scifort_signal_short_time_fft_stft_detrend_real |  | signal_short_time_fft.stft_detrend_real |
+| scifort_signal_short_time_fft_bridge | stft_real |  |  | scifort_signal_short_time_fft_stft_real |  | signal_short_time_fft.stft_real |
+| scifort_signal_short_time_fft_bridge | time_points |  |  | scifort_signal_short_time_fft_time_points |  | signal_short_time_fft.time_points |
+| scifort_signal_short_time_fft_bridge | upper_border_begin |  |  | scifort_signal_short_time_fft_upper_border_begin |  | signal_short_time_fft.upper_border_begin |
 | scifort_signal_spectral_complex_bridge | coherence_complex |  |  | scifort_signal_spectral_complex_coherence_complex |  | signal_spectral_complex.coherence_complex |
 | scifort_signal_spectral_complex_bridge | coherence_complex_real |  |  | scifort_signal_spectral_complex_coherence_complex_real |  | signal_spectral_complex.coherence_complex_real |
 | scifort_signal_spectral_complex_bridge | coherence_real_complex |  |  | scifort_signal_spectral_complex_coherence_real_complex |  | signal_spectral_complex.coherence_real_complex |

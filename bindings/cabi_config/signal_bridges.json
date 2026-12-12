@@ -13,5 +13,6 @@
   "forwarding/signal_forward_stream.json",
   "forwarding/signal_inverse_stream.json",
   "forwarding/signal_forward_stream_multi.json",
-  "forwarding/signal_inverse_stream_multi.json"
+  "forwarding/signal_inverse_stream_multi.json",
+  "forwarding/signal_short_time_fft.json"
 ]

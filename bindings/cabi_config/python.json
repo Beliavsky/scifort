@@ -27558,6 +27558,217 @@
           "n_window_values1": 0
         }
       }
+    },
+    "signal_short_time_fft": {
+      "manifests": [
+        "bindings/cabi_config/signal_short_time_fft.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "lower_border_end": {
+          "value_capacity1": 2
+        },
+        "upper_border_begin": {
+          "value_capacity1": 2
+        },
+        "time_points": {
+          "value_capacity1": 0
+        },
+        "frequency_points": {
+          "value_capacity1": 0
+        },
+        "extent": {
+          "n_bounds1": 4
+        },
+        "stft_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_callable_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "stft_detrend_callable_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "istft_real": {
+          "x_capacity1": 0
+        },
+        "istft_complex": {
+          "x_capacity1": 0
+        },
+        "spectrogram_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "frequencies_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "cross_spectrogram_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "cross_spectrogram_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "cross_spectrogram_real_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        },
+        "cross_spectrogram_complex_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0
+        }
+      },
+      "dimension_defaults": {
+        "initialize_real": {
+          "n_dual_window1": 0
+        },
+        "initialize_complex": {
+          "n_dual_window1": 0
+        }
+      },
+      "input_names": {
+        "initialize_real": {
+          "self": "plan"
+        },
+        "initialize_complex": {
+          "self": "plan"
+        },
+        "initialize_window": {
+          "self": "plan"
+        },
+        "initialize_from_dual_real": {
+          "self": "plan"
+        },
+        "initialize_from_dual_complex": {
+          "self": "plan"
+        },
+        "equal_dual_real": {
+          "self": "plan"
+        },
+        "equal_dual_complex": {
+          "self": "plan"
+        },
+        "p_max": {
+          "self": "plan"
+        },
+        "p_num": {
+          "self": "plan"
+        },
+        "p_range": {
+          "self": "plan"
+        },
+        "k_min": {
+          "self": "plan"
+        },
+        "k_max": {
+          "self": "plan"
+        },
+        "lower_border_end": {
+          "self": "plan"
+        },
+        "upper_border_begin": {
+          "self": "plan"
+        },
+        "nearest_k_p": {
+          "self": "plan"
+        },
+        "time_points": {
+          "self": "plan"
+        },
+        "frequency_points": {
+          "self": "plan"
+        },
+        "frequency_count": {
+          "self": "plan"
+        },
+        "delta_t": {
+          "self": "plan"
+        },
+        "delta_f": {
+          "self": "plan"
+        },
+        "invertible": {
+          "self": "plan"
+        },
+        "extent": {
+          "self": "plan"
+        },
+        "stft_real": {
+          "self": "plan"
+        },
+        "stft_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_real": {
+          "self": "plan"
+        },
+        "stft_detrend_complex": {
+          "self": "plan"
+        },
+        "stft_detrend_callable_real": {
+          "self": "plan"
+        },
+        "stft_detrend_callable_complex": {
+          "self": "plan"
+        },
+        "istft_real": {
+          "self": "plan"
+        },
+        "istft_complex": {
+          "self": "plan"
+        },
+        "spectrogram_real": {
+          "self": "plan"
+        },
+        "spectrogram_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_real": {
+          "self": "plan"
+        },
+        "cross_spectrogram_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_real_complex": {
+          "self": "plan"
+        },
+        "cross_spectrogram_complex_real": {
+          "self": "plan"
+        }
+      }
     }
   },
   "reduction_facades": {

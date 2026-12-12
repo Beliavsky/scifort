@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3113,
+    "array_adapters": 3151,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4411,
-    "python": 4305,
+    "exports": 4449,
+    "python": 4343,
     "scalar": 1192
   },
   "procedures": [
@@ -28555,6 +28555,234 @@
       "module": "scifort_signal_overlap_checks_bridge",
       "procedure": "check_nola_values",
       "python": "signal_overlap_checks.check_nola_values"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_create",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "create",
+      "python": "signal_short_time_fft.create"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_cross_spectrogram_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "cross_spectrogram_complex",
+      "python": "signal_short_time_fft.cross_spectrogram_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_cross_spectrogram_complex_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "cross_spectrogram_complex_real",
+      "python": "signal_short_time_fft.cross_spectrogram_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_cross_spectrogram_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "cross_spectrogram_real",
+      "python": "signal_short_time_fft.cross_spectrogram_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_cross_spectrogram_real_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "cross_spectrogram_real_complex",
+      "python": "signal_short_time_fft.cross_spectrogram_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_delta_f",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "delta_f",
+      "python": "signal_short_time_fft.delta_f"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_delta_t",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "delta_t",
+      "python": "signal_short_time_fft.delta_t"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_destroy",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "destroy",
+      "python": "signal_short_time_fft.destroy"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_equal_dual_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "equal_dual_complex",
+      "python": "signal_short_time_fft.equal_dual_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_equal_dual_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "equal_dual_real",
+      "python": "signal_short_time_fft.equal_dual_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_extent",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "extent",
+      "python": "signal_short_time_fft.extent"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_frequency_count",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "frequency_count",
+      "python": "signal_short_time_fft.frequency_count"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_frequency_points",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "frequency_points",
+      "python": "signal_short_time_fft.frequency_points"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_initialize_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "initialize_complex",
+      "python": "signal_short_time_fft.initialize_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_initialize_from_dual_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "initialize_from_dual_complex",
+      "python": "signal_short_time_fft.initialize_from_dual_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_initialize_from_dual_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "initialize_from_dual_real",
+      "python": "signal_short_time_fft.initialize_from_dual_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_initialize_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "initialize_real",
+      "python": "signal_short_time_fft.initialize_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_initialize_window",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "initialize_window",
+      "python": "signal_short_time_fft.initialize_window"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_invertible",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "invertible",
+      "python": "signal_short_time_fft.invertible"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_istft_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "istft_complex",
+      "python": "signal_short_time_fft.istft_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_istft_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "istft_real",
+      "python": "signal_short_time_fft.istft_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_k_max",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "k_max",
+      "python": "signal_short_time_fft.k_max"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_k_min",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "k_min",
+      "python": "signal_short_time_fft.k_min"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_lower_border_end",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "lower_border_end",
+      "python": "signal_short_time_fft.lower_border_end"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_nearest_k_p",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "nearest_k_p",
+      "python": "signal_short_time_fft.nearest_k_p"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_p_max",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "p_max",
+      "python": "signal_short_time_fft.p_max"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_p_num",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "p_num",
+      "python": "signal_short_time_fft.p_num"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_p_range",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "p_range",
+      "python": "signal_short_time_fft.p_range"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_spectrogram_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "spectrogram_complex",
+      "python": "signal_short_time_fft.spectrogram_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_spectrogram_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "spectrogram_real",
+      "python": "signal_short_time_fft.spectrogram_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_stft_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "stft_complex",
+      "python": "signal_short_time_fft.stft_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_stft_detrend_callable_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "stft_detrend_callable_complex",
+      "python": "signal_short_time_fft.stft_detrend_callable_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_stft_detrend_callable_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "stft_detrend_callable_real",
+      "python": "signal_short_time_fft.stft_detrend_callable_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_stft_detrend_complex",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "stft_detrend_complex",
+      "python": "signal_short_time_fft.stft_detrend_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_stft_detrend_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "stft_detrend_real",
+      "python": "signal_short_time_fft.stft_detrend_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_stft_real",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "stft_real",
+      "python": "signal_short_time_fft.stft_real"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_time_points",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "time_points",
+      "python": "signal_short_time_fft.time_points"
+    },
+    {
+      "array_adapter": "scifort_signal_short_time_fft_upper_border_begin",
+      "module": "scifort_signal_short_time_fft_bridge",
+      "procedure": "upper_border_begin",
+      "python": "signal_short_time_fft.upper_border_begin"
     },
     {
       "array_adapter": "scifort_signal_spectral_complex_coherence_complex",

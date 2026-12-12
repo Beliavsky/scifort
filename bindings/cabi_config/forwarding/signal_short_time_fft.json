@@ -1,0 +1,1502 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_short_time_fft.f90",
+  "native_module": "scifort_signal_short_time_fft",
+  "module": "scifort_signal_short_time_fft_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_short_time_fft_bridge.f90",
+  "entries": [
+    {
+      "name": "initialize_real",
+      "target": "initialize",
+      "method_receiver": "self",
+      "shapes": {
+        "window": [
+          "n_window1"
+        ],
+        "dual_window": [
+          "n_dual_window1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT initialize.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "window": "analysis-window samples",
+        "hop": "positive slice step no larger than the window",
+        "fs": "finite positive sample rate in hertz",
+        "mfft": "FFT length at least the window length; absence selects its length",
+        "fft_mode": "onesided, onesided2X, twosided or centered layout",
+        "scale_to": "none, magnitude or psd; equal-dual also permits unitary",
+        "phase_shift": "linear phase shift in samples; default zero",
+        "dual_window": "synthesis-window samples",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "transactional"
+        }
+      },
+      "specific": "initialize_real",
+      "object_status": {
+        "argument": "self",
+        "component": "status"
+      }
+    },
+    {
+      "name": "initialize_complex",
+      "target": "initialize",
+      "method_receiver": "self",
+      "shapes": {
+        "window": [
+          "n_window1"
+        ],
+        "dual_window": [
+          "n_dual_window1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT initialize.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "window": "analysis-window samples",
+        "hop": "positive slice step no larger than the window",
+        "fs": "finite positive sample rate in hertz",
+        "mfft": "FFT length at least the window length; absence selects its length",
+        "fft_mode": "onesided, onesided2X, twosided or centered layout",
+        "scale_to": "none, magnitude or psd; equal-dual also permits unitary",
+        "phase_shift": "linear phase shift in samples; default zero",
+        "dual_window": "synthesis-window samples",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "transactional"
+        }
+      },
+      "specific": "initialize_complex",
+      "object_status": {
+        "argument": "self",
+        "component": "status"
+      }
+    },
+    {
+      "name": "initialize_window",
+      "target": "initialize_window",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT initialize_window.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "name": "native periodic window name",
+        "nperseg": "positive window length",
+        "hop": "positive slice step no larger than the window",
+        "fs": "finite positive sample rate in hertz",
+        "mfft": "FFT length at least the window length; absence selects its length",
+        "fft_mode": "onesided, onesided2X, twosided or centered layout",
+        "scale_to": "none, magnitude or psd; equal-dual also permits unitary",
+        "phase_shift": "linear phase shift in samples; default zero",
+        "parameter": "first native window shape parameter",
+        "parameter2": "second native window shape parameter",
+        "symmetric": "select a symmetric window when true; default periodic",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "transactional"
+        }
+      },
+      "object_status": {
+        "argument": "self",
+        "component": "status"
+      }
+    },
+    {
+      "name": "initialize_from_dual_real",
+      "target": "initialize_from_dual",
+      "method_receiver": "self",
+      "shapes": {
+        "dual_window": [
+          "n_dual_window1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT initialize_from_dual.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "dual_window": "synthesis-window samples",
+        "hop": "positive slice step no larger than the window",
+        "fs": "finite positive sample rate in hertz",
+        "mfft": "FFT length at least the window length; absence selects its length",
+        "fft_mode": "onesided, onesided2X, twosided or centered layout",
+        "phase_shift": "linear phase shift in samples; default zero",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "transactional"
+        }
+      },
+      "specific": "initialize_from_dual_real",
+      "object_status": {
+        "argument": "self",
+        "component": "status"
+      }
+    },
+    {
+      "name": "initialize_from_dual_complex",
+      "target": "initialize_from_dual",
+      "method_receiver": "self",
+      "shapes": {
+        "dual_window": [
+          "n_dual_window1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT initialize_from_dual.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "dual_window": "synthesis-window samples",
+        "hop": "positive slice step no larger than the window",
+        "fs": "finite positive sample rate in hertz",
+        "mfft": "FFT length at least the window length; absence selects its length",
+        "fft_mode": "onesided, onesided2X, twosided or centered layout",
+        "phase_shift": "linear phase shift in samples; default zero",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "transactional"
+        }
+      },
+      "specific": "initialize_from_dual_complex",
+      "object_status": {
+        "argument": "self",
+        "component": "status"
+      }
+    },
+    {
+      "name": "equal_dual_real",
+      "target": "initialize_equal_dual",
+      "method_receiver": "self",
+      "shapes": {
+        "desired_window": [
+          "n_desired_window1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT initialize_equal_dual.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "desired_window": "target equal-dual samples",
+        "hop": "positive slice step no larger than the window",
+        "fs": "finite positive sample rate in hertz",
+        "mfft": "FFT length at least the window length; absence selects its length",
+        "fft_mode": "onesided, onesided2X, twosided or centered layout",
+        "scale_to": "none, magnitude or psd; equal-dual also permits unitary",
+        "phase_shift": "linear phase shift in samples; default zero",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "transactional"
+        }
+      },
+      "specific": "equal_dual_real",
+      "object_status": {
+        "argument": "self",
+        "component": "status"
+      }
+    },
+    {
+      "name": "equal_dual_complex",
+      "target": "initialize_equal_dual",
+      "method_receiver": "self",
+      "shapes": {
+        "desired_window": [
+          "n_desired_window1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT initialize_equal_dual.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "desired_window": "target equal-dual samples",
+        "hop": "positive slice step no larger than the window",
+        "fs": "finite positive sample rate in hertz",
+        "mfft": "FFT length at least the window length; absence selects its length",
+        "fft_mode": "onesided, onesided2X, twosided or centered layout",
+        "scale_to": "none, magnitude or psd; equal-dual also permits unitary",
+        "phase_shift": "linear phase shift in samples; default zero",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "transactional"
+        }
+      },
+      "specific": "equal_dual_complex",
+      "object_status": {
+        "argument": "self",
+        "component": "status"
+      }
+    },
+    {
+      "name": "p_max",
+      "target": "p_max",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT p_max.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "n": "input sample count satisfying the configured window minimum",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "p_num",
+      "target": "p_num",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT p_num.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "n": "input sample count satisfying the configured window minimum",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "p_range",
+      "target": "p_range",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT p_range.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "n": "input sample count satisfying the configured window minimum",
+        "first": "inclusive first zero-based slice",
+        "last": "exclusive final zero-based slice",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "k_min",
+      "target": "k_min",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT k_min.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "k_max",
+      "target": "k_max",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT k_max.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "n": "input sample count satisfying the configured window minimum",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "lower_border_end",
+      "target": "lower_border_end",
+      "method_receiver": "self",
+      "shapes": {
+        "value": [
+          "value_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT lower_border_end.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "upper_border_begin",
+      "target": "upper_border_begin",
+      "method_receiver": "self",
+      "shapes": {
+        "value": [
+          "value_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT upper_border_begin.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "n": "input sample count satisfying the configured window minimum",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "nearest_k_p",
+      "target": "nearest_k_p",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT nearest_k_p.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "k": "requested zero-based sample position",
+        "left": "round toward the left slice when true; default true",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "time_points",
+      "target": "time_points",
+      "method_receiver": "self",
+      "shapes": {
+        "value": [
+          "value_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT time_points.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "n": "input sample count satisfying the configured window minimum",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "k_offset": "sample-coordinate offset; default zero",
+        "value": "native method result"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "frequency_points",
+      "target": "frequency_points",
+      "method_receiver": "self",
+      "shapes": {
+        "value": [
+          "value_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT frequency_points.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "frequency_count",
+      "target": "frequency_count",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT frequency_count.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "delta_t",
+      "target": "delta_t",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT delta_t.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "delta_f",
+      "target": "delta_f",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT delta_f.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "invertible",
+      "target": "invertible",
+      "method_receiver": "self",
+      "shapes": {},
+      "description": "Invoke native ShortTimeFFT invertible.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "value": "native method result",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "extent",
+      "target": "extent",
+      "method_receiver": "self",
+      "shapes": {
+        "bounds": [
+          "n_bounds1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT extent.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "n": "input sample count satisfying the configured window minimum",
+        "bounds": "native time/frequency plotting bounds",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "axes_seq": "plotting bound order: tf or ft",
+        "center_bins": "shift plotting boundaries by half a bin when true; default false"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "stft_real",
+      "target": "stft",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT stft.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "frequencies": "frequency grid in hertz",
+        "frequencies_used1": "used native result extent",
+        "times": "slice times in seconds",
+        "times_used1": "used native result extent",
+        "first_slice": "inclusive first zero-based result slice",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "k_offset": "sample-coordinate offset; default zero",
+        "padding": "native zeros, edge, even or odd boundary extension",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "stft_real",
+      "output_record": {
+        "argument": "result",
+        "source": "src/signal_short_time_fft.f90",
+        "module": "scifort_signal_short_time_fft",
+        "type": "short_time_fft_result",
+        "status": "status",
+        "fields": {
+          "values": {
+            "argument": "values",
+            "sizes": [
+              "values_used1",
+              "values_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "p0": {
+            "argument": "first_slice",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "stft_complex",
+      "target": "stft",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT stft.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "frequencies": "frequency grid in hertz",
+        "frequencies_used1": "used native result extent",
+        "times": "slice times in seconds",
+        "times_used1": "used native result extent",
+        "first_slice": "inclusive first zero-based result slice",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "k_offset": "sample-coordinate offset; default zero",
+        "padding": "native zeros, edge, even or odd boundary extension",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "stft_complex",
+      "output_record": {
+        "argument": "result",
+        "source": "src/signal_short_time_fft.f90",
+        "module": "scifort_signal_short_time_fft",
+        "type": "short_time_fft_result",
+        "status": "status",
+        "fields": {
+          "values": {
+            "argument": "values",
+            "sizes": [
+              "values_used1",
+              "values_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "p0": {
+            "argument": "first_slice",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "stft_detrend_real",
+      "target": "stft_detrend",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT stft_detrend.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "frequencies": "frequency grid in hertz",
+        "frequencies_used1": "used native result extent",
+        "times": "slice times in seconds",
+        "times_used1": "used native result extent",
+        "first_slice": "inclusive first zero-based result slice",
+        "detrend": "built-in trend or synchronous slice transform, as selected by this entry",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "k_offset": "sample-coordinate offset; default zero",
+        "padding": "native zeros, edge, even or odd boundary extension",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "stft_detrend_real",
+      "output_record": {
+        "argument": "result",
+        "source": "src/signal_short_time_fft.f90",
+        "module": "scifort_signal_short_time_fft",
+        "type": "short_time_fft_result",
+        "status": "status",
+        "fields": {
+          "values": {
+            "argument": "values",
+            "sizes": [
+              "values_used1",
+              "values_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "p0": {
+            "argument": "first_slice",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "stft_detrend_complex",
+      "target": "stft_detrend",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT stft_detrend.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "frequencies": "frequency grid in hertz",
+        "frequencies_used1": "used native result extent",
+        "times": "slice times in seconds",
+        "times_used1": "used native result extent",
+        "first_slice": "inclusive first zero-based result slice",
+        "detrend": "built-in trend or synchronous slice transform, as selected by this entry",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "k_offset": "sample-coordinate offset; default zero",
+        "padding": "native zeros, edge, even or odd boundary extension",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "stft_detrend_complex",
+      "output_record": {
+        "argument": "result",
+        "source": "src/signal_short_time_fft.f90",
+        "module": "scifort_signal_short_time_fft",
+        "type": "short_time_fft_result",
+        "status": "status",
+        "fields": {
+          "values": {
+            "argument": "values",
+            "sizes": [
+              "values_used1",
+              "values_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "p0": {
+            "argument": "first_slice",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "stft_detrend_callable_real",
+      "target": "stft_detrend",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT stft_detrend.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "frequencies": "frequency grid in hertz",
+        "frequencies_used1": "used native result extent",
+        "times": "slice times in seconds",
+        "times_used1": "used native result extent",
+        "first_slice": "inclusive first zero-based result slice",
+        "detrend": "built-in trend or synchronous slice transform, as selected by this entry",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "k_offset": "sample-coordinate offset; default zero",
+        "padding": "native zeros, edge, even or odd boundary extension",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "snapshot"
+        }
+      },
+      "specific": "stft_detrend_callable_real",
+      "output_record": {
+        "argument": "result",
+        "source": "src/signal_short_time_fft.f90",
+        "module": "scifort_signal_short_time_fft",
+        "type": "short_time_fft_result",
+        "status": "status",
+        "fields": {
+          "values": {
+            "argument": "values",
+            "sizes": [
+              "values_used1",
+              "values_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "p0": {
+            "argument": "first_slice",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend": {
+          "source": "src/signal_short_time_fft.f90",
+          "module": "scifort_signal_short_time_fft",
+          "interface": "stft_real_detrend_callback",
+          "category": "real",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "stft_detrend_callable_complex",
+      "target": "stft_detrend",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ],
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT stft_detrend.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "frequencies": "frequency grid in hertz",
+        "frequencies_used1": "used native result extent",
+        "times": "slice times in seconds",
+        "times_used1": "used native result extent",
+        "first_slice": "inclusive first zero-based result slice",
+        "detrend": "built-in trend or synchronous slice transform, as selected by this entry",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "k_offset": "sample-coordinate offset; default zero",
+        "padding": "native zeros, edge, even or odd boundary extension",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "snapshot"
+        }
+      },
+      "specific": "stft_detrend_callable_complex",
+      "output_record": {
+        "argument": "result",
+        "source": "src/signal_short_time_fft.f90",
+        "module": "scifort_signal_short_time_fft",
+        "type": "short_time_fft_result",
+        "status": "status",
+        "fields": {
+          "values": {
+            "argument": "values",
+            "sizes": [
+              "values_used1",
+              "values_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "p0": {
+            "argument": "first_slice",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend": {
+          "source": "src/signal_short_time_fft.f90",
+          "module": "scifort_signal_short_time_fft",
+          "interface": "stft_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "istft_real",
+      "target": "istft",
+      "method_receiver": "self",
+      "shapes": {
+        "s": [
+          "n_s1",
+          "n_s2"
+        ],
+        "x": [
+          "x_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT istft.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "s": "frequency-by-slice coefficients",
+        "x": "reconstructed samples",
+        "x_used1": "used native result extent",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "k0": "reviewed native k0",
+        "k1": "reviewed native k1",
+        "p0": "inclusive first zero-based slice; absence selects native p_min"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "istft_real",
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "x_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "istft_complex",
+      "target": "istft",
+      "method_receiver": "self",
+      "shapes": {
+        "s": [
+          "n_s1",
+          "n_s2"
+        ],
+        "x": [
+          "x_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT istft.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "s": "frequency-by-slice coefficients",
+        "x": "reconstructed samples",
+        "x_used1": "used native result extent",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "k0": "reviewed native k0",
+        "k1": "reviewed native k1",
+        "p0": "inclusive first zero-based slice; absence selects native p_min"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "istft_complex",
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "x_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "spectrogram_real",
+      "target": "spectrogram",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "power": [
+          "power_capacity1",
+          "power_capacity2"
+        ],
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT spectrogram.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "power": "squared magnitudes",
+        "power_used1": "used native result extent",
+        "power_used2": "used native result extent",
+        "frequencies": "frequency grid in hertz",
+        "frequencies_used1": "used native result extent",
+        "times": "slice times in seconds",
+        "times_used1": "used native result extent",
+        "first_slice": "inclusive first zero-based result slice",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "padding": "native zeros, edge, even or odd boundary extension",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "spectrogram_real",
+      "output_record": {
+        "argument": "result",
+        "source": "src/signal_short_time_fft.f90",
+        "module": "scifort_signal_short_time_fft",
+        "type": "short_time_spectrogram_result",
+        "status": "status",
+        "fields": {
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1",
+              "power_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "p0": {
+            "argument": "first_slice",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "spectrogram_complex",
+      "target": "spectrogram",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "power": [
+          "power_capacity1",
+          "power_capacity2"
+        ],
+        "frequencies": [
+          "frequencies_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT spectrogram.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "power": "squared magnitudes",
+        "power_used1": "used native result extent",
+        "power_used2": "used native result extent",
+        "frequencies": "frequency grid in hertz",
+        "frequencies_used1": "used native result extent",
+        "times": "slice times in seconds",
+        "times_used1": "used native result extent",
+        "first_slice": "inclusive first zero-based result slice",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "padding": "native zeros, edge, even or odd boundary extension",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "spectrogram_complex",
+      "output_record": {
+        "argument": "result",
+        "source": "src/signal_short_time_fft.f90",
+        "module": "scifort_signal_short_time_fft",
+        "type": "short_time_spectrogram_result",
+        "status": "status",
+        "fields": {
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1",
+              "power_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "p0": {
+            "argument": "first_slice",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cross_spectrogram_real",
+      "target": "cross_spectrogram",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT cross_spectrogram.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "y": "second equal-length signal",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "padding": "native zeros, edge, even or odd boundary extension"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "cross_spectrogram_real",
+      "output_capacity": {
+        "values": {
+          "sizes": [
+            "values_used1",
+            "values_used2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "cross_spectrogram_complex",
+      "target": "cross_spectrogram",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT cross_spectrogram.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "y": "second equal-length signal",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "padding": "native zeros, edge, even or odd boundary extension"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "cross_spectrogram_complex",
+      "output_capacity": {
+        "values": {
+          "sizes": [
+            "values_used1",
+            "values_used2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "cross_spectrogram_real_complex",
+      "target": "cross_spectrogram",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT cross_spectrogram.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "y": "second equal-length signal",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "padding": "native zeros, edge, even or odd boundary extension"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "cross_spectrogram_real_complex",
+      "output_capacity": {
+        "values": {
+          "sizes": [
+            "values_used1",
+            "values_used2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "cross_spectrogram_complex_real",
+      "target": "cross_spectrogram",
+      "method_receiver": "self",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2"
+        ]
+      },
+      "description": "Invoke native ShortTimeFFT cross_spectrogram.",
+      "argument_docs": {
+        "self": "live owned ShortTimeFFT configuration",
+        "x": "input or reconstructed samples",
+        "y": "second equal-length signal",
+        "values": "complex spectra",
+        "values_used1": "used native result extent",
+        "values_used2": "used native result extent",
+        "status": "native completion; 8 allocation; 9 handle/shape/capacity error",
+        "p0": "inclusive first zero-based slice; absence selects native p_min",
+        "p1": "exclusive final zero-based slice; absence selects native p_max(n)",
+        "padding": "native zeros, edge, even or odd boundary extension"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "short_time_fft",
+          "access": "read"
+        }
+      },
+      "specific": "cross_spectrogram_complex_real",
+      "output_capacity": {
+        "values": {
+          "sizes": [
+            "values_used1",
+            "values_used2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "owned_types": {
+    "short_time_fft": {
+      "source": "src/signal_short_time_fft.f90",
+      "module": "scifort_signal_short_time_fft",
+      "type": "short_time_fft",
+      "create": "create",
+      "destroy": "destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  }
+}

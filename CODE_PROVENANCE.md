@@ -1,3 +1,17 @@
+## Generated one-dimensional ShortTimeFFT interfaces
+
+The 38-method forwarding/C/Python configuration, generated transports, Python
+facade and consuming tests are original MIT interface code. They invoke the
+existing `scifort_signal_short_time_fft` provider through public type-bound
+bindings, including public generics with private implementations. Native changes
+add argument/shape documentation, explicit recursion on reviewed one-dimensional
+call paths and explicit implicit-typing rules in callback interface bodies.
+Numerical statements, windows, FFT kernels and constructor defaults are unchanged.
+No external implementation, coefficients or numerical algorithm is imported.
+Existing ShortTimeFFT/FFT/window provenance remains authoritative. SciPy 1.15.3
+is an independent numerical oracle. See the
+[owned interface contracts](docs/short_time_fft_c_api.md).
+
 ## Generated callback-safe owned snapshots
 
 Invocation-local copies of reviewed owned values, explicit C callback-input

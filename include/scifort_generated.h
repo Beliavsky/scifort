@@ -516,6 +516,7 @@
 #include "scifort_generated_signal_inverse_stream.h"
 #include "scifort_generated_signal_inverse_stream_multi.h"
 #include "scifort_generated_signal_overlap_checks.h"
+#include "scifort_generated_signal_short_time_fft.h"
 #include "scifort_generated_signal_spectral_complex.h"
 #include "scifort_generated_signal_spectral_nd_complex.h"
 #include "scifort_generated_signal_spectral_nd_real.h"

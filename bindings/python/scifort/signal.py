@@ -4,6 +4,7 @@ import numpy as np
 from ._spectral import Spectral
 from ._inverse_stft import InverseSTFT
 from ._streaming import Streaming
+from ._short_time_fft import ShortTimeTransforms
 
 SIGNAL_GROUPS=('signal_windows','signal_window_factory','signal_dpss')
 
@@ -110,13 +111,14 @@ for _name in ('boxcar','hann','hamming','blackman','bartlett','flattop','triang'
 del _name
 
 
-class Signal(Spectral,InverseSTFT,Streaming):
+class Signal(Spectral,InverseSTFT,Streaming,ShortTimeTransforms):
     """Signal interfaces backed by reviewed generated groups."""
     def __init__(self,groups):
         self.windows=Windows(groups)
         self._configure_spectral(groups)
         self._configure_inverse(groups)
         self._configure_streaming(groups)
+        self._configure_short_time_fft(groups)
 
     def get_window(self,name,Nx,fftbins=None,**options):
         return self.windows.get_window(name,Nx,fftbins,**options)
