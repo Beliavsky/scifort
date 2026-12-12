@@ -292,7 +292,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             record_info,tree,node,config,root,names,dtype)
         args.extend(record['arguments'])
         names.append(record_argument)
-    if callbacks['adapters'] and function and not record:
+    if callbacks['adapters'] and function and not record and callbacks['has_inplace']:
         raise ValueError('paired in-place callbacks currently require a reviewed record result')
     if not native_status:
         args.append(dict(name=status,type='integer',rank=0,intent='out',optional=False,attributes=['intent(out)']))

@@ -17,6 +17,17 @@ separate candidate integration checks cover the reviewed arbitrary-rank paths.
 The legacy multidimensional wrapper creation script preserves existing reviewed
 sources rather than replacing their later safety and API maintenance.
 
+## Array-valued callback forwarding
+
+The array-function callback declaration review, paired-array interfaces, local
+procedure-pointer adaptation and independent arithmetic test providers are
+original MIT generator code. The implementation inspects native declarations
+and does not reproduce native numerical implementations. Tests use elementary
+array arithmetic and the existing generator callback runtime. No third-party
+source, numerical constants, license text or new dependency is introduced.
+Consuming-project window names, frequency conventions and native providers stay
+outside the reusable implementation.
+
 ## Generated digital-filter transport and Python conventions
 
 The five filtering forwarding recipes and C/Python configurations, generated

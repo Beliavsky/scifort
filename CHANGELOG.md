@@ -9,6 +9,16 @@
 - Preserve reviewed native wrapper maintenance in the legacy creation script.
 - Add native optional-array, default-frequency and empty-Hilbert regressions.
 
+## 2026-12-12 - Array-valued callback forwarding
+
+- Add a reusable forwarding protocol for reviewed native callbacks that return
+  same-shape real/complex arrays of rank one through three.
+- Preserve required/optional callback presence through paired C transports and
+  allow these callbacks inside numeric-result functions and allocated-output
+  subroutines without exposing Fortran descriptors.
+- Add independent checked/optimized C11/C++11/Python coverage for callback
+  publication, errors, shape validation, reentry and concurrent calls.
+
 ## 2026-12-12 - Generated digital-filter interfaces
 
 - Generate 82 C/Python entry points for real/complex/mixed direct-form and SOS

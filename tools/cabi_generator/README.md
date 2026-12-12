@@ -1,5 +1,55 @@
 # C ABI generator prototype
 
+## Array-returning native callbacks
+
+A reviewed `callback_adapters` member can use `mode: "array_function"`:
+
+```json
+{
+  "source": "native.f90",
+  "module": "original",
+  "interface": "window_callback",
+  "mode": "array_function",
+  "category": "real",
+  "result_category": "complex",
+  "rank": 1,
+  "lifetime": "call"
+}
+```
+
+The native abstract function must have one required assumed-shape numeric
+`intent(in)` array and a separately declared explicit-shape result of the same
+rank. Each result extent must be `size(input,axis)`; rank one also accepts
+`size(input)`. Input and result independently select the configured real or
+complex working kind. Ranks 1..3 are supported. Pure/typed-prefix functions,
+allocated/pointer results, explicit lower bounds, extra arguments, ownership
+attributes, other extent expressions and escaping callback lifetimes are rejected.
+Only declarations are inspected; native numerical bodies remain native.
+
+The forwarding boundary exposes a paired `intent(in/out)` array subroutine named
+`fb_pair_function_<input category>_<result category>_<rank>`. Configure it with
+the existing `arrays_to_arrays` C callback protocol and matching argument
+categories/ranks. Optional native functions can use `nullable_callbacks`;
+C NULL and Python None preserve native absence. Native procedure pointers are
+nullified in executable statements and remain local to each call.
+
+The generator reconstructs the native function internally and returns the paired
+callback output as its automatic array result. This also works inside native
+functions whose numeric scalar/array result is forwarded to caller storage, and
+inside subroutines with retained allocated outputs. Existing in-place callback
+policies retain their record-result restriction. No native callback descriptor,
+array result descriptor, complex memory representation or hidden callback state
+crosses C. Existing borrowed-context, callback-error staging, Python exception
+identity, shape validation and reentry rules apply.
+
+`test_forward_array_functions.py` compiles independent real/complex category
+pairs at ranks 1..3 in checked and optimized modes. C11/C++11/Python clients
+exercise required/optional callbacks, absence, empty arrays, repeated calls,
+partial callback failure, protected outputs, wrong result shapes, retained
+read-only inputs, exceptions, concurrent calls and reentry. This is a generic
+protocol; consuming-project names and numerical window conventions belong in
+their own configuration and Python layers.
+
 ## Optional arrays in runtime rank dispatch
 
 The `rank_dispatch` policy can opt into reviewed optional assumed-rank arrays:

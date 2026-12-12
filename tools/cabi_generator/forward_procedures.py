@@ -9,6 +9,7 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_array_functions
 
 
 def describe(node,args):
@@ -32,11 +33,20 @@ def prepare(rules,args,node,tree,config,root):
     native_module=next(m for m in walk(tree,F.Module)
                        if str(m.content[0].items[1]).lower()==config['native_module'])
     imports=dict(discover.imports(native_module),**discover.imports(node))
-    interfaces={};adapters=[];actuals={};declarations=[];initialize=[]
+    interfaces={};adapters=[];actuals={};declarations=[];initialize=[];has_inplace=False
     for arg in args:
         name=arg['name']
         if name not in rules:continue
         rule=rules[name]
+        if isinstance(rule,dict) and rule.get('mode')=='array_function':
+            function=forward_array_functions.prepare(rule,arg,tree,imports,config,root)
+            for key,value in function['interfaces'].items():
+                if key in interfaces and interfaces[key]!=value:raise ValueError('callback interfaces collide')
+                interfaces[key]=value
+            adapters+=function['adapters'];declarations+=function['declarations']
+            initialize+=function['initialize'];actuals[name]=function['actual']
+            continue
+        has_inplace=True
         if (not isinstance(rule,dict) or set(rule)!={'source','module','interface','category','rank','lifetime'}
                 or rule['category'] not in ('real','complex') or type(rule['rank']) is not int
                 or not 1<=rule['rank']<=3 or rule['lifetime']!='call' or not arg.get('_procedure')):
@@ -121,7 +131,7 @@ def prepare(rules,args,node,tree,config,root):
         declarations=['        integer :: fb_callback_failure',*declarations]
         initialize=['        fb_callback_failure=0',*initialize]
     return dict(interfaces=interfaces,adapters=adapters,actuals=actuals,
-                declarations=declarations,initialize=initialize)
+                declarations=declarations,initialize=initialize,has_inplace=has_inplace)
 
 
 def declaration(arg,doc):
