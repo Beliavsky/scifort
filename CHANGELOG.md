@@ -1,3 +1,12 @@
+## 2026-12-12 - Pure predicates and logical rank-output generation
+
+- Preserve pure logical native predicates through reviewed pure numeric scalar
+  callbacks of arity two or three, including optional callback absence.
+- Add logical output rank dispatch using portable Fortran pointer remapping;
+  retain C integer flags and initialize reviewed inout outputs to false.
+- Test ranks zero through fifteen, empty extents, callback errors, reentry,
+  concurrency and checked/optimized C11/C++11/Python integrations.
+
 ## 2026-12-12 - Generated wavelet and ridge-peak interfaces
 
 - Generate all 12 public numerical wavelet/peak entry points, including real and

@@ -221,8 +221,10 @@ def prepare(config, api, identifier, source_lines, root=None):
                 raise ValueError('native array attributes may only review target and contiguous')
             if arg not in declared:raise ValueError('native array attributes need explicit declarations')
             dtype,attrs,entity=declared[arg]
+            logical_output=(str(dtype).lower()=='logical'
+                and isinstance(policy.get('logical_outputs'),dict) and arg in policy['logical_outputs'])
             if (not isinstance(entity.items[1],F.Assumed_Shape_Spec_List)
-                    or not set(chosen)<=attrs or not str(dtype).lower().startswith(('real','complex','integer'))):
+                    or not set(chosen)<=attrs or not (str(dtype).lower().startswith(('real','complex','integer')) or logical_output)):
                 raise ValueError('native array attributes require matching numeric assumed-shape declarations')
         logical_outputs = logical_output_support.prepare(policy,native_args)
         if not isinstance(logical_inputs, dict) or set(logical_inputs) - set(native_args):

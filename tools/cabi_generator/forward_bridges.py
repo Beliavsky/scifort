@@ -181,8 +181,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             if (set(a['attributes'])-{'intent(inout)','contiguous','target'}
                     or 'intent(inout)' not in a['attributes'] or a['optional']
                     or not(a['rank'] or a.get('assumed_rank'))
-                    or not a['type'].startswith(('real','complex','integer'))):
-                raise ValueError('initialize_inout requires a required native numeric array')
+                    or not a['type'].startswith(('real','complex','integer','logical'))):
+                raise ValueError('initialize_inout requires a required native numeric or logical array')
             dtype(a,config['kind_name'])
             a['attributes']=['intent(out)' if x=='intent(inout)' else x for x in a['attributes']]
     callbacks=forward_procedures.prepare(entry.get('callback_adapters',{}),args,node,tree,config,root)
@@ -228,8 +228,10 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 raise ValueError('each assumed-rank argument needs a reviewed rank in 0..15')
             a['rank']=rank
             if dispatch:
-                if not a['type'].startswith(('real','complex','integer')):
-                    raise ValueError('runtime dispatch requires numeric arrays')
+                if not a['type'].startswith(('real','complex','integer','logical')):
+                    raise ValueError('runtime dispatch requires numeric arrays or logical outputs')
+                if a['type']=='logical' and (a['intent']!='out' or a['optional']):
+                    raise ValueError('runtime logical arrays must be required output buffers')
                 if a['optional'] and a['name'] not in dispatch_optional:
                     raise ValueError('runtime arrays must be required arguments or explicitly reviewed optional arrays')
                 a['runtime_array']=True
@@ -415,7 +417,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if character_result:initial+=['        '+result['name']+'=0']
     if completion:initial+=['        '+completion['argument']+'=-1']
     for n,reason in initialized.items():
-        initial+=['        !! Zero-initialized native inout: '+comment(reason),'        '+n+'=0']
+        value='.false.' if next(a for a in args if a['name']==n)['type']=='logical' else '0'
+        initial+=['        !! Zero-initialized native inout: '+comment(reason),'        '+n+'='+value]
     if not dispatch:lines+=callbacks['initialize']+initial
     if record:lines+=record['initial']
     if dispatch:
@@ -423,8 +426,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         for a in args:
             if not a.get('runtime_array'):continue
             n=a['name'];typ=dtype(a,config['kind_name'])
-            lines+=['        type(c_ptr) :: fb_address_'+n,
-                    '        '+typ+', target :: fb_dummy_'+n+'(1)']
+            if typ!='logical':lines+=['        type(c_ptr) :: fb_address_'+n]
+            lines+=['        '+typ+', target :: fb_dummy_'+n+'(1)']
             base_ranks=([dispatch['minimum_rank']] if n in dispatch_fixed else
                         range(dispatch['minimum_rank'],dispatch['maximum_rank']+1))
             for base_rank in base_ranks:
@@ -444,9 +447,10 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             shifted=('+'+str(offsets[n]) if offsets.get(n,0)>0 else str(offsets[n]) if offsets.get(n,0)<0 else '')
             expected=str(dispatch_fixed[n]) if n in dispatch_fixed else 'fb_rank'+shifted
             checks=['        if (size('+shape+')/='+expected+') return',
-                    '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return',
-                    '        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
-                    '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
+                    '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return']
+            if next(a for a in args if a['name']==n)['type']!='logical':
+                checks+=['        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
+                         '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
             if n in dispatch_optional:
                 lines+=['        if (present('+n+')) then',*['    '+s for s in checks],'        end if']
             else:lines+=checks
@@ -481,7 +485,11 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             lines+=['        case ('+str(rank)+')']
             for n,shape in dispatch['arrays'].items():
                 native_rank=forward_dispatch.rank(dispatch,n,rank)
-                pointer='call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(native_rank)+(','+shape if native_rank else '')+')'
+                if next(a for a in args if a['name']==n)['type']=='logical':
+                    bounds=','.join('1:'+shape+'('+str(i+1)+')' for i in range(native_rank))
+                    pointer='fb_'+n+'_'+str(native_rank)+('('+bounds+')' if native_rank else '')+' => '+n+('' if native_rank else '(1)')
+                else:
+                    pointer='call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(native_rank)+(','+shape if native_rank else '')+')'
                 if n in dispatch_optional:
                     lines+=['            if (present('+n+')) '+pointer]
                 else:lines+=['            '+pointer]

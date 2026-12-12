@@ -5,7 +5,8 @@ from fparser.two.utils import walk
 
 
 def is_scalar(rule):
-    return rule['signature'] in ('real_to_real', 'real_and_vector_to_real', 'reals_to_real')
+    return rule['signature'] in ('real_to_real', 'real_and_vector_to_real', 'reals_to_real',
+                                 'pure_reals_to_real')
 
 
 def has_vector(rule):
@@ -21,14 +22,17 @@ def validate(rule, module, kind):
         raise ValueError('scalar callbacks need a local abstract function interface')
     body = bodies[0]
     prefix, _, arguments, suffix = body.content[0].items
-    count = rule.get('arity') if rule['signature']=='reals_to_real' else 2 if has_vector(rule) else 1
+    multiple=rule['signature'] in ('reals_to_real','pure_reals_to_real')
+    pure=rule['signature']=='pure_reals_to_real'
+    count = rule.get('arity') if multiple else 2 if has_vector(rule) else 1
     if type(count) is not int or count not in (1,2,3):
         raise ValueError('scalar callbacks support reviewed arities 1, 2 or 3')
-    if rule['signature']=='reals_to_real' and count not in (2,3):
+    if multiple and count not in (2,3):
         raise ValueError('reals_to_real requires arity 2 or 3')
-    if (prefix is not None or arguments is None or len(arguments.items) != count
+    prefix_valid=([str(p).lower() for p in prefix.items]==['pure'] if prefix else False) if pure else prefix is None
+    if (not prefix_valid or arguments is None or len(arguments.items) != count
             or suffix is None or suffix.items[0] is None or suffix.items[1] is not None):
-        raise ValueError('scalar callbacks require the reviewed inputs and non-pure result(...)')
+        raise ValueError('scalar callbacks require reviewed inputs, purity and result(...)')
     inputs = [str(a).lower() for a in arguments.items]
     result = str(suffix.items[0]).lower()
     vector = inputs[1] if has_vector(rule) else None
@@ -52,10 +56,11 @@ def validate(rule, module, kind):
 
 
 def declaration(signature, function, rule):
-    if rule['signature']=='reals_to_real':
+    if rule['signature'] in ('reals_to_real','pure_reals_to_real'):
         args=[f'x{i+1}' for i in range(rule['arity'])]
+        purity='pure ' if rule['signature']=='pure_reals_to_real' else ''
         return ['        abstract interface',
-                f"            function {signature}({', '.join(args)},context) result(value) bind(c)",
+                f"            {purity}function {signature}({', '.join(args)},context) result(value) bind(c)",
                 '                import c_double, c_ptr','                implicit none',
                 *[f'                real(c_double), value, intent(in) :: {a} !! scalar input {i+1}'
                   for i,a in enumerate(args)],
@@ -85,10 +90,21 @@ def declaration(signature, function, rule):
             f'        procedure({signature}), pointer :: {function}']
 
 
+def nullable_declaration(signature,pointer,rule):
+    args=['x'+str(i+1) for i in range(rule['arity'])]
+    return ['        abstract interface',
+        '            pure function '+signature+'('+','.join(args)+') result(value)',
+        '                import cg_kind','                implicit none',
+        *['                real(cg_kind), intent(in) :: '+a+' !! scalar callback input' for a in args],
+        '                real(cg_kind) :: value','            end function','        end interface',
+        '        procedure('+signature+'), pointer :: '+pointer]
+
+
 def adapter(name, function, rule):
-    if rule['signature']=='reals_to_real':
+    if rule['signature'] in ('reals_to_real','pure_reals_to_real'):
         args=[f'cg_x{i+1}' for i in range(rule['arity'])]
-        return [f"        recursive function {name}({', '.join(args)}) result(cg_value)",
+        purity='pure ' if rule['signature']=='pure_reals_to_real' else ''
+        return [f"        recursive {purity}function {name}({', '.join(args)}) result(cg_value)",
                 *[f'            real(cg_kind), intent(in) :: {a} !! scalar input {i+1}'
                   for i,a in enumerate(args)],
                 '            real(cg_kind) :: cg_value',

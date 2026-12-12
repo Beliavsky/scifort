@@ -1,5 +1,41 @@
 # C ABI generator prototype
 
+## Pure predicates and logical rank outputs
+
+A forwarding callback may use `mode: "pure_predicate"`, with reviewed `source`,
+`module`, `interface`, `scalar_count` (2 or 3) and `lifetime: "call"`. The source
+interface must be a pure logical function of required real scalars. The generated
+`fb_pure_predicate_2` or `_3` interface returns a numeric decision, and the pure
+native adapter maps exactly `1.0` to true; all other values map to false.
+
+Configure the C callback with `signature: "pure_reals_to_real"`, its matching
+`arity`, interface name and borrowed `context`. It has the same scalar ABI as
+`reals_to_real`, but both its C interface and native adapter are pure. C callbacks
+must not mutate inputs, context or external state. Return 1.0 or 0.0 for boolean
+decisions. This pure protocol has no C failure status channel; Python exceptions
+are recorded by the invocation's existing callback frame and re-raised before
+publishing caller outputs. Optional callback absence is supported. Consuming
+projects can require boolean Python results in their convenience layer.
+
+Rank dispatch also accepts required default-logical output buffers. Review an
+`initialize_inout` reason when adapting a native logical inout buffer to a fresh
+output. It is initialized to `.false.`. Configure the C manifest's existing
+`logical_outputs` integer mapping, allocation error status and reviewed
+`native_array_attributes`. Logical inputs and optional logical runtime buffers
+are rejected by this initial protocol.
+
+The generated Fortran uses contiguous rank-one pointer remapping for logical
+views, including scalar rank zero and empty extents. It never exposes default
+logical storage through C or reconstructs it with `c_f_pointer`; the C adapter
+converts between logical values and C integers. The
+[C_F_POINTER documentation](https://gcc.gnu.org/onlinedocs/gfortran/C_005fF_005fPOINTER.html)
+describes the interoperability requirement avoided by this approach.
+
+`test_forward_pure_predicates.py` covers required and optional predicates of both
+arities. `test_logical_rank_dispatch.py` composes predicates and output masks for
+all ranks 0 through 15, including empty extents, failures and protected Python
+outputs. Both compile checked/optimized Fortran and strict C11/C++11 clients.
+
 ## Capacity buffers for allocated function results
 
 A numeric allocated-array function result can opt into caller capacities:

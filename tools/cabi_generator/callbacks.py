@@ -32,13 +32,13 @@ def prepare(policy, node, native_args, identifier, kind):
                  {'input_rank','output_rank','error_status'} if array_output_callbacks.is_output(rule) else
                  {'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else
                  {'error_status'} if rule.get('signature') in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair') else
-                 {'arity'} if rule.get('signature')=='reals_to_real' else set())
+                 {'arity'} if rule.get('signature') in ('reals_to_real','pure_reals_to_real') else set())
         if (set(rule) != {'interface', 'signature', 'context'} | extra
                 or rule['signature'] not in ('real_vector_to_real', 'two_real_vectors_to_real',
                                              'state_to_real_vector', 'real_to_real',
                                              'real_and_vector_to_real', 'real_to_real_vector',
                                              'real_vector_to_real_impure','real_vector_to_real_vector',
-                                             'reals_to_real','integer_and_vector_to_real_pair',
+                                             'reals_to_real','pure_reals_to_real','integer_and_vector_to_real_pair',
                                              multi_array_callbacks.SIGNATURE,
                                              *array_output_callbacks.SIGNATURES,*owned_output_callbacks.SIGNATURES,
                                              *predicate_callbacks.SIGNATURES,*complex_callbacks.SIGNATURES)):
@@ -106,7 +106,7 @@ def prepare(policy, node, native_args, identifier, kind):
             or len(set(nullable)) != len(nullable) or set(nullable)-optional
             or 'nullable_callbacks' in policy and not nullable):
         raise ValueError('nullable_callbacks must select distinct native optional callbacks')
-    if any(not (predicate_callbacks.is_predicate(callbacks[a]) or complex_callbacks.is_complex(callbacks[a]) or multi_array_callbacks.is_output(callbacks[a]))
+    if any(not (predicate_callbacks.is_predicate(callbacks[a]) or complex_callbacks.is_complex(callbacks[a]) or multi_array_callbacks.is_output(callbacks[a]) or callbacks[a]['signature']=='pure_reals_to_real')
            for a in nullable):
         raise ValueError('nullable callbacks need a reviewed predicate, complex scalar or multiple-array signature')
     return callbacks, optional
@@ -129,7 +129,7 @@ def c_parameters(rule):
         return owned_output_callbacks.c_parameters(rule)
     if array_output_callbacks.is_output(rule):
         return array_output_callbacks.c_parameters(rule)
-    if rule['signature']=='reals_to_real':
+    if rule['signature'] in ('reals_to_real','pure_reals_to_real'):
         return ', '.join(['double']*rule['arity']+['void *'])
     if rule['signature']=='integer_and_vector_to_real_pair':
         return 'int, int, const double *, double *, double *, void *'
@@ -162,7 +162,7 @@ def local_name(callbacks, arg, role):
         tag = ('array'+('' if categories == ('real','real') else ''.join(c[0] for c in categories))
                +str(callbacks[arg]['input_rank'])+str(callbacks[arg]['output_rank']))
         return f'cg_{role}_{tag}_{list(callbacks).index(arg)}'
-    tag = 'reals'+str(callbacks[arg]['arity']) if callbacks[arg]['signature']=='reals_to_real' else {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
+    tag = ('pure_reals' if callbacks[arg]['signature']=='pure_reals_to_real' else 'reals')+str(callbacks[arg]['arity']) if callbacks[arg]['signature'] in ('reals_to_real','pure_reals_to_real') else {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
            'state_to_real_vector': 'fill', 'real_to_real': 'scalar',
            'real_and_vector_to_real': 'scalar_vector', 'real_to_real_vector': 'scalar_output',
            'real_vector_to_real_impure':'impure_one','real_vector_to_real_vector':'vector_output','integer_and_vector_to_real_pair':'pair_output'}[callbacks[arg]['signature']]
@@ -210,6 +210,9 @@ def declarations(callbacks):
 
 
 def nullable_declaration(callbacks,arg):
+    if callbacks[arg]['signature']=='pure_reals_to_real':
+        return scalar_callbacks.nullable_declaration(local_name(callbacks,arg,'native_signature'),
+            local_name(callbacks,arg,'nullable'),callbacks[arg])
     support = (multi_array_callbacks if multi_array_callbacks.is_output(callbacks[arg]) else
                complex_callbacks if complex_callbacks.is_complex(callbacks[arg]) else predicate_callbacks)
     return support.nullable_declaration(local_name(callbacks,arg,'native_signature'),
