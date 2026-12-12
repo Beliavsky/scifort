@@ -1,3 +1,10 @@
+## 2026-12-12 - Absent ND multirate job arrays
+
+- Omit unallocated job-array fields explicitly at Fourier, polyphase and
+  decimation allocated-result calls in the ND lane helper.
+- Preserve present empty arrays and invalid/conflicting option combinations.
+- Add native presence-combination and unchanged-on-failure regressions.
+
 ## 2026-12-12 - Named resampling windows with absent coefficients
 
 - Omit absent optional coefficient descriptors explicitly when Fourier and

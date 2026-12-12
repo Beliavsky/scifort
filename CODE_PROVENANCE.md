@@ -1,3 +1,15 @@
+## ND multirate optional-array result calls
+
+The explicit array-presence dispatch in the private ND lane helper and its
+native regression are original MIT maintenance code. GNU Fortran 17.0.0
+20261129 Windows checked builds reproduced integer-overflow trapping in
+`__subvdi3` while lowering a result call with absent allocatable job-array
+components. Native stack capture identified the lane call boundary. Explicitly
+omitting unallocated array keywords avoids evaluating undefined descriptor
+extents. Allocated empty arrays remain present and retain native validation.
+Numerical formulas, public signatures and existing status conventions remain
+unchanged. No external implementation or new dependency is introduced.
+
 ## Named resampling-window call boundaries
 
 The explicit coefficient-presence branches and native regression are original

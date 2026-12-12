@@ -89,41 +89,388 @@ contains
         type(multirate_job), intent(in) :: job !! fixed processing parameters
         integer, intent(out) :: status !! zero on success
         complex(dp), allocatable :: w(:)
+        integer :: array_mask
+        ! Omit absent allocatable arrays at allocated-result call boundaries.
+        ! A descriptor for an unallocated job field need not have defined extents.
         select case (job%method)
         case (1) ! Periodic Fourier resampling.
-            w = resample(v,job%num,job%window,job%t,domain=job%domain,status=status, &
-                frequency_window=job%frequency_window,complex_window=job%complex_window, &
-                real_input=job%real_input, &
-                window_parameter=job%window_parameter, window_parameter2=job%window_parameter2, &
-                window_coefficients=job%window_coefficients)
+            array_mask = 0
+            if (allocated(job%t)) array_mask = ibset(array_mask,0)
+            if (allocated(job%frequency_window)) array_mask = ibset(array_mask,1)
+            if (allocated(job%complex_window)) array_mask = ibset(array_mask,2)
+            if (allocated(job%window_coefficients)) array_mask = ibset(array_mask,3)
+            select case (array_mask)
+            case (0)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2)
+            case (1)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    t=job%t)
+            case (2)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    frequency_window=job%frequency_window)
+            case (3)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    t=job%t, &
+                    frequency_window=job%frequency_window)
+            case (4)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    complex_window=job%complex_window)
+            case (5)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    t=job%t, &
+                    complex_window=job%complex_window)
+            case (6)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    frequency_window=job%frequency_window, &
+                    complex_window=job%complex_window)
+            case (7)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    t=job%t, &
+                    frequency_window=job%frequency_window, &
+                    complex_window=job%complex_window)
+            case (8)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    window_coefficients=job%window_coefficients)
+            case (9)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    t=job%t, &
+                    window_coefficients=job%window_coefficients)
+            case (10)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    frequency_window=job%frequency_window, &
+                    window_coefficients=job%window_coefficients)
+            case (11)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    t=job%t, &
+                    frequency_window=job%frequency_window, &
+                    window_coefficients=job%window_coefficients)
+            case (12)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    complex_window=job%complex_window, &
+                    window_coefficients=job%window_coefficients)
+            case (13)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    t=job%t, &
+                    complex_window=job%complex_window, &
+                    window_coefficients=job%window_coefficients)
+            case (14)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    frequency_window=job%frequency_window, &
+                    complex_window=job%complex_window, &
+                    window_coefficients=job%window_coefficients)
+            case (15)
+                w = resample( &
+                    x=v, &
+                    num=job%num, &
+                    window=job%window, &
+                    domain=job%domain, &
+                    status=status, &
+                    real_input=job%real_input, &
+                    window_parameter=job%window_parameter, &
+                    window_parameter2=job%window_parameter2, &
+                    t=job%t, &
+                    frequency_window=job%frequency_window, &
+                    complex_window=job%complex_window, &
+                    window_coefficients=job%window_coefficients)
+            end select
         case (2) ! Polyphase resampling.
             if (job%has_cval) then
                 if (allocated(job%taps_complex)) then
-                    w = resample_poly(v,job%up,job%down,job%taps_complex, &
-                        job%window,job%beta,job%padtype,job%cval,status=status, &
-                        window_parameter=job%window_parameter, &
-                        window_parameter2=job%window_parameter2, &
-                        window_coefficients=job%window_coefficients)
+                    array_mask = 0
+                    if (allocated(job%window_coefficients)) array_mask = ibset(array_mask,0)
+                    select case (array_mask)
+                    case (0)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            cval=job%cval, &
+                            taps=job%taps_complex)
+                    case (1)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            cval=job%cval, &
+                            taps=job%taps_complex, &
+                            window_coefficients=job%window_coefficients)
+                    end select
                 else
-                    w = resample_poly(v,job%up,job%down,job%taps_real, &
-                        job%window,job%beta,job%padtype,job%cval,status=status, &
-                        window_parameter=job%window_parameter, &
-                        window_parameter2=job%window_parameter2, &
-                        window_coefficients=job%window_coefficients)
+                    array_mask = 0
+                    if (allocated(job%taps_real)) array_mask = ibset(array_mask,0)
+                    if (allocated(job%window_coefficients)) array_mask = ibset(array_mask,1)
+                    select case (array_mask)
+                    case (0)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            cval=job%cval)
+                    case (1)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            cval=job%cval, &
+                            taps=job%taps_real)
+                    case (2)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            cval=job%cval, &
+                            window_coefficients=job%window_coefficients)
+                    case (3)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            cval=job%cval, &
+                            taps=job%taps_real, &
+                            window_coefficients=job%window_coefficients)
+                    end select
                 end if
             else
                 if (allocated(job%taps_complex)) then
-                    w = resample_poly(v,job%up,job%down,job%taps_complex, &
-                        job%window,job%beta,job%padtype,status=status, &
-                        window_parameter=job%window_parameter, &
-                        window_parameter2=job%window_parameter2, &
-                        window_coefficients=job%window_coefficients)
+                    array_mask = 0
+                    if (allocated(job%window_coefficients)) array_mask = ibset(array_mask,0)
+                    select case (array_mask)
+                    case (0)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            taps=job%taps_complex)
+                    case (1)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            taps=job%taps_complex, &
+                            window_coefficients=job%window_coefficients)
+                    end select
                 else
-                    w = resample_poly(v,job%up,job%down,job%taps_real, &
-                        job%window,job%beta,job%padtype,status=status, &
-                        window_parameter=job%window_parameter, &
-                        window_parameter2=job%window_parameter2, &
-                        window_coefficients=job%window_coefficients)
+                    array_mask = 0
+                    if (allocated(job%taps_real)) array_mask = ibset(array_mask,0)
+                    if (allocated(job%window_coefficients)) array_mask = ibset(array_mask,1)
+                    select case (array_mask)
+                    case (0)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2)
+                    case (1)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            taps=job%taps_real)
+                    case (2)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            window_coefficients=job%window_coefficients)
+                    case (3)
+                        w = resample_poly( &
+                            x=v, &
+                            up=job%up, &
+                            down=job%down, &
+                            window=job%window, &
+                            beta=job%beta, &
+                            padtype=job%padtype, &
+                            status=status, &
+                            window_parameter=job%window_parameter, &
+                            window_parameter2=job%window_parameter2, &
+                            taps=job%taps_real, &
+                            window_coefficients=job%window_coefficients)
+                    end select
                 end if
             end if
         case (3) ! FIR interpolation and decimation.
@@ -137,9 +484,173 @@ contains
                 w = decimate(v,job%down,sos=job%sos_complex, &
                     zero_phase=job%zero_phase,status=status)
             else
-                w = decimate(v,job%down,job%n,job%ftype,job%zero_phase,status=status, &
-                    taps=job%taps_real,sos=job%sos_real, &
-                    b=job%numerator,a=job%denominator)
+                array_mask = 0
+                if (allocated(job%taps_real)) array_mask = ibset(array_mask,0)
+                if (allocated(job%sos_real)) array_mask = ibset(array_mask,1)
+                if (allocated(job%numerator)) array_mask = ibset(array_mask,2)
+                if (allocated(job%denominator)) array_mask = ibset(array_mask,3)
+                select case (array_mask)
+                case (0)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status)
+                case (1)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        taps=job%taps_real)
+                case (2)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        sos=job%sos_real)
+                case (3)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        taps=job%taps_real, &
+                        sos=job%sos_real)
+                case (4)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        b=job%numerator)
+                case (5)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        taps=job%taps_real, &
+                        b=job%numerator)
+                case (6)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        sos=job%sos_real, &
+                        b=job%numerator)
+                case (7)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        taps=job%taps_real, &
+                        sos=job%sos_real, &
+                        b=job%numerator)
+                case (8)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        a=job%denominator)
+                case (9)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        taps=job%taps_real, &
+                        a=job%denominator)
+                case (10)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        sos=job%sos_real, &
+                        a=job%denominator)
+                case (11)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        taps=job%taps_real, &
+                        sos=job%sos_real, &
+                        a=job%denominator)
+                case (12)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        b=job%numerator, &
+                        a=job%denominator)
+                case (13)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        taps=job%taps_real, &
+                        b=job%numerator, &
+                        a=job%denominator)
+                case (14)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        sos=job%sos_real, &
+                        b=job%numerator, &
+                        a=job%denominator)
+                case (15)
+                    w = decimate( &
+                        x=v, &
+                        q=job%down, &
+                        n=job%n, &
+                        ftype=job%ftype, &
+                        zero_phase=job%zero_phase, &
+                        status=status, &
+                        taps=job%taps_real, &
+                        sos=job%sos_real, &
+                        b=job%numerator, &
+                        a=job%denominator)
+                end select
             end if
         case default
             status = resample_status_invalid_input
