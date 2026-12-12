@@ -282,5 +282,5 @@
   ],
   "public_api_count": 2,
   "source": "src/c_api/generated/signal_place_poles_bridge.f90",
-  "source_sha256": "ca1f7c3eea4849fa6f17bd90b7fa34d22afafe329cd3295f8746cdc4e9ce9caa"
+  "source_sha256": "1196d9ca494e8e1dcc7884e65ba9d8db93370796130d093f769274c945e5d4dc"
 }

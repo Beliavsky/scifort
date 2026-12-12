@@ -660,5 +660,5 @@
   ],
   "public_api_count": 3,
   "source": "src/c_api/generated/signal_peaks_bridge.f90",
-  "source_sha256": "a811568fae1567e0d48fbf902ee23cbe3233f97ab9b12285472ad8e3db119609"
+  "source_sha256": "79e12427ca020bd855b776b40b884b3caac221012f5964d6557438a0b7dbc0b0"
 }

@@ -891,5 +891,5 @@
   ],
   "public_api_count": 8,
   "source": "src/c_api/generated/signal_partial_fraction_bridge.f90",
-  "source_sha256": "5dbe9766bc2284146b0a17f58bcd10715fdb13e38b26f3622d257692a467441f"
+  "source_sha256": "2781a6e450413c78cd583a5fc602306dc47125f07639ca4b20a44953861f6053"
 }
