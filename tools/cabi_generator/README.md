@@ -2509,6 +2509,13 @@ The recipe also supplies `source`, `native_module`, output `module`,
 and an output `.f90` path. Original source cannot be overwritten. CLI generation
 refuses to overwrite unmarked original output files; checks never write.
 
+An entry may set `omit_optional` to a mapping from native optional `intent(in)`
+arguments to short review reasons. Those arguments are absent from both the
+bridge declaration and native call, retaining native `present`-dependent defaults.
+Required arguments, status outputs and unknown names cannot be omitted. Separate
+reviewed entries can expose explicit values and the native absence case without
+encoding numerical default rules in the generator.
+
 An entry can specialize assumed-rank arguments through `ranks`, or select a
 runtime dispatch contract:
 
@@ -2544,6 +2551,52 @@ The independent fixture compiles original F2018 providers with generated F2008
 bridges in checked and optimized builds. C11, C++11 and Python calls cover every
 rank 0..15, real/complex buffers, fixed-rank forwarding, scalar/allocated results,
 presence semantics, empty arrays, storage mismatch, stride overflow and threads.
+
+### Allocated record results
+
+An entry may use `result_record` instead of `result_argument` to flatten one
+reviewed numeric record result into caller-owned capacity buffers:
+
+```json
+"result_record": {
+  "source": "src/result_types.f90",
+  "module": "result_types",
+  "type": "result_packet",
+  "status": "status",
+  "fields": {
+    "values": {
+      "argument": "values",
+      "sizes": ["rows_used", "columns_used"],
+      "allow_unallocated": false
+    },
+    "estimate": {"argument": "estimate", "sizes": [], "allow_unallocated": false}
+  }
+}
+```
+
+The generator verifies the result's local/imported type identity, public type and
+components, default-integer status, and every non-status field against its
+declared source. Each component must be a numeric scalar or an allocated
+deferred-shape numeric array. Inheritance, parameters, private fields,
+type-bound procedures, pointers and other ownership are rejected. Every field
+must be reviewed; each generated buffer and size output has a distinct new name.
+The entry's ordinary `shapes` define capacities, not the returned used sizes.
+
+The native function is evaluated once. A nonzero native status is retained.
+On native success, used sizes are reported, all allocations and capacities are
+validated, and only then is any field's data copied. Oversized buffers are
+zero-filled outside used sections. A missing required allocation or insufficient
+capacity returns the configured invalid status with zero data outputs. Used
+sizes are available on capacity errors. An explicitly permitted unallocated
+array has zero used extents and zero data. Shape relationships between fields
+remain the consuming numerical API's contract; they are not inferred.
+
+No derived-type layout or descriptor crosses C. The normal explicit-array C
+generator and Python runtime handle the generated numeric forwarding interface.
+Independent checked/optimized native, C11, C++11 and Python fixtures cover
+real/complex/integer fields, optional allocations, native failures, capacity
+errors without partial field copies, empty results, imported type aliases,
+presence-sensitive inputs, zero padding and concurrent calls.
 
 ## Native array attributes and logical presence
 

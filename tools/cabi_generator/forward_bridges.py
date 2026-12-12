@@ -18,6 +18,7 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_records
 
 
 def comment(value):
@@ -48,9 +49,9 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
     return f'        {dtype(info,kind)}, intent({info["intent"]}){optional} :: {name}{suffix} !! '+shape_text+comment(doc)
 
 
-def procedure(config,entry,tree,source):
+def procedure(config,entry,tree,source,root):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','omit_optional'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     specifics={target:entry['specific']} if 'specific' in entry else None
@@ -60,6 +61,16 @@ def procedure(config,entry,tree,source):
         raise ValueError('bridge target must be a local public procedure or selected public generic')
     args=audit_parser.arguments(node,discover.arguments)
     declarations=discover.declarations(node)
+    omitted=entry.get('omit_optional',{})
+    if (not isinstance(omitted,dict) or ('omit_optional' in entry and not omitted)
+            or set(omitted)-{a['name'] for a in args}):
+        raise ValueError('omit_optional must review known optional input arguments')
+    for arg in args:
+        if arg['name'] not in omitted:continue
+        comment(omitted[arg['name']])
+        if not arg['optional'] or 'intent(in)' not in arg['attributes'] or arg['name']==config['status_argument']:
+            raise ValueError('only native optional intent(in) arguments can be omitted')
+    args=[a for a in args if a['name'] not in omitted]
     dispatch=entry.get('rank_dispatch')
     assumed={a['name'] for a in args if a.get('assumed_rank')}
     if dispatch is not None:
@@ -102,22 +113,33 @@ def procedure(config,entry,tree,source):
         raise ValueError('native status must be a default integer scalar output')
     function=isinstance(node,F.Function_Subprogram)
     result=None
+    record=None
     if function:
         suffix=node.content[0].items[3]
         if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
             raise ValueError('functions need explicit result and must not already bind(c)')
         result=declarations.get(str(suffix.items[0]).lower())
         if result is None:raise ValueError('function result needs an explicit declaration')
-        if set(result['attributes'])-{'allocatable'}:
+        if 'result_record' in entry:
+            if native_status or 'result_argument' in entry:
+                raise ValueError('record results cannot combine native status arguments or result_argument')
+            record=forward_records.prepare(entry['result_record'],result,tree,node,config,root,names,dtype)
+            args.extend(record['arguments'])
+            result=None
+        else:
+            result=dict(result)
+        if result and set(result['attributes'])-{'allocatable'}:
             raise ValueError('function results may only use allocatable ownership')
-        if result['rank'] and (result['shape'].replace(' ','')!=','.join(':' for _ in range(result['rank']))
+        if result and result['rank'] and (result['shape'].replace(' ','')!=','.join(':' for _ in range(result['rank']))
                                or 'allocatable' not in result['attributes']):
             raise ValueError('array results must be allocated assumed-shape results')
-        output=generate.identifier(entry.get('result_argument','value'))
-        if output in names or output==status:raise ValueError('result buffer must be a new argument')
-        result=dict(result,name=output,intent='out',optional=False,attributes=['intent(out)'])
-        args.append(result)
-    elif 'result_argument' in entry:raise ValueError('result_argument is function-only')
+        if result:
+            output=generate.identifier(entry.get('result_argument','value'))
+            if output in names or output==status:raise ValueError('result buffer must be a new argument')
+            result=dict(result,name=output,intent='out',optional=False,attributes=['intent(out)'])
+            args.append(result)
+    elif 'result_argument' in entry or 'result_record' in entry:
+        raise ValueError('result policies are function-only')
     if not native_status:
         args.append(dict(name=status,type='integer',rank=0,intent='out',optional=False,attributes=['intent(out)']))
     docs=entry['argument_docs'];shapes=entry['shapes']
@@ -144,6 +166,7 @@ def procedure(config,entry,tree,source):
         lines=parts+[line]
     else:lines=[heading+')']
     lines+=['        !! '+comment(entry['description'])]
+    for arg,reason in omitted.items():lines+=['        !! Native optional '+arg+' is absent: '+reason]
     for dim,(arg,axis) in definitions.items():
         lines+=['        !! @dimension '+dim+' = size('+arg+','+str(axis)+')',
                 '        !! @require '+dim+' >= 0']
@@ -152,10 +175,12 @@ def procedure(config,entry,tree,source):
         lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
                                  shapes.get(arg['name']),required=arg['name']==status))
     temporary='fb_result'
+    if record:lines+=record['declarations']
     if result and result['rank']:
         lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
                 '('+','.join(':' for _ in range(result['rank']))+')']
         lines+=['        '+result['name']+'=0']
+    if record:lines+=record['initial']
     if dispatch:
         lines+=['        integer :: fb_rank']
         for a in args:
@@ -176,7 +201,7 @@ def procedure(config,entry,tree,source):
                     '        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
                     '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
     lines+=['        '+status+'=0']
-    call=(temporary+'=' if result and result['rank'] else result['name']+'=' if result else 'call ')
+    call=(temporary+'=' if record or result and result['rank'] else result['name']+'=' if result else 'call ')
     call+='fb_native_'+target+'('
     if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
     actuals=[n+'='+n for n in names]
@@ -202,9 +227,10 @@ def procedure(config,entry,tree,source):
                 '        if (.not.allocated('+temporary+')) return',
                 '        if (any(shape('+result['name']+')/=shape('+temporary+'))) return',
                 '        '+result['name']+'='+temporary,'        '+status+'=0']
+    if record:lines+=record['finish']
     lines+=['    end subroutine '+name]
     if any(len(l)>132 for l in lines):raise ValueError('generated bridge line exceeds 132 columns')
-    return lines,target
+    return lines,target,record
 
 
 def artifacts(config,root):
@@ -223,9 +249,14 @@ def artifacts(config,root):
     if not generation_cache.cacheable_source(text):raise ValueError('forwarding source cannot use untracked includes/preprocessing')
     tree,_=audit_parser.parse(text)
     if not isinstance(config['entries'],list) or not config['entries']:raise ValueError('entries must be nonempty')
-    bodies=[];targets=set();names=set()
+    bodies=[];targets=set();names=set();records={}
     for entry in config['entries']:
-        body,target=procedure(config,entry,tree,source)
+        body,target,record=procedure(config,entry,tree,source,root)
+        if record:
+            provider=(record['module'],record['typename'])
+            if record['alias'] in records and records[record['alias']]!=provider:
+                raise ValueError('record type import aliases collide')
+            records[record['alias']]=provider
         if entry['name'] in names:raise ValueError('bridge names must be distinct')
         names.add(entry['name']);targets.add(target);bodies+=body
     lines=['! SPDX-License-Identifier: MIT','! Generated by cabi_generator; do not edit.',
@@ -233,6 +264,8 @@ def artifacts(config,root):
     runtime=any('rank_dispatch' in e for e in config['entries'])
     if runtime:lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_size_t']
     for target in sorted(targets):lines+=['    use '+config['native_module']+', only: fb_native_'+target+' => '+target]
+    for alias,(module,typename) in sorted(records.items()):
+        lines+=['    use '+module+', only: '+alias+' => '+typename]
     lines+=['    implicit none','    private']
     lines+=['    public :: '+name for name in sorted(names)]
     lines+=['contains',*bodies]

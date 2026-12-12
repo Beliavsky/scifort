@@ -1,3 +1,19 @@
+## Reusable allocated-record forwarding
+
+`tools/cabi_generator/forward_records.py`, its forwarding integration, reviewed
+optional-input omission and independent fixtures are original MIT tooling and
+interface code. They inspect declarations and call the original provider once;
+no numerical implementation or record layout is reconstructed. Native records
+stay inside Fortran, with explicit numeric capacities and used sizes at the
+interface. The existing fparser dependency is reused; no third-party code,
+coefficient, dependency or license text is imported.
+
+Public type/import identity and every non-status component are reviewed.
+Unsupported ownership, private fields, inheritance and bindings are rejected.
+The fixture's arithmetic record provider is independent of any consuming
+project. Numerical default policies remain in project configuration; omission
+preserves native absence rather than duplicating its mathematical consequences.
+
 ## Reusable forwarding bridge generator
 
 The forwarding-source emitter, interface/inventory parser corrections, reviewed

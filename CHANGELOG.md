@@ -1,3 +1,14 @@
+## 2026-12-11 - Reusable allocated-record forwarding
+
+- Generate caller-capacity adapters for reviewed native numeric record results,
+  including allocated real/complex/integer fields and explicit used-size outputs.
+- Verify public component declarations and imported type identity; validate every
+  field before copying data, preserve native errors and zero unused capacity.
+- Permit reviewed omission of optional inputs to retain presence-dependent native
+  defaults without numerical policy in the generator.
+- Add independent checked/optimized native, C11, C++11 and Python fixtures for
+  capacities, absent fields, empty results, error metadata and concurrent calls.
+
 ## 2026-12-11 - Generated FFT and Hankel interfaces
 
 - Generate 69 Fourier, cosine/sine, shift, frequency-grid, fast-length, FFTLog

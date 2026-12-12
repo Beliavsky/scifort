@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: MIT
+"""Reviewed allocated-record results for ordinary native forwarding bridges."""
+import re
+from fparser.two import Fortran2003 as F
+from fparser.two.utils import walk
+import audit_parser
+import discover
+import generate
+import generation_cache
+
+
+def prepare(policy,result,native_tree,node,config,root,names,dtype):
+    required={'source','module','type','status','fields'}
+    if not isinstance(policy,dict) or set(policy)!=required:
+        raise ValueError('result_record requires source/module/type/status/fields')
+    if not isinstance(policy['source'],str) or not policy['source']:
+        raise ValueError('record source must name a plain Fortran source file')
+    for key in ('module','type','status'):generate.identifier(policy[key])
+    typename=policy['type'];module=policy['module']
+    match=re.fullmatch(r'type\s*\(\s*([a-z][a-z0-9_]*)\s*\)',result['type'])
+    if not match or result['rank'] or result['attributes']:
+        raise ValueError('result_record requires an ordinary scalar derived-type result')
+    native_module=next(m for m in walk(native_tree,F.Module)
+                       if str(m.content[0].items[1]).lower()==config['native_module'])
+    imports=dict(discover.imports(native_module),**discover.imports(node))
+    actual=imports.get(match[1],(config['native_module'],match[1]))
+    if actual!=(module,typename):raise ValueError('record type policy disagrees with native result import')
+    source=(root/policy['source']).resolve();text=source.read_text(encoding='utf-8')
+    if not generation_cache.cacheable_source(text):raise ValueError('record source needs tracked plain Fortran')
+    tree,_=audit_parser.parse(text)
+    if typename not in generate.public_api(source,module,tree=tree):
+        raise ValueError('record type must be public in its declared provider')
+    provider=next(m for m in walk(tree,F.Module) if str(m.content[0].items[1]).lower()==module)
+    types=[t for t in walk(provider,F.Derived_Type_Def) if str(t.content[0].items[1]).lower()==typename]
+    if len(types)!=1:raise ValueError('record type must have one local declaration')
+    record=types[0];attrs,_,params=record.content[0].items
+    if params is not None or any(str(a).lower() not in ('public','private') for a in (attrs.items if attrs else ())):
+        raise ValueError('record inheritance and type parameters are unsupported')
+    if walk(record,F.Private_Components_Stmt) or walk(record,F.Type_Bound_Procedure_Part):
+        raise ValueError('record fields must be public data without type-bound procedures')
+    components={}
+    for declaration in walk(record,F.Data_Component_Def_Stmt):
+        typ,attributes,entities=declaration.items
+        attributes=[str(a).lower() for a in attributes.items] if attributes else []
+        if set(attributes)-{'allocatable'}:
+            raise ValueError('record components only support scalar values and allocated numeric arrays')
+        for entity in entities.items:
+            shape=entity.items[1];rank=len(shape.items) if shape else 0
+            info=dict(type=str(typ).lower(),rank=rank,shape=str(shape).lower() if shape else None,
+                      attributes=attributes,optional=False)
+            dtype(info,config['kind_name'])
+            if not info['type'].startswith(('integer','real','complex')):
+                raise ValueError('record fields require numeric values')
+            if rank and (not 1<=rank<=15 or attributes!=['allocatable'] or
+                         str(shape).replace(' ','')!=','.join(':' for _ in range(rank))):
+                raise ValueError('record arrays must be allocatable deferred-shape numeric arrays')
+            if not rank and attributes:raise ValueError('scalar record fields cannot own storage')
+            components[str(entity.items[0]).lower()]=info
+    status=config['status_argument'];native_status=policy['status']
+    if components.get(native_status)!={'type':'integer','rank':0,'shape':None,'attributes':[],'optional':False}:
+        raise ValueError('record status must be a default integer scalar component')
+    fields=policy['fields']
+    if not isinstance(fields,dict) or set(fields)!=set(components)-{native_status} or not fields:
+        raise ValueError('result_record must review every non-status field exactly')
+    reserved=set(names)|{status};args=[];initial=[];checks=[];copies=[];metadata=[]
+    alias='fb_type_'+typename;generate.identifier(alias)
+    for field,options in fields.items():
+        generate.identifier(field)
+        if not isinstance(options,dict) or set(options)!={'argument','sizes','allow_unallocated'}:
+            raise ValueError('record field requires argument/sizes/allow_unallocated')
+        name=generate.identifier(options['argument']);sizes=options['sizes'];info=components[field]
+        if (not isinstance(sizes,list) or len(sizes)!=info['rank'] or
+                type(options['allow_unallocated']) is not bool or
+                (options['allow_unallocated'] and not info['rank'])):
+            raise ValueError('record size outputs must match array rank; absent scalar fields are unsupported')
+        for value in [name,*sizes]:
+            generate.identifier(value)
+            if value in reserved or value.startswith('fb_'):raise ValueError('record outputs must have unique new names')
+            reserved.add(value)
+        args.append(dict(info,name=name,intent='out',attributes=['intent(out)']))
+        initial.append('        '+name+'=0')
+        for size in sizes:
+            args.append(dict(name=size,type='integer',rank=0,shape=None,intent='out',
+                             attributes=['intent(out)'],optional=False))
+            initial.append('        '+size+'=0')
+        member='fb_result%'+field
+        if info['rank']:
+            if not options['allow_unallocated']:checks.append('        if (.not.allocated('+member+')) return')
+            metadata.append('        if (allocated('+member+')) then')
+            metadata += ['            '+size+'=size('+member+','+str(i)+')' for i,size in enumerate(sizes,1)]
+            metadata.append('        end if')
+            # Validate every field before publishing any field's data.
+            checks+=['        if (any(shape('+name+')<['+','.join(sizes)+'])) return']
+            section=','.join('1:'+size for size in sizes)
+            copies+=['        if (allocated('+member+')) '+name+'('+section+')='+member]
+        else:copies+=['        '+name+'='+member]
+    finish=['        '+status+'=fb_result%'+native_status,'        if ('+status+'/=0) return',
+            '        '+status+'='+str(config['invalid_status']),*metadata,*checks,*copies,'        '+status+'=0']
+    return dict(arguments=args,declarations=['        type('+alias+') :: fb_result'],
+                initial=initial,finish=finish,module=module,typename=typename,alias=alias)
