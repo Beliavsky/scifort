@@ -1,5 +1,33 @@
 # C ABI generator prototype
 
+## Required logical array inputs
+
+A forwarding entry can review a fixed-rank default-logical input with
+`logical_array_inputs`, for example:
+
+```json
+"logical_array_inputs": {
+  "mask": {"false": 0, "true": 1, "allocation_status": 8}
+}
+```
+
+The generated bridge accepts default-integer arrays. It rejects elements outside
+the two distinct, reviewed C-int encodings before the native call, allocates a
+local logical array with allocation-status handling, and converts elementwise.
+No compiler logical representation or descriptor crosses the C ABI. Empty
+extents are permitted; native mathematical shape requirements still apply.
+The usual C manifest configures dimensions and integer buffers, and the Python
+raw method accepts encoded integer arrays. Language conveniences may convert
+boolean masks in their consuming project's layer.
+
+This protocol requires read-only, required, assumed-shape logical arrays of
+fixed rank 1 through 15. Optional logical arrays, runtime-rank dispatch,
+polymorphic inputs, and argument aliases are rejected. Scalar logical mappings
+and existing logical-output policies retain their existing contracts.
+`test_forward_logical_inputs.py` checks policy rejection, ranks 1/3/15 compilation,
+checked/optimized C11/C++11/Python clients, empty arrays, invalid encodings,
+protected complex outputs, layouts and concurrent calls.
+
 ## Required scalar preconditions
 
 A forwarding entry may review `scalar_limits` for required working-kind real

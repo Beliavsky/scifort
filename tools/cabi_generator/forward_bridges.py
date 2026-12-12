@@ -32,6 +32,7 @@ import forward_owned_results
 import forward_ownership
 import forward_optional_arrays
 import forward_scalar_limits
+import forward_logical_inputs
 
 
 def comment(value):
@@ -79,7 +80,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -361,6 +362,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if name in {a['name'] for a in args}:
         raise ValueError('bridge procedure name must differ from its dummy arguments')
     optional_copies=forward_optional_arrays.prepare(entry,args,config,dtype)
+    logical_inputs=forward_logical_inputs.prepare(entry,args,config)
     scalar_limits=(forward_scalar_limits.prepare(entry['scalar_limits'],args,config)
                    if 'scalar_limits' in entry else [])
     docs=entry['argument_docs'];shapes=entry['shapes']
@@ -407,6 +409,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
                                  shapes.get(arg['name']),required=arg['name']==status))
     lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']+preconditions['declarations']+optional_copies['declarations']
+    lines+=logical_inputs['declarations']
     temporary=result_capacity['actuals'][result['name']] if result_capacity else 'fb_result'
     if character_result:
         lines+=['        '+character_result['native_type']+' :: '+temporary]
@@ -473,6 +476,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     lines+=scalar_limits
     lines+=preconditions['lines']
     lines+=optional_copies['initial']
+    lines+=logical_inputs['initial']
     lines+=['        '+status+'=0']
     call=(temporary+'=' if character_result or owned_result or function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
     if receiver:
@@ -480,7 +484,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     else:
         call+='fb_native_'+target+'('
         if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
-    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],**optional_copies['actuals'])
+    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],**optional_copies['actuals'],**logical_inputs['actuals'])
     if record_argument:native_actuals[record_argument]=temporary
     actuals=[original_names.get(n,n)+'='+native_actuals.get(n,n) for n in names]
     if dispatch:

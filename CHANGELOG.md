@@ -1,3 +1,10 @@
+## 2026-12-12 - Generated logical-array inputs
+
+- Add reviewed fixed-rank integer-to-logical input conversion to the forwarding
+  generator, with distinct encodings, allocation status and pre-call validation.
+- Cover rank-one/three/fifteen compilation, checked/optimized C11/C++11/Python
+  calls, empty masks, invalid codes, protected complex outputs and concurrency.
+
 ## 2026-12-12 - Generated signal-spline interfaces
 
 - Generate all 36 public real/complex coefficient, scalar/vector/matrix evaluation,
